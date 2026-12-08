@@ -304,6 +304,20 @@ def document_links(path: Path, reports) -> str:
     for rel, lbl in extra:
         if (path / rel).exists():
             items.append(f'<li><a href="{url_enc(rel)}" target="_blank">{html.escape(lbl)}</a></li>')
+    rev_dir = path / "Pre-Review Revision"
+    if rev_dir.exists():
+        rev_labels = {
+            "Manuscript with changes tracked.docx": "Revised manuscript (tracked changes)",
+            "Cover letter.docx": "Cover letter (revision)",
+            "SPSS output with syntax.spv": "SPSS output (.spv)",
+            "AUSGABE.htm": "SPSS output (HTML export)",
+            "GPower protocol.rtf": "G*Power protocol",
+            "Supplementary Materials.docx": "Supplementary materials (revision)",
+        }
+        for f in sorted(rev_dir.iterdir()):
+            if f.is_file():
+                rel = f.relative_to(path).as_posix()
+                items.append(f'<li><a href="{url_enc(rel)}" target="_blank">{html.escape(rev_labels.get(f.name, f.name))}</a></li>')
     return '<ul class="doc-list">' + "".join(items) + "</ul>"
 
 

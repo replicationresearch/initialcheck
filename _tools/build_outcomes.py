@@ -237,6 +237,20 @@ def main():
     ]:
         if (out_dir / name).exists():
             docs.append(link(out_dir / name, out_dir, label))
+    # revision materials (e.g. an author's pre-review revision), if present
+    rev_dir = out_dir / "Pre-Review Revision"
+    if rev_dir.exists():
+        rev_labels = {
+            "Manuscript with changes tracked.docx": "Revised manuscript (tracked changes)",
+            "Cover letter.docx": "Cover letter (revision)",
+            "SPSS output with syntax.spv": "SPSS output (.spv)",
+            "AUSGABE.htm": "SPSS output (HTML export)",
+            "GPower protocol.rtf": "G*Power protocol",
+            "Supplementary Materials.docx": "Supplementary materials (revision)",
+        }
+        for f in sorted(rev_dir.iterdir()):
+            if f.is_file():
+                docs.append(link(f, out_dir, rev_labels.get(f.name, f.name)))
 
     # desk-stage signal
     signal = ""
