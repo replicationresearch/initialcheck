@@ -130,17 +130,33 @@ Run with the metacheck venv (the driver auto-detects a working GROBID server):
   and a local-PDF folder if you want the full comparison.
 - Machine-readable: `metacheck_run\_pipeline_result.json` (per-module summary),
   `metacheck_run\_console.log`.
-- **Reference consistency (fixes the "word (year)" false positives):** after the
-  pipeline runs, the driver
+- **Reference consistency (mitigates the "word (year)" false positives):** after
+  the pipeline runs, the driver
   - filters any `chetameck_report_*.html` to remove naive in-text "citations"
     that are just "a word followed by a year" (e.g. `File (2020)`, `Was (1401)`),
     and
   - with the default `--ref-engine metacheck`, runs the **official** Python
     metacheck `ref_consistency` check on `manuscript.xml` and writes
     `metacheck_ref_consistency.html` (+ `ref_consistency.json`). That engine reads
-    real GROBID `<ref>` nodes and does not emit the naive pattern. If the
-    `metacheck` package is not installed, it falls back to the filtered ChetaMeck
-    report. Use `--ref-engine chetameck` to keep only the filtered ChetaMeck report.
+    real GROBID `<ref>` nodes and is far less likely to emit the naive pattern.
+    If the `metacheck` package is not installed, it falls back to the filtered
+    ChetaMeck report. Use `--ref-engine chetameck` to keep only the filtered
+    ChetaMeck report.
+
+  Install the Python port in the metacheck venv before relying on the default
+  engine:
+  ```text
+  pip install git+https://github.com/.../metacheck.git   # the ScienceVerse pytacheck port
+  ```
+  (There is no PyPI package named `metacheck`; the package is the Python port of
+  the R metacheck module, imported as `import metacheck`.)
+
+  **Known limitation:** the ChetaMeck filter is a heuristic and cannot perfectly
+  tell a naive "word (year)" false positive from a genuine citation to an author
+  who is missing from the reference list. It removes the clear cases (common
+  words, month names, implausible years) and keeps the rest conservatively, so a
+  real orphan may occasionally be shown (or a rare false positive may slip
+  through). Review the filtered report before relying on it.
 - If a module like `RegCheck` (prereg comparison) fails because a local server is
   not running, that is **expected** — it is optional; the `prereg_check` module
   still verifies the OSF link.

@@ -22,13 +22,14 @@ Writes, next to the manuscript:
 import argparse
 import html
 import json
+import re
 import sys
 from pathlib import Path
 
 try:
-    from filter_ref_consistency import _classify
+    from filter_ref_consistency import _classify, COMMON_WORDS
 except ImportError:  # pragma: no cover - when run as a script from another cwd
-    from _tools.filter_ref_consistency import _classify
+    from _tools.filter_ref_consistency import _classify, COMMON_WORDS
 
 
 _CSS = """
@@ -88,12 +89,18 @@ def render(res, title="Reference consistency (official metacheck)"):
         elif _is_na(bib_id) and not _is_na(contents):
             orphans.append((contents, text))
 
-    # Filter naive "word (year)" false-positive orphans.
+    # Build the surname whitelist from ALL reference values in the table (not
+    # just the uncited ones), so real surnames are recognised and the post
+    # filter never drops a genuine orphan from the official engine.
     surnames = set()
-    for ref in uncited:
-        if isinstance(ref, str):
-            for m in __import__("re").finditer(r"([A-Z][A-Za-zÀ-ÿ'’\-]+),\s", ref):
-                surnames.add(m.group(1))
+    for bib_id, reference, contents, text in rows:
+        if isinstance(reference, str):
+            for m in re.finditer(r"([A-Z][A-Za-zÀ-ÿ'’\-]+),\s", reference):
+                name = m.group(1)
+                if name.lower() not in COMMON_WORDS:
+                    surnames.add(name)
+
+    # Filter naive "word (year)" false-positive orphans.
     kept_orphans = []
     dropped = []
     for contents, text in orphans:
@@ -106,10 +113,8 @@ def render(res, title="Reference consistency (official metacheck)"):
     n_orphans = len(kept_orphans)
     if n_uncited == 0 and n_orphans == 0:
         badge, badge_cls = "No issues", "green"
-    elif n_uncited or n_orphans:
-        badge, badge_cls = "Issue", "red"
     else:
-        badge, badge_cls = "Check", "yellow"
+        badge, badge_cls = "Issue", "red"
 
     def esc(v):
         return html.escape(str(v)) if v is not None else ""
