@@ -260,6 +260,8 @@ def checks_summary_html(path: Path) -> str:
             label = "Plagiarism / text overlap"
         elif fname.startswith("REPROAI_REPORT"):
             label = "ReproAI reproducibility"
+        elif fname.startswith("AUSGABE"):
+            label = "SPSS output (author)"
         rows.append(
             f'<tr><td><a href="{href}" target="_blank">{html.escape(label)}</a></td>'
             f'<td>{html.escape(str(result))}</td></tr>')

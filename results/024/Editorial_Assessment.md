@@ -9,6 +9,8 @@
 
 > **Note on the version assessed.** This assessment was re-run against the **tracked-changes DOCX** (`Decalage in Search for Person vs Object unblinded R1.docx`, with changes resolved to their accepted/final state) as the authoritative latest manuscript, rather than the blinded submitted PDF. The DOCX resolves two points from the earlier PDF-based check: it now contains a **Lay Summary** and a **"Social Impact and Responsibility"** section, and it **names the institution** (Royal Holloway, University of London) instead of a placeholder. It also explicitly discloses the study's provenance (2011–2012 undergraduate project), the non-preregistration, and the retrospective power analysis.
 
+> **Two checks, same submission.** Sections 1–8 record the **initial check** of the R1 manuscript (2026-11-19). Section 9 records a **second check** of the author's **pre-review revision** (2026-12-08), which addresses the initial check's points and provides the previously-unavailable SPSS output. §9 also gives a combined resolution table that maps each initial finding to its status after revision.
+
 ---
 
 ## 1. What the manuscript does (desk-stage classification)
@@ -107,3 +109,120 @@ Findings:
 The submission is a genuine, well-reasoned conceptual replication that is within R2's remit, and the author is transparent about the provenance (an undergraduate project from 2011–2012, retrospectively framed as a replication), the retrospective power analysis, the non-preregistration, and the AI-use. The DOCX version resolves the earlier completeness concerns (Lay Summary, Social Impact & Responsibility section, named institution) but introduces a minor manuscript-quality issue (a stray/misplaced citation block in the Participants section). However, the **participant-level data and analysis code are not available**, so the results cannot be independently verified — a central concern for a reproducibility-focused journal.
 
 Recommended path: **Option A (send back to the author)** to address the addressable points (add the declaration sections to the manuscript, fix/correct the preprint DOI, clarify the one-tailed correlation p-values, complete the power-analysis reporting, fix the reference DOI formatting, and remove the stray citation block / copy-edit the demographics line). In parallel, the handling editor should weigh whether the no-data/no-code constraint is acceptable for R2 given that the results cannot be independently verified; if it is, proceed to review with the data-unavailability limitation as explicit reviewer context. If the journal requires verifiable data/code for replications, this would be a desk-reject candidate.
+
+---
+
+## 9. Pre-Review Revision re-check (2026-12-08)
+
+> **Second check of the same submission (024).** The author resubmitted a revised manuscript with tracked changes, a response-to-editor cover letter, a complete SPSS output (`.spv`, with syntax), a retrospective G\*Power protocol, and supplementary materials (Tables S1–S2). This section records the re-check and combines it with the initial check (§1–§8, dated 2026-11-19).
+
+### 9.1 What was provided / changed
+
+The author addressed essentially all addressable points from the initial check and went further:
+
+- **Declaration sections** added to the manuscript (between the SIR statement and the References): *Funding and Conflicts of Interest*, *Data, Materials and Code Availability*, *Use of Artificial Intelligence*, and *Social Impact and Responsibility*.
+- **One-tailed vs. two-tailed correlation p-values** corrected. The author explains the discrepancy: the text had retained the original *one-tailed* p-values, while Table 2 (added for the reviewers) used *two-tailed* values. The text was updated so all AQS correlations are now reported **two-tailed** (see §9.2).
+- **Preprint DOI** corrected to `10.5281/zenodo.24848860`. This resolves (DataCite confirms a valid, findable record — v2 of `10.5281/zenodo.24848859`, CC BY 4.0, issued 2026-12-05) and replaces the broken DOI flagged in the initial check.
+- **Reference DOI formatting** fixed (no more doubled `https://doi.org/` prefixes or `DOI:` prefixes).
+- **Stray citation block** at the start of the Participants section removed; the section now begins "Twenty-four 1-year-old infants were recruited…".
+- **Copy-editing**: the demographics line was rewritten ("The sample was 73% White-British…"); the `was73%` typo is gone.
+- **Power analysis** fully reported: a complete retrospective G\*Power protocol is supplied (see §9.4).
+- **Data correction**: the author re-examined the AQS-derived scoring and found a reverse-scoring issue in 3 of 31 items (1 in Proximity/Balance, 2 in Sociability). The analyses were re-run; this changed the Sociability correlations (the author notes the Sociability–person-search correlation became much smaller). This is disclosed transparently.
+
+### 9.2 Reproducibility: the SPSS output (previously could not be assessed)
+
+The initial check could not assess reproducibility because no analysis code was available. The author has now supplied `SPSS output with syntax.spv` (a binary SPSS Viewer file, 157 KB) containing the **full syntax and output** for all analyses, in the order they appear in the Results.
+
+The SPSS syntax confirms the analyses used and the reporting choices:
+
+- `EXAMINE …` (descriptives, percentiles, normality) for the delay variables.
+- `NPAR TESTS /WILCOXON=PersHidDelFail WITH ObjHidDelFail (PAIRED)` — the primary within-participant comparison (matches the reported Wilcoxon Z = 2.34, p = .019, two-tailed, r = .55; the raw Z = -2.342 is present in the output binary).
+- `CROSSTABS /TABLES=Study BY Direction /STATISTICS=CHISQ RISK /METHOD=EXACT` — the Fisher's exact comparison with Slaughter & Boh.
+- Two `CROSSTABS … /STATISTICS=MCNEMAR /METHOD=EXACT` — the failure-type analyses (no-search vs. incorrect search).
+- Two `NPAR TESTS /M-W= … BY Order(1 2)` — the condition-order checks.
+- Six `RELIABILITY /MODEL=ALPHA` blocks — full 31-item alpha plus the five AQS themes (Proximity/Balance, Differential Response to Parent, Positive Affect, Sociability, Endurance).
+- `NONPAR CORR /VARIABLES=QProxM QDiffM QAffM QSocM QEndM ObjHidDelFail PersHidDelFail /PRINT=SPEARMAN TWOTAIL NOSIG FULL /MISSING=PAIRWISE` — Table 2 correlations, **Spearman's rho, two-tailed**.
+- `DESCRIPTIVES` for the AQS subscale means/SDs.
+
+**Resolution of the initial check's "one-tailed" concern:** the SPSS output uses `…SPEARMAN TWOTAIL` and the Table 2 note states "ρ = Spearman's rho … two-tailed." The correlations are Spearman, computed two-tailed. This matches the author's correction and resolves the flagged inconsistency. (Note: the initial check had inferred Pearson's r from the manuscript; the actual statistic is Spearman's rho, which is appropriate for the non-normal delay data.)
+
+**Data-level reproducibility.** The SPSS output references the raw data only by **local paths** (not shared), e.g.:
+- `C:\Users\urjt156\…\PersonPerm Search + Q-set data.sav`
+- `C:\Users\urjt156\…\PersonPerm data for Fisher's exact test.sav`
+- `C:\Users\Jeanne\…\PersonPerm Search + Q-set data corrected 2026-12-05.sav`
+
+The participant-level data are still not available (parental consent for public sharing was not obtained, per the cover letter). The **analysis code (syntax) and the results are now available**, so output-level reproducibility is checkable, but **full independent recomputation from the raw data remains impossible**. This is the central remaining limitation.
+
+**Verification against the exported output.** The full output was exported to HTML (`AUSGABE.htm`) and reviewed against the manuscript's reported values. The reported statistics are confirmed:
+
+- **Wilcoxon signed-rank:** Z = −2.342, asymptotic two-tailed p = .019, N = 22; ranks 13 object-longer / 5 person-longer / 4 ties. Reported r = .55 matches Z/√18 = .552 (the number of non-tied pairs); Z/√22 = .50, so the manuscript should state which N it used.
+- **Descriptives (delay):** Object M = 11.41 (SD = 18.270, Mdn = 4.00, Q1 = .00, Q3 = 8.50); Person M = 2.77 (SD = 4.800, Mdn = .00, Q1 = .00, Q3 = 3.50). Confirmed, including the quartiles.
+- **Fisher's exact (Study × Direction):** exact two-sided p < .001; OR = 33.8 (95% CI [3.46, 330.62]); counts 13/1 (Slaughter & Boh) vs 5/13 (present). Confirmed.
+- **McNemar:** Object exact p = 1.000; Person exact p = .004. Confirmed. (Both reduce to a binomial sign test on 11/22 and 4/22.)
+- **Cronbach's alphas:** full 31-item .65, Proximity .30, Differential Response .50, Positive Affect .62, Sociability .62, Endurance −.41. Confirmed.
+- **Two-tailed:** the syntax uses `TWOTAIL`, the table rows are labelled "Sig. (2-tailed)", and the footnote reads "Correlation is significant at the 0.01 level (2-tailed)."
+
+**Three errors in Table 2.** Cross-checking Table 2 against the SPSS correlation matrix reveals three discrepancies (the delay results are unaffected; none changes the conclusion that no AQS–delay correlation is significant):
+
+| Table 2 cell | Manuscript | SPSS (ρ, p) | Issue |
+|---|---|---|---|
+| Person delay × Sociability | .626 | .263, p = .238 | **Transcription error** — .626 is neither the coefficient nor a p-value; should read .26. |
+| Positive Affect × Proximity | .62\*\* | −.618\*\*, p = .002 | **Wrong sign** — the *only* negative significant correlation (a large negative association between two AQS themes). |
+| Endurance × Proximity | .18 | −.180, p = .435 | **Wrong sign.** |
+
+The remaining Table 2 correlations match SPSS to two decimals (e.g. Person delay × Proximity = −.22 [SPSS −.215]; Sociability × Object delay = −.23 [SPSS −.225]). The three significant correlations are all among the AQS themes themselves (Proximity × Positive Affect −.618; Differential Response × Sociability .685; Positive Affect × Sociability .548) — the AQS–search correlations are all non-significant, consistent with the text.
+
+**Data-file inconsistency.** The Nov-26 analyses (Explore, Wilcoxon, Fisher, McNemar, Mann-Whitney) use the uncorrected `PersonPerm Search + Q-set data.sav`, while the Dec-5 analyses (all Reliability runs, NONPAR CORR, DESCRIPTIVES) use the corrected `…data corrected 2026-12-05.sav`. The reverse-scoring correction concerned only the AQS-derived items, so the search-performance variables are unaffected; the delay results and the AQS results were nevertheless computed on different data files, and the SPSS output does not demonstrate that the corrected file would reproduce the same delay results.
+
+**Other caveats.**
+- Missing data: one participant is missing QEndM (N = 21 for every Endurance correlation, as the note states); two participants are missing data on the full / Proximity / Sociability scales, so the full-scale alpha (N = 20) is not based on all 22 infants. The Table 2 note mentions only the Endurance missingness.
+- Endurance α = −.41 reflects a negative inter-item correlation (−.204) on a 2-item scale (SPSS flags that this violates reliability-model assumptions). The manuscript notes the negative alpha but not its cause.
+- Proximity α = .30 is below any conventional threshold; four of the six alphas are low, so the author's caution about the null AQS correlations is warranted.
+- The delay variables are heavily tied (11–13 infants at 0 s), so the Mann-Whitney exact p-values are "not corrected for ties" (the asymptotic Spearman p-values are tie-corrected).
+
+### 9.3 Combined resolution table (Check 1 → Check 2)
+
+| Initial-check finding (2026-11-19) | Status after revision (2026-12-08) |
+|---|---|
+| 1. Declaration sections (funding, COI, data availability, AI-use, CRediT) missing from the manuscript | **Resolved** for funding / COI / data availability / AI-use (added to the manuscript). CRediT / author-contribution statement still absent (single author; cover letter states "order of authorship is not applicable"). |
+| 2. Preprint DOI `10.5281/zenodo.24321381` broken | **Resolved** — corrected to `10.5281/zenodo.24848860` (valid, findable; v2; CC BY 4.0; 2026-12-05). Caveat: the record is registered as a *Preprint*, and its metadata does not list the SPSS output/code files, so the "Open Code" badge claim needs verification. |
+| 3. Table 2 correlation p-values appear one-tailed | **Resolved** — text corrected to two-tailed; SPSS `SPEARMAN TWOTAIL`; Table 2 note "ρ = Spearman's rho … two-tailed." |
+| 4. Power analysis retrospective; no alpha level or effect-size metric | **Resolved** — full G\*Power protocol supplied (see §9.4). Still retrospective (disclosed). |
+| 5. Reference DOI formatting (malformed prefixes) | **Resolved** — no doubled `https://doi.org/` or `DOI:` prefixes remain. |
+| 6. Stray citation block at Participants start | **Resolved** — removed. |
+| 7. Minor copy-editing (`was73%`, grammar) | **Resolved** — corrected. |
+| 8. `Infancy reviews.pdf` was 0 bytes (prior reviews unreadable) | **Partially addressed** — the prior-review PDF is still 0 bytes, but the author's point-by-point response to the Infancy reviewers is now included in the cover letter (Part 3). |
+
+### 9.4 Power analysis (G\*Power protocol)
+
+The protocol is a **retrospective** (post-hoc) analysis, as disclosed. It reports:
+
+- **Primary within-participant comparison** (approximated as a repeated-measures ANOVA, within factors, 2 measurements, N = 22, α = .05, f = 0.35): achieved power ≈ 0.88 at a rep-measures correlation of .5 (0.75 at r = .3; 0.98 at r = .7). Critical F(1, 21) = 4.325.
+- **Correlational analyses** (exact bivariate-normal model, two-tailed, α = .05, power = .80, N = 22 / 21): minimum detectable |r| ≈ **0.556** (N = 22; 0.567 at N = 21).
+
+This is an appropriate transparency addition: it makes explicit that the study was powered to detect only large correlations (|r| ≥ ~.56), so the null AQS–search correlations must be read as underpowered. The author acknowledges this and the variable internal consistency of the AQS themes.
+
+### 9.5 Remaining items
+
+- **Participant-level data still not available** (consent not obtained). Output/code-level reproducibility is now possible; data-level recomputation is not. The editor must decide whether this is acceptable for R2 (see §9.6).
+- **Table 2 contains three correlation errors** (see §9.2): Person delay × Sociability is shown as `.626` but should be `.263` (transcription); Positive Affect × Proximity is shown as `.62**` but should be `−.618**` (wrong sign); Endurance × Proximity is shown as `.18` but should be `−.180` (wrong sign). The author should correct these. The negative significant correlation between the Proximity and Positive Affect themes (−.618) also changes the picture of the AQS theme intercorrelations and should be reflected in the text.
+- **Wilcoxon effect-size r** — the reported r = .55 uses N = 18 (non-tied pairs); Z/√22 = .50. State which N was used.
+- **Table 2 note** — should mention the two infants dropped from the full-scale / Proximity / Sociability alphas, and explain the negative Endurance alpha (a 2-item scale with a negative inter-item correlation).
+- **"Open Code" badge** — verify the SPSS output/syntax is actually downloadable from the Zenodo record `10.5281/zenodo.24848860` (the record is registered as a Preprint).
+- **CRediT / author-contribution statement** — still not in the manuscript (single author).
+- **Data files** — confirm the corrected `.sav` was used consistently for the AQS analyses (the delay analyses used the uncorrected file).
+
+### 9.6 Desk-stage signal (revisited)
+
+The signal remains **BORDERLINE_SCOPE_OR_TRANSPARENCY**, but the balance has improved. The author has resolved all the addressable transparency issues (declarations, one-tailed p-values, preprint DOI, references, stray text, copy-editing) and supplied the analysis code (SPSS syntax) and output. The remaining limitation is the **unavailable participant-level data**, which is a consent constraint rather than a transparency failure. Whether this is acceptable for a reproducibility-focused journal is now the key editor decision: proceed to review with the data-unavailability limitation as explicit reviewer context, or treat the no-data constraint as disqualifying for replication verification.
+
+### 9.7 Revision files provided
+
+The author's revision materials are in the `Pre-Review Revision/` subfolder:
+
+- [SPSS output (HTML export)](Pre-Review%20Revision/AUSGABE.htm) — the complete SPSS output, incl. syntax.
+- [SPSS output (.spv)](Pre-Review%20Revision/SPSS%20output%20with%20syntax.spv) — the SPSS Viewer file (requires SPSS).
+- [Manuscript with changes tracked (.docx)](Pre-Review%20Revision/Manuscript%20with%20changes%20tracked.docx)
+- [Cover letter (.docx)](Pre-Review%20Revision/Cover%20letter.docx)
+- [G\*Power protocol (.rtf)](Pre-Review%20Revision/GPower%20protocol.rtf)
+- [Supplementary materials (.docx)](Pre-Review%20Revision/Supplementary%20Materials.docx)

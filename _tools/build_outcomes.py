@@ -40,6 +40,7 @@ CHECK_PATTERNS = [
     (r"^metacheck_ref_consistency\.html$", "Reference consistency (metacheck)", "report"),
     (r"^chetameck_report_.*\.html$", "ChetaMeck", "report"),
     (r"^plagiarism_report_.*\.html$", "Plagiarism / text overlap", "report"),
+    (r"^AUSGABE\.htm$", "SPSS output (author)", "report"),
 ]
 REPRO = r"^REPROAI_REPORT\.html$"
 

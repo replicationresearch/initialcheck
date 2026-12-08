@@ -11,13 +11,24 @@ Generated 2026-11-19 for the initial editorial assessment of
 > the manuscript now contains a **Lay Summary** and a **"Social Impact and Responsibility"**
 > section, and it **names the institution** (Royal Holloway, University of London).
 
+> **Second check (2026-12-08).** The author then submitted a **pre-review revision**
+> that addresses the points below and provides the previously-unavailable SPSS output
+> (with syntax) and a retrospective G\*Power protocol. This second check is recorded in
+> **§9** of `Editorial_Assessment.md` (reproducibility assessment + a combined
+> resolution table that maps each initial finding to its status after revision). The
+> author's revision files are in the `Pre-Review Revision\` subfolder. Key outcome: the
+> analysis code and output are now available (output-level reproducibility is checkable)
+> and the reported statistics were verified, but the **participant-level data remain
+> unavailable** (consent not obtained) and **three Table 2 correlation errors** were
+> found (see §9.2).
+
 ## Contents
 
 | File | What it is |
 |---|---|
 | `Initial Checks _ R2 (blank template).docx` | Unmodified copy of the editorial template (for reference). |
 | `Initial Checks _ R2 (FILLED).docx` | The completed Initial Editorial Assessment Form (all tables filled, + summary for authors). |
-| `Editorial_Assessment.md` | The narrative editorial assessment, including the desk-stage signal and an explicit list of what was **not** checked. |
+| `Editorial_Assessment.md` | The narrative editorial assessment, including the desk-stage signal and an explicit list of what was **not** checked. §9 records the second (pre-review revision) check. |
 | `Email_to_authors.txt` | Two ready-to-use author emails: **Option A** (send back, numbered changes before peer review) and **Option B** (assign to an associate editor, findings + assessment). |
 | `OUTCOMES.html` | **Single-page summary** of the whole check: links to the manuscript + every check report, a one-line result for each check, the desk-stage signal, and the two author email templates. Open this first. |
 | `summaries.json` | The one-line summaries used by `build_outcomes.py` to make `OUTCOMES.html`. |
@@ -25,6 +36,7 @@ Generated 2026-11-19 for the initial editorial assessment of
 | `ReproAI check\` | The ReproAI reproducibility assessment report (`REPROAI_REPORT.html`) and its machine-readable artifacts (risk_register / architecture_report / advisory_plan.json). |
 | `ANNOTATED_manuscript.html` | The manuscript with the findings highlighted inline and a comment panel. |
 | `findings.json` | The per-submission inputs for the form filler (status + comment for every row, plus the author summary). |
+| `Pre-Review Revision\` | The author's revision materials (accepted/tracked manuscript, cover letter, SPSS output `.spv` + HTML export `AUSGABE.htm`, G\*Power protocol, supplementary materials) — reviewed in §9. |
 
 ## How the checks were run
 
