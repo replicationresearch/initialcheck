@@ -37,6 +37,7 @@ from pathlib import Path
 CHECK_PATTERNS = [
     (r"^metacheck_server_report\.html$", "Metacheck (remote server)", "report"),
     (r"^metacheck_report_.*\.html$", "Metacheck (local)", "report"),
+    (r"^metacheck_ref_consistency\.html$", "Reference consistency (metacheck)", "report"),
     (r"^chetameck_report_.*\.html$", "ChetaMeck", "report"),
     (r"^plagiarism_report_.*\.html$", "Plagiarism / text overlap", "report"),
 ]
@@ -202,8 +203,8 @@ def main():
     summ = load_summaries(out_dir, args.summaries)
     checks = find_report(out_dir).get("checks", [])
     # sort: metacheck server, metacheck local, chetameck, plagiarism, reproai
-    order = ["metacheck_server_report", "metacheck_report", "chetameck_report",
-             "plagiarism_report", "REPROAI_REPORT"]
+    order = ["metacheck_server_report", "metacheck_report", "metacheck_ref_consistency",
+             "chetameck_report", "plagiarism_report", "REPROAI_REPORT"]
     checks.sort(key=lambda c: next((i for i, k in enumerate(order)
                                     if c[0].startswith(k)), 99))
 

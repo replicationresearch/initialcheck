@@ -40,6 +40,7 @@ If either is not given, the check still runs (online only) and the report says
 so; ask your host if you want the local comparison / polite pool.
 """
 import sys, os, json, argparse
+from pathlib import Path
 import _config
 
 # The metacheck source directory (holds `pipeline` / `config`) is machine
@@ -107,6 +108,13 @@ def main():
                          "If set, the R metacheck check runs there instead of locally.")
     ap.add_argument("--engines", default="metacheck,chetameck,plagiarism")
     ap.add_argument("--offline", action="store_true")
+    ap.add_argument("--ref-engine", default="metacheck",
+                    choices=["metacheck", "chetameck"],
+                    help="engine for the reference-consistency check: 'metacheck' "
+                         "(the official Python port; default) or 'chetameck' "
+                         "(the AI-generated reimplementation). 'metacheck' is run "
+                         "when the `metacheck` package is installed; otherwise the "
+                         "script falls back to the filtered ChetaMeck report.")
     ap.add_argument("--plag-mailto", default=None, help="API email for OpenAlex polite pool")
     ap.add_argument("--plag-library", default=None, help="folder of local PDFs/DOCX to compare")
     ap.add_argument("--plag-extra", default=None, help="comma-separated extra local files")
@@ -160,6 +168,50 @@ def main():
         json.dump(res, f, indent=2, ensure_ascii=False, default=str)
     with open(os.path.join(args.outdir, "_console.log"), "w", encoding="utf-8") as f:
         f.write("\n".join(log))
+
+    # --- reference-consistency post-processing (fixes the "word (year)"
+    #     false-positive orphan citations reported in issue #1) -------------
+    try:
+        from filter_ref_consistency import filter_report
+        from run_ref_consistency import run as run_official_ref_consistency
+    except Exception as e:  # pragma: no cover - defensive
+        logf(f"NOTE: could not import reference-consistency post-processing ({e}); skipping.")
+        filter_report = run_official_ref_consistency = None
+
+    if filter_report is not None:
+        # (B) filter any ChetaMeck report(s): remove naive "word (year)" false
+        # positives so non-references are not displayed.
+        for rep in sorted(Path(args.outdir).glob("chetameck_report_*.html")):
+            try:
+                orig = rep.read_text(encoding="utf-8")
+                new_html, removed, kept = filter_report(orig)
+            except Exception as e:
+                logf(f"ref_consistency: could not filter {rep.name}: {e}")
+                continue
+            if removed:
+                rep.write_text(new_html, encoding="utf-8")
+                logf(f"ref_consistency: removed {len(removed)} naive false-positive "
+                     f"orphan citations from {rep.name} (kept {len(kept)}).")
+
+        # (C) prefer the official metacheck (pytacheck) reference-consistency
+        # check, which reads real GROBID <ref> nodes and does not emit the
+        # naive "word (year)" pattern.
+        if args.ref_engine == "metacheck":
+            xml = Path(args.outdir) / "manuscript.xml"
+            if xml.exists():
+                try:
+                    out = run_official_ref_consistency(xml, args.outdir)
+                    logf(f"ref_consistency: official metacheck report written to "
+                         f"{Path(out['html']).name}")
+                except ImportError:
+                    logf("ref_consistency: official metacheck package not installed; "
+                         "using the filtered ChetaMeck report.")
+                except Exception as e:
+                    logf(f"ref_consistency: official metacheck run failed ({e}); "
+                         "using the filtered ChetaMeck report.")
+            else:
+                logf("ref_consistency: no manuscript.xml found; skipping the "
+                     "official metacheck run (using the filtered ChetaMeck report).")
 
     print("\n===== RESULT =====")
     print(json.dumps(res, indent=2, ensure_ascii=False, default=str))

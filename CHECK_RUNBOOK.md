@@ -130,6 +130,17 @@ Run with the metacheck venv (the driver auto-detects a working GROBID server):
   and a local-PDF folder if you want the full comparison.
 - Machine-readable: `metacheck_run\_pipeline_result.json` (per-module summary),
   `metacheck_run\_console.log`.
+- **Reference consistency (fixes the "word (year)" false positives):** after the
+  pipeline runs, the driver
+  - filters any `chetameck_report_*.html` to remove naive in-text "citations"
+    that are just "a word followed by a year" (e.g. `File (2020)`, `Was (1401)`),
+    and
+  - with the default `--ref-engine metacheck`, runs the **official** Python
+    metacheck `ref_consistency` check on `manuscript.xml` and writes
+    `metacheck_ref_consistency.html` (+ `ref_consistency.json`). That engine reads
+    real GROBID `<ref>` nodes and does not emit the naive pattern. If the
+    `metacheck` package is not installed, it falls back to the filtered ChetaMeck
+    report. Use `--ref-engine chetameck` to keep only the filtered ChetaMeck report.
 - If a module like `RegCheck` (prereg comparison) fails because a local server is
   not running, that is **expected** — it is optional; the `prereg_check` module
   still verifies the OSF link.
@@ -339,6 +350,7 @@ the plagiarism report but combines all checks into one document.
 | metacheck (local R) report | `results\<submission-id>\metacheck_run\metacheck_report_*.html` |
 | metacheck (remote server) report | `results\<submission-id>\metacheck_run\metacheck_server_report.html` |
 | ChetaMeck report | `results\<submission-id>\metacheck_run\chetameck_report_*.html` |
+| Reference consistency (official metacheck) | `results\<submission-id>\metacheck_run\metacheck_ref_consistency.html` |
 | Plagiarism / text-overlap report | `results\<submission-id>\metacheck_run\plagiarism_report_*.html` |
 | metacheck per-module summary (JSON) | `results\<submission-id>\metacheck_run\_pipeline_result.json` |
 | ReproAI reproducibility report | `results\<submission-id>\ReproAI check\REPROAI_REPORT.html` |

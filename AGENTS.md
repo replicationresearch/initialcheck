@@ -70,7 +70,8 @@ given the manuscript + data/code at an external path or URL.
    ```
 3. **Run the checks** following `CHECK_RUNBOOK.md` Steps 1–4, writing all reports
    into `results/<submission-id>/`:
-   - `metacheck_run/` (metacheck + ChetaMeck + plagiarism HTML/JSON/XML)
+   - `metacheck_run/` (metacheck + ChetaMeck + plagiarism HTML/JSON/XML;
+     `metacheck_ref_consistency.html` is the reference-consistency report)
    - `ReproAI check/` (REPROAI_REPORT.html + JSON artifacts)
    - **Before using the authors' data/code** (Step 2b) verify the **license and
      any data-use terms** — especially anything that forbids automated/AI
@@ -98,7 +99,7 @@ given the manuscript + data/code at an external path or URL.
 | `summaries.json` | One-line result per check report |
 | `Initial Checks _ R2 (FILLED).docx` | The filled editorial form |
 | `ANNOTATED_manuscript.html` | Manuscript with findings highlighted |
-| `metacheck_run/` | metacheck + ChetaMeck + plagiarism reports |
+| `metacheck_run/` | metacheck + ChetaMeck + plagiarism reports (plus `metacheck_ref_consistency.html`) |
 | `ReproAI check/` | ReproAI report + JSON artifacts |
 
 ---
