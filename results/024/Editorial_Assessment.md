@@ -226,3 +226,20 @@ The author's revision materials are in the `Pre-Review Revision/` subfolder:
 - [Cover letter (.docx)](Pre-Review%20Revision/Cover%20letter.docx)
 - [G\*Power protocol (.rtf)](Pre-Review%20Revision/GPower%20protocol.rtf)
 - [Supplementary materials (.docx)](Pre-Review%20Revision/Supplementary%20Materials.docx)
+
+### 9.8 Synthetic dataset (pipeline verification without raw data)
+
+Because participant-level data cannot be shared (parental consent was not obtained in 2011–2012), a reproducible **synthetic dataset** (22 rows, 31 AQS items; fixed NumPy seed `20241208`) was constructed solely from the published and SPSS summary statistics so the author, editors, and reviewers can run the SPSS and R analysis pipelines end-to-end without exposing any real participant data.
+
+- **Verification status:** Reproduces all 201 non-Spearman primary SPSS targets to exact printed precision (**63/63** behavioural, descriptive, normality, Wilcoxon, McNemar, Mann–Whitney, and Fisher targets; **20/20** theme means/SDs; **86/86** item-level means/SDs across *N* = 20, 21, 22; **32/32** reliability statistics including all 6 Cronbach's alphas, all 6 standardized alphas, scale means, scale variances, and Endurance *r* = −.204). All 21 Table 2 Spearman pairs match the verified SPSS matrix in `AUSGABE.htm` within |Δρ| ≤ 0.0064 (mean |Δρ| = 0.0024).
+- **Important label:** Contains zero real participant data and provides no independent empirical information beyond the summary statistics used to generate it; awaiting author confirmation/approval before any public companion sharing.
+
+Files in `Synthetic data/`:
+
+- [Synthetic dataset — generation & verification](Synthetic%20data/SYNTHETIC_DATA_GENERATION.html)
+- [Synthetic dataset (CSV)](Synthetic%20data/synthetic_data.csv)
+- [Synthetic data — R analysis & verification script](Synthetic%20data/synthetic_data.R)
+- [Synthetic data — SPSS syntax](Synthetic%20data/synthetic_data_spss.sps)
+- [Synthetic data — generator (Python)](Synthetic%20data/generate_synthetic.py)
+- [Synthetic data — verification script](Synthetic%20data/verify_synthetic.py)
+- [Synthetic data — target statistics](Synthetic%20data/synthetic_targets.py)

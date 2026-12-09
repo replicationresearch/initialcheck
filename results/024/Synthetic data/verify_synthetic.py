@@ -192,7 +192,7 @@ def main():
     theme_vals = {}
     for t, cols in T.THEMES.items():
         v = items[cols].mean(axis=1, skipna=True)
-        v[items[cols].notna().sum(1) == 0] = np.nan
+        v[items[cols].notna().sum(axis=1) == 0] = np.nan
         stored = df[t].to_numpy(float)
         same = np.allclose(np.nan_to_num(v.to_numpy(), nan=-9), np.nan_to_num(stored, nan=-9), atol=1e-6)
         check("Theme means", f"{t} stored column = mean of its items", float(same), 1.0, 0)

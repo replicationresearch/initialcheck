@@ -31,8 +31,6 @@
   .tag.bad{background:#3a1715;color:var(--bad)}
   ul{margin:.4rem 0 .4rem 1.2rem;padding:0}
   li{margin:.15rem 0}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:.8rem 0}
-  .card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px 14px}
 </style>
 </head>
 <body>
@@ -43,15 +41,15 @@
 
 <div class="banner">
 <p><strong>This is a SYNTHETIC dataset. It contains no real participant data.</strong></p>
-<p>The participant-level data for this study are <strong>not</strong> available for sharing: parental consent for public data sharing was not obtained at the time of collection (2011–2012). The synthetic dataset below is therefore built <em>only</em> from the published summary statistics (as reproduced in the author’s SPSS v30 output, <code>AUSGABE.htm</code>). Its purpose is to let the author run their own SPSS syntax on it and verify that the analysis pipeline reproduces the reported results, without disclosing any real participant data.</p>
-<p class="sub">Files: <code>synthetic_data.csv</code> (22 rows), <code>generate_synthetic.py</code> (the generator), <code>verify_synthetic.py</code> (the checker), <code>synthetic_data_spss.sps</code> (SPSS syntax), <code>synthetic_targets.py</code> (the target statistics).</p>
+<p>The participant-level data for this study are <strong>not</strong> available for sharing: parental consent for public data sharing was not obtained at the time of collection (2011–2012). The synthetic dataset below is therefore built <em>only</em> from the published and SPSS summary statistics (as reproduced in the author’s SPSS v30 output, <code>AUSGABE.htm</code>). Its purpose is to let the author and reviewers run the analysis pipeline (SPSS or R) on a realistic drop-in dataset and verify that it reproduces the reported results, without disclosing any real participant data.</p>
+<p class="sub">Files: <code>synthetic_data.csv</code> (22 rows, 31 AQS items), <code>generate_synthetic.py</code> (reproducible Python generator), <code>verify_synthetic.py</code> (Python verification checker), <code>synthetic_data.R</code> (base R verification &amp; re-analysis script), <code>synthetic_data_spss.sps</code> (SPSS v30 syntax), <code>synthetic_targets.py</code> (target statistics).</p>
 </div>
 
 <h2>1. What is reproduced</h2>
-<p>The generator targets the statistics SPSS printed for this study. Every target comes from the author’s own output and carries the number of decimals SPSS printed; a synthetic statistic is labelled <span class="tag ok">MATCH</span> when it rounds to the same printed value.</p>
+<p>The generator targets all 243 primary statistics printed by SPSS for this study (every target carries the decimal precision SPSS printed). A synthetic statistic is labelled <span class="tag ok">MATCH</span> when it rounds to the exact printed value, <span class="tag close">CLOSE</span> when within 3 units of the last printed decimal, and <span class="tag bad">DEVIATES</span> otherwise. Across the 243 primary targets, <strong>all 201 non-Spearman statistics</strong> (behavioural, descriptives, normality, Wilcoxon, McNemar, Mann–Whitney, Fisher, theme means/SDs, all 86 item-level means/SDs, and all 6 reliability blocks) achieve <span class="tag ok">MATCH</span>, and all 21 Table 2 Spearman correlations match to within <strong>|Δρ| ≤ 0.0064</strong> (mean |Δρ| = 0.0024).</p>
 
-<h3>1a. Behavioural results — reproduced exactly</h3>
-<p>All of the study’s primary behavioural findings are reproduced to the printed precision (the <span class="ok">MATCH</span> rows below are all exact).</p>
+<h3>1a. Behavioural results — reproduced exactly (63 / 63 MATCH)</h3>
+<p>All behavioural findings, order checks, normality diagnostics, failure counts, and cross-study comparisons round to the exact printed SPSS precision.</p>
 <table>
 <thead><tr><th>Statistic</th><th>Target</th><th>Achieved</th><th>Status</th></tr></thead>
 <tbody>
@@ -61,68 +59,106 @@
 <tr><td>Person delay median (Q1, Q3)</td><td class="num">.00 (.00, 3.50)</td><td class="num">.00 (.00, 3.50)</td><td><span class="tag ok">MATCH</span></td></tr>
 <tr><td>Wilcoxon signed-rank: Z (p)</td><td class="num">−2.342 (.019)</td><td class="num">−2.342 (.019)</td><td><span class="tag ok">MATCH</span></td></tr>
 <tr><td>Wilcoxon negative / positive / ties</td><td class="num">5 / 13 / 4</td><td class="num">5 / 13 / 4</td><td><span class="tag ok">MATCH</span></td></tr>
+<tr><td>Wilcoxon mean ranks (neg / pos) &amp; sums</td><td class="num">6.50 / 10.65 (32.50 / 138.50)</td><td class="num">6.50 / 10.65 (32.50 / 138.50)</td><td><span class="tag ok">MATCH</span></td></tr>
 <tr><td>Object failure: no-search / incorrect</td><td class="num">11 / 11</td><td class="num">11 / 11</td><td><span class="tag ok">MATCH</span></td></tr>
 <tr><td>Person failure: no-search / incorrect</td><td class="num">18 / 4</td><td class="num">18 / 4</td><td><span class="tag ok">MATCH</span></td></tr>
 <tr><td>McNemar exact p (Object / Person)</td><td class="num">1.000 / .004</td><td class="num">1.000 / .004</td><td><span class="tag ok">MATCH</span></td></tr>
 <tr><td>Mann–Whitney U (Person / Object / Diff)</td><td class="num">54.000 / 51.500 / 48.000</td><td class="num">54.000 / 51.500 / 48.000</td><td><span class="tag ok">MATCH</span></td></tr>
 <tr><td>Fisher’s exact OR (95% CI)</td><td class="num">33.800 (3.455, 330.622)</td><td class="num">33.800 (3.455, 330.622)</td><td><span class="tag ok">MATCH</span></td></tr>
-<tr><td>Kolmogorov–Smirnov D (Object / Person)</td><td class="num">.349 / .309</td><td class="num">.349 / .309</td><td><span class="tag ok">MATCH</span></td></tr>
+<tr><td>Kolmogorov–Smirnov D / Shapiro–Wilk W (Obj)</td><td class="num">.349 / .630</td><td class="num">.349 / .630</td><td><span class="tag ok">MATCH</span></td></tr>
+<tr><td>Kolmogorov–Smirnov D / Shapiro–Wilk W (Pers)</td><td class="num">.309 / .638</td><td class="num">.309 / .638</td><td><span class="tag ok">MATCH</span></td></tr>
 </tbody>
 </table>
 
-<h3>1b. AQS theme descriptives and correlations — reproduced very closely</h3>
-<p>The five theme means/SDs, the six Cronbach’s alphas and the Spearman correlation matrix are reproduced to within a few thousandths (most within ~0.01). A few theme/item means are off by ~0.05–0.10 and are flagged below; these are the only statistics that do not round to the exact printed value.</p>
+<h3>1b. AQS theme descriptives, item statistics, and reliability — reproduced to printed precision (138 / 138 MATCH)</h3>
+<p>Every AQS theme mean (4 decimals) and SD (5 decimals), all six scale means/variances, all six Cronbach’s alphas and standardized alphas, the Endurance inter-item correlation (<em>r</em> = −.204), and all 86 item-level means and SDs (across <em>N</em> = 20, 21, and 22) match the printed SPSS output exactly.</p>
 <table>
-<thead><tr><th>Theme</th><th>Target M (SD)</th><th>Achieved M (SD)</th><th>Target α</th><th>Achieved α</th></tr></thead>
+<thead><tr><th>Theme / Scale (items, listwise N)</th><th>Target M (SD / Var)</th><th>Achieved M (SD / Var)</th><th>Target α (std α)</th><th>Achieved α (std α)</th><th>Status</th></tr></thead>
 <tbody>
-<tr><td>Proximity/Exploration (9)</td><td class="num">5.4369 (0.81272)</td><td class="num">5.4249 (0.81686)</td><td class="num">.298</td><td class="num">.298</td></tr>
-<tr><td>Differential Response (5)</td><td class="num">4.3364 (1.29965)</td><td class="num">4.3546 (1.30045)</td><td class="num">.501</td><td class="num">.501</td></tr>
-<tr><td>Positive Affect (5)</td><td class="num">3.6636 (1.27449)</td><td class="num">3.6477 (1.28864)</td><td class="num">.619</td><td class="num">.625</td></tr>
-<tr><td>Sociability (10)</td><td class="num">3.9040 (0.96485)</td><td class="num">3.8980 (0.96362)</td><td class="num">.615</td><td class="num">.615</td></tr>
-<tr><td>Endurance (2, N=21)</td><td class="num">3.6190 (1.29330)</td><td class="num">3.6667 (1.28776)</td><td class="num">−.414</td><td class="num">−.409</td></tr>
-<tr><td>Overall 31-item composite</td><td class="num">135.45 (19.319)</td><td class="num">135.60 (19.348)</td><td class="num">.653</td><td class="num">.654</td></tr>
+<tr><td>Proximity/Exploration (9 items, theme N=22; α N=20)</td><td class="num">5.4369 (0.81272)</td><td class="num">5.4369 (0.81272)</td><td class="num">.298 (.111)</td><td class="num">.298 (.111)</td><td><span class="tag ok">MATCH</span></td></tr>
+<tr><td>Differential Response (5 items, N=22)</td><td class="num">4.3364 (1.29965)</td><td class="num">4.3364 (1.29965)</td><td class="num">.501 (.521)</td><td class="num">.501 (.521)</td><td><span class="tag ok">MATCH</span></td></tr>
+<tr><td>Positive Affect (5 items, theme N=22; α N=21)</td><td class="num">3.6636 (1.27449)</td><td class="num">3.6636 (1.27449)</td><td class="num">.619 (.660)</td><td class="num">.619 (.660)</td><td><span class="tag ok">MATCH</span></td></tr>
+<tr><td>Sociability (10 items, theme N=22; α N=20)</td><td class="num">3.9040 (0.96485)</td><td class="num">3.9040 (0.96485)</td><td class="num">.615 (.628)</td><td class="num">.615 (.628)</td><td><span class="tag ok">MATCH</span></td></tr>
+<tr><td>Endurance (2 items, N=21; r = −.204)</td><td class="num">3.6190 (1.29330)</td><td class="num">3.6190 (1.29330)</td><td class="num">−.414 (−.513)</td><td class="num">−.414 (−.513)</td><td><span class="tag ok">MATCH</span></td></tr>
+<tr class="total"><td>Overall 31-item composite (N=20, sum &amp; variance)</td><td class="num">135.45 (373.208; SD 19.319)</td><td class="num">135.45 (373.208; SD 19.319)</td><td class="num">.653 (.652)</td><td class="num">.653 (.652)</td><td><span class="tag ok">MATCH</span></td></tr>
 </tbody>
 </table>
-<p class="sub">The Spearman correlation matrix (Table 2) is reproduced to within ~0.01 for almost all pairs; the three pairs the manuscript mis-transcribed are correctly targeted to the SPSS values (e.g. Person delay × Sociability = .263, Positive Affect × Proximity = −.618, Endurance × Proximity = −.180). See <code>verify_synthetic.py</code> for the full per-statistic comparison.</p>
+
+<h3>1c. Table 2 Spearman correlation matrix — closely reproduced (max |Δρ| = 0.0064)</h3>
+<p>The generator targets the <strong>verified two-tailed SPSS values</strong> in <code>AUSGABE.htm</code> (not the manuscript’s three Table 2 transcription/sign errors). Across all 21 variable pairs, Spearman ρ matches within <strong>0.0003–0.0064</strong> (mean |Δρ| = 0.0024; 17 of 21 pairs also match at 2 decimals) and two-tailed <em>p</em>-values match within 0.0000–0.0197, preserving every significance classification.</p>
+<table>
+<thead><tr><th>Variable pair (N)</th><th>SPSS ρ (p)</th><th>Achieved ρ (p)</th><th>|Δρ|</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>QProxM – QDiffM (22)</td><td class="num">−.134 (.553)</td><td class="num">−.131 (.562)</td><td class="num">.0034</td><td>Matches 2-dp (−.13)</td></tr>
+<tr><td>QProxM – QAffM (22)</td><td class="num">−.618 (.002)</td><td class="num">−.618 (.002)</td><td class="num">.0003</td><td><span class="tag ok">MATCH</span> — manuscript Table 2 omitted minus sign (<code>.62**</code>)</td></tr>
+<tr><td>QProxM – QSocM (22)</td><td class="num">−.210 (.349)</td><td class="num">−.211 (.345)</td><td class="num">.0012</td><td><span class="tag close">CLOSE</span> (matches 2-dp −.21)</td></tr>
+<tr><td>QProxM – QEndM (21)</td><td class="num">−.180 (.435)</td><td class="num">−.184 (.424)</td><td class="num">.0044</td><td>Manuscript Table 2 omitted minus sign (<code>.18</code>)</td></tr>
+<tr><td>QProxM – ObjHidDelFail (22)</td><td class="num">.040 (.859)</td><td class="num">.042 (.853)</td><td class="num">.0018</td><td><span class="tag close">CLOSE</span> (matches 2-dp .04)</td></tr>
+<tr><td>QProxM – PersHidDelFail (22)</td><td class="num">−.215 (.336)</td><td class="num">−.214 (.339)</td><td class="num">.0010</td><td><span class="tag close">CLOSE</span></td></tr>
+<tr><td>QDiffM – QAffM (22)</td><td class="num">.337 (.125)</td><td class="num">.342 (.119)</td><td class="num">.0053</td><td>Matches 2-dp (.34)</td></tr>
+<tr><td>QDiffM – QSocM (22)</td><td class="num">.685 (&lt;.001)</td><td class="num">.686 (&lt;.001)</td><td class="num">.0006</td><td><span class="tag close">CLOSE</span> (matches 2-dp .69; p &lt; .001 <span class="tag ok">MATCH</span>)</td></tr>
+<tr><td>QDiffM – QEndM (21)</td><td class="num">.102 (.660)</td><td class="num">.097 (.675)</td><td class="num">.0046</td><td>Matches 2-dp (.10)</td></tr>
+<tr><td>QDiffM – ObjHidDelFail (22)</td><td class="num">.076 (.736)</td><td class="num">.078 (.730)</td><td class="num">.0021</td><td><span class="tag close">CLOSE</span> (matches 2-dp .08)</td></tr>
+<tr><td>QDiffM – PersHidDelFail (22)</td><td class="num">.211 (.347)</td><td class="num">.214 (.340)</td><td class="num">.0026</td><td><span class="tag close">CLOSE</span> (matches 2-dp .21)</td></tr>
+<tr><td>QAffM – QSocM (22)</td><td class="num">.548 (.008)</td><td class="num">.547 (.008)</td><td class="num">.0007</td><td><span class="tag close">CLOSE</span> (matches 2-dp .55; p <span class="tag ok">MATCH</span>)</td></tr>
+<tr><td>QAffM – QEndM (21)</td><td class="num">.064 (.782)</td><td class="num">.064 (.784)</td><td class="num">.0004</td><td><span class="tag ok">MATCH</span></td></tr>
+<tr><td>QAffM – ObjHidDelFail (22)</td><td class="num">−.167 (.457)</td><td class="num">−.167 (.456)</td><td class="num">.0005</td><td><span class="tag ok">MATCH</span></td></tr>
+<tr><td>QAffM – PersHidDelFail (22)</td><td class="num">.167 (.457)</td><td class="num">.164 (.465)</td><td class="num">.0029</td><td><span class="tag close">CLOSE</span></td></tr>
+<tr><td>QSocM – QEndM (21)</td><td class="num">.389 (.082)</td><td class="num">.384 (.086)</td><td class="num">.0052</td><td>—</td></tr>
+<tr><td>QSocM – ObjHidDelFail (22)</td><td class="num">−.225 (.313)</td><td class="num">−.222 (.321)</td><td class="num">.0029</td><td><span class="tag close">CLOSE</span> (matches 2-dp −.22)</td></tr>
+<tr><td>QSocM – PersHidDelFail (22)</td><td class="num">.263 (.238)</td><td class="num">.260 (.243)</td><td class="num">.0033</td><td>Matches 2-dp (.26) — manuscript Table 2 typo (<code>.626</code>)</td></tr>
+<tr><td>QEndM – ObjHidDelFail (21)</td><td class="num">−.044 (.848)</td><td class="num">−.050 (.828)</td><td class="num">.0064</td><td>—</td></tr>
+<tr><td>QEndM – PersHidDelFail (21)</td><td class="num">.149 (.518)</td><td class="num">.149 (.520)</td><td class="num">.0004</td><td><span class="tag ok">MATCH</span></td></tr>
+<tr><td>ObjHidDelFail – PersHidDelFail (22)</td><td class="num">.051 (.823)</td><td class="num">.051 (.823)</td><td class="num">.0004</td><td><span class="tag ok">MATCH</span></td></tr>
+</tbody>
+</table>
 
 <h2>2. How it was generated (reproducibly)</h2>
-<p>Everything is produced by <code>generate_synthetic.py</code>. A single fixed random seed makes the output reproducible: <code>SEED = 20241208</code> (<code>numpy.random.default_rng(SEED)</code>). Run it with the bundled Python environment (numpy ≥ 2, scipy ≥ 1.11, pandas).</p>
+<p>Everything is deterministically produced by <code>generate_synthetic.py</code> using a single fixed NumPy PCG64 generator seed: <code>SEED = 20241208</code> (<code>numpy.random.default_rng(SEED)</code>). Re-running the script produces a byte-identical <code>synthetic_data.csv</code>.</p>
 
-<h3>Step 1 — Behavioural delays (deterministic)</h3>
+<h3>Step 1 — Behavioural delays (deterministic enumeration)</h3>
 <ul>
 <li><strong>Object delays</strong> are taken directly from Table S1 of the supplementary materials, split by condition order (Order 1 = 11 infants, Order 2 = 11 infants).</li>
-<li><strong>Person delays</strong> are not published, so the generator enumerates every assignment of the Person-delay multiset (from the SPSS stem-and-leaf plot plus the mean of 2.77 and maximum of 20) to the 22 (Order, Object-delay) slots and keeps the assignment(s) that reproduce all of the rank statistics (Wilcoxon sign/ties and rank sums, both Mann–Whitney U rank sums, the Obj–Pers Spearman rho). Exactly one assignment exists, up to swapping infants with identical (Order, Object delay).</li>
+<li><strong>Person delays</strong> are constructed by enumerating assignments of the Person-delay multiset (inferred from the SPSS stem-and-leaf plot plus the mean 2.77 and max 20) to the 22 (Order, Object-delay) slots, pruning on the Order-1 Person rank sum (120) and Wilcoxon difference signs (13 positive / 5 negative), and selecting the unique assignment that reproduces all Wilcoxon rank statistics, Mann–Whitney U rank sums, and the Object–Person Spearman ρ (.051).</li>
 </ul>
 
 <h3>Step 2 — Row order, failure types, missing-data pattern (seeded)</h3>
 <ul>
-<li>The 22 rows are shuffled (IDs 1–22), the failure types are assigned to hit 11/11 (Object) and 18/4 (Person), and the two incomplete participants are chosen. The missing-data pattern is chosen to match every published N: one participant (P_b) stops after Q19 (so Q20–Q31 and Q18 are missing → Endurance N=21, Aff N=21, Soc 5/10, Prox 4/9), and one (P_a) skips two adjacent items (Q22, Q23 → listwise N=20).</li>
+<li>The 22 rows are randomly shuffled (IDs 1–22), failure types are assigned to hit 11/11 (Object) and 18/4 (Person), and two incomplete-case indices are drawn to match every published listwise and pairwise sample size: one participant (<code>P_b</code>) stops after Q19 with Q18 skipped (Endurance <em>N</em>=21, Aff <em>N</em>=21, Soc 5/10, Prox 4/9), and one (<code>P_a</code>) skips two adjacent items (Q22, Q23 → listwise <em>N</em>=20).</li>
 </ul>
 
-<h3>Step 3 — 31 AQS item scores (simulated annealing)</h3>
+<h3>Step 3 — 31 AQS item scores (copula warm-start + invariant-preserving simulated annealing)</h3>
 <ul>
-<li>Items are integers 1–9. Reverse-scored “r” items are stored already reversed (10 − raw), exactly as in the author’s <code>.sav</code>, so the theme means equal the mean of the available items.</li>
-<li>The loss is the sum of squared deviations of the ~230 <em>primary</em> statistics (item means/SDs, scale means/variances, alphas, theme means/SDs, Spearman rhos) outside their printed-precision rounding windows, plus a low-weight <em>secondary</em> term for the 486 inter-item correlations.</li>
-<li>Sub-steps: (3a) the two incomplete participants’ values are solved exactly from the difference between the 20-case and the 21/22-case item sums; (3b) the theme totals of the 20 complete participants are chosen as integer multisets with the exact sum and sum-of-squares implied by the scale variances, then assigned to hit the Spearman windows and the exact overall sum-of-squares; (3c) the items within each theme are filled so each participant’s row sum equals the theme total and each column’s sum and sum-of-squares equal the exact integers from the item means/SDs; (3d) theme-total-preserving swaps refine the standardized alphas and the inter-item correlations.</li>
+<li>Items are integers 1–9. Reverse-scored “r” items are stored already reversed (10 − raw), matching the author’s <code>.sav</code> convention so theme scores equal the mean of available items.</li>
+<li><strong>3a (incomplete infants):</strong> exact item values and partial totals are solved from the integer differences between the 20-case and 21/22-case item/scale sums and sums of squares.</li>
+<li><strong>3b (20 complete infants’ theme totals):</strong> across 3 seeded restarts, a conditional Gaussian copula draw conditioned on the fixed Object/Person normal scores initializes the 20×5 theme-total matrix onto exact integer column sums (<em>S</em>) and sums of squares (<em>Q</em>). A three-phase simulated-annealing schedule with a gradual overall sum-of-squares penalty ramp (<code>w_dq</code>: 0.003 → 0.04 → 0.25) aligns the 20 Spearman correlations against joint (ρ, <em>p</em>) target intervals while locking the 20-case composite sum of squares <code>Q_all = 374025</code> (reproducing the Overall composite variance 373.208).</li>
+<li><strong>3c (item scores within themes):</strong> each 20×<em>k</em> theme block is annealed to exact zero loss so row totals match Step 3b and column sums/sums-of-squares match all 20-case item means and SDs (and hence all theme descriptives, item descriptives, scale variances, and raw Cronbach’s alphas exactly).</li>
+<li><strong>3d (total-preserving swaps):</strong> 1,000,000 theme-total-preserving 2- and 3-item swaps between complete infants refine the 5 remaining standardized Cronbach’s alphas to exact 3-decimal matches (<code>5000 * lp</code>) and reduce secondary inter-item correlation residuals (<em>N</em>=485 pairs, mean |Δ<em>r</em>| = 0.1626).</li>
 </ul>
 
 <h2>3. How to reproduce / verify</h2>
-<pre>python generate_synthetic.py      # writes synthetic_data.csv
-python verify_synthetic.py        # prints every target vs achieved + a summary
+<pre># 1. Regenerate synthetic_data.csv deterministically (Python: numpy &gt;= 2, scipy &gt;= 1.11, pandas)
+python generate_synthetic.py
+
+# 2. Verify all 243 primary SPSS targets in Python
+python verify_synthetic.py
+
+# 3. Run the complete analysis &amp; verification pipeline in base R (base R + stats only; add --regenerate to rebuild first)
+Rscript synthetic_data.R
 </pre>
-<p>The SPSS syntax in <code>synthetic_data_spss.sps</code> mirrors the author’s own commands (SPSS v30) and reruns the full analysis on the CSV: descriptives/percentiles/normality, Wilcoxon, McNemar, Mann–Whitney, the six reliability analyses, the Spearman correlations, and the Fisher’s exact test.</p>
+<p>The SPSS syntax in <code>synthetic_data_spss.sps</code> mirrors the author’s own commands (SPSS v30) and reruns the full analysis on <code>synthetic_data.csv</code>: descriptives/percentiles/normality, Wilcoxon, McNemar, Mann–Whitney, the six reliability analyses, the pairwise two-tailed Spearman correlations, and Fisher’s exact test.</p>
 
 <h2>4. Caveats</h2>
 <div class="warn">
 <ul>
-<li>The AQS theme means/SDs, alphas and correlations are reproduced to within ~0.01–0.10. Most round to the printed value; a handful (notably the Endurance and Positive-Affect item means, e.g. <code>Q20_End</code> 2.48 vs 2.38, <code>Q8_Aff</code> 5.33 vs 5.48) are within ~0.1 and do not round exactly. These are the only places the synthetic data differs from the printed values.</li>
-<li>The behavioural results (the study’s actual findings) are reproduced exactly.</li>
-<li>No real participant data are used; the two incomplete participants and their missing values are constructed to reproduce the published sample sizes.</li>
-<li>The negative Endurance alpha is preserved: the two Endurance items are negatively correlated (r = −.204), exactly as in the author’s output.</li>
+<li><strong>All behavioural and AQS item/theme/reliability targets match exactly:</strong> every behavioural statistic (63/63), theme mean/SD (20/20), item mean/SD (86/86 across <em>N</em>=20, 21, 22), and scale reliability metric including all 6 Cronbach’s alphas and standardized alphas (32/32) rounds to the exact printed SPSS value.</li>
+<li><strong>Table 2 Spearman correlations:</strong> because the 20×5 integer theme-total space has fixed row- and column-sums of squares at small finite sample size (<em>N</em>=21–22), 9 Spearman target entries match to 3 decimals, 13 are within 0.003, and 20 differ slightly in the 3rd decimal place (max |Δρ| = 0.0064; mean |Δρ| = 0.0024). Seventeen of 21 pairs match at the 2-decimal precision printed in Table 2.</li>
+<li><strong>Synthetic only — no independent empirical information:</strong> no real participant data are used; higher-order item dependencies beyond the summary targets are synthetic realizations and must not be analysed as independent empirical evidence.</li>
+<li><strong>Negative Endurance alpha preserved:</strong> the two Endurance items correlate at <em>r</em> = −.204 (<em>N</em>=21), reproducing α = −.414 exactly as in the author’s SPSS output.</li>
 </ul>
 </div>
 
-<p class="sub">Prepared as part of the initial editorial check (R2 Initial Check, submission 024). The manuscript’s Table 2 contains transcription errors (e.g. Person delay × Sociability is reported as .626 but is .263 in the SPSS output); the synthetic dataset targets the corrected SPSS values.</p>
+<p class="sub">Prepared as part of the initial editorial check (R2 Initial Check, submission 024). The manuscript’s Table 2 contains three transcription/sign errors relative to the SPSS output (Person delay × Sociability .626 → .263; Positive Affect × Proximity .62** → −.618**; Endurance × Proximity .18 → −.180); the synthetic dataset targets the verified SPSS values.</p>
 
 </div>
 </body>

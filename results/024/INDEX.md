@@ -37,7 +37,7 @@ Generated 2026-11-19 for the initial editorial assessment of
 | `ANNOTATED_manuscript.html` | The manuscript with the findings highlighted inline and a comment panel. |
 | `findings.json` | The per-submission inputs for the form filler (status + comment for every row, plus the author summary). |
 | `Pre-Review Revision\` | The author's revision materials (accepted/tracked manuscript, cover letter, SPSS output `.spv` + HTML export `AUSGABE.htm`, G\*Power protocol, supplementary materials) — reviewed in §9. |
-| `Synthetic data\` | A **synthetic** dataset (no real participant data; consent not obtained) built from the published statistics so the author can verify their analysis pipeline reproduces the reported results. Includes `SYNTHETIC_DATA_GENERATION.html` (method + target-vs-achieved), `synthetic_data.csv`, the reproducible generator, SPSS syntax and a verification script. The behavioural results are reproduced exactly; the AQS descriptives/correlations are reproduced to within ~0.1. |
+| `Synthetic data\` | A **synthetic** dataset (no real participant data; consent not obtained) built reproducibly (seed `20241208`) solely from the published/SPSS summary statistics so the author and reviewers can verify the analysis pipeline. Includes `SYNTHETIC_DATA_GENERATION.html` (method + target-vs-achieved), `synthetic_data.csv` (22 rows, 31 AQS items), `generate_synthetic.py`, `verify_synthetic.py`, `synthetic_data.R` (base R verification/re-analysis script), `synthetic_data_spss.sps`, and `synthetic_targets.py`. Reproduces all behavioural, descriptive, item/theme, and Cronbach's alpha results to SPSS printed precision, and matches the corrected Table 2 Spearman matrix closely. |
 
 ## How the checks were run
 

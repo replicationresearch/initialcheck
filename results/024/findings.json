@@ -5,23 +5,23 @@
     "",
     "Compared with the earlier PDF-based check, the DOCX version resolves two points: the manuscript NOW contains a Lay Summary and a 'Social Impact and Responsibility' section (consistent with the cover letter), and the institution is now named (Royal Holloway, University of London) rather than a placeholder. The DOCX also explicitly discloses the study's provenance (2011-2012 undergraduate project), the non-preregistration, and that the power analysis was conducted retrospectively.",
     "",
-    "Before peer review, the following points are recommended:",
-    "1. The manuscript body itself lacks the standard declaration sections (funding, conflicts of interest, data availability, AI-use, CRediT) — these are only in the cover letter. ChetaMeck's red flags for funding/COI/data-availability are correct here. Add them to the manuscript.",
-    "2. The preprint DOI cited in the cover letter (10.5281/zenodo.24321381) does not resolve (HTTP 404; no matching Zenodo record found). Either publish/correct the preprint DOI or remove the claim.",
-    "3. The 12 correlation p-values in Table 2 appear to be one-tailed (each is approximately half the two-tailed value, e.g. Sociability r = .31 reported as p = .080; two-tailed p = .160), even though the Table 2 note states 'two-tailed'. State the direction of the correlation tests and report two-tailed p-values (or clearly label them one-tailed).",
-    "4. The power analysis (G*Power 3.1.9.2) is retrospective (the manuscript discloses this) and is reported without an alpha level (metacheck could not detect one) or an effect-size metric. Complete the reporting and clarify the retrospective nature.",
-    "5. Reference formatting: 8 references have a malformed DOI prefix (7 with 'https://doi.org/https://doi.org/...'; Diamond 1985 has 'https://doi.org/DOI: 10.2307/1130099'). All DOIs are correct and resolve, but the formatting should be fixed.",
-    "6. A duplicated/misplaced citation block appears at the start of the Participants section: '(Bell, 1970; Bigelow et al., 1995; Jackson et al., 1978; Lamb, 1973; Lingle & Lingle, 1981; Paradise & Curcio, 1974; Slaughter & Boh, 2001)' is immediately followed by 'Twenty-four 1-year-old infants were recruited...'. The same block already closes the preceding (sample-size) paragraph. Remove the stray block. (Confirmed present in the accepted text and in the GROBID parse.)",
-    "7. Minor copy-editing: the demographics sentence reads 'The sample was73% White-British' (missing space) and 'At least one parent with a university degree in 64% of families' (ungrammatical).",
-    "8. The Infancy reviews.pdf file in the submission is 0 bytes (empty/corrupt), so the prior-review evidence could not be read.",
+    "NOTE (Check 2, 2026-12-08/09 — Pre-Review Revision): The author addressed all addressable Check-1 items (added funding, COI, data-availability and AI-use sections to the manuscript; fixed the broken preprint DOI to 10.5281/zenodo.24848860; updated correlations to two-tailed throughout; supplied full SPSS v30 Viewer output + syntax, a retrospective G*Power protocol, and Supplementary Tables S1–S2; fixed reference DOI formatting; removed the stray citation block; copy-edited demographics). Remaining unresolved items before peer review:",
+    "1. Three Table 2 correlation errors (found by verifying Table 2 against AUSGABE.htm): Person delay x Sociability is printed as .626 but SPSS gives rho = .263, p = .238 (transcription error); Positive Affect x Proximity is printed as .62** but SPSS gives rho = -.618**, p = .002 (missing minus sign); Endurance x Proximity is printed as .18 but SPSS gives rho = -.180, p = .435 (missing minus sign).",
+    "2. Wilcoxon effect-size N: state that r = .55 uses N = 18 non-tied pairs (Z/sqrt(18) = .552; Z/sqrt(22) = .50).",
+    "3. Table 2 missing-data note: state listwise N = 20 for the Overall, Proximity and Sociability alphas (currently only Endurance N = 21 is noted).",
+    "4. Negative Endurance alpha (-.41): briefly explain in the text or table note that it reflects a negative inter-item correlation (r = -.204) on a 2-item scale.",
+    "5. 'Open Code' badge / Zenodo record: 10.5281/zenodo.24848860 is registered as a Preprint without code files listed in metadata — confirm the SPSS output and syntax are downloadable there.",
+    "6. Author Contributions (CRediT): still missing from the revised manuscript body (single author; add a brief CRediT statement).",
+    "7. Data-file consistency: confirm the corrected data file ('...data corrected 2026-12-05.sav') was used consistently for the AQS analyses (Nov-26 delay analyses used the uncorrected .sav).",
+    "8. Data availability & synthetic-data proposal: participant-level data remain unavailable (parental consent not obtained in 2011-2012). A reproducible synthetic dataset (results/024/Synthetic data/) built solely from the SPSS summary statistics is provided for author review and approval.",
     "",
-    "Points to forward to the handling editor: this is a conceptual replication with NO participant-level data and NO analysis code, so the results cannot be independently verified. The author has transparently documented why (parental consent not obtained; SPSS; not preregistered; data collected 2011-2012 as an undergraduate project, retrospectively framed as a replication). The editorial office should weigh whether this level of verifiability is acceptable for R2 before committing reviewers, and consider the one-tailed correlation p-values and the marginal-significance framing (Sociability r = .31, p = .080 described as 'marginally significant').",
+    "Points to forward to the handling editor: transparency has improved substantially — analysis syntax and full SPSS output are now supplied and verified, and all formatting/reporting items from Check 1 are resolved except the minor items above (plus the 3 Table 2 transcription/sign corrections). The central remaining constraint is unavailable participant-level data due to missing parental consent; a summary-reconstructed synthetic dataset enables independent verification of the SPSS/R pipeline without exposing raw data.",
     "",
-    "Checks NOT performed: Problematic Paper Screener, PubPeer author screening, the Editorial Board's own plagiarism screening (an automated text-overlap/plagiarism check WAS run: 0.0% overlap, green). The participant-level data and analysis code were NOT available, so no independent re-analysis of the results was possible; only the internal consistency of the reported statistics was verified.",
+    "Checks NOT performed: Problematic Paper Screener, PubPeer author screening, the Editorial Board's own plagiarism screening (an automated text-overlap/plagiarism check WAS run: 0.0% overlap, green). Because raw participant-level data are unavailable, independent recomputation from raw microdata remains impossible; output-level reproducibility against AUSGABE.htm is verified, and pipeline verification is supported via the synthetic dataset.",
     "",
     "Desk-stage signal: BORDERLINE_SCOPE_OR_TRANSPARENCY.",
     "",
-    "SECOND CHECK (2026-12-08): The author submitted a pre-review revision that addresses the points above and provides the previously-unavailable SPSS output (with syntax) and a retrospective G*Power protocol. See §9 of the Editorial Assessment and the 'Pre-Review Revision' outcomes section. Reproducibility has improved (analysis code + output now available) but the participant-level data remain unavailable (consent not obtained)."
+    "SECOND CHECK (2026-12-08/09): Full pre-review revision re-check recorded in Editorial_Assessment.md §9 and the 'Pre-Review Revision' outcomes section; synthetic dataset files in results/024/Synthetic data/."
   ],
   "outcomes": [
     {
@@ -54,6 +54,7 @@
         "Data correction disclosed: a reverse-scoring issue in 3 of 31 AQS items (1 in Proximity/Balance, 2 in Sociability) was corrected and the analyses re-run, which changed the Sociability correlations.",
         "Power analysis fully reported (retrospective): repeated-measures f = 0.35, alpha = .05, achieved power ≈ 0.88 (r = .5); correlation sensitivity analysis gives a minimum detectable |r| ≈ 0.556 (N = 22, alpha = .05, power = .80).",
         "Remaining items: participant-level data unavailable; three Table 2 correlation errors to correct; Wilcoxon effect-size r should state the N used (Z/√18 = .55 vs Z/√22 = .50); the 'Open Code' badge needs verification (the Zenodo record is registered as a Preprint); a CRediT/author-contribution statement is still not in the manuscript; confirm the corrected .sav was used consistently for the AQS analyses.",
+        "Synthetic dataset for pipeline verification (Synthetic data/): built reproducibly (seed 20241208) solely from the SPSS summary statistics so the analysis pipeline can be verified in SPSS and R without exposing raw participant data. Includes synthetic_data.csv (22 rows, 31 AQS items), generate_synthetic.py, verify_synthetic.py, synthetic_data.R, synthetic_data_spss.sps, and SYNTHETIC_DATA_GENERATION.html for author review and approval.",
         "Desk-stage signal remains BORDERLINE_SCOPE_OR_TRANSPARENCY, but transparency has substantially improved (all addressable points resolved; code + output provided and verified)."
       ]
     }
@@ -65,19 +66,19 @@
     },
     "Author Contributions (CRediT)": {
       "status": "BEFORE",
-      "comment": "Only in the cover letter. The manuscript body has no author-contributions/CRediT statement. The cover letter states 'I agree with the manuscript's content, the CRediT statement...' and 'The order of authorship is not applicable' (single author, Dr Jeanne L. Shinskey). Add a CRediT statement to the manuscript."
+      "comment": "Still missing from the revised manuscript body after the pre-review revision (2026-12-08). Funding, COI, data-availability and AI-use sections were added to the manuscript, but no CRediT / author-contribution statement appears in the manuscript body (single author, Dr Jeanne L. Shinskey; cover letter states 'order of authorship is not applicable'). Add a brief single-author CRediT statement to the manuscript."
     },
     "Conflicts of Interest": {
-      "status": "BEFORE",
-      "comment": "Only in the cover letter ('The author declares no conflicts of interest'). No COI statement in the manuscript body (ChetaMeck flagged this correctly). Add to the manuscript."
+      "status": "MET",
+      "comment": "Met after pre-review revision (2026-12-08). A 'Funding and Conflicts of Interest' declaration section is now included in the revised manuscript body ('The author declares no conflicts of interest'), resolving the Check 1 finding where it appeared only in the cover letter."
     },
     "Funding Transparency": {
-      "status": "BEFORE",
-      "comment": "Only in the cover letter ('conducted as an unfunded undergraduate research project. No funding was received specifically for this study'). No funding statement in the manuscript body (ChetaMeck flagged this correctly). Add to the manuscript."
+      "status": "MET",
+      "comment": "Met after pre-review revision (2026-12-08). A funding statement is now included in the revised manuscript body (unfunded undergraduate research project; no specific funding received), resolving the Check 1 finding."
     },
     "AI Use Statement": {
-      "status": "BEFORE",
-      "comment": "Only in the cover letter (ChatGPT GPT-6 used to assist with manuscript revision and to generate the Figure 1 image; disclosed and appropriately qualified). No AI-use statement in the manuscript body. Add to the manuscript."
+      "status": "MET",
+      "comment": "Met after pre-review revision (2026-12-08). A 'Use of Artificial Intelligence' section is now included in the revised manuscript body (disclosing ChatGPT assistance with manuscript revision and Figure 1 image generation), resolving the Check 1 finding."
     },
     "Study Registration": {
       "status": "MET",
@@ -97,31 +98,31 @@
     },
     "Data Transparency": {
       "status": "BEFORE",
-      "comment": "KEY LIMITATION. The participant-level data are NOT available and are not shared: parental consent for public data sharing was not obtained at the time of collection (2011-2012). The author is transparent about this in the cover letter (the manuscript body has no data-availability statement). The results cannot be independently verified. This is a central concern for a reproducibility-focused journal and should be weighed by the editor."
+      "comment": "KEY REMAINING LIMITATION. A Data Availability statement is now included in the revised manuscript body, transparently stating that participant-level data cannot be shared (parental consent for public data sharing was not obtained in 2011-2012). Independent recomputation from raw data therefore remains impossible. Also note a file-version discrepancy in the SPSS output: Nov-26 delay analyses used 'PersonPerm Search + Q-set data.sav' while Dec-5 AQS analyses used '...data corrected 2026-12-05.sav'. To enable pipeline verification without exposing raw data, we built a reproducible synthetic dataset (results/024/Synthetic data/) matching the published behavioural, item/theme and reliability statistics for author review and approval."
     },
     "Analytic CodeTransparency": {
       "status": "BEFORE",
-      "comment": "KEY LIMITATION. No analysis code is available ('all statistical analyses were conducted using SPSS'). The author is transparent about this, but the analyses cannot be independently checked. No code repository. Should be weighed by the editor."
+      "comment": "Substantially improved in the pre-review revision (2026-12-08): the author supplied the complete SPSS v30 Viewer output with full syntax (SPSS output with syntax.spv / AUSGABE.htm) covering all 16 analyses, allowing syntax- and output-level verification. Marked BEFORE only to (1) verify that the SPSS output/syntax files are actually downloadable from Zenodo record 10.5281/zenodo.24848860 (whose metadata currently registers a Preprint without listing code files, re: the 'Open Code' badge claim) and (2) confirm consistent use of the corrected 2026-12-05 .sav file."
     },
     "Data Repository Standards": {
       "status": "NOTCHK",
-      "comment": "No data repository. The data are not shared (consent not obtained); the author states requests for access 'cannot be accommodated'. There is no OSF/Dataverse/Zenodo deposit for the data or code. This is consistent with the data-unavailability constraint but means no repository-standard assessment applies."
+      "comment": "No raw-data repository. Participant-level data are not shared (consent not obtained); the author states requests for access 'cannot be accommodated'. The revised preprint at Zenodo (10.5281/zenodo.24848860) should be checked to confirm SPSS syntax/output attachment."
     },
     "References": {
       "status": "MET",
-      "comment": "Met (correct, with formatting issues). 40 references; all DOIs verified against CrossRef and resolve to the correct articles (Ainsworth 1969, Barrera & Maurer 1981, Bell 1970, Bronson 1972, Brooker et al. 2013, Chazan 1981, Faul et al. 2007, Jackson et al. 1978, Krojgaard 1998/2005, Legerstee 1994a/b, Lingle & Lingle 1981, Paradise & Curcio 1974, Reznick et al. 2004, Slaughter & Boh 2001, Sroufe 1977, Waters 1995, Waters et al. 1975, etc.). Minor: 8 references have a malformed DOI prefix (7 with 'https://doi.org/https://doi.org/...' and Diamond 1985 with 'https://doi.org/DOI: 10.2307/1130099') — formatting only. ChetaMeck '70 refs / 30 not cited / 12 orphan' is a GROBID parsing artifact."
+      "comment": "Met (and formatting fixed after pre-review revision, 2026-12-08). 40 references; all DOIs verified against CrossRef and resolve to the correct articles. The 8 malformed DOI prefixes flagged in Check 1 ('https://doi.org/https://doi.org/...' and 'https://doi.org/DOI: ...') were corrected in the revised manuscript. ChetaMeck '70 refs / 30 not cited / 12 orphan' is a GROBID parsing artifact."
     },
     "Statistical Reporting Issues": {
       "status": "BEFORE",
-      "comment": "The 12 correlation p-values in Table 2 appear to be ONE-TAILED (each is approximately half the two-tailed value; e.g. Sociability r = .31 reported as p = .080; two-tailed p = .160). The Table 2 note states 'two-tailed' and the manuscript does not state the direction of the correlation tests. The 'marginally significant' framing of the Sociability result (r = .31, p = .080) is flagged by metacheck. Also, the power analysis is retrospective and reports no alpha level (metacheck: 'alpha_level' not detected) or effect-size metric. Other reported statistics are internally consistent (Wilcoxon Z = 2.34 -> p = .019, r = Z/sqrt(18) = .55; McNemar person exact binomial p = .004, phi = .59; Fisher's exact p < .001, OR = 33.8)."
+      "comment": "Pre-review revision (2026-12-08) resolved the one-tailed/two-tailed discrepancy (SPSS confirms NONPAR CORR /PRINT=SPEARMAN TWOTAIL; text updated to two-tailed; retrospective G*Power protocol with alpha = .05, f = 0.35, power = .88 and correlation sensitivity |r| >= .556 supplied; 3 AQS reverse-scored items fixed). Remaining BEFORE items identified by verifying Table 2 against AUSGABE.htm: (1) three Table 2 correlation errors — Person delay x Sociability is printed as .626 but SPSS gives rho = .263, p = .238 (transcription error); Positive Affect x Proximity is printed as .62** but SPSS gives rho = -.618**, p = .002 (missing minus sign on the only negative significant correlation); Endurance x Proximity is printed as .18 but SPSS gives rho = -.180, p = .435 (missing minus sign); (2) Wilcoxon r = .55 should state N = 18 non-tied pairs (Z/sqrt(18) = .552 vs Z/sqrt(22) = .50); (3) Table 2 note should state listwise N = 20 for Overall, Proximity and Sociability alphas (currently only Endurance N = 21 is noted) and briefly explain Endurance alpha = -.41 (negative inter-item r = -.204 on a 2-item scale)."
     },
     "Effect Size Reporting": {
       "status": "MET",
       "comment": "Met. Effect sizes are reported as r = .55 (Wilcoxon), phi = .59 (McNemar), r approx .79 (original study's sign test), and correlation coefficients with p-values. Means and SDs are given for the delay measures, and medians/IQRs were added per reviewer feedback. Appropriate for the non-parametric design."
     },
     "URL Integrity": {
-      "status": "BEFORE",
-      "comment": "The preprint DOI cited in the cover letter (10.5281/zenodo.24321381) does NOT resolve (HTTP 404; Zenodo API returns 404 for record 24321381; no matching Zenodo record found by title or author). The manuscript itself contains no URLs. References use DOI links (all resolve, though 8 have a malformed DOI prefix). Fix the broken preprint DOI or remove the preprint claim."
+      "status": "MET",
+      "comment": "Met after pre-review revision (2026-12-08). The broken preprint DOI from Check 1 (10.5281/zenodo.24321381) has been corrected to 10.5281/zenodo.24848860, which resolves via DataCite (valid, findable, v2, CC BY 4.0, issued 2026-12-05). All 40 reference DOIs resolve and the 8 malformed DOI prefixes were fixed."
     },
     "Retractions": {
       "status": "MET",
@@ -129,19 +130,19 @@
     },
     "OSF / Repository Links": {
       "status": "NOTCHK",
-      "comment": "No OSF or data/code repository links are present. The only repository-like object is the preprint DOI in the cover letter (which is broken). No data/code repository exists (data not shared, no code)."
+      "comment": "No OSF data repository. The revised manuscript/cover letter cites Zenodo record 10.5281/zenodo.24848860 (resolves as Preprint v2, CC BY 4.0; code file listing in Zenodo metadata still needs verification). No public raw-data deposit exists (consent not obtained)."
     },
     "Supplementary Materials": {
       "status": "MET",
-      "comment": "Met. The Appendix provides the full adapted 31-item AQS questionnaire, categorised by theme with reverse-scored items marked. No additional data/code supplement (none available). Figure 1 (apparatus) and Figure 2 (individual scores) are in the manuscript."
+      "comment": "Met (expanded in pre-review revision, 2026-12-08). In addition to the Appendix (full adapted 31-item AQS questionnaire) and Figures 1-2, the revision supplied Supplementary Materials.docx (Tables S1 & S2: object delay frequencies by order and failure-type counts) and GPower protocol.rtf."
     },
     "Open Access Availability (Preprint)": {
-      "status": "BEFORE",
-      "comment": "The cover letter cites a preprint at Zenodo (10.5281/zenodo.24321381), but it does NOT resolve (HTTP 404; no matching record). The manuscript is otherwise submitted to the open-access journal Replication Research (CC BY 4.0 on acceptance). Fix/correct the preprint DOI."
+      "status": "MET",
+      "comment": "Met after pre-review revision (2026-12-08). Preprint DOI corrected to 10.5281/zenodo.24848860 (resolves via DataCite, CC BY 4.0, v2 of 10.5281/zenodo.24848859, issued 2026-12-05)."
     },
     "Peer Review Transparency": {
       "status": "NOTCHK",
-      "comment": "Not applicable at this stage - review-report publication is decided at the editorial outcome. (The prior Infancy reviews could not be read: Infancy reviews.pdf is 0 bytes / empty.)"
+      "comment": "Not applicable at this stage - review-report publication is decided at the editorial outcome. (Infancy reviews.pdf remains 0 bytes, but Part 3 of the revision Cover letter.docx includes the author's point-by-point response to prior Infancy reviewer comments.)"
     },
     "Plagiarism Check": {
       "status": "MET",
@@ -152,8 +153,8 @@
       "comment": "Met. The manuscript (unblinded R1 DOCX) NOW contains a 'Social Impact and Responsibility' section and a Lay Summary, consistent with the cover-letter statement. No further action needed on this point."
     },
     "Manuscript Text Quality": {
-      "status": "BEFORE",
-      "comment": "A duplicated/misplaced citation block appears at the start of the Participants section: '(Bell, 1970; Bigelow et al., 1995; Jackson et al., 1978; Lamb, 1973; Lingle & Lingle, 1981; Paradise & Curcio, 1974; Slaughter & Boh, 2001)' is immediately followed by 'Twenty-four 1-year-old infants were recruited...'. The same block already closes the preceding (sample-size) paragraph. Remove the stray block (confirmed in the accepted text and the GROBID parse). Minor copy-edit: 'The sample was73% White-British' (missing space) and 'At least one parent with a university degree in 64% of families' (ungrammatical)."
+      "status": "MET",
+      "comment": "Met after pre-review revision (2026-12-08). The duplicated citation block at the start of the Participants section has been removed and the demographics typos ('was73%', phrasing) were corrected."
     },
     "Run through Problematic Paper Screener": {
       "status": "NOTCHK",
