@@ -37,6 +37,7 @@ Generated 2026-11-19 for the initial editorial assessment of
 | `ANNOTATED_manuscript.html` | The manuscript with the findings highlighted inline and a comment panel. |
 | `findings.json` | The per-submission inputs for the form filler (status + comment for every row, plus the author summary). |
 | `Pre-Review Revision\` | The author's revision materials (accepted/tracked manuscript, cover letter, SPSS output `.spv` + HTML export `AUSGABE.htm`, G\*Power protocol, supplementary materials) — reviewed in §9. |
+| `Synthetic data\` | A **synthetic** dataset (no real participant data; consent not obtained) built from the published statistics so the author can verify their analysis pipeline reproduces the reported results. Includes `SYNTHETIC_DATA_GENERATION.html` (method + target-vs-achieved), `synthetic_data.csv`, the reproducible generator, SPSS syntax and a verification script. The behavioural results are reproduced exactly; the AQS descriptives/correlations are reproduced to within ~0.1. |
 
 ## How the checks were run
 

@@ -318,6 +318,20 @@ def document_links(path: Path, reports) -> str:
             if f.is_file():
                 rel = f.relative_to(path).as_posix()
                 items.append(f'<li><a href="{url_enc(rel)}" target="_blank">{html.escape(rev_labels.get(f.name, f.name))}</a></li>')
+    syn_dir = path / "Synthetic data"
+    if syn_dir.exists():
+        syn_labels = {
+            "SYNTHETIC_DATA_GENERATION.html": "Synthetic dataset — generation & verification",
+            "synthetic_data.csv": "Synthetic dataset (CSV)",
+            "synthetic_data_spss.sps": "Synthetic data — SPSS syntax",
+            "generate_synthetic.py": "Synthetic data — generator (Python)",
+            "verify_synthetic.py": "Synthetic data — verification script",
+            "synthetic_targets.py": "Synthetic data — target statistics",
+        }
+        for f in sorted(syn_dir.iterdir()):
+            if f.is_file():
+                rel = f.relative_to(path).as_posix()
+                items.append(f'<li><a href="{url_enc(rel)}" target="_blank">{html.escape(syn_labels.get(f.name, f.name))}</a></li>')
     return '<ul class="doc-list">' + "".join(items) + "</ul>"
 
 

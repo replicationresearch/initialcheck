@@ -251,6 +251,20 @@ def main():
         for f in sorted(rev_dir.iterdir()):
             if f.is_file():
                 docs.append(link(f, out_dir, rev_labels.get(f.name, f.name)))
+    # synthetic dataset (reproducibility check), if present
+    syn_dir = out_dir / "Synthetic data"
+    if syn_dir.exists():
+        syn_labels = {
+            "SYNTHETIC_DATA_GENERATION.html": "Synthetic dataset — generation & verification",
+            "synthetic_data.csv": "Synthetic dataset (CSV)",
+            "synthetic_data_spss.sps": "Synthetic data — SPSS syntax",
+            "generate_synthetic.py": "Synthetic data — generator (Python)",
+            "verify_synthetic.py": "Synthetic data — verification script",
+            "synthetic_targets.py": "Synthetic data — target statistics",
+        }
+        for f in sorted(syn_dir.iterdir()):
+            if f.is_file():
+                docs.append(link(f, out_dir, syn_labels.get(f.name, f.name)))
 
     # desk-stage signal
     signal = ""
