@@ -119,7 +119,7 @@ On push, `.github/workflows/pages.yml` runs `_tools/build_site.py`, which scans
 `results/` and regenerates the site. The result becomes browseable at:
 
 ```
-https://replicationresearch.org/initialcheck/<submission-id>/
+https://www.replicationresearch.org/initialcheck/<submission-id>/
 ```
 
 ---

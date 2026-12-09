@@ -474,9 +474,9 @@ Action `.github/workflows/pages.yml` runs `_tools\build_site.py`, which scans
 `results\` and rebuilds the site.
 
 - Site index (lists every checked submission):
-  `https://replicationresearch.org/initialcheck/`
+  `https://www.replicationresearch.org/initialcheck/`
 - A single submission:
-  `https://replicationresearch.org/initialcheck/<submission-id>/`
+  `https://www.replicationresearch.org/initialcheck/<submission-id>/`
 
 The site is built with relative links, so it works under any base path.
 `build_site.py` accepts `--base` to set the base path in the generated index
