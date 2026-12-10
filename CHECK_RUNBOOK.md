@@ -47,9 +47,10 @@ For each submission we produce:
 | metacheck source | `config.json` → `metacheck_dir` | The pipeline is imported from here. |
 | ReproAI standards | `REPRO_STANDARDS.md` (this repo) | Rules for the reproducibility check. |
 | ReproAI tool | `config.json` → `reproai_dir` | The external ReproAI package (run the check there). |
-| Reusable scripts | `_tools\` | `run_checks.py`, `check_links.py`, `fill_form.py`, `build_outcomes.py`, `annotate_manuscript.py`. |
-| Internet | required | GROBID (free server), OSF API, Zenodo, DOI resolution, Europe PMC / OpenAlex (for plagiarism). |
+| Reusable scripts | `_tools\` | `run_checks.py`, `run_regcheck.py`, `check_links.py`, `fill_form.py`, `build_outcomes.py`, `annotate_manuscript.py`. |
+| Internet | required | GROBID (free server), OSF API, Zenodo, DOI resolution, Europe PMC / OpenAlex (for plagiarism), RegCheck.app. |
 | **Optional** (plagiarism) | — | An **API email** for the OpenAlex "polite pool" and a **folder of local PDFs/DOCX**. **Anyone can run without these** — the plagiarism check then runs online-only (open full texts). The agent should ask the host for them if a local comparison is wanted. |
+| **Optional** (RegCheck.app) | `config.json` → `regcheck_api_key` | A **RegCheck.app API key** (`rc_live_...` from your profile on <https://regcheck.app>; can also be set via `REGCHECK_API_KEY`). Used by `run_checks.py` / `run_regcheck.py` to automatically submit preregistered manuscripts to RegCheck.app. Without a key, the step skips gracefully. |
 
 ---
 
@@ -59,7 +60,8 @@ For each submission we produce:
 initialcheck\
   _tools\                          # reusable scripts + config helper
     _config.py                     # reads config.json (no hardcoded paths)
-    run_checks.py                  # metacheck (local/server) + ChetaMeck + plagiarism driver
+    run_checks.py                  # metacheck (local/server) + ChetaMeck + plagiarism + regcheck driver
+    run_regcheck.py                # automatic prereg detection + RegCheck.app API v1 client
     check_links.py                 # URL + prereg verifier
     fill_form.py                   # config-driven docx filler
     build_outcomes.py              # OUTCOMES.html generator
@@ -112,9 +114,9 @@ Run with the metacheck venv (the driver auto-detects a working GROBID server):
 ```
 `<venv-python>` is the `python` path from `config.json`.
 
-- Default engines: `metacheck,chetameck,plagiarism`. Reports:
+- Default engines: `metacheck,chetameck,plagiarism,regcheck`. Reports:
   `metacheck_run\metacheck_report_*.html`, `chetameck_report_*.html`,
-  `plagiarism_report_*.html`.
+  `plagiarism_report_*.html`, `metacheck_run\regcheck_report.html`.
 - **Use the hosted metacheck server instead of the local R package:**
   add `--metacheck-server https://metacheckserve.metacheck.src.surf-hosted.nl`.
   This posts the PDF to the server's `/api/report` and saves
@@ -157,9 +159,27 @@ Run with the metacheck venv (the driver auto-detects a working GROBID server):
   words, month names, implausible years) and keeps the rest conservatively, so a
   real orphan may occasionally be shown (or a rare false positive may slip
   through). Review the filtered report before relying on it.
-- If a module like `RegCheck` (prereg comparison) fails because a local server is
-  not running, that is **expected** — it is optional; the `prereg_check` module
-  still verifies the OSF link.
+- **Automatic RegCheck.app preregistration comparison (`regcheck` engine / `_tools\run_regcheck.py`):**
+  When `regcheck` is included in `--engines` (the default, even when using
+  `--metacheck-server`) and `regcheck_api_key` is set in `config.json` (or
+  `REGCHECK_API_KEY` in the environment), `run_checks.py` automatically detects
+  preregistrations in the manuscript (public OSF registrations, attached
+  protocol/report files on thin OSF registrations, AsPredicted PDFs, or clinical
+  trial IDs), submits the top-ranked candidate to `https://regcheck.app/api/v1/compare`,
+  polls until finished, and writes `metacheck_run\regcheck_report.html` +
+  `metacheck_run\regcheck_result.json`.
+  - Use `--no-regcheck` to skip it on a run; if no API key is configured, it logs
+    a note and skips cleanly.
+  - To run RegCheck.app standalone or specify a preregistration explicitly:
+    ```
+    <venv-python> _tools\run_regcheck.py "<path-to-manuscript.pdf>" "results\<submission-id>\metacheck_run" ^
+        [--prereg "https://osf.io/<guid>/"] [--dimension-set psychology] [--visibility private]
+    ```
+  - Note: when running local R `metacheck` (`--engines metacheck` without
+    `--metacheck-server`), R `metacheck`'s own internal `reg_check` module still
+    defaults to `http://localhost:8000` (local Ollama) and will show a failure if no
+    local RegCheck server is running — that is expected and superseded by
+    `_tools\run_regcheck.py` submitting to `RegCheck.app`.
 
 **Reading the reports:** open the `.html` in a browser. Ignore GROBID parsing
 artifacts (mangled author names like `Ndez (2022)`, truncated URLs, wrong
@@ -253,6 +273,12 @@ consistent, so the initial check must explicitly look for them (all defined in
 For a preregistered study, compare the **OSF registration** (or the submitted
 preregistration document) with the **reported study** and the **shipped analysis
 script**. This is the "is it faithful to the prereg" check.
+
+If Step 1 produced `metacheck_run\regcheck_report.html` (from **RegCheck.app**,
+developed by Jamie Cummins et al.), review that dimension-by-dimension LLM
+comparison as your automated starting point — then verify every flagged
+deviation and unclear dimension directly against the preregistration and the
+shipped analysis script.
 
 1. Confirm it is a **pre-data-collection** registration and note the date
    (from `check_links.py --osf <node>`); compare with the data-file timestamps.
@@ -368,6 +394,8 @@ the plagiarism report but combines all checks into one document.
 | ChetaMeck report | `results\<submission-id>\metacheck_run\chetameck_report_*.html` |
 | Reference consistency (official metacheck) | `results\<submission-id>\metacheck_run\metacheck_ref_consistency.html` |
 | Plagiarism / text-overlap report | `results\<submission-id>\metacheck_run\plagiarism_report_*.html` |
+| RegCheck.app preregistration comparison | `results\<submission-id>\metacheck_run\regcheck_report.html` |
+| RegCheck.app machine-readable output (JSON) | `results\<submission-id>\metacheck_run\regcheck_result.json` |
 | metacheck per-module summary (JSON) | `results\<submission-id>\metacheck_run\_pipeline_result.json` |
 | ReproAI reproducibility report | `results\<submission-id>\ReproAI check\REPROAI_REPORT.html` |
 | ReproAI findings (machine-readable) | `results\<submission-id>\ReproAI check\risk_register.json` |

@@ -215,10 +215,15 @@ def find_reports(path: Path):
             reports.append((rel, label))
     for sub in sorted(path.glob("metacheck_run/*.html")):
         name = sub.name
-        if name.startswith("chetameck_report_") or name.startswith("plagiarism_report_") or name.startswith("metacheck_"):
+        if name.startswith(("chetameck_report_", "plagiarism_report_", "metacheck_", "regcheck_report")):
             if sub.name in ("metacheck_server_report.html", "metacheck_local_report.html"):
                 continue
-            label = name.split("_")[0].capitalize() + " report"
+            if name == "metacheck_ref_consistency.html":
+                label = "Reference consistency (metacheck)"
+            elif name.startswith("regcheck_report"):
+                label = "RegCheck preregistration report"
+            else:
+                label = name.split("_")[0].capitalize() + " report"
             reports.append((f"metacheck_run/{name}", label))
     for sub in sorted(path.glob("ReproAI*/REPROAI_REPORT*.html")):
         reports.append((f"{sub.parent.name}/{sub.name}", "ReproAI reproducibility report"))
@@ -258,6 +263,10 @@ def checks_summary_html(path: Path) -> str:
             label = "Metacheck (remote server)"
         elif fname.startswith("plagiarism_report_"):
             label = "Plagiarism / text overlap"
+        elif fname.startswith("regcheck_report"):
+            label = "RegCheck (preregistration comparison)"
+        elif fname.startswith("metacheck_ref_consistency"):
+            label = "Reference consistency (metacheck)"
         elif fname.startswith("REPROAI_REPORT"):
             label = "ReproAI reproducibility"
         elif fname.startswith("AUSGABE"):

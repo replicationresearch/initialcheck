@@ -40,6 +40,7 @@ CHECK_PATTERNS = [
     (r"^metacheck_ref_consistency\.html$", "Reference consistency (metacheck)", "report"),
     (r"^chetameck_report_.*\.html$", "ChetaMeck", "report"),
     (r"^plagiarism_report_.*\.html$", "Plagiarism / text overlap", "report"),
+    (r"^regcheck_report\.html$", "RegCheck (preregistration comparison)", "report"),
     (r"^AUSGABE\.htm$", "SPSS output (author)", "report"),
 ]
 REPRO = r"^REPROAI_REPORT\.html$"
@@ -203,11 +204,11 @@ def main():
     out_dir = Path(args.out)
     summ = load_summaries(out_dir, args.summaries)
     checks = find_report(out_dir).get("checks", [])
-    # sort: metacheck server, metacheck local, chetameck, plagiarism, reproai
+    # sort: metacheck server, metacheck local, chetameck, plagiarism, regcheck, reproai
     order = ["metacheck_server_report", "metacheck_report", "metacheck_ref_consistency",
-             "chetameck_report", "plagiarism_report", "REPROAI_REPORT"]
+             "chetameck_report", "plagiarism_report", "regcheck_report", "REPROAI_REPORT"]
     checks.sort(key=lambda c: next((i for i, k in enumerate(order)
-                                    if c[0].startswith(k)), 99))
+                                    if Path(c[0]).name.startswith(k)), 99))
 
     a_tpl, b_tpl = email_templates(out_dir)
     secs = outcomes_sections(out_dir)
@@ -216,6 +217,14 @@ def main():
     rows = []
     for rel, label in checks:
         summary = summ.get(Path(rel).name, "").strip()
+        if not summary and Path(rel).name == "regcheck_report.html":
+            rc_json = (out_dir / rel).parent / "regcheck_result.json"
+            if rc_json.exists():
+                try:
+                    rc_data = json.loads(rc_json.read_text(encoding="utf-8"))
+                    summary = str(rc_data.get("summary_text") or "").strip()
+                except Exception:
+                    pass
         if not summary:
             summary = "See the report for details."
         rows.append(

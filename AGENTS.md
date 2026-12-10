@@ -23,7 +23,9 @@ Read `CHECK_RUNBOOK.md` for the full SOP. This file is the short version.
    cp config.example.json config.json
    ```
    `config.json` is git-ignored. It holds `metacheck_dir`, `python`, `rscript`,
-   `reproai_dir`, `metacheck_server`, `reproai_standards`. Only `metacheck_dir`
+   `reproai_dir`, `metacheck_server`, `reproai_standards`, plus optional
+   `regcheck_url`, `regcheck_api_key` (never commit keys),
+   `regcheck_dimension_set`, and `regcheck_visibility`. Only `metacheck_dir`
    is strictly needed by the scripts; the rest are for the runbook commands.
 3. Check you can import the metacheck pipeline:
    ```bash
@@ -35,6 +37,7 @@ Read `CHECK_RUNBOOK.md` for the full SOP. This file is the short version.
 Dependencies (all external, documented in `CHECK_RUNBOOK.md` §1):
 - **metacheck** (R package) + **ChetaMeck** (Python) — via the metacheck venv.
 - **GROBID** (a free server, auto-detected) — for PDF parsing.
+- **RegCheck.app** ([Jamie Cummins et al.](https://github.com/JamieCummins/regcheck)) — optional API key in `config.json` (`regcheck_api_key`) for automatic preregistration comparison (`_tools/run_regcheck.py`).
 - **ReproAI** reproducibility check + `REPRO_STANDARDS.md` (this repo).
 
 ---
@@ -71,7 +74,8 @@ given the manuscript + data/code at an external path or URL.
 3. **Run the checks** following `CHECK_RUNBOOK.md` Steps 1–4, writing all reports
    into `results/<submission-id>/`:
    - `metacheck_run/` (metacheck + ChetaMeck + plagiarism HTML/JSON/XML;
-     `metacheck_ref_consistency.html` is the reference-consistency report)
+     `metacheck_ref_consistency.html` is the reference-consistency report;
+     `regcheck_report.html` + `regcheck_result.json` when `RegCheck.app` ran)
    - `ReproAI check/` (REPROAI_REPORT.html + JSON artifacts)
    - **Before using the authors' data/code** (Step 2b) verify the **license and
      any data-use terms** — especially anything that forbids automated/AI
@@ -99,7 +103,7 @@ given the manuscript + data/code at an external path or URL.
 | `summaries.json` | One-line result per check report |
 | `Initial Checks _ R2 (FILLED).docx` | The filled editorial form |
 | `ANNOTATED_manuscript.html` | Manuscript with findings highlighted |
-| `metacheck_run/` | metacheck + ChetaMeck + plagiarism reports (plus `metacheck_ref_consistency.html`) |
+| `metacheck_run/` | metacheck + ChetaMeck + plagiarism reports (plus `metacheck_ref_consistency.html` and `regcheck_report.html`) |
 | `ReproAI check/` | ReproAI report + JSON artifacts |
 
 ---

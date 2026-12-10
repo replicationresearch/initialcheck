@@ -17,9 +17,13 @@ annotated manuscript, and a single-page `OUTCOMES.html` summary.
   the ReproAI tool).
 - `AGENTS.md` — short instructions for a coding agent that runs the check.
 - `prompt.txt` — the original prompt an editor hands to the agent.
-- `_tools/` — the reusable scripts (run_checks, check_links, fill_form,
-  build_outcomes, annotate_manuscript, build_site) + the `findings_template.json`
-  and the `NOT_CHECKED.md` checklist.
+- `_tools/` — the reusable scripts (`run_checks`, `run_regcheck`, `check_links`,
+  `fill_form`, `build_outcomes`, `annotate_manuscript`, `build_site`) + the
+  `findings_template.json` and the `NOT_CHECKED.md` checklist.
+- Automated preregistration comparison uses [RegCheck.app](https://regcheck.app)
+  ([Jamie Cummins et al.](https://github.com/JamieCummins/regcheck)) via
+  `_tools/run_regcheck.py` when `regcheck_api_key` is set in `config.json` (or
+  `REGCHECK_API_KEY`).
 - `Initial Checks _ R2 (blank template).docx` — the blank editorial form.
 - `results/<submission-id>/` — one folder per checked submission, browsable.
 - `config.example.json` — machine-specific paths (copy to `config.json`).
