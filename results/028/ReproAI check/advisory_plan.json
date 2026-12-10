@@ -1,0 +1,54 @@
+{
+  "package": "R2 Samek Social Media (028 / OJS 11860)",
+  "audit_date": "2026-12-10",
+  "remediation": [
+    {
+      "id": "ADV-001",
+      "priority": "P2",
+      "action": "Clarify in the dataset README/codebook and SPSS syntax header that the 11 DERS items are already reverse-coded in Open access data.csv, or remove/convert in-place RECODE to RECODE ... INTO on raw unrecoded items.",
+      "effort": "low"
+    },
+    {
+      "id": "ADV-002",
+      "priority": "P2",
+      "action": "Export analytic syntax as a plain-text .sps file that imports Open access data.csv, inserts the missing PSQI Component 2 (rSleep_5a / latency / rLatency) block, removes the empty RELIABILITY /VARIABLES= error and incomplete correlation line, adds Table 1 descriptives/correlations, and removes the duplicated int_sx regression.",
+      "effort": "medium"
+    },
+    {
+      "id": "ADV-003",
+      "priority": "P2",
+      "action": "Correct the two transposed SMCSQ example items and Cronbach's alphas in Methods so 7-item familiar partners cites an in-group item and alpha = .84, while 6-item online-only cites a stranger item and alpha = .91.",
+      "effort": "low"
+    },
+    {
+      "id": "ADV-004",
+      "priority": "P2",
+      "action": "Address or explicitly document partial-missingness cases in SPSS SUM() composites (notably ID=72761 on DERS and burnout, IDs 74779/75220 on burnout, ID=71920 on PHQ-8) and align the NegAffect prose missingness rule ('more than 2 items missing') with count_negaffect >= 3.",
+      "effort": "low"
+    },
+    {
+      "id": "ADV-005",
+      "priority": "P2",
+      "action": "Fix 'PSQ >= 5' to 'PSQI > 5' and report 68/135 (50.4% of valid respondents; or justify >= 5 if intended), and add a short note on >100% sleep efficiency values and unmapped Sleep_1/Sleep_3 codes.",
+      "effort": "low"
+    },
+    {
+      "id": "ADV-006",
+      "priority": "P3",
+      "action": "Remove 'for females compared to males' from the Analysis Plan, fix the second table label from 'Table 1.' to 'Table 2.', report p = .054 for r = -0.16, and verify the third-year enrollment denominator.",
+      "effort": "low"
+    },
+    {
+      "id": "ADV-007",
+      "priority": "P3",
+      "action": "Add the full reference entry for Terlizzi & Zablotsky (2024), change 'Orben et al., 2020' to 'Orben, 2020', and align Mind Garden citations.",
+      "effort": "low"
+    },
+    {
+      "id": "ADV-008",
+      "priority": "P3",
+      "action": "Deposit Open access data.csv, cleaned .sps syntax, and a variable codebook in a persistent DOI-assigning repository (OSF or Zenodo) linked from the manuscript, and unmask the manuscript for R2's open peer review by merging the cover page details and replacing both '(masked for anonymous review)' placeholders in Participants.",
+      "effort": "low"
+    }
+  ]
+}

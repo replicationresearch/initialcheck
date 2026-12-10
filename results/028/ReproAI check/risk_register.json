@@ -1,0 +1,73 @@
+{
+  "package": "R2 Samek Social Media (028 / OJS 11860)",
+  "audit_date": "2026-12-10",
+  "audit_summary": "Dual-language R 4.6.1 and Python 3.12 verification against the author-provided Open access data.csv (N = 141, 211 columns). All Table 1 descriptives (n, M, SD, Min, Max), all 28 pairwise correlations, all 17 scale/subscale Cronbach's alphas, clinical threshold counts (GAD-7, PHQ-8), and all 5 OLS regressions (Tables 2-6) reproduce to printed precision (0 R vs Python discrepancies). Zero P0/P1 fatal flaws; 5 P2 and 3 P3 reproducibility, data-pipeline, coding-documentation, and open-science/open-peer-review findings.",
+  "counts": {"P0": 0, "P1": 0, "P2": 5, "P3": 3},
+  "overall_verdict": "Substantively Reproducible (with minor reproducibility, coding, and reporting revisions needed)",
+  "items": [
+    {
+      "id": "ADV-001",
+      "severity": "P2",
+      "title": "DERS reverse-coded items are already reversed in Open access data.csv, so running the shipped SPSS RECODE double-reverses them",
+      "location": "Open access data.csv vs. SPSS code supplemental materials.docx (DERS syntax block)",
+      "detail": "The 11 reverse-keyed DERS items (DERS_1, 2, 6, 7, 8, 10, 17, 20, 22, 24, 34) in Open access data.csv are exported already reverse-coded: recomputing subscale means directly without recoding matches shipped subscale columns within CSV 2-decimal rounding (max |diff| = 0.005). Running the shipped in-place RECODE (1=5)(2=4)(4=2)(5=1) against the CSV double-reverses those items, causing up to a 4.00-point per-person discrepancy on Awareness (shifting M from 2.61 to 3.39) and distorting Table 4.",
+      "recommendation": "Clarify in the dataset README/codebook and syntax header whether variables are pre-reversed, or export unrecoded raw items (or use RECODE ... INTO new_var rather than mutating source columns in place)."
+    },
+    {
+      "id": "ADV-002",
+      "severity": "P2",
+      "title": "Shipped SPSS syntax in .docx omits PSQI Component 2 derivation and contains syntax errors / non-runnable packaging",
+      "location": "SPSS code supplemental materials.docx",
+      "detail": "The analytic code is packaged inside a Word .docx file rather than plain-text .sps, has no CSV import or Table 1 correlation/descriptive commands, omits the PSQI Component 2 (Sleep Latency) derivation block (rSleep_5a = Sleep_5a_j_1_1 - 1; latency = minutes_sleep + rSleep_5a; rLatency recode) even though Component 2 is later summed into PSQI_sum, leaves an empty incomplete 'RELIABILITY /VARIABLES=' statement immediately before the 16-item burnout alpha and a period-less 'correlations var=acad_eff_sum' line, and duplicates the final int_sx regression block.",
+      "recommendation": "Provide a clean, tested plain-text .sps script (and/or R script) starting from Open access data.csv that runs end-to-end without syntax errors and includes the missing PSQI Component 2 block and Table 1 commands."
+    },
+    {
+      "id": "ADV-003",
+      "severity": "P2",
+      "title": "Measures prose transposes SMCSQ example items and Cronbach's alphas between familiar-partner and online-only subscales",
+      "location": "Manuscript Methods — Measures (SMCSQ paragraphs)",
+      "detail": "In Methods, the 7-item active communication with familiar partners scale (actual variables smcsq_16-smcsq_22, M = 2.82) is illustrated with an online-only item ('people I don't really know') and assigned alpha = 0.91, whereas the 6-item active communication with online-only partners scale (actual variables smcsq_10-smcsq_15, M = 1.64) is illustrated with a familiar-partner item ('people that I already knew') and assigned alpha = 0.84. Recomputing listwise Cronbach's alphas from the data gives active_sm_fam = 0.8422 (alpha = .84, n = 139) and active_sm_online = 0.9051 (alpha = .91, n = 135). Variables, models, and Results tables are NOT swapped.",
+      "recommendation": "Un-swap both the example items and the Cronbach's alphas in the SMCSQ Measures paragraphs so 7-item familiar partners reports alpha = .84 and 6-item online-only reports alpha = .91."
+    },
+    {
+      "id": "ADV-004",
+      "severity": "P2",
+      "title": "Undocumented SPSS SUM() partial-missingness artifacts on DERS, MBI Burnout, and PHQ-8 (plus NegAffect missingness rule discrepancy)",
+      "location": "SPSS syntax & Open access data.csv (IDs 72761, 74779, 75220, 71920) vs. Manuscript Table 1 & Results",
+      "detail": "Because SPSS SUM(a,b,...) sums across non-missing arguments unless prorated or restricted by valid-count thresholds, ID=72761 receives DERS_full_scale_sum = 5.33 (the printed Table 1 minimum) from only 2 of 6 subscales and burnout_total_sum = 16.0 (the printed Table 1 minimum) with all 6 academic-efficacy items missing; IDs 74779 and 75220 miss complete burnout subscales; ID=71920 misses PHQ_4. In addition, the NegAffect prose says 'If more than 3 items were missing' whereas the SPSS code keeps cases with count_negaffect >= 3 (i.e., >2 missing; 0 cases affected here). Complete-case sensitivity models excluding partial-SUM cases preserve all substantive findings (Table 4 online-only beta = 0.314, p < .001; Table 6 online-only beta = 0.324, p < .001).",
+      "recommendation": "Prorate or require minimum item/subscale completeness before computing DERS_full_scale_sum, burnout_total_sum, and PHQ_sum (or explicitly document the rule), and align the NegAffect prose with count_negaffect >= 3 ('more than 2 items missing')."
+    },
+    {
+      "id": "ADV-005",
+      "severity": "P2",
+      "title": "PSQI clinical cutoff mismatch ('66.0% (PSQ >= 5)' vs PSQI > 5 = 50.4%) and minor PSQI coding anomalies",
+      "location": "Manuscript Results (clinical cutoffs) & Open access data.csv (PSQI variables)",
+      "detail": "Results state 'The majority of the sample (66.0%) met the cut-off for poor sleep quality (PSQ >= 5)', matching PSQI_sum >= 5 divided by total N = 141 (93/141 = 65.96%; 68.9% of valid n = 135) alongside typo 'PSQ'. Both Buysse et al. (1989) and the authors' own SPSS variable PSQI_cut (PSQI_sum gt 5) define poor sleep as PSQI > 5, which yields 68/135 = 50.4% (48.2% of 141). Additionally, 10 participants have habitual sleep efficiency > 100% (111%-133%), the SPSS efficiency recode leaves unmentioned decimal gaps (64-65, 74.9-75, 84.9-85; 0 cases fall in gaps), and IDs 73255 and 74302 have unmapped Sleep_1 (26, 28) / Sleep_3 (11) codes left missing.",
+      "recommendation": "Correct 'PSQ >= 5' to 'PSQI > 5' (reporting 68/135 = 50.4% of valid respondents, or explain if >= 5 was intentional) and briefly note sleep-efficiency > 100% and out-of-range time codes."
+    },
+    {
+      "id": "ADV-006",
+      "severity": "P3",
+      "title": "Analysis Plan mentions unperformed sex-moderation comparison, Table 2 is mislabelled 'Table 1.', and minor rounding/denominator notes",
+      "location": "Manuscript Analysis Plan, Table 2 heading, Results text",
+      "detail": "Analysis Plan says correlations were evaluated 'for females compared to males', which was never performed and is explicitly contradicted in Discussion ('our small sample was not powered to test this adequately'). The second table heading is mislabelled 'Table 1.' instead of 'Table 2.'. Passive vs. active-familiar SMU r = -.164 (exact p = .0535, rounding to .054) is written in prose as 'p = .05'. Third-year student percentage (86.4%) uses 121/140 despite valid howlongcollege n = 134 (121/134 = 90.3% of enrolled, 121/141 = 85.8% of total).",
+      "recommendation": "Delete 'for females compared to males' from the Analysis Plan, renumber the second table to 'Table 2.', report p = .054 for r = -0.16, and clarify the denominator for third-year enrollment."
+    },
+    {
+      "id": "ADV-007",
+      "severity": "P3",
+      "title": "Missing Reference entry for Terlizzi & Zablotsky (2024) and minor in-text citation discrepancies",
+      "location": "Manuscript Introduction & References",
+      "detail": "Terlizzi & Zablotsky (2024) is cited in the Introduction but absent from the 35-entry Reference list. Orben (2020) is single-authored in References but cited as 'Orben et al., 2020' in text. Minor mismatch between 'Mind Garden Inc. (2022)' in text and 'Mind Garden (2022)' in References, and an internal 'Buysse et al. 1988' comment in the SPSS file.",
+      "recommendation": "Add the full reference entry (with persistent URL/DOI) for Terlizzi & Zablotsky (2024) and correct 'Orben et al., 2020' to 'Orben, 2020'."
+    },
+    {
+      "id": "ADV-008",
+      "severity": "P3",
+      "title": "Persistent repository deposit & codebook needed, plus manuscript unmasking for R2 open peer review",
+      "location": "Cover page, Manuscript Disclosures/Participants, and OSF/Zenodo availability",
+      "detail": "Although data and syntax were uploaded to OJS for evaluation, only the preprint PDF/DOCX is posted at SocArXiv (10.31235/osf.io/mzb8v_v1) with no persistent public repository (OSF/Zenodo) or codebook decoding numeric demographic codes (e.g., gender 0/1/2, college 1/2/3). In addition, the main manuscript still retains a separate masked cover page and two '(masked for anonymous review)' placeholders in Participants despite Replication Research conducting open peer review.",
+      "recommendation": "Deposit the de-identified CSV, cleaned .sps/.R script, and variable codebook in a persistent DOI-assigning repository (OSF or Zenodo), and unmask the manuscript for R2's open peer review by merging author details, affiliations, COI, and funding from the cover page and replacing the two '(masked for anonymous review)' placeholders in Participants."
+    }
+  ]
+}

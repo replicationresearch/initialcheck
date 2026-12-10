@@ -1,0 +1,41 @@
+{
+  "package": "R2 Samek Social Media (028 / OJS 11860)",
+  "audit_date": "2026-12-10",
+  "input": {
+    "manuscript": "Manuscript_to submit Dec 9 2026.docx",
+    "cover_page": "Cover+page+with+identifying+info.docx",
+    "cover_letter": "Cover letter Dec 7 2026 final.docx",
+    "open_access_data": "Open access data.csv (141 rows x 211 numeric columns)",
+    "analytic_syntax": "SPSS code supplemental materials.docx (1,091 paragraphs)",
+    "preprint": "https://doi.org/10.31235/osf.io/mzb8v_v1 (SocArXiv, CC BY 4.0; preprint only, no public data/code node yet)"
+  },
+  "analysis": {
+    "mode": "independent dual-language reimplementation (R 4.6.1 + Python 3.12)",
+    "languages": ["R 4.6.1 (base stats::lm, cor.test)", "Python 3.12 (pandas, numpy, scipy.stats)"],
+    "data_source": "Direct read of Open access data.csv with whitespace (' ') parsed as missing",
+    "models_reproduced": [
+      "Table 1 descriptives (n, M, SD, Min, Max) across all 8 focal variables",
+      "Table 1 correlation matrix (all 28 pairwise Pearson r and p-values)",
+      "All 17 reported Cronbach's alphas (plus DERS 6-subscale composite alpha)",
+      "Table 2 (mislabeled Table 1.) OLS regression: int_sx ~ passive_sm + active_sm_fam + active_sm_online (n = 139)",
+      "Table 3 OLS regression: negaffect_sum ~ passive_sm + active_sm_fam + active_sm_online (n = 138)",
+      "Table 4 OLS regression: DERS_full_scale_sum ~ passive_sm + active_sm_fam + active_sm_online (n = 136)",
+      "Table 5 OLS regression: PSQI_sum ~ passive_sm + active_sm_fam + active_sm_online (n = 134)",
+      "Table 6 OLS regression: burnout_total_sum ~ passive_sm + active_sm_fam + active_sm_online (n = 124)",
+      "Complete-case sensitivity regressions excluding SPSS SUM() partial-missingness artifacts (IDs 72761, 74779, 75220, 71920)"
+    ],
+    "failure_modes_checked": [
+      "Raw->clean label/mapping swap: detected transposed SMCSQ example items/alphas in prose [P40-P41], while CSV variables/models are unswapped",
+      "Runs-and-reproduces-but-semantically-wrong model spec: OLS predictor ordering verified; double-reversal hazard flagged on pre-reversed DERS CSV items; complete-case SUM() sensitivity verified",
+      "Stale artifacts: PSQI Component 2 block omitted from .docx SPSS syntax; Table 1 misnumbering on Table 2; unperformed sex-moderation clause retained in Analysis Plan",
+      "No bare cannot verify: all 141 rows, 17 alphas, 28 correlations, and 5 OLS models fully recomputed from item-level CSV columns in both R and Python"
+    ]
+  },
+  "verification": {
+    "r_vs_python_agreement": "0 discrepancies across all demographics, 17 alphas, DERS checks, 28 correlations, 5 regressions, and sensitivity checks (tolerance 1e-4)",
+    "table1": "Exact match to all printed M, SD, Min, Max, n, and correlation cells",
+    "regressions": "Exact match to all printed B, SE, 95% CI, t, beta, p, and R-squared across Tables 2-6",
+    "findings": "0 P0 / 0 P1 / 5 P2 / 3 P3"
+  },
+  "findings_count": {"P0": 0, "P1": 0, "P2": 5, "P3": 3}
+}

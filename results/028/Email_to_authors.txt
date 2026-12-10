@@ -1,0 +1,69 @@
+EMAIL TEMPLATES FOR SUBMISSION 028 (OJS 11860 — Jones & Samek)
+Use Option A when returning the submission to the authors for minor pre-review revisions, or Option B when assigning to an Associate Editor.
+
+===========================================================================
+OPTION A — SEND BACK TO AUTHOR (changes before peer review)
+===========================================================================
+
+Subject: Your submission to Replication Research (MS 11860): minor revisions before open peer review
+
+Dear Dr. Samek,
+
+Thank you for submitting "A Replication Study of Social Media Use and Internalizing Risk in the Post COVID-19 Era: Exploring Risk Factors Upstream in Emerging Adulthood" to Replication Research. Your close replication of Schwartz et al. (2024) fits the journal's scope well, and independent verification in R and Python confirms that all descriptive statistics, Cronbach's alphas, correlations, and Tables 2-6 regression models reproduce cleanly from your shared dataset (`Open access data.csv`).
+
+Before sending the manuscript out for review, please address the following points:
+
+1. Unmask the manuscript for open peer review (required): Replication Research conducts open peer review rather than anonymous review. Please merge the author names, Auburn University affiliations, conflict-of-interest statement, and funding statement from `Cover+page+with+identifying+info.docx` directly into the main manuscript, and replace the two `(masked for anonymous review)` placeholders in the Participants section with the study location/institution and the full approving Institutional Review Board (IRB) name (also explicitly stating whether the study received IRB approval or exemption and confirming informed consent).
+2. Add a CRediT author contribution statement and complete the transparency statement: Please include a CRediT author contributions section in the unmasked manuscript, confirm sample-size determination / any exclusions, manipulations, and all measures in the Disclosures (21-word transparency statement), and include your preprint DOI (`10.31235/osf.io/mzb8v_v1`).
+3. Deposit data, cleaned code, and a codebook in a persistent public repository: Your SocArXiv preprint (`https://doi.org/10.31235/osf.io/mzb8v_v1`) currently hosts only the manuscript DOCX, while the CSV and SPSS file are attached only in OJS. Please deposit `Open access data.csv`, a tested plain-text `.sps` (or `.R`) script, and a variable codebook (decoding numeric codes such as `gender` 0/1/2 and `college` 1/2/3) in a persistent DOI-assigning repository (e.g., OSF or Zenodo) and add that DOI to your manuscript Disclosures.
+4. Resolve the DERS pre-reversed CSV vs. in-place SPSS `RECODE` hazard and fix the SPSS script: In `Open access data.csv`, the 11 reverse-keyed DERS items (`DERS_1, 2, 6, 7, 8, 10, 17, 20, 22, 24, 34`) are already reverse-coded (`max diff = 0.005` without recoding), so running the shipped in-place `RECODE` double-reverses them (shifting the Awareness mean from `2.61` to `3.39`). In addition, `SPSS code supplemental materials.docx` omits the PSQI Component 2 derivation block (`rSleep_5a`, `latency`, `rLatency`), contains an empty incomplete `RELIABILITY /VARIABLES=` command and a period-less `correlations var=acad_eff_sum` line, omits CSV import and Table 1 commands, and duplicates the final `int_sx` regression. Please share a runnable plain-text `.sps` script starting cleanly from `Open access data.csv` without double-reversing DERS.
+5. Un-swap the SMCSQ example items and Cronbach's alphas in Methods: In the Measures prose, the 7-item active communication with familiar partners scale (`active_sm_fam`, `smcsq_16-22`) is illustrated with an online-only example (`"...people I don't really know"`) and given alpha = 0.91, while the 6-item active communication with online-only partners scale (`active_sm_online`, `smcsq_10-15`) is illustrated with a familiar-partner example (`"...people that I already knew"`) and given alpha = 0.84. Independent recomputation confirms actual `active_sm_fam` alpha = 0.842 (`0.84`) and actual `active_sm_online` alpha = 0.905 (`0.91`); your CSV variables and Results tables are not swapped. Please swap the prose example items and alphas back.
+6. Address or document partial-missingness in SPSS `SUM()` composites and NegAffect wording: Unprorated SPSS `SUM()` produces partial-data sums for `ID = 72761` (`DERS_full_scale_sum = 5.33` from 2/6 subscales; `burnout_total_sum = 16.0` with all 6 efficacy items missing), `IDs = 74779, 75220` (burnout), and `ID = 71920` (missing `PHQ_4`). Re-running Tables 2, 4, and 6 on complete cases leaves all conclusions intact (Table 4 online beta = .314, p < .001; Table 6 online beta = .324, p < .001), so please either enforce minimum completeness/proration thresholds or document these minimum scores explicitly in Table 1 / Methods. Also align `"If more than 3 items were missing"` for NegAffect with `count_negaffect >= 3` (`"more than 2 items missing"`).
+7. Correct the PSQI poor-sleep cutoff (`"66.0% (PSQ >= 5)"` vs. `PSQI > 5 = 50.4%`) and minor PSQI notes: Results report `66.0%` (`93/141`) using `PSQ >= 5` over all `N = 141`, whereas Buysse et al. (1989) and your own SPSS `PSQI_cut` variable (`PSQI_sum gt 5`) define poor sleep as `PSQI > 5`, yielding `68/135 = 50.4%` (`48.2%` of 141). Please fix `PSQ` to `PSQI` and report `50.4%` (`PSQI > 5`; or clarify if `>= 5` was intentional), and briefly note the 10 sleep-efficiency values > 100% (`111%-133%`) and 2 unmapped time codes (`IDs = 73255, 74302`).
+8. Fix Table 2 numbering, stale Analysis Plan text, and minor statistical/prose details: Rename the second regression table heading from `Table 1.` to `Table 2.`; remove `"for females compared to males"` from the Analysis Plan (as noted in Discussion, gender moderation was not tested); report `p = .054` (exact `0.0535`) for passive vs. familiar SMU (`r = -0.16`); clarify the third-year enrollment denominator (`121/140 = 86.4%` vs `121/134 = 90.3%` of enrolled students); and fix minor typos (`"less that 65%"` and the quotation/parenthesis placement around `α = .80`).
+9. Complete and verify the Reference list: Add a complete reference entry for `Terlizzi & Zablotsky (2024)` (cited in the Introduction but absent from References), and change `"Orben et al., 2020"` in text to `"Orben, 2020"` (single author).
+
+Please upload the unmasked, revised manuscript (along with a link to your public repository with the CSV, runnable `.sps`, and codebook) to OJS when ready so we can initiate open peer review promptly.
+
+Best regards,
+Editorial Office
+Replication Research
+
+===========================================================================
+OPTION B — ASSIGN TO AN ASSOCIATE EDITOR (findings + assessment so far)
+===========================================================================
+
+Subject: R2 initial check & assignment — MS 11860 (Jones & Samek)
+
+Dear Associate Editor,
+
+Below is the desk-stage initial check for Submission 028 (OJS 11860). Our recommendation is to return the manuscript for minor pre-review revisions first (Option A) and then proceed to open peer review.
+
+1. Manuscript and scope
+   - Title: "A Replication Study of Social Media Use and Internalizing Risk in the Post COVID-19 Era: Exploring Risk Factors Upstream in Emerging Adulthood" (Jones & Samek, Auburn University; OJS 11860; SocArXiv preprint https://doi.org/10.31235/osf.io/mzb8v_v1).
+   - Article type: Close replication and extension of Schwartz et al. (2024, Journal of Applied Developmental Psychology, 92, 101643) using Spring 2025 Wave 2 follow-up survey data (N = 141 emerging adults, 81.6% BIPOC, 53.9% female, 19.9% LGBTQ+).
+   - Desk-stage signal: WITHIN_SCOPE_MINOR_REVISION_BEFORE_REVIEW.
+
+2. Summary of what the manuscript does
+   - Tests whether active SMU with online-only partners vs. familiar partners and passive SMU relates to internalizing symptoms (GAD-7 + PHQ-8; Hypothesis 1 null: r = .057, p = .503; beta = .066, p = .450) and to upstream dimensional risk factors (trait negative affect, DERS emotion dysregulation, PSQI sleep problems, and MBI-SS academic burnout; Hypothesis 2 supported across all four regressions: active online-only beta = .227-.326, ps <= .010).
+   - Study was not preregistered (explicitly disclosed; RegCheck status: no_preregistration).
+
+3. Dual-language ReproAI computational audit (R 4.6.1 & Python 3.12)
+   - All Table 1 descriptives/28 correlations, all 17 scale/subscale Cronbach's alphas, clinical cutoffs (GAD-7, PHQ-8), and Tables 2-6 OLS regressions reproduce to printed precision against Open access data.csv (141 x 211) with 0 cross-language discrepancies.
+   - Five P2 and three P3 reproducibility/reporting issues identified:
+     (1) DERS items in the CSV are already reverse-coded, so running the shipped in-place SPSS RECODE double-reverses them (shifting Awareness M from 2.61 to 3.39).
+     (2) SPSS syntax in .docx omits PSQI Component 2 (rSleep_5a/latency/rLatency), has an empty RELIABILITY /VARIABLES= error and missing period on correlations var=acad_eff_sum, omits CSV/Table 1 code, and duplicates the final int_sx regression.
+     (3) Methods prose swaps example items and alphas between familiar partners (actual alpha = .84) and online-only partners (actual alpha = .91); CSV/regressions are not swapped.
+     (4) Undocumented SPSS SUM() partial missingness affects ID 72761 (DERS = 5.33, burnout = 16.0), IDs 74779/75220, and ID 71920, though complete-case sensitivity regressions keep all conclusions unchanged.
+     (5) PSQI prose reports 66.0% (PSQ >= 5; 93/141) rather than Buysse et al./PSQI_cut PSQI > 5 (68/135 = 50.4%); plus Analysis Plan 'for females compared to males' mismatch, Table 1 mislabel on Table 2, missing Terlizzi & Zablotsky (2024) reference, 'Orben et al., 2020' citation, no persistent data/code DOI, and masked manuscript vs. R2 open peer review.
+
+4. Compliance & automated checks
+   - Ethics/COI/Funding: COI (none) and funding are on Cover+page+with+identifying+info.docx; Participants retains two '(masked for anonymous review)' placeholders. Needs unmasking for open peer review plus CRediT and 21-word completion.
+   - Badges requested in cover letter: Open Data, Open Materials, Open Code (Preregistered and Code Works N/A; reporting guideline APA / JARS-Quant).
+   - Automated screens: MetaCheck server 0/17 imprecise p-values; 3 appropriately framed non-significant p-values; Plagiarism 1.5% across 10 sources (green, scale anchors/DERS stems); URLs 22 HTTP 200 OK, 14 HTTP 403/202 bot-blocks, 0 broken links; 0 retractions; 0 PubPeer reference flags.
+   - Author-suggested reviewers (from cover letter; omit private emails here): David Schwartz (first author of target study Schwartz et al., 2024) and Catherine M. Herba (co-author of cited Gingras et al., 2023). Note potential relationship with target study/cited work when selecting open reviewers.
+   - Checks NOT performed: Problematic Paper Screener, manual PubPeer author screening, live IBM SPSS execution (verified via dual R/Python reimplementation).
+
+Best regards,
+[Editorial office]
+Replication Research

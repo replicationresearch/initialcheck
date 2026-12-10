@@ -1,0 +1,142 @@
+{
+  "doi": "10.31235/osf.io/mzb8v_v1",
+  "summary": [
+    "This close replication and extension of Schwartz et al. (2024) examines whether passive social media use (SMU) and active SMU with familiar versus online-only partners relate to internalizing symptoms (Hypothesis 1) and upstream risk factors (trait negative affect, emotion dysregulation, sleep problems, and academic burnout; Hypothesis 2) in a post-pandemic cohort (N = 141, Spring 2025, 81.6% BIPOC).",
+    "Independent dual-language ReproAI verification (R 4.6.1 and Python 3.12) against Open access data.csv (141 x 211) reproduces all demographics, all 17 reported Cronbach's alphas, Table 1 descriptives/28 correlations, and Tables 2-6 OLS regressions to printed precision (0 cross-language discrepancies; Hypothesis 1 null r = .057, p = .503; Hypothesis 2 supported across all four upstream outcomes with active SMU online-only beta = .227-.326, ps <= .010, unchanged in complete-case sensitivity models).",
+    "Automated screening shows low text overlap (1.5% across 10 sources, green), 0 imprecise p-values on remote MetaCheck (0/17), 3 appropriately framed non-significant p-values, 0 retractions, and 22 HTTP 200 + 14 bot-blocked publisher URLs (0 broken).",
+    "Minor revisions are needed before open peer review: (1) unmask the manuscript for R2's open peer review (merge cover page details and replace both '(masked for anonymous review)' placeholders in Participants); (2) deposit data, a tested plain-text .sps script, and a demographic codebook in a persistent DOI-assigning repository (OSF/Zenodo); (3) resolve pre-reversed CSV DERS items vs. in-place SPSS RECODE, insert the omitted PSQI Component 2 derivation and fix two SPSS syntax errors; (4) un-swap transposed SMCSQ example items and alphas in Methods (actual fam alpha = .84, online alpha = .91); (5) document/fix SPSS SUM() partial-missingness cases (IDs 72761, 74779, 75220, 71920), align NegAffect missingness wording, and correct '66.0% (PSQ >= 5)' to PSQI > 5 (50.4%); (6) fix Table 2's 'Table 1.' label, remove the unperformed 'for females compared to males' phrase, add missing Terlizzi & Zablotsky (2024) reference / fix 'Orben et al., 2020', and add CRediT and explicit IRB approval/consent text.",
+    "Desk-stage signal: WITHIN_SCOPE_MINOR_REVISION_BEFORE_REVIEW."
+  ],
+  "outcomes": [
+    {
+      "title": "Automated Manuscript Screening (MetaCheck, ChetaMeck & RegCheck)",
+      "items": [
+        "Remote MetaCheck (v0.5.2.32, GROBID XML): Exact P-Values green (0/17 imprecise or impossible p-values); Non-Significant P Value Check flagged 3 values (p = .503, .729, .450), all phrased appropriately as non-significant; StatCheck & Effect Sizes N/A (regression tables + r/beta formatting rather than APA t/F tests); Ethics Approval green on text detection, though Participants masks the IRB name and omits explicit approval/exemption and consent details.",
+        "ChetaMeck (v0.6.3, filtered): Red on Funding/COI only because disclosures live in a separate Cover+page+with+identifying+info.docx rather than the masked manuscript (must be merged and unmasked for R2 open peer review). Reference consistency (8 post-filter orphans) identifies 1 genuinely missing bibliography entry (Terlizzi & Zablotsky, 2024) plus GROBID corporate-author split artifacts; Reference accuracy flags normal online-first vs. print-issue years (JCMC 2023/2024, SSCR 2015/2016) and single-author Orben (2020) cited as 'Orben et al., 2020'. Zero retractions, zero miscitations, zero PubPeer reference flags.",
+        "URL verification (check_links.py): 22/36 unique URLs/DOIs plus full Buysse et al. (1989) DOI (https://doi.org/10.1016/0165-1781(89)90047-4) returned HTTP 200 OK (including SocArXiv preprint mzb8v_v1/v2, CDC YRBS, Pew Research, Mind Garden, Schwartz et al., and Buysse et al.); 14 publisher landing pages returned HTTP 403/202 bot challenges on valid articles; 0 dead 404 URLs.",
+        "RegCheck.app: Scanned manuscript cleanly and returned status 'no_preregistration' ('No preregistration detected in manuscript; RegCheck.app not run'), consistent with explicit Disclosures ('This study was not pre-registered')."
+      ]
+    },
+    {
+      "title": "Plagiarism & Text-Overlap Screening",
+      "items": [
+        "Open-corpus scan (Europe PMC & OpenAlex, 120/158 distinctive 9-word phrases searched, seed 431615; 3,862 scored words of 4,720 total, 693 quoted words excluded): 1.5% overall text overlap across 10 sources (green).",
+        "Top matches (Rizvi et al., 2022 at 1.0% / 39 words; Eweida et al., 2026 at 0.8% / 30 words; Larionow et al., 2025 at 0.7% / 27 words) consist solely of standard scale anchors ('0 = not at all to 3 = nearly every day') and verbatim DERS item prompts where smart/nested quotes bypassed quote exclusion. No substantive overlap."
+      ]
+    },
+    {
+      "title": "ReproAI Dual-Language Computational Audit (R 4.6.1 & Python 3.12)",
+      "items": [
+        "Independent reimplementation across both base R 4.6.1 and Python 3.12 produced 0 cross-language discrepancies across all demographics, 18 Cronbach's alphas, Table 1 descriptives/28 correlations, and Tables 2-6 OLS regressions against Open access data.csv (141 x 211).",
+        "Substantive findings verified verbatim: Table 2 (int_sx, n=139, R2=.005) active SMU online B=0.859, beta=.066, p=.450; Table 3 (negaffect_sum, n=138, R2=.060) B=1.105, beta=.244, p=.005; Table 4 (DERS, n=136, R2=.117) B=1.644, beta=.314, p<.001; Table 5 (PSQI, n=134, R2=.052) B=0.961, beta=.227, p=.010; Table 6 (burnout, n=124, R2=.109) B=4.989, beta=.326, p<.001.",
+        "Risk register summary (0 P0 / 0 P1 / 5 P2 / 3 P3): DERS CSV items pre-reversed vs. SPSS RECODE (4.00-point Awareness hazard); .docx SPSS syntax omits PSQI Component 2 derivation and has 2 syntax errors plus no CSV/Table 1 code; Methods prose swaps SMCSQ familiar (alpha=.84) vs. online-only (alpha=.91) examples and alphas; partial SUM() missingness (IDs 72761, 74779, 75220, 71920; conclusions robust in complete-case sensitivity models); PSQI clinical cutoff prose '66.0% (PSQ >= 5)' vs. Buysse/SPSS 'PSQI > 5' (50.4%); missing persistent repository deposit/codebook and anonymous masking."
+      ]
+    }
+  ],
+  "rows": {
+    "Ethical Approval": {
+      "status": "BEFORE",
+      "comment": "Participants states 'This study was reviewed by the associated Institution Review Board (masked for anonymous review).' Because R2 conducts open peer review, unmask the approving institution/IRB name, explicitly state whether the protocol was approved or exempted, and confirm informed consent from participants. [Before peer review]"
+    },
+    "Author Contributions (CRediT)": {
+      "status": "BEFORE",
+      "comment": "No CRediT author contributions section appears in either the manuscript or the separate cover page. Add a CRediT roles statement inside the unmasked manuscript. [Before peer review]"
+    },
+    "Conflicts of Interest": {
+      "status": "BEFORE",
+      "comment": "Cover+page+with+identifying+info.docx declares 'There are no conflicts of interest to report', but this is omitted from the masked manuscript. Merge the COI statement directly into the main manuscript when unmasking for open peer review. [Before peer review]"
+    },
+    "Funding Transparency": {
+      "status": "BEFORE",
+      "comment": "Cover+page+with+identifying+info.docx reports funding from the Alabama Agricultural Experiment Station Hatch Project and Auburn University College of Human Sciences / HDFS start-up funds, which is absent from the masked manuscript. Merge the funding statement into the unmasked manuscript. [Before peer review]"
+    },
+    "AI Use Statement": {
+      "status": "MET",
+      "comment": "Present in Manuscript Disclosures and Cover Page: no generative AI was used beyond basic search for references, which were read and vetted. [Met]"
+    },
+    "Study Registration": {
+      "status": "N/A",
+      "comment": "Disclosures explicitly state 'This study was not pre-registered' (Cover letter marks Preregistered N/A; RegCheck status: no_preregistration). Appropriate for secondary follow-up analysis of an existing cohort. [Not applicable]"
+    },
+    "Study Protocol": {
+      "status": "N/A",
+      "comment": "Secondary analysis of Wave 2 data (Spring 2025) from an existing university cohort study; sampling, retention (141/195 = 72.3%), and incentives ($100 baseline / $50 follow-up) are described in Methods. [Not applicable]"
+    },
+    "Analysis Plan": {
+      "status": "BEFORE",
+      "comment": "Analysis Plan states correlations were evaluated 'for females compared to males', which was never performed and is contradicted in Discussion ('our small sample was not powered to test this adequately'). Remove that leftover phrase. [Before peer review]"
+    },
+    "Materials Transparency": {
+      "status": "BEFORE",
+      "comment": "Methods detail all 6 instruments (and Mind Garden MBI-SS copyright URL), but transpose the SMCSQ example items and alphas between familiar partners (actual alpha = .84) and online-only partners (actual alpha = .91), and lack a persistent repository codebook. [Before peer review]"
+    },
+    "Data Transparency": {
+      "status": "MET",
+      "comment": "De-identified CSV (Open access data.csv, 141 x 211 numeric columns, zero PII) uploaded to OJS; all Table 1-6 statistics reproduce in R 4.6.1 and Python 3.12 (see Data Repository Standards for OSF/Zenodo deposit and codebook). [Met]"
+    },
+    "Analytic CodeTransparency": {
+      "status": "BEFORE",
+      "comment": "SPSS syntax is provided in .docx rather than runnable .sps, applies in-place DERS RECODE to items already pre-reversed in the CSV (4.00-point Awareness hazard), omits the PSQI Component 2 derivation block and Table 1 commands, leaves an empty 'RELIABILITY /VARIABLES=' error and missing period on 'correlations var=acad_eff_sum', and duplicates the final int_sx regression. [Before peer review]"
+    },
+    "Data Repository Standards": {
+      "status": "BEFORE",
+      "comment": "Data and code are currently only uploaded to OJS; SocArXiv (10.31235/osf.io/mzb8v_v1) hosts only the preprint DOCX. Deposit data, cleaned .sps syntax, and a demographic codebook (gender 0/1/2, college 1/2/3) in a persistent DOI-assigning repository (OSF or Zenodo). [Before peer review]"
+    },
+    "References": {
+      "status": "BEFORE",
+      "comment": "In-text citation Terlizzi & Zablotsky (2024) is absent from References, and single-authored Orben, A. (2020) is cited in text as 'Orben et al., 2020'. All 35 listed references resolve via DOI/URL with 0 retractions or PubPeer flags. [Before peer review]"
+    },
+    "Statistical Reporting Issues": {
+      "status": "BEFORE",
+      "comment": "Tables 1-6 reproduce cleanly (0 R vs Python discrepancies; 0 imprecise MetaCheck p-values), but before review fix: (1) Table 2 mislabeled 'Table 1.'; (2) SMCSQ alpha=.84 vs .91 swap; (3) PSQI cutoff '66.0% (PSQ >= 5)' (93/141) vs Buysse/PSQI_cut 'PSQI > 5' (68/135 = 50.4%); (4) undocumented SPSS SUM() partial-missingness (IDs 72761, 74779, 75220, 71920) & NegAffect wording (>3 vs >2 missing); (5) passive x familiar r = -.16 exact p = .054 (printed .05). [Before peer review]"
+    },
+    "Effect Size Reporting": {
+      "status": "MET",
+      "comment": "Pearson r (Table 1) and unstandardized B with 95% CIs plus standardized beta (Tables 2-6) are consistently reported and verified in R 4.6.1 and Python 3.12. [Met]"
+    },
+    "URL Integrity": {
+      "status": "MET",
+      "comment": "All 37 checked URLs/DOIs resolve to live pages: 22 HTTP 200 OK (SocArXiv preprint, CDC, Pew, Mind Garden, Schwartz 2024, Buysse 1989) and 14 HTTP 403/202 bot-protection blocks on valid publisher articles; 0 broken links. [Met]"
+    },
+    "Retractions": {
+      "status": "MET",
+      "comment": "ChetaMeck verified all cited references against the RetractionWatch database: 0 retracted works found. [Met]"
+    },
+    "OSF / Repository Links": {
+      "status": "BEFORE",
+      "comment": "Preprint DOI 10.31235/osf.io/mzb8v_v1 resolves (HTTP 200), but no persistent public repository link for data, runnable syntax, and codebook appears in the manuscript. Add the OSF/Zenodo repository DOI and preprint DOI to Disclosures. [Before peer review]"
+    },
+    "Supplementary Materials": {
+      "status": "BEFORE",
+      "comment": "Supplemental data CSV and SPSS syntax DOCX are present in OJS, but syntax should be converted to clean runnable .sps without double-reversal or missing Component 2 logic, accompanied by a codebook. [Before peer review]"
+    },
+    "Open Access Availability (Preprint)": {
+      "status": "MET",
+      "comment": "Preprint is publicly available under CC BY 4.0 at https://doi.org/10.31235/osf.io/mzb8v_v1 (published 2026-12-09; verified HTTP 200). [Met]"
+    },
+    "Peer Review Transparency": {
+      "status": "BEFORE",
+      "comment": "Replication Research conducts open peer review, yet the manuscript uses an anonymous masked cover page and two '(masked for anonymous review)' placeholders in Participants. Authors must unmask the manuscript before review, complete the 21-word transparency statement (sample-size determination, exclusions, manipulations, all measures), and confirm JARS-Quant in Disclosures. [Before peer review]"
+    },
+    "Plagiarism Check": {
+      "status": "MET",
+      "comment": "Open-corpus similarity check (120/158 phrases searched in Europe PMC & OpenAlex): 1.5% overlap across 10 sources (green; max single source 1.0%, 39 words), restricted to standardized rating-scale anchors and DERS item stems. [Met]"
+    },
+    "Social Impact & Responsibility": {
+      "status": "MET",
+      "comment": "Dedicated Social Impact & Responsibility section present ([P85-P86]), addressing generalization across socio-historical contexts and racially/ethnically/LGBTQ+ diverse emerging adults. [Met]"
+    },
+    "Manuscript Text Quality": {
+      "status": "BEFORE",
+      "comment": "Writing is clear with useful italicized reproducibility notes in Methods. Before open peer review: unmask author/IRB/COI/funding text (remove both '(masked for anonymous review)' placeholders), renumber second table to 'Table 2.', un-swap SMCSQ examples/alphas, fix 'PSQ >= 5' -> 'PSQI > 5', fix 'Terlizzi & Zablotsky (2024)' / 'Orben (2020)', and clean minor typos ('less that 65%', quote punctuation around DERS awareness alpha). [Before peer review]"
+    },
+    "Run through Problematic Paper Screener": {
+      "status": "NOTCHK",
+      "comment": "Not run automatically; remains an Editorial Board manual check if desired. [Not checked]"
+    },
+    "Screen authors on Pubpeer": {
+      "status": "NOTCHK",
+      "comment": "ChetaMeck screened cited references on PubPeer (0 flagged); manual PubPeer screening of submitting authors was not performed by the Editorial Board. [Not checked]"
+    }
+  }
+}

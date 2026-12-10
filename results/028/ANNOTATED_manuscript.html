@@ -1,0 +1,1112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annotated manuscript - A Replication Study of Social Media Use and Internalizing Risk in the Post COVID-19 Era: Exploring Risk Factors Upstream in Emerging Adulthood</title>
+<style>
+:root {
+  --bg:#ffffff; --panel:#f6f6f8; --panel2:#eaeaf0; --line:#dcdce4;
+  --text:#1a1a22; --muted:#6b6b7b; --accent:#009dd0; --link:#1a56db;
+  --green:#2e7d32; --yellow:#c9a227; --red:#c0392b; --orange:#e67e22;
+  --blue:#2980b9; --grey:#7f8c8d;
+}
+[data-theme="dark"] {
+  --bg:#1e1e2e; --panel:#27273a; --panel2:#31314a; --line:#3b3b58;
+  --text:#e6e6ee; --muted:#9a9ab5; --accent:#009dd0; --link:#7aa2f7;
+  --green:#2e7d32; --yellow:#c9a227; --red:#c0392b; --orange:#e67e22;
+  --blue:#2980b9; --grey:#7f8c8d;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Segoe UI',system-ui,sans-serif; margin:0; padding:0;
+       background:var(--bg); color:var(--text); line-height:1.5; }
+header { background:var(--panel); padding:18px 32px; border-bottom:1px solid var(--line);
+         display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.header-left { display:flex; align-items:center; gap:16px; }
+.header-left .logo { height:48px; width:auto; }
+header h1 { margin:0 0 4px; font-size:1.2rem; }
+header .sub { color:var(--muted); margin:0; font-size:.85rem; }
+.theme-toggle { background:var(--panel2); color:var(--text); border:1px solid var(--line);
+                width:38px; height:38px; padding:0; border-radius:8px; cursor:pointer; }
+.banner { background:var(--panel); border-left:4px solid var(--accent); margin:16px 32px;
+          padding:12px 16px; border-radius:6px; font-size:.9rem; }
+.layout { display:flex; gap:24px; align-items:flex-start; max-width:1500px;
+          margin:0 auto; padding:0 32px; }
+.content { flex:1 1 auto; min-width:0; max-width:820px; }
+.sidebar { flex:0 0 360px; position:sticky; top:16px; max-height:calc(100vh - 32px);
+           overflow-y:auto; padding-right:4px; }
+@media (max-width: 1100px) {
+  .layout { flex-direction:column; }
+  .sidebar { position:static; max-height:none; width:100%; overflow:visible; }
+}
+
+/* --- manuscript --- */
+.manuscript { font-family:Georgia,'Times New Roman',serif; font-size:1.05rem; }
+.manuscript p { margin:.85rem 0; text-align:justify; }
+.manuscript h3.sec { font-family:'Segoe UI',system-ui,sans-serif; font-size:1.05rem;
+       margin:1.6rem 0 .6rem; padding:.4rem .6rem; background:var(--panel);
+       border-left:4px solid var(--accent); border-radius:4px; }
+.manuscript .cite { color:var(--muted); font-size:.9em; }
+.manuscript .figure { margin:1.2rem 0; padding:.8rem; background:var(--panel);
+       border:1px solid var(--line); border-radius:6px; }
+.manuscript .figure .cap { font-family:'Segoe UI',system-ui,sans-serif;
+       font-size:.8rem; color:var(--muted); margin-bottom:.5rem; }
+.manuscript .figure table { width:100%; border-collapse:collapse; font-size:.85rem;
+       font-family:'Segoe UI',system-ui,sans-serif; }
+.manuscript .figure table td, .manuscript .figure table th { border:1px solid var(--line);
+       padding:3px 6px; vertical-align:top; }
+.manuscript .figdesc { font-size:.85rem; color:var(--muted); font-family:'Segoe UI',system-ui,sans-serif; }
+.manuscript .figimg { color:var(--muted); font-style:italic; padding:1rem 0; }
+.manuscript .note { font-size:.85rem; color:var(--muted); border-top:1px solid var(--line);
+       padding:.5rem 0; font-family:'Segoe UI',system-ui,sans-serif; }
+details.refs { margin-top:2rem; }
+details.refs summary { cursor:pointer; font-weight:600; color:var(--accent); }
+details.refs p { font-size:.9rem; }
+
+/* --- highlights --- */
+mark { padding:0 .1em; border-radius:2px; }
+mark.h-red { background:#ffcdd2; }
+mark.h-orange { background:#ffe0b2; }
+mark.h-yellow { background:#fff3cd; }
+mark.h-green { background:#c8e6c9; }
+mark.h-blue { background:#bbdefb; }
+mark.h-grey { background:#e0e0e0; }
+
+/* --- sidebar cards --- */
+.panel-src { font-size:.85rem; text-transform:uppercase; letter-spacing:.5px;
+       color:var(--muted); border-bottom:1px solid var(--line); padding-bottom:.3rem;
+       margin:1.2rem 0 .5rem; }
+.panel-src .cnt { background:var(--panel2); color:var(--muted); border-radius:10px;
+       padding:1px 8px; font-size:.75em; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:8px;
+       padding:10px 12px; margin:.6rem 0; border-left:4px solid var(--grey); }
+.card.red { border-left-color:var(--red); }
+.card.orange { border-left-color:var(--orange); }
+.card.yellow { border-left-color:var(--yellow); }
+.card.green { border-left-color:var(--green); }
+.card.blue { border-left-color:var(--blue); }
+.card.grey { border-left-color:var(--grey); }
+.card-head { display:flex; align-items:center; gap:8px; margin-bottom:4px; }
+.badge { font-size:.72rem; padding:2px 8px; border-radius:10px; color:#fff; font-weight:700; }
+.badge.red { background:var(--red); } .badge.orange { background:var(--orange); }
+.badge.yellow { background:var(--yellow); } .badge.green { background:var(--green); }
+.badge.blue { background:var(--blue); } .badge.grey { background:var(--grey); }
+.card-id { font-size:.75rem; color:var(--muted); }
+.card .jump { margin-left:auto; font-size:.8rem; color:var(--link); text-decoration:none; }
+.card .jump:hover { text-decoration:underline; }
+.card .jump.off { color:var(--muted); font-size:.72rem; font-style:italic; }
+.card h4 { margin:.1rem 0 .3rem; font-size:.95rem; }
+.card-body { font-size:.85rem; color:var(--text); }
+.card-body strong { color:var(--text); }
+.summary-bar { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:1rem; }
+.summary-bar .s { background:var(--panel); border:1px solid var(--line); border-radius:8px;
+       padding:6px 12px; font-size:.8rem; }
+.summary-bar .s b { display:block; font-size:1.1rem; color:var(--accent); }
+</style></head><body>
+<header>
+  <div class="header-left">
+    <img src="logo.png" alt="R2" class="logo" onerror="this.style.display='none'">
+    <div>
+      <h1>Annotated manuscript</h1>
+      <p class="sub">A Replication Study of Social Media Use and Internalizing Risk in the Post COVID-19 Era: Exploring Risk Factors Upstream in Emerging Adulthood &middot; 028 &middot; 2026-12-10</p>
+    </div>
+  </div>
+  <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode">◐</button>
+</header>
+<div class="banner">Everything is read-only. Highlights are placed automatically
+from the findings; click a highlight or a card to jump between them.
+<b>7/29</b> findings have at least one highlight in the text.</div>
+<div class="layout">
+  <div class="content manuscript" id="manuscript">
+<h3 class="sec" id="sec-introduction">Introduction</h3><p>Large-scale studies have consistently shown that younger generations are experiencing greater internalizing symptoms than previous generations (e.g., CDC, 2024; <span class="cite">Udupa et al., 2023;</span><span class="cite">Terlizzi &amp; Zablotsky, 2024)</span>, though there has been an improvement from <span class="cite">2023</span><span class="cite">-2025</span><span class="cite">(CDC, 2026))</span>. Coincidentally, levels of digital, social media, and smartphone use also increased <span class="cite">(Twenge, 2020)</span>. Recent estimates show that approximately one-half (46%) of teens are online almost constantly <span class="cite">(Pew Research Center, 2024)</span> and more than half (57%) and about half (50%) use social media apps like TikTok and Instagram daily. Emerging adults (ages 18-29) are online almost constantly (63%) and about half use social media apps like Facebook and TikTok daily <span class="cite">(Pew Research Center, 2025;</span><span class="cite">2026)</span>.</p><p>Some have theorized that the rise of social media use (SMU) may be a driving factor in the rise of internalizing symptoms, with some demonstrating support <span class="cite">(Riehm et al., 2019;</span><span class="cite">Twenge, 2018a;</span><span class="cite">2018b;</span><span class="cite">Twenge, 2020)</span>. However, multiple systematic, umbrella reviews, metaanalyses, and methodologically strong, longitudinal studies have shown little support linking time spent on social media to internalizing symptoms and/or much smaller effect sizes (e.g., <span class="cite">Coyne et al., 2020;</span><mark class="h-references" data-find="references"><span class="cite">Orben et al., 2020;</span></mark><span class="cite">Valkenburg et al., 2022)</span>. Such results indicate that other aspects of social media use, other than time spent on it alone, may be relevant to explaining increasing internalizing symptoms among young people, and/or that such effects depend on other attributes such as gender and age (e.g., <span class="cite">Mougharbel et al., 2023;</span><span class="cite">Orben et al., 2022;</span><span class="cite">Riehm et al., 2019)</span>.</p><p>One potential feature of SMU, passive vs. active use, may be more relevant. <span class="cite">Frison and Eggermont (2015)</span> were among the early studies to make this distinction through their analysis of adolescents in connection to their Facebook use. <span class="cite">Frison and Eggermont (2015)</span> defined active SMU as any private or public interaction, and passive SMU as monitoring the content of others&#x27; profiles without engaging. Their empirical study was the earliest to show that passive Facebook use was positively correlated with depressed moods among girls but not boys. Active public Facebook use was associated with depressed moods among both boys and girls, but more so for boys. Finally, active private Facebook use had a weaker correlation with depressed moods among girls (compared to passive and active public Facebook use) and was not significantly different than zero for boys. Such findings were initially replicated by multiple studies (e.g., <span class="cite">Thorisdottir et al., 2019;</span><span class="cite">Masciantonio et al., 2021;</span><span class="cite">Verduyn et al., 2015)</span>.</p><p>For example, <span class="cite">Thorisdottir and colleagues (2019)</span> found that passive social media use was related to greater anxiety and depressive symptoms, and active social media use was related to lower levels of anxiety and depressive symptoms. When including other known risk factors into their model (e.g., self-esteem, offline peer support, body image, social comparison), active use was no longer significantly related to internalizing symptoms, though passive social media use remained a significant risk factor. This effect was again more pronounced in girls than boys. <span class="cite">Masciantonio et al. (2021)</span> found that active Instagram use was associated with positive indicators of health (life satisfaction, less negative affect, more positive affect), primarily through increased levels of social support. On the other hand, passive Facebook use was associated with less life satisfaction, positive affect, and greater negative affect, primarily through upward social comparison.</p><p>More recent research, however, has aimed to replicate these findings but has produced mixed or contradictory results. Supporting this claim, <span class="cite">Godard and Holtzman (2024)</span> conducted a meta-analysis of 141 studies and found little support that passive social media use was consistently associated with lower well-being or anxiety. However, they did find active social media use was linked to greater online support. Many other studies further support the claim that the effects of social media consist of numerous factors, such as contextual factors and personality, making it too complex to classify passive SMU as harmful (e.g., <span class="cite">Sarmiento et al., 2020;</span><span class="cite">Gingras et al., 2023;</span><span class="cite">Schwartz et al., 2024)</span>. The mixed nature of these results highlights the need to investigate further to identify factors that may shape social media&#x27;s effects.</p><p>More recently, <span class="cite">Schwartz et al. (2024)</span> proposed that distinguishing between active communication with familiar partners and active communication with online-only partners may provide a more nuanced understanding of social media use. Using their newly developed Social Media Communication Styles Questionnaire, they found that active SMU with online-only partners was positively associated with internalizing symptoms. Though the correlation was small, it remained significant and was found across two independent samples of emerging adults (rs = .22-.27). In contrast, neither active communication with familiar partners nor passive SMU was significantly correlated with internalizing symptoms. Additionally, active communication with online-only partners showed strong associations with loneliness (rs = .48-.56). This study was conducted during the COVID-19 pandemic (Fall of 2021 through Spring of 2022). Schwartz et al. further showed that COVID-19 stress was associated with greater internalizing symptoms but only for students with high levels of active online communication (for online-only and familiar partners). We aim to replicate and extend this study by evaluating associations between passive SMU, active SMU with familiar partners, and active SMU with online-only partners in a postpandemic sample of college students. In doing this, we used their Social Media Communication Styles Questionnaire to determine whether the results would remain consistent within a new sample. Based on the initial results by <span class="cite">Schwartz et al. (2024)</span>, we hypothesized that active SMU with online-only partners would still be more relevant to internalizing symptoms than passive SMU or active SMU with familiar partners. Though we could not replicate the finding with loneliness, we evaluated engagement with these three different types of SMU related to upstream or other more dimensional risk factors, including trait negative affect, emotion dysregulation, poor sleep, and academic burnout. We hypothesized that active SMU with online-only partners would be more relevant to these more dimensional or upstream risk factors for internalizing symptoms in comparison to active SMU with familiar partners or passive SMU, as well.</p><h3 class="sec" id="sec-methods">Methods</h3><h3 class="sec" id="sec-participants">Participants</h3><p>Data from this study are from a larger study evaluating known and novel risk factors for internalizing symptoms and potentially co-occurring substance use in a racially/ethnically diverse sample of college students in the Southeastern United States <mark class="h-peer-review-transparency" data-find="peer-review-transparency">(masked for anonymous review)</mark>. <mark class="h-ethical-approval" data-find="ethical-approval">This study was reviewed by the associated Institution Review Board (masked for anonymous review).</mark> Participants were originally identified via a stratified probability sampling approach and invited to complete a comprehensive survey while in their first year of college; these data were collected in the Spring semester of 2023. We acquired enough funding to provide monetary incentives for 200 participants. Participants were advised the survey would take about an hour of their time and that they could log in and out to complete it in multiple settings as needed. They were provided $100 to complete the survey. Over the course of the semester, we invited batches of students to participate. By the end of the semester, 700 were invited and 197 completed the survey; of those 197, 195 were included, as they confirmed they were first-year college students.</p><p>Those 195 participants were invited to complete a follow-up survey approximately two years later (Spring of 2025); data from this follow-up analysis were analyzed in the present study. They completed a similar comprehensive survey that took about an hour of their time and were provided $50 in monetary incentives. A total of 141 participants completed the follow-up survey (72.3% retention rate). Following the baseline demographics, the majority of the sample identified as Black/African American (27.7%), Asian (33.3%), Hispanic/Latino (15.6%), or Multiracial (7.8%); 18.4% identified as non-Hispanic White, 4.3% as Indigenous/American Indian or Alaskan Native, and 2.1% as Native Hawaiian or other Pacific Islander. About half (53.9%) identified as female, and 19.9% identified as LGBTQ+. Their average age was 21.3 years (SD = .41). The majority (95.0%) were enrolled in college, mostly as third year students (86.4%), and most were not in a sorority or fraternity (75.2%); 5.0% were not actively enrolled in college.</p><h3 class="sec" id="sec-dataset">Dataset</h3><p>The dataset described in the measures below is provided in the supplemental materials, thus is available for re-analysis. With each measure description, we provide details to aid reproducibility (e.g., how items were recoded prior to calculating scale scores). These reproducibility checks are provided in italics.</p><h3 class="sec" id="sec-measures">Measures</h3><p>Social media use features were assessed using the Social Media Communication Styles Questionnaire <span class="cite">(Schwartz et al., 2024)</span>, which distinguishes three forms of social media use via 22 items. Participants were instructed to &quot;please indicate how true each statement is for you regarding your social media use (e.g., Tik Tok, Instagram, Facebook and the like)&quot; and answer each question on a scale of 1 &quot;not at all true&quot; to 5 &quot;definitely true.&quot; The original measured included 9 items that assessed passive activity (e.g., &quot;I use social media to read about things that interest me instead of posting about myself,&quot;), 7 items that assessed active communication with familiar partners (e.g., &quot;I spend a lot of time interacting with people I don&#x27;t really know using social media&quot;), and 6 items that assessed active communication with online-only partners (e.g., &quot;I&#x27;ve gotten closer to other people that I already knew through interactions we had on social media&quot;). The measure used in this study was identical to the original, except for 1 item that was not worded correctly for passive social media use (one item did not include the clause at the end of the question; original: &quot;I like to look at videos, photos, and text posts from people that I know (friends, family, or casual acquaintances); however, I generally don&#x27;t respond with comments or likes.&quot; The following item was excluded from further analysis: &quot;I like to look at videos, photos, and text posts from people that I know (friends, family, or casual acquaintances).&quot; Items were averaged to calculate scale scores. Interitem reliability coefficients for the 8item passive scale (α = 0.81), 7-item active communication with familiar partners scale (α = 0.91), and 6-item active communication with online-only partners scale (α = 0.84) were adequate and comparable to the original <span class="cite">Schwartz et al. (2024)</span> study (αs ranged from 0.77-0.83).</p><h3 class="sec" id="sec-corresponding-variables-in-the-supplemental-data-file-smcsq-1-smcsq-22-passive">Corresponding variables in the supplemental data file: smcsq_1-smcsq_22; passive_sm (variables smcsq_1-smcsq_8), active_sm_online (variables smcsq_10-smcsq_15), active_sm_fam (variables smcsq_16-smcsq_22).</h3><p>Internalizing symptoms were measured using the Generalized Anxiety Disorder Scale-7 (GAD-7) and the Patient Health Questionnaire (PHQ-8). The GAD-7 <span class="cite">(Spitzer et al., 2006)</span> instructs participants to report on generalized anxiety symptoms in the past 2 weeks, including feeling bothered by &quot;feeling nervous, anxious or on edge&quot; and &quot;not being able to stop or control worrying,&quot; which were answered on a scale of 0 = &quot;not at all&quot; to 3 = &quot;nearly every day&quot;; α = 0.93. The PHQ-8 <span class="cite">(Kroenke et al., 2009)</span> instructs participants to report on depressed mood symptoms in the past 2 weeks, including feeling bothered by &quot;little interest or pleasure in doing things,&quot; and &quot;feeling down, depressed, irritable, or hopeless,&quot; which were also answered on a scale of 0 = &quot;not at all&quot; to 3 = &quot;nearly every day&quot;; α = 0.91. Scales were summed to reflect internalizing symptom scores (r of two scales = .732, p &lt; .001). Corresponding variables in the supplemental data file: Anx_sum (rAnx_1-rAnx_7), PHQ_sum (PHQ_1-PHQ_8), int_sx (Anx_sum, PHQ_sum).</p><p>Trait negative affect was measured using the 5-item scale from the 25-item Personality Inventory for the DSM-5 <span class="cite">(Krueger et al., 2012)</span>. An example item included &quot;I worry about almost everything.&quot; Each item was scored on a scale of 0 = &quot;very false/often false&quot; to 3=very true/often true.&quot; Items were summed to reflect trait negative affect (α = .75). If more than 3 items were missing, the sum scale was coded to be missing. Corresponding variables in the supplemental data file: rPID_8-rPID_15, negaffect_sum.</p><p>Emotion dysregulation was assessed using the 36-item Difficulties in Emotional Regulation Scale (DERS, <span class="cite">Gratz &amp; Roemer, 2004)</span>. The DERS instructs participants to answer each question on a scale of 1 = &quot;almost never&quot; to 5 = &quot;almost always&quot;. A total of 6 sub-scales assess nonacceptance of emotional responses (e.g., &quot;When I&#x27;m upset, I feel ashamed with myself for feeling that way,&quot; α = .94), difficulties engaging in goal-directed behavior (e.g., &quot;When I&#x27;m upset, I have difficulty getting work done,&quot; α = .88), impulse control difficulties (e.g., &quot;When I&#x27;m upset, I lose control over my behaviors,&quot; α = .86), lack of emotional awareness (e.g., &quot;I care about what I am feeling, α = .80)&quot; emotion regulation strategies (e.g., &quot;When I&#x27;m upset, I know that I can find a way to eventually feel better,&quot; α = .91), and lack of emotional clarity (e.g., &quot;I have difficulty making sense of my feelings,&quot; α = .82). Scores were coded such that a higher score indicated greater emotion dysregulation and then averaged for each scale. An aggregate score of emotion dysregulation was created by summing these scales (α = 0.85). Corresponding variables in the supplemental data file: DERS_full_scale_sum (sum of nonacceptance, goals, impulse, awareness, strategies, clarity).</p><p>The 19-item Pittsburgh Sleep Scale <span class="cite">(Buysse et al., 1989</span>) was incorporated to evaluate sleep problems throughout the past month. Items were scored on a scale of 0 = &quot;good sleep&quot; to 3= &quot;poor sleep&quot; to calculate the following components: sleep quality, latency, duration, efficiency, disturbances, use of medication, and daytime dysfunction. Sleep latency was assessed via the item &quot;During the PAST MONTH, how long did it usually take you to fall asleep each night?&quot; with answers coded such that 0 = &quot;less than 15 minutes&quot; to 3 = &quot;&gt;60 minutes.&quot; Sleep duration was assessed via the item &quot;During the PAST MONTH, how many hours of actual sleep did you get at night? (This may be different than the number of hours you spend in bed),&quot; with answers coded such that 0 = &quot;greater than 7 hours&quot; to 3 = &quot;&lt;5 hours.&quot; Sleep efficiency was assessed percentage of the number of hours they slept relative to the number of hours they spent in bed, scored on a range of 0 = &quot;85% or more&quot; to 3 = &quot;<mark class="h-manuscript-text-quality" data-find="manuscript-text-quality">less that 65%</mark>.&quot; Disturbances were assessed via question &quot;During the PAST MONTH, how often have you had trouble sleeping because you....&quot; -with the following items to respond to: &quot;Cannot get to sleep within 30 minutes,&quot; &quot;b) Wake up in the middle of the night or early morning,&quot; &quot;c) Have to get up to use the bathroom,&quot; &quot;d) Cannot breathe comfortably,&quot; &quot;e) Cough or snore loudly,&quot; &quot;f) Feel too cold,&quot; &quot;g) Feel too hot,&quot; &quot;h) Had bad dreams,&quot; &quot;i) have pain,&quot; &quot;j) other reasons.&quot; Each of these items were answered on a scale of 0 = &quot;not during the past month&quot; to 3 = &quot;3 or more times a week.&quot; The total number of disturbances were summed. Then the sleep disturbances score was computed on a scale of 0 = &quot;0 disturbances&quot; to 3 = &quot;19-27 disturbances.&quot; Use of medication was assessed via the item &quot;During the PAST MONTH, how often have you taken medicine (prescribed or &quot;over the counter&quot;) to help you sleep?&quot; which was coded on a scale of 0 &quot;never&quot; to 3 &quot;3 or more times per week.&quot; Daytime dysfunction was assessed via the items &quot;During the PAST MONTH, how often have you had trouble staying awake while driving, eating meals, or engaging in social activity?&quot; and &quot;During the PAST MONTH, how much of a problem has it been for you to keep up enough enthusiasm to get things done?&quot; These items were answered on a scale of 0 = &quot;no problem at all&quot; to 3 = &quot;a very big problem&quot;. These items were summed, then the daytime dysfunction variable was coded on a scale of 0 = &quot;0&quot; to 3 = &quot;5-6.&quot; Following <span class="cite">Buysse et al. (1989)</span>, components were summed, and a higher score indicated more sleep problems (α = 0.73).</p><p>If more than 2 sleep components were missing, the sum scale was coded to be missing Corresponding variables in the supplemental data file: PSQI_sum (sum of PSQI_1 through PSQI_7, N_miss_PSQI). SPSS syntax for coding components provided in the supplemental materials. Academic burnout was assessed using the 16-item Maslach Burnout Inventory, General Survey for Students <span class="cite">(Maslach &amp; Jackson, 1981;</span><span class="cite">Mind Garden Inc., 2022;</span><span class="cite">Schaufeli et al., 2002)</span>.</p><p>A total burnout score accounted for emotional exhaustion (5 items, α = 0.88), cynicism (5 items, α = 0.88), and academic efficacy (6 items, α = 0.81). Sub-scales were summed to reflect a greater degree of academic burnout. Example items are not available, as this measure is copyrighted <span class="cite">(Mind Garden Inc., 2022)</span>. Items were summed across scales to reflect an aggregate burnout scale (α = 0.89). Corresponding variables in the supplemental data file: burnout_total_sum (sum of EmotEx_sum, cynicism_sum, acad_eff_sum).</p><h3 class="sec" id="sec-analysis-plan">Analysis plan</h3><p>First, we evaluated descriptive statistics and correlations for all study measures. We first confirmed that the internalizing scale descriptives did not violate normality assumptions (skewness/kurtosis ≤ 3; specifically, for internalizing symptoms, skewness = 1.08, kurtosis = 0.41). Then, we evaluated the correlations between the three SMU scales (passive, active with familiar partners only, active with online partners only) in relation to an aggregate score of both anxiety and depressive symptoms (internalizing), trait negative affect, emotion dysregulation, sleep problems, and academic burnout <mark class="h-analysis-plan" data-find="analysis-plan">for females compared to males</mark>. We then conducted multivariate linear regression, entering these three scales as predictors of these hypothetical outcomes. All analyses were conducted in IBM SPSS Statistics, version 31. SPSS Code for analyses are provided in the supplemental materials.</p><h3 class="sec" id="sec-results">Results</h3><p><mark class="h-data-transparency" data-find="data-transparency">Table </mark><mark class="h-data-transparency" data-find="data-transparency"><span class="cite">1</span></mark> shows the descriptive statistics and correlations for the entire sample. Contrary to expectations, the correlation between active SMU with online-only partners and internalizing symptoms was not significant (r = .06, p = .503). However, active SMU with online-only partners was significantly correlated with the upstream risk factors, including negative affect (r = .23, p = .006), emotion dysregulation (r = .29, p &lt; .001), sleep problems (r = .22, p = .012), and academic burnout (r = .32, p &lt; .001). We also found that active SMU with familiar partners was positively and significantly correlated with active SMU with online-only partners (r = .21, p = .013). Passive SMU was not significantly correlated with active SMU with online-only partners (r = -0.03, p = .729) or active SMU with familiar partners (r = -0.16, p = .05).</p><p>As detailed in <mark class="h-data-transparency" data-find="data-transparency">Table </mark><mark class="h-data-transparency" data-find="data-transparency"><span class="cite">1</span></mark>, there was a greater average for passive SMU (M = 3.63, SD = 0.86) than for active SMU with familiar partners (M = 2.82, SD = 0.98) and active SMU with online-only partners (M = 1.64, SD = 0.85). This pattern of greater average passive SMU than either type of active SMU followed that of <span class="cite">Schwartz et al. (2024)</span>, though that was on average lower active SMU with online-only partners in this sample (means were ≥ 2.0 vs. 1.64 in this sample). In this study, there was relatively low internalizing symptoms (M = 12.70, SD = 10.88, on a scale of 0 to 42), low negative affect (M = 5.82, SD = 3.60, on a scale of 0 to 15), moderate emotion dysregulation (M = 13.54, SD = 4.25, on a scale of 5.33 to 25.81), and moderate academic burnout (M = 46.29, SD = 12.55, on a scale of 16 to 83).  <span class="cite">Spitzer et al. (2006)</span> note that GAD-7 cut points of 5, 10, and 15 correspond to mild, moderate, and severe levels of generalized anxiety. <span class="cite">Kroenke et al. (2009)</span> note that PHQ-8 cut points of 10 and 20 correspond to major and severe depression, respectively. Regarding clinical cutoffs, 35 of 141 participants (24.8%) met the criteria for mild GAD, 16 of 141 (11.3%) met the criteria for moderate GAD, and 18 of 141 (12.8%) met the criteria for severe GAD. For depression, 26 of 141 (18.4%) met the criteria for major depression and 8 of 141 (5.7%) met the criteria for severe depression. The majority of the sample (66.0%) met the cut-off for poor sleep quality (PSQ ≥ 5).</p><p>Tables 2-6 depict the results of the five multivariate linear regressions. Following the non-significant correlations between SMU variables and internalizing symptoms, results showed non-significant regression coefficients (β = .07, p = .450, see <mark class="h-statistical-reporting-issues" data-find="statistical-reporting-issues">Table </mark><mark class="h-statistical-reporting-issues" data-find="statistical-reporting-issues"><span class="cite">2</span></mark>). Hypothesis 1 (active SMU with online-only partners would still be more relevant to internalizing symptoms than passive SMU or active SMU with familiar partners) was not supported.</p><p><mark class="h-data-transparency" data-find="data-transparency">Table 1</mark><mark class="h-statistical-reporting-issues" data-find="statistical-reporting-issues">.</mark> Multivariate Linear Regression Results predicting Internalizing Symptoms B S.E. 95% CI [LL, UL] t β p Intercept 12.696 5.41 [1.994, 23.398] 2.346 --.020 Active SMU online partners 0.859 1.134 [-1.384, 3.101] 0.757 0.066 .450 Active SMU familiar partners -0.482 0.986 [-2.432, 1.467] -0.490 -0.044 .625 Passive SMU 0.022 1.099 [-2.151, 2.195] 0.020 0.002 .984 Notes. R 2 = 0.005.</p><p>Following the pattern of correlations for upstream or more proximal internalizing risk factors, results showed that active SMU with online-only partners was the only significant predictor across the four subsequent regressions (see Tables <span class="cite">3</span><span class="cite">4</span><span class="cite">5</span><span class="cite">6</span>). Specifically, active SMU with online-only partners significantly predicted greater negative affect (β = .24, p = .005), emotion dysregulation (β = .31, p &lt; .001), sleep problems (β = .23, p = .010), and academic burnout (β = .33, p &lt; .001). In contrast, neither passive SMU nor active SMU with familiar partners significantly predicted any of the hypothetical outcomes examined. Hypothesis 2 (that active SMU with online-only partners would be more relevant to these more dimensional or upstream risk factors for internalizing symptoms in comparison to active SMU with familiar partners or passive SMU) was supported.</p><p>Table 3. Multivariate Linear Regression Results predicting Negative Affect B S.E. 95% CI [LL, UL] t β p Intercept 4.396 1.770 [0.896, 7.896] 2.484 --0.014 Active SMU online partners 1.105 0.384 [0.345, 1.864] 2.876 0.244 0.005 Active SMU familiar partners -0.273 0.320 [-0.905, 0.360] -0.853 -0.073 0.395 Passive SMU 0.122 0.353 [-0.577, 0.821] 0.345 0.029 0.730 Notes. R 2 = 0.060.</p><p>Table 4. Multivariate Linear Regression Results predicting Emotion Dysregulation B S.E. 95% CI [LL, UL] t β p Intercept 10.838 2.014 [6.854, 14.822] 5.381 --&lt;.001 Active SMU online partners 1.644 0.434 [0.786, 2.503] 3.787 0.314 &lt;.001 Active SMU familiar partners -0.596 0.366 [-1.320, 0.129] -1.626 -0.137 0.106 Passive SMU 0.501 0.400 [-0.290, 1.293] 1.253 0.104 0.212 Notes. R 2 = 0.117.</p><p>Table 5. Multivariate Linear Regression Results predicting Sleep Problems B S.E. 95% CI [LL, UL] t β p Intercept 4.873 1.684 [1.540, 8.205] 2.893 --0.004 Active SMU online partners 0.961 0.365 [0.238, 1.684] 2.629 0.227 0.010 Active SMU familiar partners -0.199 0.304 [-0.801, 0.402] -0.656 -0.058 0.513 Passive SMU 0.099 0.334 [-0.562, 0.759] 0.295 0.026 0.768 Notes. R 2 = 0.052.</p><p>Table 6. Multivariate Linear Regression Results predicting Academic Burnout B S.E. 95% CI [LL, UL] t β p Intercept 36.944 6.103 [24.860, 49.028] 6.053 --&lt;.001 Active SMU online partners 4.989 1.331 [2.354, 7.624] 3.749 0.326 &lt;.001 Active SMU familiar partners -0.697 1.136 [-2.946, 1.552] -0.614 -0.054 0.541 Passive SMU 0.982 1.208 [-1.409, 3.374] 0.813 0.071 0.418 Notes. R 2 = 0.109.</p><h3 class="sec" id="sec-discussion">Discussion</h3><p>This study aimed to replicate and extend prior work by <span class="cite">Schwartz et al. (2024)</span> by examining the distinction between active communication with online-only partners, active communication with familiar partners, and passive social media use in relation to internalizing symptoms and other upstream and dimensional risk factors that may lead to internalizing symptoms (i.e., negative affect, emotion dysregulation, sleep problems, academic burnout) in a racially/ethnically diverse sample of young emerging adults in the Southeastern United States.</p><p>Results replicate the original study to some degree. We found that active SMU with familiar partners and passive SMU were not significantly associated with internalizing symptoms.</p><p>Contrary to expectations, active communication with online-only partners was also not significantly associated with internalizing symptoms. Active SMU with online-only partners was also less pronounced (lower average) in this study compared to Schwartz et al.</p><p>One possible explanation may be related to the timing of each studywith <span class="cite">Schwartz et al. (2024)</span> evaluating this association during heightened <span class="cite">COVID-19 (2021</span><span class="cite">COVID-19 ( -2022) )</span> and this study was evaluated in a post-pandemic world (2025). Under conditions of less in-person interaction, perhaps communicating online with online-only partners represents a stronger risk factor for internalizing. On the other hand, and in line with our hypotheses, we found active SMU with online-only partners was significantly and meaningfully related to conceptually upstream risk factors for internalizing problems, including negative affect, emotion dysregulation, sleep problems, and academic burnout. These associates were on par with those found for internalizing symptoms by <span class="cite">Schwartz et al. (2024)</span>; 0.20-0.30 range.</p><p>Passive SMU and active SMU with familiar partners were not significantly associated with the upstream risk factors for internalizing symptoms, as hypothesized. This replicated <span class="cite">Schwartz et al.&#x27;s (2024)</span> results. Collectively, these findings suggest that communication with online-only partners may represent a more psychologically meaningful form of social media engagement than passive SMU or active communication with familiar partners. Several limitations should be considered when interpreting the findings of the present study. First, all variables were assessed using self-report measures at a single time-point.</p><p>Behavioral logs or ecological momentary assessments may capture real-time patterns of engagement more accurately (e.g., <span class="cite">Nereim et al., 2022;</span><span class="cite">Armstrong-Carter et al., 2023;</span><span class="cite">Politte-Corn et al., 2024;</span><span class="cite">de Segovia Vicente et al., 2024)</span>. Secondly, although our sample was racially diverse, the study did not account for exposure to discriminatory or racially hostile content (or any specific kind of content). There is evidence that suggests that social media experiences may differ substantially across racial and ethnic groups and that exposure to online discrimination is linked to mental health outcomes <span class="cite">(Nereim et al., 2022)</span>. Consequently, future studies should incorporate measures that evaluate how online communication patterns (passive, active with familiar vs. online-only partners) interact with experiences of discrimination and other sociocultural stress factors online. Third, the study did not assess relevant moderators of the links between passive vs. active (familiar vs. online-only) SMU, such as gender (<mark class="h-analysis-plan" data-find="analysis-plan">our small sample was not powered to test this adequately</mark>). Finally, the sample was drawn from a single university in the Southeastern United States. Although the cohort&#x27;s demographic diversity strengthens external validity, future research should replicate these findings in larger, multi-site samples and across different cultural contexts.</p><h3 class="sec" id="sec-social-impact-responsibility">Social Impact &amp; Responsibility</h3><p>Findings of the present study illustrate the importance of replicating novel measures of social media use across different contexts and socio-historic shifts (i.e., during vs. postpandemic). Much more research is needed to understand the many types and dimensions relevant to SMU and how it may matter to mental health and well-being. Further longitudinal research is also needed to clarify the potential direction of effects of active social media use with onlineonly vs. familiar partners and mental health symptoms in a post-pandemic context. Collectively, these efforts will contribute to a more nuanced understanding of how emerging adults engage with social media and how distinct communication patterns relate, or do not relate, to psychosocial and emotional well-being.</p><div class="figure"><div class="cap">Table 1 .</div><table><tr><td></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr><tr><td>1. Passive SMU</td><td>1.0</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>2. Active SMU,</td><td>-.16</td><td>1.0</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>familiar</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>3. Active SMU,</td><td>-.03</td><td>.21*</td><td>1.0</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>online</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>4. Internalizing</td><td>.01</td><td>-.03</td><td>.06</td><td>1.0</td><td></td><td></td><td></td><td></td></tr><tr><td>symptoms</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td colspan="2">5. Negative affect .03</td><td>-.04</td><td colspan="3">.23** .64*** 1.0</td><td></td><td></td><td></td></tr><tr><td>6. Emotion</td><td>.12</td><td>-.10</td><td colspan="4">.29*** .72*** .72*** 1.0</td><td></td><td></td></tr><tr><td>dysregulation</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td colspan="2">7. Sleep problems .03</td><td>-.03</td><td>.22*</td><td colspan="4">.64*** .53*** .62*** 1.0</td><td></td></tr><tr><td>8. Academic</td><td>.07</td><td>-.02</td><td colspan="6">.32*** .60*** .45*** .62*** .43*** 1.0</td></tr><tr><td>burnout</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>M</td><td>3.63</td><td>2.82</td><td>1.64</td><td colspan="2">12.70 5.82</td><td colspan="2">13.54 6.22</td><td>46.29</td></tr><tr><td>SD</td><td>0.86</td><td>0.98</td><td>0.85</td><td colspan="2">10.88 3.60</td><td>4.25</td><td>3.36</td><td>12.55</td></tr><tr><td>Min</td><td>1.50</td><td>1.00</td><td>1.00</td><td>0.00</td><td>0.00</td><td>5.33</td><td>0.00</td><td>16.00</td></tr><tr><td>Max</td><td>5.00</td><td>5.00</td><td>5.00</td><td colspan="5">42.00 15.00 25.81 17.00 83.00</td></tr><tr><td>n</td><td>139</td><td>140</td><td>139</td><td>141</td><td>140</td><td>138</td><td>135</td><td>126</td></tr><tr><td>Notes.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table><div class="figdesc">Descriptive Statistics and Correlations for Study Variables (N=141)SMU = social media use. Significance is denoted by *** p &lt; .001, ** p &lt; .01, * p &lt; .05.</div></div><details class="refs"><summary>References</summary><p>
+
+
+	
+		Momentary links between adolescents&#x27; social media use and social experiences and motivations: Individual differences by peer susceptibility
+		
+			EArmstrong-Carter
+		
+		
+			SLGarrett
+		
+		
+			EANick
+		
+		
+			MJPrinstein
+		
+		
+			EHTelzer
+		
+		10.1037/dev0001503
+		
+	
+	
+		Developmental Psychology
+		
+			59
+			4
+			
+			2023
+		
+	
+	Armstrong-Carter, E., Garrett, S. L., Nick, E. A., Prinstein, M. J., &amp; Telzer, E. H. (2023). Momentary links between adolescents&#x27; social media use and social experiences and motivations: Individual differences by peer susceptibility. Developmental Psychology, 59(4), 707-719. https://psycnet.apa.org/doi/10.1037/dev0001503
+
+
+
+	
+		The Pittsburgh Sleep Quality Index: A new instrument for psychiatric practice and research
+		
+			DJBuysse
+		
+		
+			CFReynolds
+		
+		
+			Iii
+		
+		
+			THMonk
+		
+		
+			SRBerman
+		
+		
+			DJKupfer
+		
+		10.1016/0165-1781(89)90047-4
+		
+	
+	
+		Psychiatry Research
+		
+			28
+			2
+			
+			1989
+		
+	
+	Buysse, D. J., Reynolds, C. F., III, Monk, T. H., Berman, S. R., &amp; Kupfer, D. J. (1989). The Pittsburgh Sleep Quality Index: A new instrument for psychiatric practice and research. Psychiatry Research, 28(2), 193-213. https://doi.org/10.1016/0165-1781(89)90047-4
+
+
+
+	
+		Youth health in focus: Findings from the National Youth Risk Behavior Survey
+		
+			html Centers for Disease Control and Prevention.
+		
+		
+		
+			2024. 2026. 2015-2025
+			U.S. Department of Health and Human Services
+		
+		
+			Centers for Disease Control and Prevention
+		
+	
+	Youth Risk Behavior Survey data summary &amp; trends report: 2013-2023
+	Centers for Disease Control and Prevention. (2024). Youth Risk Behavior Survey data summary &amp; trends report: 2013-2023. U.S. Department of Health and Human Services. https://www.cdc.gov/yrbs/dstr/index.html Centers for Disease Control and Prevention. (2026). Youth health in focus: Findings from the National Youth Risk Behavior Survey 2015-2025. U.S. Department of Health and Human Services. https://www.cdc.gov/yrbs/youth-health-in-focus/index.html
+
+
+
+	
+		Does time spent using social media impact mental health? An eight-year longitudinal study
+		
+			SMCoyne
+		
+		
+			AARogers
+		
+		
+			JDZurcher
+		
+		
+			LStockdale
+		
+		
+			MBooth
+		
+		10.1016/j.chb.2019.106160
+		
+	
+	
+		Computers in Human Behavior
+		
+			104
+			106160
+			2020
+		
+	
+	Coyne, S. M., Rogers, A. A., Zurcher, J. D., Stockdale, L., &amp; Booth, M. (2020). Does time spent using social media impact mental health? An eight-year longitudinal study. Computers in Human Behavior, 104, 106160. https://doi.org/10.1016/j.chb.2019.106160
+
+
+
+	
+		Does mindless scrolling hamper well-being? Combining ESM and log-data to examine the link between mindless scrolling, goal conflict, guilt, and daily well-being
+		
+			DDe Segovia Vicente
+		
+		
+			KVan Gaeveren
+		
+		
+			SLMurphy
+		
+		
+			MM PVanden Abeele
+		
+		10.1093/jcmc/zmad056
+		
+	
+	
+		Journal of Computer-Mediated Communication
+		
+			29
+			1
+			56
+			2024
+		
+	
+	de Segovia Vicente, D., Van Gaeveren, K., Murphy, S. L., &amp; Vanden Abeele, M. M. P. (2024). Does mindless scrolling hamper well-being? Combining ESM and log-data to examine the link between mindless scrolling, goal conflict, guilt, and daily well-being. Journal of Computer-Mediated Communication, 29(1), zmad056. https://doi.org/10.1093/jcmc/zmad056
+
+
+
+	
+		Exploring the relationships between different types of Facebook use, perceived online social support, and adolescents&#x27; depressed mood
+		
+			EFrison
+		
+		
+			SEggermont
+		
+		10.1177/0894439314567449
+		
+	
+	
+		Social Science Computer Review
+		
+			34
+			2
+			
+			2015
+		
+	
+	Frison, E., &amp; Eggermont, S. (2015). Exploring the relationships between different types of Facebook use, perceived online social support, and adolescents&#x27; depressed mood. Social Science Computer Review, 34(2), 153-171. https://doi.org/10.1177/0894439314567449
+
+
+
+	
+		Adolescents and social media: Longitudinal links between types of use, problematic use and internalizing symptoms
+		
+			M.-PGingras
+		
+		
+			MBrendgen
+		
+		
+			MHBeauchamp
+		
+		
+			JRSéguin
+		
+		
+			RETremblay
+		
+		
+			SMCôté
+		
+		
+			CMHerba
+		
+		10.1007/s10802-023-01084-7
+		
+	
+	
+		Research on Child and Adolescent Psychopathology
+		
+			51
+			
+			2023
+		
+	
+	Gingras, M.-P., Brendgen, M., Beauchamp, M. H., Séguin, J. R., Tremblay, R. E., Côté, S. M., &amp; Herba, C. M. (2023). Adolescents and social media: Longitudinal links between types of use, problematic use and internalizing symptoms. Research on Child and Adolescent Psychopathology, 51, 1641-1655. https://doi.org/10.1007/s10802-023-01084-7
+
+
+
+	
+		Are active and passive social media use related to mental health, wellbeing, and social support outcomes? A meta-analysis of 141 studies
+		
+			RGodard
+		
+		
+			SHoltzman
+		
+		10.1093/jcmc/zmad055
+		
+	
+	
+		Journal of Computer-Mediated Communication
+		
+			29
+			1
+			55
+			2024
+		
+	
+	Godard, R., &amp; Holtzman, S. (2024). Are active and passive social media use related to mental health, wellbeing, and social support outcomes? A meta-analysis of 141 studies. Journal of Computer-Mediated Communication, 29(1), zmad055. https://doi.org/10.1093/jcmc/zmad055
+
+
+
+	
+		Multidimensional assessment of emotion regulation and dysregulation: Development, factor structure, and initial validation of the Difficulties in Emotion Regulation Scale
+		
+			KLGratz
+		
+		
+			LRoemer
+		
+		10.1023/B:JOBA.0000007455.08539.94
+		
+	
+	
+		Journal of Psychopathology and Behavioral Assessment
+		
+			26
+			1
+			
+			2004
+		
+	
+	Gratz, K. L., &amp; Roemer, L. (2004). Multidimensional assessment of emotion regulation and dysregulation: Development, factor structure, and initial validation of the Difficulties in Emotion Regulation Scale. Journal of Psychopathology and Behavioral Assessment, 26(1), 41-54. https://doi.org/10.1023/B:JOBA.0000007455.08539.94
+
+
+
+	
+		The PHQ-8 as a measure of current depression in the general population
+		
+			KKroenke
+		
+		
+			TWStrine
+		
+		
+			RLSpitzer
+		
+		
+			JB WWilliams
+		
+		
+			JTBerry
+		
+		
+			AHMokdad
+		
+		10.1016/j.jad.2008.06.026
+		
+	
+	
+		Journal of Affective Disorders
+		
+			114
+			1-3
+			
+			2009
+		
+	
+	Kroenke, K., Strine, T. W., Spitzer, R. L., Williams, J. B. W., Berry, J. T., &amp; Mokdad, A. H. (2009). The PHQ-8 as a measure of current depression in the general population. Journal of Affective Disorders, 114(1-3), 163-173. https://doi.org/10.1016/j.jad.2008.06.026
+
+
+
+	
+		Initial construction of a maladaptive personality trait model and inventory for DSM-5
+		
+			RFKrueger
+		
+		
+			JDerringer
+		
+		
+			KEMarkon
+		
+		
+			DWatson
+		
+		
+			AESkodol
+		
+		10.1017/S0033291711002674
+		
+	
+	
+		Psychological Medicine
+		
+			42
+			
+			2012
+		
+	
+	Krueger, R. F., Derringer, J., Markon, K. E., Watson, D., &amp; Skodol, A. E. (2012). Initial construction of a maladaptive personality trait model and inventory for DSM-5. Psychological Medicine, 42, 1879-1890. https://doi.org/10.1017/S0033291711002674
+
+
+
+	
+		Don&#x27;t put all social network sites in one basket: Facebook, Instagram, Twitter, TikTok, and their relations with well-being during the COVID-19 pandemic
+		
+			AMasciantonio
+		
+		
+			DBourguignon
+		
+		
+			PBouchat
+		
+		
+			MBalty
+		
+		
+			BRimé
+		
+		10.1371/journal.pone.0248384
+		
+	
+	
+		PLOS ONE
+		
+			16
+			3
+			248384
+			2021
+		
+	
+	Masciantonio, A., Bourguignon, D., Bouchat, P., Balty, M., &amp; Rimé, B. (2021). Don&#x27;t put all social network sites in one basket: Facebook, Instagram, Twitter, TikTok, and their relations with well-being during the COVID-19 pandemic. PLOS ONE, 16(3), e0248384. https://doi.org/10.1371/journal.pone.0248384
+
+
+
+	
+		The measurement of experienced burnout
+		
+			CMaslach
+		
+		
+			SEJackson
+		
+		10.1002/job.4030020205
+		
+	
+	
+		Journal of Occupational Behavior
+		
+			2
+			2
+			
+			1981
+		
+	
+	Maslach, C., &amp; Jackson, S. E. (1981). The measurement of experienced burnout. Journal of Occupational Behavior, 2(2), 99-113. https://doi.org/10.1002/job.4030020205
+
+
+
+	
+		MBI
+		
+			MindGarden
+		
+		
+	
+	
+		General Survey for Students
+		
+			2022
+		
+	
+	Mind Garden. (2022). MBI: General Survey for Students. https://www.mindgarden.com/313- mbi-general-survey-for-students
+
+
+
+	
+		Heavy social media use and psychological distress among adolescents: The moderating role of sex, age, and parental support
+		
+			FMougharbel
+		
+		
+			J.-PChaput
+		
+		
+			HSampasa-Kanyinga
+		
+		
+			HAHamilton
+		
+		
+			IColman
+		
+		
+			STLeatherdale
+		
+		
+			GSGoldfield
+		
+		10.3389/fpubh.2023.1190390
+		
+	
+	
+		Frontiers in Public Health
+		
+			11
+			1190390
+			2023
+		
+	
+	Mougharbel, F., Chaput, J.-P., Sampasa-Kanyinga, H., Hamilton, H. A., Colman, I., Leatherdale, S. T., &amp; Goldfield, G. S. (2023). Heavy social media use and psychological distress among adolescents: The moderating role of sex, age, and parental support. Frontiers in Public Health, 11, 1190390. https://doi.org/10.3389/fpubh.2023.1190390
+
+
+
+	
+		Exploring use patterns and racial and ethnic differences in real-time affective states during social media use among a clinical sample of adolescents with depression: Prospective cohort study
+		
+			CNereim
+		
+		
+			DBickham
+		
+		
+			MRich
+		
+		10.2196/30900
+		
+	
+	
+		JMIR Formative Research
+		
+			6
+			5
+			30900
+			2022
+		
+	
+	Nereim, C., Bickham, D., &amp; Rich, M. (2022). Exploring use patterns and racial and ethnic differences in real-time affective states during social media use among a clinical sample of adolescents with depression: Prospective cohort study. JMIR Formative Research, 6(5), e30900. https://doi.org/10.2196/30900
+
+
+
+	
+		Teenagers, screens and social media: A narrative review of reviews and key studies
+		
+			AOrben
+		
+		10.1007/s00127-019-01825-4
+		
+	
+	
+		Social Psychiatry and Psychiatric Epidemiology
+		
+			55
+			4
+			
+			2020
+		
+	
+	Orben, A. (2020). Teenagers, screens and social media: A narrative review of reviews and key studies. Social Psychiatry and Psychiatric Epidemiology, 55(4), 407-414. https://doi.org/10.1007/s00127-019-01825-4
+
+
+
+	
+		Windows of developmental sensitivity to social media
+		
+			AOrben
+		
+		
+			AKPrzybylski
+		
+		
+			SJBlakemore
+		
+		
+			RAKievit
+		
+		10.1038/s41467-022-29296-3
+		
+	
+	
+		Nature Communications
+		
+			13
+			1
+			1649
+			2022
+		
+	
+	Orben, A., Przybylski, A. K., Blakemore, S. J., &amp; Kievit, R. A. (2022). Windows of developmental sensitivity to social media. Nature Communications, 13(1), 1649. https://doi.org/10.1038/s41467-022-29296-3
+
+
+
+	
+		A majority of adults under 30 say they use the internet almost constantly
+		
+	
+	
+		Teens, social media and AI chatbots: 2025
+		
+			Pew Research Center
+			2024. 2024. 2025. 2026
+		
+	
+	Teens, social media and technology
+	Pew Research Center. (2024). Teens, social media and technology 2024. Pew Research Center. https://www.pewresearch.org/internet/2024/12/12/teens-social-media-and-technology- 2024/ Pew Research Center. (2025). Teens, social media and AI chatbots: 2025. https://www.pewresearch.org/internet/2025/12/09/teens-social-media-and-ai-chatbots- 2025/ Pew Research Center. (2026). A majority of adults under 30 say they use the internet almost constantly. Pew Research Center. https://www.pewresearch.org/chart/a-majority-of- adults-under-30-say-they-use-the-internet-almost-constantly/
+
+
+
+	
+		Social media use as a predictor of positive and negative affect: An ecological momentary assessment study of adolescents with and without clinical depression
+		
+			MPolitte-Corn
+		
+		
+			LDickey
+		
+		
+			GAbitante
+		
+		
+			SPegg
+		
+		
+			CA LBean
+		
+		
+			AKujawa
+		
+		
+			KERiehm
+		
+		
+			KAFeder
+		
+		
+			KNTormohlen
+		
+		
+			RMCrum
+		
+		
+			ASYoung
+		
+		
+			KMGreen
+		
+		
+			LRPacek
+		
+		
+			LNLa Flair
+		
+		
+			RMojtabai
+		
+		10.1001/jamapsychiatry.2019.2325
+		
+	
+	
+		Research on Child and Adolescent Psychopathology
+		
+			52
+			5
+			
+			2024. 2019
+		
+	
+	Associations between time spent using social media and internalizing and externalizing problems among U.S. youth JAMA Psychiatry
+	Politte-Corn, M., Dickey, L., Abitante, G., Pegg, S., Bean, C. A. L., &amp; Kujawa, A. (2024). Social media use as a predictor of positive and negative affect: An ecological momentary assessment study of adolescents with and without clinical depression. Research on Child and Adolescent Psychopathology, 52(5), 743-755. https://doi.org/10.1007/s10802-024- 01177-x Riehm, K. E., Feder, K. A., Tormohlen, K. N., Crum, R. M., Young, A. S., Green, K. M., Pacek, L. R., La Flair, L. N., &amp; Mojtabai, R. (2019). Associations between time spent using social media and internalizing and externalizing problems among U.S. youth. JAMA Psychiatry, 76(12), 1266-1273. https://doi.org/10.1001/jamapsychiatry.2019.2325
+
+
+
+	
+		How does social media use relate to adolescents&#x27; internalizing symptoms? Conclusions from a systematic narrative review
+		
+			IGSarmiento
+		
+		
+			COlson
+		
+		
+			GYeo
+		
+		
+			YAChen
+		
+		
+			CLToma
+		
+		
+			BBBrown
+		
+		
+			ABellmore
+		
+		
+			M.-LMares
+		
+		10.1007/s40894-018-0095-2
+		
+	
+	
+		Adolescent Research Review
+		
+			5
+			
+			2020
+		
+	
+	Sarmiento, I. G., Olson, C., Yeo, G., Chen, Y. A., Toma, C. L., Brown, B. B., Bellmore, A., &amp; Mares, M.-L. (2020). How does social media use relate to adolescents&#x27; internalizing symptoms? Conclusions from a systematic narrative review. Adolescent Research Review, 5, 381-404. https://doi.org/10.1007/s40894-018-0095-2
+
+
+
+	
+		Burnout and engagement in university students: A cross-national study
+		
+			WBSchaufeli
+		
+		
+			IMMartínez
+		
+		
+			AMPinto
+		
+		
+			MSalanova
+		
+		
+			ABBakker
+		
+		10.1177/0022022102033005003
+		
+	
+	
+		Journal of Cross-Cultural Psychology
+		
+			33
+			5
+			
+			2002
+		
+	
+	Schaufeli, W. B., Martínez, I. M., Pinto, A. M., Salanova, M., &amp; Bakker, A. B. (2002). Burnout and engagement in university students: A cross-national study. Journal of Cross-Cultural Psychology, 33(5), 464-481. https://doi.org/10.1177/0022022102033005003
+
+
+
+	
+		Emerging adults&#x27; use of social media and adjustment during the pandemic
+		
+			DSchwartz
+		
+		
+			LMTaylor
+		
+		
+			WTroop-Gordon
+		
+		
+			AOmary
+		
+		
+			YRyjova
+		
+		
+			MZhang
+		
+		
+			JChung
+		
+		10.1016/j.appdev.2024.101643
+		
+	
+	
+		Journal of Applied Developmental Psychology
+		
+			92
+			101643
+			2024
+		
+	
+	Schwartz, D., Taylor, L. M., Troop-Gordon, W., Omary, A., Ryjova, Y., Zhang, M., &amp; Chung, J. (2024). Emerging adults&#x27; use of social media and adjustment during the pandemic. Journal of Applied Developmental Psychology, 92, 101643. https://doi.org/10.1016/j.appdev.2024.101643
+
+
+
+	
+		A brief measure for assessing generalized anxiety disorder: The GAD-7
+		
+			RLSpitzer
+		
+		
+			KKroenke
+		
+		
+			JBWilliams
+		
+		
+			BLöwe
+		
+		10.1001/archinte.166.10.1092
+		
+	
+	
+		Archives of Internal Medicine
+		
+			166
+			10
+			
+			2006
+		
+	
+	Spitzer, R. L., Kroenke, K., Williams, J. B., &amp; Löwe, B. (2006). A brief measure for assessing generalized anxiety disorder: The GAD-7. Archives of Internal Medicine, 166(10), 1092- 1097. https://doi.org/10.1001/archinte.166.10.1092
+
+
+
+	
+		Active and passive social media use and symptoms of anxiety and depressed mood among Icelandic adolescents
+		
+			IEThorisdottir
+		
+		
+			RSigurvinsdottir
+		
+		
+			BBAsgeirsdottir
+		
+		
+			MLGuðmundsdóttir
+		
+		
+			IDSigfusdottir
+		
+		10.1089/cyber.2019.0079
+		
+	
+	
+		Cyberpsychology, Behavior, and Social Networking
+		
+			22
+			8
+			
+			2019
+		
+	
+	Thorisdottir, I. E., Sigurvinsdottir, R., Asgeirsdottir, B. B., Guðmundsdóttir, M. L., &amp; Sigfusdottir, I. D. (2019). Active and passive social media use and symptoms of anxiety and depressed mood among Icelandic adolescents. Cyberpsychology, Behavior, and Social Networking, 22(8), 535-542. https://doi.org/10.1089/cyber.2019.0079
+
+
+
+	
+		Increases in depression, self-harm, and suicide among U.S. adolescents after 2012 and links to technology use: Possible mechanisms
+		
+			JMTwenge
+		
+		10.1176/appi.prcp.20190015
+		
+	
+	
+		Psychiatric Research and Clinical Practice
+		
+			2
+			1
+			
+			2020
+		
+	
+	Twenge, J. M. (2020). Increases in depression, self-harm, and suicide among U.S. adolescents after 2012 and links to technology use: Possible mechanisms. Psychiatric Research and Clinical Practice, 2(1), 27-46. https://doi.org/10.1176/appi.prcp.20190015
+
+
+
+	
+		Decreases in psychological wellbeing among American adolescents after 2012 and links to screen time during the rise of smartphone technology
+		
+			JMTwenge
+		
+		
+			GNMartin
+		
+		
+			WKCampbell
+		
+		10.1037/emo0000403
+		
+	
+	
+		Emotion
+		
+			18
+			6
+			
+			2018
+		
+	
+	a)
+	Twenge, J. M., Martin, G. N., &amp; Campbell, W. K. (2018a). Decreases in psychological well- being among American adolescents after 2012 and links to screen time during the rise of smartphone technology. Emotion, 18(6), 765-780. https://psycnet.apa.org/doi/10.1037/emo0000403
+
+
+
+	
+		Increases in depressive symptoms, suicide-related outcomes, and suicide rates among U.S. adolescents after 2010 and links to increased new media screen time
+		
+			JMTwenge
+		
+		
+			TEJoiner
+		
+		
+			MLRogers
+		
+		
+			GNMartin
+		
+		10.1177/2167702617723376
+		
+	
+	
+		Clinical Psychological Science
+		
+			6
+			1
+			
+			2018
+		
+	
+	b)
+	Twenge, J. M., Joiner, T. E., Rogers, M. L., &amp; Martin, G. N. (2018b). Increases in depressive symptoms, suicide-related outcomes, and suicide rates among U.S. adolescents after 2010 and links to increased new media screen time. Clinical Psychological Science, 6(1), 3-17. https://doi.org/10.1177/2167702617723376
+
+
+
+	
+		Increases in poor mental health, mental distress, and depression symptoms among U.S. adults, 1993-2020
+		
+			NSUdupa
+		
+		
+			JMTwenge
+		
+		
+			CMcallister
+		
+		
+			TEJoiner
+		
+		10.1016/j.xjmad.2023.100013
+		
+	
+	
+		Journal of Mood and Anxiety Disorders
+		
+			2
+			100013
+			2023
+		
+	
+	Udupa, N. S., Twenge, J. M., McAllister, C., &amp; Joiner, T. E. (2023). Increases in poor mental health, mental distress, and depression symptoms among U.S. adults, 1993-2020. Journal of Mood and Anxiety Disorders, 2, 100013. https://doi.org/10.1016/j.xjmad.2023.100013
+
+
+
+	
+		The associations of active and passive social media use with well-being: A critical scoping review
+		
+			PMValkenburg
+		
+		
+			IIVan Driel
+		
+		
+			IBeyens
+		
+		10.1177/14614448211065425
+		
+	
+	
+		New Media &amp; Society
+		
+			24
+			2
+			
+			2022
+		
+	
+	Valkenburg, P. M., van Driel, I. I., &amp; Beyens, I. (2022). The associations of active and passive social media use with well-being: A critical scoping review. New Media &amp; Society, 24(2), 530-549. https://doi.org/10.1177/14614448211065425
+
+
+
+	
+		Passive Facebook usage undermines affective well-being: Experimental and longitudinal evidence
+		
+			PVerduyn
+		
+		
+			DSLee
+		
+		
+			JPark
+		
+		
+			HShablack
+		
+		
+			AOrvell
+		
+		
+			JBayer
+		
+		
+			OYbarra
+		
+		
+			JJonides
+		
+		
+			EKross
+		
+		10.1037/xge0000057
+		
+	
+	
+		Journal of Experimental Psychology: General
+		
+			144
+			2
+			
+			2015
+		
+	
+	Verduyn, P., Lee, D. S., Park, J., Shablack, H., Orvell, A., Bayer, J., Ybarra, O., Jonides, J., &amp; Kross, E. (2015). Passive Facebook usage undermines affective well-being: Experimental and longitudinal evidence. Journal of Experimental Psychology: General, 144(2), 480- 488. https://doi.org/10.1037/xge0000057
+
+
+				</p></details>
+  </div>
+  <div class="sidebar" id="sidebar">
+    <div class="summary-bar">
+      <div class="s"><b>14</b>highlight(s)</div>
+      <div class="s"><b>29</b>finding(s)</div>
+      <div class="s"><b>7</b>anchored</div>
+    </div>
+<h3 class="panel-src">Editorial form / desk check <span class="cnt">26</span></h3><article class="card green" id="card-ai-use-statement"><div class="card-head"><span class="badge green">MET</span><span class="card-id">ai-use-statement</span><span class="jump off">no anchor</span></div><h4>AI Use Statement</h4><div class="card-body">Present in Manuscript Disclosures and Cover Page: no generative AI was used beyond basic search for references, which were read and vetted. [Met]</div></article><article class="card yellow" id="card-analysis-plan"><div class="card-head"><span class="badge yellow">BEFORE</span><span class="card-id">analysis-plan</span><a href="#mark-analysis-plan" class="jump" title="2 highlight(s)">2&times;</a></div><h4>Analysis Plan</h4><div class="card-body">Analysis Plan states correlations were evaluated &#x27;for females compared to males&#x27;, which was never performed and is contradicted in Discussion (&#x27;our small sample was not powered to test this adequately&#x27;). Remove that leftover phrase. [Before peer review]</div></article><article class="card yellow" id="card-analytic-codetransparency"><div class="card-head"><span class="badge yellow">BEFORE</span><span class="card-id">analytic-codetransparency</span><span class="jump off">no anchor</span></div><h4>Analytic CodeTransparency</h4><div class="card-body">SPSS syntax is provided in .docx rather than runnable .sps, applies in-place DERS RECODE to items already pre-reversed in the CSV (4.00-point Awareness hazard), omits the PSQI Component 2 derivation block and Table 1 commands, leaves an empty &#x27;RELIABILITY /VARIABLES=&#x27; error and missing period on &#x27;correlations var=acad_eff_sum&#x27;, and duplicates the final int_sx regression. [Before peer review]</div></article><article class="card yellow" id="card-author-contributions-credit"><div class="card-head"><span class="badge yellow">BEFORE</span><span class="card-id">author-contributions-credit</span><span class="jump off">no anchor</span></div><h4>Author Contributions (CRediT)</h4><div class="card-body">No CRediT author contributions section appears in either the manuscript or the separate cover page. Add a CRediT roles statement inside the unmasked manuscript. [Before peer review]</div></article><article class="card yellow" id="card-conflicts-of-interest"><div class="card-head"><span class="badge yellow">BEFORE</span><span class="card-id">conflicts-of-interest</span><span class="jump off">no anchor</span></div><h4>Conflicts of Interest</h4><div class="card-body">Cover+page+with+identifying+info.docx declares &#x27;There are no conflicts of interest to report&#x27;, but this is omitted from the masked manuscript. Merge the COI statement directly into the main manuscript when unmasking for open peer review. [Before peer review]</div></article><article class="card yellow" id="card-data-repository-standards"><div class="card-head"><span class="badge yellow">BEFORE</span><span class="card-id">data-repository-standards</span><span class="jump off">no anchor</span></div><h4>Data Repository Standards</h4><div class="card-body">Data and code are currently only uploaded to OJS; SocArXiv (10.31235/osf.io/mzb8v_v1) hosts only the preprint DOCX. Deposit data, cleaned .sps syntax, and a demographic codebook (gender 0/1/2, college 1/2/3) in a persistent DOI-assigning repository (OSF or Zenodo). [Before peer review]</div></article><article class="card green" id="card-data-transparency"><div class="card-head"><span class="badge green">MET</span><span class="card-id">data-transparency</span><a href="#mark-data-transparency" class="jump" title="5 highlight(s)">5&times;</a></div><h4>Data Transparency</h4><div class="card-body">De-identified CSV (Open access data.csv, 141 x 211 numeric columns, zero PII) uploaded to OJS; all Table 1-6 statistics reproduce in R 4.6.1 and Python 3.12 (see Data Repository Standards for OSF/Zenodo deposit and codebook). [Met]</div></article><article class="card green" id="card-effect-size-reporting"><div class="card-head"><span class="badge green">MET</span><span class="card-id">effect-size-reporting</span><span class="jump off">no anchor</span></div><h4>Effect Size Reporting</h4><div class="card-body">Pearson r (Table 1) and unstandardized B with 95% CIs plus standardized beta (Tables 2-6) are consistently reported and verified in R 4.6.1 and Python 3.12. [Met]</div></article><article class="card yellow" id="card-ethical-approval"><div class="card-head"><span class="badge yellow">BEFORE</span><span class="card-id">ethical-approval</span><a href="#mark-ethical-approval" class="jump" title="1 highlight(s)">1&times;</a></div><h4>Ethical Approval</h4><div class="card-body">Participants states &#x27;This study was reviewed by the associated Institution Review Board (masked for anonymous review).&#x27; Because R2 conducts open peer review, unmask the approving institution/IRB name, explicitly state whether the protocol was approved or exempted, and confirm informed consent from participants. [Before peer review]</div></article><article class="card yellow" id="card-funding-transparency"><div class="card-head"><span class="badge yellow">BEFORE</span><span class="card-id">funding-transparency</span><span class="jump off">no anchor</span></div><h4>Funding Transparency</h4><div class="card-body">Cover+page+with+identifying+info.docx reports funding from the Alabama Agricultural Experiment Station Hatch Project and Auburn University College of Human Sciences / HDFS start-up funds, which is absent from the masked manuscript. Merge the funding statement into the unmasked manuscript. [Before peer review]</div></article><article class="card yellow" id="card-manuscript-text-quality"><div class="card-head"><span class="badge yellow">BEFORE</span><span class="card-id">manuscript-text-quality</span><a href="#mark-manuscript-text-quality" class="jump" title="1 highlight(s)">1&times;</a></div><h4>Manuscript Text Quality</h4><div class="card-body">Writing is clear with useful italicized reproducibility notes in Methods. Before open peer review: unmask author/IRB/COI/funding text (remove both &#x27;(masked for anonymous review)&#x27; placeholders), renumber second table to &#x27;Table 2.&#x27;, un-swap SMCSQ examples/alphas, fix &#x27;PSQ &gt;= 5&#x27; -&gt; &#x27;PSQI &gt; 5&#x27;, fix &#x27;Terlizzi &amp; Zablotsky (2024)&#x27; / &#x27;Orben (2020)&#x27;, and clean minor typos (&#x27;less that 65%&#x27;, quote punctuation around DERS awareness alpha). [Before peer review]</div></article><article class="card yellow" id="card-materials-transparency"><div class="card-head"><span class="badge yellow">BEFORE</span><span class="card-id">materials-transparency</span><span class="jump off">no anchor</span></div><h4>Materials Transparency</h4><div class="card-body">Methods detail all 6 instruments (and Mind Garden MBI-SS copyright URL), but transpose the SMCSQ example items and alphas between familiar partners (actual alpha = .84) and online-only partners (actual alpha = .91), and lack a persistent repository codebook. [Before peer review]</div></article><article class="card green" id="card-open-access-availability-preprint"><div class="card-head"><span class="badge green">MET</span><span class="card-id">open-access-availability-preprint</span><span class="jump off">no anchor</span></div><h4>Open Access Availability (Preprint)</h4><div class="card-body">Preprint is publicly available under CC BY 4.0 at https://doi.org/10.31235/osf.io/mzb8v_v1 (published 2026-12-09; verified HTTP 200). [Met]</div></article><article class="card yellow" id="card-osf-repository-links"><div class="card-head"><span class="badge yellow">BEFORE</span><span class="card-id">osf-repository-links</span><span class="jump off">no anchor</span></div><h4>OSF / Repository Links</h4><div class="card-body">Preprint DOI 10.31235/osf.io/mzb8v_v1 resolves (HTTP 200), but no persistent public repository link for data, runnable syntax, and codebook appears in the manuscript. Add the OSF/Zenodo repository DOI and preprint DOI to Disclosures. [Before peer review]</div></article><article class="card yellow" id="card-peer-review-transparency"><div class="card-head"><span class="badge yellow">BEFORE</span><span class="card-id">peer-review-transparency</span><a href="#mark-peer-review-transparency" class="jump" title="1 highlight(s)">1&times;</a></div><h4>Peer Review Transparency</h4><div class="card-body">Replication Research conducts open peer review, yet the manuscript uses an anonymous masked cover page and two &#x27;(masked for anonymous review)&#x27; placeholders in Participants. Authors must unmask the manuscript before review, complete the 21-word transparency statement (sample-size determination, exclusions, manipulations, all measures), and confirm JARS-Quant in Disclosures. [Before peer review]</div></article><article class="card green" id="card-plagiarism-check"><div class="card-head"><span class="badge green">MET</span><span class="card-id">plagiarism-check</span><span class="jump off">no anchor</span></div><h4>Plagiarism Check</h4><div class="card-body">Open-corpus similarity check (120/158 phrases searched in Europe PMC &amp; OpenAlex): 1.5% overlap across 10 sources (green; max single source 1.0%, 39 words), restricted to standardized rating-scale anchors and DERS item stems. [Met]</div></article><article class="card yellow" id="card-references"><div class="card-head"><span class="badge yellow">BEFORE</span><span class="card-id">references</span><a href="#mark-references" class="jump" title="1 highlight(s)">1&times;</a></div><h4>References</h4><div class="card-body">In-text citation Terlizzi &amp; Zablotsky (2024) is absent from References, and single-authored Orben, A. (2020) is cited in text as &#x27;Orben et al., 2020&#x27;. All 35 listed references resolve via DOI/URL with 0 retractions or PubPeer flags. [Before peer review]</div></article><article class="card green" id="card-retractions"><div class="card-head"><span class="badge green">MET</span><span class="card-id">retractions</span><span class="jump off">no anchor</span></div><h4>Retractions</h4><div class="card-body">ChetaMeck verified all cited references against the RetractionWatch database: 0 retracted works found. [Met]</div></article><article class="card grey" id="card-run-through-problematic-paper-screener"><div class="card-head"><span class="badge grey">NOTCHK</span><span class="card-id">run-through-problematic-paper-screener</span><span class="jump off">no anchor</span></div><h4>Run through Problematic Paper Screener</h4><div class="card-body">Not run automatically; remains an Editorial Board manual check if desired. [Not checked]</div></article><article class="card grey" id="card-screen-authors-on-pubpeer"><div class="card-head"><span class="badge grey">NOTCHK</span><span class="card-id">screen-authors-on-pubpeer</span><span class="jump off">no anchor</span></div><h4>Screen authors on Pubpeer</h4><div class="card-body">ChetaMeck screened cited references on PubPeer (0 flagged); manual PubPeer screening of submitting authors was not performed by the Editorial Board. [Not checked]</div></article><article class="card green" id="card-social-impact-responsibility"><div class="card-head"><span class="badge green">MET</span><span class="card-id">social-impact-responsibility</span><span class="jump off">no anchor</span></div><h4>Social Impact &amp; Responsibility</h4><div class="card-body">Dedicated Social Impact &amp; Responsibility section present ([P85-P86]), addressing generalization across socio-historical contexts and racially/ethnically/LGBTQ+ diverse emerging adults. [Met]</div></article><article class="card yellow" id="card-statistical-reporting-issues"><div class="card-head"><span class="badge yellow">BEFORE</span><span class="card-id">statistical-reporting-issues</span><a href="#mark-statistical-reporting-issues" class="jump" title="3 highlight(s)">3&times;</a></div><h4>Statistical Reporting Issues</h4><div class="card-body">Tables 1-6 reproduce cleanly (0 R vs Python discrepancies; 0 imprecise MetaCheck p-values), but before review fix: (1) Table 2 mislabeled &#x27;Table 1.&#x27;; (2) SMCSQ alpha=.84 vs .91 swap; (3) PSQI cutoff &#x27;66.0% (PSQ &gt;= 5)&#x27; (93/141) vs Buysse/PSQI_cut &#x27;PSQI &gt; 5&#x27; (68/135 = 50.4%); (4) undocumented SPSS SUM() partial-missingness (IDs 72761, 74779, 75220, 71920) &amp; NegAffect wording (&gt;3 vs &gt;2 missing); (5) passive x familiar r = -.16 exact p = .054 (printed .05). [Before peer review]</div></article><article class="card grey" id="card-study-protocol"><div class="card-head"><span class="badge grey">N/A</span><span class="card-id">study-protocol</span><span class="jump off">no anchor</span></div><h4>Study Protocol</h4><div class="card-body">Secondary analysis of Wave 2 data (Spring 2025) from an existing university cohort study; sampling, retention (141/195 = 72.3%), and incentives ($100 baseline / $50 follow-up) are described in Methods. [Not applicable]</div></article><article class="card grey" id="card-study-registration"><div class="card-head"><span class="badge grey">N/A</span><span class="card-id">study-registration</span><span class="jump off">no anchor</span></div><h4>Study Registration</h4><div class="card-body">Disclosures explicitly state &#x27;This study was not pre-registered&#x27; (Cover letter marks Preregistered N/A; RegCheck status: no_preregistration). Appropriate for secondary follow-up analysis of an existing cohort. [Not applicable]</div></article><article class="card yellow" id="card-supplementary-materials"><div class="card-head"><span class="badge yellow">BEFORE</span><span class="card-id">supplementary-materials</span><span class="jump off">no anchor</span></div><h4>Supplementary Materials</h4><div class="card-body">Supplemental data CSV and SPSS syntax DOCX are present in OJS, but syntax should be converted to clean runnable .sps without double-reversal or missing Component 2 logic, accompanied by a codebook. [Before peer review]</div></article><article class="card green" id="card-url-integrity"><div class="card-head"><span class="badge green">MET</span><span class="card-id">url-integrity</span><span class="jump off">no anchor</span></div><h4>URL Integrity</h4><div class="card-body">All 37 checked URLs/DOIs resolve to live pages: 22 HTTP 200 OK (SocArXiv preprint, CDC, Pew, Mind Garden, Schwartz 2024, Buysse 1989) and 14 HTTP 403/202 bot-protection blocks on valid publisher articles; 0 broken links. [Met]</div></article><h3 class="panel-src">Editorial summary <span class="cnt">3</span></h3><article class="card grey" id="card-automated-manuscript-screening-metacheck-chetameck-regcheck"><div class="card-head"><span class="badge grey">INFO</span><span class="card-id">automated-manuscript-screening-metacheck-chetameck-regcheck</span><span class="jump off">no anchor</span></div><h4>Automated Manuscript Screening (MetaCheck, ChetaMeck &amp; RegCheck)</h4><div class="card-body">Remote MetaCheck (v0.5.2.32, GROBID XML): Exact P-Values green (0/17 imprecise or impossible p-values); Non-Significant P Value Check flagged 3 values (p = .503, .729, .450), all phrased appropriately as non-significant; StatCheck &amp; Effect Sizes N/A (regression tables + r/beta formatting rather than APA t/F tests); Ethics Approval green on text detection, though Participants masks the IRB name and omits explicit approval/exemption and consent details.<br>ChetaMeck (v0.6.3, filtered): Red on Funding/COI only because disclosures live in a separate Cover+page+with+identifying+info.docx rather than the masked manuscript (must be merged and unmasked for R2 open peer review). Reference consistency (8 post-filter orphans) identifies 1 genuinely missing bibliography entry (Terlizzi &amp; Zablotsky, 2024) plus GROBID corporate-author split artifacts; Reference accuracy flags normal online-first vs. print-issue years (JCMC 2023/2024, SSCR 2015/2016) and single-author Orben (2020) cited as &#x27;Orben et al., 2020&#x27;. Zero retractions, zero miscitations, zero PubPeer reference flags.<br>URL verification (check_links.py): 22/36 unique URLs/DOIs plus full Buysse et al. (1989) DOI (https://doi.org/10.1016/0165-1781(89)90047-4) returned HTTP 200 OK (including SocArXiv preprint mzb8v_v1/v2, CDC YRBS, Pew Research, Mind Garden, Schwartz et al., and Buysse et al.); 14 publisher landing pages returned HTTP 403/202 bot challenges on valid articles; 0 dead 404 URLs.<br>RegCheck.app: Scanned manuscript cleanly and returned status &#x27;no_preregistration&#x27; (&#x27;No preregistration detected in manuscript; RegCheck.app not run&#x27;), consistent with explicit Disclosures (&#x27;This study was not pre-registered&#x27;).</div></article><article class="card grey" id="card-plagiarism-text-overlap-screening"><div class="card-head"><span class="badge grey">INFO</span><span class="card-id">plagiarism-text-overlap-screening</span><span class="jump off">no anchor</span></div><h4>Plagiarism &amp; Text-Overlap Screening</h4><div class="card-body">Open-corpus scan (Europe PMC &amp; OpenAlex, 120/158 distinctive 9-word phrases searched, seed 431615; 3,862 scored words of 4,720 total, 693 quoted words excluded): 1.5% overall text overlap across 10 sources (green).<br>Top matches (Rizvi et al., 2022 at 1.0% / 39 words; Eweida et al., 2026 at 0.8% / 30 words; Larionow et al., 2025 at 0.7% / 27 words) consist solely of standard scale anchors (&#x27;0 = not at all to 3 = nearly every day&#x27;) and verbatim DERS item prompts where smart/nested quotes bypassed quote exclusion. No substantive overlap.</div></article><article class="card grey" id="card-reproai-dual-language-computational-audit-r-4-6-1-python-3-12"><div class="card-head"><span class="badge grey">INFO</span><span class="card-id">reproai-dual-language-computational-audit-r-4-6-1-python-3-12</span><span class="jump off">no anchor</span></div><h4>ReproAI Dual-Language Computational Audit (R 4.6.1 &amp; Python 3.12)</h4><div class="card-body">Independent reimplementation across both base R 4.6.1 and Python 3.12 produced 0 cross-language discrepancies across all demographics, 18 Cronbach&#x27;s alphas, Table 1 descriptives/28 correlations, and Tables 2-6 OLS regressions against Open access data.csv (141 x 211).<br>Substantive findings verified verbatim: Table 2 (int_sx, n=139, R2=.005) active SMU online B=0.859, beta=.066, p=.450; Table 3 (negaffect_sum, n=138, R2=.060) B=1.105, beta=.244, p=.005; Table 4 (DERS, n=136, R2=.117) B=1.644, beta=.314, p&lt;.001; Table 5 (PSQI, n=134, R2=.052) B=0.961, beta=.227, p=.010; Table 6 (burnout, n=124, R2=.109) B=4.989, beta=.326, p&lt;.001.<br>Risk register summary (0 P0 / 0 P1 / 5 P2 / 3 P3): DERS CSV items pre-reversed vs. SPSS RECODE (4.00-point Awareness hazard); .docx SPSS syntax omits PSQI Component 2 derivation and has 2 syntax errors plus no CSV/Table 1 code; Methods prose swaps SMCSQ familiar (alpha=.84) vs. online-only (alpha=.91) examples and alphas; partial SUM() missingness (IDs 72761, 74779, 75220, 71920; conclusions robust in complete-case sensitivity models); PSQI clinical cutoff prose &#x27;66.0% (PSQ &gt;= 5)&#x27; vs. Buysse/SPSS &#x27;PSQI &gt; 5&#x27; (50.4%); missing persistent repository deposit/codebook and anonymous masking.</div></article>
+  </div>
+</div>
+<script>
+function toggleTheme() {
+  var d = document.documentElement;
+  d.setAttribute('data-theme', d.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+}
+// clicking a card scrolls to its first highlight (if any)
+document.querySelectorAll('.card .jump').forEach(function(a) {
+  a.addEventListener('click', function(e) {
+    e.preventDefault();
+    var fid = this.closest('.card').id.replace('card-','');
+    var m = document.querySelector('mark[data-find="'+fid+'"]');
+    if (m) { m.scrollIntoView({behavior:'smooth', block:'center'});
+               m.style.outline='2px solid '+getComputedStyle(document.documentElement).getPropertyValue('--accent');
+               setTimeout(function(){m.style.outline='';},1500); }
+  });
+});
+// clicking a highlight scrolls to its card
+document.querySelectorAll('mark[data-find]').forEach(function(m) {
+  m.style.cursor='pointer';
+  m.addEventListener('click', function() {
+    var c = document.getElementById('card-'+this.getAttribute('data-find'));
+    if (c) { c.scrollIntoView({behavior:'smooth', block:'center'}); c.style.outline='2px solid #009dd0'; setTimeout(function(){c.style.outline='';},1500); }
+  });
+});
+</script>
+</body></html>
