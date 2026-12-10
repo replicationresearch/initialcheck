@@ -31,6 +31,10 @@ except Exception:  # pragma: no cover
     _MD_AVAILABLE = False
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+_TOOLS_DIR = Path(__file__).resolve().parent
+if str(_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TOOLS_DIR))
+import run_regcheck  # noqa: E402
 
 # ---------------------------------------------------------------------------
 # Desk-stage signal normalisation
@@ -248,13 +252,29 @@ def locate_report(path: Path, fname: str) -> str:
     return fname
 
 
+def _regcheck_result(path: Path) -> dict:
+    rc_json = path / "metacheck_run" / "regcheck_result.json"
+    if not rc_json.exists():
+        return {}
+    return read_json(rc_json)
+
+
+def regcheck_setup_banner(path: Path) -> str:
+    """Return a prominent RegCheck.app setup-required notice when API key is missing."""
+    return run_regcheck.regcheck_setup_banner_from_dir(path, heading_id="regcheck-setup-required")
+
+
 def checks_summary_html(path: Path) -> str:
-    """Per-tool brief results, from summaries.json."""
+    """Per-tool brief results, from summaries.json (plus auto RegCheck row if present)."""
     sj = read_json(path / "summaries.json")
-    if not sj:
+    rc_data = _regcheck_result(path)
+    is_rc_setup = rc_data.get("status") == "skipped_no_api_key"
+    rc_report_exists = (path / "metacheck_run" / "regcheck_report.html").exists()
+    if not sj and not rc_report_exists:
         return ""
     rows = []
-    for fname, result in sj.items():
+    saw_rc = False
+    for fname, result in (sj or {}).items():
         href = url_enc(locate_report(path, fname))
         label = fname
         if fname.startswith("chetameck_report_"):
@@ -265,15 +285,28 @@ def checks_summary_html(path: Path) -> str:
             label = "Plagiarism / text overlap"
         elif fname.startswith("regcheck_report"):
             label = "RegCheck (preregistration comparison)"
+            saw_rc = True
         elif fname.startswith("metacheck_ref_consistency"):
             label = "Reference consistency (metacheck)"
         elif fname.startswith("REPROAI_REPORT"):
             label = "ReproAI reproducibility"
         elif fname.startswith("AUSGABE"):
             label = "SPSS output (author)"
+        res_html = html.escape(str(result))
+        if fname.startswith("regcheck_report") and is_rc_setup:
+            res_html = '<span class="status status-amber">SETUP REQUIRED</span> ' + res_html
         rows.append(
             f'<tr><td><a href="{href}" target="_blank">{html.escape(label)}</a></td>'
-            f'<td>{html.escape(str(result))}</td></tr>')
+            f'<td>{res_html}</td></tr>')
+    if rc_report_exists and not saw_rc:
+        rc_sum = str(rc_data.get("summary_text") or "See the report for details.").strip()
+        rc_html = html.escape(rc_sum)
+        if is_rc_setup:
+            rc_html = '<span class="status status-amber">SETUP REQUIRED</span> ' + rc_html
+        rows.append(
+            '<tr><td><a href="metacheck_run/regcheck_report.html" target="_blank">'
+            'RegCheck (preregistration comparison)</a></td>'
+            f'<td>{rc_html}</td></tr>')
     return ('<table><thead><tr><th>Check</th><th>Brief result</th></tr></thead>'
             f'<tbody>{"".join(rows)}</tbody></table>')
 
@@ -439,7 +472,7 @@ table.sortable th.sortable{cursor:pointer;user-select:none;}
 table.sortable th.sortable .arrow{display:inline-block;margin-left:.3rem;font-size:.7rem;opacity:.35;}
 table.sortable th.sortable.asc .arrow::after{content:"\25B2";opacity:1;}
 table.sortable th.sortable.desc .arrow::after{content:"\25BC";opacity:1;}
-"""
+""" + run_regcheck.SETUP_NOTICE_CSS
 
 JS_COMMON = """
 function collectEmails(){ return window.R2_SUB.emails || {}; }
@@ -650,8 +683,9 @@ def render_submission(sid, path, base, out_dir):
         email_html = "".join(blocks)
         email_js = (f"<script>window.R2_SUB={{id:{json.dumps(sid)},emails:{json.dumps(emails_js)}}};</script>")
 
-    # Checks summary + outcomes + build provenance
+    # Checks summary + outcomes + build provenance + optional RegCheck setup banner
     checks_html = checks_summary_html(path)
+    regcheck_banner = regcheck_setup_banner(path)
     outcomes = outcomes_html(findings)
     prov = extract_provenance(oc_text)
     prov_html = ""
@@ -720,6 +754,7 @@ def render_submission(sid, path, base, out_dir):
 {title_html}
 <p>{signal_badge(sig_label, sig_color)}</p>
 {"<p class='signal-note' style='color:var(--muted);margin:.2rem 0 1rem;'>"+html.escape(sig_note)+"</p>" if sig_note else ""}
+{regcheck_banner}
 {content}
 </main>
 </div>

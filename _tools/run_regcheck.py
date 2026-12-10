@@ -15,8 +15,10 @@ Credits:
 Configuration:
   Set ``regcheck_api_key`` in git-ignored ``config.json`` or set the
   ``REGCHECK_API_KEY`` environment variable (never commit keys).
-  If no key is configured, ``run_regcheck`` logs a note and skips cleanly so
-  the rest of the pipeline continues uninterrupted.
+  If no key is configured, ``run_regcheck`` writes a prominent setup-required
+  notice to ``regcheck_report.html``, ``regcheck_result.json``, and console
+  output explaining how the integration works and how to configure an API key,
+  while allowing the remaining checks to continue.
 """
 from __future__ import annotations
 
@@ -33,7 +35,10 @@ import zipfile
 from pathlib import Path
 from typing import Any
 
-import requests
+try:
+    import requests
+except ImportError:  # pragma: no cover - stdlib-only contexts such as build_site.py
+    requests = None  # type: ignore[assignment]
 
 try:
     import _config
@@ -69,6 +74,15 @@ _STOPWORDS = {
     "these", "they", "this", "through", "using", "were", "what", "when", "where",
     "which", "while", "with", "within", "would",
 }
+
+SETUP_NOTICE_CSS = """
+.notice-big{border:2px solid #d97706;border-left:8px solid #b45309;background:#fff8eb;
+padding:1.1rem 1.25rem;border-radius:6px;margin:1.1rem 0;color:#1c2733}
+.notice-big h3{margin:0 0 .5rem;color:#92400e;font-size:1.18rem}
+.notice-big ol{margin:.5rem 0 .5rem 1.3rem;padding:0}
+.notice-big ul{margin:.4rem 0 .6rem 1.3rem;padding:0}
+.notice-big li{margin:.3rem 0}
+"""
 
 _CSS = """
 :root{--accent:#009dd0;--accent-dark:#00769c;--accent-soft:#e6f5fa;--ink:#1c2733;
@@ -107,10 +121,12 @@ margin:.9rem 0;background:var(--bg-alt)}
 details summary{cursor:pointer;font-weight:700;color:var(--accent-dark)}
 code{background:var(--bg-alt);padding:.1rem .35rem;border-radius:3px;font-size:.85em;color:var(--accent-dark)}
 .note{color:var(--muted);font-size:.9rem}
-"""
+""" + SETUP_NOTICE_CSS
 
 
 def _default_session() -> requests.Session:
+    if requests is None:
+        raise RuntimeError("The 'requests' package is required for RegCheck HTTP calls.")
     s = requests.Session()
     s.headers.update({"User-Agent": "R2InitialCheck/1.0 (+https://www.replicationresearch.org)"})
     return s
@@ -963,9 +979,16 @@ def _build_summary_text(payload: dict[str, Any]) -> str:
         return "No preregistration detected in manuscript; RegCheck.app not run."
     if status == "skipped_no_api_key":
         n_det = len(payload.get("detected_preregistrations") or [])
+        if n_det > 0:
+            return (
+                f"SETUP REQUIRED: {n_det} preregistration(s) detected, but RegCheck.app "
+                "was not run because no API key is configured. Set regcheck_api_key in "
+                "config.json or REGCHECK_API_KEY (see report for setup steps)."
+            )
         return (
-            f"Detected {n_det} preregistration(s), but RegCheck.app skipped "
-            "(no REGCHECK_API_KEY / config.json regcheck_api_key configured)."
+            "SETUP REQUIRED: No RegCheck.app API key is configured (0 preregistrations "
+            "detected in this manuscript). Set regcheck_api_key in config.json or "
+            "REGCHECK_API_KEY (see report for setup steps)."
         )
     if status == "error":
         comps = payload.get("comparisons") or []
@@ -986,6 +1009,149 @@ def _build_summary_text(payload: dict[str, Any]) -> str:
     )
 
 
+def format_console_setup_notice(
+    detected: list[dict[str, Any]] | None = None,
+    base_url: str = DEFAULT_BASE_URL,
+) -> str:
+    """Format a prominent terminal setup notice when no RegCheck.app API key is configured."""
+    det = detected or []
+    lines = [
+        "=" * 74,
+        "=== REGCHECK.APP SETUP REQUIRED ===",
+        "Automated preregistration comparison was NOT run because no RegCheck.app",
+        "API key (rc_live_...) is configured in config.json, REGCHECK_API_KEY, or",
+        "--regcheck-api-key.",
+        "",
+        f"Detected preregistrations in manuscript: {len(det)}",
+    ]
+    for c in det:
+        src = c.get("osf_url") or c.get("source") or c.get("registration_id") or ""
+        title = c.get("title") or c.get("label") or ""
+        lines.append(f"  - {title} ({src})" if title and src else f"  - {src or title}")
+    lines.extend([
+        "",
+        "How it works:",
+        "  _tools/run_checks.py and _tools/run_regcheck.py scan the manuscript for",
+        "  OSF registrations (including attached protocol files), AsPredicted PDFs,",
+        f"  and clinical trial IDs, submit them privately to {base_url.rstrip('/')}/api/v1/compare,",
+        "  poll until finished, and write regcheck_report.html + regcheck_result.json",
+        "  as a starting point for Step 4 preregistration verification.",
+        "",
+        "How to set it up (one-time setup):",
+        f"  1. Sign in at {base_url.rstrip('/')}/login -> Profile -> create an API key (rc_live_...).",
+        '  2. Add "regcheck_api_key": "rc_live_..." to local git-ignored config.json',
+        "     (copy config.example.json to config.json), or set REGCHECK_API_KEY.",
+        '  3. Re-run: python _tools/run_regcheck.py "<manuscript.pdf>" "<metacheck_run_dir>"',
+        "=" * 74,
+    ])
+    return "\n".join(lines)
+
+
+def setup_notice_html(
+    detected: list[dict[str, Any]] | None = None,
+    base_url: str = DEFAULT_BASE_URL,
+    report_href: str | None = None,
+    heading_id: str | None = "regcheck-setup-required",
+) -> str:
+    """Render a prominent HTML setup banner for missing RegCheck.app API key runs."""
+    esc = html.escape
+    det = detected or []
+    base = base_url.rstrip("/")
+    id_attr = f' id="{esc(heading_id)}"' if heading_id else ""
+
+    if det:
+        det_items = []
+        for c in det:
+            src = c.get("osf_url") or c.get("source") or c.get("registration_id") or ""
+            title = c.get("title") or c.get("label") or src
+            if src.startswith(("http://", "https://")):
+                src_html = f'<a href="{esc(src)}" target="_blank">{esc(src)}</a>'
+            else:
+                src_html = f"<code>{esc(src)}</code>"
+            det_items.append(
+                f"<li><strong>{esc(title)}</strong>"
+                + (f" ({src_html})" if src and src != title else "")
+                + "</li>"
+            )
+        det_block = (
+            f"<p><strong>Detected in this manuscript:</strong> {len(det)} preregistration(s) "
+            "ready for automated comparison once configured:</p>"
+            f"<ul>{''.join(det_items)}</ul>"
+        )
+    else:
+        det_block = (
+            "<p><strong>Detected in this manuscript:</strong> 0 preregistrations were "
+            "auto-detected (configure the key so future preregistered checks or explicit "
+            "<code>--prereg</code> runs submit automatically).</p>"
+        )
+
+    link_block = (
+        f'<p><a href="{esc(report_href)}" target="_blank">Open RegCheck report / setup details</a></p>'
+        if report_href
+        else ""
+    )
+
+    return (
+        f'<div class="notice-big"{id_attr}>'
+        "<h3>&#9888;&#65039; RegCheck.app API Key Setup Required &mdash; Automated Preregistration Comparison Was Not Run</h3>"
+        "<p>No <code>RegCheck.app</code> API key (<code>rc_live_...</code>) was found in "
+        "<code>config.json</code> (<code>regcheck_api_key</code>), "
+        "<code>REGCHECK_API_KEY</code>, or <code>--regcheck-api-key</code>, so this initial "
+        "check could not run the automated preregistration comparison.</p>"
+        f"{det_block}"
+        "<p><strong>How it works:</strong> <code>_tools/run_checks.py</code> and "
+        "<code>_tools/run_regcheck.py</code> automatically scan manuscripts for "
+        "preregistrations (OSF registrations, attached protocol/report files on open-ended "
+        "OSF registrations, AsPredicted PDFs, or clinical trial registry IDs), upload the "
+        f'manuscript and preregistration to <a href="{esc(base)}/api" target="_blank">'
+        f"<code>{esc(base)}/api/v1/compare</code></a> with <strong>private</strong> report "
+        "visibility by default so unpublished submissions remain private to your account, poll "
+        "until completion, and save <code>regcheck_report.html</code> + "
+        "<code>regcheck_result.json</code> as a starting point for Step 4 manual verification.</p>"
+        "<p><strong>How to set it up (one-time setup):</strong></p>"
+        "<ol>"
+        f'<li>Sign in or create an account at <a href="{esc(base)}/login" target="_blank">'
+        f"{esc(base)}/login</a>, open your <strong>Profile</strong>, and create an API key "
+        "(<code>rc_live_...</code>).</li>"
+        '<li>Add <code>"regcheck_api_key": "rc_live_..."</code> to your local git-ignored '
+        "<code>config.json</code> at the repo root (copy <code>config.example.json</code> to "
+        "<code>config.json</code> if needed), or set the <code>REGCHECK_API_KEY</code> "
+        "environment variable.</li>"
+        '<li>Re-run <code>python _tools/run_regcheck.py "&lt;manuscript.pdf&gt;" "&lt;metacheck_run_dir&gt;"</code> '
+        "(and rebuild <code>OUTCOMES.html</code> with <code>python _tools/build_outcomes.py ...</code>).</li>"
+        "</ol>"
+        f"{link_block}"
+        "</div>"
+    )
+
+
+def regcheck_setup_banner_from_dir(
+    root_dir: str | Path,
+    heading_id: str | None = "regcheck-setup-required",
+) -> str:
+    """Return the setup-required HTML banner if root_dir contains a missing-key RegCheck run."""
+    root = Path(root_dir)
+    rc_json = root / "metacheck_run" / "regcheck_result.json"
+    if not rc_json.exists():
+        rc_json = next(root.rglob("regcheck_result.json"), None)  # type: ignore[assignment]
+    if not rc_json or not rc_json.exists():
+        return ""
+    try:
+        data = json.loads(rc_json.read_text(encoding="utf-8"))
+    except Exception:
+        return ""
+    if data.get("status") != "skipped_no_api_key":
+        return ""
+    rep_path = rc_json.parent / "regcheck_report.html"
+    report_href = rep_path.relative_to(root).as_posix() if rep_path.exists() else None
+    return setup_notice_html(
+        detected=data.get("detected_preregistrations") or [],
+        base_url=data.get("base_url") or DEFAULT_BASE_URL,
+        report_href=report_href,
+        heading_id=heading_id,
+    )
+
+
 def render_html(payload: dict[str, Any], manuscript_name: str = "") -> str:
     """Render a standalone R2 house-style HTML report for a RegCheck.app run."""
     esc = html.escape
@@ -994,6 +1160,8 @@ def render_html(payload: dict[str, Any], manuscript_name: str = "") -> str:
     skipped = payload.get("skipped_candidates") or []
     summary_text = payload.get("summary_text") or _build_summary_text(payload)
     generated = payload.get("generated_at") or datetime.date.today().isoformat()
+    base_url = payload.get("base_url", DEFAULT_BASE_URL)
+    is_missing_key = payload.get("status") == "skipped_no_api_key"
 
     parts = [
         '<!doctype html><html lang="en"><head><meta charset="utf-8">',
@@ -1002,18 +1170,23 @@ def render_html(payload: dict[str, Any], manuscript_name: str = "") -> str:
         f"<style>{_CSS}</style></head><body>",
         "<h2>RegCheck Preregistration Comparison</h2>",
         f'<p class="note">Manuscript: <code>{esc(manuscript_name or "manuscript")}</code> · '
-        f'Generated: {esc(generated)} · Server: <a href="{esc(payload.get("base_url", DEFAULT_BASE_URL))}" '
-        f'target="_blank">{esc(payload.get("base_url", DEFAULT_BASE_URL))}</a></p>',
-        '<div class="box warn"><strong>Editorial note:</strong> These judgements are generated '
-        'by a large language model via <a href="https://regcheck.app" target="_blank">RegCheck.app</a> '
-        '(<a href="https://github.com/JamieCummins/regcheck" target="_blank">Cummins et al.</a>). '
-        "Treat flagged items as pointers for manual editorial inspection (Step 4 of the runbook), "
-        "not as automated conclusions.</div>",
-        f"<p><strong>Summary:</strong> {esc(summary_text)}</p>",
+        f'Generated: {esc(generated)} · Server: <a href="{esc(base_url)}" '
+        f'target="_blank">{esc(base_url)}</a></p>',
     ]
 
-    if not comparisons:
-        parts.append(f'<div class="box">{esc(summary_text)}</div>')
+    if is_missing_key:
+        parts.append(setup_notice_html(detected, base_url=base_url, report_href=None, heading_id="regcheck-setup-required"))
+    else:
+        parts.extend([
+            '<div class="box warn"><strong>Editorial note:</strong> These judgements are generated '
+            'by a large language model via <a href="https://regcheck.app" target="_blank">RegCheck.app</a> '
+            '(<a href="https://github.com/JamieCummins/regcheck" target="_blank">Cummins et al.</a>). '
+            "Treat flagged items as pointers for manual editorial inspection (Step 4 of the runbook), "
+            "not as automated conclusions.</div>",
+            f"<p><strong>Summary:</strong> {esc(summary_text)}</p>",
+        ])
+        if not comparisons:
+            parts.append(f'<div class="box">{esc(summary_text)}</div>')
 
     compared_sources = set()
     for idx, comp in enumerate(comparisons, start=1):
@@ -1092,7 +1265,7 @@ def render_html(payload: dict[str, Any], manuscript_name: str = "") -> str:
                 )
             parts.append("</tbody></table></details>")
 
-    extra_cands = [
+    extra_cands = [] if is_missing_key else [
         c for c in detected
         if (c.get("source") or c.get("osf_url") or "") not in compared_sources
     ]
@@ -1214,17 +1387,16 @@ def run(
         "summary_text": "",
     }
 
-    if not detected:
+    if not eff_key:
+        payload["status"] = "skipped_no_api_key"
+        payload["summary_text"] = _build_summary_text(payload)
+        notice = format_console_setup_notice(detected, base_url=eff_url)
+        for line in notice.splitlines():
+            log(line)
+    elif not detected:
         payload["status"] = "no_preregistration"
         payload["summary_text"] = _build_summary_text(payload)
         log(f"RegCheck: {payload['summary_text']}")
-    elif not eff_key:
-        payload["status"] = "skipped_no_api_key"
-        payload["summary_text"] = _build_summary_text(payload)
-        log(
-            f"NOTE: RegCheck: {payload['summary_text']} "
-            "Set regcheck_api_key in config.json or REGCHECK_API_KEY to enable."
-        )
     else:
         targets = detected if max_comparisons == 0 else detected[:max_comparisons]
         comparisons: list[dict[str, Any]] = []
@@ -1265,7 +1437,7 @@ def run(
     json_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
 
     html_path: Path | None = None
-    if payload["status"] == "completed" or write_html_always:
+    if payload["status"] in ("completed", "skipped_no_api_key") or write_html_always:
         html_path = out_path / "regcheck_report.html"
         html_path.write_text(render_html(payload, manuscript_name=paper_path.name), encoding="utf-8")
         log(f"RegCheck: report written to {html_path}")
@@ -1273,6 +1445,8 @@ def run(
     return {
         "status": payload["status"],
         "summary_text": payload["summary_text"],
+        "base_url": eff_url,
+        "detected_preregistrations": detected,
         "json": str(json_path),
         "html": str(html_path) if html_path else None,
         "detected_count": len(detected),

@@ -266,6 +266,19 @@ def main():
     print("\n===== RESULT =====")
     print(json.dumps(res, indent=2, ensure_ascii=False, default=str))
     print("\nDone. Reports (HTML) are in:", args.outdir)
+    rc_out = res.get("regcheck")
+    if isinstance(rc_out, dict) and rc_out.get("status") == "skipped_no_api_key":
+        try:
+            import run_regcheck
+            print(
+                "\n"
+                + run_regcheck.format_console_setup_notice(
+                    rc_out.get("detected_preregistrations") or [],
+                    base_url=rc_out.get("base_url") or run_regcheck.DEFAULT_BASE_URL,
+                )
+            )
+        except Exception:
+            pass
 
 
 if __name__ == "__main__":

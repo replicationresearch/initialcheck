@@ -168,8 +168,11 @@ Run with the metacheck venv (the driver auto-detects a working GROBID server):
   trial IDs), submits the top-ranked candidate to `https://regcheck.app/api/v1/compare`,
   polls until finished, and writes `metacheck_run\regcheck_report.html` +
   `metacheck_run\regcheck_result.json`.
-  - Use `--no-regcheck` to skip it on a run; if no API key is configured, it logs
-    a note and skips cleanly.
+  - Use `--no-regcheck` to skip it on a run. If no API key is configured, it
+    writes a prominent **"RegCheck.app API Key Setup Required"** notice to
+    `metacheck_run\regcheck_report.html`, `OUTCOMES.html`, the built site page,
+    and terminal output explaining how `RegCheck.app` works and how to configure
+    the key (the coding agent should also surface this clearly to the user).
   - To run RegCheck.app standalone or specify a preregistration explicitly:
     ```
     <venv-python> _tools\run_regcheck.py "<path-to-manuscript.pdf>" "results\<submission-id>\metacheck_run" ^

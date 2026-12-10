@@ -3,8 +3,13 @@ external path or URL to the manuscript and its data/code). The workflow, tools
 and standards are in this repo; read CHECK_RUNBOOK.md and AGENTS.md first.
 
 The .docx form should be updated (says template version) and its tables filled
-out. You can run metacheck / ChetaMeck via the metacheck venv configured in
-config.json (see CHECK_RUNBOOK.md Step 1).
+out. You can run metacheck / ChetaMeck / plagiarism / RegCheck.app via the
+metacheck venv configured in config.json (see CHECK_RUNBOOK.md Step 1). When
+`regcheck_api_key` (in config.json) or `REGCHECK_API_KEY` is configured,
+`run_checks.py` automatically detects preregistrations and submits the
+manuscript to `RegCheck.app`; if no API key is configured, keep the generated
+setup-required notice in the report and tell the user clearly that RegCheck.app
+API key setup is needed and how it works.
 
 Also run the ReproAI reproducibility check (next to the ReproCrowd check) with
 an HTML report in the R2 house style, and follow REPRO_STANDARDS.md in this repo.

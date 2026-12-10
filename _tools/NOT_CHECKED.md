@@ -8,6 +8,10 @@ they must be labelled clearly and, where relevant, handed to the handling editor
   editorial screen runs its own licence-free text-overlap check (plagcheck,
   open full texts + optional local-PDF folder), but the Board's own screening
   is not part of this screen.
+- **Automated RegCheck.app preregistration comparison** *(remove this item if
+  `regcheck_result.json` shows `"status": "completed"`)* — not run when no
+  `REGCHECK_API_KEY` / `config.json` `"regcheck_api_key"` is configured; requires
+  one-time API key setup from `https://regcheck.app/login` (see `regcheck_report.html` / `OUTCOMES.html`).
 - **Problematic Paper Screener** — not run (no access to the tool).
 - **PubPeer author screening** — not performed.
 - **ReproCrowd certification bundle** — not produced (the ReproAI reproducibility

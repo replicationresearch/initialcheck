@@ -33,6 +33,11 @@ Usage (run with the metacheck .venv Python):
 import argparse, datetime, json, os, re, sys, html
 from pathlib import Path
 
+_TOOLS_DIR = Path(__file__).resolve().parent
+if str(_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TOOLS_DIR))
+import run_regcheck  # noqa: E402
+
 # Filename pattern -> (section label, kind)
 CHECK_PATTERNS = [
     (r"^metacheck_server_report\.html$", "Metacheck (remote server)", "report"),
@@ -187,6 +192,11 @@ def slugify(text):
     return text or "section"
 
 
+def regcheck_setup_banner(out_dir: Path) -> str:
+    """Return a prominent RegCheck.app setup-required banner when API key is missing."""
+    return run_regcheck.regcheck_setup_banner_from_dir(out_dir, heading_id="regcheck-setup-required")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
@@ -217,19 +227,24 @@ def main():
     rows = []
     for rel, label in checks:
         summary = summ.get(Path(rel).name, "").strip()
-        if not summary and Path(rel).name == "regcheck_report.html":
+        rc_data = None
+        if Path(rel).name == "regcheck_report.html":
             rc_json = (out_dir / rel).parent / "regcheck_result.json"
             if rc_json.exists():
                 try:
                     rc_data = json.loads(rc_json.read_text(encoding="utf-8"))
-                    summary = str(rc_data.get("summary_text") or "").strip()
                 except Exception:
-                    pass
+                    rc_data = None
+        if not summary and rc_data:
+            summary = str(rc_data.get("summary_text") or "").strip()
         if not summary:
             summary = "See the report for details."
+        summary_html = html.escape(summary)
+        if rc_data and rc_data.get("status") == "skipped_no_api_key":
+            summary_html = '<span class="badge before">SETUP REQUIRED</span> ' + summary_html
         rows.append(
             f'<tr><td><a href="{html.escape(rel)}">{html.escape(label)}</a></td>'
-            f'<td>{html.escape(summary)}</td></tr>')
+            f'<td>{summary_html}</td></tr>')
 
     # other documents
     docs = []
@@ -333,6 +348,8 @@ def main():
         toc_sections.append((sid, s["title"], True))
 
     copy_logo(out_dir, args.logo)
+    regcheck_banner = regcheck_setup_banner(out_dir)
+    setup_notice_css = run_regcheck.SETUP_NOTICE_CSS
 
     # --- left-hand table of contents ---
     toc_links = [
@@ -485,6 +502,7 @@ details.email summary{{cursor:pointer;font-weight:700;color:var(--accent-dark)}}
 details.email pre{{white-space:pre-wrap;font-family:"Carlito",Consolas,monospace;font-size:.85rem;color:var(--ink)}}
 .note{{color:var(--muted);font-size:.9rem}}
 hr{{border:none;border-top:2px solid var(--accent);margin:1.5rem 0}}
+{setup_notice_css}
 </style></head><body>
 
 <header class="r2-header">
@@ -509,6 +527,7 @@ hr{{border:none;border-top:2px solid var(--accent);margin:1.5rem 0}}
 <div class="layout">
 {toc_html}
 <main class="content">
+{regcheck_banner}
 <h2 id="documents">Documents</h2>
 <ul>{doc_list}</ul>
 <h2 id="checks-summary">Checks summary</h2>

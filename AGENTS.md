@@ -37,7 +37,7 @@ Read `CHECK_RUNBOOK.md` for the full SOP. This file is the short version.
 Dependencies (all external, documented in `CHECK_RUNBOOK.md` §1):
 - **metacheck** (R package) + **ChetaMeck** (Python) — via the metacheck venv.
 - **GROBID** (a free server, auto-detected) — for PDF parsing.
-- **RegCheck.app** ([Jamie Cummins et al.](https://github.com/JamieCummins/regcheck)) — optional API key in `config.json` (`regcheck_api_key`) for automatic preregistration comparison (`_tools/run_regcheck.py`).
+- **RegCheck.app** ([Jamie Cummins et al.](https://github.com/JamieCummins/regcheck)) — API key in `config.json` (`regcheck_api_key`) or `REGCHECK_API_KEY` for automatic preregistration comparison (`_tools/run_regcheck.py`). If unset when running the check, tell the user clearly that setup is required and how it works (sign in at `https://regcheck.app/login` -> Profile -> `rc_live_...` -> `config.json` `"regcheck_api_key"`, or prompt via `request_secret` if supported).
 - **ReproAI** reproducibility check + `REPRO_STANDARDS.md` (this repo).
 
 ---
@@ -75,7 +75,15 @@ given the manuscript + data/code at an external path or URL.
    into `results/<submission-id>/`:
    - `metacheck_run/` (metacheck + ChetaMeck + plagiarism HTML/JSON/XML;
      `metacheck_ref_consistency.html` is the reference-consistency report;
-     `regcheck_report.html` + `regcheck_result.json` when `RegCheck.app` ran)
+     `regcheck_report.html` + `regcheck_result.json` when `RegCheck.app` ran
+     or when setup was missing)
+   - **If `regcheck_result.json` has `"status": "skipped_no_api_key"`:** leave the
+     generated setup-required notice in `regcheck_report.html` and
+     `OUTCOMES.html`, record it under "What I did NOT check" in
+     `Editorial_Assessment.md`, and tell the user prominently in your final
+     reply that `RegCheck.app` API key setup is needed and how it works (auto-detects
+     preregistrations and submits privately to `https://regcheck.app/api/v1/compare`
+     once `regcheck_api_key` is added to git-ignored `config.json` or `REGCHECK_API_KEY`).
    - `ReproAI check/` (REPROAI_REPORT.html + JSON artifacts)
    - **Before using the authors' data/code** (Step 2b) verify the **license and
      any data-use terms** — especially anything that forbids automated/AI
