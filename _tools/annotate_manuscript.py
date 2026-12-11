@@ -503,6 +503,7 @@ def main():
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Annotated manuscript - {title}</title>
+<link rel="icon" type="image/png" href="../favicon.png">
 <style>
 :root {{
   --bg:#ffffff; --panel:#f6f6f8; --panel2:#eaeaf0; --line:#dcdce4;
@@ -660,8 +661,9 @@ document.querySelectorAll('mark[data-find]').forEach(function(m) {{
     if logo_src.exists():
         try:
             dst = out_dir / "logo.png"
-            if not dst.exists() or dst.stat().st_size != logo_src.stat().st_size:
-                dst.write_bytes(logo_src.read_bytes())
+            src_bytes = logo_src.read_bytes()
+            if not dst.exists() or dst.read_bytes() != src_bytes:
+                dst.write_bytes(src_bytes)
         except Exception:
             pass
 

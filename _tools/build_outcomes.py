@@ -127,8 +127,9 @@ def copy_logo(out_dir, logo_arg):
         return None
     try:
         dst = out_dir / "logo.png"
-        if not dst.exists() or dst.stat().st_size != src.stat().st_size:
-            dst.write_bytes(src.read_bytes())
+        src_bytes = src.read_bytes()
+        if not dst.exists() or dst.read_bytes() != src_bytes:
+            dst.write_bytes(src_bytes)
         return dst
     except Exception:
         return None
@@ -370,6 +371,7 @@ def main():
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Initial checks - {title}</title>
+<link rel="icon" type="image/png" href="../favicon.png">
 <style>
 :root{{
   --accent:#009dd0;          /* R2 logo cornflower blue */

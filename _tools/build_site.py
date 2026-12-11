@@ -776,6 +776,34 @@ def iter_submissions(results_dir: Path):
             yield p.name, p
 
 
+def _ensure_subpage_branding(dest: Path, out_dir: Path, logo: Path):
+    """Ensure every copied submission subpage under _site/<sid>/ uses the
+    /initialcheck logo.png and links to /initialcheck/favicon.png."""
+    if logo and logo.exists():
+        try:
+            shutil.copyfile(logo, dest / "logo.png")
+        except Exception:
+            pass
+    for html_file in dest.rglob("*.html"):
+        try:
+            with html_file.open("rb") as fh:
+                head_chunk = fh.read(32768)
+            low = head_chunk.lower()
+            if b'rel="icon"' in low or b"rel='icon'" in low or b'rel="shortcut icon"' in low:
+                continue
+            m = re.search(rb"<head\b[^>]*>", head_chunk, re.IGNORECASE)
+            if not m:
+                continue
+            ins_at = m.end()
+            rel_depth = len(html_file.relative_to(out_dir).parts) - 1
+            fav_href = ("../" * rel_depth) + "favicon.png"
+            tag = f'\n<link rel="icon" type="image/png" href="{fav_href}">'.encode("utf-8")
+            full_bytes = html_file.read_bytes()
+            html_file.write_bytes(full_bytes[:ins_at] + tag + full_bytes[ins_at:])
+        except Exception:
+            pass
+
+
 def build(results_dir: Path, out_dir: Path, base: str, logo: Path):
     out_dir.mkdir(parents=True, exist_ok=True)
     submissions = []
@@ -785,6 +813,7 @@ def build(results_dir: Path, out_dir: Path, base: str, logo: Path):
             shutil.rmtree(dest)
         shutil.copytree(path, dest)
         render_submission(sid, path, base, dest)
+        _ensure_subpage_branding(dest, out_dir, logo)
         meta = {"id": sid}
         findings = read_json(path / "findings.json")
         meta["signal"] = desk_signal_raw(findings)
