@@ -178,7 +178,29 @@ def md_to_html(text: str) -> str:
 # ---------------------------------------------------------------------------
 # Email parsing (Option A / Option B, numbered issues)
 # ---------------------------------------------------------------------------
+def clean_plain_email(text: str) -> str:
+    """Strip Markdown inline-code backticks and **bold** / *italic* wrappers so
+    author emails paste cleanly into OJS without stray grave accents."""
+    if not text:
+        return ""
+    s = text.replace("`", "")
+    s = re.sub(
+        r"(^|[\s(])\*\*(?=\S)([^*\n]*?\S)\*\*(?=[\s).,;:!?]|$)",
+        r"\1\2",
+        s,
+        flags=re.MULTILINE,
+    )
+    s = re.sub(
+        r"(^|[\s(])\*(?=[A-Za-z])([^*\n]*?[A-Za-z0-9])\*(?=[\s).,;:!?]|$)",
+        r"\1\2",
+        s,
+        flags=re.MULTILINE,
+    )
+    return s
+
+
 def parse_email(text: str):
+    text = clean_plain_email(text)
     chunks = re.split(r"\n={3,}\n", text)
     preamble = chunks[0].strip()
     options = []
@@ -578,10 +600,25 @@ table.sortable th.sortable.desc .arrow::after{content:"\\25BC";}
 """ + run_regcheck.SETUP_NOTICE_CSS + check_icons.ICON_CSS
 
 JS_COMMON = """
+function cleanPlainEmail(s){
+  return String(s||'')
+    .replace(/`+/g, '')
+    .replace(/(^|[\\s(])\\*\\*(?=\\S)([^*\\n]*?\\S)\\*\\*(?=[\\s).,;:!?]|$)/gm, '$1$2')
+    .replace(/(^|[\\s(])\\*(?=[A-Za-z])([^*\\n]*?[A-Za-z0-9])\\*(?=[\\s).,;:!?]|$)/gm, '$1$2');
+}
 function collectEmails(){ return window.R2_SUB.emails || {}; }
 function currentText(letter){ var ta=document.getElementById('ta-'+letter); return ta?ta.value:''; }
-function saveEmail(letter){ try{ localStorage.setItem('r2-email-'+window.R2_SUB.id+'-'+letter, currentText(letter)); }catch(e){} }
-function restoreEmail(letter){ try{ var v=localStorage.getItem('r2-email-'+window.R2_SUB.id+'-'+letter); if(v!==null){ document.getElementById('ta-'+letter).value=v; } }catch(e){} }
+function saveEmail(letter){ try{ localStorage.setItem('r2-email-'+window.R2_SUB.id+'-'+letter, cleanPlainEmail(currentText(letter))); }catch(e){} }
+function restoreEmail(letter){
+  try{
+    var key='r2-email-'+window.R2_SUB.id+'-'+letter;
+    var v=localStorage.getItem(key);
+    if(v!==null){
+      if(v.indexOf('`')!==-1){ localStorage.removeItem(key); return; }
+      document.getElementById('ta-'+letter).value=cleanPlainEmail(v);
+    }
+  }catch(e){}
+}
 function rebuild(letter){
   var em=collectEmails()[letter]; if(!em) return;
   var boxes=Array.prototype.slice.call(document.querySelectorAll('input[data-letter="'+letter+'"]'));
@@ -589,16 +626,30 @@ function rebuild(letter){
   var parts=[em.intro];
   sel.forEach(function(b){ parts.push(em.issues[parseInt(b.dataset.idx,10)].text); });
   if(em.outro){ parts.push(em.outro); }
-  document.getElementById('ta-'+letter).value=parts.filter(function(p){return p&&p.trim();}).join('\\n\\n');
+  document.getElementById('ta-'+letter).value=cleanPlainEmail(parts.filter(function(p){return p&&p.trim();}).join('\\n\\n'));
   saveEmail(letter);
 }
-function copyEmail(letter){ var t=currentText(letter); if(navigator.clipboard){ navigator.clipboard.writeText(t); } else { var ta=document.getElementById('ta-'+letter); ta.select(); document.execCommand('copy'); } }
-function downloadEmail(letter){
-  var t=currentText(letter); var blob=new Blob([t],{type:'text/markdown;charset=utf-8'});
-  var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
-  a.download='email-option-'+letter.toLowerCase()+'.md'; a.click();
+function copyEmail(letter){
+  var t=cleanPlainEmail(currentText(letter));
+  var ta=document.getElementById('ta-'+letter);
+  if(ta && ta.value!==t){ ta.value=t; saveEmail(letter); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t); }
+  else if(ta){ ta.select(); document.execCommand('copy'); }
 }
-function initEmails(){ Object.keys(collectEmails()).forEach(restoreEmail); }
+function downloadEmail(letter){
+  var t=cleanPlainEmail(currentText(letter)); var blob=new Blob([t],{type:'text/plain;charset=utf-8'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='email-option-'+letter.toLowerCase()+'.txt'; a.click();
+}
+function initEmails(){
+  Object.keys(collectEmails()).forEach(function(letter){
+    restoreEmail(letter);
+    var ta=document.getElementById('ta-'+letter);
+    if(ta){ ta.addEventListener('input', function(){ saveEmail(letter); }); }
+    var boxes=Array.prototype.slice.call(document.querySelectorAll('input[data-letter="'+letter+'"]'));
+    boxes.forEach(function(b){ b.addEventListener('change', function(){ rebuild(letter); }); });
+  });
+}
 document.addEventListener('DOMContentLoaded', initEmails);
 """
 
@@ -731,7 +782,7 @@ def render_email_block(letter, opt, sid):
   <textarea class="email-editor" id="ta-{letter}" spellcheck="false">{body_attr}</textarea>
   <div class="email-actions">
     <button class="btn" type="button" onclick="copyEmail('{letter}')">Copy</button>
-    <button class="btn ghost" type="button" onclick="downloadEmail('{letter}')">Download .md</button>
+    <button class="btn ghost" type="button" onclick="downloadEmail('{letter}')">Download .txt</button>
   </div>
 </div>"""
 

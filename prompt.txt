@@ -51,7 +51,9 @@ Very clearly label everything that you did not check (see `_tools/NOT_CHECKED.md
 
 Save all public outputs in `results/<submission-id>/` (never commit private raw
 submission files or private reviewer emails), including `Editorial_Assessment.md`,
-`Email_to_authors.txt` (following `_tools/Email_to_authors_template.txt`: Option A
+`Email_to_authors.txt` (pure plain text with zero Markdown backticks `` ` `` or
+`**bold**`/`*italic*` markers so it pastes cleanly into OJS, following
+`_tools/Email_to_authors_template.txt`: Option A
 opens by thanking the authors, noting scope fit, linking the initial editorial
 assessment at https://zenodo.org/records/18229852, asking for a revised manuscript
 alongside a point-by-point response letter in the journal system and an updated

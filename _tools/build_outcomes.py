@@ -93,12 +93,33 @@ def load_summaries(out_dir, explicit):
     return template
 
 
+def clean_plain_email(text: str) -> str:
+    """Strip Markdown inline-code backticks and **bold** / *italic* wrappers so
+    author emails paste cleanly into OJS without stray grave accents."""
+    if not text:
+        return ""
+    s = text.replace("`", "")
+    s = re.sub(
+        r"(^|[\s(])\*\*(?=\S)([^*\n]*?\S)\*\*(?=[\s).,;:!?]|$)",
+        r"\1\2",
+        s,
+        flags=re.MULTILINE,
+    )
+    s = re.sub(
+        r"(^|[\s(])\*(?=[A-Za-z])([^*\n]*?[A-Za-z0-9])\*(?=[\s).,;:!?]|$)",
+        r"\1\2",
+        s,
+        flags=re.MULTILINE,
+    )
+    return s
+
+
 def email_templates(out_dir):
     txt = ""
     for name in ("Email_to_authors.txt", "email_to_authors.txt", "Email_to_authors.md"):
         p = Path(out_dir) / name
         if p.exists():
-            txt = p.read_text(encoding="utf-8")
+            txt = clean_plain_email(p.read_text(encoding="utf-8"))
             break
     if not txt:
         return [], []

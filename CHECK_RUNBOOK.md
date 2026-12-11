@@ -327,7 +327,13 @@ shipped analysis script.
 Write `Editorial_Assessment.md` and `Email_to_authors.txt` from the findings,
 using `_tools\Email_to_authors_template.txt` as the canonical format (keep a
 short preamble line above the first `===...===` divider in `Email_to_authors.txt`
-so `build_site.py` parses both options cleanly). The email has two variants:
+so `build_site.py` parses both options cleanly). **Important — plain text only in
+`Email_to_authors.txt`:** editors copy and paste the email directly into OJS's
+email composer, which does not parse Markdown and renders grave accents (`` ` ``)
+as stray floating marks above adjacent letters; never use Markdown backticks
+(`` `...` ``), `**bold**`, or `*italic*` markers in `Email_to_authors.txt` (use
+standard double quotes `"..."` for filenames or verbatim quotes instead). The
+email has two variants:
 **A** send-back (numbered `REVISE` changes before open peer review, with no blank
 lines inside a numbered item and one blank line before the sign-off) and **B**
 assign-to-associate-editor (findings, `LATER` items for peer review, and checks
