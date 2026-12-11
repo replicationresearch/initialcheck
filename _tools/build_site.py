@@ -572,13 +572,13 @@ def render_index(submissions, out_dir, base, logo):
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>R2 Initial Editorial Checks</title>
-<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/png" href="favicon.png?v=red">
 <style>{CSS}</style></head><body>
 <header class="r2-header">
-  <img src="{url_enc(logo)}" alt="Replication Research (R2)" class="r2-logo">
+  <img src="{url_enc(logo)}?v=red" alt="Replication Research (R2)" class="r2-logo">
   <div class="r2-brand"><h1>Initial editorial checks</h1></div>
 </header>
-<p class="r2-description">All manuscripts submitted to Replication Research (R2) are subject to an initial editorial assessment before peer review. The assessment is carried out using the Initial Editorial Assessment Form (M&uuml;ller, M., R&ouml;seler, L., &amp; Wallrich, L., 2026, Version 1.01), available at <a href="https://doi.org/10.5281/zenodo.18229852" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.18229852</a>.</p>
+<p class="r2-description">All manuscripts submitted to Replication Research (R2) are subject to an initial editorial assessment before peer review. The assessment is carried out using the Initial Editorial Assessment Form (M&uuml;ller, M., R&ouml;seler, L., &amp; Wallrich, L., 2026), available on Zenodo at <a href="https://doi.org/10.5281/zenodo.17911972" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.17911972</a>; see also the <a href="TEMPLATE_Initial_Check_Report.html">revised checklist &amp; report template (Version 2.0)</a>.</p>
 <h2>Submissions checked</h2>
 {table}
 <script>{JS_SORT}</script>
@@ -735,10 +735,10 @@ def render_submission(sid, path, base, out_dir):
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)} — R2 initial check</title>
-<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="icon" type="image/png" href="../favicon.png?v=red">
 <style>{CSS}</style></head><body>
 <header class="r2-header">
-  <img src="../logo.png" alt="Replication Research (R2)" class="r2-logo">
+  <img src="../logo.png?v=red" alt="Replication Research (R2)" class="r2-logo">
   <div class="r2-brand">
     <p class="r2-kicker"><a href="../index.html">← All submissions</a></p>
     <h1>Initial editorial check</h1>
@@ -789,17 +789,23 @@ def _ensure_subpage_branding(dest: Path, out_dir: Path, logo: Path):
             with html_file.open("rb") as fh:
                 head_chunk = fh.read(32768)
             low = head_chunk.lower()
-            if b'rel="icon"' in low or b"rel='icon'" in low or b'rel="shortcut icon"' in low:
-                continue
-            m = re.search(rb"<head\b[^>]*>", head_chunk, re.IGNORECASE)
-            if not m:
-                continue
-            ins_at = m.end()
-            rel_depth = len(html_file.relative_to(out_dir).parts) - 1
-            fav_href = ("../" * rel_depth) + "favicon.png"
-            tag = f'\n<link rel="icon" type="image/png" href="{fav_href}">'.encode("utf-8")
-            full_bytes = html_file.read_bytes()
-            html_file.write_bytes(full_bytes[:ins_at] + tag + full_bytes[ins_at:])
+            full_bytes = None
+            if not (b'rel="icon"' in low or b"rel='icon'" in low or b'rel="shortcut icon"' in low):
+                m = re.search(rb"<head\b[^>]*>", head_chunk, re.IGNORECASE)
+                if m:
+                    ins_at = m.end()
+                    rel_depth = len(html_file.relative_to(out_dir).parts) - 1
+                    fav_href = ("../" * rel_depth) + "favicon.png?v=red"
+                    tag = f'\n<link rel="icon" type="image/png" href="{fav_href}">'.encode("utf-8")
+                    full_bytes = html_file.read_bytes()
+                    full_bytes = full_bytes[:ins_at] + tag + full_bytes[ins_at:]
+            if html_file.parent == dest and html_file.name != "index.html":
+                if full_bytes is None:
+                    full_bytes = html_file.read_bytes()
+                if b'src="logo.png"' in full_bytes:
+                    full_bytes = full_bytes.replace(b'src="logo.png"', b'src="logo.png?v=red"')
+            if full_bytes is not None:
+                html_file.write_bytes(full_bytes)
         except Exception:
             pass
 
