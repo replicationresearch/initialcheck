@@ -468,10 +468,12 @@ pre{background:var(--bg-alt);border:1px solid var(--rule);border-radius:.4rem;pa
 .assessment table{font-size:.88rem;}
 .assessment blockquote{border-left:3px solid var(--accent);margin:0 0 0 .2rem;padding:0 .9rem;
   color:var(--ink-soft);}
-table.sortable th.sortable{cursor:pointer;user-select:none;}
+table.sortable th.sortable{cursor:pointer;user-select:none;white-space:nowrap;}
 table.sortable th.sortable .arrow{display:inline-block;margin-left:.3rem;font-size:.7rem;opacity:.35;}
-table.sortable th.sortable.asc .arrow::after{content:"\25B2";opacity:1;}
-table.sortable th.sortable.desc .arrow::after{content:"\25BC";opacity:1;}
+table.sortable th.sortable.asc .arrow,
+table.sortable th.sortable.desc .arrow{opacity:1;}
+table.sortable th.sortable.asc .arrow::after{content:"\\25B2";}
+table.sortable th.sortable.desc .arrow::after{content:"\\25BC";}
 """ + run_regcheck.SETUP_NOTICE_CSS
 
 JS_COMMON = """
@@ -803,6 +805,12 @@ def build(results_dir: Path, out_dir: Path, base: str, logo: Path):
     if favicon.exists():
         try:
             shutil.copyfile(favicon, out_dir / "favicon.png")
+        except Exception:
+            pass
+    tpl_report = REPO_ROOT / "TEMPLATE_Initial_Check_Report.html"
+    if tpl_report.exists():
+        try:
+            shutil.copyfile(tpl_report, out_dir / "TEMPLATE_Initial_Check_Report.html")
         except Exception:
             pass
 

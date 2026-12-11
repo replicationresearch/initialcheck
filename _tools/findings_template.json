@@ -1,50 +1,58 @@
 {
+  "doi": "",
   "summary": [
-    "One-line summary of the submission and its scope fit.",
-    "",
-    "Before peer review, the following minor points are recommended:",
-    "1. ...",
-    "2. ...",
-    "",
-    "Points to forward to the handling editor: ...",
-    "",
-    "Checks NOT performed: ...",
-    "",
-    "Desk-stage signal: CLEARLY_WITHIN_SCOPE_FOR_REVIEW / BORDERLINE_SCOPE_OR_TRANSPARENCY / CLEAR_DESK_REJECT_CANDIDATE."
+    "One-paragraph summary of the submission, target study replicated/reproduced, sample/data, and scope fit.",
+    "ReproAI computational verification summary (languages/tools used, reproduced results, P0-P3 risk counts, and any data/code hazards).",
+    "Automated checks summary (MetaCheck, ChetaMeck, open-corpus PlagCheck overlap %, URL integrity, and RegCheck.app preregistration status or setup-required notice).",
+    "Before open peer review, the following revisions are recommended: (1) unmask the manuscript for R2's open peer review if masked; (2) ...; (3) ...",
+    "Desk-stage signal: CLEARLY_WITHIN_SCOPE_FOR_REVIEW / WITHIN_SCOPE_MINOR_REVISION_BEFORE_REVIEW / WITHIN_SCOPE_BUT_SEND_BACK_FOR_DATA_AND_CODE / WITHIN_SCOPE_PENDING_DISCIPLINE_DECISION / BORDERLINE_SCOPE_OR_TRANSPARENCY."
   ],
   "outcomes": [
-    {"title": "Results", "items": [
-      "One or two lines summarising the result, preregistration, reproducibility, and checks."
-    ]},
-    {"title": "Prereg vs reported comparison (key findings)", "items": [
-      "If the study is preregistered, list the deviations between the preregistration and the reported study/analysis here."
-    ]}
+    {
+      "title": "Automated Manuscript Screening (MetaCheck, ChetaMeck & RegCheck.app)",
+      "items": [
+        "MetaCheck & ChetaMeck summary (exact p-values, statcheck, non-significant p framing, reference consistency/accuracy, retractions, PubPeer, URLs).",
+        "RegCheck.app preregistration comparison summary (or explicit note if not preregistered, or setup-required notice if regcheck_api_key was unset)."
+      ]
+    },
+    {
+      "title": "Plagiarism & Text-Overlap Screening",
+      "items": [
+        "Open-corpus PlagCheck result (Europe PMC & OpenAlex: overlap %, phrase coverage, and source breakdown)."
+      ]
+    },
+    {
+      "title": "ReproAI Computational Reproducibility Check",
+      "items": [
+        "Execution / independent reimplementation summary, 4 structural failure-mode checks (REPRO_STANDARDS.md), and P0-P3 findings."
+      ]
+    }
   ],
   "rows": {
-    "Ethical Approval":              {"status": "MET", "comment": ""},
-    "Author Contributions (CRediT)": {"status": "MET", "comment": ""},
-    "Conflicts of Interest":         {"status": "MET", "comment": ""},
-    "Funding Transparency":          {"status": "BEFORE", "comment": ""},
-    "AI Use Statement":              {"status": "MET", "comment": ""},
-    "Study Registration":            {"status": "MET", "comment": ""},
-    "Study Protocol":                {"status": "MET", "comment": ""},
-    "Analysis Plan":                 {"status": "MET", "comment": ""},
-    "Materials Transparency":        {"status": "MET", "comment": ""},
-    "Data Transparency":             {"status": "MET", "comment": ""},
-    "Analytic CodeTransparency":     {"status": "MET", "comment": ""},
-    "Data Repository Standards":     {"status": "MET", "comment": ""},
-    "References":                    {"status": "MET", "comment": ""},
-    "Statistical Reporting Issues":  {"status": "MET", "comment": ""},
-    "Effect Size Reporting":         {"status": "MET", "comment": ""},
-    "URL Integrity":                 {"status": "MET", "comment": ""},
-    "Retractions":                   {"status": "MET", "comment": ""},
-    "OSF / Repository Links":        {"status": "MET", "comment": ""},
-    "Supplementary Materials":       {"status": "MET", "comment": ""},
-    "Open Access Availability (Preprint)": {"status": "MET", "comment": ""},
-    "Peer Review Transparency":      {"status": "NOTCHK", "comment": "Not applicable at this stage."},
-    "Plagiarism Check":              {"status": "NOTCHK", "comment": "NOT CHECKED BY ME. Done by Editorial Board / Grammarly."},
-    "Social Impact & Responsibility": {"status": "MET", "comment": ""},
-    "Run through Problematic Paper Screener": {"status": "NOTCHK", "comment": "NOT CHECKED BY ME. Not run."},
-    "Screen authors on Pubpeer":     {"status": "NOTCHK", "comment": "NOT CHECKED BY ME. Not performed."}
+    "Ethical Approval":                       {"status": "MET",    "comment": ""},
+    "Author Contributions (CRediT)":          {"status": "MET",    "comment": ""},
+    "Conflicts of Interest":                  {"status": "MET",    "comment": ""},
+    "Funding Transparency":                   {"status": "BEFORE", "comment": ""},
+    "AI Use Statement":                       {"status": "MET",    "comment": ""},
+    "Study Registration":                     {"status": "MET",    "comment": ""},
+    "Study Protocol":                         {"status": "MET",    "comment": ""},
+    "Analysis Plan":                          {"status": "MET",    "comment": ""},
+    "Materials Transparency":                 {"status": "MET",    "comment": ""},
+    "Data Transparency":                      {"status": "MET",    "comment": ""},
+    "Analytic CodeTransparency":              {"status": "MET",    "comment": ""},
+    "Data Repository Standards":              {"status": "MET",    "comment": ""},
+    "References":                             {"status": "MET",    "comment": ""},
+    "Statistical Reporting Issues":           {"status": "MET",    "comment": ""},
+    "Effect Size Reporting":                  {"status": "MET",    "comment": ""},
+    "URL Integrity":                          {"status": "MET",    "comment": ""},
+    "Retractions":                            {"status": "MET",    "comment": ""},
+    "OSF / Repository Links":                 {"status": "MET",    "comment": ""},
+    "Supplementary Materials":                {"status": "MET",    "comment": ""},
+    "Open Access Availability (Preprint)":    {"status": "MET",    "comment": ""},
+    "Peer Review Transparency":               {"status": "MET",    "comment": "Verify manuscript is unmasked for R2 open peer review, 21-word statement is complete, and reporting guideline (e.g. JARS) is stated."},
+    "Plagiarism Check":                       {"status": "MET",    "comment": "Open-corpus PlagCheck (Europe PMC & OpenAlex via run_checks.py): ...% overlap across ... sources."},
+    "Social Impact & Responsibility":         {"status": "MET",    "comment": "Verify section substantively addresses policy/societal relevance and sample representation rather than reading as a generic conclusion."},
+    "Run through Problematic Paper Screener": {"status": "NOTCHK", "comment": "Not run automatically; remains an Editorial Board manual check. [Not checked]"},
+    "Screen authors on Pubpeer":              {"status": "NOTCHK", "comment": "Cited references screened via ChetaMeck; manual PubPeer author screening not performed. [Not checked]"}
   }
 }

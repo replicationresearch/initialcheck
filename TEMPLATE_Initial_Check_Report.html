@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R2 Initial Editorial Check — Blank Checklist &amp; Worked Report Template (v2.0)</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+:root{
+  --accent:#009dd0;
+  --accent-dark:#00769c;
+  --accent-soft:#e6f5fa;
+  --ink:#1c2733;
+  --ink-soft:#4a5866;
+  --muted:#75828f;
+  --rule:#cfe8f2;
+  --bg:#ffffff;
+  --bg-alt:#f6f8fa;
+  --sans:"Carlito","Calibri","Segoe UI",Arial,sans-serif;
+  --serif:"Carlito","Calibri",Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--sans);
+  max-width:1000px;
+  margin:0 auto;
+  padding:0 1.25rem 3.5rem;
+  color:var(--ink);
+  line-height:1.55;
+  background:var(--bg);
+  font-size:15.5px;
+}
+.r2-header{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  padding:1.4rem 0 1.1rem;
+  border-bottom:3px solid var(--accent);
+  margin-bottom:1rem;
+}
+.r2-logo{height:54px;width:auto;display:block}
+.r2-meta{margin-top:.55rem;font-size:.82rem;color:var(--ink-soft)}
+.r2-brand{margin-top:.9rem}
+.r2-brand h1{font-family:var(--serif);font-size:1.6rem;margin:0 0 .25rem;color:var(--ink)}
+.r2-subtitle{margin:0;color:var(--ink-soft);font-size:1rem}
+.tpl-banner{
+  background:var(--accent-soft);
+  border:1px solid var(--rule);
+  border-left:5px solid var(--accent);
+  border-radius:6px;
+  padding:.9rem 1.1rem;
+  margin:1rem 0 1.4rem;
+  font-size:.93rem;
+}
+.regcheck-notice{
+  background:#fffbeb;
+  border:2px solid #f59e0b;
+  border-left:6px solid #d97706;
+  border-radius:6px;
+  padding:.85rem 1.05rem;
+  margin:.9rem 0 1.2rem;
+  font-size:.88rem;
+  color:#78350f;
+}
+.regcheck-notice strong{color:#92400e}
+h2{
+  font-family:var(--serif);
+  font-size:1.25rem;
+  color:var(--ink);
+  border-bottom:2px solid var(--accent);
+  padding-bottom:.32rem;
+  margin:2rem 0 .8rem;
+}
+h3{font-size:1.03rem;margin:1.25rem 0 .45rem;color:var(--accent-dark)}
+table{width:100%;border-collapse:collapse;margin:.6rem 0 1.2rem;font-size:.88rem}
+th,td{border:1px solid #dbe4ec;padding:.5rem .65rem;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);color:var(--accent-dark);font-weight:700}
+tr:nth-child(even) td{background:var(--bg-alt)}
+.badge{
+  display:inline-block;padding:.12rem .48rem;border-radius:4px;
+  font-size:.73rem;font-weight:700;letter-spacing:.02em;white-space:nowrap;
+}
+.met{background:#dcfce7;color:#166534;border:1px solid #86efac}
+.before{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
+.notchk{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1}
+.na{background:#f3f4f6;color:#6b7280;border:1px solid #d1d5db}
+.sig{display:inline-block;padding:.18rem .58rem;border-radius:999px;font-size:.78rem;font-weight:700}
+.sig-green{background:#dcfce7;color:#166534}
+.sig-amber{background:#fef3c7;color:#92400e}
+.sig-red{background:#fee2e2;color:#991b1b}
+code{background:#f1f5f9;padding:.1rem .32rem;border-radius:3px;font-size:.86em}
+details.email{
+  border:1px solid var(--rule);border-radius:6px;padding:.75rem 1rem;
+  margin:.75rem 0;background:var(--bg-alt);
+}
+details.email summary{cursor:pointer;font-weight:700;color:var(--accent-dark)}
+pre{
+  white-space:pre-wrap;word-wrap:break-word;background:#fff;
+  border:1px solid #dbe4ec;border-radius:5px;padding:.85rem;font-size:.85rem;
+}
+.ex-tag{
+  display:inline-block;font-size:.7rem;font-weight:700;text-transform:uppercase;
+  color:var(--accent-dark);background:var(--accent-soft);padding:.05rem .38rem;
+  border-radius:3px;margin-right:.3rem;
+}
+.toc{
+  display:flex;flex-wrap:wrap;gap:.5rem .9rem;padding:.6rem .85rem;
+  background:var(--bg-alt);border:1px solid #dbe4ec;border-radius:6px;font-size:.86rem;
+}
+.toc a{color:var(--accent-dark);text-decoration:none;font-weight:600}
+.toc a:hover{text-decoration:underline}
+footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.82rem;color:var(--muted)}
+@media print{details.email{open:true} .toc{display:none}}
+</style>
+</head>
+<body>
+
+<header class="r2-header">
+  <img src="logo.png" alt="Replication Research (R2)" class="r2-logo" onerror="this.style.display='none'">
+  <div class="r2-meta">
+    <strong>TEMPLATE VERSION 2.0</strong> &middot; Updated 2026-12-11 &middot;
+    DOI: <a href="https://doi.org/10.5281/zenodo.17911972">10.5281/zenodo.17911972</a> &middot;
+    Pipeline: <a href="https://github.com/replicationresearch/initialcheck">github.com/replicationresearch/initialcheck</a>
+  </div>
+  <div class="r2-brand">
+    <h1>Initial Editorial Assessment — Checklist &amp; Report Template</h1>
+    <p class="r2-subtitle">[Template / Synthetic Worked Guide — Contains No Real Submission or Author Data]</p>
+  </div>
+</header>
+
+<div class="tpl-banner">
+  <strong>Purpose of this document:</strong> Every empirical or methodological submission to
+  <em>Replication Research</em> (R2) undergoes a standardized pre-review check combining
+  five automated screening engines (<strong>MetaCheck</strong>, <strong>ChetaMeck</strong>,
+  <strong>PlagCheck</strong>, <strong>RegCheck.app</strong>, and <strong>ReproAI</strong>)
+  with a 25-item editorial checklist based on TOP 2025 and R2 journal standards. This
+  data-free template shows the exact layout of a generated <code>OUTCOMES.html</code> report,
+  the pass criteria for all 25 checklist items, and illustrative synthetic examples.
+</div>
+
+<nav class="toc">
+  <a href="#signals">1. Desk-Stage Signals</a>
+  <a href="#engines">2. Automated Screening Engines</a>
+  <a href="#checklist">3. Full 25-Item Checklist &amp; Examples</a>
+  <a href="#emails">4. Author &amp; AE Email Templates</a>
+  <a href="#not-checked">5. Standard "Not Checked" Disclosure</a>
+</nav>
+
+<h2 id="signals">1. Desk-Stage Signals</h2>
+<p>Each completed assessment assigns one of five standardized desk-stage routing signals (human editors make all editorial decisions):</p>
+<table>
+  <thead><tr><th>Desk-Stage Signal</th><th>Badge</th><th>When Used</th></tr></thead>
+  <tbody>
+    <tr><td><code>CLEARLY_WITHIN_SCOPE_FOR_REVIEW</code></td><td><span class="sig sig-green">Clearly within scope for review</span></td><td>All mandatory transparency, open-peer-review unmasking, data/code reproducibility, and statistical checks pass; ready to assign to an Associate Editor (Option B).</td></tr>
+    <tr><td><code>WITHIN_SCOPE_MINOR_REVISION_BEFORE_REVIEW</code></td><td><span class="sig sig-green">Within scope — minor revision before review</span></td><td>Within R2 scope and computationally reproducible, with focused pre-review fixes needed first (e.g., unmasking for open peer review, repository DOI, 3-decimal <em>p</em>-values / <code>df</code> / 95% CIs, minor syntax or citation fixes; Option A).</td></tr>
+    <tr><td><code>WITHIN_SCOPE_BUT_SEND_BACK_FOR_DATA_AND_CODE</code></td><td><span class="sig sig-amber">Send back for data &amp; code</span></td><td>Within scope, but analytic data/code are missing, broken, or lack a synthetic-data alternative where raw data are restricted.</td></tr>
+    <tr><td><code>WITHIN_SCOPE_PENDING_DISCIPLINE_DECISION</code></td><td><span class="sig sig-amber">Pending discipline / scope decision</span></td><td>Requires Editor-in-Chief judgment on cross-disciplinary breadth or replication framing.</td></tr>
+    <tr><td><code>BORDERLINE_SCOPE_OR_TRANSPARENCY</code></td><td><span class="sig sig-red">Borderline scope or transparency</span></td><td>Substantial data-integrity mismatch, P0/P1 reproducibility failure, or scope/transparency blocker that must be resolved before peer review.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="engines">2. Automated Screening Engines (Illustrative Output Table)</h2>
+<p>Running <code>python _tools/run_checks.py manuscript.pdf results/&lt;id&gt;/metacheck_run --metacheck-server https://metacheckserve.metacheck.src.surf-hosted.nl</code> followed by the ReproAI audit populates the automated summary table below:</p>
+<table>
+  <thead><tr><th>Check / Report</th><th>Engine &amp; Scope</th><th>Illustrative Synthetic Summary (Example Only)</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><code>metacheck_server_report.html</code></td>
+      <td><strong>MetaCheck</strong> (R / ScienceVerse hosted server)</td>
+      <td><span class="ex-tag">Example</span> 0/22 imprecise or impossible <em>p</em>-values (green); StatCheck verified 6/6 APA <em>t</em>/<em>F</em> tests consistent with reported degrees of freedom; 2 non-significant <em>p</em>-values checked and appropriately framed ("not significantly different"); Ethics statement detected.</td>
+    </tr>
+    <tr>
+      <td><code>chetameck_report_*.html</code><br><code>metacheck_ref_consistency.html</code></td>
+      <td><strong>ChetaMeck</strong> + GROBID XML + CrossRef + RetractionWatch + PubPeer</td>
+      <td><span class="ex-tag">Example</span> 38 references parsed: 37 matched in text, 1 missing bibliography entry flagged; 0 retracted articles (RetractionWatch); 0 PubPeer flags on cited literature; COI, Funding, AI-use, and Open Practices statements detected.</td>
+    </tr>
+    <tr>
+      <td><code>plagiarism_report_*.html</code></td>
+      <td><strong>PlagCheck</strong> (Europe PMC + OpenAlex open full texts)</td>
+      <td><span class="ex-tag">Example</span> 1.2% text overlap across 8 open-access sources (120/148 distinctive 9-word phrases searched; quoted text excluded) — restricted to standardized Likert scale anchors and questionnaire stems (green).</td>
+    </tr>
+    <tr>
+      <td><code>regcheck_report.html</code><br><code>regcheck_result.json</code></td>
+      <td><strong>RegCheck.app</strong> (<a href="https://regcheck.app">regcheck.app</a> API v1; Cummins et al.)</td>
+      <td><span class="ex-tag">Example (Preregistered)</span> Auto-detected OSF registration <code>osf.io/abc12</code> (registered prior to data collection) and compared across psychology dimensions: Hypotheses aligned (H1–H2); Sample size aligned (<em>N</em> = 240 planned vs. 236 analyzed after preregistered attention-check exclusion); 1 undisclosed covariate addition flagged for explicit disclosure as exploratory. <em>(If not preregistered: status <code>no_preregistration</code>.)</em></td>
+    </tr>
+    <tr>
+      <td><code>ReproAI check/REPROAI_REPORT.html</code></td>
+      <td><strong>ReproAI</strong> (`REPRO_STANDARDS.md` live run / R + Python reimplementation)</td>
+      <td><span class="ex-tag">Example</span> Dual-language R + Python verification reproduces Tables 1–4 to printed precision (<code>0 P0 / 0 P1 / 2 P2 / 1 P3</code>). Audits all 4 structural failure modes: (1) raw&rarr;clean condition/scale mapping verified against questionnaire items; (2) model specifications &amp; SEs verified; (3) no stale outputs; (4) method notes recorded for every minor rounding difference.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="regcheck-notice">
+  <strong>Note — Prominent Notice When Run Without a RegCheck.app API Key:</strong><br>
+  If an operator runs <code>run_checks.py</code> without configuring <code>regcheck_api_key</code> in git-ignored <code>config.json</code> (or <code>REGCHECK_API_KEY</code>), the pipeline automatically renders a prominent <strong>"RegCheck.app API Key Setup Required"</strong> banner here and in <code>regcheck_report.html</code> explaining how to obtain a free API key (<code>rc_live_...</code>) at <a href="https://regcheck.app/login">https://regcheck.app/login</a> &rarr; <em>Profile</em> so preregistrations are compared automatically.
+</div>
+
+<h2 id="checklist">3. Complete 25-Item R2 Initial Editorial Checklist (with Criteria &amp; Examples)</h2>
+
+<h3>Section 1 — Administrative Completeness (OJS &amp; Open Peer Review)</h3>
+<table>
+  <thead><tr><th>Task (`findings.json` key)</th><th>Method</th><th>What "Met" Requires</th><th>Illustrative Example Finding</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Ethical Approval</strong></td><td>MetaCheck + Manual</td><td>Unmasked approving IRB/ethics board name (or explicit exemption rationale) + confirmation of informed consent.</td><td><span class="badge before">BEFORE</span> <span class="ex-tag">Example</span> Replace <code>(masked for anonymous review)</code> with the approving IRB name, protocol/exemption status, and informed-consent confirmation.</td></tr>
+    <tr><td><strong>Author Contributions (CRediT)</strong></td><td>ChetaMeck + Manual</td><td>All authors listed in the manuscript with at least one NISO CRediT role.</td><td><span class="badge met">MET</span> <span class="ex-tag">Example</span> CRediT section lists Conceptualization, Formal analysis, and Writing roles for all authors.</td></tr>
+    <tr><td><strong>Conflicts of Interest</strong></td><td>ChetaMeck + Manual</td><td>Explicit COI disclosure inside the main manuscript (even if "none").</td><td><span class="badge before">BEFORE</span> <span class="ex-tag">Example</span> Merge COI statement from separate cover page into the unmasked main manuscript.</td></tr>
+    <tr><td><strong>Funding Transparency</strong></td><td>ChetaMeck + Manual</td><td>All funding sources/grant numbers (or explicit "no external funding") stated in the manuscript.</td><td><span class="badge met">MET</span> <span class="ex-tag">Example</span> Grant numbers and funders disclosed in Disclosures section.</td></tr>
+    <tr><td><strong>AI Use Statement</strong></td><td>Manual check</td><td>Explicit disclosure of whether generative AI/LLMs were used (and if so, model, version, and purpose).</td><td><span class="badge met">MET</span> <span class="ex-tag">Example</span> Disclosures state no generative AI was used beyond basic literature search.</td></tr>
+  </tbody>
+</table>
+
+<h3>Section 2 — Study Registration &amp; Reproducibility</h3>
+<table>
+  <thead><tr><th>Task (`findings.json` key)</th><th>Method</th><th>What "Met" Requires</th><th>Illustrative Example Finding</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Study Registration</strong></td><td>RegCheck.app + <code>check_links.py</code></td><td>Public timestamped registration preceding data collection, or explicit statement that the study was not preregistered.</td><td><span class="badge met">MET</span> <span class="ex-tag">Example</span> OSF registration timestamp verified prior to data collection (or explicitly disclosed as non-preregistered secondary analysis).</td></tr>
+    <tr><td><strong>Study Protocol</strong></td><td>RegCheck.app + Manual</td><td>Accessible study protocol / experimental procedure aligned with manuscript (deviations transparently labeled).</td><td><span class="badge met">MET</span> <span class="ex-tag">Example</span> Sampling, retention, incentives, and survey flow fully documented in Methods and OSF protocol.</td></tr>
+    <tr><td><strong>Analysis Plan</strong></td><td>RegCheck.app + ReproAI</td><td>Analysis plan matches reported models; any unperformed planned analyses or exploratory additions are explicitly noted.</td><td><span class="badge before">BEFORE</span> <span class="ex-tag">Example</span> Remove leftover sentence promising subgroup analyses that were not conducted (or report them).</td></tr>
+    <tr><td><strong>Materials Transparency</strong></td><td>Manual + <code>check_links.py</code></td><td>Questionnaires/stimuli openly shared (or copyright restriction documented with source link) and accurately described.</td><td><span class="badge met">MET</span> <span class="ex-tag">Example</span> All non-copyrighted instruments shared on OSF; copyrighted scale cited with publisher URL and exact item-coding rules.</td></tr>
+    <tr><td><strong>Data Transparency</strong></td><td>ReproAI + Manual</td><td>De-identified dataset + codebook openly shared (or privacy/consent restriction justified + synthetic dataset via <a href="https://www.replicationresearch.org/synth/">R2 Synth</a>).</td><td><span class="badge before">BEFORE</span> <span class="ex-tag">Example</span> Confirm IRB/consent permits participant-level sharing, coarsen singleton demographic cells (<em>k</em>-anonymity), and include a variable codebook.</td></tr>
+    <tr><td><strong>Analytic CodeTransparency</strong></td><td>Pre-review ReproAI (`REPRO_STANDARDS.md`)</td><td>Plain-text runnable scripts (<code>.R</code>, <code>.py</code>, <code>.sps</code>, <code>.do</code>) reproducing all tables/figures end-to-end without label swaps or double-reversals.</td><td><span class="badge before">BEFORE</span> <span class="ex-tag">Example</span> Convert <code>.docx</code> syntax into a runnable plain-text <code>.sps</code>/<code>.R</code> script starting directly from the shared CSV without double-reversing pre-recoded items.</td></tr>
+    <tr><td><strong>Data Repository Standards</strong></td><td><code>check_links.py</code> + Manual</td><td>Persistent, non-commercial, FAIR, DOI-assigning repository (e.g., OSF, Zenodo, Dataverse) rather than OJS-only attachments.</td><td><span class="badge before">BEFORE</span> <span class="ex-tag">Example</span> Deposit data, code, and codebook in OSF or Zenodo with a persistent DOI linked in the manuscript.</td></tr>
+  </tbody>
+</table>
+
+<h3>Section 3 — Manuscript Contents &amp; Technical Checks</h3>
+<table>
+  <thead><tr><th>Task (`findings.json` key)</th><th>Method</th><th>What "Met" Requires</th><th>Illustrative Example Finding</th></tr></thead>
+  <tbody>
+    <tr><td><strong>References</strong></td><td>MetaCheck / ChetaMeck</td><td>1-to-1 match between in-text citations and bibliography; accurate years/authors/DOIs against CrossRef.</td><td><span class="badge before">BEFORE</span> <span class="ex-tag">Example</span> Add missing bibliography entry for 1 in-text citation and correct single-author <em>et al.</em> typo.</td></tr>
+    <tr><td><strong>Statistical Reporting Issues</strong></td><td>MetaCheck + ReproAI</td><td><strong>3 decimal places for <em>p</em>-values</strong> (<code>p &lt; .001</code> below <code>.001</code>), <strong>degrees of freedom (<code>df</code>)</strong> for correlations/tests, model <em>N</em> / <em>F</em> / adj. <em>R</em><sup>2</sup>, and direct contrast tests for comparative hypotheses.</td><td><span class="badge before">BEFORE</span> <span class="ex-tag">Example</span> Report 3-decimal <em>p</em>-values (e.g., <code>p = .054</code> rather than <code>p = .05</code>), include <code>df = n - 2</code> on all correlations (<code>r(137) = -.16</code>), and test comparative claims via Steiger's <em>Z</em> or Wald contrasts.</td></tr>
+    <tr><td><strong>Effect Size Reporting</strong></td><td>MetaCheck + ReproAI</td><td>Standardized/unstandardized effect sizes <strong>with 95% confidence intervals</strong> for at least all central effects (plus formal comparison to original study effect).</td><td><span class="badge before">BEFORE</span> <span class="ex-tag">Example</span> Add 95% CIs for focal correlations/effects (e.g., <code>r(137) = .06, 95% CI [-.11, .22], p = .503</code>) and compare formally to the original effect via Fisher's <em>z</em> or equivalence testing.</td></tr>
+    <tr><td><strong>URL Integrity</strong></td><td><code>check_links.py</code></td><td>All manuscript and supplement URLs/DOIs resolve (`HTTP 200`; publisher `403` bot-blocks verified manually; `0` dead `404` links).</td><td><span class="badge met">MET</span> <span class="ex-tag">Example</span> All 34 DOIs and web URLs resolve cleanly (0 broken links).</td></tr>
+    <tr><td><strong>Retractions</strong></td><td>ChetaMeck (RetractionWatch)</td><td>Zero retracted references cited (or explicitly discussed as retracted).</td><td><span class="badge met">MET</span> <span class="ex-tag">Example</span> 0 cited references appear in the RetractionWatch database.</td></tr>
+    <tr><td><strong>OSF / Repository Links</strong></td><td><code>check_links.py</code></td><td>All repository links are public (view-only anonymization removed for R2 open peer review) and include persistent DOIs.</td><td><span class="badge met">MET</span> <span class="ex-tag">Example</span> Public OSF project and Zenodo archive resolve without access restrictions.</td></tr>
+  </tbody>
+</table>
+
+<h3>Section 4 — Supplementary Materials &amp; Publication Transparency</h3>
+<table>
+  <thead><tr><th>Task (`findings.json` key)</th><th>Method</th><th>What "Met" Requires</th><th>Illustrative Example Finding</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Supplementary Materials</strong></td><td>Manual + ReproAI</td><td>All supplemental tables, codebooks, and scripts complete, self-consistent, and hosted under a persistent DOI.</td><td><span class="badge met">MET</span> <span class="ex-tag">Example</span> Supplement matches main-text table numbering and includes full variable codebook.</td></tr>
+    <tr><td><strong>Open Access Availability (Preprint)</strong></td><td><code>check_links.py</code></td><td>Publicly accessible preprint with a persistent DOI under an open license (e.g., PsyArXiv, SocArXiv, Zenodo, arXiv).</td><td><span class="badge met">MET</span> <span class="ex-tag">Example</span> Preprint posted under CC BY 4.0 with working DOI cited in Disclosures.</td></tr>
+    <tr><td><strong>Peer Review Transparency</strong></td><td>Manual / Editorial</td><td><strong>Manuscript is unmasked for R2's open peer review</strong>; 21-word transparency statement complete; reporting guideline (e.g., JARS) stated.</td><td><span class="badge before">BEFORE</span> <span class="ex-tag">Example</span> Unmask the manuscript for open peer review (merge cover-page author/affiliation/COI/funding info and remove anonymous placeholders) and complete the 21-word statement.</td></tr>
+    <tr><td><strong>Plagiarism Check</strong></td><td>PlagCheck (`run_checks.py`)</td><td>Open-corpus text-overlap screen reviewed; non-quoted overlap low and properly attributed.</td><td><span class="badge met">MET</span> <span class="ex-tag">Example</span> 1.2% overlap across 8 sources (green; standard measure anchors only).</td></tr>
+    <tr><td><strong>Social Impact &amp; Responsibility</strong></td><td>Manual / Editorial</td><td>Dedicated subsection that <strong>substantively addresses societal/policy implications and sample representation/equity</strong> (not merely a generic conclusion).</td><td><span class="badge before">BEFORE</span> <span class="ex-tag">Example</span> Expand section beyond generic future-research remarks to address concrete policy implications (e.g., youth social-media restrictions) and sample representation/generalizability.</td></tr>
+    <tr><td><strong>Run through Problematic Paper Screener</strong></td><td>Editorial Board (manual)</td><td>Optional manual check by Editorial Board; explicitly labeled <code>NOTCHK</code> when not performed by automated pipeline.</td><td><span class="badge notchk">NOTCHK</span> Not run by automated pipeline; labeled under "Checks Not Performed."</td></tr>
+    <tr><td><strong>Screen authors on Pubpeer</strong></td><td>Editorial Board (manual)</td><td>Cited references checked automatically via ChetaMeck; manual author lookup labeled <code>NOTCHK</code> unless performed by editor.</td><td><span class="badge notchk">NOTCHK</span> Cited works screened (0 PubPeer flags); manual author search not performed.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="emails">4. Reusable Correspondence Templates (`Email_to_authors.txt`)</h2>
+
+<details class="email" open>
+  <summary>OPTION A — SEND BACK TO AUTHOR (changes before open peer review)</summary>
+  <pre>Subject: Your submission to Replication Research (MS [OJS-ID]): minor revisions before open peer review
+
+Dear Dr. [Corresponding Author Surname],
+
+Thank you for submitting "[Manuscript Title]" to Replication Research. Your [close replication / conceptual replication / computational reproduction] of [Target Author (Year)] fits the journal's scope well, and our initial computational and technical checks confirm [brief positive summary of what reproduced].
+
+Before we invite open peer reviewers, please address the following items:
+
+1. Unmask the manuscript for open peer review (required): Replication Research conducts open peer review rather than anonymous review. Please merge author names, affiliations, conflict-of-interest, and funding disclosures into the main manuscript and replace any "(masked for anonymous review)" placeholders (including the approving IRB name, approval/exemption status, and informed-consent confirmation).
+2. Complete author contributions (CRediT) and the 21-word transparency statement: Add a CRediT roles section and confirm sample-size determination, all data exclusions, all manipulations, and all measures in Disclosures.
+3. Deposit data, runnable plain-text code, and a codebook in a persistent repository: Upload the de-identified dataset (or a synthetic dataset generated via https://www.replicationresearch.org/synth/ if consent restricts raw data), a tested plain-text analysis script (.R / .py / .sps / .do), and a variable codebook to OSF or Zenodo, and cite the repository DOI in the manuscript.
+4. Resolve computational / scoring items flagged during verification: [Specific ReproAI items, e.g., pre-reversed variables vs. recode script, partial-missingness sum rules, or component scoring].
+5. Statistical reporting precision: Please report 3 decimal places for p-values (using p &lt; .001 below .001), degrees of freedom (df) for all correlations and test statistics, 95% confidence intervals for at least the central effects, and formal contrast/comparison tests (e.g., Fisher's z vs. original effect, equivalence/power context, Steiger's Z / Wald contrasts).
+6. Revise the Social Impact &amp; Responsibility section: Expand the section so it addresses concrete policy/societal implications and sample representation/equity considerations rather than reading as a general conclusion.
+7. Reference and text cleanup: [Specific missing references, table numbering, or wording fixes].
+
+Please upload the revised, unmasked manuscript and updated repository link in OJS when ready so we can initiate open peer review promptly.
+
+Best regards,
+Editorial Office
+Replication Research</pre>
+</details>
+
+<details class="email">
+  <summary>OPTION B — ASSIGN TO AN ASSOCIATE EDITOR (desk check &amp; ReproAI briefing)</summary>
+  <pre>Subject: R2 initial check &amp; assignment — MS [OJS-ID] ([Authors])
+
+Dear Associate Editor,
+
+Below is the initial editorial and computational check for Submission [ID] (OJS [OJS-ID]).
+
+1. Manuscript and scope
+   - Title: "[Manuscript Title]" ([Authors]; Preprint DOI: [DOI]).
+   - Article type: [Close / conceptual replication or reproduction] of [Target Study].
+   - Desk-stage signal: [SIGNAL].
+
+2. Computational reproducibility (ReproAI)
+   - Data &amp; code location / license: [Repository URL &amp; CC/MIT license].
+   - Verification mode: [Live R/Python/Stata run + independent reimplementation].
+   - Summary of reproduced tables/models and P0–P3 risk register items: [Summary].
+
+3. Preregistration &amp; automated screening
+   - RegCheck.app comparison: [Aligned / deviations noted / not preregistered / setup required].
+   - MetaCheck &amp; ChetaMeck: [Exact p-values, statcheck, reference consistency, 0 retractions, URL check].
+   - PlagCheck text overlap: [X.X% across N open sources].
+
+4. Key methodological questions for peer reviewers &amp; checks NOT performed
+   -Substantive points for reviewers: [Power/equivalence, comparative tests, measurement/generalizability].
+   - Explicitly NOT checked at desk stage: Editorial Board commercial plagiarism tool (open-corpus PlagCheck was run), Problematic Paper Screener, and manual PubPeer author search.
+
+Best regards,
+Editorial Office
+Replication Research</pre>
+</details>
+
+<h2 id="not-checked">5. Standard "What Was Not Checked" Disclosure &amp; Credits</h2>
+<ul>
+  <li><strong>Commercial plagiarism databases</strong> (e.g., Turnitin/Grammarly) — an automated licence-free open-corpus check (<em>PlagCheck</em> across Europe PMC &amp; OpenAlex) is run instead.</li>
+  <li><strong>Problematic Paper Screener</strong> &amp; <strong>manual PubPeer author screening</strong> — cited references are screened automatically against RetractionWatch and PubPeer via ChetaMeck; manual author searches remain optional Editorial Board checks.</li>
+  <li><strong>Original-study raw data recomputation</strong> — original-study benchmark numbers are taken as published unless a computational reproduction of the original study is part of the submission.</li>
+  <li><strong>Automated RegCheck.app comparison when run without an API key</strong> — clearly flagged by a prominent setup-required banner whenever <code>regcheck_api_key</code> is unset.</li>
+</ul>
+
+<footer>
+  <strong>Cite as:</strong> Müller, M., Röseler, L., &amp; Wallrich, L. (2026). <em>Initial Editorial Assessment Form and Automated Screening Pipeline (Replication Research)</em> (Version 2.0). Zenodo. <a href="https://doi.org/10.5281/zenodo.17911972">https://doi.org/10.5281/zenodo.17911972</a> &middot; Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+</footer>
+
+</body></html>

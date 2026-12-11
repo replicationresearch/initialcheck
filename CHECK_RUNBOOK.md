@@ -102,7 +102,12 @@ Work on a copy (in a git-ignored temp folder), then copy the finished outputs in
 Create `results\<submission-id>\`. Copy the blank template
 (`Initial Checks _ R2 (blank template).docx`, in the repo root) into it, and keep
 the original template untouched elsewhere. Work on a copy of the submission in a
-git-ignored temp folder.
+git-ignored temp folder (e.g. `submission_tmp\<submission-id>\`).
+- **Windows `.docx -> .pdf` tip:** if the manuscript was submitted as `.docx`,
+  strip Windows `Zone.Identifier` (`Unblock-File`) on the temporary copy first and
+  set `$w.AutomationSecurity = 3` (`msoAutomationSecurityForceDisable`) with a
+  hard timeout when exporting to PDF via headless Word COM so Protected View never
+  blocks invisibly.
 
 ### Step 1 — metacheck + ChetaMeck + plagiarism
 Run with the metacheck venv (the driver auto-detects a working GROBID server):
@@ -321,9 +326,33 @@ shipped analysis script.
 ### Step 6 — Editorial assessment + email
 Write `Editorial_Assessment.md` and `Email_to_authors.txt` by hand from the
 findings. Copy the format from an earlier result (e.g. `results\<submission-id>\...`
-of an already-checked submission). The email has two variants: **A** send-back
-(numbered changes before review) and **B** assign-to-associate-editor (findings +
+of an already-checked submission; keep a short preamble line above the first
+`===...===` divider in `Email_to_authors.txt` so `build_site.py` parses both
+options cleanly). The email has two variants: **A** send-back (numbered changes
+before open peer review, with no blank lines inside a numbered item and one blank
+line before the sign-off) and **B** assign-to-associate-editor (findings +
 assessment).
+
+Always verify and include these journal-wide R2 editorial standards when writing
+`findings.json`, `Editorial_Assessment.md`, and `Email_to_authors.txt`:
+- **Open peer review unmasking:** *Replication Research* conducts open peer
+  review. Whenever a manuscript is masked for anonymous review (e.g. separate
+  identifying cover page or `(masked for anonymous review)` placeholders), ask
+  the authors in Option A to unmask the manuscript before review.
+- **Statistical reporting precision:** Check that *p*-values are reported to 3
+  decimal places (`p < .001` below `.001`), correlations and test statistics
+  include degrees of freedom (`df`), central effects include 95% confidence
+  intervals, and comparative claims ("more relevant/stronger than") are tested
+  via formal contrasts (e.g. Steiger's *Z*, Wald contrasts) rather than comparing
+  significance levels.
+- **Substantive *Social Impact & Responsibility*:** Do not mark `MET` solely
+  because a heading exists; verify the subsection engages concrete policy/societal
+  implications and sample representation/equity rather than reading like a
+  generic concluding paragraph.
+- **Synthetic data option:** When participant consent or ethics terms prohibit
+  public raw-data sharing, recommend or verify a synthetic dataset (e.g. via
+  <https://www.replicationresearch.org/synth/>, stored under
+  `results\<submission-id>\Synthetic data\`).
 
 ### Step 7 — Generate `OUTCOMES.html`
 One command produces the single-page summary (links to the manuscript and every
@@ -389,8 +418,9 @@ the plagiarism report but combines all checks into one document.
 | You need | Look in |
 |---|---|
 | **One-page summary (start here)** | `results\<submission-id>\OUTCOMES.html` |
+| **Data-free checklist & report template** | `TEMPLATE_Initial_Check_Report.html` (repo root) |
 | Filled editorial form | `results\<submission-id>\Initial Checks _ R2 (FILLED).docx` |
-| Blank template (backup) | `results\<submission-id>\Initial Checks _ R2 (blank template).docx` |
+| Blank template (DOCX / PDF) | `Initial Checks _ R2 (blank template).docx` / `.pdf` (repo root) |
 | Manuscript | `results\<submission-id>\manuscript.pdf` |
 | metacheck (local R) report | `results\<submission-id>\metacheck_run\metacheck_report_*.html` |
 | metacheck (remote server) report | `results\<submission-id>\metacheck_run\metacheck_server_report.html` |

@@ -109,7 +109,7 @@ def email_templates(out_dir):
 
 
 def link(path, out_dir, label):
-    rel = os.path.relpath(path, out_dir)
+    rel = os.path.relpath(path, out_dir).replace("\\", "/")
     return f'<a href="{html.escape(rel)}">{html.escape(label)}</a>'
 
 

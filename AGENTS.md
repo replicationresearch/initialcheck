@@ -2,8 +2,8 @@
 
 This repo holds the **R2 ("Replication Research") initial editorial check**: a
 repeatable, auditable screen run on every submission to the journal *Replication
-Research* before it goes to peer review. You are the agent that runs the screen
-and publishes the result.
+Research* before it goes to open peer review. You are the agent that runs the
+screen and publishes the result.
 
 > A human editor will hand you a **submission** (an external path or URL to the
 > manuscript + its data/code — e.g. an OSF project, a Zenodo record, a preprint,
@@ -35,7 +35,7 @@ Read `CHECK_RUNBOOK.md` for the full SOP. This file is the short version.
    with an error if `metacheck_dir` is missing.
 
 Dependencies (all external, documented in `CHECK_RUNBOOK.md` §1):
-- **metacheck** (R package) + **ChetaMeck** (Python) — via the metacheck venv.
+- **metacheck** (R package / ScienceVerse server) + **ChetaMeck** (Python) + **PlagCheck** — via the metacheck venv.
 - **GROBID** (a free server, auto-detected) — for PDF parsing.
 - **RegCheck.app** ([Jamie Cummins et al.](https://github.com/JamieCummins/regcheck)) — API key in `config.json` (`regcheck_api_key`) or `REGCHECK_API_KEY` for automatic preregistration comparison (`_tools/run_regcheck.py`). If unset when running the check, tell the user clearly that setup is required and how it works (sign in at `https://regcheck.app/login` -> Profile -> `rc_live_...` -> `config.json` `"regcheck_api_key"`, or prompt via `request_secret` if supported).
 - **ReproAI** reproducibility check + `REPRO_STANDARDS.md` (this repo).
@@ -44,16 +44,28 @@ Dependencies (all external, documented in `CHECK_RUNBOOK.md` §1):
 
 ## 1. The task prompt
 
-The original prompt an editor uses is in `prompt.txt`. It tells you to:
+The starter prompt an editor uses is in `prompt.txt`. It tells you to:
 
-- Run metacheck / ChetaMeck / plagiarism on the manuscript.
+- Run metacheck / ChetaMeck / plagiarism / RegCheck.app on the manuscript.
 - Verify URLs + preregistration.
 - Run the ReproAI reproducibility check (and go beyond "the code runs": look for
   the four failure modes in `REPRO_STANDARDS.md` §2–§3).
-- Compare preregistration vs the reported study (if preregistered).
+- Compare preregistration vs the reported study (if preregistered, combining
+  `RegCheck.app` output with direct script/protocol verification).
+- Enforce key R2 editorial standards:
+  - **Open peer review unmasking:** R2 conducts open peer review; if a manuscript
+    is masked for anonymous review (separate cover page or `(masked for anonymous
+    review)` placeholders), instruct the authors to unmask it before review.
+  - **APA statistical precision:** Require 3-decimal *p*-values (`p < .001` below
+    `.001`), degrees of freedom (`df`) on correlations and test statistics, 95%
+    confidence intervals on at least central effects, and formal contrast tests
+    for comparative claims.
+  - **Substantive *Social Impact & Responsibility*:** Verify the section engages
+    societal/policy relevance and sample representation rather than reading as a
+    generic conclusion.
 - Fill the editorial form (`Initial Checks _ R2 (blank template).docx`).
-- Write the editorial assessment + the author email (send-back OR
-  assign-to-associate-editor).
+- Write the editorial assessment + the author email (Option A send-back OR
+  Option B assign-to-associate-editor).
 - **Clearly label everything you did not check.**
 - Produce `OUTCOMES.html` (one-page summary) and `ANNOTATED_manuscript.html`.
 
@@ -65,8 +77,10 @@ A submission is identified by a short **submission id** (e.g. `020`). You are
 given the manuscript + data/code at an external path or URL.
 
 1. **Work on a copy, never the originals.** Download/clone the submission into a
-   temp working folder (e.g. `submission_tmp/`, git-ignored). Keep an untouched
-   reference copy (`extracted/`).
+   temp working folder (e.g. `submission_tmp/<id>/`, git-ignored). On Windows,
+   run `Unblock-File` on copied `.docx` files and set `$w.AutomationSecurity = 3`
+   with a timeout when converting `.docx -> .pdf` via headless Word COM so
+   Protected View never hangs.
 2. **Create the result folder**:
    ```bash
    mkdir -p results/<submission-id>/
@@ -84,20 +98,22 @@ given the manuscript + data/code at an external path or URL.
      reply that `RegCheck.app` API key setup is needed and how it works (auto-detects
      preregistrations and submits privately to `https://regcheck.app/api/v1/compare`
      once `regcheck_api_key` is added to git-ignored `config.json` or `REGCHECK_API_KEY`).
-   - `ReproAI check/` (REPROAI_REPORT.html + JSON artifacts)
-   - **Before using the authors' data/code** (Step 2b) verify the **license and
-     any data-use terms** — especially anything that forbids automated/AI
-     processing or redistribution. If a restriction blocks a check, record it as
-     NOT CHECKED / "would require permission" and say why in the assessment.
-4. **Fill the form** (Step 5): put `findings.json` in the result folder, then run
-   `fill_form.py` to produce `Initial Checks _ R2 (FILLED).docx`.
-5. **Write** `Editorial_Assessment.md` and `Email_to_authors.txt` (Step 6).
+   - `ReproAI check/` (`REPROAI_REPORT.html` + verification scripts & JSON registers)
+   - **Before using the authors' data/code** (Step 2b) verify the **license,
+     privacy/re-identification risks, and any data-use terms** — especially
+     anything that forbids automated/AI processing or redistribution. When
+     human-subjects consent prevents public raw-data sharing, recommend or verify
+     a synthetic dataset (e.g. via <https://www.replicationresearch.org/synth/>,
+     placed under `results/<submission-id>/Synthetic data/`).
+4. **Fill the form** (Step 5): put `findings.json` in the result folder (`"summary"`
+   must be a JSON list of paragraphs ending with `Desk-stage signal: ...`), then
+   run `fill_form.py` to produce `Initial Checks _ R2 (FILLED).docx`.
+5. **Write** `Editorial_Assessment.md` and `Email_to_authors.txt` (Step 6; keep a
+   preamble line above the first `===...===` divider in `Email_to_authors.txt`).
 6. **Generate** `OUTCOMES.html` (Step 7) and `ANNOTATED_manuscript.html`
    (Step 8).
-7. **Add the manuscript** (a preprint, so public): copy the manuscript PDF into
-   `results/<submission-id>/` as `manuscript.pdf`.
-8. Make sure a `findings.json` exists (title, submission id, date, the form rows
-   and the `outcomes` summary sections) — `build_outcomes.py` reads it.
+7. **Add the manuscript** (when public preprint/open license permits): copy the
+   manuscript PDF into `results/<submission-id>/` as `manuscript.pdf`.
 
 ### Required files in `results/<submission-id>/`
 
@@ -111,8 +127,8 @@ given the manuscript + data/code at an external path or URL.
 | `summaries.json` | One-line result per check report |
 | `Initial Checks _ R2 (FILLED).docx` | The filled editorial form |
 | `ANNOTATED_manuscript.html` | Manuscript with findings highlighted |
-| `metacheck_run/` | metacheck + ChetaMeck + plagiarism reports (plus `metacheck_ref_consistency.html` and `regcheck_report.html`) |
-| `ReproAI check/` | ReproAI report + JSON artifacts |
+| `metacheck_run/` | metacheck + ChetaMeck + plagiarism + RegCheck reports |
+| `ReproAI check/` | ReproAI report + verification scripts & JSON artifacts |
 
 ---
 
@@ -123,7 +139,7 @@ Actions.
 
 ```bash
 git add results/<submission-id>/
-git commit -m "initial check: <submission-id> (<title>)"
+git commit -m "results: add initial editorial check for submission <submission-id>"
 git push
 ```
 
@@ -139,8 +155,9 @@ https://www.replicationresearch.org/initialcheck/<submission-id>/
 ## 4. Rules
 
 - **Never** modify the submitted originals or the blank template in place.
-- **Never** commit raw data unless it is public / part of the package.
+- **Never** commit unpublished raw data, private cover letters, or suggested
+  reviewers' private email addresses.
 - Label everything you did **not** check (see `_tools/NOT_CHECKED.md`).
 - Every non-reproduced value gets a method note (algorithm, numeric gap,
   judgment) — no bare "cannot verify".
-- Keep the result folder self-contained and the `OUTCOMES.html` links working.
+- Keep the result folder self-contained and all `OUTCOMES.html` links working.

@@ -2,39 +2,46 @@ Conduct the initial editorial assessment of the submission you are given (an
 external path or URL to the manuscript and its data/code). The workflow, tools
 and standards are in this repo; read CHECK_RUNBOOK.md and AGENTS.md first.
 
-The .docx form should be updated (says template version) and its tables filled
-out. You can run metacheck / ChetaMeck / plagiarism / RegCheck.app via the
-metacheck venv configured in config.json (see CHECK_RUNBOOK.md Step 1). When
-`regcheck_api_key` (in config.json) or `REGCHECK_API_KEY` is configured,
-`run_checks.py` automatically detects preregistrations and submits the
-manuscript to `RegCheck.app`; if no API key is configured, keep the generated
-setup-required notice in the report and tell the user clearly that RegCheck.app
-API key setup is needed and how it works.
+The .docx form should be updated from `Initial Checks _ R2 (blank template).docx`
+and its tables filled out via `_tools/fill_form.py`. Run metacheck / ChetaMeck /
+plagiarism / RegCheck.app via `_tools/run_checks.py` using the metacheck venv
+configured in config.json (see CHECK_RUNBOOK.md Step 1). When `regcheck_api_key`
+(in config.json) or `REGCHECK_API_KEY` is configured, `run_checks.py`
+automatically detects preregistrations and submits the manuscript to
+`RegCheck.app`; if no API key is configured, keep the generated setup-required
+notice in the report and tell the user clearly that RegCheck.app API key setup
+is needed and how it works.
 
-Also run the ReproAI reproducibility check (next to the ReproCrowd check) with
-an HTML report in the R2 house style, and follow REPRO_STANDARDS.md in this repo.
+Run the ReproAI reproducibility check with an HTML report in the R2 house style,
+following REPRO_STANDARDS.md in this repo. Go beyond "the code runs and the
+numbers recur": explicitly audit the four failure modes in REPRO_STANDARDS.md
+§2–§3 (raw-to-clean label/mapping swap, runs-and-reproduces-but-semantically-wrong
+model spec, stale/version-mismatched artifacts, and a method note for every
+non-reproduced value).
 
-For the ReproAI check, go beyond "the code runs and the numbers recur."
-Explicitly look for the four failure modes in REPRO_STANDARDS.md §2–§3 (see
-CHECK_RUNBOOK Step 3): raw-to-clean label/mapping swap,
-runs-and-reproduces-but-semantically-wrong model spec (wrong quantity/SE fed to
-the model), stale/version-mismatched artifacts, and a method note for every
-non-reproduced value.
+Also check key R2 editorial and reporting standards:
+- **Open peer review unmasking:** *Replication Research* conducts open peer
+  review. If the manuscript is masked for anonymous review (e.g. separate
+  identifying cover page or `(masked for anonymous review)` placeholders), ask
+  the authors to unmask the manuscript before peer review.
+- **Statistical reporting precision:** Check that *p*-values are reported to 3
+  decimal places (`p < .001` below `.001`), correlations and test statistics
+  include degrees of freedom (`df`), central effects include 95% confidence
+  intervals, and comparative claims ("more relevant/stronger than") are backed
+  by formal contrast tests rather than comparing significance levels.
+- **Substantive Social Impact & Responsibility:** Verify that the *Social Impact
+  & Responsibility* section addresses concrete societal/policy implications and
+  sample representation/equity rather than reading like a generic conclusion.
+- **Data sharing & synthetic data fallback:** Before using data/code, verify the
+  license, privacy/re-identification risks, and whether terms forbid automated/AI
+  processing or redistribution. When participant consent prevents sharing raw
+  data, authors can provide a synthetic dataset (e.g. via
+  https://www.replicationresearch.org/synth/).
 
-Before you use the authors' data or code (for the ReproAI run or a
-reimplementation), check the license and any data-use terms. Record what license
-applies and, importantly, whether the terms forbid automated / AI processing or
-redistribution. If a restriction blocks a check, record that check as NOT
-CHECKED (or "would require permission") and say why in the assessment; flag any
-AI-use restriction to the handling editor.
+Very clearly label everything that you did not check (see `_tools/NOT_CHECKED.md`).
 
-Very clearly label everything that you did not check (e.g. in the initial
-editorial assessment file).
-
-Apart from saving all the outputs in `results/<submission-id>/`, also generate a
-.txt file with an email text for the authors (in case the editor decides to send
-it back) with a brief thanks for submitting and a numbered list of changes
-BEFORE PEER REVIEW, or (in case the editor decides to assign it to an associate
-editor) the email with findings and your assessment so far.
-
-Then push `results/<submission-id>/` to git so the result is published online.
+Save all public outputs in `results/<submission-id>/` (never commit private raw
+submission files or private reviewer emails), including `Editorial_Assessment.md`,
+`Email_to_authors.txt` (Option A changes before peer review + Option B Associate
+Editor briefing), `OUTCOMES.html`, and `ANNOTATED_manuscript.html`, then push
+`results/<submission-id>/` to git so the result is published online.
