@@ -1141,7 +1141,9 @@ def regcheck_setup_banner_from_dir(
 ) -> str:
     """Return the setup-required HTML banner if root_dir contains a missing-key RegCheck run."""
     root = Path(root_dir)
-    rc_json = root / "metacheck_run" / "regcheck_result.json"
+    rc_json = root / "regcheck" / "regcheck_result.json"
+    if not rc_json.exists():
+        rc_json = root / "metacheck_run" / "regcheck_result.json"
     if not rc_json.exists():
         rc_json = next(root.rglob("regcheck_result.json"), None)  # type: ignore[assignment]
     if not rc_json or not rc_json.exists():
@@ -1318,11 +1320,11 @@ def run(
     max_comparisons: int = 1,
     poll_interval: float = 5.0,
     timeout: float = 900.0,
-    write_html_always: bool = False,
+    write_html_always: bool = True,
     manuscript_xml: str | Path | None = None,
     on_log=None,
 ) -> dict[str, Any]:
-    """Detect preregistrations, submit to RegCheck.app, and write JSON (+ HTML) outputs."""
+    """Detect preregistrations, submit to RegCheck.app, and write standalone HTML + JSON outputs."""
     def log(msg: str) -> None:
         if on_log:
             on_log(msg)
@@ -1333,9 +1335,10 @@ def run(
     out_path.mkdir(parents=True, exist_ok=True)
     paper_path = Path(manuscript)
     if manuscript_xml is None:
-        candidate_xml = out_path / "manuscript.xml"
-        if candidate_xml.exists():
-            manuscript_xml = candidate_xml
+        for cand_xml in (out_path / "manuscript.xml", out_path.parent / "metacheck_run" / "manuscript.xml"):
+            if cand_xml.exists():
+                manuscript_xml = cand_xml
+                break
 
     eff_key = (
         api_key
@@ -1449,10 +1452,19 @@ def run(
     json_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
 
     html_path: Path | None = None
-    if payload["status"] in ("completed", "skipped_no_api_key") or write_html_always:
+    if payload["status"] in ("completed", "skipped_no_api_key", "no_preregistration", "error") or write_html_always:
         html_path = out_path / "regcheck_report.html"
         html_path.write_text(render_html(payload, manuscript_name=paper_path.name), encoding="utf-8")
         log(f"RegCheck: report written to {html_path}")
+        if len(payload.get("comparisons") or []) > 1:
+            for idx, comp in enumerate(payload["comparisons"], start=1):
+                sub_payload = dict(payload, comparisons=[comp])
+                (out_path / f"regcheck_comparison_{idx}.json").write_text(
+                    json.dumps(sub_payload, indent=2, ensure_ascii=False), encoding="utf-8"
+                )
+                (out_path / f"regcheck_comparison_{idx}.html").write_text(
+                    render_html(sub_payload, manuscript_name=paper_path.name), encoding="utf-8"
+                )
 
     return {
         "status": payload["status"],
@@ -1482,7 +1494,7 @@ def main(argv: list[str] | None = None) -> int:
         description="Detect preregistrations in a manuscript and submit to RegCheck.app."
     )
     ap.add_argument("manuscript", help="Path to manuscript (.pdf, .docx, .html, .xml, .txt)")
-    ap.add_argument("outdir", help="Output directory (e.g. results/<id>/metacheck_run)")
+    ap.add_argument("outdir", help="Output directory (e.g. results/<id>/regcheck)")
     ap.add_argument("--prereg", action="append", default=None,
                     help="Explicit preregistration URL, file, or trial ID (repeatable)")
     ap.add_argument("--api-key", default=None,

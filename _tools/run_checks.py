@@ -140,6 +140,8 @@ def main():
                     help="RegCheck.app report visibility (private or public)")
     ap.add_argument("--regcheck-max", type=int, default=1,
                     help="Max auto-detected preregistrations to submit to RegCheck.app (default 1; 0 = all)")
+    ap.add_argument("--regcheck-outdir", default=None,
+                    help="Dedicated output folder for RegCheck report & JSON (defaults to sibling 'regcheck/' when outdir is 'metacheck_run', else '<outdir>/regcheck')")
     args = ap.parse_args()
 
     engines = [e.strip() for e in args.engines.split(",") if e.strip()]
@@ -238,13 +240,21 @@ def main():
     elif server_report_path:
         res["metacheck_server"] = server_report_path
 
-    # --- automatic RegCheck.app comparison ------------------------------------
+    # --- automatic RegCheck.app comparison (saved separately in regcheck/) ----
     if want_regcheck:
         try:
             import run_regcheck
+            out_p = Path(args.outdir).resolve()
+            if args.regcheck_outdir:
+                rc_outdir = Path(args.regcheck_outdir)
+            elif out_p.name.lower() == "metacheck_run":
+                rc_outdir = out_p.parent / "regcheck"
+            else:
+                rc_outdir = out_p / "regcheck"
+            xml_cand = out_p / "manuscript.xml"
             res["regcheck"] = run_regcheck.run(
                 args.manuscript,
-                args.outdir,
+                rc_outdir,
                 api_key=args.regcheck_api_key,
                 base_url=args.regcheck_url,
                 prereg=args.prereg,
@@ -252,6 +262,8 @@ def main():
                 visibility=args.regcheck_visibility,
                 client=args.regcheck_client,
                 max_comparisons=args.regcheck_max,
+                write_html_always=True,
+                manuscript_xml=xml_cand if xml_cand.exists() else None,
                 on_log=logf,
             )
         except Exception as e:

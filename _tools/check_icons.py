@@ -24,17 +24,17 @@ ICON_CSS = (
 )
 
 def engine_for_filename(fname: str) -> str:
-    f = (fname or '').lower()
-    if 'metacheck' in f:
-        return 'metacheck'
-    if 'chetameck' in f:
+    base = (fname or '').replace('\\', '/').rsplit('/', 1)[-1].lower()
+    if 'chetameck' in base:
         return 'chetameck'
-    if 'plagiarism' in f or 'plagcheck' in f:
+    if 'plagiarism' in base or 'plagcheck' in base:
         return 'plagcheck'
-    if 'regcheck' in f:
+    if 'regcheck' in base:
         return 'regcheck'
-    if 'reprocrowd' in f:
+    if 'reprocrowd' in base:
         return 'reprocrowd'
+    if 'metacheck' in base:
+        return 'metacheck'
     return ''
 
 def icon_img(engine: str, large: bool = False, asset_prefix: str = '') -> str:

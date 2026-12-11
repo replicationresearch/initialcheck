@@ -242,6 +242,14 @@ def find_reports(path: Path):
     for rel, label in candidates:
         if (path / rel).exists():
             reports.append((rel, label))
+    seen_regcheck = False
+    for sub in sorted(path.glob("regcheck/*.html")):
+        name = sub.name
+        if name == "regcheck_report.html":
+            reports.append((f"regcheck/{name}", "RegCheck preregistration report"))
+            seen_regcheck = True
+        elif name.startswith("regcheck_comparison_"):
+            reports.append((f"regcheck/{name}", f"RegCheck comparison ({name.stem.split('_')[-1]})"))
     for sub in sorted(path.glob("metacheck_run/*.html")):
         name = sub.name
         if name.startswith(("chetameck_report_", "plagiarism_report_", "metacheck_", "regcheck_report")):
@@ -250,12 +258,16 @@ def find_reports(path: Path):
             if name == "metacheck_ref_consistency.html":
                 label = "Reference consistency (metacheck)"
             elif name.startswith("regcheck_report"):
+                if seen_regcheck:
+                    continue
                 label = "RegCheck preregistration report"
             else:
                 label = name.split("_")[0].capitalize() + " report"
             reports.append((f"metacheck_run/{name}", label))
     for sub in sorted(path.glob("ReproAI*/REPROAI_REPORT*.html")):
         reports.append((f"{sub.parent.name}/{sub.name}", "ReproAI reproducibility report"))
+    for sub in sorted(path.glob("ReproCrowd*/*.html")):
+        reports.append((f"{sub.parent.name}/{sub.name}", "ReproCrowd reproducibility report"))
     return reports
 
 
@@ -278,10 +290,17 @@ def locate_report(path: Path, fname: str) -> str:
 
 
 def _regcheck_result(path: Path) -> dict:
-    rc_json = path / "metacheck_run" / "regcheck_result.json"
-    if not rc_json.exists():
-        return {}
-    return read_json(rc_json)
+    for cand in (path / "regcheck" / "regcheck_result.json", path / "metacheck_run" / "regcheck_result.json"):
+        if cand.exists():
+            return read_json(cand)
+    return {}
+
+
+def _regcheck_report_rel(path: Path) -> str:
+    for rel in ("regcheck/regcheck_report.html", "metacheck_run/regcheck_report.html"):
+        if (path / rel).exists():
+            return rel
+    return ""
 
 
 def regcheck_setup_banner(path: Path) -> str:
@@ -294,7 +313,8 @@ def checks_summary_html(path: Path) -> str:
     sj = read_json(path / "summaries.json")
     rc_data = _regcheck_result(path)
     is_rc_setup = rc_data.get("status") == "skipped_no_api_key"
-    rc_report_exists = (path / "metacheck_run" / "regcheck_report.html").exists()
+    rc_rel = _regcheck_report_rel(path)
+    rc_report_exists = bool(rc_rel)
     if not sj and not rc_report_exists:
         return ""
     rows = []
@@ -334,7 +354,7 @@ def checks_summary_html(path: Path) -> str:
             rc_html = '<span class="status status-amber">SETUP REQUIRED</span> ' + rc_html
         rc_icon = check_icons.icon_img("regcheck", asset_prefix="../")
         rows.append(
-            f'<tr><td><span class="chk-cell">{rc_icon}<a href="metacheck_run/regcheck_report.html" target="_blank">'
+            f'<tr><td><span class="chk-cell">{rc_icon}<a href="{url_enc(rc_rel)}" target="_blank">'
             'RegCheck (preregistration comparison)</a></span></td>'
             f'<td>{rc_html}</td></tr>')
     return ('<table><thead><tr><th>Check</th><th>Brief result</th></tr></thead>'
@@ -370,6 +390,7 @@ def document_links(path: Path, reports) -> str:
         inner = f'<span class="chk-cell">{icon}<a href="{url_enc(rel)}" target="_blank">{html.escape(lbl)}</a></span>' if icon else f'<a href="{url_enc(rel)}" target="_blank">{html.escape(lbl)}</a>'
         items.append(f'<li>{inner}</li>')
     extra = [
+        ("regcheck/regcheck_result.json", "RegCheck results (JSON)"),
         ("Initial Checks _ R2 (FILLED).docx", "Initial-checks form (filled)"),
         ("Initial Checks _ R2 (blank template).docx", "Initial-checks form (blank)"),
         ("Email_to_authors.txt", "E-mail templates (text)"),

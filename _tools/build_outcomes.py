@@ -66,7 +66,7 @@ def find_report(out_dir):
     found = {}
     for p in files:
         name = p.name
-        rel = str(p.relative_to(out_dir))
+        rel = p.relative_to(out_dir).as_posix()
         for pat, label, kind in CHECK_PATTERNS:
             if re.match(pat, name):
                 found.setdefault("checks", []).append((rel, label))
@@ -276,6 +276,7 @@ def main():
         ("Initial Checks _ R2 (blank template).docx", "Initial-checks form (blank)"),
         ("Email_to_authors.txt", "E-mail templates (text)"),
         ("findings.json", "Findings (machine-readable)"),
+        ("regcheck/regcheck_result.json", "RegCheck results (JSON)"),
         ("INDEX.md", "Index / where-is-what"),
     ]:
         if (out_dir / name).exists():
