@@ -45,6 +45,14 @@ try:
 except ImportError:  # pragma: no cover - when imported as _tools.run_regcheck
     from _tools import _config
 
+try:
+    import check_icons as _check_icons
+except ImportError:  # pragma: no cover
+    try:
+        from _tools import check_icons as _check_icons  # type: ignore[no-redef]
+    except ImportError:
+        _check_icons = None  # type: ignore[assignment]
+
 DEFAULT_BASE_URL = "https://regcheck.app"
 DEFAULT_DIMENSION_SET = "psychology"
 VALID_DIMENSION_SETS = ("psychology", "clinical", "economics", "preclinical")
@@ -1091,9 +1099,11 @@ def setup_notice_html(
         else ""
     )
 
+    rc_icon = _check_icons.icon_img("regcheck", asset_prefix="inline") if _check_icons else ""
+    icon_prefix = f'{rc_icon} ' if rc_icon else "&#9888;&#65039; "
     return (
         f'<div class="notice-big"{id_attr}>'
-        "<h3>&#9888;&#65039; RegCheck.app API Key Setup Required &mdash; Automated Preregistration Comparison Was Not Run</h3>"
+        f'<h3 style="display:flex;align-items:center;gap:.5rem">{icon_prefix}<span>RegCheck.app API Key Setup Required: Automated Preregistration Comparison Was Not Run</span></h3>'
         "<p>No <code>RegCheck.app</code> API key (<code>rc_live_...</code>) was found in "
         "<code>config.json</code> (<code>regcheck_api_key</code>), "
         "<code>REGCHECK_API_KEY</code>, or <code>--regcheck-api-key</code>, so this initial "
@@ -1163,14 +1173,16 @@ def render_html(payload: dict[str, Any], manuscript_name: str = "") -> str:
     base_url = payload.get("base_url", DEFAULT_BASE_URL)
     is_missing_key = payload.get("status") == "skipped_no_api_key"
 
+    rc_lg = _check_icons.icon_img("regcheck", large=True, asset_prefix="inline") if _check_icons else ""
+    icon_css = _check_icons.ICON_CSS if _check_icons else ""
     parts = [
         '<!doctype html><html lang="en"><head><meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>RegCheck Preregistration Comparison{(' - ' + esc(manuscript_name)) if manuscript_name else ''}</title>",
-        f"<style>{_CSS}</style></head><body>",
-        "<h2>RegCheck Preregistration Comparison</h2>",
-        f'<p class="note">Manuscript: <code>{esc(manuscript_name or "manuscript")}</code> · '
-        f'Generated: {esc(generated)} · Server: <a href="{esc(base_url)}" '
+        f"<style>{_CSS}{icon_css}</style></head><body>",
+        f'<h2 style="display:flex;align-items:center;gap:.55rem">{rc_lg}<span>RegCheck Preregistration Comparison</span></h2>',
+        f'<p class="note"><strong>Manuscript:</strong> <code>{esc(manuscript_name or "manuscript")}</code> | '
+        f'<strong>Generated:</strong> {esc(generated)} | <strong>Server:</strong> <a href="{esc(base_url)}" '
         f'target="_blank">{esc(base_url)}</a></p>',
     ]
 

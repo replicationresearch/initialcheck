@@ -35,6 +35,7 @@ _TOOLS_DIR = Path(__file__).resolve().parent
 if str(_TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(_TOOLS_DIR))
 import run_regcheck  # noqa: E402
+import check_icons  # noqa: E402
 
 # ---------------------------------------------------------------------------
 # Desk-stage signal normalisation
@@ -54,11 +55,20 @@ SIGNAL_COLORS = {
     "BORDERLINE_SCOPE_OR_TRANSPARENCY": "red",
 }
 
+STATUS_ALIASES = {
+    "BEFORE": "REVISE",
+    "AFTER": "LATER",
+    "NOTCHK": "NOT CHECKED",
+}
+
 STATUS_COLORS = {
     "MET": "green",
+    "REVISE": "amber",
     "BEFORE": "amber",
     "PARTLY": "amber",
     "PARTIAL": "amber",
+    "LATER": "blue",
+    "AFTER": "blue",
     "NOT": "red",
     "NOT MET": "red",
     "FAIL": "red",
@@ -66,6 +76,21 @@ STATUS_COLORS = {
     "NOT CHECKED": "gray",
     "N/A": "gray",
 }
+
+STATUS_LEGEND_HTML = (
+    '<div class="status-legend" aria-label="Status label key">'
+    '<span class="status-legend-item"><span class="status status-green">MET</span> Satisfied</span>'
+    '<span class="status-legend-item"><span class="status status-amber">REVISE</span> Revise before peer review (desk stage)</span>'
+    '<span class="status-legend-item"><span class="status status-blue">LATER</span> Address during peer review</span>'
+    '<span class="status-legend-item"><span class="status status-gray">NOT CHECKED</span> Not checked at desk stage</span>'
+    '<span class="status-legend-item"><span class="status status-gray">N/A</span> Not applicable</span>'
+    '</div>'
+)
+
+
+def normalize_status(status: str) -> str:
+    s = (status or "").strip().upper()
+    return STATUS_ALIASES.get(s, s)
 
 
 def signal_info(raw: str):
@@ -82,7 +107,7 @@ def signal_info(raw: str):
 
 
 def status_color(status: str) -> str:
-    s = (status or "").strip().upper()
+    s = normalize_status(status)
     return STATUS_COLORS.get(s, "neutral")
 
 
@@ -290,22 +315,27 @@ def checks_summary_html(path: Path) -> str:
             label = "Reference consistency (metacheck)"
         elif fname.startswith("REPROAI_REPORT"):
             label = "ReproAI reproducibility"
+        elif fname.startswith("REPROCROWD") or "reprocrowd" in fname.lower():
+            label = "ReproCrowd reproducibility"
         elif fname.startswith("AUSGABE"):
             label = "SPSS output (author)"
         res_html = html.escape(str(result))
         if fname.startswith("regcheck_report") and is_rc_setup:
             res_html = '<span class="status status-amber">SETUP REQUIRED</span> ' + res_html
+        icon = check_icons.icon_img(check_icons.engine_for_filename(fname), asset_prefix="../")
+        cell_inner = f'<span class="chk-cell">{icon}<a href="{href}" target="_blank">{html.escape(label)}</a></span>' if icon else f'<a href="{href}" target="_blank">{html.escape(label)}</a>'
         rows.append(
-            f'<tr><td><a href="{href}" target="_blank">{html.escape(label)}</a></td>'
+            f'<tr><td>{cell_inner}</td>'
             f'<td>{res_html}</td></tr>')
     if rc_report_exists and not saw_rc:
         rc_sum = str(rc_data.get("summary_text") or "See the report for details.").strip()
         rc_html = html.escape(rc_sum)
         if is_rc_setup:
             rc_html = '<span class="status status-amber">SETUP REQUIRED</span> ' + rc_html
+        rc_icon = check_icons.icon_img("regcheck", asset_prefix="../")
         rows.append(
-            '<tr><td><a href="metacheck_run/regcheck_report.html" target="_blank">'
-            'RegCheck (preregistration comparison)</a></td>'
+            f'<tr><td><span class="chk-cell">{rc_icon}<a href="metacheck_run/regcheck_report.html" target="_blank">'
+            'RegCheck (preregistration comparison)</a></span></td>'
             f'<td>{rc_html}</td></tr>')
     return ('<table><thead><tr><th>Check</th><th>Brief result</th></tr></thead>'
             f'<tbody>{"".join(rows)}</tbody></table>')
@@ -336,7 +366,9 @@ def document_links(path: Path, reports) -> str:
     if (path / "manuscript.pdf").exists():
         items.append('<li><a href="manuscript.pdf" target="_blank">Manuscript (PDF)</a></li>')
     for rel, lbl in reports:
-        items.append(f'<li><a href="{url_enc(rel)}" target="_blank">{html.escape(lbl)}</a></li>')
+        icon = check_icons.icon_img(check_icons.engine_for_filename(rel), asset_prefix="../")
+        inner = f'<span class="chk-cell">{icon}<a href="{url_enc(rel)}" target="_blank">{html.escape(lbl)}</a></span>' if icon else f'<a href="{url_enc(rel)}" target="_blank">{html.escape(lbl)}</a>'
+        items.append(f'<li>{inner}</li>')
     extra = [
         ("Initial Checks _ R2 (FILLED).docx", "Initial-checks form (filled)"),
         ("Initial Checks _ R2 (blank template).docx", "Initial-checks form (blank)"),
@@ -385,6 +417,7 @@ CSS = """
 :root{--accent:#009dd0;--accent-dark:#00769c;--accent-soft:#e6f5fa;--ink:#1c2733;
   --ink-soft:#4a5866;--muted:#75828f;--rule:#cfe8f2;--bg:#ffffff;--bg-alt:#f6f8fa;
   --green:#1b7f4b;--green-soft:#e5f4ea;--amber:#a86a00;--amber-soft:#fdf3e0;
+  --blue:#1d6fa5;--blue-soft:#e8f2fa;
   --red:#b3352b;--red-soft:#fbe9e7;--gray:#5b6570;--gray-soft:#eef1f3;
   --sans:"Carlito","Calibri","Segoe UI",Arial,sans-serif;--serif:"Carlito","Calibri",Georgia,serif;}
 *{box-sizing:border-box}html,body{margin:0;padding:0}
@@ -442,8 +475,12 @@ a:hover{color:var(--accent);text-decoration:underline;}
 .status{display:inline-block;padding:.12rem .5rem;border-radius:.3rem;font-size:.78rem;
   font-weight:700;color:#fff;}
 .status-green{background:var(--green);}.status-amber{background:var(--amber);}
+.status-blue{background:var(--blue);}
 .status-red{background:var(--red);}.status-gray{background:var(--gray);}
 .status-neutral{background:var(--gray);}
+.status-legend{display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;font-size:.83rem;color:var(--ink-soft);
+  background:var(--bg-alt);border:1px solid var(--rule);border-radius:6px;padding:.55rem .8rem;margin:.5rem 0 .85rem;align-items:center;}
+.status-legend-item{display:inline-flex;align-items:center;gap:.35rem;}
 .r2-title{font-family:var(--serif);font-size:1.3rem;line-height:1.3;color:var(--ink);
   margin:1.5rem 0 .6rem;}
 .r2-title a{color:var(--ink);}
@@ -474,7 +511,7 @@ table.sortable th.sortable.asc .arrow,
 table.sortable th.sortable.desc .arrow{opacity:1;}
 table.sortable th.sortable.asc .arrow::after{content:"\\25B2";}
 table.sortable th.sortable.desc .arrow::after{content:"\\25BC";}
-""" + run_regcheck.SETUP_NOTICE_CSS
+""" + run_regcheck.SETUP_NOTICE_CSS + check_icons.ICON_CSS
 
 JS_COMMON = """
 function collectEmails(){ return window.R2_SUB.emails || {}; }
@@ -646,14 +683,16 @@ def render_submission(sid, path, base, out_dir):
         for name, val in rows.items():
             if not isinstance(val, dict):
                 continue
-            st = html.escape(str(val.get("status", "")))
+            norm_st = normalize_status(str(val.get("status", "")))
+            st = html.escape(norm_st)
             cm = html.escape(str(val.get("comment", "")))
-            st_color = status_color(val.get("status", ""))
+            st_color = status_color(norm_st)
             trs.append(
                 f'<tr><td>{html.escape(str(name))}</td>'
                 f'<td><span class="status status-{st_color}">{st}</span></td>'
                 f'<td>{cm}</td></tr>')
-        rows_html = (f'<table><thead><tr><th>Check</th><th>Status</th>'
+        rows_html = (f'{STATUS_LEGEND_HTML}'
+                     f'<table><thead><tr><th>Check</th><th>Status</th>'
                      f'<th>Comment</th></tr></thead>'
                      f'<tbody>{"".join(trs)}</tbody></table>')
     else:
@@ -742,7 +781,7 @@ def render_submission(sid, path, base, out_dir):
   <div class="r2-brand">
     <p class="r2-kicker"><a href="../index.html">← All submissions</a></p>
     <h1>Initial editorial check</h1>
-    <p class="r2-id">Submission <strong>{html.escape(sid)}</strong> · assessed {html.escape(date_str)}</p>
+    <p class="r2-id">Submission <strong>{html.escape(sid)}</strong>: assessed {html.escape(date_str)}</p>
     {prov_html}
   </div>
 </header>
@@ -848,6 +887,12 @@ def build(results_dir: Path, out_dir: Path, base: str, logo: Path):
             shutil.copyfile(tpl_report, out_dir / "TEMPLATE_Initial_Check_Report.html")
         except Exception:
             pass
+    checks_assets = REPO_ROOT / "assets" / "checks"
+    if checks_assets.exists():
+        dst_checks = out_dir / "assets" / "checks"
+        if dst_checks.exists():
+            shutil.rmtree(dst_checks)
+        shutil.copytree(checks_assets, dst_checks)
 
     render_index(submissions, out_dir, base, "logo.png")
     print(f"Built site in {out_dir} ({len(submissions)} submission(s)).")

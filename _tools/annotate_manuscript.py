@@ -27,8 +27,10 @@ import lxml.etree as ET
 # ---------------------------------------------------------------------------
 SEV_COLOR = {
     "P0": "red", "P1": "orange", "P2": "yellow", "P3": "grey",
-    "MET": "green", "BEFORE": "yellow", "AFTER": "blue", "NOTCHK": "grey",
+    "MET": "green", "REVISE": "yellow", "BEFORE": "yellow",
+    "LATER": "blue", "AFTER": "blue", "NOT CHECKED": "grey", "NOTCHK": "grey", "N/A": "grey",
 }
+STATUS_ALIASES = {"BEFORE": "REVISE", "AFTER": "LATER", "NOTCHK": "NOT CHECKED"}
 
 
 def local(tag):
@@ -290,7 +292,8 @@ def load_findings(paths):
                 })
         if isinstance(data, dict) and isinstance(data.get("rows"), dict):
             for task, r in data["rows"].items():
-                st = (r.get("status") or "").upper()
+                raw_st = (r.get("status") or "").strip().upper()
+                st = STATUS_ALIASES.get(raw_st, raw_st)
                 comment = r.get("comment", "")
                 body = escape(comment).replace("\n", "<br>")
                 cards.append({
@@ -609,7 +612,7 @@ mark.h-grey {{ background:#e0e0e0; }}
     <img src="logo.png" alt="R2" class="logo" onerror="this.style.display='none'">
     <div>
       <h1>Annotated manuscript</h1>
-      <p class="sub">{title} &middot; {sub} &middot; {date}</p>
+      <p class="sub">{title} (Submission {sub}, {date})</p>
     </div>
   </div>
   <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode">◐</button>

@@ -18,45 +18,126 @@
     "Desk-stage signal: CLEARLY_WITHIN_SCOPE_FOR_REVIEW."
   ],
   "outcomes": [
-    {"title": "Results", "items": [
-      "Replication of Drew, Boettcher, & Wolfe (2017) hybrid visual + memory search (N=38, 14 per condition, eye-tracking). Key pattern reproduces: dwell time per fixation grows with memory set size (~178 to 252 ms), search times scale logarithmically, and the functional visual field shrinks with memory load.",
-      "Preregistered: OSF osf.io/b58mc, public. Materials on Zenodo (DOI 23503684) and OSF. All URLs verified live; preprint DOI 10.31234/osf.io/erp9w_v1 resolves.",
-      "Reproducibility: fully reproducible. Every statistic in the paper reproduces exactly at printed precision from the shipped code and raw data (0 P0, 0 P1, 3 P2, 3 P3).",
-      "Checks: metacheck (remote server v0.4.1.11 + local v0.4.1.8), ChetaMeck v0.6.3, plagiarism 1.0% overlap (green)."
-    ]},
-    {"title": "Points to address before review", "items": [
-      "Funding transparency (minor): state explicitly whether external funding was received and, if so, the grant number and recipient.",
-      "AI-use statement (minor): add the model version number.",
-      "Analytic-code/readme (P2): align the shipped manuscript.qmd with the published PDF; fix the README reproduction instructions to match the folder layout; document the Quarto >= 1.9.36 requirement.",
-      "Data-location consistency (P3): cite one canonical DOI/URL across README, source, and PDF.",
-      "Minor hygiene (P3): rename app.js.Download to app.js; seed the stimulus-assignment script; ship the demographics source."
-    ]}
+    {
+      "title": "Results",
+      "items": [
+        "Replication of Drew, Boettcher, & Wolfe (2017) hybrid visual + memory search (N=38, 14 per condition, eye-tracking). Key pattern reproduces: dwell time per fixation grows with memory set size (~178 to 252 ms), search times scale logarithmically, and the functional visual field shrinks with memory load.",
+        "Preregistered: OSF osf.io/b58mc, public. Materials on Zenodo (DOI 23503684) and OSF. All URLs verified live; preprint DOI 10.31234/osf.io/erp9w_v1 resolves.",
+        "Reproducibility: fully reproducible. Every statistic in the paper reproduces exactly at printed precision from the shipped code and raw data (0 P0, 0 P1, 3 P2, 3 P3).",
+        "Checks: metacheck (remote server v0.4.1.11 + local v0.4.1.8), ChetaMeck v0.6.3, plagiarism 1.0% overlap (green)."
+      ]
+    },
+    {
+      "title": "Points to address before review",
+      "items": [
+        "Funding transparency (minor): state explicitly whether external funding was received and, if so, the grant number and recipient.",
+        "AI-use statement (minor): add the model version number.",
+        "Analytic-code/readme (P2): align the shipped manuscript.qmd with the published PDF; fix the README reproduction instructions to match the folder layout; document the Quarto >= 1.9.36 requirement.",
+        "Data-location consistency (P3): cite one canonical DOI/URL across README, source, and PDF.",
+        "Minor hygiene (P3): rename app.js.Download to app.js; seed the stimulus-assignment script; ship the demographics source."
+      ]
+    }
   ],
   "rows": {
-    "Ethical Approval": {"status": "MET", "comment": "Met. Methods: 'The study was approved (as exempt) by the Vassar College Institutional Review Board.' Single study; no IRB approval number (exempt)."},
-    "Author Contributions (CRediT)": {"status": "MET", "comment": "Met. Full CRediT section lists all 20 authors, each with at least one role. Minor: several roles assigned to 'All authors'; no ORCIDs."},
-    "Conflicts of Interest": {"status": "MET", "comment": "Met. Transparency Statement: 'All authors declare that they have no conflicts of interest.'"},
-    "Funding Transparency": {"status": "BEFORE", "comment": "Present but minimal: 'Funding was provided through internal college funds for our laboratory class.' No grant number/recipient. Recommend stating explicitly whether external funding was received."},
-    "AI Use Statement": {"status": "MET", "comment": "Met (strong disclosure). 'We used an LLM (Claude Opus 5.5)...' Model + purpose given. Minor: no explicit version number."},
-    "Study Registration": {"status": "MET", "comment": "Met. https://osf.io/b58mc/ public, registered 2026-02-09, timestamped. Footnote discloses one participant run before final prereg (data not examined until after)."},
-    "Study Protocol": {"status": "MET", "comment": "Met. Full procedure described in Methods; protocol materials on Zenodo/OSF."},
-    "Analysis Plan": {"status": "MET", "comment": "Met. Preregistered analysis plan; deviation from pre-registered cumulative-dwell measure disclosed."},
-    "Materials Transparency": {"status": "MET", "comment": "Met. Materials on Zenodo (23503684) and OSF; experiment demo verified live (HTTP 200)."},
-    "Data Transparency": {"status": "MET", "comment": "Met. 38 raw jsPsych JSON files (incl. Tobii samples) on Zenodo/OSF; confirmed by ReproAI check."},
-    "Analytic CodeTransparency": {"status": "MET", "comment": "Met (independently verified). Code fully reproducible; all statistics reproduce exactly. Minor P2/P3: stale manuscript.qmd, README/folder mismatch, undocumented Quarto version."},
-    "Data Repository Standards": {"status": "MET", "comment": "Met. Zenodo (DOI 23503684) + OSF - recommended, DOI-assigning, FAIR."},
-    "References": {"status": "MET", "comment": "Met. 36 refs, all cited. Tool flags are GROBID parsing artifacts (mangled author names); metacheck warns of high false-positive rate."},
-    "Statistical Reporting Issues": {"status": "MET", "comment": "Met. StatCheck: no t/F errors. Exact P: no imprecise p-values (23 detected). No nonsignificant anomalies."},
-    "Effect Size Reporting": {"status": "MET", "comment": "Met. Generalized eta-squared + 90% bootstrap CIs reported for every ANOVA. metacheck '6 tests missing effect sizes' is a false positive (module does not recognise generalized eta-squared)."},
-    "URL Integrity": {"status": "MET", "comment": "Met. All key URLs verified live (HTTP 200). Tool URL warnings were GROBID truncation artifacts."},
-    "Retractions": {"status": "MET", "comment": "Met. No retracted references found (RetractionWatch)."},
-    "OSF / Repository Links": {"status": "MET", "comment": "Met. Public, open, not request-restricted."},
-    "Supplementary Materials": {"status": "MET", "comment": "Met. Data/code/experiment on Zenodo (DOI). Minor: submitted demo archive has 'app.js.Download' (should be app.js)."},
-    "Open Access Availability (Preprint)": {"status": "MET", "comment": "Met. Preprint DOI 10.31234/osf.io/erp9w_v1 resolves."},
-    "Peer Review Transparency": {"status": "NOTCHK", "comment": "Not applicable at this stage - review-report publication is decided at the editorial outcome."},
-    "Plagiarism Check": {"status": "MET", "comment": "Met. Automated text-overlap check (plagcheck v0.2.0) against 734 local library PDFs + open full texts (Europe PMC/OpenAlex): 1.0% overlap across 43 sources; 1.0% from sources not in the reference list; no plagiarised passages. The Editorial Board's own Grammarly screening was not run."},
-    "Social Impact & Responsibility": {"status": "MET", "comment": "Met. 'Social Impact & Responsibility Statement' subsection present and coherent."},
-    "Run through Problematic Paper Screener": {"status": "NOTCHK", "comment": "NOT CHECKED BY ME. Not run (no tool access). Flag to the handling editor."},
-    "Screen authors on Pubpeer": {"status": "NOTCHK", "comment": "NOT CHECKED BY ME. Not performed. No PubPeer comments on cited references."}
+    "Ethical Approval": {
+      "status": "MET",
+      "comment": "Met. Methods: 'The study was approved (as exempt) by the Vassar College Institutional Review Board.' Single study; no IRB approval number (exempt)."
+    },
+    "Author Contributions (CRediT)": {
+      "status": "MET",
+      "comment": "Met. Full CRediT section lists all 20 authors, each with at least one role. Minor: several roles assigned to 'All authors'; no ORCIDs."
+    },
+    "Conflicts of Interest": {
+      "status": "MET",
+      "comment": "Met. Transparency Statement: 'All authors declare that they have no conflicts of interest.'"
+    },
+    "Funding Transparency": {
+      "status": "REVISE",
+      "comment": "Present but minimal: 'Funding was provided through internal college funds for our laboratory class.' No grant number/recipient. Recommend stating explicitly whether external funding was received."
+    },
+    "AI Use Statement": {
+      "status": "MET",
+      "comment": "Met (strong disclosure). 'We used an LLM (Claude Opus 5.5)...' Model + purpose given. Minor: no explicit version number."
+    },
+    "Study Registration": {
+      "status": "MET",
+      "comment": "Met. https://osf.io/b58mc/ public, registered 2026-02-09, timestamped. Footnote discloses one participant run before final prereg (data not examined until after)."
+    },
+    "Study Protocol": {
+      "status": "MET",
+      "comment": "Met. Full procedure described in Methods; protocol materials on Zenodo/OSF."
+    },
+    "Analysis Plan": {
+      "status": "MET",
+      "comment": "Met. Preregistered analysis plan; deviation from pre-registered cumulative-dwell measure disclosed."
+    },
+    "Materials Transparency": {
+      "status": "MET",
+      "comment": "Met. Materials on Zenodo (23503684) and OSF; experiment demo verified live (HTTP 200)."
+    },
+    "Data Transparency": {
+      "status": "MET",
+      "comment": "Met. 38 raw jsPsych JSON files (incl. Tobii samples) on Zenodo/OSF; confirmed by ReproAI check."
+    },
+    "Analytic CodeTransparency": {
+      "status": "MET",
+      "comment": "Met (independently verified). Code fully reproducible; all statistics reproduce exactly. Minor P2/P3: stale manuscript.qmd, README/folder mismatch, undocumented Quarto version."
+    },
+    "Data Repository Standards": {
+      "status": "MET",
+      "comment": "Met. Zenodo (DOI 23503684) + OSF - recommended, DOI-assigning, FAIR."
+    },
+    "References": {
+      "status": "MET",
+      "comment": "Met. 36 refs, all cited. Tool flags are GROBID parsing artifacts (mangled author names); metacheck warns of high false-positive rate."
+    },
+    "Statistical Reporting Issues": {
+      "status": "MET",
+      "comment": "Met. StatCheck: no t/F errors. Exact P: no imprecise p-values (23 detected). No nonsignificant anomalies."
+    },
+    "Effect Size Reporting": {
+      "status": "MET",
+      "comment": "Met. Generalized eta-squared + 90% bootstrap CIs reported for every ANOVA. metacheck '6 tests missing effect sizes' is a false positive (module does not recognise generalized eta-squared)."
+    },
+    "URL Integrity": {
+      "status": "MET",
+      "comment": "Met. All key URLs verified live (HTTP 200). Tool URL warnings were GROBID truncation artifacts."
+    },
+    "Retractions": {
+      "status": "MET",
+      "comment": "Met. No retracted references found (RetractionWatch)."
+    },
+    "OSF / Repository Links": {
+      "status": "MET",
+      "comment": "Met. Public, open, not request-restricted."
+    },
+    "Supplementary Materials": {
+      "status": "MET",
+      "comment": "Met. Data/code/experiment on Zenodo (DOI). Minor: submitted demo archive has 'app.js.Download' (should be app.js)."
+    },
+    "Open Access Availability (Preprint)": {
+      "status": "MET",
+      "comment": "Met. Preprint DOI 10.31234/osf.io/erp9w_v1 resolves."
+    },
+    "Peer Review Transparency": {
+      "status": "NOT CHECKED",
+      "comment": "Not applicable at this stage - review-report publication is decided at the editorial outcome."
+    },
+    "Plagiarism Check": {
+      "status": "MET",
+      "comment": "Met. Automated text-overlap check (plagcheck v0.2.0) against 734 local library PDFs + open full texts (Europe PMC/OpenAlex): 1.0% overlap across 43 sources; 1.0% from sources not in the reference list; no plagiarised passages. The Editorial Board's own Grammarly screening was not run."
+    },
+    "Social Impact & Responsibility": {
+      "status": "MET",
+      "comment": "Met. 'Social Impact & Responsibility Statement' subsection present and coherent."
+    },
+    "Run through Problematic Paper Screener": {
+      "status": "NOT CHECKED",
+      "comment": "NOT CHECKED BY ME. Not run (no tool access). Flag to the handling editor."
+    },
+    "Screen authors on Pubpeer": {
+      "status": "NOT CHECKED",
+      "comment": "NOT CHECKED BY ME. Not performed. No PubPeer comments on cited references."
+    }
   }
 }

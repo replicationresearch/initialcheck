@@ -19,42 +19,126 @@
     "Desk-stage signal: CLEARLY_WITHIN_SCOPE_FOR_REVIEW."
   ],
   "outcomes": [
-    {"title": "Results", "items": [
-      "Perspective/commentary (not an empirical study): no data, code, statistics or preregistration. The underlying replication is published elsewhere (Kreichman et al., 2025, Visual Cognition 33(6):353-370).",
-      "Narrative is internally consistent: 10 journals = 4 editorial rejections + 4 post-review rejections + 1 withdrawal + 1 acceptance = 'nine failures'; March 2023 to Dec 2025 (2.75 yrs).",
-      "References: all 5 verified against CrossRef (correct authors/journal/vol/pages). Preprint DOI 10.31234/osf.io/yrdc2_v2 resolves (200).",
-      "Checks: metacheck (remote server) + ChetaMeck + plagiarism. No stats present to check. Plagiarism 0.0% (green). ChetaMeck ref_consistency 'red' and ref_accuracy 'yellow' are GROBID parsing artifacts (all references verified correct by hand)."
-    ]},
-    {"title": "Prereg vs reported comparison (key findings)", "items": [
-      "Not applicable. This is a perspective on publication practices; it reports no study, so there is no preregistration to compare against. The author does not claim to have preregistered the replication described (the piece is about the publication journey, not a new empirical claim)."
-    ]}
+    {
+      "title": "Results",
+      "items": [
+        "Perspective/commentary (not an empirical study): no data, code, statistics or preregistration. The underlying replication is published elsewhere (Kreichman et al., 2025, Visual Cognition 33(6):353-370).",
+        "Narrative is internally consistent: 10 journals = 4 editorial rejections + 4 post-review rejections + 1 withdrawal + 1 acceptance = 'nine failures'; March 2023 to Dec 2025 (2.75 yrs).",
+        "References: all 5 verified against CrossRef (correct authors/journal/vol/pages). Preprint DOI 10.31234/osf.io/yrdc2_v2 resolves (200).",
+        "Checks: metacheck (remote server) + ChetaMeck + plagiarism. No stats present to check. Plagiarism 0.0% (green). ChetaMeck ref_consistency 'red' and ref_accuracy 'yellow' are GROBID parsing artifacts (all references verified correct by hand)."
+      ]
+    },
+    {
+      "title": "Prereg vs reported comparison (key findings)",
+      "items": [
+        "Not applicable. This is a perspective on publication practices; it reports no study, so there is no preregistration to compare against. The author does not claim to have preregistered the replication described (the piece is about the publication journey, not a new empirical claim)."
+      ]
+    }
   ],
   "rows": {
-    "Ethical Approval": {"status": "MET", "comment": "Not applicable. The manuscript is a perspective/reflection involving no human participants or vulnerable populations; the author states this in the 'Social Impact & Responsibility' section. No ethics approval is required for this piece."},
-    "Author Contributions (CRediT)": {"status": "BEFORE", "comment": "No CRediT / author-contribution statement is present in the manuscript. It is a single-author manuscript (Sharon Gilaie-Dotan). Recommend adding a brief CRediT statement (or an explicit single-author contribution note)."},
-    "Conflicts of Interest": {"status": "MET", "comment": "Present: 'The author declares no competing interests.'"},
-    "Funding Transparency": {"status": "MET", "comment": "Present: 'S.G.-D. was supported by ISF individual grant 1462/23.'"},
-    "AI Use Statement": {"status": "MET", "comment": "Present: 'AI language tools were used for English editing only; the author takes full responsibility for the content.'"},
-    "Study Registration": {"status": "NOTCHK", "comment": "Not applicable. This is a perspective on publication practices, not a registered empirical study; no study registration is relevant. The underlying replication study (Kreichman et al., 2025) is published elsewhere."},
-    "Study Protocol": {"status": "NOTCHK", "comment": "Not applicable. No study protocol — the manuscript is a reflective perspective, not an empirical study."},
-    "Analysis Plan": {"status": "NOTCHK", "comment": "Not applicable. No analyses are reported (no statistics); it is a perspective."},
-    "Materials Transparency": {"status": "NOTCHK", "comment": "Not applicable. No experimental materials."},
-    "Data Transparency": {"status": "NOTCHK", "comment": "Not applicable. No data are presented or analysed. The perspective discusses a prior published replication; no data accompany this submission. (ChetaMeck's open_practices green flag 'Data are openly available' is a false positive — the text discusses data-sharing practices but this manuscript contains no data.)"},
-    "Analytic CodeTransparency": {"status": "NOTCHK", "comment": "Not applicable. No analysis code."},
-    "Data Repository Standards": {"status": "NOTCHK", "comment": "Not applicable. No data/code repository. The only linked object is a preprint on OSF (osf.io/yrdc2_v2)."},
-    "References": {"status": "MET", "comment": "Met. 5 references, all verified against CrossRef (correct authors, journal, volume/issue/pages): Ioannidis 2005 (PLoS Medicine 2(8):e124), Kreichman et al. 2025 (Visual Cognition 33(6):353-370), Masarwa et al. 2022 (PNAS 119(4):e2119614119), Simmons et al. 2011 (Psychological Science 22(11):1359-1366), Weidemann & Kahana 2016 (Royal Society Open Science 3(4):150670). ChetaMeck's ref_consistency 'red' (5 refs / 5 cited / 4 orphan) and ref_accuracy 'yellow' are GROBID parsing artifacts — no real reference problem found."},
-    "Statistical Reporting Issues": {"status": "MET", "comment": "None. No statistical tests or p-values are reported (the perspective presents no empirical results). ChetaMeck: no t/F tests, no p-values detected (na/green)."},
-    "Effect Size Reporting": {"status": "MET", "comment": "Not applicable / none reported (no empirical results)."},
-    "URL Integrity": {"status": "MET", "comment": "Met. The preprint DOI in the cover letter (10.31234/osf.io/yrdc2_v2) resolves (HTTP 200 -> osf.io/yrdc2_v2). The 5 reference DOIs all resolve to the correct articles (publisher 403 responses are bot-blocking, not dead links). No URLs in the main text."},
-    "Retractions": {"status": "MET", "comment": "Met. No retracted references (ChetaMeck: no retraction warnings)."},
-    "OSF / Repository Links": {"status": "MET", "comment": "The preprint is hosted on OSF (osf.io/yrdc2_v2, DOI 10.31234/osf.io/yrdc2_v2) and resolves. No data/code repository (none expected for a perspective)."},
-    "Supplementary Materials": {"status": "NOTCHK", "comment": "None. Figure 1 and Box 1 are in the manuscript (embedded as images); no separate supplementary files."},
-    "Open Access Availability (Preprint)": {"status": "MET", "comment": "Met. A preprint is available at https://doi.org/10.31234/osf.io/yrdc2_v2 (resolves to OSF). The journal Replication Research is open access (CC BY on acceptance)."},
-    "Peer Review Transparency": {"status": "NOTCHK", "comment": "Not applicable at this stage — review-report publication is decided at the editorial outcome."},
-    "Plagiarism Check": {"status": "MET", "comment": "Met. Automated text-overlap check (plagcheck) against open full texts (Europe PMC + OpenAlex): 0.0% overlap across 3 source(s); 0.0% from sources not in the reference list; 82 phrases searched. Effectively no plagiarised passages (green). The Editorial Board's own Grammarly screening was not run."},
-    "Social Impact & Responsibility": {"status": "MET", "comment": "Met. A 'Social Impact & Responsibility' section is present, addressing relevance to replication researchers, early-career researchers, editors and reviewers, and explicitly disclaiming criticism of individual journals/reviewers and noting the single-case, retrospective, selective nature."},
-    "Manuscript Text Quality": {"status": "MET", "comment": "The narrative is clear and internally consistent. Numbers reconcile: 10 journals total = 4 editorial rejections + 4 post-review rejections + 1 withdrawal + 1 acceptance (Visual Cognition) = 'nine failures'; timeline March 2023 to Dec 2025 (2.75 years, 'more than 2.5 years'). Abstract ('eight rejections and one withdrawal') matches the main text. Minor stylistic point: the abstract's 'Nine submissions ... were unsuccessful' and the main text's 'We submitted our paper to 10 journals' could be tightened (not an inconsistency). Figure 1 (page 5) and Box 1 (page 6) content are embedded as images (screenshots), so not machine-readable; ensure they are legible and consider text versions for accessibility."},
-    "Run through Problematic Paper Screener": {"status": "NOTCHK", "comment": "NOT CHECKED BY ME. Not run (no tool access). Flag to the handling editor."},
-    "Screen authors on Pubpeer": {"status": "NOTCHK", "comment": "NOT CHECKED BY ME. Not performed. No PubPeer comments on cited references (ChetaMeck: no PubPeer comments found)."}
+    "Ethical Approval": {
+      "status": "MET",
+      "comment": "Not applicable. The manuscript is a perspective/reflection involving no human participants or vulnerable populations; the author states this in the 'Social Impact & Responsibility' section. No ethics approval is required for this piece."
+    },
+    "Author Contributions (CRediT)": {
+      "status": "REVISE",
+      "comment": "No CRediT / author-contribution statement is present in the manuscript. It is a single-author manuscript (Sharon Gilaie-Dotan). Recommend adding a brief CRediT statement (or an explicit single-author contribution note)."
+    },
+    "Conflicts of Interest": {
+      "status": "MET",
+      "comment": "Present: 'The author declares no competing interests.'"
+    },
+    "Funding Transparency": {
+      "status": "MET",
+      "comment": "Present: 'S.G.-D. was supported by ISF individual grant 1462/23.'"
+    },
+    "AI Use Statement": {
+      "status": "MET",
+      "comment": "Present: 'AI language tools were used for English editing only; the author takes full responsibility for the content.'"
+    },
+    "Study Registration": {
+      "status": "NOT CHECKED",
+      "comment": "Not applicable. This is a perspective on publication practices, not a registered empirical study; no study registration is relevant. The underlying replication study (Kreichman et al., 2025) is published elsewhere."
+    },
+    "Study Protocol": {
+      "status": "NOT CHECKED",
+      "comment": "Not applicable. No study protocol — the manuscript is a reflective perspective, not an empirical study."
+    },
+    "Analysis Plan": {
+      "status": "NOT CHECKED",
+      "comment": "Not applicable. No analyses are reported (no statistics); it is a perspective."
+    },
+    "Materials Transparency": {
+      "status": "NOT CHECKED",
+      "comment": "Not applicable. No experimental materials."
+    },
+    "Data Transparency": {
+      "status": "NOT CHECKED",
+      "comment": "Not applicable. No data are presented or analysed. The perspective discusses a prior published replication; no data accompany this submission. (ChetaMeck's open_practices green flag 'Data are openly available' is a false positive — the text discusses data-sharing practices but this manuscript contains no data.)"
+    },
+    "Analytic CodeTransparency": {
+      "status": "NOT CHECKED",
+      "comment": "Not applicable. No analysis code."
+    },
+    "Data Repository Standards": {
+      "status": "NOT CHECKED",
+      "comment": "Not applicable. No data/code repository. The only linked object is a preprint on OSF (osf.io/yrdc2_v2)."
+    },
+    "References": {
+      "status": "MET",
+      "comment": "Met. 5 references, all verified against CrossRef (correct authors, journal, volume/issue/pages): Ioannidis 2005 (PLoS Medicine 2(8):e124), Kreichman et al. 2025 (Visual Cognition 33(6):353-370), Masarwa et al. 2022 (PNAS 119(4):e2119614119), Simmons et al. 2011 (Psychological Science 22(11):1359-1366), Weidemann & Kahana 2016 (Royal Society Open Science 3(4):150670). ChetaMeck's ref_consistency 'red' (5 refs / 5 cited / 4 orphan) and ref_accuracy 'yellow' are GROBID parsing artifacts — no real reference problem found."
+    },
+    "Statistical Reporting Issues": {
+      "status": "MET",
+      "comment": "None. No statistical tests or p-values are reported (the perspective presents no empirical results). ChetaMeck: no t/F tests, no p-values detected (na/green)."
+    },
+    "Effect Size Reporting": {
+      "status": "MET",
+      "comment": "Not applicable / none reported (no empirical results)."
+    },
+    "URL Integrity": {
+      "status": "MET",
+      "comment": "Met. The preprint DOI in the cover letter (10.31234/osf.io/yrdc2_v2) resolves (HTTP 200 -> osf.io/yrdc2_v2). The 5 reference DOIs all resolve to the correct articles (publisher 403 responses are bot-blocking, not dead links). No URLs in the main text."
+    },
+    "Retractions": {
+      "status": "MET",
+      "comment": "Met. No retracted references (ChetaMeck: no retraction warnings)."
+    },
+    "OSF / Repository Links": {
+      "status": "MET",
+      "comment": "The preprint is hosted on OSF (osf.io/yrdc2_v2, DOI 10.31234/osf.io/yrdc2_v2) and resolves. No data/code repository (none expected for a perspective)."
+    },
+    "Supplementary Materials": {
+      "status": "NOT CHECKED",
+      "comment": "None. Figure 1 and Box 1 are in the manuscript (embedded as images); no separate supplementary files."
+    },
+    "Open Access Availability (Preprint)": {
+      "status": "MET",
+      "comment": "Met. A preprint is available at https://doi.org/10.31234/osf.io/yrdc2_v2 (resolves to OSF). The journal Replication Research is open access (CC BY on acceptance)."
+    },
+    "Peer Review Transparency": {
+      "status": "NOT CHECKED",
+      "comment": "Not applicable at this stage — review-report publication is decided at the editorial outcome."
+    },
+    "Plagiarism Check": {
+      "status": "MET",
+      "comment": "Met. Automated text-overlap check (plagcheck) against open full texts (Europe PMC + OpenAlex): 0.0% overlap across 3 source(s); 0.0% from sources not in the reference list; 82 phrases searched. Effectively no plagiarised passages (green). The Editorial Board's own Grammarly screening was not run."
+    },
+    "Social Impact & Responsibility": {
+      "status": "MET",
+      "comment": "Met. A 'Social Impact & Responsibility' section is present, addressing relevance to replication researchers, early-career researchers, editors and reviewers, and explicitly disclaiming criticism of individual journals/reviewers and noting the single-case, retrospective, selective nature."
+    },
+    "Manuscript Text Quality": {
+      "status": "MET",
+      "comment": "The narrative is clear and internally consistent. Numbers reconcile: 10 journals total = 4 editorial rejections + 4 post-review rejections + 1 withdrawal + 1 acceptance (Visual Cognition) = 'nine failures'; timeline March 2023 to Dec 2025 (2.75 years, 'more than 2.5 years'). Abstract ('eight rejections and one withdrawal') matches the main text. Minor stylistic point: the abstract's 'Nine submissions ... were unsuccessful' and the main text's 'We submitted our paper to 10 journals' could be tightened (not an inconsistency). Figure 1 (page 5) and Box 1 (page 6) content are embedded as images (screenshots), so not machine-readable; ensure they are legible and consider text versions for accessibility."
+    },
+    "Run through Problematic Paper Screener": {
+      "status": "NOT CHECKED",
+      "comment": "NOT CHECKED BY ME. Not run (no tool access). Flag to the handling editor."
+    },
+    "Screen authors on Pubpeer": {
+      "status": "NOT CHECKED",
+      "comment": "NOT CHECKED BY ME. Not performed. No PubPeer comments on cited references (ChetaMeck: no PubPeer comments found)."
+    }
   }
 }

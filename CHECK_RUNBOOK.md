@@ -312,7 +312,7 @@ shipped analysis script.
 ### Step 5 — Fill the editorial form
 1. Create `findings.json` in the result folder (copy `_tools\findings_template.json`
    and fill in the `rows` map: task name → `{status, comment}`; statuses are
-   `MET`/`BEFORE`/`AFTER`/`NOTCHK`).
+   `MET`/`REVISE`/`LATER`/`NOT CHECKED`).
 2. Run:
 ```
 <venv-python> _tools\fill_form.py ^

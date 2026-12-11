@@ -1,141 +1,141 @@
 {
- "summary": [
-  "This is the revised submission (v2, dated 2026-10-29) of Veer & Fiala's computational reproduction and robustness analysis of Björkman Nyqvist, Jayachandran & Zipfel (2024, J. Dev. Econ.), prepared for the Institute for Replication. It was sent back after the first screening with 12 requests; this check verifies each of them against v2 and the authors' cover letter.",
-  "Status of the 12 requests: done: 2 (badge), 5 (Social Impact in main body), 7 (q-values explained), 11 (DOIs), 12 (typos); resolved by explanation/code: 6 (link works, PDF supplied), 8 (variable names: single-line change; unique-prefix explanation plausible; no Stata to confirm); open or partly: 1 (discipline: authors ask the editor), 3 (terminology: some 'replication' wording remains), 4 (alpha not defined; 'narrowly crosses 5%' remains), 9 (Dataverse citation lacks version/UNF), 10 (V1 removal explained only in the cover letter; PII; variable not identified in the manuscript).",
-  "Reproducibility: no Stata on this machine, so nothing was executed. The revised .do file differs from the checked one in one line. A new independent check of the untrimmed Table 20 (Python) agrees qualitatively (meat/fish effect not significant). Table 5 cannot be reproduced from public data; the authors state V1 contained participant PII and keep it archived.",
-  "New points: the AEA registration (2013-09-18) post-dates the trial start (2012-08-01); the corresponding author is affiliated with the Institute for Replication (declare); AI-use statement should be separate; Dataverse and Brodeur et al. reference details.",
-  "",
-  "Points to raise before review:",
-  "1. Define alpha and revise significance wording (q = .051 'narrowly crosses'; 'somewhat sensitive').",
-  "2. Describe the AEA entry as a registration made after the start of the trial.",
-  "3. Put the Dataverse citation in the website's recommended form (V2, UNF), state V1 and V2 access dates, identify the variable absent from V2 (birthdate), and handle the V1 PII issue in the text (what was removed, that V1 is not shared).",
-  "4. Remaining terminology: 'robustness replication', 'replication of BJZ24' -> 'reproduction'.",
-  "5. Declare the Institute for Replication affiliation/commission under Conflicts of Interest; separate AI Use Statement.",
-  "6. Update the second .do file in the OSF archive (abbreviated names) and keep the AEA URL unbroken.",
-  "",
-  "Checks NOT performed: execution of any Stata file; v2 Tables 2-34 (except a directional Table 20 check); BJZ24 Tables 1-4 not re-run (October 2026 reproduction carried over); V1 data; Grammarly screening, Problematic Paper Screener, PubPeer author screening, ReproCrowd bundle.",
-  "",
-  "Desk-stage signal: WITHIN_SCOPE_PENDING_DISCIPLINE_DECISION (EDITOR_DECISION_NEEDED: discipline/JCR referral; V1 PII handling)."
- ],
- "outcomes": [
-  {
-   "title": "Results",
-   "items": [
-    "Revised v2 of a reproduction/robustness comment on BJZ24 (I4R). Of 12 requests: 5 done, 2 resolved by explanation, 5 partly/open (discipline, terminology, alpha wording, Dataverse citation details, V1 explanation).",
-    "No Stata available: no .do file executed. Revised .do differs in one line (variable names). Table 20 (untrimmed) independently re-estimated in Python: qualitatively reproduced (meat/fish effect not significant).",
-    "Table 5: not reproducible from public data (V2 lacks birthdate); V1 contained participant PII (cover letter).",
-    "References: 6, all with DOIs, none fabricated; Dataverse/Brodeur details to fix.",
-    "Checks: metacheck server, ChetaMeck, plagiarism (see reports)."
-   ]
-  },
-  {
-   "title": "Prereg vs reported comparison (key findings)",
-   "items": [
-    "Reproduction not preregistered (stated). BJZ24 AEA entry registered 2013-09-18, after trial start 2012-08-01; no pre-analysis plan; the manuscript's phrase 'did not find any discrepancies' is uninformative.",
-    "Robustness checks are exploratory; alpha not defined; q-values computed table-wise (explanation now in Section 3.1)."
-   ]
+  "summary": [
+    "This is the revised submission (v2, dated 2026-10-29) of Veer & Fiala's computational reproduction and robustness analysis of Björkman Nyqvist, Jayachandran & Zipfel (2024, J. Dev. Econ.), prepared for the Institute for Replication. It was sent back after the first screening with 12 requests; this check verifies each of them against v2 and the authors' cover letter.",
+    "Status of the 12 requests: done: 2 (badge), 5 (Social Impact in main body), 7 (q-values explained), 11 (DOIs), 12 (typos); resolved by explanation/code: 6 (link works, PDF supplied), 8 (variable names: single-line change; unique-prefix explanation plausible; no Stata to confirm); open or partly: 1 (discipline: authors ask the editor), 3 (terminology: some 'replication' wording remains), 4 (alpha not defined; 'narrowly crosses 5%' remains), 9 (Dataverse citation lacks version/UNF), 10 (V1 removal explained only in the cover letter; PII; variable not identified in the manuscript).",
+    "Reproducibility: no Stata on this machine, so nothing was executed. The revised .do file differs from the checked one in one line. A new independent check of the untrimmed Table 20 (Python) agrees qualitatively (meat/fish effect not significant). Table 5 cannot be reproduced from public data; the authors state V1 contained participant PII and keep it archived.",
+    "New points: the AEA registration (2013-09-18) post-dates the trial start (2012-08-01); the corresponding author is affiliated with the Institute for Replication (declare); AI-use statement should be separate; Dataverse and Brodeur et al. reference details.",
+    "",
+    "Points to raise before review:",
+    "1. Define alpha and revise significance wording (q = .051 'narrowly crosses'; 'somewhat sensitive').",
+    "2. Describe the AEA entry as a registration made after the start of the trial.",
+    "3. Put the Dataverse citation in the website's recommended form (V2, UNF), state V1 and V2 access dates, identify the variable absent from V2 (birthdate), and handle the V1 PII issue in the text (what was removed, that V1 is not shared).",
+    "4. Remaining terminology: 'robustness replication', 'replication of BJZ24' -> 'reproduction'.",
+    "5. Declare the Institute for Replication affiliation/commission under Conflicts of Interest; separate AI Use Statement.",
+    "6. Update the second .do file in the OSF archive (abbreviated names) and keep the AEA URL unbroken.",
+    "",
+    "Checks NOT performed: execution of any Stata file; v2 Tables 2-34 (except a directional Table 20 check); BJZ24 Tables 1-4 not re-run (October 2026 reproduction carried over); V1 data; Grammarly screening, Problematic Paper Screener, PubPeer author screening, ReproCrowd bundle.",
+    "",
+    "Desk-stage signal: WITHIN_SCOPE_PENDING_DISCIPLINE_DECISION (EDITOR_DECISION_NEEDED: discipline/JCR referral; V1 PII handling)."
+  ],
+  "outcomes": [
+    {
+      "title": "Results",
+      "items": [
+        "Revised v2 of a reproduction/robustness comment on BJZ24 (I4R). Of 12 requests: 5 done, 2 resolved by explanation, 5 partly/open (discipline, terminology, alpha wording, Dataverse citation details, V1 explanation).",
+        "No Stata available: no .do file executed. Revised .do differs in one line (variable names). Table 20 (untrimmed) independently re-estimated in Python: qualitatively reproduced (meat/fish effect not significant).",
+        "Table 5: not reproducible from public data (V2 lacks birthdate); V1 contained participant PII (cover letter).",
+        "References: 6, all with DOIs, none fabricated; Dataverse/Brodeur details to fix.",
+        "Checks: metacheck server, ChetaMeck, plagiarism (see reports)."
+      ]
+    },
+    {
+      "title": "Prereg vs reported comparison (key findings)",
+      "items": [
+        "Reproduction not preregistered (stated). BJZ24 AEA entry registered 2013-09-18, after trial start 2012-08-01; no pre-analysis plan; the manuscript's phrase 'did not find any discrepancies' is uninformative.",
+        "Robustness checks are exploratory; alpha not defined; q-values computed table-wise (explanation now in Section 3.1)."
+      ]
+    }
+  ],
+  "rows": {
+    "Ethical Approval": {
+      "status": "NOT CHECKED",
+      "comment": "Not applicable/not stated: this is a computational reproduction and robustness analysis of existing data (no new data collection). The manuscript does not discuss the ethics of using the Dataverse data. See data-protection note on Dataverse V1 (cover letter: V1 leaked participant PII; authors keep V1 archived). Handling editor to decide whether a statement is needed."
+    },
+    "Author Contributions (CRediT)": {
+      "status": "MET",
+      "comment": "Met. Contribution Statement lists both authors with CRediT-style roles."
+    },
+    "Conflicts of Interest": {
+      "status": "REVISE",
+      "comment": "Stated: 'no competing interests'. But the report is 'prepared for the Institute for Replication' and the corresponding author is affiliated with the Institute for Replication and co-authors the cited Nature paper (Brodeur et al., 2026) on this programme; please declare the affiliation/commission explicitly."
+    },
+    "Funding Transparency": {
+      "status": "MET",
+      "comment": "Met. 'The reproduction did not receive any funding.' (ChetaMeck 'no funding statement' is a false positive.)"
+    },
+    "AI Use Statement": {
+      "status": "MET",
+      "comment": "Partly met. 'ChatGPT-5 was used to help produce the code for the robustness checks' (within the Transparency Statement). Please move it to a separate AI Use Statement and state the exact tool/version and what was checked by the authors."
+    },
+    "Study Registration": {
+      "status": "REVISE",
+      "comment": "AEA RCT registry AEARCTR-0000073: initial registration 2013-09-18, trial start 2012-08-01 (registry PDF supplied by authors; link works, HTTP 200 on 2026-11-25), i.e. registered after the trial started; no pre-analysis plan. The reproduction itself was not preregistered (stated). The manuscript calls the AEA entry a 'pre-registration' and 'we did not find any discrepancies between the pre-registration and the article', which is weak without a PAP. Please describe it as a registration made after the start of the trial."
+    },
+    "Study Protocol": {
+      "status": "MET",
+      "comment": "Met (for a reproduction): reproduction and robustness steps are described cumulatively in Section 3."
+    },
+    "Analysis Plan": {
+      "status": "REVISE",
+      "comment": "Not preregistered (stated). Robustness checks are exploratory; alpha is not defined and the text uses significance language inconsistently ('narrowly crosses the 5% significance level' for q = 0.051; 'somewhat sensitive'). Please define alpha and use significant/non-significant."
+    },
+    "Materials Transparency": {
+      "status": "MET",
+      "comment": "Met for code: Open Code requested; the 'open materials' badge request was removed as requested. BJZ24's questionnaires are on Dataverse."
+    },
+    "Data Transparency": {
+      "status": "REVISE",
+      "comment": "Partly. BJZ24 Version 2 data are on Harvard Dataverse (no permission to re-publish); Version 1, needed for Table 5, is no longer public (authors say it contained participant PII). Dataverse versions: V1 2024-02-24, V2 2026-04-17. Table 5 is therefore not reproducible from public data."
+    },
+    "Analytic CodeTransparency": {
+      "status": "MET",
+      "comment": "Met: corrected reproduction/robustness code at https://osf.io/5ckgz/ (HTTP 200). Revised .do file differs from the previous one in one line (variable names EEotherfru/EEw_otherfru); no Stata available to run it. The second .do file in the archive still has the abbreviated names in the copy we hold."
+    },
+    "Data Repository Standards": {
+      "status": "MET",
+      "comment": "Met for code (OSF, DOI-assigning); data are referenced via Harvard Dataverse DOI 10.7910/DVN/QLRMBX."
+    },
+    "References": {
+      "status": "REVISE",
+      "comment": "6 references, all with DOIs (request 11 done); all exist. Needs: Dataverse citation in the website's recommended format (add 'Harvard Dataverse, V2, UNF:6:iO0NzQv8lRa/+xl0fv7epg=='; also cite V1 where used); Brodeur et al. (2026) title/pages ('Reproducibility and robustness of economics and political science research', Nature 652(8108), 151-156; '151—-156' and 'and et al.' are typos); consider listing all authors or 'et al.'."
+    },
+    "Statistical Reporting Issues": {
+      "status": "REVISE",
+      "comment": "Please define alpha; remove 'narrowly crosses the 5% significance level' (q = .051); say 'significant' or 'non-significant'. Table 20 (no trimming): WCommHN effect on meat/fish expenditure 84.56 (SE 90.08) is not significant, which affects BJZ24's finding 4; text in Section 3.5.3/Conclusion now says so."
+    },
+    "Effect Size Reporting": {
+      "status": "NOT CHECKED",
+      "comment": "Not applicable (reproduction of coefficients and standardized ASTE effects)."
+    },
+    "URL Integrity": {
+      "status": "MET",
+      "comment": "Met. osf.io/5ckgz, AEA registry (history/38544 and trial page), SocArXiv v2, Zenodo, Nature DOI: HTTP 200; the Dataverse DOI redirects (HTTP 202 page). The AEA URL is wrapped across lines in the PDF; please keep it unbroken. Registry page PDF supplied."
+    },
+    "Retractions": {
+      "status": "MET",
+      "comment": "Met. No retracted references found."
+    },
+    "OSF / Repository Links": {
+      "status": "MET",
+      "comment": "Met. OSF project public."
+    },
+    "Supplementary Materials": {
+      "status": "MET",
+      "comment": "Met. Tables 2-34 in the manuscript; code on OSF."
+    },
+    "Open Access Availability (Preprint)": {
+      "status": "MET",
+      "comment": "Met. SocArXiv preprint v2 (osf.io/preprints/socarxiv/7qgtj_v2)."
+    },
+    "Peer Review Transparency": {
+      "status": "NOT CHECKED",
+      "comment": "Not applicable at this stage."
+    },
+    "Plagiarism Check": {
+      "status": "MET",
+      "comment": "Met. plagcheck v0.2.0 (734 local library PDFs + open full texts via Europe PMC/OpenAlex; 120 of 380 phrases searched online): 4.4% overlap across 35 sources, all outside the reference list; the largest single match (2.3%) is a statistics textbook's boilerplate sentence that also appears in the authors' repeated table notes. Low overlap, no plagiarised passages. The Editorial Board's own screening is not covered."
+    },
+    "Social Impact & Responsibility": {
+      "status": "MET",
+      "comment": "Met: moved to the main body (Section 1.1, Introduction) as requested. Terminology fixed ('reproduced')."
+    },
+    "Run through Problematic Paper Screener": {
+      "status": "NOT CHECKED",
+      "comment": "NOT CHECKED BY ME. Not run (no tool access). Flag to the handling editor."
+    },
+    "Screen authors on Pubpeer": {
+      "status": "NOT CHECKED",
+      "comment": "NOT CHECKED BY ME. Not performed. (ChetaMeck found no PubPeer comments on cited references.)"
+    }
   }
- ],
- "rows": {
-  "Ethical Approval": {
-   "status": "NOTCHK",
-   "comment": "Not applicable/not stated: this is a computational reproduction and robustness analysis of existing data (no new data collection). The manuscript does not discuss the ethics of using the Dataverse data. See data-protection note on Dataverse V1 (cover letter: V1 leaked participant PII; authors keep V1 archived). Handling editor to decide whether a statement is needed."
-  },
-  "Author Contributions (CRediT)": {
-   "status": "MET",
-   "comment": "Met. Contribution Statement lists both authors with CRediT-style roles."
-  },
-  "Conflicts of Interest": {
-   "status": "BEFORE",
-   "comment": "Stated: 'no competing interests'. But the report is 'prepared for the Institute for Replication' and the corresponding author is affiliated with the Institute for Replication and co-authors the cited Nature paper (Brodeur et al., 2026) on this programme; please declare the affiliation/commission explicitly."
-  },
-  "Funding Transparency": {
-   "status": "MET",
-   "comment": "Met. 'The reproduction did not receive any funding.' (ChetaMeck 'no funding statement' is a false positive.)"
-  },
-  "AI Use Statement": {
-   "status": "MET",
-   "comment": "Partly met. 'ChatGPT-5 was used to help produce the code for the robustness checks' (within the Transparency Statement). Please move it to a separate AI Use Statement and state the exact tool/version and what was checked by the authors."
-  },
-  "Study Registration": {
-   "status": "BEFORE",
-   "comment": "AEA RCT registry AEARCTR-0000073: initial registration 2013-09-18, trial start 2012-08-01 (registry PDF supplied by authors; link works, HTTP 200 on 2026-11-25), i.e. registered after the trial started; no pre-analysis plan. The reproduction itself was not preregistered (stated). The manuscript calls the AEA entry a 'pre-registration' and 'we did not find any discrepancies between the pre-registration and the article', which is weak without a PAP. Please describe it as a registration made after the start of the trial."
-  },
-  "Study Protocol": {
-   "status": "MET",
-   "comment": "Met (for a reproduction): reproduction and robustness steps are described cumulatively in Section 3."
-  },
-  "Analysis Plan": {
-   "status": "BEFORE",
-   "comment": "Not preregistered (stated). Robustness checks are exploratory; alpha is not defined and the text uses significance language inconsistently ('narrowly crosses the 5% significance level' for q = 0.051; 'somewhat sensitive'). Please define alpha and use significant/non-significant."
-  },
-  "Materials Transparency": {
-   "status": "MET",
-   "comment": "Met for code: Open Code requested; the 'open materials' badge request was removed as requested. BJZ24's questionnaires are on Dataverse."
-  },
-  "Data Transparency": {
-   "status": "BEFORE",
-   "comment": "Partly. BJZ24 Version 2 data are on Harvard Dataverse (no permission to re-publish); Version 1, needed for Table 5, is no longer public (authors say it contained participant PII). Dataverse versions: V1 2024-02-24, V2 2026-04-17. Table 5 is therefore not reproducible from public data."
-  },
-  "Analytic CodeTransparency": {
-   "status": "MET",
-   "comment": "Met: corrected reproduction/robustness code at https://osf.io/5ckgz/ (HTTP 200). Revised .do file differs from the previous one in one line (variable names EEotherfru/EEw_otherfru); no Stata available to run it. The second .do file in the archive still has the abbreviated names in the copy we hold."
-  },
-  "Data Repository Standards": {
-   "status": "MET",
-   "comment": "Met for code (OSF, DOI-assigning); data are referenced via Harvard Dataverse DOI 10.7910/DVN/QLRMBX."
-  },
-  "References": {
-   "status": "BEFORE",
-   "comment": "6 references, all with DOIs (request 11 done); all exist. Needs: Dataverse citation in the website's recommended format (add 'Harvard Dataverse, V2, UNF:6:iO0NzQv8lRa/+xl0fv7epg=='; also cite V1 where used); Brodeur et al. (2026) title/pages ('Reproducibility and robustness of economics and political science research', Nature 652(8108), 151-156; '151—-156' and 'and et al.' are typos); consider listing all authors or 'et al.'."
-  },
-  "Statistical Reporting Issues": {
-   "status": "BEFORE",
-   "comment": "Please define alpha; remove 'narrowly crosses the 5% significance level' (q = .051); say 'significant' or 'non-significant'. Table 20 (no trimming): WCommHN effect on meat/fish expenditure 84.56 (SE 90.08) is not significant, which affects BJZ24's finding 4; text in Section 3.5.3/Conclusion now says so."
-  },
-  "Effect Size Reporting": {
-   "status": "NOTCHK",
-   "comment": "Not applicable (reproduction of coefficients and standardized ASTE effects)."
-  },
-  "URL Integrity": {
-   "status": "MET",
-   "comment": "Met. osf.io/5ckgz, AEA registry (history/38544 and trial page), SocArXiv v2, Zenodo, Nature DOI: HTTP 200; the Dataverse DOI redirects (HTTP 202 page). The AEA URL is wrapped across lines in the PDF; please keep it unbroken. Registry page PDF supplied."
-  },
-  "Retractions": {
-   "status": "MET",
-   "comment": "Met. No retracted references found."
-  },
-  "OSF / Repository Links": {
-   "status": "MET",
-   "comment": "Met. OSF project public."
-  },
-  "Supplementary Materials": {
-   "status": "MET",
-   "comment": "Met. Tables 2-34 in the manuscript; code on OSF."
-  },
-  "Open Access Availability (Preprint)": {
-   "status": "MET",
-   "comment": "Met. SocArXiv preprint v2 (osf.io/preprints/socarxiv/7qgtj_v2)."
-  },
-  "Peer Review Transparency": {
-   "status": "NOTCHK",
-   "comment": "Not applicable at this stage."
-  },
-  "Plagiarism Check": {
-   "status": "MET",
-   "comment": "Met. plagcheck v0.2.0 (734 local library PDFs + open full texts via Europe PMC/OpenAlex; 120 of 380 phrases searched online): 4.4% overlap across 35 sources, all outside the reference list; the largest single match (2.3%) is a statistics textbook's boilerplate sentence that also appears in the authors' repeated table notes. Low overlap, no plagiarised passages. The Editorial Board's own screening is not covered."
-  },
-  "Social Impact & Responsibility": {
-   "status": "MET",
-   "comment": "Met: moved to the main body (Section 1.1, Introduction) as requested. Terminology fixed ('reproduced')."
-  },
-  "Run through Problematic Paper Screener": {
-   "status": "NOTCHK",
-   "comment": "NOT CHECKED BY ME. Not run (no tool access). Flag to the handling editor."
-  },
-  "Screen authors on Pubpeer": {
-   "status": "NOTCHK",
-   "comment": "NOT CHECKED BY ME. Not performed. (ChetaMeck found no PubPeer comments on cited references.)"
-  }
- }
 }

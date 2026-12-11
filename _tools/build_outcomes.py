@@ -37,6 +37,14 @@ _TOOLS_DIR = Path(__file__).resolve().parent
 if str(_TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(_TOOLS_DIR))
 import run_regcheck  # noqa: E402
+import check_icons  # noqa: E402
+
+STATUS_ALIASES = {"BEFORE": "REVISE", "AFTER": "LATER", "NOTCHK": "NOT CHECKED"}
+
+
+def normalize_status(raw: str) -> str:
+    s = str(raw or "").strip().upper()
+    return STATUS_ALIASES.get(s, s)
 
 # Filename pattern -> (section label, kind)
 CHECK_PATTERNS = [
@@ -46,6 +54,7 @@ CHECK_PATTERNS = [
     (r"^chetameck_report_.*\.html$", "ChetaMeck", "report"),
     (r"^plagiarism_report_.*\.html$", "Plagiarism / text overlap", "report"),
     (r"^regcheck_report\.html$", "RegCheck (preregistration comparison)", "report"),
+    (r"^REPROCROWD.*\.html$", "ReproCrowd reproducibility", "report"),
     (r"^AUSGABE\.htm$", "SPSS output (author)", "report"),
 ]
 REPRO = r"^REPROAI_REPORT\.html$"
@@ -174,7 +183,7 @@ def not_met_rows(out_dir):
     for name, v in rows.items():
         if not isinstance(v, dict):
             continue
-        status = str(v.get("status", "")).upper()
+        status = normalize_status(v.get("status", ""))
         comment = str(v.get("comment", "")).strip()
         if status != "MET":
             out.append((name, status, comment))
@@ -183,8 +192,15 @@ def not_met_rows(out_dir):
 
 def status_badge(status):
     """Return an HTML badge span for a findings.json row status."""
-    cls = {"MET": "met", "BEFORE": "before", "NOTCHK": "notchk"}.get(status, "other")
-    return f'<span class="badge {cls}">{html.escape(status)}</span>'
+    norm = normalize_status(status)
+    cls = {
+        "MET": "met",
+        "REVISE": "revise",
+        "LATER": "later",
+        "NOT CHECKED": "notchk",
+        "N/A": "notchk",
+    }.get(norm, "other")
+    return f'<span class="badge {cls}">{html.escape(norm)}</span>'
 
 
 def slugify(text):
@@ -242,9 +258,11 @@ def main():
             summary = "See the report for details."
         summary_html = html.escape(summary)
         if rc_data and rc_data.get("status") == "skipped_no_api_key":
-            summary_html = '<span class="badge before">SETUP REQUIRED</span> ' + summary_html
+            summary_html = '<span class="badge revise">SETUP REQUIRED</span> ' + summary_html
+        icon = check_icons.icon_img(check_icons.engine_for_filename(rel), asset_prefix="inline")
+        cell_html = f'<span class="chk-cell">{icon}<a href="{html.escape(rel)}">{html.escape(label)}</a></span>' if icon else f'<a href="{html.escape(rel)}">{html.escape(label)}</a>'
         rows.append(
-            f'<tr><td><a href="{html.escape(rel)}">{html.escape(label)}</a></td>'
+            f'<tr><td>{cell_html}</td>'
             f'<td>{summary_html}</td></tr>')
 
     # other documents
@@ -315,16 +333,26 @@ def main():
                    f"<tbody>{''.join(rows)}</tbody></table>") if rows else "<p>No check reports found.</p>"
 
     # Initial-checks form: the items that were NOT met (status != MET).
+    legend_html = (
+        '<div class="status-legend">'
+        '<span><span class="badge met">MET</span> Satisfied</span>'
+        '<span><span class="badge revise">REVISE</span> Revise before peer review (desk stage)</span>'
+        '<span><span class="badge later">LATER</span> Address during peer review</span>'
+        '<span><span class="badge notchk">NOT CHECKED</span> Not checked at desk stage</span>'
+        '<span><span class="badge notchk">N/A</span> Not applicable</span>'
+        '</div>'
+    )
     if notmet:
         nm_rows = "".join(
             f'<tr><td>{status_badge(s)}</td><td>{html.escape(n)}</td>'
             f'<td>{html.escape(c)}</td></tr>' for n, s, c in notmet)
         notmet_html = (
             '<h3 id="not-met">Initial-checks form — items not yet met</h3>'
+            f'{legend_html}'
             '<table><thead><tr><th>Status</th><th>Item</th><th>Comment</th></tr></thead>'
             f'<tbody>{nm_rows}</tbody></table>')
     else:
-        notmet_html = '<h3 id="not-met">Initial-checks form — items not yet met</h3><p class="note">All items met.</p>'
+        notmet_html = f'<h3 id="not-met">Initial-checks form — items not yet met</h3>{legend_html}<p class="note">All items met.</p>'
 
     def block(title_txt, body):
         return (f'<details class="email"><summary>{html.escape(title_txt)}</summary>'
@@ -362,9 +390,10 @@ def main():
     toc_links.append(("desk-signal", "Desk-stage signal", False))
     toc_links.extend(toc_sections)
     toc_links.append(("email-templates", "Author e-mail templates", False))
-    toc_items = "".join(
-        f'<li><a{" class=\"toc-sub\"" if sub else ""} href="#{html.escape(i)}">'
-        f'{html.escape(l)}</a></li>' for i, l, sub in toc_links)
+    def _toc_li(i, l, sub):
+        cls = ' class="toc-sub"' if sub else ""
+        return f'<li><a{cls} href="#{html.escape(i)}">{html.escape(l)}</a></li>'
+    toc_items = "".join(_toc_li(i, l, sub) for i, l, sub in toc_links)
     toc_html = f'<nav class="toc"><h4>Contents</h4><ul>{toc_items}</ul></nav>'
 
     page = f"""<!doctype html>
@@ -482,11 +511,14 @@ ul{{margin:.5rem 0;padding-left:1.3rem}}
 li{{margin:.25rem 0}}
 code{{background:var(--bg-alt);padding:.1rem .35rem;border-radius:3px;font-size:.85em;color:var(--accent-dark)}}
 /* --- Badges --- */
-.badge{{display:inline-block;padding:.15rem .5rem;border-radius:4px;background:var(--accent-soft);color:var(--accent-dark);font-weight:700;border:1px solid var(--rule)}}
+.badge{{display:inline-block;padding:.15rem .5rem;border-radius:4px;background:var(--accent-soft);color:var(--accent-dark);font-weight:700;border:1px solid var(--rule);font-size:.82rem;white-space:nowrap}}
 .badge.met{{background:#e2f3e4;color:#1c7a34;border-color:#bfe3c4}}
-.badge.before{{background:#fff4dd;color:#9a6b00;border-color:#f2dca4}}
+.badge.revise,.badge.before{{background:#fff4dd;color:#9a6b00;border-color:#f2dca4}}
+.badge.later{{background:#e6f0fa;color:#185a8a;border-color:#b8d4f0}}
 .badge.notchk{{background:#eceff1;color:#5c6b73;border-color:#d5dde0}}
 .badge.other{{background:var(--accent-soft);color:var(--accent-dark);border-color:var(--rule)}}
+.status-legend{{display:flex;flex-wrap:wrap;gap:.45rem 1rem;font-size:.82rem;color:var(--ink-soft);background:var(--bg-alt);border:1px solid var(--rule);border-radius:5px;padding:.5rem .75rem;margin:.45rem 0 .8rem;align-items:center}}
+{check_icons.ICON_CSS}
 /* --- Two-column layout with left TOC --- */
 .layout{{display:flex;gap:2rem;align-items:flex-start}}
 .toc{{width:230px;flex-shrink:0;position:sticky;top:1rem;align-self:flex-start;

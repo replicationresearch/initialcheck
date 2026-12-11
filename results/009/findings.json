@@ -19,48 +19,129 @@
     "Desk-stage signal: CLEARLY_WITHIN_SCOPE_FOR_REVIEW."
   ],
   "outcomes": [
-    {"title": "Results", "items": [
-      "Replication of Lupyan et al. (2007) Exp. 2 (N=76, 19/condition, online). Failure to replicate the key result: Condition x Block interaction F(24,648)=0.235, p=1.00; main effect of Condition F(3,648)=6.774, p<.001. Reported honestly with the original author's comment.",
-      "Preregistered: OSF osf.io/rktc6, registered 2025-12-02, public. All data/code/prereg open (DOI 10.17605/OSF.IO/XJFPU). All URLs verified live.",
-      "Reproducibility: every statistic in the manuscript reproduces EXACTLY from the shipped data in a live R 4.6.1 run of the author's pipeline (raw-to-clean regenerates all_participants.csv byte-for-byte). The earlier Python main-effect discrepancy (8.66/8.05 vs 6.774/7.341) is superseded - a standard-ANOVA vs emmeans::joint_tests() nuance; the live run confirms 6.774/7.341.",
-      "Checks: metacheck (remote server v0.4.1.11), ChetaMeck v0.6.3, plagiarism 1.8% overlap (green)."
-    ]},
-    {"title": "Prereg vs reported comparison (key findings)", "items": [
-      "The manuscript's section 3.8 claim 'We did not deviate from the preregistration in any way' is inaccurate. I found:",
-      "Contrast adjustment changed in code: prereg adjust='tukey' to final adjust='sidak' (an undocumented model parameter, the kind you mentioned).",
-      "Model is OLS glm(mean_correct ~ condition*block) on cell means - not a true mixed ANOVA (no random participant effect).",
-      "Ad-hoc cleaning not in prereg: age=7 to NA, gender 'make' to M.",
-      "Unregistered exploratory analyses (mixed-effects logistic regression, Block-as-numeric, age/median-split).",
-      "Verification-trial count discrepancy (prereg '9 vs 10'; manuscript '9 vs 14').",
-      "Data-collection timing: some Full-Sample files dated 2025-12-01, before the 2025-12-02 registration - flagged to verify.",
-      "Minor: power-analysis f=0.87 error; Table 6 F/t mislabels; Figure 5 n=40 vs 38; no AI-use statement."
-    ]}
+    {
+      "title": "Results",
+      "items": [
+        "Replication of Lupyan et al. (2007) Exp. 2 (N=76, 19/condition, online). Failure to replicate the key result: Condition x Block interaction F(24,648)=0.235, p=1.00; main effect of Condition F(3,648)=6.774, p<.001. Reported honestly with the original author's comment.",
+        "Preregistered: OSF osf.io/rktc6, registered 2025-12-02, public. All data/code/prereg open (DOI 10.17605/OSF.IO/XJFPU). All URLs verified live.",
+        "Reproducibility: every statistic in the manuscript reproduces EXACTLY from the shipped data in a live R 4.6.1 run of the author's pipeline (raw-to-clean regenerates all_participants.csv byte-for-byte). The earlier Python main-effect discrepancy (8.66/8.05 vs 6.774/7.341) is superseded - a standard-ANOVA vs emmeans::joint_tests() nuance; the live run confirms 6.774/7.341.",
+        "Checks: metacheck (remote server v0.4.1.11), ChetaMeck v0.6.3, plagiarism 1.8% overlap (green)."
+      ]
+    },
+    {
+      "title": "Prereg vs reported comparison (key findings)",
+      "items": [
+        "The manuscript's section 3.8 claim 'We did not deviate from the preregistration in any way' is inaccurate. I found:",
+        "Contrast adjustment changed in code: prereg adjust='tukey' to final adjust='sidak' (an undocumented model parameter, the kind you mentioned).",
+        "Model is OLS glm(mean_correct ~ condition*block) on cell means - not a true mixed ANOVA (no random participant effect).",
+        "Ad-hoc cleaning not in prereg: age=7 to NA, gender 'make' to M.",
+        "Unregistered exploratory analyses (mixed-effects logistic regression, Block-as-numeric, age/median-split).",
+        "Verification-trial count discrepancy (prereg '9 vs 10'; manuscript '9 vs 14').",
+        "Data-collection timing: some Full-Sample files dated 2025-12-01, before the 2025-12-02 registration - flagged to verify.",
+        "Minor: power-analysis f=0.87 error; Table 6 F/t mislabels; Figure 5 n=40 vs 38; no AI-use statement."
+      ]
+    }
   ],
   "rows": {
-    "Ethical Approval": {"status": "MET", "comment": "Met. 'Approved by the IRB of Stanford University under protocol #IRB-23274' and 'adhere to the tenets of the Declaration of Helsinki.'"},
-    "Author Contributions (CRediT)": {"status": "MET", "comment": "Met. Contribution statement lists all 3 authors with full CRediT roles. No ORCIDs given."},
-    "Conflicts of Interest": {"status": "MET", "comment": "Met. 'The authors declare no conflict of interest associated with the publication of this manuscript.'"},
-    "Funding Transparency": {"status": "MET", "comment": "Met. Specific: L.G. supported by BRAIN Foundation A-0741551370, Whitehall Foundation 2024-08-043, and the Esther A. & Joseph Klingenstein Fund; plus NSF GRFP Grant No. DGE-2146755. No funding is stated for the lead author C.K. (the project was a class assignment)."},
-    "AI Use Statement": {"status": "NOTCHK", "comment": "NOT FOUND. No AI/LLM-use statement was found anywhere in the manuscript. If the journal requires one, this must be added before review."},
-    "Study Registration": {"status": "MET", "comment": "Met. https://osf.io/rktc6/overview, 'OSF-Standard Pre-Data Collection Registration', public, registered 2025-12-02. NOTE: some Full-Sample raw data files are dated 2025-12-01, i.e. before the registration timestamp - verify no data were collected before the preregistration was finalised."},
-    "Study Protocol": {"status": "MET", "comment": "Met. Full procedure, stimuli (YUFO set), labels, and counterbalancing described; verification trials and their differences from the original detailed."},
-    "Analysis Plan": {"status": "MET", "comment": "Met (preregistered) but with a model concern. The plan is preregistered; however the 'mixed ANOVA' is implemented as OLS glm(mean_correct ~ condition*block) + joint_tests() on cell means, with no random effect for participant, so Block is not modelled as a true within-subjects factor."},
-    "Materials Transparency": {"status": "MET", "comment": "Met. PsychoPy/Pavlovia task, same YUFO stimuli, labels, and task versions; experiment links in the prereg; stimuli on OSF. Materials available at osf.io/xjfpu."},
-    "Data Transparency": {"status": "MET", "comment": "Met. Raw and processed data on OSF (DOI 10.17605/OSF.IO/XJFPU); 76 participants x 144 trials raw/anon files and all_participants.csv. Verified the data is present and loadable."},
-    "Analytic CodeTransparency": {"status": "MET", "comment": "Met (verified live). Analysis scripts (final_analyses.R, final_analyses_revisions.R, get_original_CIs.R) and prereg code shipped. A live R 4.6.1 run of the author's pipeline reproduced EVERY statistic exactly at printed precision, and the raw-to-clean pipeline regenerates the shipped all_participants.csv byte-for-byte on the join key. (The earlier Python main-effect discrepancy is superseded - a standard-ANOVA vs emmeans::joint_tests() nuance.)"},
-    "Data Repository Standards": {"status": "MET", "comment": "Met. OSF project (DOI-assigning, recommended); raw + processed + codebook + code + prereg all openly available."},
-    "References": {"status": "MET", "comment": "Met. 31 references; all cited. ChetaMeck flags '9 orphan citations' - a GROBID parsing artifact (mangled author names)."},
-    "Statistical Reporting Issues": {"status": "BEFORE", "comment": "Some issues to fix before review. Table 6 mislabels the pooled and written-vs-location F-tests as 't(8, 666)'/'t(8, 324)' (they are F-tests). The original study's F(24,568)=1.66 is quoted as 'p < .01' although the actual p is ~.026. The main effect of Condition is 'p < .001' in the text but 'p = .0002' in Table 6. The interaction p = 1.00 is reported (unusual but correct)."},
-    "Effect Size Reporting": {"status": "MET", "comment": "Met. Generalized partial eta-squared + 95% CIs for the ANOVAs; Cohen's d + CIs for the contrasts. Original-study effect sizes and CIs tabulated."},
-    "URL Integrity": {"status": "MET", "comment": "Met. All key URLs verified live (HTTP 200): osf.io/rktc6, osf.io/xjfpu, DOI 10.17605/OSF.IO/XJFPU, osf.io/xjfpu/files/jk3my, github.com/psych251/lupyan2007, tarrlab.org."},
-    "Retractions": {"status": "MET", "comment": "Met. No retracted references (ChetaMeck RetractionWatch check)."},
-    "OSF / Repository Links": {"status": "MET", "comment": "Met. Public, open, not request-restricted."},
-    "Supplementary Materials": {"status": "MET", "comment": "Met. Data, code, preregistration, and reproduction instructions on OSF (osf.io/xjfpu)."},
-    "Open Access Availability (Preprint)": {"status": "NOTCHK", "comment": "No preprint DOI or PsyArXiv link found in the manuscript; nothing to verify at this stage."},
-    "Peer Review Transparency": {"status": "NOTCHK", "comment": "Not applicable at this stage - review-report publication is decided at the editorial outcome."},
-    "Plagiarism Check": {"status": "MET", "comment": "Met. Automated text-overlap check (plagcheck v0.2.0) against 734 local library PDFs + open full texts (Europe PMC/OpenAlex): 1.8% overlap across 49 sources; 1.8% from sources not in the reference list; no plagiarised passages. The Editorial Board's own Grammarly screening was not run."},
-    "Social Impact & Responsibility": {"status": "MET", "comment": "Met. Section (5) Social Impact & Responsibility present and coherent (links the work to category learning in children and educational applications)."},
-    "Run through Problematic Paper Screener": {"status": "NOTCHK", "comment": "NOT CHECKED BY ME. Not run (no tool access). Flag to the handling editor."},
-    "Screen authors on Pubpeer": {"status": "NOTCHK", "comment": "NOT CHECKED BY ME. Not performed. No PubPeer comments on cited references."}
+    "Ethical Approval": {
+      "status": "MET",
+      "comment": "Met. 'Approved by the IRB of Stanford University under protocol #IRB-23274' and 'adhere to the tenets of the Declaration of Helsinki.'"
+    },
+    "Author Contributions (CRediT)": {
+      "status": "MET",
+      "comment": "Met. Contribution statement lists all 3 authors with full CRediT roles. No ORCIDs given."
+    },
+    "Conflicts of Interest": {
+      "status": "MET",
+      "comment": "Met. 'The authors declare no conflict of interest associated with the publication of this manuscript.'"
+    },
+    "Funding Transparency": {
+      "status": "MET",
+      "comment": "Met. Specific: L.G. supported by BRAIN Foundation A-0741551370, Whitehall Foundation 2024-08-043, and the Esther A. & Joseph Klingenstein Fund; plus NSF GRFP Grant No. DGE-2146755. No funding is stated for the lead author C.K. (the project was a class assignment)."
+    },
+    "AI Use Statement": {
+      "status": "NOT CHECKED",
+      "comment": "NOT FOUND. No AI/LLM-use statement was found anywhere in the manuscript. If the journal requires one, this must be added before review."
+    },
+    "Study Registration": {
+      "status": "MET",
+      "comment": "Met. https://osf.io/rktc6/overview, 'OSF-Standard Pre-Data Collection Registration', public, registered 2025-12-02. NOTE: some Full-Sample raw data files are dated 2025-12-01, i.e. before the registration timestamp - verify no data were collected before the preregistration was finalised."
+    },
+    "Study Protocol": {
+      "status": "MET",
+      "comment": "Met. Full procedure, stimuli (YUFO set), labels, and counterbalancing described; verification trials and their differences from the original detailed."
+    },
+    "Analysis Plan": {
+      "status": "MET",
+      "comment": "Met (preregistered) but with a model concern. The plan is preregistered; however the 'mixed ANOVA' is implemented as OLS glm(mean_correct ~ condition*block) + joint_tests() on cell means, with no random effect for participant, so Block is not modelled as a true within-subjects factor."
+    },
+    "Materials Transparency": {
+      "status": "MET",
+      "comment": "Met. PsychoPy/Pavlovia task, same YUFO stimuli, labels, and task versions; experiment links in the prereg; stimuli on OSF. Materials available at osf.io/xjfpu."
+    },
+    "Data Transparency": {
+      "status": "MET",
+      "comment": "Met. Raw and processed data on OSF (DOI 10.17605/OSF.IO/XJFPU); 76 participants x 144 trials raw/anon files and all_participants.csv. Verified the data is present and loadable."
+    },
+    "Analytic CodeTransparency": {
+      "status": "MET",
+      "comment": "Met (verified live). Analysis scripts (final_analyses.R, final_analyses_revisions.R, get_original_CIs.R) and prereg code shipped. A live R 4.6.1 run of the author's pipeline reproduced EVERY statistic exactly at printed precision, and the raw-to-clean pipeline regenerates the shipped all_participants.csv byte-for-byte on the join key. (The earlier Python main-effect discrepancy is superseded - a standard-ANOVA vs emmeans::joint_tests() nuance.)"
+    },
+    "Data Repository Standards": {
+      "status": "MET",
+      "comment": "Met. OSF project (DOI-assigning, recommended); raw + processed + codebook + code + prereg all openly available."
+    },
+    "References": {
+      "status": "MET",
+      "comment": "Met. 31 references; all cited. ChetaMeck flags '9 orphan citations' - a GROBID parsing artifact (mangled author names)."
+    },
+    "Statistical Reporting Issues": {
+      "status": "REVISE",
+      "comment": "Some issues to fix before review. Table 6 mislabels the pooled and written-vs-location F-tests as 't(8, 666)'/'t(8, 324)' (they are F-tests). The original study's F(24,568)=1.66 is quoted as 'p < .01' although the actual p is ~.026. The main effect of Condition is 'p < .001' in the text but 'p = .0002' in Table 6. The interaction p = 1.00 is reported (unusual but correct)."
+    },
+    "Effect Size Reporting": {
+      "status": "MET",
+      "comment": "Met. Generalized partial eta-squared + 95% CIs for the ANOVAs; Cohen's d + CIs for the contrasts. Original-study effect sizes and CIs tabulated."
+    },
+    "URL Integrity": {
+      "status": "MET",
+      "comment": "Met. All key URLs verified live (HTTP 200): osf.io/rktc6, osf.io/xjfpu, DOI 10.17605/OSF.IO/XJFPU, osf.io/xjfpu/files/jk3my, github.com/psych251/lupyan2007, tarrlab.org."
+    },
+    "Retractions": {
+      "status": "MET",
+      "comment": "Met. No retracted references (ChetaMeck RetractionWatch check)."
+    },
+    "OSF / Repository Links": {
+      "status": "MET",
+      "comment": "Met. Public, open, not request-restricted."
+    },
+    "Supplementary Materials": {
+      "status": "MET",
+      "comment": "Met. Data, code, preregistration, and reproduction instructions on OSF (osf.io/xjfpu)."
+    },
+    "Open Access Availability (Preprint)": {
+      "status": "NOT CHECKED",
+      "comment": "No preprint DOI or PsyArXiv link found in the manuscript; nothing to verify at this stage."
+    },
+    "Peer Review Transparency": {
+      "status": "NOT CHECKED",
+      "comment": "Not applicable at this stage - review-report publication is decided at the editorial outcome."
+    },
+    "Plagiarism Check": {
+      "status": "MET",
+      "comment": "Met. Automated text-overlap check (plagcheck v0.2.0) against 734 local library PDFs + open full texts (Europe PMC/OpenAlex): 1.8% overlap across 49 sources; 1.8% from sources not in the reference list; no plagiarised passages. The Editorial Board's own Grammarly screening was not run."
+    },
+    "Social Impact & Responsibility": {
+      "status": "MET",
+      "comment": "Met. Section (5) Social Impact & Responsibility present and coherent (links the work to category learning in children and educational applications)."
+    },
+    "Run through Problematic Paper Screener": {
+      "status": "NOT CHECKED",
+      "comment": "NOT CHECKED BY ME. Not run (no tool access). Flag to the handling editor."
+    },
+    "Screen authors on Pubpeer": {
+      "status": "NOT CHECKED",
+      "comment": "NOT CHECKED BY ME. Not performed. No PubPeer comments on cited references."
+    }
   }
 }

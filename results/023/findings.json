@@ -16,47 +16,128 @@
     "Desk-stage signal: CLEARLY_WITHIN_SCOPE_FOR_REVIEW."
   ],
   "outcomes": [
-    {"title": "Results", "items": [
-      "Reproduction of Horowitz and Kahn (2024a), Table 2 model 7, to published precision (AI background b = 1.288577, SE = 0.483002; background-squared b = -1.547172, SE = 0.653225). Reproduces exactly; the historical Stata log reports 5,913 clusters vs 5,923 exact caseids in the reconstruction (disclosed, unexplained).",
-      "Exploratory extension on the low-practice parent (18,560 trials / 4,191 respondents / 9 countries), separating beneficial (I=0,A=1; 4,169 trials / 2,764 respondents) from harmful (I=1,A=0; 5,043 / 3,097) advice adoption.",
-      "At background 0.6 vs the median, the quadratic model estimates -8.75 pp beneficial adoption [-15.91, -1.58] and -10.93 pp harmful adoption [-17.67, -4.20]; the adjusted net-accuracy contrast is -0.05 [-2.91, +2.81] (inconclusive).",
-      "Harmful-adoption reductions remain negative with intervals below zero across the checked specifications; the beneficial-adoption reduction loses interval exclusion of zero when the original covariates are restored.",
-      "Within the observed high-background group (B >= 0.6, n = 101), weighted accuracy rises 52.78% to 56.52%, a gain of +3.74 pp [+0.10, +7.67] (bootstrap), retained but not recast as a treatment effect.",
-      "Reproducibility: fully reproducible. The pinned source files match their SHA-256 hashes, the data structure (90,160 rows / 9,016 caseids / 10 trials each / 9 countries) is correct, the Table S3 outcome partition, opportunity sets, net-accuracy change, within-group gains, spline knots and the primary beneficial/harmful adoption contrasts all reproduce exactly in an independent R re-implementation.",
-      "Checks: metacheck (remote server, StatCheck: no errors), ChetaMeck v0.6.3, plagiarism/text-overlap 0.0% (green)."
-    ]},
-    {"title": "Prereg vs reported comparison (key findings)", "items": [
-      "Original study (Horowitz and Kahn, 2024a): the manuscript states the original study's preregistration is a separate object (no link/DOI provided in the manuscript).",
-      "This reproduction: reproduces a selected result (Table 2 model 7) from the published article; it is a reproduction, not a new confirmatory test.",
-      "This extension: explicitly NOT preregistered. The manuscript discloses at length that the analyses are exploratory/post-hoc, that earlier results were visible before the low-practice parent and the 0.6/0.7 contrasts were fixed, and that 'freezing the evidence after those analyses... does not make the analysis outcome-blind.'",
-      "The manuscript makes no claim about deviations from the original study's preregistration, and the extension does not present itself as a preregistered confirmatory analysis. This is exemplary transparency."
-    ]}
+    {
+      "title": "Results",
+      "items": [
+        "Reproduction of Horowitz and Kahn (2024a), Table 2 model 7, to published precision (AI background b = 1.288577, SE = 0.483002; background-squared b = -1.547172, SE = 0.653225). Reproduces exactly; the historical Stata log reports 5,913 clusters vs 5,923 exact caseids in the reconstruction (disclosed, unexplained).",
+        "Exploratory extension on the low-practice parent (18,560 trials / 4,191 respondents / 9 countries), separating beneficial (I=0,A=1; 4,169 trials / 2,764 respondents) from harmful (I=1,A=0; 5,043 / 3,097) advice adoption.",
+        "At background 0.6 vs the median, the quadratic model estimates -8.75 pp beneficial adoption [-15.91, -1.58] and -10.93 pp harmful adoption [-17.67, -4.20]; the adjusted net-accuracy contrast is -0.05 [-2.91, +2.81] (inconclusive).",
+        "Harmful-adoption reductions remain negative with intervals below zero across the checked specifications; the beneficial-adoption reduction loses interval exclusion of zero when the original covariates are restored.",
+        "Within the observed high-background group (B >= 0.6, n = 101), weighted accuracy rises 52.78% to 56.52%, a gain of +3.74 pp [+0.10, +7.67] (bootstrap), retained but not recast as a treatment effect.",
+        "Reproducibility: fully reproducible. The pinned source files match their SHA-256 hashes, the data structure (90,160 rows / 9,016 caseids / 10 trials each / 9 countries) is correct, the Table S3 outcome partition, opportunity sets, net-accuracy change, within-group gains, spline knots and the primary beneficial/harmful adoption contrasts all reproduce exactly in an independent R re-implementation.",
+        "Checks: metacheck (remote server, StatCheck: no errors), ChetaMeck v0.6.3, plagiarism/text-overlap 0.0% (green)."
+      ]
+    },
+    {
+      "title": "Prereg vs reported comparison (key findings)",
+      "items": [
+        "Original study (Horowitz and Kahn, 2024a): the manuscript states the original study's preregistration is a separate object (no link/DOI provided in the manuscript).",
+        "This reproduction: reproduces a selected result (Table 2 model 7) from the published article; it is a reproduction, not a new confirmatory test.",
+        "This extension: explicitly NOT preregistered. The manuscript discloses at length that the analyses are exploratory/post-hoc, that earlier results were visible before the low-practice parent and the 0.6/0.7 contrasts were fixed, and that 'freezing the evidence after those analyses... does not make the analysis outcome-blind.'",
+        "The manuscript makes no claim about deviations from the original study's preregistration, and the extension does not present itself as a preregistered confirmatory analysis. This is exemplary transparency."
+      ]
+    }
   ],
   "rows": {
-    "Ethical Approval": {"status": "MET", "comment": "Met by design. Secondary analysis of a public secondary dataset (Harvard Dataverse 10.7910/DVN/K60W5D); no new participants recruited, contacted or intervened. The manuscript states 'No institutional review board approval, exemption or research-not-under-review determination for this reanalysis has been obtained or is claimed.' Metacheck ethics check: green (no live-data signal requiring approval)."},
-    "Author Contributions (CRediT)": {"status": "MET", "comment": "Met. 'Dennis Phua is the sole qualifying human author. He confirms the following CRediT roles: Conceptualization, Methodology, Investigation, Formal analysis, Validation, Writing - review and editing, and Project administration.' Also notes independent personal research capacity, not an NTU/RSIS project."},
-    "Conflicts of Interest": {"status": "MET", "comment": "Met. 'declares no relevant financial or nonfinancial competing interests' and reports no relevant professional or personal relationships with Horowitz, Kahn or the journal editors."},
-    "Funding Transparency": {"status": "MET", "comment": "Met. 'The sole author reports no funding, sponsorship, grants or paid research support.' (ChetaMeck's 'no funding statement detected' flag is a false negative - the statement is present in the Declarations section.)"},
-    "AI Use Statement": {"status": "MET", "comment": "Met. 'OpenAI ChatGPT substantially assisted Python code development and troubleshooting. The exact model names or versions used could not be verified from the available project record.' Disclosed, with the limitation stated."},
-    "Study Registration": {"status": "MET", "comment": "Met (transparent, not separately preregistered). The extension is explicitly NOT preregistered and is post-hoc; the manuscript discloses this at length. The original study's preregistration is referenced as a separate object but not linked (minor - see summary point 4)."},
-    "Study Protocol": {"status": "MET", "comment": "Met. The source experiment's design (aircraft-identification task, practice rounds, ten experimental rounds, human/AI advice attribution, difficulty progression), the reanalysis methods, and the data construction are fully described in the main text and the technical supplement (S1-S3)."},
-    "Analysis Plan": {"status": "MET", "comment": "Met (transparent, not separately preregistered). The analysis is clearly enumerated: reproduction of model 7, then the extension with quadratic and restricted-cubic-spline forms, sample/adjustment bridges, country omissions, difficulty subsets, and threshold checks. All are explicitly labelled exploratory and post-hoc; the recoverable analytical history is documented."},
-    "Materials Transparency": {"status": "MET", "comment": "Met. Original data and source code are at Harvard Dataverse (10.7910/DVN/K60W5D, version 1.0); the 12 new Python scripts and derived aggregate outputs are prepared for a separate public Zenodo archive (10.5281/zenodo.24252002). Respondent data are not redistributed."},
-    "Data Transparency": {"status": "MET", "comment": "Met. The original data (public, Harvard Dataverse, CC0 1.0) were downloaded and the source counts verified (90,160 rows / 9,016 caseids). The analysis uses version 1.0 of the authors' deposit; the author does not redistribute respondent records."},
-    "Analytic CodeTransparency": {"status": "MET", "comment": "Met (independently verified). Original Stata/R code at Dataverse; 12 new Python scripts at Zenodo (MIT-licensed). The ReproAI check independently re-implemented model 7 in R and reproduced the coefficients/SEs exactly, and reproduced the extension's accounting and primary adoption contrasts. Minor: the Zenodo archive is behind a Cloudflare browser check, so the code was not enumerated automatically (only the Dataverse source files were)."},
-    "Data Repository Standards": {"status": "MET", "comment": "Met. Harvard Dataverse (public, open, CC0 1.0) for the original data; Zenodo (public) for the new code and aggregate outputs. Both are open and not request-restricted."},
-    "References": {"status": "MET", "comment": "Met. 8 references; all correct. ChetaMeck's '1 not cited / 4 orphan citations' and 'some references may contain inaccuracies' flags are fuzzy-match/parsing artifacts - the DOIs were verified against CrossRef and the reference list is accurate (the 'no-match' entries are non-CrossRef DOIs: Dataverse, OSF, arXiv)."},
-    "Statistical Reporting Issues": {"status": "MET", "comment": "Met. The paper reports regression coefficients, SEs and percentage-point contrasts with 95% CIs (not APA t/F statistics), so StatCheck found no t/F errors. The reporting is careful: pointwise respondent-clustered 95% intervals, no multiplicity/monotonicity claims, explicit statements that intervals are not simultaneous or multiplicity-adjusted."},
-    "Effect Size Reporting": {"status": "MET", "comment": "Met. Effect sizes are reported as percentage-point contrasts with 95% confidence intervals throughout (beneficial/harmful adoption, net accuracy change, within-group accuracy gains). Appropriate for the survey-weighted logistic/WLS design."},
-    "URL Integrity": {"status": "MET", "comment": "Met (with a minor note). doi 10.7910/DVN/K60W5D (Dataverse) resolves; doi 10.5281/zenodo.24252002 and 10.5281/zenodo.24251490 (Zenodo) resolve to record pages but are behind a Cloudflare browser challenge for automated agents; doi 10.17605/OSF.IO/BRXTD (StaRT) resolves; arxiv 2604.04333v2 resolves; doi 10.1093/isq/sqae020 returns HTTP 403 (Cloudflare/OUP bot-block, not a broken link)."},
-    "Retractions": {"status": "MET", "comment": "Met. No retracted references found (RetractionWatch)."},
-    "OSF / Repository Links": {"status": "MET", "comment": "Met. The primary data/code repositories are Harvard Dataverse and Zenodo (not OSF). The only OSF reference is the FORRT StaRT template (doi 10.17605/OSF.IO/BRXTD), which resolves. All repositories are open and not request-restricted."},
-    "Supplementary Materials": {"status": "MET", "comment": "Met. A 10-page technical supplement (Sections S1-S9) is provided, covering source/variables/sample construction, the original model reproduction, estimation and reference contexts, sample/covariate/task sensitivity, country omissions, tail support, country accounting, software/reproducibility/provenance, and source versions. It is thorough and auditable."},
-    "Open Access Availability (Preprint)": {"status": "MET", "comment": "Met. The preprint and technical supplement are openly available at Zenodo (doi 10.5281/zenodo.24251490). Submitted to the open-access journal Replication Research."},
-    "Peer Review Transparency": {"status": "NOTCHK", "comment": "Not applicable at this stage - review-report publication is decided at the editorial outcome."},
-    "Plagiarism Check": {"status": "MET", "comment": "Met. Automated text-overlap check (plagcheck) against open full texts (Europe PMC + OpenAlex): 0.0% overlap across 0 source(s), 0.0% from sources not in the reference list; 212 phrases searched, 0 candidate sources found. No plagiarised passages. The Editorial Board's own Grammarly screening was not run."},
-    "Social Impact & Responsibility": {"status": "MET", "comment": "Met. A dedicated 'Social Impact & Responsibility' section is present and thoughtful, noting that a training recommendation would require evidence beyond this analysis and cautioning against interpreting the result as evidence that AI education causes better advice use."},
-    "Run through Problematic Paper Screener": {"status": "NOTCHK", "comment": "NOT CHECKED BY ME. Not run (no tool access). Flag to the handling editor."},
-    "Screen authors on Pubpeer": {"status": "NOTCHK", "comment": "NOT CHECKED BY ME. Not performed. No PubPeer comments on cited references."}
+    "Ethical Approval": {
+      "status": "MET",
+      "comment": "Met by design. Secondary analysis of a public secondary dataset (Harvard Dataverse 10.7910/DVN/K60W5D); no new participants recruited, contacted or intervened. The manuscript states 'No institutional review board approval, exemption or research-not-under-review determination for this reanalysis has been obtained or is claimed.' Metacheck ethics check: green (no live-data signal requiring approval)."
+    },
+    "Author Contributions (CRediT)": {
+      "status": "MET",
+      "comment": "Met. 'Dennis Phua is the sole qualifying human author. He confirms the following CRediT roles: Conceptualization, Methodology, Investigation, Formal analysis, Validation, Writing - review and editing, and Project administration.' Also notes independent personal research capacity, not an NTU/RSIS project."
+    },
+    "Conflicts of Interest": {
+      "status": "MET",
+      "comment": "Met. 'declares no relevant financial or nonfinancial competing interests' and reports no relevant professional or personal relationships with Horowitz, Kahn or the journal editors."
+    },
+    "Funding Transparency": {
+      "status": "MET",
+      "comment": "Met. 'The sole author reports no funding, sponsorship, grants or paid research support.' (ChetaMeck's 'no funding statement detected' flag is a false negative - the statement is present in the Declarations section.)"
+    },
+    "AI Use Statement": {
+      "status": "MET",
+      "comment": "Met. 'OpenAI ChatGPT substantially assisted Python code development and troubleshooting. The exact model names or versions used could not be verified from the available project record.' Disclosed, with the limitation stated."
+    },
+    "Study Registration": {
+      "status": "MET",
+      "comment": "Met (transparent, not separately preregistered). The extension is explicitly NOT preregistered and is post-hoc; the manuscript discloses this at length. The original study's preregistration is referenced as a separate object but not linked (minor - see summary point 4)."
+    },
+    "Study Protocol": {
+      "status": "MET",
+      "comment": "Met. The source experiment's design (aircraft-identification task, practice rounds, ten experimental rounds, human/AI advice attribution, difficulty progression), the reanalysis methods, and the data construction are fully described in the main text and the technical supplement (S1-S3)."
+    },
+    "Analysis Plan": {
+      "status": "MET",
+      "comment": "Met (transparent, not separately preregistered). The analysis is clearly enumerated: reproduction of model 7, then the extension with quadratic and restricted-cubic-spline forms, sample/adjustment bridges, country omissions, difficulty subsets, and threshold checks. All are explicitly labelled exploratory and post-hoc; the recoverable analytical history is documented."
+    },
+    "Materials Transparency": {
+      "status": "MET",
+      "comment": "Met. Original data and source code are at Harvard Dataverse (10.7910/DVN/K60W5D, version 1.0); the 12 new Python scripts and derived aggregate outputs are prepared for a separate public Zenodo archive (10.5281/zenodo.24252002). Respondent data are not redistributed."
+    },
+    "Data Transparency": {
+      "status": "MET",
+      "comment": "Met. The original data (public, Harvard Dataverse, CC0 1.0) were downloaded and the source counts verified (90,160 rows / 9,016 caseids). The analysis uses version 1.0 of the authors' deposit; the author does not redistribute respondent records."
+    },
+    "Analytic CodeTransparency": {
+      "status": "MET",
+      "comment": "Met (independently verified). Original Stata/R code at Dataverse; 12 new Python scripts at Zenodo (MIT-licensed). The ReproAI check independently re-implemented model 7 in R and reproduced the coefficients/SEs exactly, and reproduced the extension's accounting and primary adoption contrasts. Minor: the Zenodo archive is behind a Cloudflare browser check, so the code was not enumerated automatically (only the Dataverse source files were)."
+    },
+    "Data Repository Standards": {
+      "status": "MET",
+      "comment": "Met. Harvard Dataverse (public, open, CC0 1.0) for the original data; Zenodo (public) for the new code and aggregate outputs. Both are open and not request-restricted."
+    },
+    "References": {
+      "status": "MET",
+      "comment": "Met. 8 references; all correct. ChetaMeck's '1 not cited / 4 orphan citations' and 'some references may contain inaccuracies' flags are fuzzy-match/parsing artifacts - the DOIs were verified against CrossRef and the reference list is accurate (the 'no-match' entries are non-CrossRef DOIs: Dataverse, OSF, arXiv)."
+    },
+    "Statistical Reporting Issues": {
+      "status": "MET",
+      "comment": "Met. The paper reports regression coefficients, SEs and percentage-point contrasts with 95% CIs (not APA t/F statistics), so StatCheck found no t/F errors. The reporting is careful: pointwise respondent-clustered 95% intervals, no multiplicity/monotonicity claims, explicit statements that intervals are not simultaneous or multiplicity-adjusted."
+    },
+    "Effect Size Reporting": {
+      "status": "MET",
+      "comment": "Met. Effect sizes are reported as percentage-point contrasts with 95% confidence intervals throughout (beneficial/harmful adoption, net accuracy change, within-group accuracy gains). Appropriate for the survey-weighted logistic/WLS design."
+    },
+    "URL Integrity": {
+      "status": "MET",
+      "comment": "Met (with a minor note). doi 10.7910/DVN/K60W5D (Dataverse) resolves; doi 10.5281/zenodo.24252002 and 10.5281/zenodo.24251490 (Zenodo) resolve to record pages but are behind a Cloudflare browser challenge for automated agents; doi 10.17605/OSF.IO/BRXTD (StaRT) resolves; arxiv 2604.04333v2 resolves; doi 10.1093/isq/sqae020 returns HTTP 403 (Cloudflare/OUP bot-block, not a broken link)."
+    },
+    "Retractions": {
+      "status": "MET",
+      "comment": "Met. No retracted references found (RetractionWatch)."
+    },
+    "OSF / Repository Links": {
+      "status": "MET",
+      "comment": "Met. The primary data/code repositories are Harvard Dataverse and Zenodo (not OSF). The only OSF reference is the FORRT StaRT template (doi 10.17605/OSF.IO/BRXTD), which resolves. All repositories are open and not request-restricted."
+    },
+    "Supplementary Materials": {
+      "status": "MET",
+      "comment": "Met. A 10-page technical supplement (Sections S1-S9) is provided, covering source/variables/sample construction, the original model reproduction, estimation and reference contexts, sample/covariate/task sensitivity, country omissions, tail support, country accounting, software/reproducibility/provenance, and source versions. It is thorough and auditable."
+    },
+    "Open Access Availability (Preprint)": {
+      "status": "MET",
+      "comment": "Met. The preprint and technical supplement are openly available at Zenodo (doi 10.5281/zenodo.24251490). Submitted to the open-access journal Replication Research."
+    },
+    "Peer Review Transparency": {
+      "status": "NOT CHECKED",
+      "comment": "Not applicable at this stage - review-report publication is decided at the editorial outcome."
+    },
+    "Plagiarism Check": {
+      "status": "MET",
+      "comment": "Met. Automated text-overlap check (plagcheck) against open full texts (Europe PMC + OpenAlex): 0.0% overlap across 0 source(s), 0.0% from sources not in the reference list; 212 phrases searched, 0 candidate sources found. No plagiarised passages. The Editorial Board's own Grammarly screening was not run."
+    },
+    "Social Impact & Responsibility": {
+      "status": "MET",
+      "comment": "Met. A dedicated 'Social Impact & Responsibility' section is present and thoughtful, noting that a training recommendation would require evidence beyond this analysis and cautioning against interpreting the result as evidence that AI education causes better advice use."
+    },
+    "Run through Problematic Paper Screener": {
+      "status": "NOT CHECKED",
+      "comment": "NOT CHECKED BY ME. Not run (no tool access). Flag to the handling editor."
+    },
+    "Screen authors on Pubpeer": {
+      "status": "NOT CHECKED",
+      "comment": "NOT CHECKED BY ME. Not performed. No PubPeer comments on cited references."
+    }
   }
 }

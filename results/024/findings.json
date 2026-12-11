@@ -65,7 +65,7 @@
       "comment": "Met. The study received ethical approval from the Department of Psychology Ethics Committee at Royal Holloway, University of London and conformed to the Declaration of Helsinki; parents gave informed consent. This is now stated explicitly in the manuscript (Participants section) — the unblinded R1 names the institution (no longer a 'XXXX' placeholder). Metacheck ethics check: green. The cover letter notes the original 2011 approval email is no longer available but the application is retained."
     },
     "Author Contributions (CRediT)": {
-      "status": "BEFORE",
+      "status": "REVISE",
       "comment": "Still missing from the revised manuscript body after the pre-review revision (2026-12-08). Funding, COI, data-availability and AI-use sections were added to the manuscript, but no CRediT / author-contribution statement appears in the manuscript body (single author, Dr Jeanne L. Shinskey; cover letter states 'order of authorship is not applicable'). Add a brief single-author CRediT statement to the manuscript."
     },
     "Conflicts of Interest": {
@@ -97,15 +97,15 @@
       "comment": "Met. The materials (curtained tables, teddy bear, metronome, white noise, video cameras) and the adapted 31-item AQS questionnaire (with the five themes and reverse-scored items) are described in the Methods and provided in full in the Appendix. No separate materials repository (none claimed)."
     },
     "Data Transparency": {
-      "status": "BEFORE",
+      "status": "REVISE",
       "comment": "KEY REMAINING LIMITATION. A Data Availability statement is now included in the revised manuscript body, transparently stating that participant-level data cannot be shared (parental consent for public data sharing was not obtained in 2011-2012). Independent recomputation from raw data therefore remains impossible. Also note a file-version discrepancy in the SPSS output: Nov-26 delay analyses used 'PersonPerm Search + Q-set data.sav' while Dec-5 AQS analyses used '...data corrected 2026-12-05.sav'. To enable pipeline verification without exposing raw data, we built a reproducible synthetic dataset (results/024/Synthetic data/) matching the published behavioural, item/theme and reliability statistics for author review and approval."
     },
     "Analytic CodeTransparency": {
-      "status": "BEFORE",
+      "status": "REVISE",
       "comment": "Substantially improved in the pre-review revision (2026-12-08): the author supplied the complete SPSS v30 Viewer output with full syntax (SPSS output with syntax.spv / AUSGABE.htm) covering all 16 analyses, allowing syntax- and output-level verification. Marked BEFORE only to (1) verify that the SPSS output/syntax files are actually downloadable from Zenodo record 10.5281/zenodo.24848860 (whose metadata currently registers a Preprint without listing code files, re: the 'Open Code' badge claim) and (2) confirm consistent use of the corrected 2026-12-05 .sav file."
     },
     "Data Repository Standards": {
-      "status": "NOTCHK",
+      "status": "NOT CHECKED",
       "comment": "No raw-data repository. Participant-level data are not shared (consent not obtained); the author states requests for access 'cannot be accommodated'. The revised preprint at Zenodo (10.5281/zenodo.24848860) should be checked to confirm SPSS syntax/output attachment."
     },
     "References": {
@@ -113,7 +113,7 @@
       "comment": "Met (and formatting fixed after pre-review revision, 2026-12-08). 40 references; all DOIs verified against CrossRef and resolve to the correct articles. The 8 malformed DOI prefixes flagged in Check 1 ('https://doi.org/https://doi.org/...' and 'https://doi.org/DOI: ...') were corrected in the revised manuscript. ChetaMeck '70 refs / 30 not cited / 12 orphan' is a GROBID parsing artifact."
     },
     "Statistical Reporting Issues": {
-      "status": "BEFORE",
+      "status": "REVISE",
       "comment": "Pre-review revision (2026-12-08) resolved the one-tailed/two-tailed discrepancy (SPSS confirms NONPAR CORR /PRINT=SPEARMAN TWOTAIL; text updated to two-tailed; retrospective G*Power protocol with alpha = .05, f = 0.35, power = .88 and correlation sensitivity |r| >= .556 supplied; 3 AQS reverse-scored items fixed). Remaining BEFORE items identified by verifying Table 2 against AUSGABE.htm: (1) three Table 2 correlation errors — Person delay x Sociability is printed as .626 but SPSS gives rho = .263, p = .238 (transcription error); Positive Affect x Proximity is printed as .62** but SPSS gives rho = -.618**, p = .002 (missing minus sign on the only negative significant correlation); Endurance x Proximity is printed as .18 but SPSS gives rho = -.180, p = .435 (missing minus sign); (2) Wilcoxon r = .55 should state N = 18 non-tied pairs (Z/sqrt(18) = .552 vs Z/sqrt(22) = .50); (3) Table 2 note should state listwise N = 20 for Overall, Proximity and Sociability alphas (currently only Endurance N = 21 is noted) and briefly explain Endurance alpha = -.41 (negative inter-item r = -.204 on a 2-item scale)."
     },
     "Effect Size Reporting": {
@@ -129,7 +129,7 @@
       "comment": "Met. No retracted references found (ChetaMeck/RetractionWatch: no retraction warnings)."
     },
     "OSF / Repository Links": {
-      "status": "NOTCHK",
+      "status": "NOT CHECKED",
       "comment": "No OSF data repository. The revised manuscript/cover letter cites Zenodo record 10.5281/zenodo.24848860 (resolves as Preprint v2, CC BY 4.0; code file listing in Zenodo metadata still needs verification). No public raw-data deposit exists (consent not obtained)."
     },
     "Supplementary Materials": {
@@ -141,7 +141,7 @@
       "comment": "Met after pre-review revision (2026-12-08). Preprint DOI corrected to 10.5281/zenodo.24848860 (resolves via DataCite, CC BY 4.0, v2 of 10.5281/zenodo.24848859, issued 2026-12-05)."
     },
     "Peer Review Transparency": {
-      "status": "NOTCHK",
+      "status": "NOT CHECKED",
       "comment": "Not applicable at this stage - review-report publication is decided at the editorial outcome. (Infancy reviews.pdf remains 0 bytes, but Part 3 of the revision Cover letter.docx includes the author's point-by-point response to prior Infancy reviewer comments.)"
     },
     "Plagiarism Check": {
@@ -157,11 +157,11 @@
       "comment": "Met after pre-review revision (2026-12-08). The duplicated citation block at the start of the Participants section has been removed and the demographics typos ('was73%', phrasing) were corrected."
     },
     "Run through Problematic Paper Screener": {
-      "status": "NOTCHK",
+      "status": "NOT CHECKED",
       "comment": "NOT CHECKED BY ME. Not run (no tool access). Flag to the handling editor."
     },
     "Screen authors on Pubpeer": {
-      "status": "NOTCHK",
+      "status": "NOT CHECKED",
       "comment": "NOT CHECKED BY ME. Not performed. No PubPeer comments on cited references (ChetaMeck: no PubPeer comments found)."
     }
   },

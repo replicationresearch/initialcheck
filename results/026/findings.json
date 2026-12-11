@@ -25,57 +25,144 @@
     "Desk-stage signal: CLEARLY_WITHIN_SCOPE_FOR_REVIEW."
   ],
   "outcomes": [
-    {"title": "Results", "items": [
-      "Reproducibility: the original Brough et al. (2024) findings are computationally reproducible from the shared OSF data and R scripts, with only minor numerical discrepancies (slightly different bootstrapped CIs, one z-sign difference in Study 4, one non-significant chi-square that could not be reproduced, and a few values/variables not recoverable from the raw data). All plots reproduced.",
-      "Headline claim (memory naming task): reproduces EXACTLY from the reproduction data — N = 22482, beta = 0.020656 (0.004641), t(642) = 4.451, p = 1.008e-05, Marginal R2 0.001 / Conditional R2 0.287 (matches Table 5).",
-      "Robustness: the effect holds under a stricter 6-s cut-off (beta = 0.017077 (0.003973), t(613) = 4.298, p = 2.003e-05) and under ordered-factor coding of the me-likeness predictor (Table 4). The Study 3 preregistered gender/race models reproduce the reported 'like me' values (Table 3).",
-      "Three critical findings by the authors: (1) no correction for multiple testing appears to have been applied, even though many models were fitted to the same data/subsets; (2) the reported analyses for Studies 2 and 3 differ considerably from the preregistered ones, and the key multi-study omnibus analyses were not preregistered; (3) the reported effects supporting the main claims are very small (the me-likeness predictor accounts for ~0.1% of variance) and this is not made sufficiently clear in the original article.",
-      "Checks: metacheck (remote server) + ChetaMeck + plagiarism/text-overlap 0.0% (green). ReproAI live R run: REPRODUCIBLE. Original study preregistrations: 7 (Studies 1-3 + 3 rating-study registrations + memory secondary analysis); Study 4 not preregistered. Data/code openly available (OSF + GitHub)."
-    ]},
-    {"title": "Prereg vs reported comparison (key findings)", "items": [
-      "The REPRODUCTION was NOT preregistered (the authors disclose this explicitly in Section 4.1 as a limitation: 'we did not preregister our robustness checks'). This is transparent and not a desk blocker.",
-      "The ORIGINAL Brough et al. study was partly preregistered: Study 1 (osf.io/bfhrn, 06 Jun 2019), Study 2 (osf.io/t928m, 10 Feb 2020), Study 3 passives (osf.io/drb6f, registered 2021-10-11, confirmed via OSF API), Agency transitive (osf.io/zp5d4, 10 Dec 2020), Agency conjoined (osf.io/rh9sd, 23 Nov 2020), Agency passive + Empathy (aspredicted.org/7698v, 21 Nov 2023), and the memory-naming secondary analysis (aspredicted.org/jf9cn, 17 Nov 2023). Study 4 (Chinese) was not preregistered and is reported as such.",
-      "Study 1: the analysis code matches the preregistered analysis plan. Seven GLMMs were run on the same data/subsets with no p-value correction mentioned.",
-      "Study 2: the reported analyses differ considerably from the preregistration. The preregistered iterative model-building strategy (participant gender x race, then + trial type, then + syntax, plus valence and questionnaire models) was NOT implemented in the code and is NOT mentioned in the paper; the code only fits syntax as the sole fixed effect.",
-      "Study 3: the reported analyses differ considerably from the preregistration. The preregistered 'man first'/'white first' models and the preregistered 'like me' gender/race models (participant gender/race x syntax) were not reported and not implemented in the code; instead, subgroup analyses by Black women/men and white women/men were performed and reported. The preregistered valence variable and the exploratory valence-condition models are not in the paper or code.",
-      "Rating studies: the preregistered exclusion criteria (RT > 3 SD, gender self-report vs Prolific mismatch, not living in UK for 5 years) are applied in the transitive/conjoined scripts but NOT in the Empathy or passive scripts; the 'failed catch trials' criterion is implemented as '> 2' rather than the preregistered '2 or more'. The main claims are based on combined-data models that, as far as the authors could tell, were not preregistered.",
-      "Omnibus studies: the preregistered AsPredicted plan (jf9cn) describes the memory reaction-time analyses; the main multi-study omnibus models that underpin the paper's most important claims were, as far as the authors could tell, NOT preregistered."
-    ]},
-    {"title": "Submission-guideline compliance (key points)", "items": [
-      "Preprint on a non-commercial repository with DOI: MET (manuscript preprint 10.5281/zenodo.24526241; reproduction report 10.5281/zenodo.24470095).",
-      "Cover letter: preprint DOI — BEFORE (cites 24470095, the reproduction report, as 'our preprint' instead of the manuscript preprint 24526241); >=2 reviewer suggestions — MET (Brough + Sa Leite/Fraga Carou/Comesana); badges — BEFORE (only 'open data and open code'; may also qualify for Open Materials, Code works, Reproductions; Preregistered does not apply); reporting guideline reference — BEFORE (not referenced); optional results-blind review request — not requested.",
-      "Preregistration / non-preregistration statement: MET (reproduction not preregistered, disclosed in Section 4.1; original preregistrations linked). Deviations from preregistration disclosed & discussed: MET (original Study 2/3, rating-study and omnibus deviations mapped).",
-      "Data, materials, code openly available & linked: MET (OSF + GitHub + Zenodo). Reproducibility instructions + link: BEFORE (only the repo and report are linked; add an explicit reproduction-instructions link).",
-      "21-word transparency statement: BEFORE (not present). File-drawer statement: BEFORE (not present). Formal CRediT: BEFORE (the 'Contribution Statement' is a single grouped sentence, not per-author CRediT).",
-      "Ethics statement: BEFORE (no explicit statement; no new data collected — state this). Connection to the original authors: BEFORE (describe no relationship explicitly). 'Social Impact & Responsibility' subsection: MET. COI and funding statements: MET. AI-use disclosure: MET."
-    ]}
+    {
+      "title": "Results",
+      "items": [
+        "Reproducibility: the original Brough et al. (2024) findings are computationally reproducible from the shared OSF data and R scripts, with only minor numerical discrepancies (slightly different bootstrapped CIs, one z-sign difference in Study 4, one non-significant chi-square that could not be reproduced, and a few values/variables not recoverable from the raw data). All plots reproduced.",
+        "Headline claim (memory naming task): reproduces EXACTLY from the reproduction data — N = 22482, beta = 0.020656 (0.004641), t(642) = 4.451, p = 1.008e-05, Marginal R2 0.001 / Conditional R2 0.287 (matches Table 5).",
+        "Robustness: the effect holds under a stricter 6-s cut-off (beta = 0.017077 (0.003973), t(613) = 4.298, p = 2.003e-05) and under ordered-factor coding of the me-likeness predictor (Table 4). The Study 3 preregistered gender/race models reproduce the reported 'like me' values (Table 3).",
+        "Three critical findings by the authors: (1) no correction for multiple testing appears to have been applied, even though many models were fitted to the same data/subsets; (2) the reported analyses for Studies 2 and 3 differ considerably from the preregistered ones, and the key multi-study omnibus analyses were not preregistered; (3) the reported effects supporting the main claims are very small (the me-likeness predictor accounts for ~0.1% of variance) and this is not made sufficiently clear in the original article.",
+        "Checks: metacheck (remote server) + ChetaMeck + plagiarism/text-overlap 0.0% (green). ReproAI live R run: REPRODUCIBLE. Original study preregistrations: 7 (Studies 1-3 + 3 rating-study registrations + memory secondary analysis); Study 4 not preregistered. Data/code openly available (OSF + GitHub)."
+      ]
+    },
+    {
+      "title": "Prereg vs reported comparison (key findings)",
+      "items": [
+        "The REPRODUCTION was NOT preregistered (the authors disclose this explicitly in Section 4.1 as a limitation: 'we did not preregister our robustness checks'). This is transparent and not a desk blocker.",
+        "The ORIGINAL Brough et al. study was partly preregistered: Study 1 (osf.io/bfhrn, 06 Jun 2019), Study 2 (osf.io/t928m, 10 Feb 2020), Study 3 passives (osf.io/drb6f, registered 2021-10-11, confirmed via OSF API), Agency transitive (osf.io/zp5d4, 10 Dec 2020), Agency conjoined (osf.io/rh9sd, 23 Nov 2020), Agency passive + Empathy (aspredicted.org/7698v, 21 Nov 2023), and the memory-naming secondary analysis (aspredicted.org/jf9cn, 17 Nov 2023). Study 4 (Chinese) was not preregistered and is reported as such.",
+        "Study 1: the analysis code matches the preregistered analysis plan. Seven GLMMs were run on the same data/subsets with no p-value correction mentioned.",
+        "Study 2: the reported analyses differ considerably from the preregistration. The preregistered iterative model-building strategy (participant gender x race, then + trial type, then + syntax, plus valence and questionnaire models) was NOT implemented in the code and is NOT mentioned in the paper; the code only fits syntax as the sole fixed effect.",
+        "Study 3: the reported analyses differ considerably from the preregistration. The preregistered 'man first'/'white first' models and the preregistered 'like me' gender/race models (participant gender/race x syntax) were not reported and not implemented in the code; instead, subgroup analyses by Black women/men and white women/men were performed and reported. The preregistered valence variable and the exploratory valence-condition models are not in the paper or code.",
+        "Rating studies: the preregistered exclusion criteria (RT > 3 SD, gender self-report vs Prolific mismatch, not living in UK for 5 years) are applied in the transitive/conjoined scripts but NOT in the Empathy or passive scripts; the 'failed catch trials' criterion is implemented as '> 2' rather than the preregistered '2 or more'. The main claims are based on combined-data models that, as far as the authors could tell, were not preregistered.",
+        "Omnibus studies: the preregistered AsPredicted plan (jf9cn) describes the memory reaction-time analyses; the main multi-study omnibus models that underpin the paper's most important claims were, as far as the authors could tell, NOT preregistered."
+      ]
+    },
+    {
+      "title": "Submission-guideline compliance (key points)",
+      "items": [
+        "Preprint on a non-commercial repository with DOI: MET (manuscript preprint 10.5281/zenodo.24526241; reproduction report 10.5281/zenodo.24470095).",
+        "Cover letter: preprint DOI — BEFORE (cites 24470095, the reproduction report, as 'our preprint' instead of the manuscript preprint 24526241); >=2 reviewer suggestions — MET (Brough + Sa Leite/Fraga Carou/Comesana); badges — BEFORE (only 'open data and open code'; may also qualify for Open Materials, Code works, Reproductions; Preregistered does not apply); reporting guideline reference — BEFORE (not referenced); optional results-blind review request — not requested.",
+        "Preregistration / non-preregistration statement: MET (reproduction not preregistered, disclosed in Section 4.1; original preregistrations linked). Deviations from preregistration disclosed & discussed: MET (original Study 2/3, rating-study and omnibus deviations mapped).",
+        "Data, materials, code openly available & linked: MET (OSF + GitHub + Zenodo). Reproducibility instructions + link: BEFORE (only the repo and report are linked; add an explicit reproduction-instructions link).",
+        "21-word transparency statement: BEFORE (not present). File-drawer statement: BEFORE (not present). Formal CRediT: BEFORE (the 'Contribution Statement' is a single grouped sentence, not per-author CRediT).",
+        "Ethics statement: BEFORE (no explicit statement; no new data collected — state this). Connection to the original authors: BEFORE (describe no relationship explicitly). 'Social Impact & Responsibility' subsection: MET. COI and funding statements: MET. AI-use disclosure: MET."
+      ]
+    }
   ],
   "rows": {
-    "Ethical Approval": {"status": "BEFORE", "comment": "No explicit ethics statement in the manuscript. The work is a computational reproduction that analyses existing (published) data and explicitly states it 'did not collect new data', but the ethics status is not stated. Metacheck (server) flagged that the paper 'appeared to report data about people or animals that need an ethics statement, and lacked one'. Add a brief statement that no new data were collected and this is a secondary analysis of the original authors' (institutionally approved) data, or that ethics approval was not required for this re-analysis."},
-    "Author Contributions (CRediT)": {"status": "BEFORE", "comment": "Partially met. A 'Contribution Statement' is present and uses CRediT role terms, but it is a single grouped sentence (all authors contributed to conceptualisation, data curation, formal analysis and drafting; MK and ELF drafted the manuscript; ELF administered and supervised) rather than a formal CRediT (Contributor Role Taxonomy) statement listing each author's role(s). Our guidelines require contributions to be reported using CRediT; convert it to a formal per-author CRediT statement (a narrative contribution statement may remain as a complement)."},
-    "Conflicts of Interest": {"status": "MET", "comment": "Met. 'The author(s) declare no conflict of interest associated with the publication of this manuscript.'"},
-    "Funding Transparency": {"status": "MET", "comment": "Met. 'This study was partly funded by the German Science Foundation (DFG) via the the CRC 1252 \"Prominence in Language\".'"},
-    "AI Use Statement": {"status": "MET", "comment": "Met. 'AI disclosure': GR and LL used ChatGPT (R code errors) and DeepL Write (wording); RH used Claude Opus 5.5 (grammar/refinement); all outputs critically reviewed, verified and edited; the remaining two authors did not use AI tools."},
-    "Study Registration": {"status": "MET", "comment": "Met (transparently disclosed, not separately registered). The REPRODUCTION itself was NOT preregistered — the authors state this explicitly in Section 4.1 ('we did not preregister our robustness checks'). The ORIGINAL study was partly preregistered (Study 1 osf.io/bfhrn 06 Jun 2019; Study 2 osf.io/t928m 10 Feb 2020; Study 3 passives osf.io/drb6f registered 2021-10-11; Agency transitive osf.io/zp5d4 10 Dec 2020; Agency conjoined osf.io/rh9sd 23 Nov 2020; Agency passive + Empathy aspredicted.org/7698v 21 Nov 2023; memory secondary analysis aspredicted.org/jf9cn 17 Nov 2023). Study 4 not preregistered (reported as such)."},
-    "Study Protocol": {"status": "MET", "comment": "Met. The reproduction's protocol is described in detail (Section 2): exact computational reproduction in R, robustness checks (preregistered models for Studies 2/3, Study 4 excluding two gender-neutral Chinese names, ordered-factor coding, 6-s cut-off), and the original data/code sources. The authors document every minor adjustment/reconstruction of missing scripts."},
-    "Analysis Plan": {"status": "MET", "comment": "Met (described, not preregistered). The analyses are enumerated and documented in Quarto documents for transparency. The reproduction was not preregistered (disclosed as a limitation). The authors explicitly compare their re-analyses against the original published results and against the original preregistrations."},
-    "Materials Transparency": {"status": "MET", "comment": "Met. Original stimuli (photographs of eight persons, Black/white, male/female) and the memory-naming task materials are available on OSF (osf.io/87vew) and mirrored in the GitHub repo. The reproduction repo also ships the original paper."},
-    "Data Transparency": {"status": "MET", "comment": "Met. Original raw + processed data and R scripts are on OSF (osf.io/87vew); the reproduction data + scripts are on GitHub (github.com/mariekluenter/like_me_study_reproduction). ChetaMeck open_practices green ('Data are openly available') is correct here. NOTE (as the authors themselves report): part of the raw data for Studies 1-3 is no longer available (the original authors report an unbacked-up computer failure); the shipped files were manually corrected for minor spelling errors and are classified by the authors as 'raw data provided'."},
-    "Analytic CodeTransparency": {"status": "MET", "comment": "Met. Original R scripts (Data_Analysis, Data_Preprocessing) and the reproduction's modified R scripts (Quarto .qmd + rendered .html) are openly available, plus a full list of R/package versions and system info in the supplementary materials. ChetaMeck code_check yellow: '12 code file(s), 2 with a potential issue' — minor; the authors themselves note the original preprocessing scripts are repetitive, partly interactive and rely on hard-coded participant IDs (their own reproduction scripts are clean)."},
-    "Data Repository Standards": {"status": "MET", "comment": "Met. Original data/code on OSF (osf.io/87vew); reproduction data/code on GitHub (mariekluenter/like_me_study_reproduction); full reproduction report (Klünter et al. 2026, DOI 10.5281/zenodo.24470095) and manuscript preprint (10.5281/zenodo.24526241) on Zenodo. All resolve (HTTP 200). NOTE: our guidelines recommend a curated repository for linguistics (e.g. TROLLing); OSF/GitHub/Zenodo are trusted repositories and acceptable, but the authors may consider TROLLing. Also, the guidelines require simple instructions on how to reproduce all results with a link in the manuscript — only the GitHub repo and the reproduction report are linked; add an explicit reproducibility-instructions link. Upon acceptance, the authors should create a frozen version of the repository and update the links."},
-    "References": {"status": "MET", "comment": "Met. 10 references, all verified against CrossRef / DOI resolution (Andringa & Godfroid 2020; Axt et al. 2025; Brough et al. 2024; Halpern 2026; Hausladen et al. 2025; Henrich et al. 2010; Hermann et al. 2025; Klünter et al. 2026 self-citation to the reproduction report; Roseler et al. 2025; Ushey & Wickham 2023). ChetaMeck ref_consistency 'red' (10 refs / 10 cited / 18 orphan) and ref_accuracy 'yellow' are GROBID parsing artifacts (all 10 references verified correct by hand)."},
-    "Statistical Reporting Issues": {"status": "MET", "comment": "Met (reproduction values verified; minor precision points). The reproduced statistics are internally consistent and match the live ReproAI re-run (memory naming task: N = 22482, beta = 0.020656 (0.004641), t(642) = 4.451, p = 1.008e-05; robustness beta = 0.017077 (0.003973), t(613) = 4.298, p = 2.003e-05; Study 3 prereg models reproduce Table 3). ChetaMeck stat_check 'red' (1 possible t/F error) is a rounding artefact (body text 't(642) = 4.5' vs Table 5 't(642) = 4.451'); stat_p_exact 'red' (1 imprecise p of 8) is a false positive — the flagged 'p < .05' is a quotation of the original preregistration's inference criterion, not a reported p-value. stat_p_nonsig 'yellow' (3 non-sig p) refers to the Study 3 race-model p-values (0.096 / 0.086 / 0.085), which the authors interpret appropriately. The one genuine reporting issue is Table 5's robustness N = 12311 vs the shipped/actual N = 20674 (see 'Manuscript Text Quality')."},
-    "Effect Size Reporting": {"status": "MET", "comment": "Met. Effect sizes are reported: beta coefficients with standard errors, R2 (marginal/conditional), mean response times, and the ms differences between conditions (Table 5). ChetaMeck stat_effect_size 'red' ('No effect sizes were reported for the detected tests') is a false positive — the tool's effect-size module did not parse the beta/ms values, which ARE reported (the authors even recommend in Section 4.2 that effects be reported in interpretable units such as ms or percentage points, which they do)."},
-    "URL Integrity": {"status": "BEFORE", "comment": "All URLs verified live (HTTP 200): OSF 87vew; the 7 preregistrations (bfhrn, t928m, drb6f, zp5d4, rh9sd, aspredicted 7698v, aspredicted jf9cn); GitHub repo; the two Zenodo DOIs (24470095, 24526241); the Springer peer-review files (MOESM2_ESM.pdf); and the original article DOI. ONE guideline issue: the cover letter cites 10.5281/zenodo.24470095 as 'our preprint', but this is the full reproduction report; the manuscript preprint is 10.5281/zenodo.24526241. Cite the manuscript preprint DOI in the cover letter (and clarify the reproduction-report DOI separately). Also, the cover letter mentions only the 'open data and open code' badges and does not reference the reporting guideline(s) used."},
-    "Retractions": {"status": "MET", "comment": "Met. No retracted references found (ChetaMeck / RetractionWatch: no retraction warnings)."},
-    "OSF / Repository Links": {"status": "MET", "comment": "Met. OSF osf.io/87vew (original data/code) resolves; GitHub github.com/mariekluenter/like_me_study_reproduction resolves (34 MB, 1549 entries); two Zenodo records resolve. All 7 original-study preregistration links resolve."},
-    "Supplementary Materials": {"status": "MET", "comment": "Met. The full reproduction report (Klünter et al. 2026, DOI 10.5281/zenodo.24470095), the reproduction Quarto documents and rendered HTML, the R/package version list and system info, and the reproduced datasets are all available in the GitHub repo / Zenodo record. The reproduction report (v1 and v2) is also in the repo. The manuscript states its structure is based on a reproduction report template presented in Röseler et al. (2025) (the FORRT reproduction/replication handbook); the cover letter should reference this reporting guideline explicitly (it currently does not)."},
-    "Open Access Availability (Preprint)": {"status": "MET", "comment": "Met. The manuscript preprint is at https://doi.org/10.5281/zenodo.24526241 (resolves, HTTP 200). The full reproduction report is at https://doi.org/10.5281/zenodo.24470095. Submitted to the open-access R2 journal (CC BY on acceptance)."},
-    "Peer Review Transparency": {"status": "NOTCHK", "comment": "Not applicable at this stage — review-report publication is decided at the editorial outcome."},
-    "Plagiarism Check": {"status": "MET", "comment": "Met. Automated text-overlap check (plagcheck) against open full texts (Europe PMC + OpenAlex): 0.0% overlap across 1 source(s); 0.0% from sources not in the reference list; 120 phrases searched. Effectively no plagiarised passages (green). The Editorial Board's own Grammarly screening was not run."},
-    "Social Impact & Responsibility": {"status": "MET", "comment": "Met. A 'Social Impact & Responsibility' section is present, mindful of the historical misuse of race/gender findings, clarifying that the reproduction confirms statistical robustness but does not speak to real-world impact, and that the small samples limit generalisability."},
-    "Manuscript Text Quality": {"status": "BEFORE", "comment": "Well-structured, thorough and transparent. GUIDELINE GAPS: (a) no 21-word transparency statement ('We report how we determined our sample size, all data exclusions (if any), all manipulations, and all measures in the study.' or a derivative); (b) no file-drawer statement (for empirical submissions, declare that all studies carried out on this topic are reported); (c) the 'Contribution Statement' is not a formal per-author CRediT statement (see 'Author Contributions'); (d) no explicit statement on the (absence of) connection to the authors of the original work. REPORTING ERROR: Table 5 reports N = 12311 for the memory robustness check, but the shipped reproduction output (overall_memory_analysis_reproduction.qmd/HTML) and a clean re-run both give N = 20674 (~92% of the 22482 original, consistent with the stated '91%'); the beta/SE/t/df/p/R2 are identical, so only the reported N is wrong. Minor precision points: body text 't(642) = 4.5, p < 0.001' vs Table 5 't(642) = 4.451, p = 0.0000101'; Table 5 robustness 'p = 0.00002' (one significant figure). Also, the reproduction's own earlier '91% of the trials analysed by authors' statement is inconsistent with the reported N=12311 (which would be ~55%)."},
-    "Run through Problematic Paper Screener": {"status": "NOTCHK", "comment": "NOT CHECKED BY ME. Not run (no tool access). Flag to the handling editor."},
-    "Screen authors on Pubpeer": {"status": "NOTCHK", "comment": "NOT CHECKED BY ME. Not performed. No PubPeer comments on cited references (ChetaMeck: no PubPeer comments found)."}
+    "Ethical Approval": {
+      "status": "REVISE",
+      "comment": "No explicit ethics statement in the manuscript. The work is a computational reproduction that analyses existing (published) data and explicitly states it 'did not collect new data', but the ethics status is not stated. Metacheck (server) flagged that the paper 'appeared to report data about people or animals that need an ethics statement, and lacked one'. Add a brief statement that no new data were collected and this is a secondary analysis of the original authors' (institutionally approved) data, or that ethics approval was not required for this re-analysis."
+    },
+    "Author Contributions (CRediT)": {
+      "status": "REVISE",
+      "comment": "Partially met. A 'Contribution Statement' is present and uses CRediT role terms, but it is a single grouped sentence (all authors contributed to conceptualisation, data curation, formal analysis and drafting; MK and ELF drafted the manuscript; ELF administered and supervised) rather than a formal CRediT (Contributor Role Taxonomy) statement listing each author's role(s). Our guidelines require contributions to be reported using CRediT; convert it to a formal per-author CRediT statement (a narrative contribution statement may remain as a complement)."
+    },
+    "Conflicts of Interest": {
+      "status": "MET",
+      "comment": "Met. 'The author(s) declare no conflict of interest associated with the publication of this manuscript.'"
+    },
+    "Funding Transparency": {
+      "status": "MET",
+      "comment": "Met. 'This study was partly funded by the German Science Foundation (DFG) via the the CRC 1252 \"Prominence in Language\".'"
+    },
+    "AI Use Statement": {
+      "status": "MET",
+      "comment": "Met. 'AI disclosure': GR and LL used ChatGPT (R code errors) and DeepL Write (wording); RH used Claude Opus 5.5 (grammar/refinement); all outputs critically reviewed, verified and edited; the remaining two authors did not use AI tools."
+    },
+    "Study Registration": {
+      "status": "MET",
+      "comment": "Met (transparently disclosed, not separately registered). The REPRODUCTION itself was NOT preregistered — the authors state this explicitly in Section 4.1 ('we did not preregister our robustness checks'). The ORIGINAL study was partly preregistered (Study 1 osf.io/bfhrn 06 Jun 2019; Study 2 osf.io/t928m 10 Feb 2020; Study 3 passives osf.io/drb6f registered 2021-10-11; Agency transitive osf.io/zp5d4 10 Dec 2020; Agency conjoined osf.io/rh9sd 23 Nov 2020; Agency passive + Empathy aspredicted.org/7698v 21 Nov 2023; memory secondary analysis aspredicted.org/jf9cn 17 Nov 2023). Study 4 not preregistered (reported as such)."
+    },
+    "Study Protocol": {
+      "status": "MET",
+      "comment": "Met. The reproduction's protocol is described in detail (Section 2): exact computational reproduction in R, robustness checks (preregistered models for Studies 2/3, Study 4 excluding two gender-neutral Chinese names, ordered-factor coding, 6-s cut-off), and the original data/code sources. The authors document every minor adjustment/reconstruction of missing scripts."
+    },
+    "Analysis Plan": {
+      "status": "MET",
+      "comment": "Met (described, not preregistered). The analyses are enumerated and documented in Quarto documents for transparency. The reproduction was not preregistered (disclosed as a limitation). The authors explicitly compare their re-analyses against the original published results and against the original preregistrations."
+    },
+    "Materials Transparency": {
+      "status": "MET",
+      "comment": "Met. Original stimuli (photographs of eight persons, Black/white, male/female) and the memory-naming task materials are available on OSF (osf.io/87vew) and mirrored in the GitHub repo. The reproduction repo also ships the original paper."
+    },
+    "Data Transparency": {
+      "status": "MET",
+      "comment": "Met. Original raw + processed data and R scripts are on OSF (osf.io/87vew); the reproduction data + scripts are on GitHub (github.com/mariekluenter/like_me_study_reproduction). ChetaMeck open_practices green ('Data are openly available') is correct here. NOTE (as the authors themselves report): part of the raw data for Studies 1-3 is no longer available (the original authors report an unbacked-up computer failure); the shipped files were manually corrected for minor spelling errors and are classified by the authors as 'raw data provided'."
+    },
+    "Analytic CodeTransparency": {
+      "status": "MET",
+      "comment": "Met. Original R scripts (Data_Analysis, Data_Preprocessing) and the reproduction's modified R scripts (Quarto .qmd + rendered .html) are openly available, plus a full list of R/package versions and system info in the supplementary materials. ChetaMeck code_check yellow: '12 code file(s), 2 with a potential issue' — minor; the authors themselves note the original preprocessing scripts are repetitive, partly interactive and rely on hard-coded participant IDs (their own reproduction scripts are clean)."
+    },
+    "Data Repository Standards": {
+      "status": "MET",
+      "comment": "Met. Original data/code on OSF (osf.io/87vew); reproduction data/code on GitHub (mariekluenter/like_me_study_reproduction); full reproduction report (Klünter et al. 2026, DOI 10.5281/zenodo.24470095) and manuscript preprint (10.5281/zenodo.24526241) on Zenodo. All resolve (HTTP 200). NOTE: our guidelines recommend a curated repository for linguistics (e.g. TROLLing); OSF/GitHub/Zenodo are trusted repositories and acceptable, but the authors may consider TROLLing. Also, the guidelines require simple instructions on how to reproduce all results with a link in the manuscript — only the GitHub repo and the reproduction report are linked; add an explicit reproducibility-instructions link. Upon acceptance, the authors should create a frozen version of the repository and update the links."
+    },
+    "References": {
+      "status": "MET",
+      "comment": "Met. 10 references, all verified against CrossRef / DOI resolution (Andringa & Godfroid 2020; Axt et al. 2025; Brough et al. 2024; Halpern 2026; Hausladen et al. 2025; Henrich et al. 2010; Hermann et al. 2025; Klünter et al. 2026 self-citation to the reproduction report; Roseler et al. 2025; Ushey & Wickham 2023). ChetaMeck ref_consistency 'red' (10 refs / 10 cited / 18 orphan) and ref_accuracy 'yellow' are GROBID parsing artifacts (all 10 references verified correct by hand)."
+    },
+    "Statistical Reporting Issues": {
+      "status": "MET",
+      "comment": "Met (reproduction values verified; minor precision points). The reproduced statistics are internally consistent and match the live ReproAI re-run (memory naming task: N = 22482, beta = 0.020656 (0.004641), t(642) = 4.451, p = 1.008e-05; robustness beta = 0.017077 (0.003973), t(613) = 4.298, p = 2.003e-05; Study 3 prereg models reproduce Table 3). ChetaMeck stat_check 'red' (1 possible t/F error) is a rounding artefact (body text 't(642) = 4.5' vs Table 5 't(642) = 4.451'); stat_p_exact 'red' (1 imprecise p of 8) is a false positive — the flagged 'p < .05' is a quotation of the original preregistration's inference criterion, not a reported p-value. stat_p_nonsig 'yellow' (3 non-sig p) refers to the Study 3 race-model p-values (0.096 / 0.086 / 0.085), which the authors interpret appropriately. The one genuine reporting issue is Table 5's robustness N = 12311 vs the shipped/actual N = 20674 (see 'Manuscript Text Quality')."
+    },
+    "Effect Size Reporting": {
+      "status": "MET",
+      "comment": "Met. Effect sizes are reported: beta coefficients with standard errors, R2 (marginal/conditional), mean response times, and the ms differences between conditions (Table 5). ChetaMeck stat_effect_size 'red' ('No effect sizes were reported for the detected tests') is a false positive — the tool's effect-size module did not parse the beta/ms values, which ARE reported (the authors even recommend in Section 4.2 that effects be reported in interpretable units such as ms or percentage points, which they do)."
+    },
+    "URL Integrity": {
+      "status": "REVISE",
+      "comment": "All URLs verified live (HTTP 200): OSF 87vew; the 7 preregistrations (bfhrn, t928m, drb6f, zp5d4, rh9sd, aspredicted 7698v, aspredicted jf9cn); GitHub repo; the two Zenodo DOIs (24470095, 24526241); the Springer peer-review files (MOESM2_ESM.pdf); and the original article DOI. ONE guideline issue: the cover letter cites 10.5281/zenodo.24470095 as 'our preprint', but this is the full reproduction report; the manuscript preprint is 10.5281/zenodo.24526241. Cite the manuscript preprint DOI in the cover letter (and clarify the reproduction-report DOI separately). Also, the cover letter mentions only the 'open data and open code' badges and does not reference the reporting guideline(s) used."
+    },
+    "Retractions": {
+      "status": "MET",
+      "comment": "Met. No retracted references found (ChetaMeck / RetractionWatch: no retraction warnings)."
+    },
+    "OSF / Repository Links": {
+      "status": "MET",
+      "comment": "Met. OSF osf.io/87vew (original data/code) resolves; GitHub github.com/mariekluenter/like_me_study_reproduction resolves (34 MB, 1549 entries); two Zenodo records resolve. All 7 original-study preregistration links resolve."
+    },
+    "Supplementary Materials": {
+      "status": "MET",
+      "comment": "Met. The full reproduction report (Klünter et al. 2026, DOI 10.5281/zenodo.24470095), the reproduction Quarto documents and rendered HTML, the R/package version list and system info, and the reproduced datasets are all available in the GitHub repo / Zenodo record. The reproduction report (v1 and v2) is also in the repo. The manuscript states its structure is based on a reproduction report template presented in Röseler et al. (2025) (the FORRT reproduction/replication handbook); the cover letter should reference this reporting guideline explicitly (it currently does not)."
+    },
+    "Open Access Availability (Preprint)": {
+      "status": "MET",
+      "comment": "Met. The manuscript preprint is at https://doi.org/10.5281/zenodo.24526241 (resolves, HTTP 200). The full reproduction report is at https://doi.org/10.5281/zenodo.24470095. Submitted to the open-access R2 journal (CC BY on acceptance)."
+    },
+    "Peer Review Transparency": {
+      "status": "NOT CHECKED",
+      "comment": "Not applicable at this stage — review-report publication is decided at the editorial outcome."
+    },
+    "Plagiarism Check": {
+      "status": "MET",
+      "comment": "Met. Automated text-overlap check (plagcheck) against open full texts (Europe PMC + OpenAlex): 0.0% overlap across 1 source(s); 0.0% from sources not in the reference list; 120 phrases searched. Effectively no plagiarised passages (green). The Editorial Board's own Grammarly screening was not run."
+    },
+    "Social Impact & Responsibility": {
+      "status": "MET",
+      "comment": "Met. A 'Social Impact & Responsibility' section is present, mindful of the historical misuse of race/gender findings, clarifying that the reproduction confirms statistical robustness but does not speak to real-world impact, and that the small samples limit generalisability."
+    },
+    "Manuscript Text Quality": {
+      "status": "REVISE",
+      "comment": "Well-structured, thorough and transparent. GUIDELINE GAPS: (a) no 21-word transparency statement ('We report how we determined our sample size, all data exclusions (if any), all manipulations, and all measures in the study.' or a derivative); (b) no file-drawer statement (for empirical submissions, declare that all studies carried out on this topic are reported); (c) the 'Contribution Statement' is not a formal per-author CRediT statement (see 'Author Contributions'); (d) no explicit statement on the (absence of) connection to the authors of the original work. REPORTING ERROR: Table 5 reports N = 12311 for the memory robustness check, but the shipped reproduction output (overall_memory_analysis_reproduction.qmd/HTML) and a clean re-run both give N = 20674 (~92% of the 22482 original, consistent with the stated '91%'); the beta/SE/t/df/p/R2 are identical, so only the reported N is wrong. Minor precision points: body text 't(642) = 4.5, p < 0.001' vs Table 5 't(642) = 4.451, p = 0.0000101'; Table 5 robustness 'p = 0.00002' (one significant figure). Also, the reproduction's own earlier '91% of the trials analysed by authors' statement is inconsistent with the reported N=12311 (which would be ~55%)."
+    },
+    "Run through Problematic Paper Screener": {
+      "status": "NOT CHECKED",
+      "comment": "NOT CHECKED BY ME. Not run (no tool access). Flag to the handling editor."
+    },
+    "Screen authors on Pubpeer": {
+      "status": "NOT CHECKED",
+      "comment": "NOT CHECKED BY ME. Not performed. No PubPeer comments on cited references (ChetaMeck: no PubPeer comments found)."
+    }
   }
 }

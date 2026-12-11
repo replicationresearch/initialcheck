@@ -36,19 +36,19 @@
   ],
   "rows": {
     "Ethical Approval": {
-      "status": "BEFORE",
+      "status": "REVISE",
       "comment": "Participants states \"This study was reviewed by the associated Institution Review Board (masked for anonymous review).\" Because R2 conducts open peer review, unmask the approving institution/IRB name, explicitly state whether the protocol was approved or exempted, confirm informed consent, and confirm IRB/consent authorization for public item-level data sharing (coarsening singleton gender == 1 [n = 1] and exact 2-decimal age in this single-site N = 141 cohort). [Before peer review]"
     },
     "Author Contributions (CRediT)": {
-      "status": "BEFORE",
+      "status": "REVISE",
       "comment": "No CRediT author contributions section appears in either the manuscript or the separate cover page. Add a CRediT roles statement inside the unmasked manuscript. [Before peer review]"
     },
     "Conflicts of Interest": {
-      "status": "BEFORE",
+      "status": "REVISE",
       "comment": "Cover+page+with+identifying+info.docx declares 'There are no conflicts of interest to report', but this is omitted from the masked manuscript. Merge the COI statement directly into the main manuscript when unmasking for open peer review. [Before peer review]"
     },
     "Funding Transparency": {
-      "status": "BEFORE",
+      "status": "REVISE",
       "comment": "Cover+page+with+identifying+info.docx reports funding from the Alabama Agricultural Experiment Station Hatch Project and Auburn University College of Human Sciences / HDFS start-up funds, which is absent from the masked manuscript. Merge the funding statement into the unmasked manuscript. [Before peer review]"
     },
     "AI Use Statement": {
@@ -64,11 +64,11 @@
       "comment": "Secondary analysis of Wave 2 data (Spring 2025) from an existing university cohort study; sampling (197/700 = 28.1% baseline), retention (141/195 = 72.3%), and incentives ($100 baseline / $50 follow-up) are described in Methods (attrition & unused Wave 1 data should be clarified under Analysis Plan / Manuscript Text Quality). [Not applicable]"
     },
     "Analysis Plan": {
-      "status": "BEFORE",
+      "status": "REVISE",
       "comment": "Analysis Plan states correlations were evaluated \"for females compared to males\" (never performed), mislabels multiple linear regression as \"multivariate linear regression\", omits missing-data rules (pairwise Table 1 n = 123-141 vs. listwise OLS n = 139, 138, 136, 134, 124), residual diagnostics, multiple-testing context across 5 outcomes, direct H2 slope/correlation contrasts, H1 sensitivity power, and why 2023 Wave 1 longitudinal data were not used. [Before peer review]"
     },
     "Materials Transparency": {
-      "status": "BEFORE",
+      "status": "REVISE",
       "comment": "Methods detail all 6 instruments, but transpose SMCSQ example items and alphas between familiar (actual alpha = .84) and online-only (actual alpha = .91) partners without naming excluded smcsq_9, omit MBI-SS 1-6 coding (theoretical 16-96) and 7 - x academic efficacy reversal, omit PSQI Component 1 (Sleep_6), list \"rPID_8-rPID_15\" instead of rPID_8, 9, 10, 11, 15, and need minor PSQI/PHQ-8/DERS naming fixes plus a repository codebook. [Before peer review]"
     },
     "Data Transparency": {
@@ -76,23 +76,23 @@
       "comment": "De-identified CSV (Open access data.csv, 141 x 211 numeric columns) uploaded to OJS; all printed Table 1-6 statistics reproduce in R 4.6.1 and Python 3.12 with 0 discrepancies (note singleton gender == 1 [n = 1] and 2-decimal age should be coarsened before public OSF/Zenodo release; see Ethical Approval & Data Repository Standards). [Met]"
     },
     "Analytic CodeTransparency": {
-      "status": "BEFORE",
+      "status": "REVISE",
       "comment": "SPSS syntax is in .docx rather than runnable .sps, double-counts PSQI Item 5a (\"Cannot get to sleep within 30 minutes\") inside Component 5 (changing 19/131 = 14.5% of C5 scores), applies in-place DERS RECODE to pre-reversed CSV items (4.00-point Awareness hazard), omits PSQI Component 2 derivation and CSV/Table 1 commands, has an empty 'RELIABILITY /VARIABLES=' error and period-less 'correlations var=acad_eff_sum', and duplicates the int_sx regression. [Before peer review]"
     },
     "Data Repository Standards": {
-      "status": "BEFORE",
+      "status": "REVISE",
       "comment": "Data and code are currently only uploaded to OJS; SocArXiv (10.31235/osf.io/mzb8v_v1) hosts only the preprint DOCX. Deposit privacy-vetted data, corrected plain-text .sps syntax, and a variable codebook (decoding gender, college, howlongcollege, and pre-reversed DERS/MBI items) in a persistent DOI-assigning repository (OSF or Zenodo). [Before peer review]"
     },
     "References": {
-      "status": "BEFORE",
+      "status": "REVISE",
       "comment": "In-text \"Terlizzi & Zablotsky, 2024\" is missing from References; single-authored Orben (2020) is cited as \"Orben et al., 2020\"; multi-authored Twenge et al. (2018a, 2018b) is cited as \"Twenge, 2018a; 2018b\"; Frison & Eggermont year (2015 online vs. 2016 print) and Pew (2025) teen vs. adult attributions need alignment. Zero retractions or PubPeer flags. [Before peer review]"
     },
     "Statistical Reporting Issues": {
-      "status": "BEFORE",
+      "status": "REVISE",
       "comment": "Before review: (1) fix PSQI Component 5 to 9 items 5b-5j (updating Table 1 M = 6.08, SD = 3.24; Table 5 online B = 0.928, beta = .228, p = .010; and \"PSQ ≥ 5\" 66.0% -> PSQI > 5 = 48.9%); (2) report 3-decimal p-values consistently (\"r = -0.16, p = .05\" -> p = .054) and correlation df = n - 2; (3) report OLS N, F(df1, df2), model p, and adj. R2, and renumber second \"Table 1.\" to Table 2.; (4) test H2 contrasts directly (online - passive ns on 3/4 upstream models) and add H1 Fisher-z/power (.742); (5) fix unprorated SUM() minima (DERS 5.33 on 6-30 scale; MBI 16.0 on 16-96 scale; 11.1% partial PSQI), observed-vs-theoretical ranges (int_sx 0-45), and diagnostic \"met the criteria for\" phrasing. [Before peer review]"
     },
     "Effect Size Reporting": {
-      "status": "BEFORE",
+      "status": "REVISE",
       "comment": "Tables report Pearson r and unstandardized B 95% CIs + beta, but prose correlations omit 95% CIs and df (n = 123-141) and Tables 2-6 omit 95% CIs for standardized beta, adjusted R2, and direct effect-size contrasts (Wald d_beta / Steiger's Z; H1 Fisher's z vs. Schwartz et al.). Report 95% CIs for at least all central correlations and standardized effects alongside df = n - 2 and 3-decimal p-values. [Before peer review]"
     },
     "URL Integrity": {
@@ -104,11 +104,11 @@
       "comment": "ChetaMeck verified all cited references against the RetractionWatch database: 0 retracted works found. [Met]"
     },
     "OSF / Repository Links": {
-      "status": "BEFORE",
+      "status": "REVISE",
       "comment": "Preprint DOI 10.31235/osf.io/mzb8v_v1 resolves (HTTP 200), but no persistent public repository link for data, runnable syntax, and codebook appears in the manuscript. Add the OSF/Zenodo repository DOI and preprint DOI to Disclosures. [Before peer review]"
     },
     "Supplementary Materials": {
-      "status": "BEFORE",
+      "status": "REVISE",
       "comment": "Supplemental data CSV and SPSS syntax DOCX are present in OJS, but syntax must be converted to clean runnable .sps (fixing PSQI Component 5 item 5a double-counting, inserting PSQI Component 2, guarding pre-reversed DERS items, and fixing 2 syntax errors) accompanied by a variable codebook. [Before peer review]"
     },
     "Open Access Availability (Preprint)": {
@@ -116,7 +116,7 @@
       "comment": "Preprint is publicly available under CC BY 4.0 at https://doi.org/10.31235/osf.io/mzb8v_v1 (published 2026-12-09; verified HTTP 200). [Met]"
     },
     "Peer Review Transparency": {
-      "status": "BEFORE",
+      "status": "REVISE",
       "comment": "Replication Research conducts open peer review, yet the manuscript uses an anonymous masked cover page and two \"(masked for anonymous review)\" placeholders in Participants. Authors must unmask the manuscript before review, complete the 21-word transparency statement (sample-size determination, exclusions, manipulations, all measures), and confirm JARS-Quant in Disclosures. [Before peer review]"
     },
     "Plagiarism Check": {
@@ -124,19 +124,19 @@
       "comment": "Open-corpus similarity check (120/158 phrases searched in Europe PMC & OpenAlex): 1.5% overlap across 10 sources (green; max single source 1.0%, 39 words), restricted to standardized rating-scale anchors and DERS item stems. [Met]"
     },
     "Social Impact & Responsibility": {
-      "status": "BEFORE",
+      "status": "REVISE",
       "comment": "The current section (\"Findings of the present study illustrate the importance of replicating novel measures\") reads like a generic conclusion/future-research wrap-up and does not answer R2's Social Impact & Responsibility questions. Substantively revise it to address: (1) concrete policy implications — such as blanket youth social-media restrictions/bans (e.g., as enacted in Australia) and why null H1 and modest cross-sectional H2 correlations caution against undifferentiated harm claims or causal bans; and (2) equity, representation, and generalizability implications of relying on a predominantly BIPOC (81.6%) emerging-adult sample. [Before peer review]"
     },
     "Manuscript Text Quality": {
-      "status": "BEFORE",
+      "status": "REVISE",
       "comment": "Drop cross-sectional causal/mediational framing (\"predicted\", \"through\") and \"This replicated Schwartz et al.'s (2024) results\" on unmeasured upstream outcomes; clarify race multi-select (109.2% vs. \"the majority of the sample identified as Black/African American (27.7%)\"), age SD = 0.41, attrition, and online-SMU floor (32.4% == 1.00); accurately summarize Godard & Holtzman (2024); refine Title/Abstract; and fix minor typos (\"less that 65%\", \"original measured\", \"These associates\", \"hypothetical outcomes\", DERS quote/parenthesis). [Before peer review]"
     },
     "Run through Problematic Paper Screener": {
-      "status": "NOTCHK",
+      "status": "NOT CHECKED",
       "comment": "Not run automatically; remains an Editorial Board manual check if desired. [Not checked]"
     },
     "Screen authors on Pubpeer": {
-      "status": "NOTCHK",
+      "status": "NOT CHECKED",
       "comment": "ChetaMeck screened cited references on PubPeer (0 flagged); manual PubPeer screening of submitting authors was not performed by the Editorial Board. [Not checked]"
     }
   }

@@ -75,7 +75,7 @@ Authors must report **3-decimal *p*-values** consistently (*p* < .001 below .001
 - `passive_sm × active_sm_online`: *r*(137) = −.030, 95% CI [−.195, .137], *p* = .729 (*n* = 139)
 - `Anx_sum × PHQ_sum`: *r*(139) = .732, 95% CI [.645, .801], *p* < .001 (*n* = 141)
 
-### Set C — Social Impact & Responsibility (`BEFORE` in `findings.json`)
+### Set C — Social Impact & Responsibility (`REVISE` in `findings.json`)
 The manuscript's current *Social Impact & Responsibility* section (`[P85–P86]`: *"Findings of the present study illustrate the importance of replicating novel measures..."*) reads as a generic future-research conclusion rather than addressing *Replication Research*'s Social Impact & Responsibility prompts. Before peer review, authors must substantively revise this section to address:
 1. **Concrete youth social-media policy debates:** Implications for blanket age-based social-media restrictions or bans (such as Australia's youth social-media ban), emphasizing why null direct associations with internalizing symptoms (H1) and modest, communication-partner-specific cross-sectional associations (H2) do not support undifferentiated harm claims or sweeping causal bans.
 2. **Sample representation, equity & generalizability:** The scientific and social implications of studying a **predominantly BIPOC (`81.6%`)** emerging-adult cohort (historically underrepresented in digital-media psychology), alongside structural/contextual limits on generalizing from a single Southeastern U.S. university without direct measures of online racial discrimination or sociocultural stressors.

@@ -11,18 +11,32 @@ findings.json format:
   "summary": ["line1", "line2", ...],        // optional, inserted before section 5
   "rows": {
     "<Task name as it appears in the form>": {
-      "status": "MET" | "BEFORE" | "AFTER" | "NOTCHK",
+      "status": "MET" | "REVISE" | "LATER" | "NOT CHECKED" | "N/A",
       "comment": "Free text that goes in the Comments column"
     },
     ...
   }
 }
-Status maps to: MET=✅  BEFORE=⚠️ (address before review)  AFTER=⏳ (after review)  NOTCHK=➖
+Status maps to:
+  MET         = ✅ (criterion satisfied)
+  REVISE      = ⚠️ (revise before peer review / desk stage; legacy alias: BEFORE)
+  LATER       = ⏳ (revise during peer review; legacy alias: AFTER)
+  NOT CHECKED = ➖ (not checked at desk stage; legacy alias: NOTCHK)
+  N/A         = ➖ (not applicable)
 """
 import sys, json
 from docx import Document
 
-STATUS_SYMBOL = {"MET": "✅", "BEFORE": "⚠️", "AFTER": "⏳", "NOTCHK": "➖"}
+STATUS_SYMBOL = {
+    "MET": "✅",
+    "REVISE": "⚠️",
+    "BEFORE": "⚠️",
+    "LATER": "⏳",
+    "AFTER": "⏳",
+    "NOT CHECKED": "➖",
+    "NOTCHK": "➖",
+    "N/A": "➖",
+}
 
 
 def main():

@@ -1,143 +1,143 @@
 {
- "summary": [
-  "This submission is a close replication of Bruckmüller & Braun (2020) (comparative framing of gender inequality), run on the German WiSoPanel (final N = 505 after excluding 745 of 1250 cases). It is within scope. The authors report a failure to replicate the original focus effects on explanations and own intervention suggestions, plus an effect on 'support for interventions' that they present as new.",
-  "Preregistration: a public OSF registration exists (osf.io/ajrnm, 2023-02-12, before the stated data collection in March 2023), but the manuscript cites the wrong, private link (osf.io/3xab8) and the registration is very thin (three hypotheses, N>=100, three exclusion rules, 'same analysis as the original'). There is no 'Deviations from the preregistration' section although six of eight exclusion categories (311 of 745 cases), the parametric ANOVA, an exploratory factor analysis and new sum-score DVs are not registered.",
-  "The only significant focus effects (F = 8.31, p = .004; F = 6.19, p = .013) come from exploratory sum-score DVs; the registered relative-support DV is null (p = .453). The Abstract's 'we found effects on support for interventions' therefore needs to be framed as exploratory.",
-  "Reproducibility: NOT ASSESSABLE. No data and no code are shared (no link, no statement). An internal-consistency audit of 276 values in the appendix tables found 249 matching and 7 discrepant (see the ReproAI check).",
-  "",
-  "Points to raise before review:",
-  "1. Share data, codebook and analysis code and add the data/materials sections of the template.",
-  "2. Correct the preregistration link (ajrnm vs private 3xab8), state the data-collection window, and add a 'Deviations from the preregistration' section (parametric vs robust ANOVA, post-hoc exclusions incl. the undefined 'fraud' criterion, EFA, new DVs, one-tailed claim, omission of the metaphor condition).",
-  "3. Reframe abstract/discussion: the support-for-interventions effects are exploratory; remove or document undocumented claims (reanalysis of the original studies, 'one-fifth mentioned quotas', reactance reading of open responses).",
-  "4. Fix statistical/reporting inconsistencies (item difficulty index formula, 'no trend in predicted direction', statement counts, hypothesis numbering, table cross-references, software statement).",
-  "5. Add an AI-use statement and a Social Impact & Responsibility section; correct references (see References_Verification_claude.md) and the author-name typo.",
-  "",
-  "Checks NOT performed: Editorial Board's plagiarism screening (Grammarly), Problematic Paper Screener, PubPeer author screening, ReproCrowd bundle, any reproduction from raw data (none available), original-study numbers (original paper not accessible), coded statements/inter-rater kappa, the authors' 'fraud' classification.",
-  "",
-  "Desk-stage signal: WITHIN_SCOPE_BUT_SEND_BACK_FOR_DATA_AND_CODE."
- ],
- "outcomes": [
-  {
-   "title": "Results",
-   "items": [
-    "Replication of Bruckmüller & Braun (2020), German WiSoPanel, N = 505 (from 1250). Original focus effects on explanations/own interventions NOT replicated; exploratory sum-score DVs show a focus effect on support for interventions (F = 8.31, p = .004; F = 6.19, p = .013), while the registered relative-support DV is null (p = .453).",
-    "NO DATA OR CODE SHARED: reproducibility not assessable (P0). Internal audit of 276 appendix values: 249 match, 7 discrepant.",
-    "Preregistration: public registration osf.io/ajrnm (2023-02-12); the manuscript cites the private osf.io/3xab8.",
-    "References: 42 checked against Crossref/other sources; none fabricated; 3 need substantive correction, 9 minor.",
-    "Checks: metacheck server v0.4.2.2, ChetaMeck v0.6.3, plagiarism 0.9% overlap (green)."
-   ]
-  },
-  {
-   "title": "Prereg vs reported comparison (key findings)",
-   "items": [
-    "Registration is thin: 3 hypotheses, N>=100 (no power rationale), 3 exclusion rules, 'same analysis as the original'. No materials/files.",
-    "Unregistered/undisclosed: parametric Type III ANOVA instead of robust trimmed-mean ANOVA; 6 of 8 exclusion categories (311 of 745 cases) incl. 'fraud' (210), never defined; EFA and sum-score DVs; one-tailed claim in Table 1.",
-    "No 'Deviations from the preregistration' section.",
-    "Wrong link in the text (private 3xab8); 'materials are in the preregistration' is untrue.",
-    "Undocumented analyses in the Discussion (reanalysis of the original studies, quota share, reactance reading)."
-   ]
+  "summary": [
+    "This submission is a close replication of Bruckmüller & Braun (2020) (comparative framing of gender inequality), run on the German WiSoPanel (final N = 505 after excluding 745 of 1250 cases). It is within scope. The authors report a failure to replicate the original focus effects on explanations and own intervention suggestions, plus an effect on 'support for interventions' that they present as new.",
+    "Preregistration: a public OSF registration exists (osf.io/ajrnm, 2023-02-12, before the stated data collection in March 2023), but the manuscript cites the wrong, private link (osf.io/3xab8) and the registration is very thin (three hypotheses, N>=100, three exclusion rules, 'same analysis as the original'). There is no 'Deviations from the preregistration' section although six of eight exclusion categories (311 of 745 cases), the parametric ANOVA, an exploratory factor analysis and new sum-score DVs are not registered.",
+    "The only significant focus effects (F = 8.31, p = .004; F = 6.19, p = .013) come from exploratory sum-score DVs; the registered relative-support DV is null (p = .453). The Abstract's 'we found effects on support for interventions' therefore needs to be framed as exploratory.",
+    "Reproducibility: NOT ASSESSABLE. No data and no code are shared (no link, no statement). An internal-consistency audit of 276 values in the appendix tables found 249 matching and 7 discrepant (see the ReproAI check).",
+    "",
+    "Points to raise before review:",
+    "1. Share data, codebook and analysis code and add the data/materials sections of the template.",
+    "2. Correct the preregistration link (ajrnm vs private 3xab8), state the data-collection window, and add a 'Deviations from the preregistration' section (parametric vs robust ANOVA, post-hoc exclusions incl. the undefined 'fraud' criterion, EFA, new DVs, one-tailed claim, omission of the metaphor condition).",
+    "3. Reframe abstract/discussion: the support-for-interventions effects are exploratory; remove or document undocumented claims (reanalysis of the original studies, 'one-fifth mentioned quotas', reactance reading of open responses).",
+    "4. Fix statistical/reporting inconsistencies (item difficulty index formula, 'no trend in predicted direction', statement counts, hypothesis numbering, table cross-references, software statement).",
+    "5. Add an AI-use statement and a Social Impact & Responsibility section; correct references (see References_Verification_claude.md) and the author-name typo.",
+    "",
+    "Checks NOT performed: Editorial Board's plagiarism screening (Grammarly), Problematic Paper Screener, PubPeer author screening, ReproCrowd bundle, any reproduction from raw data (none available), original-study numbers (original paper not accessible), coded statements/inter-rater kappa, the authors' 'fraud' classification.",
+    "",
+    "Desk-stage signal: WITHIN_SCOPE_BUT_SEND_BACK_FOR_DATA_AND_CODE."
+  ],
+  "outcomes": [
+    {
+      "title": "Results",
+      "items": [
+        "Replication of Bruckmüller & Braun (2020), German WiSoPanel, N = 505 (from 1250). Original focus effects on explanations/own interventions NOT replicated; exploratory sum-score DVs show a focus effect on support for interventions (F = 8.31, p = .004; F = 6.19, p = .013), while the registered relative-support DV is null (p = .453).",
+        "NO DATA OR CODE SHARED: reproducibility not assessable (P0). Internal audit of 276 appendix values: 249 match, 7 discrepant.",
+        "Preregistration: public registration osf.io/ajrnm (2023-02-12); the manuscript cites the private osf.io/3xab8.",
+        "References: 42 checked against Crossref/other sources; none fabricated; 3 need substantive correction, 9 minor.",
+        "Checks: metacheck server v0.4.2.2, ChetaMeck v0.6.3, plagiarism 0.9% overlap (green)."
+      ]
+    },
+    {
+      "title": "Prereg vs reported comparison (key findings)",
+      "items": [
+        "Registration is thin: 3 hypotheses, N>=100 (no power rationale), 3 exclusion rules, 'same analysis as the original'. No materials/files.",
+        "Unregistered/undisclosed: parametric Type III ANOVA instead of robust trimmed-mean ANOVA; 6 of 8 exclusion categories (311 of 745 cases) incl. 'fraud' (210), never defined; EFA and sum-score DVs; one-tailed claim in Table 1.",
+        "No 'Deviations from the preregistration' section.",
+        "Wrong link in the text (private 3xab8); 'materials are in the preregistration' is untrue.",
+        "Undocumented analyses in the Discussion (reanalysis of the original studies, quota share, reactance reading)."
+      ]
+    }
+  ],
+  "rows": {
+    "Ethical Approval": {
+      "status": "MET",
+      "comment": "Met. University of Bamberg Ethics Committee approved the study on 4 Feb 2023, dossier 2023-01/03; the ethics letter in the submission folder matches. Minor: the PDF's metadata date is 3 Feb 2023 and 4 Feb 2023 was a Saturday; worth a glance by the handling editor."
+    },
+    "Author Contributions (CRediT)": {
+      "status": "MET",
+      "comment": "Met. Contributions listed for all 5 authors (free text, partly non-CRediT wording such as 'Data curation (data proofing)'). Name typo: 'Anna-Maria Müler' vs 'Müller'. No ORCIDs."
+    },
+    "Conflicts of Interest": {
+      "status": "MET",
+      "comment": "Met. 'No conflict of interest'."
+    },
+    "Funding Transparency": {
+      "status": "MET",
+      "comment": "Met. 'No funding'."
+    },
+    "AI Use Statement": {
+      "status": "REVISE",
+      "comment": "NOT FOUND. No AI/LLM-use statement. Add one (also if none was used)."
+    },
+    "Study Registration": {
+      "status": "MET",
+      "comment": "Met with a link error. Public OSF registration osf.io/ajrnm (Replication Recipe form), registered 2023-02-12, i.e. after ethics approval and before the stated data collection (March 2023; authors' statement only). BUT the Method section and Table 1 cite osf.io/3xab8 as 'the preregistration'; that is the PRIVATE source project (API 401/404). Only ajrnm is public. Fix the links and state the data-collection window."
+    },
+    "Study Protocol": {
+      "status": "MET",
+      "comment": "Met in the manuscript (procedure, materials description, pretest, attention checks, coding); Appendix B holds the items. However the registration contains no materials and no design details, contrary to the statement 'materials are available in the preregistration'."
+    },
+    "Analysis Plan": {
+      "status": "REVISE",
+      "comment": "The registered plan is one sentence ('same analysis as the original study', which used robust ANOVAs with 20% trimmed means). The manuscript used parametric ANOVAs, one-sample tests, an exploratory factor analysis and new sum-score DVs, says it paralleled the analytical approach, and has no 'Deviations from the preregistration' section. Needs a deviations section."
+    },
+    "Materials Transparency": {
+      "status": "REVISE",
+      "comment": "Partly. Items are in Appendix B, but the registration has no files/materials and no link to the original-study materials is given. State where stimuli, coding instructions and the English pretest are publicly available."
+    },
+    "Data Transparency": {
+      "status": "REVISE",
+      "comment": "NOT MET. No data (raw or processed) shared: no link, no data-availability statement, template items 3.4-3.7 absent. The OSF registration has no files; Zenodo/GitHub/OSF searches found nothing. Required for R2."
+    },
+    "Analytic CodeTransparency": {
+      "status": "REVISE",
+      "comment": "NOT MET. No analysis code shared. The manuscript mentions 'RStudio 4.6.1' while the appendix tables look like SPSS output; software and versions are unclear."
+    },
+    "Data Repository Standards": {
+      "status": "REVISE",
+      "comment": "NOT MET. No repository with data, code or codebook."
+    },
+    "References": {
+      "status": "MET",
+      "comment": "Met with corrections. 42 references, none fabricated (36 DOIs resolve in Crossref; authors/years/volumes match except 3 entries). See References_Verification_claude.md: Dietze & Craig (3 is the issue, not an article number), Hegewisch (cite the IWPR fact sheet, not AccessLex), Vinnicombe & Tessaro (dead Cranfield URL), stripped hyphens, StaRT template reference missing from the list."
+    },
+    "Statistical Reporting Issues": {
+      "status": "REVISE",
+      "comment": "Internal recomputation of 276 values from the appendix tables: 249 match, 7 discrepant. 'Item difficulty index' is actually M/3 x 100 (gives -0.40 for Gender Quotas); text says 'no trend in the predicted direction' but Tables A.11/A.31 show +.065/+.061 in the predicted direction; codable-statement counts disagree (939 vs 938; Table A.6 valid Ns sum to 725; A.7 819 vs 821); the one-tailed claim in Table 1 is neither registered nor used for the F tests. Statcheck flags in ChetaMeck are mostly parsing artefacts."
+    },
+    "Effect Size Reporting": {
+      "status": "MET",
+      "comment": "Met. Cohen's d and partial eta-squared reported; original values compared in a table. No CIs for the effect sizes."
+    },
+    "URL Integrity": {
+      "status": "REVISE",
+      "comment": "Mostly OK: osf.io/ajrnm, osf.io/zvktc and the DOI links resolve; osf.io/3xab8 is private; the Cranfield FTSE report URL is dead (use the Cranfield dspace item); science.org returns 403 to bots (publisher blocking, not broken)."
+    },
+    "Retractions": {
+      "status": "MET",
+      "comment": "Met. No retracted references found."
+    },
+    "OSF / Repository Links": {
+      "status": "REVISE",
+      "comment": "Preregistration public (ajrnm); no data repository linked; 3xab8 is private."
+    },
+    "Supplementary Materials": {
+      "status": "REVISE",
+      "comment": "Appendices A/B in the manuscript only; no supplementary data/code."
+    },
+    "Open Access Availability (Preprint)": {
+      "status": "NOT CHECKED",
+      "comment": "No preprint link found. The manuscript is based on a master's thesis (Müller); a thesis link, if any, should be stated."
+    },
+    "Peer Review Transparency": {
+      "status": "NOT CHECKED",
+      "comment": "Not applicable at this stage."
+    },
+    "Plagiarism Check": {
+      "status": "MET",
+      "comment": "Met. plagcheck v0.2.0 (734 local library PDFs + open full texts via Europe PMC/OpenAlex; 120 of 519 phrases searched): 0.9% overlap across 18 sources, all not in the reference list (e.g. SPSS textbook boilerplate). No plagiarised passages. The master's thesis the paper is based on was NOT available for comparison. The Editorial Board's own screening is not covered."
+    },
+    "Social Impact & Responsibility": {
+      "status": "REVISE",
+      "comment": "Not found as a separate section (there are 'Practical Relevance' and implications in the Discussion). Add the required Social Impact & Responsibility statement."
+    },
+    "Run through Problematic Paper Screener": {
+      "status": "NOT CHECKED",
+      "comment": "NOT CHECKED BY ME. Not run (no tool access). Flag to the handling editor."
+    },
+    "Screen authors on Pubpeer": {
+      "status": "NOT CHECKED",
+      "comment": "NOT CHECKED BY ME. Not performed. (ChetaMeck found no PubPeer comments on cited references.)"
+    }
   }
- ],
- "rows": {
-  "Ethical Approval": {
-   "status": "MET",
-   "comment": "Met. University of Bamberg Ethics Committee approved the study on 4 Feb 2023, dossier 2023-01/03; the ethics letter in the submission folder matches. Minor: the PDF's metadata date is 3 Feb 2023 and 4 Feb 2023 was a Saturday; worth a glance by the handling editor."
-  },
-  "Author Contributions (CRediT)": {
-   "status": "MET",
-   "comment": "Met. Contributions listed for all 5 authors (free text, partly non-CRediT wording such as 'Data curation (data proofing)'). Name typo: 'Anna-Maria Müler' vs 'Müller'. No ORCIDs."
-  },
-  "Conflicts of Interest": {
-   "status": "MET",
-   "comment": "Met. 'No conflict of interest'."
-  },
-  "Funding Transparency": {
-   "status": "MET",
-   "comment": "Met. 'No funding'."
-  },
-  "AI Use Statement": {
-   "status": "BEFORE",
-   "comment": "NOT FOUND. No AI/LLM-use statement. Add one (also if none was used)."
-  },
-  "Study Registration": {
-   "status": "MET",
-   "comment": "Met with a link error. Public OSF registration osf.io/ajrnm (Replication Recipe form), registered 2023-02-12, i.e. after ethics approval and before the stated data collection (March 2023; authors' statement only). BUT the Method section and Table 1 cite osf.io/3xab8 as 'the preregistration'; that is the PRIVATE source project (API 401/404). Only ajrnm is public. Fix the links and state the data-collection window."
-  },
-  "Study Protocol": {
-   "status": "MET",
-   "comment": "Met in the manuscript (procedure, materials description, pretest, attention checks, coding); Appendix B holds the items. However the registration contains no materials and no design details, contrary to the statement 'materials are available in the preregistration'."
-  },
-  "Analysis Plan": {
-   "status": "BEFORE",
-   "comment": "The registered plan is one sentence ('same analysis as the original study', which used robust ANOVAs with 20% trimmed means). The manuscript used parametric ANOVAs, one-sample tests, an exploratory factor analysis and new sum-score DVs, says it paralleled the analytical approach, and has no 'Deviations from the preregistration' section. Needs a deviations section."
-  },
-  "Materials Transparency": {
-   "status": "BEFORE",
-   "comment": "Partly. Items are in Appendix B, but the registration has no files/materials and no link to the original-study materials is given. State where stimuli, coding instructions and the English pretest are publicly available."
-  },
-  "Data Transparency": {
-   "status": "BEFORE",
-   "comment": "NOT MET. No data (raw or processed) shared: no link, no data-availability statement, template items 3.4-3.7 absent. The OSF registration has no files; Zenodo/GitHub/OSF searches found nothing. Required for R2."
-  },
-  "Analytic CodeTransparency": {
-   "status": "BEFORE",
-   "comment": "NOT MET. No analysis code shared. The manuscript mentions 'RStudio 4.6.1' while the appendix tables look like SPSS output; software and versions are unclear."
-  },
-  "Data Repository Standards": {
-   "status": "BEFORE",
-   "comment": "NOT MET. No repository with data, code or codebook."
-  },
-  "References": {
-   "status": "MET",
-   "comment": "Met with corrections. 42 references, none fabricated (36 DOIs resolve in Crossref; authors/years/volumes match except 3 entries). See References_Verification_claude.md: Dietze & Craig (3 is the issue, not an article number), Hegewisch (cite the IWPR fact sheet, not AccessLex), Vinnicombe & Tessaro (dead Cranfield URL), stripped hyphens, StaRT template reference missing from the list."
-  },
-  "Statistical Reporting Issues": {
-   "status": "BEFORE",
-   "comment": "Internal recomputation of 276 values from the appendix tables: 249 match, 7 discrepant. 'Item difficulty index' is actually M/3 x 100 (gives -0.40 for Gender Quotas); text says 'no trend in the predicted direction' but Tables A.11/A.31 show +.065/+.061 in the predicted direction; codable-statement counts disagree (939 vs 938; Table A.6 valid Ns sum to 725; A.7 819 vs 821); the one-tailed claim in Table 1 is neither registered nor used for the F tests. Statcheck flags in ChetaMeck are mostly parsing artefacts."
-  },
-  "Effect Size Reporting": {
-   "status": "MET",
-   "comment": "Met. Cohen's d and partial eta-squared reported; original values compared in a table. No CIs for the effect sizes."
-  },
-  "URL Integrity": {
-   "status": "BEFORE",
-   "comment": "Mostly OK: osf.io/ajrnm, osf.io/zvktc and the DOI links resolve; osf.io/3xab8 is private; the Cranfield FTSE report URL is dead (use the Cranfield dspace item); science.org returns 403 to bots (publisher blocking, not broken)."
-  },
-  "Retractions": {
-   "status": "MET",
-   "comment": "Met. No retracted references found."
-  },
-  "OSF / Repository Links": {
-   "status": "BEFORE",
-   "comment": "Preregistration public (ajrnm); no data repository linked; 3xab8 is private."
-  },
-  "Supplementary Materials": {
-   "status": "BEFORE",
-   "comment": "Appendices A/B in the manuscript only; no supplementary data/code."
-  },
-  "Open Access Availability (Preprint)": {
-   "status": "NOTCHK",
-   "comment": "No preprint link found. The manuscript is based on a master's thesis (Müller); a thesis link, if any, should be stated."
-  },
-  "Peer Review Transparency": {
-   "status": "NOTCHK",
-   "comment": "Not applicable at this stage."
-  },
-  "Plagiarism Check": {
-   "status": "MET",
-   "comment": "Met. plagcheck v0.2.0 (734 local library PDFs + open full texts via Europe PMC/OpenAlex; 120 of 519 phrases searched): 0.9% overlap across 18 sources, all not in the reference list (e.g. SPSS textbook boilerplate). No plagiarised passages. The master's thesis the paper is based on was NOT available for comparison. The Editorial Board's own screening is not covered."
-  },
-  "Social Impact & Responsibility": {
-   "status": "BEFORE",
-   "comment": "Not found as a separate section (there are 'Practical Relevance' and implications in the Discussion). Add the required Social Impact & Responsibility statement."
-  },
-  "Run through Problematic Paper Screener": {
-   "status": "NOTCHK",
-   "comment": "NOT CHECKED BY ME. Not run (no tool access). Flag to the handling editor."
-  },
-  "Screen authors on Pubpeer": {
-   "status": "NOTCHK",
-   "comment": "NOT CHECKED BY ME. Not performed. (ChetaMeck found no PubPeer comments on cited references.)"
-  }
- }
 }

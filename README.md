@@ -6,25 +6,24 @@ A repeatable, auditable **initial editorial screen** for submissions to
 Each submission is screened across five automated/agentic layers plus a structured
 25-item TOP 2025 / R2 editorial checklist:
 
-1. **MetaCheck** (R package / hosted ScienceVerse server) — statistical reporting
-   (`statcheck`, exact *p*-values, non-significant *p* framing, marginal-significance
-   phrasing, power, ethics detection).
-2. **ChetaMeck** (Python reimplementation via GROBID TEI-XML) — reference
-   consistency and CrossRef accuracy, RetractionWatch screening, PubPeer reference
-   lookup, miscitations, open-practices detection, and URL inventory.
-3. **PlagCheck** (licence-free open-corpus similarity check) — searches distinctive
-   9-word phrases across Europe PMC and OpenAlex full texts (plus optional local
-   PDF folders) and scores 6-word shingle overlap.
-4. **RegCheck.app** ([Jamie Cummins et al.](https://github.com/JamieCummins/regcheck)) —
-   automatically detects preregistration links/IDs (OSF registrations, attached
-   protocol files, AsPredicted PDFs, clinical trial IDs) and submits the manuscript
-   to `https://regcheck.app/api/v1/compare` for a dimension-by-dimension
-   preregistration-vs.-manuscript comparison (`regcheck_report.html` +
-   `regcheck_result.json`).
-5. **ReproAI** (`REPRO_STANDARDS.md`) — live execution and/or dual-language
-   reimplementation of the authors' data and analytic code, explicitly auditing
-   four structural failure modes (raw-to-clean label swaps, semantically wrong
-   model specifications, stale artifacts, and method notes on every discrepancy).
+| Logo | Engine | Scope |
+| :---: | :--- | :--- |
+| <img src="assets/checks/metacheck.png" alt="MetaCheck" height="36"> | **MetaCheck** | R package / hosted ScienceVerse server: statistical reporting (`statcheck`, exact *p*-values, non-significant *p* framing, marginal-significance phrasing, power, ethics detection). |
+| <img src="assets/checks/chetameck.png" alt="ChetaMeck" height="36"> | **ChetaMeck** | Python reimplementation via GROBID TEI-XML: reference consistency and CrossRef accuracy, RetractionWatch screening, PubPeer reference lookup, miscitations, open-practices detection, and URL inventory. |
+| <img src="assets/checks/plagcheck.png" alt="PlagCheck" height="36"> | **PlagCheck** | Licence-free open-corpus similarity check across Europe PMC and OpenAlex full texts (plus optional local PDF folders) with 9-word phrase search and 6-word shingle overlap. |
+| <img src="assets/checks/regcheck.png" alt="RegCheck.app" height="36"> | **RegCheck.app** | [Jamie Cummins et al.](https://github.com/JamieCummins/regcheck): detects preregistrations (OSF registrations, attached protocol files, AsPredicted PDFs, clinical trial IDs) and runs dimension-by-dimension preregistration-vs.-manuscript comparison via `https://regcheck.app/api/v1/compare`. |
+| — | **ReproAI** | `REPRO_STANDARDS.md`: live execution and/or dual-language (R + Python) reimplementation of data and analytic code, auditing four structural failure modes (raw-to-clean label swaps, model specifications, stale artifacts, and method notes). |
+| <img src="assets/checks/reprocrowd.png" alt="ReproCrowd" height="36"> | **ReproCrowd** *(upcoming)* | Will soon supersede ReproAI for crowd / multi-agent computational reproduction checks (not yet active in the automated pipeline). |
+
+### Checklist Item Status Labels (`findings.json`)
+
+| Label | Form Symbol | Meaning |
+| :--- | :---: | :--- |
+| `MET` | ✅ | Criterion is already satisfied at initial check. |
+| `REVISE` | ⚠️ | Revise **before peer review** (pre-review / desk-stage author revision; Option A). |
+| `LATER` | ⏳ | Revise **during peer review** (flagged for Associate Editor & reviewers; Option B). |
+| `NOT CHECKED` | ➖ | Optional manual Editorial Board check not run by the automated pipeline. |
+| `N/A` | ➖ | Not applicable to the submission's article type or study design. |
 
 The pipeline outputs a populated Word assessment form
 (`Initial Checks _ R2 (FILLED).docx`), a structured `Editorial_Assessment.md`,

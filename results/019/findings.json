@@ -1,138 +1,138 @@
 {
   "doi": "10.31234/osf.io/wkcgf",
- "summary": [
-  "Second-pass assessment of the revised commentary/re-analysis (PsyArXiv v7). Within scope; no P0/P1 findings; the revised re-analysis reproduces in a live R run (all 3 RoBMA models, all 64 Figure 2 values). Six of seven round-1 ReproAI findings are resolved.",
-  "Editor's requests: MET = recoding.csv uploaded, Figure 2 values corrected, ampersand error fixed, two-tailed CI for Zhao et al., OSF migration acknowledged, intro definitions. PARTLY = corrigendum reference entry (page split), Tanaka dataset (uncited), AI statement (versions ambiguous), Social Impact statement (no misreadings/vulnerable groups), Figure 2 references (duplicate list), full results of the imputed-SD analysis (no k/CI, unstandardized result missing, df typo), RoBMA justification (no sensitivity analysis). NOT MET = sentence-case titles, Zhao et al. still only in the Conclusion.",
-  "ReproAI: P2 valid-only RoBMA (BF01 = 7.13) not in the shipped script; P3 sign (+0.009), df t(18.0), footnote 2 (Exp1/Exp2 imputed), Tanaka data uncited, random effects nested in 34 sub-article labels (robust).",
-  "New: 'Data integrity issues' wording; claim calibration (BF01 = 4.9, TC validity); dz limitation; typos (funding sentence, 'van Wel', '280.ms', 'TB effect').",
-  "",
-  "Points to raise before review: see Email_to_authors.txt (Option A).",
-  "",
-  "NOT checked: Board plagiarism screening (Grammarly), Problematic Paper Screener, PubPeer author screening, ReproCrowd bundle, Mariano et al.'s extraction and DeltaTC_SD for 63 of 64 effects, corrigendum/original scripts, Quarto re-render, figure pixels, Zhao et al. numbers, RoBMA prior appropriateness, whether each citation supports its claim, layout-level typesetting.",
-  "",
-  "Desk-stage signal: WITHIN_SCOPE_MINOR_REVISION_BEFORE_REVIEW."
- ],
- "outcomes": [
-  {
-   "title": "Results",
-   "items": [
-    "Revision (v7) of a commentary/re-analysis of Mariano et al. (2025): standardized delta-TC gz = -.07 (p = .010) but RoBMA-PSMA BF01 = 4.93 (gz = -.002); valid-only subset (k = 30) BF01 = 7.13.",
-    "ReproAI (live R, RoBMA 4.0.0, JAGS 4.3.2): everything reproduces; 6 findings (P2 1, P3 5); 6 of 7 round-1 findings resolved.",
-    "Editor's list: 6 met, 7 partly, 2 not met (see Editorial_Assessment.md section 1).",
-    "Checks: metacheck server v0.4.3.23, ChetaMeck, plagiarism 0.7% (green), 35/37 DOIs resolved."
-   ]
-  },
-  {
-   "title": "Open points from the editor's first message",
-   "items": [
-    "AI statement: 'GPT-5 and 6 (via OpenAI Codex)': exact models/versions and text use needed.",
-    "Social Impact statement: add likely misreadings and vulnerable/clinical populations.",
-    "References: sentence case still missing (Buehner, Carter, Takahata, Yoshie, Viechtbauer); Pustejovsky entry; duplicate included-studies list.",
-    "Imputed-SD analysis: report as table (k, CI, tau, unstandardized result); df should be 18.0.",
-    "RoBMA: add sensitivity analysis or limitation; Zhao et al. should appear earlier."
-   ]
+  "summary": [
+    "Second-pass assessment of the revised commentary/re-analysis (PsyArXiv v7). Within scope; no P0/P1 findings; the revised re-analysis reproduces in a live R run (all 3 RoBMA models, all 64 Figure 2 values). Six of seven round-1 ReproAI findings are resolved.",
+    "Editor's requests: MET = recoding.csv uploaded, Figure 2 values corrected, ampersand error fixed, two-tailed CI for Zhao et al., OSF migration acknowledged, intro definitions. PARTLY = corrigendum reference entry (page split), Tanaka dataset (uncited), AI statement (versions ambiguous), Social Impact statement (no misreadings/vulnerable groups), Figure 2 references (duplicate list), full results of the imputed-SD analysis (no k/CI, unstandardized result missing, df typo), RoBMA justification (no sensitivity analysis). NOT MET = sentence-case titles, Zhao et al. still only in the Conclusion.",
+    "ReproAI: P2 valid-only RoBMA (BF01 = 7.13) not in the shipped script; P3 sign (+0.009), df t(18.0), footnote 2 (Exp1/Exp2 imputed), Tanaka data uncited, random effects nested in 34 sub-article labels (robust).",
+    "New: 'Data integrity issues' wording; claim calibration (BF01 = 4.9, TC validity); dz limitation; typos (funding sentence, 'van Wel', '280.ms', 'TB effect').",
+    "",
+    "Points to raise before review: see Email_to_authors.txt (Option A).",
+    "",
+    "NOT checked: Board plagiarism screening (Grammarly), Problematic Paper Screener, PubPeer author screening, ReproCrowd bundle, Mariano et al.'s extraction and DeltaTC_SD for 63 of 64 effects, corrigendum/original scripts, Quarto re-render, figure pixels, Zhao et al. numbers, RoBMA prior appropriateness, whether each citation supports its claim, layout-level typesetting.",
+    "",
+    "Desk-stage signal: WITHIN_SCOPE_MINOR_REVISION_BEFORE_REVIEW."
+  ],
+  "outcomes": [
+    {
+      "title": "Results",
+      "items": [
+        "Revision (v7) of a commentary/re-analysis of Mariano et al. (2025): standardized delta-TC gz = -.07 (p = .010) but RoBMA-PSMA BF01 = 4.93 (gz = -.002); valid-only subset (k = 30) BF01 = 7.13.",
+        "ReproAI (live R, RoBMA 4.0.0, JAGS 4.3.2): everything reproduces; 6 findings (P2 1, P3 5); 6 of 7 round-1 findings resolved.",
+        "Editor's list: 6 met, 7 partly, 2 not met (see Editorial_Assessment.md section 1).",
+        "Checks: metacheck server v0.4.3.23, ChetaMeck, plagiarism 0.7% (green), 35/37 DOIs resolved."
+      ]
+    },
+    {
+      "title": "Open points from the editor's first message",
+      "items": [
+        "AI statement: 'GPT-5 and 6 (via OpenAI Codex)': exact models/versions and text use needed.",
+        "Social Impact statement: add likely misreadings and vulnerable/clinical populations.",
+        "References: sentence case still missing (Buehner, Carter, Takahata, Yoshie, Viechtbauer); Pustejovsky entry; duplicate included-studies list.",
+        "Imputed-SD analysis: report as table (k, CI, tau, unstandardized result); df should be 18.0.",
+        "RoBMA: add sensitivity analysis or limitation; Zhao et al. should appear earlier."
+      ]
+    }
+  ],
+  "rows": {
+    "Ethical Approval": {
+      "status": "MET",
+      "comment": "N/A. Re-analysis of published meta-analytic data; no new human-subjects data."
+    },
+    "Author Contributions (CRediT)": {
+      "status": "MET",
+      "comment": "Met. CRediT for all four authors. Name inconsistency: 'Robrecht van Wel' in the CRediT line vs 'van der Wel'. No ORCIDs."
+    },
+    "Conflicts of Interest": {
+      "status": "MET",
+      "comment": "Met. 'The authors declare no conflicts of interest.' (ChetaMeck 'no COI statement' is a false positive.)"
+    },
+    "Funding Transparency": {
+      "status": "MET",
+      "comment": "Met, with a typo: 'John Michael's work was funded by research was funded by the Department...' (p. 1)."
+    },
+    "AI Use Statement": {
+      "status": "REVISE",
+      "comment": "PARTLY (requested by the editor, added in v7 under 'Re-analysis'). 'We used GPT-5 and 6 (via OpenAI Codex) to partially generate plot code and to debug analysis code.' Model/version strings are ambiguous ('GPT-5 and 6'), no exact identifiers or dates, unclear whether AI was used for writing/editing; no own heading. Please give exact model names and versions and state use for text (or none)."
+    },
+    "Study Registration": {
+      "status": "MET",
+      "comment": "N/A. Commentary and re-analysis; nothing preregistered."
+    },
+    "Study Protocol": {
+      "status": "MET",
+      "comment": "N/A. Methods of the re-analysis are described (three-level model, gz, RoBMA-PSMA); see Analysis Plan."
+    },
+    "Analysis Plan": {
+      "status": "REVISE",
+      "comment": "Not preregistered (N/A). Methods are described, but: the 'valid-only' RoBMA reported on p. 8 is not in the shipped script (ReproAI ADV-001); the full imputed-SD exclusion results are only partly reported (no k, CI, tau, nor the unstandardized -13.2 ms, p = .010); only RoBMA-PSMA is used for bias correction, no sensitivity analysis (editor's point 8 only partly addressed)."
+    },
+    "Materials Transparency": {
+      "status": "MET",
+      "comment": "Met. Analysis materials (qmd, R, renv.lock, README, recoding.csv) are on OSF ubc3e. Tanaka & Kawabata data (Exp1_analysed_data.xlsx) not redistributed for licence reasons; linked in README (HTTP 200) but not cited in the manuscript."
+    },
+    "Data Transparency": {
+      "status": "MET",
+      "comment": "Met. Data = Mariano et al.'s public corrected TC_Delta.xlsx (osf.io/t87md; byte-identical to the file we used). Please cite the Tanaka & Kawabata dataset in the text."
+    },
+    "Analytic CodeTransparency": {
+      "status": "REVISE",
+      "comment": "Mostly met: recoding.csv now present (editor's point 6 resolved), Figure 2 values now match. But analyses.qmd (dated 2026-09-16) lacks the valid-only RoBMA chunk behind BF01 = 7.13; analyses.html lacks it too. Add and re-render."
+    },
+    "Data Repository Standards": {
+      "status": "MET",
+      "comment": "OSF project ubc3e public, last modified 2026-10-16 (before v7, 2026-10-25). Authors will migrate to Zenodo if OSF goes read-only; suggest depositing on Zenodo now."
+    },
+    "References": {
+      "status": "REVISE",
+      "comment": "PARTLY. Fixed: '&amp;' in Mariano 2025. Still open: (a) sentence case not applied to Buehner & Humphreys 2009, Carter 2019, Takahata 2012, Yoshie & Haggard 2013, Viechtbauer 2007/2010; 'robust bayesian' (Bartos 2022); (b) Pustejovsky 2016 reads '(p. 0.7.0) [Data set]' (version in page slot; should be [R package]); (c) corrigendum entry still splits across pp. 15/16 (journal abbreviation is part of the Crossref title, so the authors are right on that point); (d) second list 'Studies included in the meta-analysis' duplicates 16 entries of the main list, Figure 2 labels not linked to entries. 35 of 37 DOIs resolved and match Crossref; no fabricated entries."
+    },
+    "Statistical Reporting Issues": {
+      "status": "REVISE",
+      "comment": "metacheck/statcheck: no errors (metafor t-tests not parsed). Manual: t(17.8) should be t(18.0) (no-imputed standardized); valid-only RoBMA gz = -0.009 should be +0.009; footnote 2 names Moreton Exp2/Exp4 but Exp1/Exp2 carry the imputed SD; '280.ms', 'Hedge's', 'TB effect' typos. Claim calibration: 'no evidence' / 'shows there is likely no effect' vs BF01 = 4.9 and TC validity caveat."
+    },
+    "Effect Size Reporting": {
+      "status": "MET",
+      "comment": "Met. gz with variance (Viechtbauer 2007), RoBMA estimates with CrIs, BFs. Standardized no-imputed and valid-only results lack CIs and the unstandardized no-imputed estimate; a results table is requested."
+    },
+    "URL Integrity": {
+      "status": "MET",
+      "comment": "Met. osf.io/ubc3e, osf.io/t87md/files/cnk3r, osf.io/preprints/psyarxiv/wkcgf_v7, osf.io/byv5c/files/gd672, zenodo.org/records/18229852 all HTTP 200."
+    },
+    "Retractions": {
+      "status": "MET",
+      "comment": "None found (ChetaMeck/Retraction Watch)."
+    },
+    "OSF / Repository Links": {
+      "status": "MET",
+      "comment": "Met. Public; contains analyses.zip (with recoding.csv) and readme."
+    },
+    "Supplementary Materials": {
+      "status": "REVISE",
+      "comment": "Included-studies reference list is in the main manuscript and duplicates the main list; consider a supplementary table (label, article, effect id) for Figure 2 and one merged list with asterisks."
+    },
+    "Open Access Availability (Preprint)": {
+      "status": "MET",
+      "comment": "Met. PsyArXiv v7 (osf.io/preprints/psyarxiv/wkcgf_v7, 2026-10-25) is the revised version; matches the uploaded PDF."
+    },
+    "Peer Review Transparency": {
+      "status": "NOT CHECKED",
+      "comment": "Not assessed at this stage."
+    },
+    "Plagiarism Check": {
+      "status": "MET",
+      "comment": "Met. 0.7% overlap across 6 sources, none relevant (unrelated CT paper). Online-only; no local PDF folder. Board's own screening not run."
+    },
+    "Social Impact & Responsibility": {
+      "status": "REVISE",
+      "comment": "PARTLY. v7 statement no longer reads like an abstract and names a real-world link (responsibility attribution) and a limit (validity of implicit SoA measures). Still missing: likely misreadings ('no evidence' read as no valence effect on agency; null concerns TC), implications for vulnerable/clinical populations, who might misuse the result. Editor's call."
+    },
+    "Run through Problematic Paper Screener": {
+      "status": "NOT CHECKED",
+      "comment": "NOT DONE (no access)."
+    },
+    "Screen authors on Pubpeer": {
+      "status": "NOT CHECKED",
+      "comment": "NOT DONE. (Reference-level PubPeer check in ChetaMeck: none.)"
+    }
   }
- ],
- "rows": {
-  "Ethical Approval": {
-   "status": "MET",
-   "comment": "N/A. Re-analysis of published meta-analytic data; no new human-subjects data."
-  },
-  "Author Contributions (CRediT)": {
-   "status": "MET",
-   "comment": "Met. CRediT for all four authors. Name inconsistency: 'Robrecht van Wel' in the CRediT line vs 'van der Wel'. No ORCIDs."
-  },
-  "Conflicts of Interest": {
-   "status": "MET",
-   "comment": "Met. 'The authors declare no conflicts of interest.' (ChetaMeck 'no COI statement' is a false positive.)"
-  },
-  "Funding Transparency": {
-   "status": "MET",
-   "comment": "Met, with a typo: 'John Michael's work was funded by research was funded by the Department...' (p. 1)."
-  },
-  "AI Use Statement": {
-   "status": "BEFORE",
-   "comment": "PARTLY (requested by the editor, added in v7 under 'Re-analysis'). 'We used GPT-5 and 6 (via OpenAI Codex) to partially generate plot code and to debug analysis code.' Model/version strings are ambiguous ('GPT-5 and 6'), no exact identifiers or dates, unclear whether AI was used for writing/editing; no own heading. Please give exact model names and versions and state use for text (or none)."
-  },
-  "Study Registration": {
-   "status": "MET",
-   "comment": "N/A. Commentary and re-analysis; nothing preregistered."
-  },
-  "Study Protocol": {
-   "status": "MET",
-   "comment": "N/A. Methods of the re-analysis are described (three-level model, gz, RoBMA-PSMA); see Analysis Plan."
-  },
-  "Analysis Plan": {
-   "status": "BEFORE",
-   "comment": "Not preregistered (N/A). Methods are described, but: the 'valid-only' RoBMA reported on p. 8 is not in the shipped script (ReproAI ADV-001); the full imputed-SD exclusion results are only partly reported (no k, CI, tau, nor the unstandardized -13.2 ms, p = .010); only RoBMA-PSMA is used for bias correction, no sensitivity analysis (editor's point 8 only partly addressed)."
-  },
-  "Materials Transparency": {
-   "status": "MET",
-   "comment": "Met. Analysis materials (qmd, R, renv.lock, README, recoding.csv) are on OSF ubc3e. Tanaka & Kawabata data (Exp1_analysed_data.xlsx) not redistributed for licence reasons; linked in README (HTTP 200) but not cited in the manuscript."
-  },
-  "Data Transparency": {
-   "status": "MET",
-   "comment": "Met. Data = Mariano et al.'s public corrected TC_Delta.xlsx (osf.io/t87md; byte-identical to the file we used). Please cite the Tanaka & Kawabata dataset in the text."
-  },
-  "Analytic CodeTransparency": {
-   "status": "BEFORE",
-   "comment": "Mostly met: recoding.csv now present (editor's point 6 resolved), Figure 2 values now match. But analyses.qmd (dated 2026-09-16) lacks the valid-only RoBMA chunk behind BF01 = 7.13; analyses.html lacks it too. Add and re-render."
-  },
-  "Data Repository Standards": {
-   "status": "MET",
-   "comment": "OSF project ubc3e public, last modified 2026-10-16 (before v7, 2026-10-25). Authors will migrate to Zenodo if OSF goes read-only; suggest depositing on Zenodo now."
-  },
-  "References": {
-   "status": "BEFORE",
-   "comment": "PARTLY. Fixed: '&amp;' in Mariano 2025. Still open: (a) sentence case not applied to Buehner & Humphreys 2009, Carter 2019, Takahata 2012, Yoshie & Haggard 2013, Viechtbauer 2007/2010; 'robust bayesian' (Bartos 2022); (b) Pustejovsky 2016 reads '(p. 0.7.0) [Data set]' (version in page slot; should be [R package]); (c) corrigendum entry still splits across pp. 15/16 (journal abbreviation is part of the Crossref title, so the authors are right on that point); (d) second list 'Studies included in the meta-analysis' duplicates 16 entries of the main list, Figure 2 labels not linked to entries. 35 of 37 DOIs resolved and match Crossref; no fabricated entries."
-  },
-  "Statistical Reporting Issues": {
-   "status": "BEFORE",
-   "comment": "metacheck/statcheck: no errors (metafor t-tests not parsed). Manual: t(17.8) should be t(18.0) (no-imputed standardized); valid-only RoBMA gz = -0.009 should be +0.009; footnote 2 names Moreton Exp2/Exp4 but Exp1/Exp2 carry the imputed SD; '280.ms', 'Hedge's', 'TB effect' typos. Claim calibration: 'no evidence' / 'shows there is likely no effect' vs BF01 = 4.9 and TC validity caveat."
-  },
-  "Effect Size Reporting": {
-   "status": "MET",
-   "comment": "Met. gz with variance (Viechtbauer 2007), RoBMA estimates with CrIs, BFs. Standardized no-imputed and valid-only results lack CIs and the unstandardized no-imputed estimate; a results table is requested."
-  },
-  "URL Integrity": {
-   "status": "MET",
-   "comment": "Met. osf.io/ubc3e, osf.io/t87md/files/cnk3r, osf.io/preprints/psyarxiv/wkcgf_v7, osf.io/byv5c/files/gd672, zenodo.org/records/18229852 all HTTP 200."
-  },
-  "Retractions": {
-   "status": "MET",
-   "comment": "None found (ChetaMeck/Retraction Watch)."
-  },
-  "OSF / Repository Links": {
-   "status": "MET",
-   "comment": "Met. Public; contains analyses.zip (with recoding.csv) and readme."
-  },
-  "Supplementary Materials": {
-   "status": "BEFORE",
-   "comment": "Included-studies reference list is in the main manuscript and duplicates the main list; consider a supplementary table (label, article, effect id) for Figure 2 and one merged list with asterisks."
-  },
-  "Open Access Availability (Preprint)": {
-   "status": "MET",
-   "comment": "Met. PsyArXiv v7 (osf.io/preprints/psyarxiv/wkcgf_v7, 2026-10-25) is the revised version; matches the uploaded PDF."
-  },
-  "Peer Review Transparency": {
-   "status": "NOTCHK",
-   "comment": "Not assessed at this stage."
-  },
-  "Plagiarism Check": {
-   "status": "MET",
-   "comment": "Met. 0.7% overlap across 6 sources, none relevant (unrelated CT paper). Online-only; no local PDF folder. Board's own screening not run."
-  },
-  "Social Impact & Responsibility": {
-   "status": "BEFORE",
-   "comment": "PARTLY. v7 statement no longer reads like an abstract and names a real-world link (responsibility attribution) and a limit (validity of implicit SoA measures). Still missing: likely misreadings ('no evidence' read as no valence effect on agency; null concerns TC), implications for vulnerable/clinical populations, who might misuse the result. Editor's call."
-  },
-  "Run through Problematic Paper Screener": {
-   "status": "NOTCHK",
-   "comment": "NOT DONE (no access)."
-  },
-  "Screen authors on Pubpeer": {
-   "status": "NOTCHK",
-   "comment": "NOT DONE. (Reference-level PubPeer check in ChetaMeck: none.)"
-  }
- }
 }
