@@ -324,14 +324,28 @@ shipped analysis script.
    edited in place.
 
 ### Step 6 — Editorial assessment + email
-Write `Editorial_Assessment.md` and `Email_to_authors.txt` by hand from the
-findings. Copy the format from an earlier result (e.g. `results\<submission-id>\...`
-of an already-checked submission; keep a short preamble line above the first
-`===...===` divider in `Email_to_authors.txt` so `build_site.py` parses both
-options cleanly). The email has two variants: **A** send-back (numbered changes
-before open peer review, with no blank lines inside a numbered item and one blank
-line before the sign-off) and **B** assign-to-associate-editor (findings +
-assessment).
+Write `Editorial_Assessment.md` and `Email_to_authors.txt` from the findings,
+using `_tools\Email_to_authors_template.txt` as the canonical format (keep a
+short preamble line above the first `===...===` divider in `Email_to_authors.txt`
+so `build_site.py` parses both options cleanly). The email has two variants:
+**A** send-back (numbered `REVISE` changes before open peer review, with no blank
+lines inside a numbered item and one blank line before the sign-off) and **B**
+assign-to-associate-editor (findings, `LATER` items for peer review, and checks
+not performed).
+
+**Required Option A opening style:** Open Option A with a warm, direct paragraph
+modeled on the following template (adjusting the final sentence if the list has
+only 1–2 brief items):
+
+> Thank you for submitting "[Manuscript Title]" to Replication Research. Your
+> [close replication / conceptual replication / computational reproduction /
+> close replication and extension] of [Target Author (Year)] fits the journal's
+> scope well. We have completed our initial editorial assessment (for details see
+> https://zenodo.org/records/18229852) and would like you to revise the following
+> points before we send it out for peer review. Please submit your revised
+> manuscript alongside a point-by-point response letter in the journal system and
+> update the preprint accordingly. I understand that this is quite a long list,
+> please do not hesitate to reach out if anything is unclear.
 
 Always verify and include these journal-wide R2 editorial standards when writing
 `findings.json`, `Editorial_Assessment.md`, and `Email_to_authors.txt`:
@@ -434,7 +448,7 @@ the plagiarism report but combines all checks into one document.
 | ReproAI findings (machine-readable) | `results\<submission-id>\ReproAI check\risk_register.json` |
 | Editorial assessment | `results\<submission-id>\Editorial_Assessment.md` |
 | Annotated manuscript (highlights + comments) | `results\<submission-id>\ANNOTATED_manuscript.html` |
-| Author email | `results\<submission-id>\Email_to_authors.txt` |
+| Author email | `results\<submission-id>\Email_to_authors.txt` (from `_tools\Email_to_authors_template.txt`) |
 | Inputs to the form filler | `results\<submission-id>\findings.json` |
 | Editorial summary sections (outcomes) | `results\<submission-id>\findings.json` → `outcomes` key |
 | Check summaries for OUTCOMES.html | `results\<submission-id>\summaries.json` |

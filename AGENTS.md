@@ -108,8 +108,10 @@ given the manuscript + data/code at an external path or URL.
 4. **Fill the form** (Step 5): put `findings.json` in the result folder (`"summary"`
    must be a JSON list of paragraphs ending with `Desk-stage signal: ...`), then
    run `fill_form.py` to produce `Initial Checks _ R2 (FILLED).docx`.
-5. **Write** `Editorial_Assessment.md` and `Email_to_authors.txt` (Step 6; keep a
-   preamble line above the first `===...===` divider in `Email_to_authors.txt`).
+5. **Write** `Editorial_Assessment.md` and `Email_to_authors.txt` (Step 6,
+   following `_tools/Email_to_authors_template.txt`; keep a preamble line above
+   the first `===...===` divider in `Email_to_authors.txt`). Open Option A with:
+   `Thank you for submitting "[Title]" to Replication Research. Your [replication type] of [Author (Year)] fits the journal's scope well. We have completed our initial editorial assessment (for details see https://zenodo.org/records/18229852) and would like you to revise the following points before we send it out for peer review. Please submit your revised manuscript alongside a point-by-point response letter in the journal system and update the preprint accordingly. I understand that this is quite a long list, please do not hesitate to reach out if anything is unclear.`
 6. **Generate** `OUTCOMES.html` (Step 7) and `ANNOTATED_manuscript.html`
    (Step 8).
 7. **Add the manuscript** (when public preprint/open license permits): copy the

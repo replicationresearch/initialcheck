@@ -42,6 +42,10 @@ Very clearly label everything that you did not check (see `_tools/NOT_CHECKED.md
 
 Save all public outputs in `results/<submission-id>/` (never commit private raw
 submission files or private reviewer emails), including `Editorial_Assessment.md`,
-`Email_to_authors.txt` (Option A changes before peer review + Option B Associate
-Editor briefing), `OUTCOMES.html`, and `ANNOTATED_manuscript.html`, then push
-`results/<submission-id>/` to git so the result is published online.
+`Email_to_authors.txt` (following `_tools/Email_to_authors_template.txt`: Option A
+opens by thanking the authors, noting scope fit, linking the initial editorial
+assessment at https://zenodo.org/records/18229852, asking for a revised manuscript
+alongside a point-by-point response letter in the journal system and an updated
+preprint, and offering help if anything in the list is unclear; plus Option B
+Associate Editor briefing), `OUTCOMES.html`, and `ANNOTATED_manuscript.html`, then
+push `results/<submission-id>/` to git so the result is published online.
