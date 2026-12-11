@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ReproAI run report (v2 pre-review revision): Lee et al. (R2)</title>
+<link rel="icon" type="image/png" href="../../../favicon.png?v=red">
+<style>
+  body{font-family:"Carlito","Calibri","Segoe UI",Arial,sans-serif;margin:0;padding:0;color:#1c2733;background:#f6f8fa;line-height:1.55}
+  .wrap{max-width:1060px;margin:0 auto;padding:24px}
+  header{background:#1f2a44;color:#fff;padding:24px;border-bottom:5px solid #d00000}
+  header h1{margin:0;font-size:21px}
+  header p{margin:6px 0 0;font-size:13px;opacity:.92}
+  h2{font-size:18px;margin:28px 0 10px;border-bottom:2px solid #009dd0;padding-bottom:5px;color:#1c2733}
+  table{border-collapse:collapse;width:100%;margin:12px 0;background:#fff;font-size:13.5px}
+  th,td{border:1px solid #dbe4ec;padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#e6f5fa;color:#00769c;font-weight:700}
+  tr:nth-child(even) td{background:#fafbfc}
+  .ok{color:#1b7f4b;font-weight:700}
+  .warn{color:#a86a00;font-weight:700}
+  .bad{color:#b3352b;font-weight:700}
+  .verdict{background:#fff;border:1px solid #f2c3bf;border-left:6px solid #b3352b;padding:14px 18px;margin:14px 0;border-radius:5px;font-size:14px}
+  .meta{background:#fff;border:1px solid #dbe4ec;padding:13px 16px;border-radius:5px;font-size:13.5px}
+  .finding{border:1px solid #dbe4ec;background:#fff;border-radius:6px;margin:12px 0;overflow:hidden}
+  .finding .h{padding:10px 14px;font-weight:700;border-bottom:1px solid #e5e8ee}
+  .finding.p1 .h{background:#fdecea;color:#a3120b}
+  .finding.p2 .h{background:#fdf8e6;color:#8a6d00}
+  .finding.p3 .h{background:#f1f5f9;color:#334155}
+  .finding .b{padding:10px 14px;font-size:13.5px}
+  .finding .b p{margin:6px 0}
+  .tag{display:inline-block;background:#e2e8f0;color:#1e293b;border-radius:4px;padding:1px 7px;font-size:11px;margin-left:6px}
+  code{background:#eef2f6;padding:1px 5px;border-radius:3px;font-family:Consolas,monospace;font-size:12.5px}
+</style>
+</head>
+<body>
+<header>
+  <h1>ReproAI Reproducibility &amp; Wave-Integrity Report (Version 2: Pre-Review Revision)</h1>
+  <p>Submission 027 (Lee et al.) | Manuscript: <code>Replication-Loneliness-Paper_final_corrected_v2.docx</code> | Audit date: 2026-12-11 | Dual-language R + Python verification (<code>0</code> R-vs-Python discrepancies)</p>
+</header>
+<div class="wrap">
+
+<div class="meta">
+  <b>Version 2 diff audit:</b> Word-for-word XML comparison of <code>Replication-Loneliness-Paper_final.docx</code> (v1, rev 88, 2026-11-28) vs. <code>Replication-Loneliness-Paper_final_corrected_v2.docx</code> (v2, rev 91, 2026-12-10) confirms <b>only two paragraphs changed</b>: (1) AI disclosure updated to report ChatGPT (OpenAI, GPT-6) reference-formatting checks, and (2) Sample Derivation (p. 7) changed <code>RAND HRS Longitudinal Data File 2022, version 2</code> to <code>2020, version 2</code> (matching the renamed PDF <code>RAND HRS Longitudinal File 2020.pdf</code> on Zenodo <code>10.5281/zenodo.24459556</code>, updated 2026-12-05).<br>
+  <b>Zenodo dataset &amp; code checksums (live check 2026-12-11):</b> <code>replication loneliness_dataset.dta</code> (<code>1,417,288 B</code>, MD5 <code>3a1f88d011af511ea70b64181e336c59</code>) and <code>Replication Paper Code.do</code> (<code>11,391 B</code>, MD5 <code>f0ba228eec861f31bbac8184ff01a0a6</code>) are <b>byte-for-byte unchanged</b> from v1.<br>
+  <b>Scope constraint:</b> Re-analysis of the restricted/registration-gated full 2020 HRS wave was <b>NOT performed</b> (RAND HRS source data require HRS registration and are not processed with AI); verification uses only the public Zenodo deposit and official RAND documentation.
+</div>
+
+<div class="verdict">
+  <b>Verdict: REPRODUCIBLE FROM WAVE 6 (2002) DATA / DATA-INCONSISTENT WITH CLAIMED 2020 WAVE (0 P0 / 1 P1 / 2 P2 / 2 P3).</b><br>
+  Reported wave vs. actual wave remains <b>incorrect</b> in v2: the revised manuscript and Figure 1 still state that the analysis uses the <b>2020 HRS wave</b> (Wave 15, which has <code>INW15 = 15,723</code> alive respondents), whereas the shipped dataset contains exclusively <b>Wave 6 = 2002</b> variables (<code>r6*</code>, <code>INW6 = 18,165</code> alive respondents — the exact same wave analyzed by Theeke, 2009) and reproduces every single count, descriptive statistic, <i>t</i>-test, odds ratio, fit statistic, and classification percentage in v2 to printed precision.
+</div>
+
+<h2>Forensic Wave Comparison (RAND HRS 2020 V2 Manual vs. Shipped Data vs. v2 Manuscript)</h2>
+<table>
+  <tr><th>Check Dimension</th><th>Official RAND HRS 2020 (V2) Documentation</th><th>Shipped Zenodo <code>.dta</code> (Actual Wave)</th><th>v2 Manuscript Claim (Reported Wave)</th><th>Status</th></tr>
+  <tr><td>Cumulative file rows</td><td><code>42,405</code> unique respondents (Waves 1–15, 1992–2020; p. 8)</td><td><code>42,405</code> rows &times; <code>23</code> columns</td><td>Misstates <code>18,165</code> as total participants in RAND 2020 file (p. 7)</td><td class="warn">Misstated</td></tr>
+  <tr><td>Wave prefix &amp; survey year</td><td><code>r6*</code> = <b>Wave 6 (2002)</b>; <code>r15*</code> = <b>Wave 15 (2020)</b> (Table 1, p. 15)</td><td>All 20 wave variables are <code>r6*</code> (<code>0</code> <code>r15*</code> variables)</td><td>Claims <b>2020 HRS wave</b> (Abstract, p. 7, p. 8, Fig. 1, pp. 18–19)</td><td class="bad">P1 Mismatch</td></tr>
+  <tr><td>Alive wave respondents (<code>INWw = 1</code>)</td><td>Wave 6 (2002): <b><code>18,165</code></b> | Wave 15 (2020): <b><code>15,723</code></b> (p. 73)</td><td><code>18,165</code> non-missing <code>r6agey_e</code> (<code>r6iwstat == 1</code>)</td><td>Figure 1: <i>"Total participants in 2020 HRS (n = 18,165)"</i></td><td class="bad">Matches 2002, not 2020</td></tr>
+  <tr><td>Sample derivation flow (Fig. 1)</td><td>Wave 6 age/proxy/complete-case filter</td><td><code>18,165 &rarr; 10,944 (65+) &rarr; 9,505 (non-proxy) &rarr; 9,055</code></td><td><code>18,165 &rarr; 10,944 &rarr; 9,505 &rarr; 9,055</code> (<code>1,766</code> lonely)</td><td class="ok">Exact match to 2002</td></tr>
+  <tr><td>Table 4 <i>t</i>-tests (<i>df</i> = 9,053)</td><td>Age, chronic, gross, fine, doctor visits</td><td><code>t = 11.50, 13.09, 20.55, 14.96, 6.84</code></td><td><code>t = 11.50, 13.09, 20.55, 14.96, 6.84</code></td><td class="ok">Exact match to 2002</td></tr>
+  <tr><td>Table 5 logistic model (<i>n</i> = 9,055)</td><td>12 predictor terms + fit &amp; cutoff .19</td><td><code>-2LL 8936.11 &rarr; 7534.38, LR &chi;&sup2;(12) = 1401.74, Acc = 68.51%</code></td><td><code>-2LL 8936.11 &rarr; 7534.38, LR &chi;&sup2;(12) = 1401.74, Acc = 68.51%</code></td><td class="ok">Exact match to 2002</td></tr>
+  <tr><td>Table 3 marital status</td><td>Widowed-lonely count &amp; Pearson &chi;&sup2;(6)</td><td>Widowed-lonely = <code>1,022</code> (0 missing); <code>&chi;&sup2;(6) = 1,055.46</code></td><td>Widowed-lonely = <code>1,002</code> ("Missing n=20"); <code>&chi;&sup2; = 1,030.72</code></td><td class="warn">P2 Table 3 typo</td></tr>
+</table>
+
+<h2>Findings Register (Version 2)</h2>
+
+        <div class="finding p1">
+          <div class="h">LEE-001: Unresolved wave mismatch in v2: manuscript claims 2020 HRS wave (Wave 15), but dataset and all numbers are Wave 6 (2002) <span class="tag">P1</span> <span class="tag">STILL OPEN IN V2</span></div>
+          <div class="b">
+            <p><b>Evidence:</b> In v2, the Abstract (&#x27;using 2020 data from the Health and Retirement Study&#x27;), Methods (&#x27;subsequent wave (2020)&#x27;, &#x27;different survey waves (2002 vs. 2020)&#x27;, &#x27;18,165 participants in the RAND HRS Longitudinal Data File 2020&#x27;), Figure 1 (&#x27;Total participants in 2020 HRS (n = 18,165)&#x27;), and Discussion (&#x27;period differences between 2002 and 2020&#x27;, &#x27;The 2020 HRS wave was collected near the start of the COVID-19 pandemic&#x27;) all claim the 2020 HRS wave. Yet Zenodo 10.5281/zenodo.24459556 ships &#x27;replication loneliness_dataset.dta&#x27; (42,405 rows x 23 columns, unchanged MD5) containing 20 r6* variables (&#x27;w6 ...&#x27;) and zero r15* variables. RAND HRS Longitudinal File 2020 (V2) Documentation (Bugliari et al., 2024, Table 1 p. 15 &amp; INWw p. 73) confirms Wave 6 = 2002 (INW6 alive = 18,165) while Wave 15 = 2020 (INW15 alive = 15,723). Dual R + Python verification reproduces Figure 1 (18,165 -&gt; 7,221 -&gt; 10,944 -&gt; 1,439 -&gt; 9,505 -&gt; 450 -&gt; 9,055), 1,766 lonely (19.50%), and Tables 1, 2, 4, 5, and 6 identically from Wave 6 (2002).</p>
+            <p><b>Impact:</b> The authors appear to have confused the cumulative file release title (&#x27;RAND HRS Longitudinal File 2020 (V2)&#x27;, covering Waves 1-15, 1992-2020) with the survey wave extracted (r6* = Wave 6 = 2002, the same wave analyzed by Theeke, 2009). As a result, the study as reported is a same-wave reproduction/robustness re-analysis of 2002 HRS data rather than a temporal replication on 2020 data.</p>
+            <p><b>Required fix:</b> Either (a) extract Wave 15 (r15*, 2020; N = 15,723 respondents) from the RAND HRS Longitudinal File 2020 (V2), re-run all analyses, update Zenodo, and report the true 2020 results, OR (b) reframe the paper explicitly as a same-wave reproduction / robustness re-analysis of the 2002 HRS wave (Wave 6) using the updated RAND 2020 (V2) data release, relabel Figure 1 to 2002 (Wave 6), and remove all 2002-vs-2020 temporal and COVID-19 claims.</p>
+          </div>
+        </div>
+        <div class="finding p2">
+          <div class="h">LEE-002: Unresolved in v2: shipped Stata .do script is unchanged, has syntax errors, non-existent variables, and backward stepwise <span class="tag">P2</span> <span class="tag">STILL OPEN IN V2</span></div>
+          <div class="b">
+            <p><b>Evidence:</b> Zenodo &#x27;Replication Paper Code.do&#x27; (11,391 B, MD5 f0ba228eec861f31bbac8184ff01a0a6) was not updated. It loads unshipped &#x27;randhrs1992_2020v2.dta&#x27;, references un-waved names that exist in neither the shipped .dta nor RAND HRS (&#x27;ragey_b&#x27;, &#x27;rcesd_lonely&#x27;, &#x27;rmstat&#x27;, &#x27;radl_walk1blk&#x27;, &#x27;radl_pickdime&#x27;), contains Stata syntax errors (&#x27;replace marital*= 2 if rmstat==2*&#x27;, multiline &#x27;drop if missing(&#x27; without &#x27;///&#x27;, and raw un-commented LLM tutorial text on lines 298-460), specifies &#x27;stepwise, pe(.05) pr(.15)&#x27; without &#x27;forward&#x27; (backward stepwise in Stata), and computes Cohen&#x27;s d rather than reported Hedges&#x27; g.</p>
+            <p><b>Impact:</b> The shared script cannot execute in Stata without failing immediately and does not match the shipped dataset or forward-stepwise prose.</p>
+            <p><b>Required fix:</b> Replace &#x27;Replication Paper Code.do&#x27; on Zenodo with a clean, tested script that loads &#x27;replication_loneliness_dataset.dta&#x27; directly and runs end-to-end without errors.</p>
+          </div>
+        </div>
+        <div class="finding p2">
+          <div class="h">LEE-003: Unresolved in v2: Table 3 widowed-lonely count misprint (1,002 vs 1,022), spurious &#x27;Missing data (n = 20)&#x27; note, and chi-square (1,030.72 vs 1,055.46) <span class="tag">P2</span> <span class="tag">STILL OPEN IN V2</span></div>
+          <div class="b">
+            <p><b>Evidence:</b> Table 3 in v2 still prints Widowed-Lonely = 1,002 (57%) with footnote &#x27;c Missing data (n = 20)&#x27; and chi2 = 1,030.72. In the analytic sample (n = 9,055), Widowed-Lonely = 1,022 (57.9%), marital missingness is 0, and Pearson chi2(6) = 1,055.46 (V = .341).</p>
+            <p><b>Impact:</b> The Lonely marital column sums to 1,746 instead of 1,766 and understates Pearson chi2(6) by 24.74.</p>
+            <p><b>Required fix:</b> Update Widowed-Lonely to 1,022 (58%), remove footnote c, and update marital chi2(6) to 1,055.46.</p>
+          </div>
+        </div>
+        <div class="finding p3">
+          <div class="h">LEE-004: Partially resolved in v2: RAND release year harmonized to &#x27;2020, version 2&#x27;, but &#x27;18,165 participants in the RAND file&#x27; remains inaccurate <span class="tag">P3</span> <span class="tag">PARTIALLY RESOLVED IN V2</span></div>
+          <div class="b">
+            <p><b>Evidence:</b> v2 changed &#x27;RAND HRS Longitudinal Data File 2022, version 2&#x27; on p. 7 to &#x27;2020, version 2&#x27; and renamed the Zenodo PDF to &#x27;RAND HRS Longitudinal File 2020.pdf&#x27;. However, p. 7 still states &#x27;There were 18,165 participants in the RAND HRS Longitudinal Data File 2020.&#x27; The RAND 2020 (V2) longitudinal file actually contains 42,405 respondents across Waves 1-15; 18,165 is specifically the Wave 6 (2002) alive respondent count.</p>
+            <p><b>Impact:</b> Misstates the Wave 6 (2002) respondent count as the total participant count of the cumulative 1992-2020 RAND file.</p>
+            <p><b>Required fix:</b> Clarify that the cumulative RAND HRS Longitudinal File 2020 (V2) contains 42,405 respondents, of whom 18,165 responded in Wave 6 (2002) (or 15,723 in Wave 15, 2020).</p>
+          </div>
+        </div>
+        <div class="finding p3">
+          <div class="h">LEE-005: Unresolved in v2: &#x27;&lt;.005&#x27; p-value thresholds, missing df on chi-square/t-tests, and minor Table 3/4/5/6 rounding discrepancies <span class="tag">P3</span> <span class="tag">STILL OPEN IN V2</span></div>
+          <div class="b">
+            <p><b>Evidence:</b> Tables 3-4 and text still report &#x27;p &lt; .005&#x27; where all p &lt; 1e-11 (R2 requires 3-decimal p-values and &#x27;p &lt; .001&#x27; below .001, plus df on tests). Table 5 lists fine motor B = 0.158 (data: 0.1583) while Table 6 lists 0.157; self-reported health V is printed as .21 (data: .2158 -&gt; .22); Hedges&#x27; g for chronic illnesses (0.34) and fine motor (0.39) are truncated rather than rounded (data: 0.347 -&gt; 0.35 and 0.397 -&gt; 0.40).</p>
+            <p><b>Impact:</b> Imprecise p-value thresholds and minor table-to-table inconsistencies.</p>
+            <p><b>Required fix:</b> Replace &#x27;&lt;.005&#x27; with &#x27;&lt;.001&#x27; (and report 3-decimal exact p-values &gt;= .001, e.g., Hosmer-Lemeshow p = .020 in text as well as Table 5 note), include df on chi-square and t-tests, and align fine motor B = 0.158, SRH V = .22, and Hedges&#x27; g = 0.35 / 0.40.</p>
+          </div>
+        </div>
+
+<h2>Verification Artifacts</h2>
+<ul>
+  <li><a href="verify_027_v2.py"><code>verify_027_v2.py</code></a> — Python 3.12 verification &amp; report generator</li>
+  <li><a href="verify_027_v2.R"><code>verify_027_v2.R</code></a> — Independent R 4.6.1 verification script</li>
+  <li><a href="verification_results.json"><code>verification_results.json</code></a> — Python verification metrics &amp; Zenodo MD5 checksums</li>
+  <li><a href="verification_results_r.json"><code>verification_results_r.json</code></a> — R verification metrics (<code>0</code> discrepancies vs. Python)</li>
+  <li><a href="risk_register.json"><code>risk_register.json</code></a> — Machine-readable P1–P3 findings register</li>
+</ul>
+
+</div>
+</body>
+</html>

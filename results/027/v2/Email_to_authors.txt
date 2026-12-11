@@ -1,0 +1,58 @@
+AUTHOR EMAIL — Lee et al., Submission 027 (Version 2: Pre-Review Revision Check, 2026-12-11)
+"Replication Study: Predictors of Loneliness in U.S. Adults Over Age Sixty-Five"
+===========================================================================
+OPTION A — SEND BACK TO AUTHOR (follow-up on pre-review revision v2)
+===========================================================================
+
+Subject: Replication Research — follow-up on your revised manuscript ("Replication Study: Predictors of Loneliness in U.S. Adults Over Age Sixty-Five")
+
+Dear Dr. Stites and co-authors,
+
+Thank you for sending your revised manuscript ("Replication-Loneliness-Paper_final_corrected_v2.docx") and updating the documentation filename on Zenodo (https://doi.org/10.5281/zenodo.24459556). We appreciate the added AI-use disclosure in General disclosures and the harmonization of the RAND HRS Longitudinal File 2020 (Version 2) title on p. 7.
+
+Before we can invite open peer reviewers, however, our verification of Version 2 shows that the central HRS wave mismatch and the accompanying code and table items from the initial check are still present:
+
+1. HRS wave analyzed vs. wave reported (central issue — still unresolved in v2). Harmonizing the file name to "RAND HRS Longitudinal Data File 2020, version 2" appears to explain how the discrepancy arose: although the cumulative RAND release is titled "2020 (V2)" (covering Waves 1–15, 1992–2020, with 42,405 total respondents), the dataset in your Zenodo record ("replication loneliness_dataset.dta") contains exclusively r6* variables — which are HRS Wave 6 (2002), the exact same wave analyzed by Theeke (2009). Per the RAND HRS 2020 (V2) codebook (Table 1, p. 15; INWw table, p. 73), Wave 6 (2002) has 18,165 alive respondents (INW6 = 1), whereas Wave 15 (2020) has 15,723 alive respondents (INW15 = 1). Every number in Version 2 — including Figure 1 ("Total participants in 2020 HRS (n = 18,165)" -> 10,944 -> 9,505 -> 9,055), 1,766 lonely (19.5%), and Tables 1–6 — reproduces identically from Wave 6 (2002). Please choose one of two paths so that the manuscript, Figure 1, data, and code all match:
+   - Path A (2020 replication): Extract the Wave 15 (2020, r15*) variables from the RAND HRS Longitudinal File 2020 (V2), re-run the analyses, update the Zenodo dataset and script, and report the Wave 15 results (starting from the 15,723 Wave 15 respondents).
+   - Path B (2002 reproduction / robustness re-analysis): Keep the Wave 6 (2002) analysis, reframe the title, Abstract, Methods, Figure 1, and Discussion explicitly as a same-wave reproduction / robustness re-analysis of Theeke (2009) using the updated RAND 2020 (V2) data release and harmonized variable definitions, clarify that 18,165 is the Wave 6 respondent count (out of 42,405 respondents in the cumulative RAND file), and remove the 2002-vs.-2020 temporal and COVID-19 interpretations.
+
+2. Runnable analysis script on Zenodo. "Replication Paper Code.do" on Zenodo is unchanged and cannot run as shipped: it loads an unshipped file ("randhrs1992_2020v2.dta"), uses un-waved variable names that exist in neither your .dta nor RAND HRS (e.g., ragey_b, rcesd_lonely, rmstat, radl_walk1blk), contains Stata syntax errors ("replace marital*= 2 if rmstat==2*", a multi-line "drop if missing(" without "///", and un-commented tutorial text after line 268), specifies backward stepwise ("stepwise, pe(.05) pr(.15)" without "forward"), and computes Cohen's d rather than Hedges' g. Please upload a tested script that runs end-to-end on the deposited .dta file.
+
+3. Table 3 widowed-lonely count and chi-square. Table 3 still lists Widowed–Lonely as 1,002 (57%) with footnote "c Missing data (n = 20)" and chi-square = 1,030.72. In the analytic dataset (n = 9,055), Widowed–Lonely is 1,022 (58%), marital status has zero missing values, and Pearson chi-square(6) = 1,055.46 (Cramér's V = .34). Please update the cell count, remove footnote c, and update the chi-square value.
+
+4. Statistical reporting precision. Please replace "<.005" in Tables 3–4 and the Results text with "p < .001" (reporting 3 decimal places for exact p-values >= .001, such as p = .020 for Hosmer–Lemeshow in prose), add degrees of freedom (df) to the chi-square and t-test statistics, and align minor rounding differences (fine motor B = 0.158 in Table 5 vs. 0.157 in Table 6; self-reported health Cramér's V = .22; Hedges' g = 0.35 for chronic illnesses and 0.40 for fine motor impairment).
+
+5. 21-word transparency statement, reporting guideline, and broken GILC URL. In Study disclosures, please add how sample size was determined (e.g., fixed by all eligible non-proxy HRS respondents aged 65+ with complete data in the analyzed wave), indicate the reporting guideline followed (e.g., STROBE), and update or replace the broken GILC URL (https://www.gilc.global/about-us/our-position-statements, HTTP 404).
+
+Please upload the updated manuscript and Zenodo files when ready so we can proceed promptly to open peer review.
+
+With best wishes,
+Editorial Office
+Replication Research
+
+===========================================================================
+OPTION B — ASSIGN TO AN ASSOCIATE EDITOR (Version 2 briefing)
+===========================================================================
+
+Subject: R2 initial check (Version 2 pre-review revision) — Submission 027 (Lee et al.)
+
+Dear Associate Editor,
+
+Below is the Version 2 initial check (2026-12-11) for "Replication Study: Predictors of Loneliness in U.S. Adults Over Age Sixty-Five" (Daniel S. Lee et al.; preprint DOI: 20.500.14332/62226.2; Zenodo: 10.5281/zenodo.24459556).
+
+1. What changed in Version 2 (2026-12-10)
+   - Full XML comparison against Version 1 confirms only two paragraphs changed: (a) General disclosures now report ChatGPT (GPT-6) reference-formatting checks validated by DL, and (b) p. 7 harmonized "RAND HRS Longitudinal Data File 2022, version 2" to "2020, version 2" (with the Zenodo PDF renamed to "RAND HRS Longitudinal File 2020.pdf").
+   - Desk-stage signal remains BORDERLINE_SCOPE_OR_TRANSPARENCY because the central 2002-vs.-2020 wave mismatch was not yet fixed.
+
+2. Forensic wave & computational verification (ReproAI: dual R 4.6.1 + Python 3.12)
+   - Zenodo dataset ("replication loneliness_dataset.dta", MD5 3a1f88d011af511ea70b64181e336c59) and Stata script ("Replication Paper Code.do", MD5 f0ba228eec861f31bbac8184ff01a0a6) are byte-for-byte unchanged.
+   - All 20 wave-prefixed variables in the .dta are r6* = HRS Wave 6 (2002; INW6 = 18,165 alive respondents), whereas v2 still claims the 2020 wave (Wave 15, INW15 = 15,723 alive respondents). Every reported number reproduces identically from Wave 6 (2002) with 0 discrepancies between R and Python.
+   - Secondary open items: non-runnable .do script (P2), Table 3 Widowed–Lonely 1,002 vs. 1,022 & chi2(6) 1,030.72 vs. 1,055.46 (P2), "<.005" p-value notation & minor rounding gaps (P3), partial 21-word statement, and dead GILC URL (404).
+
+3. Items for peer review (LATER) & checks NOT performed
+   - For peer reviewers once wave framing is resolved: substantive contribution of a same-wave robustness re-analysis (if 2002) vs. temporal replication (if re-run on 2020), unweighted estimation, and classification utility at the .19 cutoff (68.51% accuracy vs. 80.50% base rate; Hosmer–Lemeshow p = .020).
+   - Explicitly NOT checked: registration-gated full RAND HRS 2020 Wave 15 source file (not public; not processed with AI), native Stata run (Stata not installed), commercial plagiarism database (open-corpus PlagCheck was run), Problematic Paper Screener, and manual PubPeer author lookup.
+
+Best regards,
+Editorial Office
+Replication Research

@@ -1,0 +1,133 @@
+{
+  "version_label": "Pre-review revision",
+  "doi": "20.500.14332/62226.2",
+  "summary": [
+    "Version 2 check (2026-12-11) of the pre-review revision 'Replication-Loneliness-Paper_final_corrected_v2.docx' (modified 2026-12-10) by Daniel S. Lee, Patrick C. Arp, Chuxuan Sun, Sheel Trivedi, Emily Yam & Shana D. Stites, together with the live Zenodo repository (https://doi.org/10.5281/zenodo.24459556, metadata updated 2026-12-05). A complete XML diff against Version 1 shows that only two manuscript paragraphs and one Zenodo filename changed: (1) General disclosures (p. 3) now transparently report that ChatGPT (OpenAI, GPT-6) was used to check reference formatting and manually validated by DL, and (2) Sample Derivation (p. 7) harmonized 'RAND HRS Longitudinal Data File 2022, version 2' to '2020, version 2' (matching the renamed PDF 'RAND HRS Longitudinal File 2020.pdf' on Zenodo).",
+    "Reported wave vs. actual wave verification: INCORRECT / UNRESOLVED IN V2 (LEE-001, P1). Version 2 still claims throughout (Abstract, Study Design p. 7, Sample Derivation p. 8, Figure 1 'Total participants in 2020 HRS (n = 18,165)', and Discussion pp. 18-19 including COVID-19 context) that it analyzes the 2020 HRS wave. However, the live Zenodo dataset ('replication loneliness_dataset.dta', 42,405 rows x 23 columns, MD5 3a1f88d011af511ea70b64181e336c59) is byte-for-byte unchanged and contains exclusively Wave 6 = 2002 variables (20 r6* variables, 0 r15* variables). Official RAND HRS Longitudinal File 2020 (V2) Documentation (Bugliari et al., 2024, Table 1 p. 15 & INWw p. 73) confirms that Wave 6 is 2002 with 18,165 alive respondents (INW6 = 1), whereas Wave 15 is 2020 with 15,723 alive respondents (INW15 = 1). Dual-language R 4.6.1 + Python 3.12 verification (0 discrepancies) reproduces Figure 1 (18,165 -> 7,221 -> 10,944 -> 1,439 -> 9,505 -> 450 -> 9,055), 1,766 lonely (19.50%), and Tables 1-6 identically from Wave 6 (2002), the exact same wave analyzed by Theeke (2009). Re-analysis of the restricted/registration-gated full 2020 HRS wave was NOT performed.",
+    "Remaining unresolved items from Version 1: (1) Resolve the 2002 (Wave 6) vs. 2020 (Wave 15) mismatch by either analyzing/depositing Wave 15 (r15*, 2020) or reframing the paper and Figure 1 as a same-wave reproduction/robustness re-analysis of the 2002 wave and removing temporal/COVID-19 claims; (2) Replace the unchanged Zenodo Stata script ('Replication Paper Code.do', MD5 f0ba228eec861f31bbac8184ff01a0a6), which references unshipped files and non-existent variable names, has syntax errors and pasted tutorial prose, and runs backward rather than forward stepwise; (3) Fix Table 3 Widowed-Lonely (1,022 in data vs. 1,002 printed), remove the unsupported 'Missing data (n = 20)' footnote, and update marital chi2(6) from 1,030.72 to 1,055.46; (4) Clarify on p. 7 that the cumulative RAND 2020 (V2) file has 42,405 respondents while 18,165 is the Wave 6 (2002) respondent count; (5) Replace '<.005' p-values in Tables 3-4/text with 'p < .001' (using 3-decimal exact p-values >= .001 and df on tests) and align minor rounding discrepancies (Table 5/6 fine motor B = 0.158 vs. 0.157; SRH V = .22; Hedges' g = 0.35 and 0.40); (6) Complete sample-size determination in the 21-word statement, state STROBE reporting guideline, and fix the broken GILC URL (HTTP 404).",
+    "Checks NOT performed: re-analysis of the registration-gated full RAND HRS 2020 Wave 15 source file (not public; not processed with AI), native Stata execution (Stata not installed; dual R + Python re-implementation run instead), commercial plagiarism database check (open-corpus PlagCheck was run), Problematic Paper Screener, and manual PubPeer author lookup.",
+    "Desk-stage signal: BORDERLINE_SCOPE_OR_TRANSPARENCY."
+  ],
+  "outcomes": [
+    {
+      "title": "Version 1 to Version 2 resolution summary",
+      "items": [
+        "Exact XML diff ('Replication-Loneliness-Paper_final.docx' rev 88 -> 'Replication-Loneliness-Paper_final_corrected_v2.docx' rev 91, 2026-12-10): only two manuscript paragraphs changed, plus renaming the documentation PDF on Zenodo (2026-12-05) from 'RAND HRS Longitudinal File 2022.pdf' to 'RAND HRS Longitudinal File 2020.pdf'.",
+        "RESOLVED in v2: AI Use Statement updated to disclose ChatGPT (OpenAI, GPT-6) reference-formatting checks manually verified by DL.",
+        "PARTIALLY RESOLVED in v2: Sample Derivation (p. 7) harmonized 'RAND HRS Longitudinal Data File 2022, version 2' to '2020, version 2', but still misstates '18,165 participants in the RAND HRS Longitudinal Data File 2020' (the cumulative file has 42,405 respondents; 18,165 is the Wave 6 = 2002 alive respondent count).",
+        "UNRESOLVED in v2: Wave 6 (2002) vs. Wave 15 (2020) mismatch (P1), unchanged non-runnable Stata .do script (P2), Table 3 widowed-lonely 1,002 vs. 1,022 & chi2 1,030.72 vs. 1,055.46 (P2), '<.005' p-value reporting & minor rounding gaps (P3), partial 21-word statement, and broken GILC 404 link."
+      ]
+    },
+    {
+      "title": "Reported wave vs. actual wave verification (RAND HRS 2020 V2 proof)",
+      "items": [
+        "Reported wave in v2: 2020 HRS wave (Abstract, Study Design p. 7, Sample Derivation p. 8 '2002 vs. 2020', Figure 1 'Total participants in 2020 HRS (n = 18,165)', and Discussion pp. 18-19 period/COVID-19 interpretation).",
+        "Actual wave in Zenodo dataset (MD5 3a1f88d011af511ea70b64181e336c59): HRS Wave 6 = 2002. All 20 wave-prefixed variables are r6* ('w6 ...'); zero r15* (Wave 15 = 2020) variables exist.",
+        "Official RAND HRS Longitudinal File 2020 (V2) Documentation (Bugliari et al., May 2024): Table 1 (p. 15) maps Wave 6 -> 2002 and Wave 15 -> 2020; the INWw response table (p. 73) documents INW6 = 18,165 alive respondents in 2002 versus INW15 = 15,723 alive respondents in 2020.",
+        "Dual-language R 4.6.1 + Python 3.12 verification (0 discrepancies) reproduces Figure 1 (18,165 -> 10,944 -> 9,505 -> 9,055), 1,766 lonely (19.50%), Table 4 t-tests, Table 5 logistic coefficients/ORs/fit (-2LL 8936.11 -> 7534.38, LR chi2(12) = 1401.74, Acc 68.51%), and Table 6 z-tests identically from Wave 6 (2002)."
+      ]
+    }
+  ],
+  "rows": {
+    "Ethical Approval": {
+      "status": "MET",
+      "comment": "Met. Unmasked secondary-data ethics statement present: 'This study is a secondary analysis of de-identified existing data and thus did not require IRB approval.'"
+    },
+    "Author Contributions (CRediT)": {
+      "status": "MET",
+      "comment": "Met. Complete NISO CRediT statement lists contributions for all six authors (Lee, Arp, Sun, Trivedi, Yam, Stites)."
+    },
+    "Conflicts of Interest": {
+      "status": "MET",
+      "comment": "Met. 'The authors declare that they have no conflicts of interest.'"
+    },
+    "Funding Transparency": {
+      "status": "MET",
+      "comment": "Met. Discloses NIA grant R25AG069719 awarded to Shana Stites."
+    },
+    "AI Use Statement": {
+      "status": "MET",
+      "comment": "Met (updated in v2). General disclosures now report: 'ChatGPT (OpenAI, GPT-6) was used to check the formatting of the reference section. DL manually reviewed and validated all entries. No artificial intelligence-assisted technologies were otherwise used in the research or the creation of this article.'"
+    },
+    "Study Registration": {
+      "status": "MET",
+      "comment": "Met. Transparently disclosed as non-preregistered ('No aspects of the study were preregistered, and no analysis plan was registered'); verified via RegCheck.app scan (status: no_preregistration)."
+    },
+    "Study Protocol": {
+      "status": "REVISE",
+      "comment": "Sample selection and statistical protocol are clearly documented, but Study Design (p. 7), Sample Derivation (p. 8), Figure 1, and Discussion describe the 2020 HRS wave whereas the actual data and results are from HRS Wave 6 (2002). Align protocol description and Figure 1 with the wave actually analyzed."
+    },
+    "Analysis Plan": {
+      "status": "LATER",
+      "comment": "Analytic specification (forward stepwise logistic regression, entry p < .05, classification cutoff .19, Cramér's V, Hedges' g, z-tests vs. Theeke 2009) is clearly described. During peer review, reviewers should evaluate model fit and predictive utility at the .19 cutoff (68.51% accuracy vs. 80.50% majority-class baseline; Hosmer-Lemeshow p = .020) and unweighted estimation."
+    },
+    "Materials Transparency": {
+      "status": "MET",
+      "comment": "Met. HRS codebooks and RAND HRS Longitudinal File 2020 (V2) documentation are publicly accessible and linked."
+    },
+    "Data Transparency": {
+      "status": "REVISE",
+      "comment": "P1 wave mismatch remains unresolved in v2. Zenodo 10.5281/zenodo.24459556 ships the unchanged 'replication loneliness_dataset.dta' (42,405 rows x 23 cols, MD5 3a1f88d011af511ea70b64181e336c59) containing only r6* variables (Wave 6 = 2002; INW6 = 18,165 respondents), while v2 still claims the 2020 wave (Wave 15, which has INW15 = 15,723 respondents). Also clarify on p. 7 that the cumulative RAND 2020 (V2) file has 42,405 respondents (18,165 is Wave 6). Either deposit/analyze Wave 15 (2020) data or reframe the manuscript as a 2002 same-wave reproduction/robustness study."
+    },
+    "Analytic CodeTransparency": {
+      "status": "REVISE",
+      "comment": "Unchanged in v2 (MD5 f0ba228eec861f31bbac8184ff01a0a6). 'Replication Paper Code.do' does not run on the shared dataset: it loads unshipped 'randhrs1992_2020v2.dta', references non-existent un-waved variables (ragey_b, rcesd_lonely, rmstat, radl_walk1blk, etc.), has Stata syntax errors ('marital*=', multiline 'missing(' without '///', pasted un-commented tutorial text on lines 298-460), specifies backward stepwise ('stepwise, pe(.05) pr(.15)' without 'forward'), and computes Cohen's d rather than reported Hedges' g."
+    },
+    "Data Repository Standards": {
+      "status": "MET",
+      "comment": "Met (repository infrastructure). Data, code, and renamed 'RAND HRS Longitudinal File 2020.pdf' are openly archived under CC BY 4.0 on Zenodo (https://doi.org/10.5281/zenodo.24459556)."
+    },
+    "References": {
+      "status": "MET",
+      "comment": "Met. 24 references; key citations (Theeke 2009; Bugliari et al. 2024 RAND 2020 V2 documentation; HRS Cross-Wave Tracker) verified accurate and consistent."
+    },
+    "Statistical Reporting Issues": {
+      "status": "REVISE",
+      "comment": "Unchanged in v2: (1) Table 3 Widowed-Lonely is printed as 1,002 (57%) with unsupported footnote 'c Missing data (n = 20)' and chi2 = 1,030.72, whereas actual analytic data (n = 9,055) have 1,022 (58%), 0 missing, and Pearson chi2(6) = 1,055.46; (2) Tables 3-4 and prose report '<.005' instead of R2's 3-decimal p-value standard ('p < .001' below .001; exact 3-decimal p >= .001) and omit df on chi-square and t-tests; (3) Table 5 fine motor B = 0.158 vs. Table 6 B = 0.157."
+    },
+    "Effect Size Reporting": {
+      "status": "MET",
+      "comment": "Met (with minor rounding cleanup noted under Statistical Reporting Issues). Reports phi / Cramér's V in Table 3, Hedges' g with 95% CIs in Table 4, and ORs with 95% CIs plus McFadden (.157) and Nagelkerke (.229) pseudo-R2 in Table 5 (align SRH V = .216 -> .22 and Hedges' g = 0.347 -> 0.35, 0.397 -> 0.40)."
+    },
+    "URL Integrity": {
+      "status": "REVISE",
+      "comment": "Unchanged in v2: the GILC position-statement URL (https://www.gilc.global/about-us/our-position-statements) still returns HTTP 404. Zenodo 24459556, RAND TLA2097-1-v3, Pew 2025, WHO 2025, SCIRP, and Elsevier DOIs return HTTP 200 (HRS/academic publisher pages return bot-block 403)."
+    },
+    "Retractions": {
+      "status": "MET",
+      "comment": "Met. Zero retracted references detected in RetractionWatch (ChetaMeck)."
+    },
+    "OSF / Repository Links": {
+      "status": "MET",
+      "comment": "Met. Public Zenodo record https://doi.org/10.5281/zenodo.24459556 resolves (HTTP 200) with open access and no anonymization."
+    },
+    "Supplementary Materials": {
+      "status": "MET",
+      "comment": "Met (present on Zenodo; data/code alignment issues tracked under Data Transparency and Analytic CodeTransparency)."
+    },
+    "Open Access Availability (Preprint)": {
+      "status": "MET",
+      "comment": "Met. Preprint archived on the non-commercial UPenn institutional repository (https://doi.org/20.500.14332/62226.2)."
+    },
+    "Peer Review Transparency": {
+      "status": "REVISE",
+      "comment": "Manuscript is properly unmasked for R2 open peer review. Two minor items remain from v1: (1) add sample-size determination to complete the 21-word transparency statement in Study disclosures, and (2) state the reporting guideline followed (e.g., STROBE)."
+    },
+    "Plagiarism Check": {
+      "status": "MET",
+      "comment": "Met. Open-corpus PlagCheck (Europe PMC + OpenAlex): 1.1% overlap across 6 sources (120 of 203 phrases searched; standard epidemiological phrasing only; green)."
+    },
+    "Social Impact & Responsibility": {
+      "status": "MET",
+      "comment": "Met. Dedicated 'Social Impact and Responsibility' section addresses public-health campaigns (Foundation for Social Connection, Campaign to End Loneliness, GILC) and equity/representation gaps across immigrant/refugee, LGBTQ+, disabled/neurodivergent, and low-resource older adult populations."
+    },
+    "Run through Problematic Paper Screener": {
+      "status": "NOT CHECKED",
+      "comment": "Not run by automated pipeline; remains an optional Editorial Board manual check."
+    },
+    "Screen authors on Pubpeer": {
+      "status": "NOT CHECKED",
+      "comment": "Cited references screened via ChetaMeck (0 PubPeer flags); manual PubPeer author lookup not performed."
+    }
+  }
+}

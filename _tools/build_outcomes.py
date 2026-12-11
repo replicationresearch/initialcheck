@@ -62,7 +62,10 @@ REPRO = r"^REPROAI_REPORT\.html$"
 
 def find_report(out_dir):
     out_dir = Path(out_dir)
-    files = [p for p in out_dir.rglob("*") if p.is_file()]
+    files = [
+        p for p in out_dir.rglob("*")
+        if p.is_file() and not re.match(r"^v\d+$", p.relative_to(out_dir).parts[0], re.IGNORECASE)
+    ]
     found = {}
     for p in files:
         name = p.name

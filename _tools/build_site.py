@@ -285,6 +285,9 @@ def extract_provenance(outcomes_html: str) -> dict:
 
 def locate_report(path: Path, fname: str) -> str:
     for p in path.rglob(fname):
+        rel_parts = p.relative_to(path).parts
+        if rel_parts and re.match(r"^v\d+$", rel_parts[0], re.IGNORECASE):
+            continue
         return p.relative_to(path).as_posix()
     return fname
 
@@ -308,7 +311,7 @@ def regcheck_setup_banner(path: Path) -> str:
     return run_regcheck.regcheck_setup_banner_from_dir(path, heading_id="regcheck-setup-required")
 
 
-def checks_summary_html(path: Path) -> str:
+def checks_summary_html(path: Path, asset_prefix: str = "../") -> str:
     """Per-tool brief results, from summaries.json (plus auto RegCheck row if present)."""
     sj = read_json(path / "summaries.json")
     rc_data = _regcheck_result(path)
@@ -342,7 +345,7 @@ def checks_summary_html(path: Path) -> str:
         res_html = html.escape(str(result))
         if fname.startswith("regcheck_report") and is_rc_setup:
             res_html = '<span class="status status-amber">SETUP REQUIRED</span> ' + res_html
-        icon = check_icons.icon_img(check_icons.engine_for_filename(fname), asset_prefix="../")
+        icon = check_icons.icon_img(check_icons.engine_for_filename(fname), asset_prefix=asset_prefix)
         cell_inner = f'<span class="chk-cell">{icon}<a href="{href}" target="_blank">{html.escape(label)}</a></span>' if icon else f'<a href="{href}" target="_blank">{html.escape(label)}</a>'
         rows.append(
             f'<tr><td>{cell_inner}</td>'
@@ -352,7 +355,7 @@ def checks_summary_html(path: Path) -> str:
         rc_html = html.escape(rc_sum)
         if is_rc_setup:
             rc_html = '<span class="status status-amber">SETUP REQUIRED</span> ' + rc_html
-        rc_icon = check_icons.icon_img("regcheck", asset_prefix="../")
+        rc_icon = check_icons.icon_img("regcheck", asset_prefix=asset_prefix)
         rows.append(
             f'<tr><td><span class="chk-cell">{rc_icon}<a href="{url_enc(rc_rel)}" target="_blank">'
             'RegCheck (preregistration comparison)</a></span></td>'
@@ -380,13 +383,13 @@ def outcomes_html(findings: dict) -> list:
     return out
 
 
-def document_links(path: Path, reports) -> str:
+def document_links(path: Path, reports, asset_prefix: str = "../") -> str:
     """Documents & reports list, including the forms and machine-readable files."""
     items = []
     if (path / "manuscript.pdf").exists():
         items.append('<li><a href="manuscript.pdf" target="_blank">Manuscript (PDF)</a></li>')
     for rel, lbl in reports:
-        icon = check_icons.icon_img(check_icons.engine_for_filename(rel), asset_prefix="../")
+        icon = check_icons.icon_img(check_icons.engine_for_filename(rel), asset_prefix=asset_prefix)
         inner = f'<span class="chk-cell">{icon}<a href="{url_enc(rel)}" target="_blank">{html.escape(lbl)}</a></span>' if icon else f'<a href="{url_enc(rel)}" target="_blank">{html.escape(lbl)}</a>'
         items.append(f'<li>{inner}</li>')
     extra = [
@@ -459,6 +462,14 @@ body{font-family:var(--sans);max-width:1000px;margin:0 auto;padding:0 1rem 3rem;
 .r2-description{margin:1.4rem 0 0;max-width:74ch;line-height:1.65;color:var(--ink);}
 .r2-actions{display:flex;gap:.6rem;flex-wrap:wrap;padding:.7rem 0;margin-bottom:.5rem;
   border-bottom:2px solid var(--accent);}
+.r2-versions{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;padding:.65rem .85rem;
+  margin:.4rem 0 .4rem;background:var(--bg-alt);border:1px solid var(--rule);border-left:4px solid var(--accent);
+  border-radius:6px;font-size:.86rem;}
+.r2-versions-label{font-weight:700;color:var(--ink);margin-right:.25rem;}
+.ver-pill{display:inline-block;padding:.24rem .68rem;border-radius:999px;border:1px solid var(--accent);
+  background:#fff;color:var(--accent-dark);font-weight:700;font-size:.82rem;text-decoration:none;}
+.ver-pill:hover{background:var(--accent-soft);text-decoration:none;}
+.ver-pill.active{background:var(--accent-dark);border-color:var(--accent-dark);color:#fff;cursor:default;}
 .btn{display:inline-block;background:var(--accent-soft);color:var(--accent-dark);
   border:1px solid var(--accent);border-radius:.4rem;padding:.4rem .8rem;font-size:.85rem;
   font-weight:700;text-decoration:none;cursor:pointer;}
@@ -607,12 +618,25 @@ def render_index(submissions, out_dir, base, logo):
         label, color, note = signal_info(s.get("signal", ""))
         sig = signal_cell(label, color, note)
         date = html.escape(str(s.get("date", "")))
+        vers = s.get("versions") or []
+        if len(vers) > 1:
+            latest_href = html.escape(vers[-1]["site_rel"])
+            vlinks = ", ".join(
+                f'<a href="{html.escape(v["site_rel"])}">{html.escape(v["key"])}</a>'
+                for v in vers
+            )
+            sub_cell = f'<a href="{latest_href}">{sid}</a><span class="signal-note">Versions: {vlinks}</span>'
+            prev_dates = ", ".join(f'{v["key"]}: {v["date"]}' for v in vers[:-1])
+            date_cell = f'{date} ({html.escape(vers[-1]["key"])})<span class="signal-note">{html.escape(prev_dates)}</span>'
+        else:
+            sub_cell = f'<a href="{sid}/">{sid}</a>'
+            date_cell = date
         rows.append(
             f'<tr data-id="{int(str(s["id"]))}" data-title="{html.escape(title_text)}" '
             f'data-date="{date}" data-signal="{html.escape(label)}">'
-            f'<td><a href="{sid}/">{sid}</a></td>'
+            f'<td>{sub_cell}</td>'
             f'<td class="title-cell">{title}</td>'
-            f'<td>{date}</td>'
+            f'<td>{date_cell}</td>'
             f'<td>{sig}</td></tr>')
 
     if rows:
@@ -680,7 +704,31 @@ def render_email_block(letter, opt, sid):
 </div>"""
 
 
-def render_submission(sid, path, base, out_dir):
+def render_version_bar(versions: list, cur_key: str, root_rel: str) -> str:
+    if not versions or len(versions) < 2:
+        return ""
+    latest_key = versions[-1]["key"]
+    pills = []
+    for v in versions:
+        vnum = v["num"]
+        vlbl = v.get("label") or ("Initial submission" if vnum == 1 else "Pre-review revision")
+        vdate = v.get("date") or ""
+        latest_tag = ", latest" if v["key"] == latest_key else ""
+        text = f'Version {vnum}: {vlbl} ({vdate}{latest_tag})'
+        if v["key"] == cur_key:
+            pills.append(f'<span class="ver-pill active" aria-current="page">{html.escape(text)}</span>')
+        else:
+            href = root_rel + v["site_rel"]
+            pills.append(f'<a class="ver-pill" href="{html.escape(href)}">{html.escape(text)}</a>')
+    return (
+        '<nav class="r2-versions" aria-label="Check versions">'
+        '<span class="r2-versions-label">Check versions:</span>'
+        + "".join(pills)
+        + "</nav>"
+    )
+
+
+def render_submission(sid, path, base, out_dir, root_rel="../", versions=None, cur_ver="v1"):
     findings = read_json(path / "findings.json")
     oc = path / "OUTCOMES.html"
     oc_text = oc.read_text(encoding="utf-8") if oc.exists() else ""
@@ -689,6 +737,8 @@ def render_submission(sid, path, base, out_dir):
     doi = str(findings.get("doi", "")).strip()
     signal_raw = desk_signal_raw(findings)
     sig_label, sig_color, sig_note = signal_info(signal_raw)
+    ver_suffix = f" ({cur_ver})" if (versions and len(versions) > 1) else ""
+    storage_id = f"{sid}-{cur_ver}" if (versions and len(versions) > 1 and cur_ver != "v1") else str(sid)
 
     # Title
     if doi:
@@ -743,10 +793,10 @@ def render_submission(sid, path, base, out_dir):
                                  "outro": parsed["outro"]}
             blocks.append(render_email_block(letter, opt, sid))
         email_html = "".join(blocks)
-        email_js = (f"<script>window.R2_SUB={{id:{json.dumps(sid)},emails:{json.dumps(emails_js)}}};</script>")
+        email_js = (f"<script>window.R2_SUB={{id:{json.dumps(storage_id)},emails:{json.dumps(emails_js)}}};</script>")
 
     # Checks summary + outcomes + build provenance + optional RegCheck setup banner
-    checks_html = checks_summary_html(path)
+    checks_html = checks_summary_html(path, asset_prefix=root_rel)
     regcheck_banner = regcheck_setup_banner(path)
     outcomes = outcomes_html(findings)
     prov = extract_provenance(oc_text)
@@ -761,7 +811,7 @@ def render_submission(sid, path, base, out_dir):
 
     # Documents / reports
     reports = find_reports(path)
-    doc_html = document_links(path, reports) if (reports or (path / "manuscript.pdf").exists()) else ""
+    doc_html = document_links(path, reports, asset_prefix=root_rel) if (reports or (path / "manuscript.pdf").exists()) else ""
 
     # Assemble page sections (in order) for the floating TOC
     sections = []
@@ -791,21 +841,24 @@ def render_submission(sid, path, base, out_dir):
         toc_html = ""
     content = "".join(s["html"] for s in sections)
 
+    version_bar = render_version_bar(versions or [], cur_ver, root_rel)
+
     page = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(title)} — R2 initial check</title>
-<link rel="icon" type="image/png" href="../favicon.png?v=red">
+<title>{html.escape(title)}{html.escape(ver_suffix)} — R2 initial check</title>
+<link rel="icon" type="image/png" href="{root_rel}favicon.png?v=red">
 <style>{CSS}</style></head><body>
 <header class="r2-header">
-  <img src="../logo.png?v=red" alt="Replication Research (R2)" class="r2-logo">
+  <img src="{root_rel}logo.png?v=red" alt="Replication Research (R2)" class="r2-logo">
   <div class="r2-brand">
-    <p class="r2-kicker"><a href="../index.html">← All submissions</a></p>
+    <p class="r2-kicker"><a href="{root_rel}index.html">← All submissions</a></p>
     <h1>Initial editorial check</h1>
-    <p class="r2-id">Submission <strong>{html.escape(sid)}</strong>: assessed {html.escape(date_str)}</p>
+    <p class="r2-id">Submission <strong>{html.escape(str(sid) + ver_suffix)}</strong>: assessed {html.escape(date_str)}</p>
     {prov_html}
   </div>
 </header>
+{version_bar}
 <div class="r2-actions">
   <a class="btn" href="findings.json" download>JSON</a>
   <a class="btn ghost" href="manuscript.pdf" target="_blank">Manuscript</a>
@@ -849,17 +902,23 @@ def _ensure_subpage_branding(dest: Path, out_dir: Path, logo: Path):
             with html_file.open("rb") as fh:
                 head_chunk = fh.read(32768)
             low = head_chunk.lower()
+            rel_depth = len(html_file.relative_to(out_dir).parts) - 1
+            fav_href = ("../" * rel_depth) + "favicon.png?v=red"
             full_bytes = None
             if not (b'rel="icon"' in low or b"rel='icon'" in low or b'rel="shortcut icon"' in low):
                 m = re.search(rb"<head\b[^>]*>", head_chunk, re.IGNORECASE)
                 if m:
                     ins_at = m.end()
-                    rel_depth = len(html_file.relative_to(out_dir).parts) - 1
-                    fav_href = ("../" * rel_depth) + "favicon.png?v=red"
                     tag = f'\n<link rel="icon" type="image/png" href="{fav_href}">'.encode("utf-8")
                     full_bytes = html_file.read_bytes()
                     full_bytes = full_bytes[:ins_at] + tag + full_bytes[ins_at:]
-            if html_file.parent == dest and html_file.name != "index.html":
+            else:
+                m_fav = re.search(rb'href="(?:\.\./)*favicon\.png(?:\?[^"]*)?"', head_chunk)
+                want_attr = f'href="{fav_href}"'.encode("utf-8")
+                if m_fav and m_fav.group(0) != want_attr:
+                    full_bytes = html_file.read_bytes()
+                    full_bytes = full_bytes.replace(m_fav.group(0), want_attr, 1)
+            if html_file.name in ("OUTCOMES.html", "ANNOTATED_manuscript.html"):
                 if full_bytes is None:
                     full_bytes = html_file.read_bytes()
                 if b'src="logo.png"' in full_bytes:
@@ -870,6 +929,21 @@ def _ensure_subpage_branding(dest: Path, out_dir: Path, logo: Path):
             pass
 
 
+def find_version_dirs(path: Path) -> list:
+    """Return sorted [(ver_num, ver_key, ver_path), ...] for v2, v3, ... subdirs."""
+    out = []
+    for sub in path.iterdir():
+        if not sub.is_dir():
+            continue
+        m = re.match(r"^v(\d+)$", sub.name, re.IGNORECASE)
+        if not m:
+            continue
+        vnum = int(m.group(1))
+        if vnum >= 2 and ((sub / "findings.json").exists() or (sub / "OUTCOMES.html").exists()):
+            out.append((vnum, f"v{vnum}", sub))
+    return sorted(out, key=lambda x: x[0])
+
+
 def build(results_dir: Path, out_dir: Path, base: str, logo: Path):
     out_dir.mkdir(parents=True, exist_ok=True)
     submissions = []
@@ -878,17 +952,55 @@ def build(results_dir: Path, out_dir: Path, base: str, logo: Path):
         if dest.exists():
             shutil.rmtree(dest)
         shutil.copytree(path, dest)
-        render_submission(sid, path, base, dest)
+
+        v1_findings = read_json(path / "findings.json")
+        ver_dirs = find_version_dirs(path)
+        versions = [{
+            "num": 1,
+            "key": "v1",
+            "label": str(v1_findings.get("version_label") or "Initial submission"),
+            "date": extract_date(path),
+            "site_rel": f"{sid}/",
+            "path": path,
+            "findings": v1_findings,
+        }]
+        for vnum, vkey, vpath in ver_dirs:
+            vf = read_json(vpath / "findings.json")
+            versions.append({
+                "num": vnum,
+                "key": vkey,
+                "label": str(vf.get("version_label") or "Pre-review revision"),
+                "date": extract_date(vpath),
+                "site_rel": f"{sid}/{vkey}/",
+                "path": vpath,
+                "findings": vf,
+            })
+
+        render_submission(sid, path, base, dest, root_rel="../", versions=versions, cur_ver="v1")
+        for v in versions[1:]:
+            vdest = dest / v["key"]
+            render_submission(sid, v["path"], base, vdest, root_rel="../../", versions=versions, cur_ver=v["key"])
+            if logo and logo.exists():
+                try:
+                    shutil.copyfile(logo, vdest / "logo.png")
+                except Exception:
+                    pass
         _ensure_subpage_branding(dest, out_dir, logo)
-        meta = {"id": sid}
-        findings = read_json(path / "findings.json")
-        meta["signal"] = desk_signal_raw(findings)
-        meta["doi"] = findings.get("doi", "")
-        oc = path / "OUTCOMES.html"
-        if oc.exists():
-            meta["title"] = extract_title(oc.read_text(encoding="utf-8"))
+
+        latest = versions[-1]
+        latest_path = latest["path"]
+        latest_findings = latest["findings"]
+        meta = {"id": sid, "versions": [{k: v[k] for k in ("num", "key", "label", "date", "site_rel")} for v in versions]}
+        meta["signal"] = desk_signal_raw(latest_findings) or desk_signal_raw(v1_findings)
+        meta["doi"] = latest_findings.get("doi", "") or v1_findings.get("doi", "")
+        for cand_p in (latest_path / "OUTCOMES.html", path / "OUTCOMES.html"):
+            if cand_p.exists():
+                t = extract_title(cand_p.read_text(encoding="utf-8"))
+                if t:
+                    meta["title"] = t
+                    break
         meta.setdefault("title", str(sid))
-        meta["date"] = extract_date(path)
+        meta["date"] = latest["date"]
         submissions.append(meta)
 
     if logo and logo.exists():

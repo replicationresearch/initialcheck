@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annotated manuscript - Replication Study: Predictors of Loneliness in U.S. Adults Over Age Sixty-Five (v2)</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<style>
+:root {
+  --bg:#ffffff; --panel:#f6f6f8; --panel2:#eaeaf0; --line:#dcdce4;
+  --text:#1a1a22; --muted:#6b6b7b; --accent:#009dd0; --link:#1a56db;
+  --green:#2e7d32; --yellow:#c9a227; --red:#c0392b; --orange:#e67e22;
+  --blue:#2980b9; --grey:#7f8c8d;
+}
+[data-theme="dark"] {
+  --bg:#1e1e2e; --panel:#27273a; --panel2:#31314a; --line:#3b3b58;
+  --text:#e6e6ee; --muted:#9a9ab5; --accent:#009dd0; --link:#7aa2f7;
+  --green:#2e7d32; --yellow:#c9a227; --red:#c0392b; --orange:#e67e22;
+  --blue:#2980b9; --grey:#7f8c8d;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Segoe UI',system-ui,sans-serif; margin:0; padding:0;
+       background:var(--bg); color:var(--text); line-height:1.5; }
+header { background:var(--panel); padding:18px 32px; border-bottom:1px solid var(--line);
+         display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.header-left { display:flex; align-items:center; gap:16px; }
+.header-left .logo { height:48px; width:auto; }
+header h1 { margin:0 0 4px; font-size:1.2rem; }
+header .sub { color:var(--muted); margin:0; font-size:.85rem; }
+.theme-toggle { background:var(--panel2); color:var(--text); border:1px solid var(--line);
+                width:38px; height:38px; padding:0; border-radius:8px; cursor:pointer; }
+.banner { background:var(--panel); border-left:4px solid var(--accent); margin:16px 32px;
+          padding:12px 16px; border-radius:6px; font-size:.9rem; }
+.layout { display:flex; gap:24px; align-items:flex-start; max-width:1500px;
+          margin:0 auto; padding:0 32px; }
+.content { flex:1 1 auto; min-width:0; max-width:820px; }
+.sidebar { flex:0 0 360px; position:sticky; top:16px; max-height:calc(100vh - 32px);
+           overflow-y:auto; padding-right:4px; }
+@media (max-width: 1100px) {
+  .layout { flex-direction:column; }
+  .sidebar { position:static; max-height:none; width:100%; overflow:visible; }
+}
+
+/* --- manuscript --- */
+.manuscript { font-family:Georgia,'Times New Roman',serif; font-size:1.05rem; }
+.manuscript p { margin:.85rem 0; text-align:justify; }
+.manuscript h3.sec { font-family:'Segoe UI',system-ui,sans-serif; font-size:1.05rem;
+       margin:1.6rem 0 .6rem; padding:.4rem .6rem; background:var(--panel);
+       border-left:4px solid var(--accent); border-radius:4px; }
+.manuscript .cite { color:var(--muted); font-size:.9em; }
+.manuscript .figure { margin:1.2rem 0; padding:.8rem; background:var(--panel);
+       border:1px solid var(--line); border-radius:6px; }
+.manuscript .figure .cap { font-family:'Segoe UI',system-ui,sans-serif;
+       font-size:.8rem; color:var(--muted); margin-bottom:.5rem; }
+.manuscript .figure table { width:100%; border-collapse:collapse; font-size:.85rem;
+       font-family:'Segoe UI',system-ui,sans-serif; }
+.manuscript .figure table td, .manuscript .figure table th { border:1px solid var(--line);
+       padding:3px 6px; vertical-align:top; }
+.manuscript .figdesc { font-size:.85rem; color:var(--muted); font-family:'Segoe UI',system-ui,sans-serif; }
+.manuscript .figimg { color:var(--muted); font-style:italic; padding:1rem 0; }
+.manuscript .note { font-size:.85rem; color:var(--muted); border-top:1px solid var(--line);
+       padding:.5rem 0; font-family:'Segoe UI',system-ui,sans-serif; }
+details.refs { margin-top:2rem; }
+details.refs summary { cursor:pointer; font-weight:600; color:var(--accent); }
+details.refs p { font-size:.9rem; }
+
+/* --- highlights --- */
+mark { padding:0 .1em; border-radius:2px; }
+mark.h-red { background:#ffcdd2; }
+mark.h-orange { background:#ffe0b2; }
+mark.h-yellow { background:#fff3cd; }
+mark.h-green { background:#c8e6c9; }
+mark.h-blue { background:#bbdefb; }
+mark.h-grey { background:#e0e0e0; }
+
+/* --- sidebar cards --- */
+.panel-src { font-size:.85rem; text-transform:uppercase; letter-spacing:.5px;
+       color:var(--muted); border-bottom:1px solid var(--line); padding-bottom:.3rem;
+       margin:1.2rem 0 .5rem; }
+.panel-src .cnt { background:var(--panel2); color:var(--muted); border-radius:10px;
+       padding:1px 8px; font-size:.75em; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:8px;
+       padding:10px 12px; margin:.6rem 0; border-left:4px solid var(--grey); }
+.card.red { border-left-color:var(--red); }
+.card.orange { border-left-color:var(--orange); }
+.card.yellow { border-left-color:var(--yellow); }
+.card.green { border-left-color:var(--green); }
+.card.blue { border-left-color:var(--blue); }
+.card.grey { border-left-color:var(--grey); }
+.card-head { display:flex; align-items:center; gap:8px; margin-bottom:4px; }
+.badge { font-size:.72rem; padding:2px 8px; border-radius:10px; color:#fff; font-weight:700; }
+.badge.red { background:var(--red); } .badge.orange { background:var(--orange); }
+.badge.yellow { background:var(--yellow); } .badge.green { background:var(--green); }
+.badge.blue { background:var(--blue); } .badge.grey { background:var(--grey); }
+.card-id { font-size:.75rem; color:var(--muted); }
+.card .jump { margin-left:auto; font-size:.8rem; color:var(--link); text-decoration:none; }
+.card .jump:hover { text-decoration:underline; }
+.card .jump.off { color:var(--muted); font-size:.72rem; font-style:italic; }
+.card h4 { margin:.1rem 0 .3rem; font-size:.95rem; }
+.card-body { font-size:.85rem; color:var(--text); }
+.card-body strong { color:var(--text); }
+.summary-bar { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:1rem; }
+.summary-bar .s { background:var(--panel); border:1px solid var(--line); border-radius:8px;
+       padding:6px 12px; font-size:.8rem; }
+.summary-bar .s b { display:block; font-size:1.1rem; color:var(--accent); }
+</style></head><body>
+<header>
+  <div class="header-left">
+    <img src="logo.png" alt="R2" class="logo" onerror="this.style.display='none'">
+    <div>
+      <h1>Annotated manuscript</h1>
+      <p class="sub">Replication Study: Predictors of Loneliness in U.S. Adults Over Age Sixty-Five (v2) (Submission 027 (v2), 2026-12-11)</p>
+    </div>
+  </div>
+  <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode">◐</button>
+</header>
+<div class="banner">Everything is read-only. Highlights are placed automatically
+from the findings; click a highlight or a card to jump between them.
+<b>9/32</b> findings have at least one highlight in the text.</div>
+<div class="layout">
+  <div class="content manuscript" id="manuscript">
+<h3 class="sec" id="sec-replication-study-predictors-of-loneliness-in-u-s-adults-over-age-sixty-five">Replication Study: Predictors of Loneliness in U.S. Adults Over Age Sixty-Five</h3><p>Loneliness has emerged as a significant public health concern among older adults, particularly given recent estimates that foreshadow a near tripling of the number of older adults globally <span class="cite">(World Health Organization, 2025)</span>. Defined as an involuntary, subjective state of lacking desired affection and closeness to a significant or intimate other (i.e., emotional loneliness) or to close friends and family (i.e., relational loneliness), loneliness is linked to adverse health outcomes among older adults, including depression, cognitive decline, and increased mortality risk <span class="cite">(Barnes et al., 2022;</span><span class="cite">Hawkley et al., 2019)</span>. There is an urgent need to identify predictors of loneliness in older adults in order to inform the design of effective interventions and public health strategies to promote social connection among those at highest risk for loneliness (Office of the Surgeon General, 2023; <span class="cite">Theeke &amp; Mallow, 2015)</span>.</p><p>This study seeks to replicate analyses conducted by <span class="cite">Theeke (2009)</span>, which examined predictors of loneliness among older adults using data from the <span class="cite">Health and Retirement Study (HRS)</span>. That prior study identified sociodemographic factors (e.g., marital status, living arrangement) and health-related variables (e.g., chronic conditions, functional impairments) as key contributors to loneliness. <span class="cite">Theeke&#x27;s (2009)</span> investigation of loneliness using HRS data offers a potential touchstone for studies of loneliness; HRS follows a large, representative sample of Americans aged 50 and older for decades, providing a rich dataset to study changes in health, work, and financial status over time <span class="cite">(Sonnega &amp; Weir, 2014)</span>. Additional work using the HRS has also linked loneliness to health and lifespan <span class="cite">(Crowe et al., 2021)</span>. The HRS also has a global linkage to about 30 sister studies around the world <span class="cite">(Sonnega &amp; Weir, 2014)</span>, facilitating crosscultural comparisons. The present replication aims to assess the robustness of <span class="cite">Theeke&#x27;s (2009)</span> findings, particularly in the context of changes in HRS variables and differences in statistical methodology.</p><p>One challenge in replication studies is the evolution of variable definitions over time. In the HRS dataset, certain variables have undergone recoding, modification, or removal, which may impact the comparability of results. For example, <span class="cite">Theeke (2009)</span> used specific chronic disease indicators to construct a composite measure, but these variables may now be recorded differently or require alternative operationalization. We aim to align contemporary HRS variables as closely as possible with those in <span class="cite">Theeke&#x27;s (2009)</span> study, recognizing that exact replication may not be feasible. By documenting these differences and their implications, we aim to contribute to broader discussions of replicability, data comparability, and methodological transparency in aging research and observational research more broadly <span class="cite">(Nosek et al., 2022)</span>.</p><p>In addition to methodological queries, it is essential to contextualize loneliness as a public health issue. Research has consistently demonstrated that loneliness is not only a social or emotional experience. Studies indicate that chronic loneliness is associated with increased inflammatory markers and cardiovascular disease risk <span class="cite">(Harrington et al., 2023)</span>, higher rates of hospitalization and healthcare utilization <span class="cite">(Geller et al., 1999;</span><span class="cite">Gerst-Emerson &amp; Jayawardhana, 2015)</span>. Moreover, cognitive decline and dementia have been associated with loneliness and social isolation <span class="cite">(Freak-Poli et al., 2022;</span><span class="cite">Harrington et al., 2023)</span>. Given these implications, replication efforts are necessary to confirm past findings and ensure their contemporary relevance. If key predictors of loneliness have shifted, this may suggest a need for updated intervention strategies that address modern aging challenges, such as digital social engagement, community-based support, and healthcare access.</p><p>This replication study will examine whether <span class="cite">Theeke&#x27;s (2009)</span> key findings hold in the currently available HRS dataset, which contains inconsistencies with the dataset analyzed in the original study. By systematically evaluating the impact of variable modifications and statistical methodologies, this study aims to assess the robustness of predictors of loneliness identified in the original study using updated HRS data. In addition to evaluating the impact of methodological variations on statistical results, it also contributes to the discourse on research replicability, particularly in large-scale epidemiological studies. Findings from this study will inform both methodological best practices for replication research and evidence-based approaches for addressing loneliness among older adults.</p><h3 class="sec" id="sec-methods">Methods</h3><h3 class="sec" id="sec-study-design">Study Design</h3><p>A cross-sectional design was employed to replicate the study by <span class="cite">Theeke (2009)</span>, who analyzed multiple sociodemographic and health-related variables as predictors of loneliness among older community-dwelling adults in the United States (U.S.). The original study analyzed the 2002 wave of the HRS, while the present study used the same data source but in a <mark class="h-LEE-001" data-find="LEE-001">subsequent wave (2020)</mark>, with closely matched variables and the same analytic approach. Given changes in survey versions and differences in respondents and time period, this study serves as a close replication <span class="cite">(Hüffmeier et al., 2016)</span>.</p><h3 class="sec" id="sec-sample-derivation">Sample Derivation</h3><p>The current study used the RAND HRS Longitudinal Data File <mark class="h-LEE-004" data-find="LEE-004">2020, version 2</mark> <span class="cite">(Bugliari et al., 2024)</span>, which is a cleaned version of HRS data (available on the HRS website <span class="cite">http://hrsonline.isr.umich.edu/index.html</span>), a biennial longitudinal survey that began in 1992 and is administered by the Institute for Social Research at the University of Michigan <span class="cite">(Sonnega &amp; Weir, 2014)</span>. This file includes data from the inception of the survey through 2020. Study sample selection is shown in <mark class="h-study-protocol" data-find="study-protocol">Figure </mark><mark class="h-study-protocol" data-find="study-protocol"><span class="cite">1</span></mark>. There were <mark class="h-LEE-001" data-find="LEE-001">18,165 participants in the RAND HRS Longitudinal Data File 2020</mark>.</p><h3 class="sec" id="sec-figure-1"><mark class="h-LEE-001" data-find="LEE-001">Figure 1</mark></h3><h3 class="sec" id="sec-sample-selection-flow-chart">Sample Selection Flow Chart</h3><p>The analytic sample in the current study included participants who were aged 65 or older. Individuals who had a proxy respond to the survey or were missing information for study variables were excluded. These criteria resulted in a final sample of 9,055 individuals. Notably, this sample size differs from the original study&#x27;s, which included 8,932 participants. This difference is expected, as the two studies use <mark class="h-LEE-001" data-find="LEE-001">different survey waves </mark><mark class="h-LEE-001" data-find="LEE-001"><span class="cite">(2002 vs. 2020</span></mark><mark class="h-LEE-001" data-find="LEE-001">)</mark> and therefore have changes in respondents. Whether missing data, such as the living arrangement variable, contributed to exclusions in Theeke&#x27;s study cannot be determined from the original report.</p><h3 class="sec" id="sec-statistical-approach">Statistical Approach</h3><p>Data cleaning involved checking for duplicate observations, missing values, and inconsistencies in variable coding relative to the original <span class="cite">Theeke (2009)</span> study. Descriptive statistics were generated to summarize sample characteristics. Frequency distributions were produced for categorical variables, and independent-samples t-tests were used to compare continuous variables between lonely and non-lonely groups. Bivariate associations were assessed using chi-square tests for categorical variables. Cramér&#x27;s V and Hedges&#x27; g were reported for the effect sizes of chi-square tests and mean differences, respectively. To identify independent predictors of loneliness, a forward stepwise logistic regression was performed (entry criterion of p &lt; .05; classification cutoff = .19, consistent with Theeke, who set it to the sample prevalence of loneliness to limit Type I errors), with loneliness (yes/no) as the dependent variable. Identified variables included gender, age, marital status, self-reported health, number of chronic illnesses, gross and fine motor impairment, home care use, and number of doctor visits. Marital status and self-reported health were entered as categorical variables. Model fit was evaluated using the Hosmer-Lemeshow goodness-of-fit test, the likelihood-ratio chi-square test against the interceptonly model, McFadden and Nagelkerke pseudo-R 2 , and classification accuracy. Odds ratios (ORs) and 95% confidence intervals (CIs) were reported. No survey weights were applied.</p><p>Analyses were carried out using Stata v17.</p><p>Replication success was determined based on the retention and direction of each predictor; whether each replication odds ratio fell within the 95% CI of the original and vice versa; and z tests of the difference between corresponding coefficients.</p><h3 class="sec" id="sec-results">Results</h3><h3 class="sec" id="sec-sample-description">Sample Description</h3><p>The study sample included 9,055 participants ranging in age from 65 to 109 years. The mean age for the sample was 74.3 years (SD = 7.10) with a mode of 65 years. The sample was 59% female and 41% male. About half (56%) of participants were married and 30% were widowed (<mark class="h-LEE-001" data-find="LEE-001">Table </mark><mark class="h-LEE-001" data-find="LEE-001"><span class="cite">1</span></mark>). Twenty percent of the sample reported feeling lonely, and most (72%) participants reported being in excellent, very good, or good health (Table <span class="cite">2</span>). Most of the participants (88%) had at least one chronic illness. However, only 8% had used home care within the past two years, and about three-quarters of the sample (74%) had no reported problems with gross motor function.</p><p>Table <span class="cite">2</span> Health-Related Sample Characteristics (n = 9,055)</p><h3 class="sec" id="sec-distributional-differences-in-categorical-sample-characteristics">Distributional Differences in Categorical Sample Characteristics</h3><p>Statistically significant differences were observed between categories of gender, marital status, self-reported health, and use of home care for participants who were lonely versus not lonely (all <mark class="h-LEE-005" data-find="LEE-005">p &lt; .005</mark>;</p><p><mark class="h-LEE-003" data-find="LEE-003">Table 3</mark>). Similar to the original study, female individuals made up a larger portion of the lonely vs. the not-lonely group (69% vs. 56%, respectively) Variable Category n (%) Felt lonely Yes 1,766 (20) No 7,289 (80) Self-report of health Excellent 912 (10) Very good 2,547 (28) Good 3,055 (34) Fair 1,843 (20) Poor 698 (7.8) Use of home care Yes 704 (7.8) No 8,351 (92) Number of chronic illnesses None 1,120 (12) One 2,356 (26) Two 2,541 (28) Three 1,782 (20) Four or more 1,256 (14) Gross motor impairment No problem area 6,688 (74) One problem area 1,093 (12) Two problem areas 634 (7.0) Three problem areas 640 (7.1) Fine motor impairment No problem area 7,726 (85) One problem area 1,027 (11) Two problem areas 237 (2.6) Three problem areas 65 (&lt;1)</p><p>than males (31% vs. 44%). Among marital status groups, more widowed individuals were lonely (57%) than those who were partnered (1%) or separated (2%). Self-rated health was notably worse among those who were lonely, with 16% of lonely participants rating their health as &quot;poor,&quot; compared to only 5% of those who were not lonely. Additionally, individuals who were lonely were more likely than those who were not lonely to report using home care services within the past two years (12% vs. 7%, respectively). Effect sizes were small for gender (φ = .10), medium for marital status (V = .34), small-to-medium for selfreported health (V = .21), and very small for home care use (φ = .08). e Effect size φ = .08</p><h3 class="sec" id="sec-comparisons-between-lonely-and-not-lonely-groups">Comparisons Between Lonely and Not Lonely Groups</h3><p>Independent samples t-tests comparing group means for continuous variables showed that those who were lonely were older (76.02 vs. 73.87 years, <mark class="h-LEE-005" data-find="LEE-005">p &lt; .005</mark>) and reported more chronic illnesses (2.39 vs. 1.93, p &lt; .005) than those who were not lonely (<mark class="h-effect-size-reporting" data-find="effect-size-reporting">Table </mark><mark class="h-effect-size-reporting" data-find="effect-size-reporting"><span class="cite">4</span></mark>). Those who were lonely also had more motor impairments, both gross (0.96 vs. 0.41, p &lt; .005) and fine (0.34 vs. 0.15, p &lt; .005). In addition, those who were lonely reported more doctor visits (13.22 vs. 10.09, p &lt; .005). These results indicate that loneliness was associated with older age, more chronic illnesses, greater motor impairment, and more doctor visits. Standardized mean differences were small for age, number of doctor visits, number of chronic illnesses, and fine motor impairment (Hedges&#x27; g between 0.18 and 0.39) and medium for gross motor impairment (g = 0.54). </p><h3 class="sec" id="sec-cross-sectional-predictors-of-loneliness">Cross-Sectional Predictors of Loneliness</h3><p>Results of forward stepwise logistic regression analysis for predictors of loneliness are shown in <mark class="h-effect-size-reporting" data-find="effect-size-reporting">Table </mark><mark class="h-effect-size-reporting" data-find="effect-size-reporting"><span class="cite">5</span></mark>. The final predictors included in the model are self-report of health, number of chronic illnesses, gross motor impairment, fine motor impairment, and marital status. The Hosmer-Lemeshow goodness-of-fit test statistic showed a chi-square of 18.13 (df = 8, n = 9,055), p = .02, indicating a poor fit, while the omnibus likelihood-ratio chi-square was 1401.74 (df = 12, n = 9,055), <mark class="h-LEE-005" data-find="LEE-005">p &lt; .001</mark>. Explained variance was modest (McFadden pseudo-R 2 = .157; Nagelkerke pseudo-R 2 = .229). The model accurately predicted 77.35% of yes (lonely) responses and 66.37% of no (not lonely) responses, with an overall accuracy of 68.51%.</p><p>As in the original study, marital status had the largest odds ratio, followed, in order, by poor self-report of health, gross motor impairment, fine motor impairment, and number of chronic illnesses. Age, gender, use of home care, and number of doctor visits were not independent predictors of loneliness in these analyses.</p><p>While the lonely group had a higher Lonely (n = 1766) Non-lonely (n = 7289) Significance Variable Mean SD Mean SD t P Age 76.02 7.67 73.87 6.89 11.50 &lt;.005 Number of chronic illnesses 2.39 1.46 1.93 1.30 13.09 &lt;.005 Gross motor impairment 0.96 1.36 0.41 0.92 20.55 &lt;.005 Fine motor impairment 0.34 0.68 0.15 0.44 14.96 &lt;.005 Number of doctor visits 13.22 20.6 10.09 16.36 6.84 &lt;.005 percentage of women (69%) compared to the not lonely group (56%), female gender was not predictive of loneliness. Only a small portion (8%) of the study sample used home care despite the high prevalence of chronic illness reported by the sample. The overall mean number of doctor visits for both groups was high, with the lonely group having a mean of 13.22 (SD = 20.60) visits and the non-lonely group having a mean of 10.09 (SD = 16.36) visits in a two-year period. The greater number of doctor visits in the lonely group may reflect their having higher numbers of chronic illnesses, low self-reported health, and more functional impairment (all p &lt; .05). </p><h3 class="sec" id="sec-comparison-with-theeke-2009">Comparison with Theeke (2009)</h3><p>Overall, the odds ratios for the present study were similar to the original study, with no statistically significant differences (all p ≥ .095). Numerically, the odds ratios for number of chronic illnesses and fine motor impairment were smaller in the replication than in the original study (% odds ratio difference of 1.2% and 3.2%, respectively). In contrast, all other estimates were larger (<mark class="h-LEE-005" data-find="LEE-005">Table </mark><mark class="h-LEE-005" data-find="LEE-005"><span class="cite">6</span></mark>). The largest percentage differences in odds ratios were for separated/divorced (+22%), widowed (+20%), and never married (+20%) vs. married. For coefficients, the largest difference was with the gross motor impairment variable (B = 0.118 vs. 0.160).</p><p>Hosmer-Lemeshow chi-square (8, N = 9055) = 18.13, P = .020. Age, Gender, Use of Home Care, and Number of Physician Contacts did not remain in model as explanatory variables for loneliness. The final model was constructed using forward stepwise logistic regression with a variable entry criterion of p &lt; .05 and a classification cutoff of .19 (reflecting prevalence of loneliness). OR = odds ratio; 95% CI = 95% confidence interval.</p><h3 class="sec" id="sec-table-6">Table 6</h3><p>Original <span class="cite">(Theeke, 2009)</span> </p><h3 class="sec" id="sec-vs-replication-study-logistic-regression-estimates">vs. Replication Study Logistic Regression Estimates</h3><h3 class="sec" id="sec-discussion">Discussion</h3><p>This study is a close replication of the study conducted by <span class="cite">Theeke (2009)</span>. The findings from this replication study align with those of the original study, which identified poor selfreport of health, gross and fine motor impairment, number of chronic illnesses, and non-married status as important predictors of loneliness. The findings in the current study identified the same predictors and produced the same direction of effect, with most replication odds ratios similar in magnitude to the original estimates. While these findings suggest strong overall convergence between the two studies, the present analysis only shows that the differences were not statistically significant and does not necessarily claim the two models are equivalent.</p><p>Variable Original B (SE) Replication B (SE) Original OR [95% CI] Replication OR [95% CI] % OR Change p Self-report of health Excellent Very good Good Fair Poor Number of chronic illnesses Gross motor impairment Fine motor impairment Marital Status Married Married, spouse absent Partnered Separated/Divorced Widowed Never married 0.249 (0.133) 0.374 (0.130) 0.744 (0.138) 1.179 (0.160) 0.082 (0.024) 0.118 (0.023) 0.191 (0.056) 2.474 (0.252) 0.573 (0.247) 1.155 (0.119) 1.599 (0.089) 1.112 (0.175) 0.257 (0.130) 0.401 (0.127) 0.788 (0.134) 1.188 (0.156) 0.071 (0.023) 0.160 (0.030) 0.157 (0.058) 2.521 (0.248) 0.589 (0.246) 1.354 (0.100) 1.784 (0.066) 1.298 (0.162) (ref) 1.00 1.282 [0.988, 1.664] 1.453 [1.125, 1.877] 2.104 [1.605, 2.758] 3.250 [2.373, 4.451] 1.086 [1.036, 1.137] 1.126 [1.076, 1.178] 1.211 [1.086, 1.350] (ref) 1.00 11.87 [7.249, 19.44] 1.774 [1.094, 2.877] 3.174 [2.515, 4.004] 4.946 [4.157, 5.885] 3.039 [2.158, 4.280] ref (1.00) 1.293 [1.001, 1.669] 1.494 [1.164, 1.918] 2.200 [1.692, 2.859] 3.279 [2.417, 4.449] 1.073 [1.026, 1.123] 1.173 [1.106, 1.244] 1.172 [1.046, 1.312] ref (1.00) 12.43 [7.649, 20.22] 1.802 [1.112, 2.921] 3.874 [3.184, 4.714] 5.953 [5.232, 6.774] 3.660 [2.665, 5.028] +0.9% +2.8% +4.6% +0.9% -1.2% +4.2% -3.2% +4.7% +1.6% +22% +20% +20% .966 .882 .819 .968 .741 .267 .682 .894 .963 .200 .095 .435</p><p>Note. Original estimates are taken from <mark class="h-LEE-005" data-find="LEE-005">Table </mark><mark class="h-LEE-005" data-find="LEE-005"><span class="cite">5</span></mark> of <span class="cite">Theeke (2009)</span> and replication estimates from Table <span class="cite">5</span> of this paper. p-value determined using z-test. OR = odds ratio; 95% CI = 95% confidence interval; % OR Change = (replication OR -original OR) / original OR.</p><p>A key difference between studies was the absence of the &quot;living arrangement&quot; variable, which was first introduced in the 2002 HRS dataset used by <span class="cite">Theeke (2009)</span>. However, it was removed in subsequent years, likely to streamline the study interview, as participants&#x27; marital status took priority over other living arrangement responses <span class="cite">(Health and Retirement Study, 2026)</span>. Given that <span class="cite">Theeke&#x27;s (2009)</span> results identified marital status as the primary explanatory variable for loneliness and living arrangement as the least significant, it follows that losing the living arrangement variable in the present study did not lead to major differences in findings between the two studies. Still, because living alone is closely related to widowhood and being unmarried, we cannot rule out that its absence may have influenced the marital status estimates.</p><p>Overall, logistic regression analysis showed that the magnitude of the associations in the current replication study appeared larger for most variables than in the original study; however, none of the differences were statistically significant. A possible explanation for this may be the absence of the living arrangement variable from our models and/or <mark class="h-LEE-001" data-find="LEE-001">period differences between 2002 and 2020</mark>. Nevertheless, these analyses demonstrate that a study of a large, public epidemiological survey can be approximately replicated.</p><p>The current study found that marital status is a significant predictor of loneliness in older adults. These findings are consistent with those from other studies using data from outside the U.S., such as Israel and the United Kingdom, and/or longitudinal designs <span class="cite">(Hajek &amp; König, 2020;</span><span class="cite">Victor &amp; Bowling, 2012)</span>. In other words, despite the passage of time since the original study was published in 2009, the association between marital status and loneliness appears to persist over time in the U.S. and is consistent with studies from other countries. Further research directly comparing loneliness across cultures may show how population-level patterns in relationships shape societal levels of loneliness.</p><p>While marriage remains less common than in the past, recent relationship trends in the U.S. show a slight increase in cohabitation and marriage rates, alongside a decline in the number of unpartnered adults <span class="cite">(Fry, 2025)</span>. More recent studies of loneliness are unpacking the factors that contribute to loneliness, suggesting, for example, that the quality of the relationship may be the key feature, or underlying factor, that is protective against loneliness <span class="cite">(Hsu et al., 2023)</span>. This critical understanding of loneliness is essential as it allows for a more accurate appreciation of the risk and treatment of loneliness in groups that could otherwise be overlooked, such as married couples in which one is experiencing cognitive and functional declines of dementia.</p><p><mark class="h-LEE-001" data-find="LEE-001">The 2020 HRS wave was collected near the start of the COVID-19 pandemic</mark>, which brought issues of loneliness and isolation to the forefront of public consciousness due to the enforcement of social distancing policies by local and federal governments. While this study did not test pandemic-specific hypotheses, we note that evidence on the prevalence rates of loneliness and isolation during the COVID-19 pandemic is mixed, with some findings showing increased rates and others showing no difference from before the pandemic <span class="cite">(Bu et al., 2020;</span><span class="cite">Peng &amp; Roth, 2022;</span><span class="cite">Su et al., 2023)</span>.</p><p>While measures of loneliness in large population-level cohort studies such as HRS have been criticized for being monolithic, these studies offer an important opportunity to monitor changes in loneliness over time, large cell sizes that can aid investigation of key social groups both intra-and inter-nationally, and a multitude of covariates whose interrogation could aid not only identification of predictors but also guide development of intervention components. These strengths may offer incentives to enhance the measurement of loneliness, isolation, and social connection in these studies.</p><h3 class="sec" id="sec-limitations-and-future-directions">Limitations and Future Directions</h3><p>The current study has several limitations. While using a large, national sample lends to the generalizability of the findings and feasibility of group comparisons, large samples can also produce statistically significant results that may not be detected in more moderately sized samples. Additionally, the cross-sectional design limits conclusions about causality.</p><p>Loneliness was measured using a single-item, dichotomous self-report question.</p><p>Although prior research supports its correlation with validated scales, single-item measures may not capture the complexity of loneliness. The exclusion of a three-item UCLA-derived loneliness scale may have further limited the assessment&#x27;s sensitivity. Future research should consider using multi-item measures for a more nuanced understanding.</p><p>The study focused on community-dwelling older adults aged 65 and older. Adults in institutional settings or needing proxy responses were excluded, which limits the findings&#x27; generalizability. Additionally, individual and household-level weights from the RAND HRS Longitudinal Data file were not applied, affecting the representativeness of population-level inferences. Some relevant sociodemographic and health-related factors, such as social network size or digital engagement, were also not included.</p><p>Although the model identified key predictors of loneliness, such as marital status and self-reported health, the Hosmer and Lemeshow test revealed a poor model fit, indicating that important variables may have been omitted (e.g., living arrangement). Future studies are needed to examine additional variables and alternative modeling strategies to better understand the multifaceted nature of loneliness in aging populations.</p><h3 class="sec" id="sec-social-impact-and-responsibility"><mark class="h-social-impact-responsibility" data-find="social-impact-responsibility">Social Impact and Responsibility</mark></h3><p>Loneliness is a public health priority, as reflected in initiatives such as the Foundation for Social Connection, the Campaign to End Loneliness, and the Global Initiative on Loneliness and Connection <span class="cite">(Badcock et al., 2022)</span>. Yet, there remain gaps in the loneliness research literature, which couldand likely doundermine the effectiveness of such campaigns. There is substantially less research on loneliness among certain groups, including communities defined by immigrant and refugee status, diverse gender identities and sexual orientations, disability and neurodivergent characteristics, severe mental illnesses, and low social and economic resources.</p><p>Studies like this replication and the original one conducted by <span class="cite">Theeke (2009)</span>, which were carried out in large population-level cohort studies such as HRS, are valuable resources for advancing the study of loneliness. They may help inform public health efforts to reduce loneliness and enhance social connections.</p><h3 class="sec" id="sec-conclusion">Conclusion</h3><p>Consistent with <span class="cite">Theeke&#x27;s (2009)</span> findings, this close replication study shows the convergence for the key predictors of loneliness among older adults, including marital status, poor self-reported health, functional impairments, and number of chronic illnesses. Despite variations in datasets regarding sample size and variable availability, the direction and statistical significance of the predictors were consistent with the original study. Given the growing recognition of loneliness as a public health concern, these associations may help identify older adults at higher risk; however, due to the cross-sectional design, these findings cannot show that addressing social and health-related factors would reduce loneliness. Future work that includes non-community-dwelling populations, such as institutionalized adults, and incorporates additional variables, such as social network size and digital engagement, may provide a more comprehensive understanding of loneliness in later life.</p><div class="figure"><div class="figimg">(figure image)</div></div><div class="figure"><div class="cap">Table 1</div><table><tr><td>Variable</td></tr></table><div class="figdesc">Sociodemographic Sample Characteristics (n = 9,055)</div></div><div class="figure"><div class="cap">Table 3</div><table><tr><td></td><td>Lonely (n = 1,766)</td><td>Not lonely (n = 7,289)</td><td></td></tr><tr><td>Variable</td><td>n (%)</td><td>n (%)</td><td>X 2 , P</td></tr><tr><td>Gender a</td><td></td><td></td><td></td></tr><tr><td>Male</td><td>550 (31)</td><td>3,178 (44)</td><td>91.07, &lt;.005</td></tr><tr><td>Female</td><td>1,216 (69)</td><td>4,111 (56)</td><td></td></tr><tr><td>Marital status b</td><td></td><td></td><td></td></tr><tr><td>Married</td><td>422 (24)</td><td>4,691 (65)</td><td>1,030.72, &lt;.005</td></tr><tr><td>Married, spouse absent</td><td>40 (2)</td><td>34 (&lt;1)</td><td></td></tr><tr><td>Partnered</td><td>21 (1)</td><td>128 (2)</td><td></td></tr><tr><td>Separated</td><td>33 (2)</td><td>54 (&lt;1)</td><td></td></tr><tr><td>Divorced</td><td>168 (10)</td><td>472 (7)</td><td></td></tr><tr><td>Widowed c</td><td>1,002 (57)</td><td>1,736 (24)</td><td></td></tr><tr><td>Never married</td><td>60 (4)</td><td>174 (2)</td><td></td></tr><tr><td>Self-report of health d</td><td></td><td></td><td></td></tr><tr><td>Excellent</td><td>91 (5)</td><td>821 (11)</td><td>421.60, &lt;.005</td></tr><tr><td>Very good</td><td>345 (20)</td><td>2,202 (30)</td><td></td></tr><tr><td>Good</td><td>531 (30)</td><td>2,524 (35)</td><td></td></tr><tr><td>Fair</td><td>504 (29)</td><td>1,339 (18)</td><td></td></tr><tr><td>Poor</td><td>295 (16)</td><td>403 (5)</td><td></td></tr><tr><td>Use of home care e</td><td></td><td></td><td></td></tr></table><div class="figdesc">Comparison of Categorical Variables for Lonely Versus Not Lonely GroupsNote. Although the original paper included &#x27;living arrangement&#x27; as a categorical variable (lives alone vs. lives with others), this variable was not present in the current version of the publicly available dataset. As a result, this analysis excludes that variable.</div></div><div class="figure"><div class="cap">Table 4</div><table><tr><td>Note. Variances were assessed to be equal. Hedges&#x27; g [95% CI]: age = 0.30 [0.25, 0.35]; chronic</td></tr><tr><td>illnesses = 0.34 [0.29, 0.40]; gross motor impairment = 0.54 [0.49, 0.59]; fine motor impairment</td></tr><tr><td>= 0.39 [0.34, 0.45]; doctor visits = 0.18 [0.13, 0.23].</td></tr></table><div class="figdesc">Mean Score Comparisons for Lonely/Not Lonely Groups</div></div><div class="figure"><div class="cap">Table 5</div><table><tr><td>95% CI</td></tr></table><div class="figdesc">Results of Logistic Regression Identifying Predictors ofLoneliness (n = 9,055)    </div></div><details class="refs"><summary>References</summary><p>This project was supported by a grant from the National Institute on Aging (R25AG069719) awarded to Shana Stites.</p><p>
+				
+					R25AG069719
+				
+			</p><p>The authors thank Joanna Kim for her assistance in organizing and encouraging the study team and Carolyn Kuz for her administrative assistance with this manuscript.<mark class="h-conflicts-of-interest" data-find="conflicts-of-interest">The authors declare that they have no conflicts of interest.</mark>. We report all data exclusions (Fig. <span class="cite">1</span>), all measures, and all analyses conducted for this study. There were no experimental manipulations, as this was a secondary analysis of observational data.</p><p>
+
+
+	
+		Position statement: Addressing social isolation and loneliness and the power of human connection. Global Initiative on Loneliness and Connection (GILC)
+		
+			JCBadcock
+		
+		
+			JHolt-Lunstad
+		
+		
+			EGarcia
+		
+		
+			PBombaci
+		
+		
+			MHLim
+		
+		
+	
+	
+		GILC
+		
+			2022
+		
+	
+	Badcock, J. C., Holt-Lunstad, J., Garcia, E., Bombaci, P., &amp; Lim, M.H. (2022). Position statement: Addressing social isolation and loneliness and the power of human connection. Global Initiative on Loneliness and Connection (GILC). GILC. https://www.gilc.global/about-us/our-position-statements
+
+
+
+	
+		Loneliness, social isolation, and all-cause mortality in a large sample of older adults
+		
+			TLBarnes
+		
+		
+			MAhuja
+		
+		
+			SMacleod
+		
+		
+			RTkatch
+		
+		
+			LAlbright
+		
+		
+			JASchaeffer
+		
+		
+			CSYeh
+		
+		10.1177/08982643221074857
+		
+	
+	
+		Journal of Aging and Health
+		
+			34
+			6-8
+			
+			2022
+		
+	
+	Barnes, T. L., Ahuja, M., MacLeod, S., Tkatch, R., Albright, L., Schaeffer, J. A., &amp; Yeh, C. S. (2022). Loneliness, social isolation, and all-cause mortality in a large sample of older adults. Journal of Aging and Health, 34(6-8), 883-892. https://doi.org/10.1177/08982643221074857
+
+
+
+	
+		Who is lonely in lockdown? Cross-cohort analyses of predictors of loneliness before and during the COVID-19 pandemic
+		
+			FBu
+		
+		
+			ASteptoe
+		
+		
+			DFancourt
+		
+		10.1016/j.puhe.2020.06.036
+		
+	
+	
+		Public Health
+		
+			186
+			
+			2020
+		
+	
+	Bu, F., Steptoe, A., &amp; Fancourt, D. (2020). Who is lonely in lockdown? Cross-cohort analyses of predictors of loneliness before and during the COVID-19 pandemic. Public Health, 186, 31-34. https://doi.org/10.1016/j.puhe.2020.06.036
+
+
+
+	
+		RAND HRS Longitudinal File 2020 (V2) Documentation: Includes 1992-2020
+		
+			DBugliari
+		
+		
+			JCarroll
+		
+		
+			OHayden
+		
+		
+			JHayes
+		
+		
+			MDHurd
+		
+		
+			SLee
+		
+		
+			RMain
+		
+		
+			CMMccullough
+		
+		
+			EMeijer
+		
+		
+			PPantoja
+		
+		
+			SRohwedder
+		
+		
+		
+			2024
+		
+	
+	Final Release
+	Bugliari, D., Carroll, J., Hayden, O., Hayes, J., Hurd, M. D., Lee, S., Main, R., McCullough, C. M., Meijer, E., Pantoja, P., &amp; Rohwedder, S. (2024). RAND HRS Longitudinal File 2020 (V2) Documentation: Includes 1992-2020 (Final Release). https://www.rand.org/pubs/tools/TLA2097-1-v3.html
+
+
+
+	
+		Associations of Loneliness and Social Isolation With Health Span and Life Span in the U.S. Health and Retirement Study
+		
+			CLCrowe
+		
+		
+			BWDomingue
+		
+		
+			GHGraf
+		
+		
+			KMKeyes
+		
+		
+			DKwon
+		
+		
+			DWBelsky
+		
+		10.1093/gerona/glab128
+		
+	
+	
+		Biological Sciences and Medical Sciences
+		
+			76
+			11
+			
+			2021
+		
+	
+	The Journals of Gerontology. Series A
+	Crowe, C. L., Domingue, B. W., Graf, G. H., Keyes, K. M., Kwon, D., &amp; Belsky, D. W. (2021). Associations of Loneliness and Social Isolation With Health Span and Life Span in the U.S. Health and Retirement Study. The Journals of Gerontology. Series A, Biological Sciences and Medical Sciences, 76(11), 1997-2006. https://doi.org/10.1093/gerona/glab128
+
+
+
+	
+		Loneliness, Not Social Support, Is Associated with Cognitive Decline and Dementia Across Two Longitudinal Population-Based Cohorts
+		
+			RFreak-Poli
+		
+		
+			NWagemaker
+		
+		
+			RWang
+		
+		
+			TSLysen
+		
+		
+			MAIkram
+		
+		
+			MWVernooij
+		
+		
+			CSDintica
+		
+		
+			MVernooij-Dassen
+		
+		
+			RJ FMelis
+		
+		
+			EJLaukka
+		
+		
+			LFratiglioni
+		
+		
+			WXu
+		
+		
+			HTiemeier
+		
+		10.3233/JAD-210330
+		
+	
+	
+		Journal of Alzheimer&#x27;s Disease: JAD
+		
+			85
+			1
+			
+			2022
+		
+	
+	Freak-Poli, R., Wagemaker, N., Wang, R., Lysen, T. S., Ikram, M. A., Vernooij, M. W., Dintica, C. S., Vernooij-Dassen, M., Melis, R. J. F., Laukka, E. J., Fratiglioni, L., Xu, W., &amp; Tiemeier, H. (2022). Loneliness, Not Social Support, Is Associated with Cognitive Decline and Dementia Across Two Longitudinal Population-Based Cohorts. Journal of Alzheimer&#x27;s Disease: JAD, 85(1), 295-308. https://doi.org/10.3233/JAD-210330
+
+
+
+	
+		Share of U.S. adults living <mark class="h-LEE-002" data-find="LEE-002">without</mark> a romantic partner has ticked down in recent years
+		
+			RFry
+		
+		
+	
+	
+		Pew Research Center
+		
+			2025. January 8
+		
+	
+	Fry, R. (2025, January 8). Share of U.S. adults living without a romantic partner has ticked down in recent years. Pew Research Center. https://www.pewresearch.org/short- reads/2025/01/08/share-of-us-adults-living-without-a-romantic-partner-has-ticked-down- in-recent-years/
+
+
+
+	
+		Loneliness as a predictor of hospital emergency department use
+		
+			JGeller
+		
+		
+			PJanson
+		
+		
+			EMcgovern
+		
+		
+			AValdini
+		
+	
+	
+		The Journal of Family Practice
+		
+			48
+			10
+			
+			1999
+		
+	
+	Geller, J., Janson, P., McGovern, E., &amp; Valdini, A. (1999). Loneliness as a predictor of hospital emergency department use. The Journal of Family Practice, 48(10), 801-804.
+
+
+
+	
+		Loneliness as a public health issue: The impact of loneliness on health care utilization among older adults
+		
+			KGerst-Emerson
+		
+		
+			JJayawardhana
+		
+		10.2105/AJPH.2014.302427
+		
+	
+	
+		American Journal of Public Health
+		
+			105
+			5
+			
+			2015
+		
+	
+	Gerst-Emerson, K., &amp; Jayawardhana, J. (2015). Loneliness as a public health issue: The impact of loneliness on health care utilization among older adults. American Journal of Public Health, 105(5), 1013-1019. https://doi.org/10.2105/AJPH.2014.302427
+
+
+
+	
+		Which factors contribute to loneliness among older Europeans? Findings from the Survey of Health, Ageing and Retirement in Europe: Determinants of loneliness
+		
+			AHajek
+		
+		
+			H.-HKönig
+		
+		10.1016/j.archger.2020.104080
+		
+	
+	
+		Archives of Gerontology and Geriatrics
+		
+			89
+			104080
+			2020
+		
+	
+	Hajek, A., &amp; König, H.-H. (2020). Which factors contribute to loneliness among older Europeans? Findings from the Survey of Health, Ageing and Retirement in Europe: Determinants of loneliness. Archives of Gerontology and Geriatrics, 89, 104080. https://doi.org/10.1016/j.archger.2020.104080
+
+
+
+	
+		Loneliness and Cognitive Function in Older Adults Without Dementia: A Systematic Review and Meta-Analysis
+		
+			KDHarrington
+		
+		
+			SVasan
+		
+		
+			JEKang
+		
+		
+			MJSliwinski
+		
+		
+			MHLim
+		
+		10.3233/JAD-220832
+		
+	
+	
+		Journal of Alzheimer&#x27;s Disease : JAD
+		
+			91
+			4
+			
+			2023
+		
+	
+	Harrington, K. D., Vasan, S., Kang, J. E., Sliwinski, M. J., &amp; Lim, M. H. (2023). Loneliness and Cognitive Function in Older Adults Without Dementia: A Systematic Review and Meta- Analysis. Journal of Alzheimer&#x27;s Disease : JAD, 91(4), 1243-1259. https://doi.org/10.3233/JAD-220832
+
+
+
+	
+		
+			LCHawkley
+		
+		
+			KWroblewski
+		
+		
+			TKaiser
+		
+		
+			MLuhmann
+		
+		
+			LPSchumm
+		
+		10.1037/pag0000365
+		
+	
+	
+		Are U.S. older adults getting lonelier? Age, period, and cohort differences
+		
+			2019
+			34
+			
+		
+	
+	Hawkley, L. C., Wroblewski, K., Kaiser, T., Luhmann, M., &amp; Schumm, L. P. (2019). Are U.S. older adults getting lonelier? Age, period, and cohort differences. Psychology and Aging, 34(8), 1144-1157. https://doi.org/10.1037/pag0000365
+
+
+
+	
+		Cross-Wave Tracker File (Version 2) [Dataset]
+		
+			RetirementHealth
+		
+		
+			Study
+		
+		10.7826/OZGE2932
+		
+		
+			2026
+		
+		
+			University of Michigan
+		
+	
+	Health and Retirement Study. (2026). Cross-Wave Tracker File (Version 2) [Dataset]. University of Michigan. https://doi.org/10.7826/OZGE2932
+
+
+
+	
+		In Sickness and in Health: Loneliness, Depression, and the Role of Marital Quality among Spouses of Persons with Dementia
+		
+			KYHsu
+		
+		
+			ICenzer
+		
+		
+			KLHarrison
+		
+		
+			CSRitchie
+		
+		
+			LWaite
+		
+		
+			AKotwal
+		
+		10.1111/jgs.18520
+		
+	
+	
+		Journal of the American Geriatrics Society
+		
+			71
+			11
+			
+			2023
+		
+	
+	Hsu, K. Y., Cenzer, I., Harrison, K. L., Ritchie, C. S., Waite, L., &amp; Kotwal, A. (2023). In Sickness and in Health: Loneliness, Depression, and the Role of Marital Quality among Spouses of Persons with Dementia. Journal of the American Geriatrics Society, 71(11), 3538-3545. https://doi.org/10.1111/jgs.18520
+
+
+
+	
+		Reconceptualizing replication as a sequence of different studies: A replication typology
+		
+			JHüffmeier
+		
+		
+			JMazei
+		
+		
+			TSchultze
+		
+		10.1016/j.jesp.2015.09.009
+		
+	
+	
+		Journal of Experimental Social Psychology
+		
+			66
+			
+			2016
+		
+	
+	Hüffmeier, J., Mazei, J., Schultze, T. (2016). Reconceptualizing replication as a sequence of different studies: A replication typology. Journal of Experimental Social Psychology, 66, 81-92. https://doi.org/10.1016/j.jesp.2015.09.009
+
+
+
+	
+		Replicability, robustness, and reproducibility in psychological science
+		
+			BANosek
+		
+		
+			TEHardwicke
+		
+		
+			HMoshontz
+		
+		
+			AAllard
+		
+		
+			KSCorker
+		
+		
+			ADreber
+		
+		
+			FFidler
+		
+		
+			JHilgard
+		
+		
+			MKline Struhl
+		
+		
+			MBNuijten
+		
+		
+			JMRohrer
+		
+		
+			FRomero
+		
+		
+			AMScheel
+		
+		
+			LDScherer
+		
+		
+			FDSchönbrodt
+		
+		
+			SVazire
+		
+	
+	
+		Annual Review of Psychology
+		
+			73
+			
+			2022
+		
+	
+	Nosek, B. A., Hardwicke, T. E., Moshontz, H., Allard, A., Corker, K. S., Dreber, A., Fidler, F., Hilgard, J., Kline Struhl, M., Nuijten, M. B., Rohrer, J. M., Romero, F., Scheel, A. M., Scherer, L. D., Schönbrodt, F. D., &amp; Vazire, S. (2022). Replicability, robustness, and reproducibility in psychological science. Annual Review of Psychology, 73, 719-748.
+
+
+
+	
+		Our Epidemic of Loneliness and Isolation: The U.S. Surgeon General&#x27;s Advisory on the Healing Effects of Social Connection and Community
+		
+			2023
+			US Department of Health and Human Services
+			
+		
+	
+	Office of the Surgeon General. (2023). Our Epidemic of Loneliness and Isolation: The U.S. Surgeon General&#x27;s Advisory on the Healing Effects of Social Connection and Community (pp. 1-82). US Department of Health and Human Services.
+
+
+
+	
+		Social Isolation and Loneliness Before and During the COVID-19 Pandemic: A Longitudinal Study of U.S. Adults Older Than 50
+		
+			SPeng
+		
+		
+			ARRoth
+		
+		10.1093/geronb/gbab068
+		
+	
+	
+		The Journals of Gerontology: Series B
+		
+			77
+			7
+			
+			2022
+		
+	
+	Peng, S., &amp; Roth, A. R. (2022). Social Isolation and Loneliness Before and During the COVID- 19 Pandemic: A Longitudinal Study of U.S. Adults Older Than 50. The Journals of Gerontology: Series B, 77(7), e185-e190. https://doi.org/10.1093/geronb/gbab068
+
+
+
+	
+		The Health and Retirement Study: A Public Data Resource for Research on Aging
+		
+			ASonnega
+		
+		
+			DRWeir
+		
+		10.5334/ohd.am
+		
+		
+			2014
+		
+	
+	Open Health Data, 2, e7
+	Sonnega, A., &amp; Weir, D. R. (2014). The Health and Retirement Study: A Public Data Resource for Research on Aging. Open Health Data, 2, e7. https://doi.org/10.5334/ohd.am
+
+
+
+	
+		Prevalence of loneliness and social isolation among older adults during the COVID-19 pandemic: A systematic review and meta-analysis
+		
+			YSu
+		
+		
+			WRao
+		
+		
+			MLi
+		
+		
+			GCaron
+		
+		
+			CD&#x27;arcy
+		
+		
+			XMeng
+		
+		10.1017/S1041610222000199
+		
+	
+	
+		International Psychogeriatrics
+		
+			35
+			5
+			
+			2023
+		
+	
+	Su, Y., Rao, W., Li, M., Caron, G., D&#x27;Arcy, C., &amp; Meng, X. (2023). Prevalence of loneliness and social isolation among older adults during the COVID-19 pandemic: A systematic review and meta-analysis. International Psychogeriatrics, 35(5), 229-241. https://doi.org/10.1017/S1041610222000199
+
+
+
+	
+		Predictors of loneliness in U.S. adults over age sixty-five
+		
+			LATheeke
+		
+		10.1016/j.apnu.2008.11.002
+		
+	
+	
+		Archives of Psychiatric Nursing
+		
+			23
+			5
+			
+			2009
+		
+	
+	Theeke, L. A. (2009). Predictors of loneliness in U.S. adults over age sixty-five. Archives of Psychiatric Nursing, 23(5), 387-396. https://doi.org/10.1016/j.apnu.2008.11.002
+
+
+
+	
+		The Development of LISTEN: A Novel Intervention for Loneliness
+		
+			LATheeke
+		
+		
+			JAMallow
+		
+		10.4236/ojn.2015.52016
+		
+	
+	
+		Open Journal of Nursing
+		
+			5
+			2
+			
+			2015
+		
+	
+	Theeke, L. A., &amp; Mallow, J. A. (2015). The Development of LISTEN: A Novel Intervention for Loneliness. Open Journal of Nursing, 5(2), 136-143. https://doi.org/10.4236/ojn.2015.52016
+
+
+
+	
+		A Longitudinal Analysis of Loneliness Among Older People in Great Britain
+		
+			CRVictor
+		
+		
+			ABowling
+		
+		10.1080/00223980.2011.609572
+		
+	
+	
+		The Journal of Psychology
+		
+			146
+			3
+			
+			2012
+		
+	
+	Victor, C. R., &amp; Bowling, A. (2012). A Longitudinal Analysis of Loneliness Among Older People in Great Britain. The Journal of Psychology, 146(3), 313-331. https://doi.org/10.1080/00223980.2011.609572
+
+
+
+	
+		Ageing and health
+		
+		
+			2025
+			World Health Organization
+		
+	
+	World Health Organization. (2025). Ageing and health. World Health Organization. https://www.who.int/news-room/fact-sheets/detail/ageing-and-health
+
+
+				</p></details>
+  </div>
+  <div class="sidebar" id="sidebar">
+    <div class="summary-bar">
+      <div class="s"><b>28</b>highlight(s)</div>
+      <div class="s"><b>32</b>finding(s)</div>
+      <div class="s"><b>9</b>anchored</div>
+    </div>
+<h3 class="panel-src">ReproAI reproducibility <span class="cnt">5</span></h3><article class="card orange" id="card-lee-001"><div class="card-head"><span class="badge orange">P1</span><span class="card-id">LEE-001</span><a href="#mark-lee-001" class="jump" title="10 highlight(s)">10&times;</a></div><h4>Unresolved wave mismatch in v2: manuscript claims 2020 HRS wave (Wave 15), but dataset and all numbers are Wave 6 (2002)</h4><div class="card-body">In v2, the Abstract (&#x27;using 2020 data from the Health and Retirement Study&#x27;), Methods (&#x27;subsequent wave (2020)&#x27;, &#x27;different survey waves (2002 vs. 2020)&#x27;, &#x27;18,165 participants in the RAND HRS Longitudinal Data File 2020&#x27;), Figure 1 (&#x27;Total participants in 2020 HRS (n = 18,165)&#x27;), and Discussion (&#x27;period differences between 2002 and 2020&#x27;, &#x27;The 2020 HRS wave was collected near the start of the COVID-19 pandemic&#x27;) all claim the 2020 HRS wave. Yet Zenodo 10.5281/zenodo.24459556 ships &#x27;replication loneliness_dataset.dta&#x27; (42,405 rows x 23 columns, unchanged MD5) containing 20 r6* variables (&#x27;w6 ...&#x27;) and zero r15* variables. RAND HRS Longitudinal File 2020 (V2) Documentation (Bugliari et al., 2024, Table 1 p. 15 &amp; INWw p. 73) confirms Wave 6 = 2002 (INW6 alive = 18,165) while Wave 15 = 2020 (INW15 alive = 15,723). Dual R + Python verification reproduces Figure 1 (18,165 -&gt; 7,221 -&gt; 10,944 -&gt; 1,439 -&gt; 9,505 -&gt; 450 -&gt; 9,055), 1,766 lonely (19.50%), and Tables 1, 2, 4, 5, and 6 identically from Wave 6 (2002).<br><br><strong>Impact:</strong> The authors appear to have confused the cumulative file release title (&#x27;RAND HRS Longitudinal File 2020 (V2)&#x27;, covering Waves 1-15, 1992-2020) with the survey wave extracted (r6* = Wave 6 = 2002, the same wave analyzed by Theeke, 2009). As a result, the study as reported is a same-wave reproduction/robustness re-analysis of 2002 HRS data rather than a temporal replication on 2020 data.<br><br><strong>Fix:</strong> Either (a) extract Wave 15 (r15*, 2020; N = 15,723 respondents) from the RAND HRS Longitudinal File 2020 (V2), re-run all analyses, update Zenodo, and report the true 2020 results, OR (b) reframe the paper explicitly as a same-wave reproduction / robustness re-analysis of the 2002 HRS wave (Wave 6) using the updated RAND 2020 (V2) data release, relabel Figure 1 to 2002 (Wave 6), and remove all 2002-vs-2020 temporal and COVID-19 claims.</div></article><article class="card yellow" id="card-lee-002"><div class="card-head"><span class="badge yellow">P2</span><span class="card-id">LEE-002</span><a href="#mark-lee-002" class="jump" title="1 highlight(s)">1&times;</a></div><h4>Unresolved in v2: shipped Stata .do script is unchanged, has syntax errors, non-existent variables, and backward stepwise</h4><div class="card-body">Zenodo &#x27;Replication Paper Code.do&#x27; (11,391 B, MD5 f0ba228eec861f31bbac8184ff01a0a6) was not updated. It loads unshipped &#x27;randhrs1992_2020v2.dta&#x27;, references un-waved names that exist in neither the shipped .dta nor RAND HRS (&#x27;ragey_b&#x27;, &#x27;rcesd_lonely&#x27;, &#x27;rmstat&#x27;, &#x27;radl_walk1blk&#x27;, &#x27;radl_pickdime&#x27;), contains Stata syntax errors (&#x27;replace marital*= 2 if rmstat==2*&#x27;, multiline &#x27;drop if missing(&#x27; without &#x27;///&#x27;, and raw un-commented LLM tutorial text on lines 298-460), specifies &#x27;stepwise, pe(.05) pr(.15)&#x27; without &#x27;forward&#x27; (backward stepwise in Stata), and computes Cohen&#x27;s d rather than reported Hedges&#x27; g.<br><br><strong>Impact:</strong> The shared script cannot execute in Stata without failing immediately and does not match the shipped dataset or forward-stepwise prose.<br><br><strong>Fix:</strong> Replace &#x27;Replication Paper Code.do&#x27; on Zenodo with a clean, tested script that loads &#x27;replication_loneliness_dataset.dta&#x27; directly and runs end-to-end without errors.</div></article><article class="card yellow" id="card-lee-003"><div class="card-head"><span class="badge yellow">P2</span><span class="card-id">LEE-003</span><a href="#mark-lee-003" class="jump" title="1 highlight(s)">1&times;</a></div><h4>Unresolved in v2: Table 3 widowed-lonely count misprint (1,002 vs 1,022), spurious &#x27;Missing data (n = 20)&#x27; note, and chi-square (1,030.72 vs 1,055.46)</h4><div class="card-body">Table 3 in v2 still prints Widowed-Lonely = 1,002 (57%) with footnote &#x27;c Missing data (n = 20)&#x27; and chi2 = 1,030.72. In the analytic sample (n = 9,055), Widowed-Lonely = 1,022 (57.9%), marital missingness is 0, and Pearson chi2(6) = 1,055.46 (V = .341).<br><br><strong>Impact:</strong> The Lonely marital column sums to 1,746 instead of 1,766 and understates Pearson chi2(6) by 24.74.<br><br><strong>Fix:</strong> Update Widowed-Lonely to 1,022 (58%), remove footnote c, and update marital chi2(6) to 1,055.46.</div></article><article class="card grey" id="card-lee-004"><div class="card-head"><span class="badge grey">P3</span><span class="card-id">LEE-004</span><a href="#mark-lee-004" class="jump" title="1 highlight(s)">1&times;</a></div><h4>Partially resolved in v2: RAND release year harmonized to &#x27;2020, version 2&#x27;, but &#x27;18,165 participants in the RAND file&#x27; remains inaccurate</h4><div class="card-body">v2 changed &#x27;RAND HRS Longitudinal Data File 2022, version 2&#x27; on p. 7 to &#x27;2020, version 2&#x27; and renamed the Zenodo PDF to &#x27;RAND HRS Longitudinal File 2020.pdf&#x27;. However, p. 7 still states &#x27;There were 18,165 participants in the RAND HRS Longitudinal Data File 2020.&#x27; The RAND 2020 (V2) longitudinal file actually contains 42,405 respondents across Waves 1-15; 18,165 is specifically the Wave 6 (2002) alive respondent count.<br><br><strong>Impact:</strong> Misstates the Wave 6 (2002) respondent count as the total participant count of the cumulative 1992-2020 RAND file.<br><br><strong>Fix:</strong> Clarify that the cumulative RAND HRS Longitudinal File 2020 (V2) contains 42,405 respondents, of whom 18,165 responded in Wave 6 (2002) (or 15,723 in Wave 15, 2020).</div></article><article class="card grey" id="card-lee-005"><div class="card-head"><span class="badge grey">P3</span><span class="card-id">LEE-005</span><a href="#mark-lee-005" class="jump" title="7 highlight(s)">7&times;</a></div><h4>Unresolved in v2: &#x27;&lt;.005&#x27; p-value thresholds, missing df on chi-square/t-tests, and minor Table 3/4/5/6 rounding discrepancies</h4><div class="card-body">Tables 3-4 and text still report &#x27;p &lt; .005&#x27; where all p &lt; 1e-11 (R2 requires 3-decimal p-values and &#x27;p &lt; .001&#x27; below .001, plus df on tests). Table 5 lists fine motor B = 0.158 (data: 0.1583) while Table 6 lists 0.157; self-reported health V is printed as .21 (data: .2158 -&gt; .22); Hedges&#x27; g for chronic illnesses (0.34) and fine motor (0.39) are truncated rather than rounded (data: 0.347 -&gt; 0.35 and 0.397 -&gt; 0.40).<br><br><strong>Impact:</strong> Imprecise p-value thresholds and minor table-to-table inconsistencies.<br><br><strong>Fix:</strong> Replace &#x27;&lt;.005&#x27; with &#x27;&lt;.001&#x27; (and report 3-decimal exact p-values &gt;= .001, e.g., Hosmer-Lemeshow p = .020 in text as well as Table 5 note), include df on chi-square and t-tests, and align fine motor B = 0.158, SRH V = .22, and Hedges&#x27; g = 0.35 / 0.40.</div></article><h3 class="panel-src">Editorial form / desk check <span class="cnt">25</span></h3><article class="card green" id="card-ai-use-statement"><div class="card-head"><span class="badge green">MET</span><span class="card-id">ai-use-statement</span><span class="jump off">no anchor</span></div><h4>AI Use Statement</h4><div class="card-body">Met (updated in v2). General disclosures now report: &#x27;ChatGPT (OpenAI, GPT-6) was used to check the formatting of the reference section. DL manually reviewed and validated all entries. No artificial intelligence-assisted technologies were otherwise used in the research or the creation of this article.&#x27;</div></article><article class="card blue" id="card-analysis-plan"><div class="card-head"><span class="badge blue">LATER</span><span class="card-id">analysis-plan</span><span class="jump off">no anchor</span></div><h4>Analysis Plan</h4><div class="card-body">Analytic specification (forward stepwise logistic regression, entry p &lt; .05, classification cutoff .19, Cramér&#x27;s V, Hedges&#x27; g, z-tests vs. Theeke 2009) is clearly described. During peer review, reviewers should evaluate model fit and predictive utility at the .19 cutoff (68.51% accuracy vs. 80.50% majority-class baseline; Hosmer-Lemeshow p = .020) and unweighted estimation.</div></article><article class="card yellow" id="card-analytic-codetransparency"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">analytic-codetransparency</span><span class="jump off">no anchor</span></div><h4>Analytic CodeTransparency</h4><div class="card-body">Unchanged in v2 (MD5 f0ba228eec861f31bbac8184ff01a0a6). &#x27;Replication Paper Code.do&#x27; does not run on the shared dataset: it loads unshipped &#x27;randhrs1992_2020v2.dta&#x27;, references non-existent un-waved variables (ragey_b, rcesd_lonely, rmstat, radl_walk1blk, etc.), has Stata syntax errors (&#x27;marital*=&#x27;, multiline &#x27;missing(&#x27; without &#x27;///&#x27;, pasted un-commented tutorial text on lines 298-460), specifies backward stepwise (&#x27;stepwise, pe(.05) pr(.15)&#x27; without &#x27;forward&#x27;), and computes Cohen&#x27;s d rather than reported Hedges&#x27; g.</div></article><article class="card green" id="card-author-contributions-credit"><div class="card-head"><span class="badge green">MET</span><span class="card-id">author-contributions-credit</span><span class="jump off">no anchor</span></div><h4>Author Contributions (CRediT)</h4><div class="card-body">Met. Complete NISO CRediT statement lists contributions for all six authors (Lee, Arp, Sun, Trivedi, Yam, Stites).</div></article><article class="card green" id="card-conflicts-of-interest"><div class="card-head"><span class="badge green">MET</span><span class="card-id">conflicts-of-interest</span><a href="#mark-conflicts-of-interest" class="jump" title="1 highlight(s)">1&times;</a></div><h4>Conflicts of Interest</h4><div class="card-body">Met. &#x27;The authors declare that they have no conflicts of interest.&#x27;</div></article><article class="card green" id="card-data-repository-standards"><div class="card-head"><span class="badge green">MET</span><span class="card-id">data-repository-standards</span><span class="jump off">no anchor</span></div><h4>Data Repository Standards</h4><div class="card-body">Met (repository infrastructure). Data, code, and renamed &#x27;RAND HRS Longitudinal File 2020.pdf&#x27; are openly archived under CC BY 4.0 on Zenodo (https://doi.org/10.5281/zenodo.24459556).</div></article><article class="card yellow" id="card-data-transparency"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">data-transparency</span><span class="jump off">no anchor</span></div><h4>Data Transparency</h4><div class="card-body">P1 wave mismatch remains unresolved in v2. Zenodo 10.5281/zenodo.24459556 ships the unchanged &#x27;replication loneliness_dataset.dta&#x27; (42,405 rows x 23 cols, MD5 3a1f88d011af511ea70b64181e336c59) containing only r6* variables (Wave 6 = 2002; INW6 = 18,165 respondents), while v2 still claims the 2020 wave (Wave 15, which has INW15 = 15,723 respondents). Also clarify on p. 7 that the cumulative RAND 2020 (V2) file has 42,405 respondents (18,165 is Wave 6). Either deposit/analyze Wave 15 (2020) data or reframe the manuscript as a 2002 same-wave reproduction/robustness study.</div></article><article class="card green" id="card-effect-size-reporting"><div class="card-head"><span class="badge green">MET</span><span class="card-id">effect-size-reporting</span><a href="#mark-effect-size-reporting" class="jump" title="4 highlight(s)">4&times;</a></div><h4>Effect Size Reporting</h4><div class="card-body">Met (with minor rounding cleanup noted under Statistical Reporting Issues). Reports phi / Cramér&#x27;s V in Table 3, Hedges&#x27; g with 95% CIs in Table 4, and ORs with 95% CIs plus McFadden (.157) and Nagelkerke (.229) pseudo-R2 in Table 5 (align SRH V = .216 -&gt; .22 and Hedges&#x27; g = 0.347 -&gt; 0.35, 0.397 -&gt; 0.40).</div></article><article class="card green" id="card-ethical-approval"><div class="card-head"><span class="badge green">MET</span><span class="card-id">ethical-approval</span><span class="jump off">no anchor</span></div><h4>Ethical Approval</h4><div class="card-body">Met. Unmasked secondary-data ethics statement present: &#x27;This study is a secondary analysis of de-identified existing data and thus did not require IRB approval.&#x27;</div></article><article class="card green" id="card-funding-transparency"><div class="card-head"><span class="badge green">MET</span><span class="card-id">funding-transparency</span><span class="jump off">no anchor</span></div><h4>Funding Transparency</h4><div class="card-body">Met. Discloses NIA grant R25AG069719 awarded to Shana Stites.</div></article><article class="card green" id="card-materials-transparency"><div class="card-head"><span class="badge green">MET</span><span class="card-id">materials-transparency</span><span class="jump off">no anchor</span></div><h4>Materials Transparency</h4><div class="card-body">Met. HRS codebooks and RAND HRS Longitudinal File 2020 (V2) documentation are publicly accessible and linked.</div></article><article class="card green" id="card-open-access-availability-preprint"><div class="card-head"><span class="badge green">MET</span><span class="card-id">open-access-availability-preprint</span><span class="jump off">no anchor</span></div><h4>Open Access Availability (Preprint)</h4><div class="card-body">Met. Preprint archived on the non-commercial UPenn institutional repository (https://doi.org/20.500.14332/62226.2).</div></article><article class="card green" id="card-osf-repository-links"><div class="card-head"><span class="badge green">MET</span><span class="card-id">osf-repository-links</span><span class="jump off">no anchor</span></div><h4>OSF / Repository Links</h4><div class="card-body">Met. Public Zenodo record https://doi.org/10.5281/zenodo.24459556 resolves (HTTP 200) with open access and no anonymization.</div></article><article class="card yellow" id="card-peer-review-transparency"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">peer-review-transparency</span><span class="jump off">no anchor</span></div><h4>Peer Review Transparency</h4><div class="card-body">Manuscript is properly unmasked for R2 open peer review. Two minor items remain from v1: (1) add sample-size determination to complete the 21-word transparency statement in Study disclosures, and (2) state the reporting guideline followed (e.g., STROBE).</div></article><article class="card green" id="card-plagiarism-check"><div class="card-head"><span class="badge green">MET</span><span class="card-id">plagiarism-check</span><span class="jump off">no anchor</span></div><h4>Plagiarism Check</h4><div class="card-body">Met. Open-corpus PlagCheck (Europe PMC + OpenAlex): 1.1% overlap across 6 sources (120 of 203 phrases searched; standard epidemiological phrasing only; green).</div></article><article class="card green" id="card-references"><div class="card-head"><span class="badge green">MET</span><span class="card-id">references</span><span class="jump off">no anchor</span></div><h4>References</h4><div class="card-body">Met. 24 references; key citations (Theeke 2009; Bugliari et al. 2024 RAND 2020 V2 documentation; HRS Cross-Wave Tracker) verified accurate and consistent.</div></article><article class="card green" id="card-retractions"><div class="card-head"><span class="badge green">MET</span><span class="card-id">retractions</span><span class="jump off">no anchor</span></div><h4>Retractions</h4><div class="card-body">Met. Zero retracted references detected in RetractionWatch (ChetaMeck).</div></article><article class="card grey" id="card-run-through-problematic-paper-screener"><div class="card-head"><span class="badge grey">NOT CHECKED</span><span class="card-id">run-through-problematic-paper-screener</span><span class="jump off">no anchor</span></div><h4>Run through Problematic Paper Screener</h4><div class="card-body">Not run by automated pipeline; remains an optional Editorial Board manual check.</div></article><article class="card grey" id="card-screen-authors-on-pubpeer"><div class="card-head"><span class="badge grey">NOT CHECKED</span><span class="card-id">screen-authors-on-pubpeer</span><span class="jump off">no anchor</span></div><h4>Screen authors on Pubpeer</h4><div class="card-body">Cited references screened via ChetaMeck (0 PubPeer flags); manual PubPeer author lookup not performed.</div></article><article class="card green" id="card-social-impact-responsibility"><div class="card-head"><span class="badge green">MET</span><span class="card-id">social-impact-responsibility</span><a href="#mark-social-impact-responsibility" class="jump" title="1 highlight(s)">1&times;</a></div><h4>Social Impact &amp; Responsibility</h4><div class="card-body">Met. Dedicated &#x27;Social Impact and Responsibility&#x27; section addresses public-health campaigns (Foundation for Social Connection, Campaign to End Loneliness, GILC) and equity/representation gaps across immigrant/refugee, LGBTQ+, disabled/neurodivergent, and low-resource older adult populations.</div></article><article class="card yellow" id="card-statistical-reporting-issues"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">statistical-reporting-issues</span><span class="jump off">no anchor</span></div><h4>Statistical Reporting Issues</h4><div class="card-body">Unchanged in v2: (1) Table 3 Widowed-Lonely is printed as 1,002 (57%) with unsupported footnote &#x27;c Missing data (n = 20)&#x27; and chi2 = 1,030.72, whereas actual analytic data (n = 9,055) have 1,022 (58%), 0 missing, and Pearson chi2(6) = 1,055.46; (2) Tables 3-4 and prose report &#x27;&lt;.005&#x27; instead of R2&#x27;s 3-decimal p-value standard (&#x27;p &lt; .001&#x27; below .001; exact 3-decimal p &gt;= .001) and omit df on chi-square and t-tests; (3) Table 5 fine motor B = 0.158 vs. Table 6 B = 0.157.</div></article><article class="card yellow" id="card-study-protocol"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">study-protocol</span><a href="#mark-study-protocol" class="jump" title="2 highlight(s)">2&times;</a></div><h4>Study Protocol</h4><div class="card-body">Sample selection and statistical protocol are clearly documented, but Study Design (p. 7), Sample Derivation (p. 8), Figure 1, and Discussion describe the 2020 HRS wave whereas the actual data and results are from HRS Wave 6 (2002). Align protocol description and Figure 1 with the wave actually analyzed.</div></article><article class="card green" id="card-study-registration"><div class="card-head"><span class="badge green">MET</span><span class="card-id">study-registration</span><span class="jump off">no anchor</span></div><h4>Study Registration</h4><div class="card-body">Met. Transparently disclosed as non-preregistered (&#x27;No aspects of the study were preregistered, and no analysis plan was registered&#x27;); verified via RegCheck.app scan (status: no_preregistration).</div></article><article class="card green" id="card-supplementary-materials"><div class="card-head"><span class="badge green">MET</span><span class="card-id">supplementary-materials</span><span class="jump off">no anchor</span></div><h4>Supplementary Materials</h4><div class="card-body">Met (present on Zenodo; data/code alignment issues tracked under Data Transparency and Analytic CodeTransparency).</div></article><article class="card yellow" id="card-url-integrity"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">url-integrity</span><span class="jump off">no anchor</span></div><h4>URL Integrity</h4><div class="card-body">Unchanged in v2: the GILC position-statement URL (https://www.gilc.global/about-us/our-position-statements) still returns HTTP 404. Zenodo 24459556, RAND TLA2097-1-v3, Pew 2025, WHO 2025, SCIRP, and Elsevier DOIs return HTTP 200 (HRS/academic publisher pages return bot-block 403).</div></article><h3 class="panel-src">Editorial summary <span class="cnt">2</span></h3><article class="card grey" id="card-reported-wave-vs-actual-wave-verification-rand-hrs-2020-v2-proof"><div class="card-head"><span class="badge grey">INFO</span><span class="card-id">reported-wave-vs-actual-wave-verification-rand-hrs-2020-v2-proof</span><span class="jump off">no anchor</span></div><h4>Reported wave vs. actual wave verification (RAND HRS 2020 V2 proof)</h4><div class="card-body">Reported wave in v2: 2020 HRS wave (Abstract, Study Design p. 7, Sample Derivation p. 8 &#x27;2002 vs. 2020&#x27;, Figure 1 &#x27;Total participants in 2020 HRS (n = 18,165)&#x27;, and Discussion pp. 18-19 period/COVID-19 interpretation).<br>Actual wave in Zenodo dataset (MD5 3a1f88d011af511ea70b64181e336c59): HRS Wave 6 = 2002. All 20 wave-prefixed variables are r6* (&#x27;w6 ...&#x27;); zero r15* (Wave 15 = 2020) variables exist.<br>Official RAND HRS Longitudinal File 2020 (V2) Documentation (Bugliari et al., May 2024): Table 1 (p. 15) maps Wave 6 -&gt; 2002 and Wave 15 -&gt; 2020; the INWw response table (p. 73) documents INW6 = 18,165 alive respondents in 2002 versus INW15 = 15,723 alive respondents in 2020.<br>Dual-language R 4.6.1 + Python 3.12 verification (0 discrepancies) reproduces Figure 1 (18,165 -&gt; 10,944 -&gt; 9,505 -&gt; 9,055), 1,766 lonely (19.50%), Table 4 t-tests, Table 5 logistic coefficients/ORs/fit (-2LL 8936.11 -&gt; 7534.38, LR chi2(12) = 1401.74, Acc 68.51%), and Table 6 z-tests identically from Wave 6 (2002).</div></article><article class="card grey" id="card-version-1-to-version-2-resolution-summary"><div class="card-head"><span class="badge grey">INFO</span><span class="card-id">version-1-to-version-2-resolution-summary</span><span class="jump off">no anchor</span></div><h4>Version 1 to Version 2 resolution summary</h4><div class="card-body">Exact XML diff (&#x27;Replication-Loneliness-Paper_final.docx&#x27; rev 88 -&gt; &#x27;Replication-Loneliness-Paper_final_corrected_v2.docx&#x27; rev 91, 2026-12-10): only two manuscript paragraphs changed, plus renaming the documentation PDF on Zenodo (2026-12-05) from &#x27;RAND HRS Longitudinal File 2022.pdf&#x27; to &#x27;RAND HRS Longitudinal File 2020.pdf&#x27;.<br>RESOLVED in v2: AI Use Statement updated to disclose ChatGPT (OpenAI, GPT-6) reference-formatting checks manually verified by DL.<br>PARTIALLY RESOLVED in v2: Sample Derivation (p. 7) harmonized &#x27;RAND HRS Longitudinal Data File 2022, version 2&#x27; to &#x27;2020, version 2&#x27;, but still misstates &#x27;18,165 participants in the RAND HRS Longitudinal Data File 2020&#x27; (the cumulative file has 42,405 respondents; 18,165 is the Wave 6 = 2002 alive respondent count).<br>UNRESOLVED in v2: Wave 6 (2002) vs. Wave 15 (2020) mismatch (P1), unchanged non-runnable Stata .do script (P2), Table 3 widowed-lonely 1,002 vs. 1,022 &amp; chi2 1,030.72 vs. 1,055.46 (P2), &#x27;&lt;.005&#x27; p-value reporting &amp; minor rounding gaps (P3), partial 21-word statement, and broken GILC 404 link.</div></article>
+  </div>
+</div>
+<script>
+function toggleTheme() {
+  var d = document.documentElement;
+  d.setAttribute('data-theme', d.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+}
+// clicking a card scrolls to its first highlight (if any)
+document.querySelectorAll('.card .jump').forEach(function(a) {
+  a.addEventListener('click', function(e) {
+    e.preventDefault();
+    var fid = this.closest('.card').id.replace('card-','');
+    var m = document.querySelector('mark[data-find="'+fid+'"]');
+    if (m) { m.scrollIntoView({behavior:'smooth', block:'center'});
+               m.style.outline='2px solid '+getComputedStyle(document.documentElement).getPropertyValue('--accent');
+               setTimeout(function(){m.style.outline='';},1500); }
+  });
+});
+// clicking a highlight scrolls to its card
+document.querySelectorAll('mark[data-find]').forEach(function(m) {
+  m.style.cursor='pointer';
+  m.addEventListener('click', function() {
+    var c = document.getElementById('card-'+this.getAttribute('data-find'));
+    if (c) { c.scrollIntoView({behavior:'smooth', block:'center'}); c.style.outline='2px solid #009dd0'; setTimeout(function(){c.style.outline='';},1500); }
+  });
+});
+</script>
+</body></html>

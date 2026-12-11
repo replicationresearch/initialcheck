@@ -1,0 +1,439 @@
+{
+  "engine": "R 4.6.1",
+  "wave_audit": {
+    "total_variables": 23,
+    "wave_prefixed_count": 20,
+    "non_wave6_prefixed_count": 0,
+    "actual_wave": "Wave 6 (2002)",
+    "reported_wave_in_v2": "2020 (Wave 15)",
+    "rand_documented_inw6_2002": 18165,
+    "rand_documented_inw15_2020": 15723
+  },
+  "variables": [
+    {
+      "name": "hhidpn",
+      "label": "hhidpn: hhold id + person number /num"
+    },
+    {
+      "name": "r6mstat",
+      "label": "r6mstat:w6 r marital status"
+    },
+    {
+      "name": "hhid",
+      "label": "hhid: hhold id / 6-char"
+    },
+    {
+      "name": "ragender",
+      "label": "ragender: r gender"
+    },
+    {
+      "name": "r6proxy",
+      "label": "r6proxy:w6 whether proxy interview"
+    },
+    {
+      "name": "r6iwstat",
+      "label": "r6iwstat:w6 r interview status"
+    },
+    {
+      "name": "r6agey_e",
+      "label": "r6agey_e:w6 r age (years) at ivw endmon"
+    },
+    {
+      "name": "r6shlt",
+      "label": "r6shlt:w6 self-report of health"
+    },
+    {
+      "name": "r6flone",
+      "label": "r6flone:w6 cesd: felt lonely"
+    },
+    {
+      "name": "r6cesd",
+      "label": "r6cesd:w6 cesd score"
+    },
+    {
+      "name": "r6cesdm",
+      "label": "r6cesdm:w6 missings in cesd score"
+    },
+    {
+      "name": "r6hibpe",
+      "label": "r6hibpe:w6 r ever had high blood pressure"
+    },
+    {
+      "name": "r6diabe",
+      "label": "r6diabe:w6 r ever had diabetes"
+    },
+    {
+      "name": "r6cancre",
+      "label": "r6cancre:w6 r ever had cancer"
+    },
+    {
+      "name": "r6lunge",
+      "label": "r6lunge:w6 r ever had lung disease"
+    },
+    {
+      "name": "r6hearte",
+      "label": "r6hearte:w6 r ever had heart problems"
+    },
+    {
+      "name": "r6stroke",
+      "label": "r6stroke:w6 r ever had stroke"
+    },
+    {
+      "name": "r6psyche",
+      "label": "r6psyche:w6 r ever had psych problems"
+    },
+    {
+      "name": "r6arthre",
+      "label": "r6arthre:w6 r ever had arthritis"
+    },
+    {
+      "name": "r6homcar",
+      "label": "r6homcar:w6 home hlth care, prv 2 yrs"
+    },
+    {
+      "name": "r6doctim",
+      "label": "r6doctim:w6 # doctor vists, prv 2 yrs"
+    },
+    {
+      "name": "r6grossa",
+      "label": "r6grossa:w6 walk1/r,clim1,bed,bath/0-5"
+    },
+    {
+      "name": "r6finea",
+      "label": "r6finea:w6 dime/eat/dress /0-3"
+    }
+  ],
+  "figure1": {
+    "total_rows_in_dta": 42405,
+    "inw6_resp_alive": 18165,
+    "excluded_age_le64": 7221,
+    "aged_65_plus": 10944,
+    "excluded_proxy": 1439,
+    "non_proxy_65_plus": 9505,
+    "excluded_missing_vars": 450,
+    "analytic_n": 9055
+  },
+  "lonely_n": 1766,
+  "not_lonely_n": 7289,
+  "table1": {
+    "n": 9055,
+    "female_n": 5327,
+    "male_n": 3728,
+    "age_mean": 74.29133076,
+    "age_sd": 7.10340076,
+    "age_min": 65,
+    "age_max": 109,
+    "age_mode": 65,
+    "marital_counts": {
+      "married": 5113,
+      "married_absent": 74,
+      "partnered": 149,
+      "separated": 87,
+      "divorced": 640,
+      "widowed": 2758,
+      "never_married": 234
+    }
+  },
+  "table3": {
+    "gender": {
+      "chi2": 91.0655007,
+      "df": 1,
+      "p": 1.38994047e-21,
+      "cramers_v": 0.10028425
+    },
+    "marital_actual_n9055": {
+      "chi2": 1055.45681994,
+      "df": 6,
+      "p": 9.03442378e-225,
+      "cramers_v": 0.34140982,
+      "widowed_lonely": 1022
+    },
+    "marital_printed_n9035": {
+      "chi2": 1030.72406529,
+      "df": 6,
+      "sum_lonely": 1746
+    },
+    "srh": {
+      "chi2": 421.59631355,
+      "df": 4,
+      "p": 5.99026305e-90,
+      "cramers_v": 0.21577652
+    },
+    "homecare": {
+      "chi2": 62.3156558,
+      "df": 1,
+      "p": 2.92589789e-15,
+      "cramers_v": 0.08295725
+    }
+  },
+  "table4": {
+    "age": {
+      "mean_lonely": 76.02265006,
+      "sd_lonely": 7.66867341,
+      "mean_not": 73.87186171,
+      "sd_not": 6.89497342,
+      "t": 11.49849181,
+      "df": 9053,
+      "p": 2.18098096e-30,
+      "cohens_d": 0.30496906,
+      "hedges_g": 0.3049438
+    },
+    "chron": {
+      "mean_lonely": 2.39411099,
+      "sd_lonely": 1.46066436,
+      "mean_not": 1.93154068,
+      "sd_not": 1.29937283,
+      "t": 13.09012843,
+      "df": 9053,
+      "p": 8.42971443e-39,
+      "cohens_d": 0.34718329,
+      "hedges_g": 0.34715452
+    },
+    "gross": {
+      "mean_lonely": 0.96319366,
+      "sd_lonely": 1.35959659,
+      "mean_not": 0.40677734,
+      "sd_not": 0.92032373,
+      "t": 20.54936779,
+      "df": 9053,
+      "p": 9.46558928e-92,
+      "cohens_d": 0.54502117,
+      "hedges_g": 0.54497601
+    },
+    "fine": {
+      "mean_lonely": 0.34428086,
+      "sd_lonely": 0.67520944,
+      "mean_not": 0.14926602,
+      "sd_not": 0.43571335,
+      "t": 14.95539873,
+      "df": 9053,
+      "p": 5.65925868e-50,
+      "cohens_d": 0.39665497,
+      "hedges_g": 0.39662211
+    },
+    "doc": {
+      "mean_lonely": 13.21970555,
+      "sd_lonely": 20.59589269,
+      "mean_not": 10.08588284,
+      "sd_not": 16.36194548,
+      "t": 6.84212036,
+      "df": 9053,
+      "p": 8.30926194e-12,
+      "cohens_d": 0.18147032,
+      "hedges_g": 0.18145529
+    }
+  },
+  "table5": {
+    "coefficients": [
+      {
+        "term": "(Intercept)",
+        "B": -3.15687923,
+        "SE": 0.12551638,
+        "OR": 0.04255835,
+        "CI_lo": 0.03327707,
+        "CI_hi": 0.05442827,
+        "z": -25.15113349,
+        "p": 1.37341602e-139
+      },
+      {
+        "term": "srhf2",
+        "B": 0.2568651,
+        "SE": 0.130434,
+        "OR": 1.2928707,
+        "CI_lo": 1.00121989,
+        "CI_hi": 1.66947807,
+        "z": 1.96931086,
+        "p": 0.04891741
+      },
+      {
+        "term": "srhf3",
+        "B": 0.40134933,
+        "SE": 0.1274375,
+        "OR": 1.49383902,
+        "CI_lo": 1.16366723,
+        "CI_hi": 1.91769172,
+        "z": 3.14938175,
+        "p": 0.00163616
+      },
+      {
+        "term": "srhf4",
+        "B": 0.78830752,
+        "SE": 0.13378068,
+        "OR": 2.19967038,
+        "CI_lo": 1.69232312,
+        "CI_hi": 2.85911698,
+        "z": 5.89253648,
+        "p": 3.80312097e-09
+      },
+      {
+        "term": "srhf5",
+        "B": 1.18767018,
+        "SE": 0.15559904,
+        "OR": 3.2794318,
+        "CI_lo": 2.41742193,
+        "CI_hi": 4.44881914,
+        "z": 7.63288866,
+        "p": 2.2955113e-14
+      },
+      {
+        "term": "chron",
+        "B": 0.07081223,
+        "SE": 0.02326031,
+        "OR": 1.07337965,
+        "CI_lo": 1.02554365,
+        "CI_hi": 1.12344695,
+        "z": 3.04433745,
+        "p": 0.00233193
+      },
+      {
+        "term": "gross",
+        "B": 0.15979073,
+        "SE": 0.02994595,
+        "OR": 1.17326531,
+        "CI_lo": 1.10638477,
+        "CI_hi": 1.24418876,
+        "z": 5.33597058,
+        "p": 9.50348091e-08
+      },
+      {
+        "term": "fine",
+        "B": 0.15846548,
+        "SE": 0.05787668,
+        "OR": 1.17171148,
+        "CI_lo": 1.04605849,
+        "CI_hi": 1.31245796,
+        "z": 2.7379852,
+        "p": 0.00618169
+      },
+      {
+        "term": "marf2",
+        "B": 2.52058715,
+        "SE": 0.2479624,
+        "OR": 12.43589629,
+        "CI_lo": 7.64911359,
+        "CI_hi": 20.21822721,
+        "z": 10.16519887,
+        "p": 2.83542801e-24
+      },
+      {
+        "term": "marf3",
+        "B": 0.58901244,
+        "SE": 0.24637932,
+        "OR": 1.80220775,
+        "CI_lo": 1.11195291,
+        "CI_hi": 2.92094454,
+        "z": 2.39067321,
+        "p": 0.01681751
+      },
+      {
+        "term": "marf45",
+        "B": 1.35425778,
+        "SE": 0.10012678,
+        "OR": 3.8738846,
+        "CI_lo": 3.18360082,
+        "CI_hi": 4.71383906,
+        "z": 13.52542987,
+        "p": 1.10694692e-41
+      },
+      {
+        "term": "marf6",
+        "B": 1.78391431,
+        "SE": 0.06588673,
+        "OR": 5.95311319,
+        "CI_lo": 5.23192193,
+        "CI_hi": 6.77371665,
+        "z": 27.0754724,
+        "p": 1.9151923e-161
+      },
+      {
+        "term": "marf7",
+        "B": 1.29758395,
+        "SE": 0.16198139,
+        "OR": 3.66044218,
+        "CI_lo": 2.66473937,
+        "CI_hi": 5.02819791,
+        "z": 8.01069758,
+        "p": 1.14059614e-15
+      }
+    ],
+    "neg2LL_initial": 8936.11488811,
+    "neg2LL_final": 7534.37544348,
+    "lr_chi2": 1401.73944463,
+    "lr_df": 12,
+    "mcfadden_r2": 0.15686229,
+    "nagelkerke_r2": 0.22863919,
+    "hl_chi2": 18.13448628,
+    "hl_p": 0.02024052,
+    "sens_lonely_pct": 77.34994337,
+    "spec_not_lonely_pct": 66.3739882,
+    "overall_acc_pct": 68.5146328,
+    "excluded_lrt_p": {
+      "age": 0.24437649,
+      "fem": 0.27001793,
+      "hc": 0.61273642,
+      "doc": 0.38739569
+    }
+  },
+  "table6": [
+    {
+      "term": "srhf2",
+      "z_diff": 0.04222082,
+      "p_diff": 0.96632267
+    },
+    {
+      "term": "srhf3",
+      "z_diff": 0.15023404,
+      "p_diff": 0.88057997
+    },
+    {
+      "term": "srhf4",
+      "z_diff": 0.23052686,
+      "p_diff": 0.81768239
+    },
+    {
+      "term": "srhf5",
+      "z_diff": 0.03884768,
+      "p_diff": 0.96901183
+    },
+    {
+      "term": "chron",
+      "z_diff": -0.33474104,
+      "p_diff": 0.73782044
+    },
+    {
+      "term": "gross",
+      "z_diff": 1.10676822,
+      "p_diff": 0.26839415
+    },
+    {
+      "term": "fine",
+      "z_diff": -0.40398536,
+      "p_diff": 0.68622348
+    },
+    {
+      "term": "marf2",
+      "z_diff": 0.13177398,
+      "p_diff": 0.89516307
+    },
+    {
+      "term": "marf3",
+      "z_diff": 0.04589774,
+      "p_diff": 0.96339176
+    },
+    {
+      "term": "marf45",
+      "z_diff": 1.28123829,
+      "p_diff": 0.20010998
+    },
+    {
+      "term": "marf6",
+      "z_diff": 1.66989353,
+      "p_diff": 0.09494043
+    },
+    {
+      "term": "marf7",
+      "z_diff": 0.77826168,
+      "p_diff": 0.43641476
+    }
+  ]
+}

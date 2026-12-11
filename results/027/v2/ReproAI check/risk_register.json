@@ -1,0 +1,60 @@
+{
+  "package": "R2 Lee Lonelihood (v2 pre-review revision)",
+  "audit_date": "2026-12-11",
+  "engine": "Dual-language Python 3.12 + R 4.6.1 verification (Gemini 4 Carbon)",
+  "rules": "REPRO_STANDARDS.md",
+  "verdict": "REPRODUCIBLE FROM WAVE 6 (2002) DATA — DATA-INCONSISTENT WITH CLAIMED 2020 WAVE (UNRESOLVED IN V2)",
+  "summary": "Pre-review revision v2 ('Replication-Loneliness-Paper_final_corrected_v2.docx', modified 2026-12-10) updates only two paragraphs relative to v1: (1) discloses ChatGPT (GPT-6) formatting checks on references in General disclosures, and (2) harmonizes 'RAND HRS Longitudinal Data File 2022, version 2' to '2020, version 2' on p. 7 (matching the renamed PDF 'RAND HRS Longitudinal File 2020.pdf' on Zenodo 10.5281/zenodo.24459556). However, the central wave mismatch (LEE-001, P1) and all data/code/table issues from v1 remain UNRESOLVED: the Zenodo dataset ('replication loneliness_dataset.dta', MD5 3a1f88d011af511ea70b64181e336c59) and Stata script ('Replication Paper Code.do', MD5 f0ba228eec861f31bbac8184ff01a0a6) are byte-for-byte unchanged, every wave-indexed variable is HRS Wave 6 = 2002 (r6*, INW6 alive respondents = 18,165; whereas Wave 15 = 2020 has INW15 = 15,723), and every reported number in v2 reproduces to the exact digit from the 2002 wave in both R and Python (0 R-vs-Python discrepancies).",
+  "findings": [
+    {
+      "id": "LEE-001",
+      "severity": "P1",
+      "title": "Unresolved wave mismatch in v2: manuscript claims 2020 HRS wave (Wave 15), but dataset and all numbers are Wave 6 (2002)",
+      "category": "data_integrity",
+      "status": "open",
+      "evidence": "In v2, the Abstract ('using 2020 data from the Health and Retirement Study'), Methods ('subsequent wave (2020)', 'different survey waves (2002 vs. 2020)', '18,165 participants in the RAND HRS Longitudinal Data File 2020'), Figure 1 ('Total participants in 2020 HRS (n = 18,165)'), and Discussion ('period differences between 2002 and 2020', 'The 2020 HRS wave was collected near the start of the COVID-19 pandemic') all claim the 2020 HRS wave. Yet Zenodo 10.5281/zenodo.24459556 ships 'replication loneliness_dataset.dta' (42,405 rows x 23 columns, unchanged MD5) containing 20 r6* variables ('w6 ...') and zero r15* variables. RAND HRS Longitudinal File 2020 (V2) Documentation (Bugliari et al., 2024, Table 1 p. 15 & INWw p. 73) confirms Wave 6 = 2002 (INW6 alive = 18,165) while Wave 15 = 2020 (INW15 alive = 15,723). Dual R + Python verification reproduces Figure 1 (18,165 -> 7,221 -> 10,944 -> 1,439 -> 9,505 -> 450 -> 9,055), 1,766 lonely (19.50%), and Tables 1, 2, 4, 5, and 6 identically from Wave 6 (2002).",
+      "impact": "The authors appear to have confused the cumulative file release title ('RAND HRS Longitudinal File 2020 (V2)', covering Waves 1-15, 1992-2020) with the survey wave extracted (r6* = Wave 6 = 2002, the same wave analyzed by Theeke, 2009). As a result, the study as reported is a same-wave reproduction/robustness re-analysis of 2002 HRS data rather than a temporal replication on 2020 data.",
+      "fix": "Either (a) extract Wave 15 (r15*, 2020; N = 15,723 respondents) from the RAND HRS Longitudinal File 2020 (V2), re-run all analyses, update Zenodo, and report the true 2020 results, OR (b) reframe the paper explicitly as a same-wave reproduction / robustness re-analysis of the 2002 HRS wave (Wave 6) using the updated RAND 2020 (V2) data release, relabel Figure 1 to 2002 (Wave 6), and remove all 2002-vs-2020 temporal and COVID-19 claims."
+    },
+    {
+      "id": "LEE-002",
+      "severity": "P2",
+      "title": "Unresolved in v2: shipped Stata .do script is unchanged, has syntax errors, non-existent variables, and backward stepwise",
+      "category": "code_reproducibility",
+      "status": "open",
+      "evidence": "Zenodo 'Replication Paper Code.do' (11,391 B, MD5 f0ba228eec861f31bbac8184ff01a0a6) was not updated. It loads unshipped 'randhrs1992_2020v2.dta', references un-waved names that exist in neither the shipped .dta nor RAND HRS ('ragey_b', 'rcesd_lonely', 'rmstat', 'radl_walk1blk', 'radl_pickdime'), contains Stata syntax errors ('replace marital*= 2 if rmstat==2*', multiline 'drop if missing(' without '///', and raw un-commented LLM tutorial text on lines 298-460), specifies 'stepwise, pe(.05) pr(.15)' without 'forward' (backward stepwise in Stata), and computes Cohen's d rather than reported Hedges' g.",
+      "impact": "The shared script cannot execute in Stata without failing immediately and does not match the shipped dataset or forward-stepwise prose.",
+      "fix": "Replace 'Replication Paper Code.do' on Zenodo with a clean, tested script that loads 'replication_loneliness_dataset.dta' directly and runs end-to-end without errors."
+    },
+    {
+      "id": "LEE-003",
+      "severity": "P2",
+      "title": "Unresolved in v2: Table 3 widowed-lonely count misprint (1,002 vs 1,022), spurious 'Missing data (n = 20)' note, and chi-square (1,030.72 vs 1,055.46)",
+      "category": "statistical_reporting",
+      "status": "open",
+      "evidence": "Table 3 in v2 still prints Widowed-Lonely = 1,002 (57%) with footnote 'c Missing data (n = 20)' and chi2 = 1,030.72. In the analytic sample (n = 9,055), Widowed-Lonely = 1,022 (57.9%), marital missingness is 0, and Pearson chi2(6) = 1,055.46 (V = .341).",
+      "impact": "The Lonely marital column sums to 1,746 instead of 1,766 and understates Pearson chi2(6) by 24.74.",
+      "fix": "Update Widowed-Lonely to 1,022 (58%), remove footnote c, and update marital chi2(6) to 1,055.46."
+    },
+    {
+      "id": "LEE-004",
+      "severity": "P3",
+      "title": "Partially resolved in v2: RAND release year harmonized to '2020, version 2', but '18,165 participants in the RAND file' remains inaccurate",
+      "category": "reporting_accuracy",
+      "status": "partially_resolved",
+      "evidence": "v2 changed 'RAND HRS Longitudinal Data File 2022, version 2' on p. 7 to '2020, version 2' and renamed the Zenodo PDF to 'RAND HRS Longitudinal File 2020.pdf'. However, p. 7 still states 'There were 18,165 participants in the RAND HRS Longitudinal Data File 2020.' The RAND 2020 (V2) longitudinal file actually contains 42,405 respondents across Waves 1-15; 18,165 is specifically the Wave 6 (2002) alive respondent count.",
+      "impact": "Misstates the Wave 6 (2002) respondent count as the total participant count of the cumulative 1992-2020 RAND file.",
+      "fix": "Clarify that the cumulative RAND HRS Longitudinal File 2020 (V2) contains 42,405 respondents, of whom 18,165 responded in Wave 6 (2002) (or 15,723 in Wave 15, 2020)."
+    },
+    {
+      "id": "LEE-005",
+      "severity": "P3",
+      "title": "Unresolved in v2: '<.005' p-value thresholds, missing df on chi-square/t-tests, and minor Table 3/4/5/6 rounding discrepancies",
+      "category": "statistical_reporting",
+      "status": "open",
+      "evidence": "Tables 3-4 and text still report 'p < .005' where all p < 1e-11 (R2 requires 3-decimal p-values and 'p < .001' below .001, plus df on tests). Table 5 lists fine motor B = 0.158 (data: 0.1583) while Table 6 lists 0.157; self-reported health V is printed as .21 (data: .2158 -> .22); Hedges' g for chronic illnesses (0.34) and fine motor (0.39) are truncated rather than rounded (data: 0.347 -> 0.35 and 0.397 -> 0.40).",
+      "impact": "Imprecise p-value thresholds and minor table-to-table inconsistencies.",
+      "fix": "Replace '<.005' with '<.001' (and report 3-decimal exact p-values >= .001, e.g., Hosmer-Lemeshow p = .020 in text as well as Table 5 note), include df on chi-square and t-tests, and align fine motor B = 0.158, SRH V = .22, and Hedges' g = 0.35 / 0.40."
+    }
+  ]
+}

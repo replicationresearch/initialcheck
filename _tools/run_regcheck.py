@@ -1145,7 +1145,11 @@ def regcheck_setup_banner_from_dir(
     if not rc_json.exists():
         rc_json = root / "metacheck_run" / "regcheck_result.json"
     if not rc_json.exists():
-        rc_json = next(root.rglob("regcheck_result.json"), None)  # type: ignore[assignment]
+        rc_json = next(
+            (p for p in root.rglob("regcheck_result.json")
+             if not re.match(r"^v\d+$", p.relative_to(root).parts[0], re.IGNORECASE)),
+            None,
+        )  # type: ignore[assignment]
     if not rc_json or not rc_json.exists():
         return ""
     try:
