@@ -98,7 +98,11 @@ given the manuscript + data/code at an external path or URL.
      reply that `RegCheck.app` API key setup is needed and how it works (auto-detects
      preregistrations and submits privately to `https://regcheck.app/api/v1/compare`
      once `regcheck_api_key` is added to git-ignored `config.json` or `REGCHECK_API_KEY`).
-   - `ReproAI check/` (`REPROAI_REPORT.html` + verification scripts & JSON registers)
+   - `ReproAI check/` (`REPROAI_REPORT.html` + **all reusable R and Python
+     verification/reimplementation scripts** `*.R`, `*.py` + JSON registers;
+     make every script self-contained and parameterized via CLI arguments /
+     relative paths with zero hardcoded local machine paths so authors,
+     reviewers, and readers can download and reuse it directly)
    - **Before using the authors' data/code** (Step 2b) verify the **license,
      privacy/re-identification risks, and any data-use terms** — especially
      anything that forbids automated/AI processing or redistribution. When
@@ -130,7 +134,8 @@ given the manuscript + data/code at an external path or URL.
 | `Initial Checks _ R2 (FILLED).docx` | The filled editorial form |
 | `ANNOTATED_manuscript.html` | Manuscript with findings highlighted |
 | `metacheck_run/` | metacheck + ChetaMeck + plagiarism + RegCheck reports |
-| `ReproAI check/` | ReproAI report + verification scripts & JSON artifacts |
+| `regcheck/` | Standalone `regcheck_report.html` + `regcheck_result.json` |
+| `ReproAI check/` | ReproAI report + reusable `.R` / `.py` verification scripts & JSON artifacts |
 
 ---
 
@@ -162,4 +167,11 @@ https://www.replicationresearch.org/initialcheck/<submission-id>/
 - Label everything you did **not** check (see `_tools/NOT_CHECKED.md`).
 - Every non-reproduced value gets a method note (algorithm, numeric gap,
   judgment) — no bare "cannot verify".
+- **Always upload new R or Python code alongside the initial check:** whenever
+  you write custom R or Python scripts (verification, reimplementation,
+  statistical contrast/power checks, or synthetic-data generation), keep them
+  clean, documented, and free of hardcoded local paths, and commit them inside
+  `results/<submission-id>/` (e.g. `ReproAI check/` or `Synthetic data/`).
+  `_tools/build_site.py` and `_tools/build_outcomes.py` automatically surface
+  every `.R` and `.py` file under **Documents & reports**.
 - Keep the result folder self-contained and all `OUTCOMES.html` links working.

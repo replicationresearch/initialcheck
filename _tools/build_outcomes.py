@@ -299,6 +299,7 @@ def main():
             if f.is_file():
                 docs.append(link(f, out_dir, rev_labels.get(f.name, f.name)))
     # synthetic dataset (reproducibility check), if present
+    seen_docs = set()
     syn_dir = out_dir / "Synthetic data"
     if syn_dir.exists():
         syn_labels = {
@@ -312,7 +313,24 @@ def main():
         }
         for f in sorted(syn_dir.iterdir()):
             if f.is_file():
+                seen_docs.add(f.relative_to(out_dir).as_posix())
                 docs.append(link(f, out_dir, syn_labels.get(f.name, f.name)))
+    # reusable R / Python verification & analysis scripts written during the check
+    for f in sorted(out_dir.rglob("*")):
+        if not f.is_file() or f.suffix not in (".R", ".r", ".py"):
+            continue
+        rel_parts = f.relative_to(out_dir).parts
+        if not rel_parts or re.match(r"^v\d+$", rel_parts[0], re.IGNORECASE):
+            continue
+        if "__pycache__" in rel_parts or f.name.startswith("_"):
+            continue
+        rel_posix = f.relative_to(out_dir).as_posix()
+        if rel_posix in seen_docs:
+            continue
+        seen_docs.add(rel_posix)
+        lang = "R" if f.suffix.lower() == ".r" else "Python"
+        folder_note = f" ({rel_parts[0]})" if len(rel_parts) > 1 else ""
+        docs.append(link(f, out_dir, f"Reusable {lang} script: {f.name}{folder_note}"))
 
     # desk-stage signal
     signal = ""

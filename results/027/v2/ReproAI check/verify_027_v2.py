@@ -1,10 +1,14 @@
 """Dual-language (Python + R) empirical verification and ReproAI report builder
 for Submission 027 — Pre-review revision v2 (Lee et al., 2026-12-11).
+
+Reusable standalone usage (with the public Zenodo 10.5281/zenodo.24459556 files):
+    python verify_027_v2.py "<path>/replication_loneliness_dataset.dta" ["<path>/Replication Paper Code.do"]
 """
 import hashlib
 import html
 import json
 import math
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -42,8 +46,8 @@ def fit_logit_irls(X_df: pd.DataFrame, y_arr: np.ndarray, tol: float = 1e-11, ma
     return beta, se, z, pvals, p, dev, null_dev
 
 OUT_DIR = Path(__file__).resolve().parent
-DTA_DEFAULT = Path(r"C:\Users\lroesele.IVV5NET\Claude_Code\R2 Initial Check\Submissions\027 Lee Lonelihood\Initial Check Outputs\ReproAI check\replication_loneliness_dataset.dta")
-DO_DEFAULT = Path(r"C:\Users\lroesele.IVV5NET\Claude_Code\R2 Initial Check\Submissions\027 Lee Lonelihood\Initial Check Outputs\ReproAI check\Replication Paper Code.do")
+DTA_DEFAULT = OUT_DIR / "replication_loneliness_dataset.dta"
+DO_DEFAULT = OUT_DIR / "Replication Paper Code.do"
 
 
 def run_verification(dta_path: Path, do_path: Path):
@@ -485,13 +489,24 @@ def write_artifacts(py_res: dict, r_res: dict, diffs: list[str]):
 def main():
     dta_path = Path(sys.argv[1]) if len(sys.argv) >= 2 else DTA_DEFAULT
     do_path = Path(sys.argv[2]) if len(sys.argv) >= 3 else DO_DEFAULT
+    if not dta_path.exists():
+        raise SystemExit(
+            f"Dataset not found at {dta_path}.\n"
+            "Download 'replication loneliness_dataset.dta' from https://doi.org/10.5281/zenodo.24459556 "
+            "and pass its path as: python verify_027_v2.py <path-to-dataset.dta>"
+        )
 
-    cfg_path = Path(r"C:\Users\lroesele.IVV5NET\Claude_Code\initialcheck\config.json")
-    rscript = "Rscript"
-    if cfg_path.exists():
-        cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
-        if cfg.get("rscript"):
-            rscript = cfg["rscript"]
+    rscript = os.environ.get("RSCRIPT", "Rscript")
+    for parent in OUT_DIR.parents:
+        cfg_path = parent / "config.json"
+        if cfg_path.exists():
+            try:
+                cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+                if cfg.get("rscript"):
+                    rscript = cfg["rscript"]
+            except Exception:
+                pass
+            break
 
     r_json_path = OUT_DIR / "verification_results_r.json"
     subprocess.run(

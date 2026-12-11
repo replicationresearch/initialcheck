@@ -383,12 +383,38 @@ def outcomes_html(findings: dict) -> list:
     return out
 
 
+def _discover_code_scripts(path: Path, already_seen: set) -> list:
+    """Return [(rel_posix, label), ...] for reusable .R and .py scripts written
+    for this check (excluding sub-version folders v2/, v3/, ... and __pycache__)."""
+    found = []
+    for p in sorted(path.rglob("*")):
+        if not p.is_file() or p.suffix not in (".R", ".r", ".py"):
+            continue
+        rel_parts = p.relative_to(path).parts
+        if not rel_parts:
+            continue
+        if re.match(r"^v\d+$", rel_parts[0], re.IGNORECASE):
+            continue
+        if "__pycache__" in rel_parts or p.name.startswith("_"):
+            continue
+        rel = p.relative_to(path).as_posix()
+        if rel in already_seen:
+            continue
+        lang = "R" if p.suffix.lower() == ".r" else "Python"
+        folder_note = f" ({rel_parts[0]})" if len(rel_parts) > 1 else ""
+        found.append((rel, f"Reusable {lang} script: {p.name}{folder_note}"))
+    return found
+
+
 def document_links(path: Path, reports, asset_prefix: str = "../") -> str:
-    """Documents & reports list, including the forms and machine-readable files."""
+    """Documents & reports list, including forms, machine-readable files, and reusable R/Python code."""
     items = []
+    seen = set()
     if (path / "manuscript.pdf").exists():
         items.append('<li><a href="manuscript.pdf" target="_blank">Manuscript (PDF)</a></li>')
+        seen.add("manuscript.pdf")
     for rel, lbl in reports:
+        seen.add(rel)
         icon = check_icons.icon_img(check_icons.engine_for_filename(rel), asset_prefix=asset_prefix)
         inner = f'<span class="chk-cell">{icon}<a href="{url_enc(rel)}" target="_blank">{html.escape(lbl)}</a></span>' if icon else f'<a href="{url_enc(rel)}" target="_blank">{html.escape(lbl)}</a>'
         items.append(f'<li>{inner}</li>')
@@ -401,6 +427,7 @@ def document_links(path: Path, reports, asset_prefix: str = "../") -> str:
     ]
     for rel, lbl in extra:
         if (path / rel).exists():
+            seen.add(rel)
             items.append(f'<li><a href="{url_enc(rel)}" target="_blank">{html.escape(lbl)}</a></li>')
     rev_dir = path / "Pre-Review Revision"
     if rev_dir.exists():
@@ -415,6 +442,7 @@ def document_links(path: Path, reports, asset_prefix: str = "../") -> str:
         for f in sorted(rev_dir.iterdir()):
             if f.is_file():
                 rel = f.relative_to(path).as_posix()
+                seen.add(rel)
                 items.append(f'<li><a href="{url_enc(rel)}" target="_blank">{html.escape(rev_labels.get(f.name, f.name))}</a></li>')
     syn_dir = path / "Synthetic data"
     if syn_dir.exists():
@@ -430,7 +458,11 @@ def document_links(path: Path, reports, asset_prefix: str = "../") -> str:
         for f in sorted(syn_dir.iterdir()):
             if f.is_file():
                 rel = f.relative_to(path).as_posix()
+                seen.add(rel)
                 items.append(f'<li><a href="{url_enc(rel)}" target="_blank">{html.escape(syn_labels.get(f.name, f.name))}</a></li>')
+    for rel, lbl in _discover_code_scripts(path, seen):
+        seen.add(rel)
+        items.append(f'<li><a href="{url_enc(rel)}" target="_blank">{html.escape(lbl)}</a></li>')
     return '<ul class="doc-list">' + "".join(items) + "</ul>"
 
 

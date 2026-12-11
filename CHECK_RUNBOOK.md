@@ -445,6 +445,7 @@ the plagiarism report but combines all checks into one document.
 | RegCheck.app machine-readable output (JSON) | `results\<submission-id>\metacheck_run\regcheck_result.json` |
 | metacheck per-module summary (JSON) | `results\<submission-id>\metacheck_run\_pipeline_result.json` |
 | ReproAI reproducibility report | `results\<submission-id>\ReproAI check\REPROAI_REPORT.html` |
+| Reusable R / Python verification scripts | `results\<submission-id>\ReproAI check\*.R`, `*.py` (and `Synthetic data\*.R`, `*.py`) |
 | ReproAI findings (machine-readable) | `results\<submission-id>\ReproAI check\risk_register.json` |
 | Editorial assessment | `results\<submission-id>\Editorial_Assessment.md` |
 | Annotated manuscript (highlights + comments) | `results\<submission-id>\ANNOTATED_manuscript.html` |
@@ -521,7 +522,11 @@ These are the concrete bottlenecks hit on the first run, with fixes:
 - [ ] License / data-use terms checked (Step 2b) before using the authors'
       data/code; any AI-processing or redistribution restriction recorded in the
       assessment and flagged to the editor.
-- [ ] ReproAI report present in `ReproAI check\`.
+- [ ] ReproAI report present in `ReproAI check\`, **alongside all custom R and
+      Python verification/reimplementation scripts (`*.R`, `*.py`)** written
+      during the check (parameterized via CLI arguments / relative paths with no
+      hardcoded local paths, so they are directly reusable from **Documents &
+      reports**).
 - [ ] The ReproAI check explicitly covered the four "code runs but wrong" failure
       modes from Step 3 (raw→clean label swap, model-spec/quantity bug, stale
       artifact, method note on every non-reproduced value), or stated clearly why

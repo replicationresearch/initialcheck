@@ -38,6 +38,15 @@ Also check key R2 editorial and reporting standards:
   data, authors can provide a synthetic dataset (e.g. via
   https://www.replicationresearch.org/synth/).
 
+- **Upload reusable R & Python code alongside the check:** Whenever you write
+  new R or Python code (verification scripts, independent reimplementations,
+  power/contrast checks, or synthetic-data scripts), make it clean, documented,
+  and parameterized (CLI arguments / relative paths, zero hardcoded local machine
+  paths) and commit it inside `results/<submission-id>/` (e.g. under `ReproAI
+  check/` or `Synthetic data/`) so `_tools/build_site.py` and
+  `_tools/build_outcomes.py` link it under **Documents & reports** for direct
+  reuse.
+
 Very clearly label everything that you did not check (see `_tools/NOT_CHECKED.md`).
 
 Save all public outputs in `results/<submission-id>/` (never commit private raw
