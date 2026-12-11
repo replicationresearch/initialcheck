@@ -13,7 +13,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from scipy import stats
+from scipy import optimize, stats
 
 
 def resolve_csv_path(cli_arg: str | None) -> Path:
@@ -53,7 +53,32 @@ def spss_skew_kurt(s: pd.Series) -> dict:
     g2 = (n * (n + 1) / ((n - 1) * (n - 2) * (n - 3))) * np.sum(z**4) - (
         3 * (n - 1) ** 2 / ((n - 2) * (n - 3))
     )
-    return {"n": int(n), "skewness_G1": round(float(g1), 6), "kurtosis_G2": round(float(g2), 6)}
+    return {
+        "n": int(n),
+        "skewness_G1": round(float(g1), 6),
+        "kurtosis_G2": round(float(g2), 6),
+    }
+
+
+def pearson_with_ci(df: pd.DataFrame, col1: str, col2: str) -> dict:
+    sub = df[[col1, col2]].dropna()
+    n = int(len(sub))
+    df_cor = n - 2
+    r, p = stats.pearsonr(sub[col1], sub[col2])
+    r_f = float(r)
+    z = float(np.arctanh(r_f))
+    se_z = 1.0 / float(np.sqrt(n - 3.0))
+    z_crit = float(stats.norm.ppf(0.975))
+    ci_low = float(np.tanh(z - z_crit * se_z))
+    ci_high = float(np.tanh(z + z_crit * se_z))
+    return {
+        "n": n,
+        "df": df_cor,
+        "r": round(r_f, 6),
+        "ci_low": round(ci_low, 6),
+        "ci_high": round(ci_high, 6),
+        "p": float(p),
+    }
 
 
 def run_ols(df: pd.DataFrame, y_col: str, x_cols: list[str]) -> dict:
@@ -86,10 +111,13 @@ def run_ols(df: pd.DataFrame, y_col: str, x_cols: list[str]) -> dict:
     sd_y = float(np.std(y, ddof=1))
     sd_x = np.std(X_raw, axis=0, ddof=1)
     std_betas = [None] + [float(beta_hat[i + 1] * sd_x[i] / sd_y) for i in range(k)]
+    std_se = [None] + [float(se[i + 1] * sd_x[i] / sd_y) for i in range(k)]
 
     terms = {}
     names = ["Intercept"] + x_cols
     for i, name in enumerate(names):
+        b_std = std_betas[i]
+        se_std = std_se[i]
         terms[name] = {
             "B": round(float(beta_hat[i]), 6),
             "SE": round(float(se[i]), 6),
@@ -97,17 +125,83 @@ def run_ols(df: pd.DataFrame, y_col: str, x_cols: list[str]) -> dict:
             "ci_high": round(float(ci_high[i]), 6),
             "t": round(float(t_vals[i]), 6),
             "p": float(p_vals[i]),
-            "beta": round(std_betas[i], 6) if std_betas[i] is not None else None,
+            "beta": round(b_std, 6) if b_std is not None else None,
+            "beta_ci_low": round(b_std - t_crit * se_std, 6) if b_std is not None else None,
+            "beta_ci_high": round(b_std + t_crit * se_std, 6) if b_std is not None else None,
         }
 
     return {
         "outcome": y_col,
         "n": int(n),
+        "df_model": int(k),
+        "df_resid": int(df_resid),
         "r2": round(float(r2), 6),
         "adj_r2": round(float(adj_r2), 6),
         "f_stat": round(float(f_stat), 6),
         "f_p": float(f_p),
         "terms": terms,
+    }
+
+
+def std_beta_wald_contrasts(df: pd.DataFrame, y_col: str, x_cols: list[str]) -> dict:
+    sub = df[[y_col] + x_cols].dropna().copy()
+    n = int(len(sub))
+    df_resid = n - len(x_cols) - 1
+    zy = ((sub[y_col] - sub[y_col].mean()) / sub[y_col].std(ddof=1)).to_numpy(dtype=float)
+    zX = ((sub[x_cols] - sub[x_cols].mean()) / sub[x_cols].std(ddof=1)).to_numpy(dtype=float)
+    X = np.column_stack([np.ones(n), zX])
+    XtX_inv = np.linalg.inv(X.T @ X)
+    b = XtX_inv @ X.T @ zy
+    resid = zy - X @ b
+    mse = float(resid @ resid) / df_resid
+    cov_b = XtX_inv * mse
+    t_crit = float(stats.t.ppf(0.975, df=df_resid))
+
+    idx_map = {col: i + 1 for i, col in enumerate(x_cols)}
+    i_on = idx_map["active_sm_online"]
+    out = {}
+    for label, other_col in [
+        ("online_minus_fam", "active_sm_fam"),
+        ("online_minus_passive", "passive_sm"),
+    ]:
+        i_ot = idx_map[other_col]
+        diff = float(b[i_on] - b[i_ot])
+        se_d = float(np.sqrt(cov_b[i_on, i_on] + cov_b[i_ot, i_ot] - 2.0 * cov_b[i_on, i_ot]))
+        t_d = diff / se_d
+        p_d = float(2.0 * stats.t.sf(abs(t_d), df=df_resid))
+        out[label] = {
+            "n": n,
+            "df": df_resid,
+            "d_beta": round(diff, 6),
+            "se": round(se_d, 6),
+            "ci_low": round(diff - t_crit * se_d, 6),
+            "ci_high": round(diff + t_crit * se_d, 6),
+            "t": round(t_d, 6),
+            "p": p_d,
+        }
+    return out
+
+
+def steiger_dependent_r(df: pd.DataFrame, y_col: str, x1_col: str, x2_col: str) -> dict:
+    sub = df[[y_col, x1_col, x2_col]].dropna()
+    n = int(len(sub))
+    r12 = float(stats.pearsonr(sub[y_col], sub[x1_col])[0])
+    r13 = float(stats.pearsonr(sub[y_col], sub[x2_col])[0])
+    r23 = float(stats.pearsonr(sub[x1_col], sub[x2_col])[0])
+    r_bar = 0.5 * (r12 + r13)
+    f_val = min((1.0 - r23) / (2.0 * (1.0 - r_bar**2)), 1.0)
+    h_val = (1.0 - f_val * r_bar**2) / (1.0 - r_bar**2)
+    z_stat = float(
+        (np.arctanh(r12) - np.arctanh(r13)) * np.sqrt((n - 3.0) / (2.0 * (1.0 - r23) * h_val))
+    )
+    p_val = float(2.0 * stats.norm.sf(abs(z_stat)))
+    return {
+        "n": n,
+        "r_online": round(r12, 6),
+        "r_other": round(r13, 6),
+        "r_predictors": round(r23, 6),
+        "z": round(z_stat, 6),
+        "p": p_val,
     }
 
 
@@ -133,7 +227,6 @@ def main() -> None:
     df["active_sm_online"] = df[online_cols].mean(axis=1)
     df["active_sm_fam"] = df[fam_cols].mean(axis=1)
 
-    # Verify SMCSQ row completeness matches valid N=139,140,139
     demographics = {
         "N": int(len(df)),
         "cols": orig_cols,
@@ -236,8 +329,33 @@ def main() -> None:
 
     emot_cols = [f"rEmotEx_{i}" for i in range(1, 6)]
     cyn_cols = [f"rCynicism_{i}" for i in range(1, 6)]
+    raw_eff_cols = [f"rProf_eff_{i}" for i in range(1, 7)]
     eff_cols = [f"rrProf_eff_{i}" for i in range(1, 7)]
     psqi_comp_cols = [f"PSQI_{i}" for i in range(1, 8)]
+
+    # PSQI Component 5 audit: 10-item (5a-5j shipped bug) vs 9-item (5b-5j Buysse et al. 1989)
+    c5_10_cols = [f"rSleep_5a_j_1_{i}" for i in range(1, 11)]
+    c5_9_cols = [f"rSleep_5a_j_1_{i}" for i in range(2, 11)]
+
+    nmiss_10 = df[c5_10_cols].isna().sum(axis=1)
+    s10 = df[c5_10_cols].sum(axis=1, min_count=1).where(nmiss_10 <= 1, np.nan)
+    c5_10 = pd.Series(
+        np.where(s10.isna(), np.nan, np.where(s10 == 0, 0.0, np.where(s10 <= 9, 1.0, np.where(s10 <= 18, 2.0, 3.0)))),
+        index=df.index,
+    )
+
+    nmiss_9 = df[c5_9_cols].isna().sum(axis=1)
+    s9 = df[c5_9_cols].sum(axis=1, min_count=1).where(nmiss_9 <= 1, np.nan)
+    c5_9 = pd.Series(
+        np.where(s9.isna(), np.nan, np.where(s9 == 0, 0.0, np.where(s9 <= 9, 1.0, np.where(s9 <= 18, 2.0, 3.0)))),
+        index=df.index,
+    )
+    df["PSQI_5_fixed9"] = c5_9
+    psqi_comp_fixed9_cols = ["PSQI_1", "PSQI_2", "PSQI_3", "PSQI_4", "PSQI_5_fixed9", "PSQI_6", "PSQI_7"]
+    nmiss_psqi_fixed9 = df[psqi_comp_fixed9_cols].isna().sum(axis=1)
+    df["PSQI_sum_fixed9"] = df[psqi_comp_fixed9_cols].sum(axis=1, min_count=1).where(
+        nmiss_psqi_fixed9 <= 2, np.nan
+    )
 
     alphas = {
         "passive_sm": cronbach_alpha(df, passive_cols),
@@ -258,6 +376,7 @@ def main() -> None:
         "mbi_acadeff": cronbach_alpha(df, eff_cols),
         "mbi_16item": cronbach_alpha(df, emot_cols + cyn_cols + eff_cols),
         "psqi_7comp": cronbach_alpha(df, psqi_comp_cols),
+        "psqi_7comp_fixed9": cronbach_alpha(df, psqi_comp_fixed9_cols),
     }
 
     # Check pre-reversed DERS in CSV vs SPSS RECODE
@@ -274,15 +393,17 @@ def main() -> None:
         max_diff_no_recode[sub_name] = round(diff_no, 6)
         max_diff_with_recode[sub_name] = round(diff_re, 6)
 
-    # Unrounded DERS full scale sum (SPSS keeps full floating-point precision prior to CSV export)
     unrounded_subs = pd.DataFrame(
         {k: df[v].mean(axis=1) for k, v in ders_subscale_items.items()}
     )
     df["DERS_full_scale_sum_unrounded"] = unrounded_subs.sum(axis=1, min_count=1)
 
-    # Check rProf_eff vs rrProf_eff
-    prof_rev_diff = max(
+    prof_rev_6_diff = max(
         float((df[f"rrProf_eff_{i}"] - (6.0 - df[f"rProf_eff_{i}"])).abs().max())
+        for i in range(1, 7)
+    )
+    prof_rev_7_diff = max(
+        float((df[f"rrProf_eff_{i}"] - (7.0 - df[f"rProf_eff_{i}"])).abs().max())
         for i in range(1, 7)
     )
 
@@ -296,18 +417,19 @@ def main() -> None:
         "ders_full_scale_sum_diff_unrounded_max": round(
             float((df["DERS_full_scale_sum_unrounded"] - df["DERS_full_scale_sum"]).abs().max()), 6
         ),
-        "rProf_eff_vs_rrProf_eff_6minus_max_diff": round(prof_rev_diff, 6),
+        "rProf_eff_vs_rrProf_eff_6minus_max_diff": round(prof_rev_6_diff, 6),
+        "rProf_eff_plus_rrProf_eff_minus7_max_diff": round(prof_rev_7_diff, 6),
     }
 
-    r_anx_phq, p_anx_phq = stats.pearsonr(
-        df[["Anx_sum", "PHQ_sum"]].dropna()["Anx_sum"],
-        df[["Anx_sum", "PHQ_sum"]].dropna()["PHQ_sum"],
-    )
+    anx_phq_cor = pearson_with_ci(df, "Anx_sum", "PHQ_sum")
     valid_psqi = df["PSQI_sum"].dropna()
     internals_and_cutoffs = {
-        "r_anx_phq": round(float(r_anx_phq), 6),
-        "p_anx_phq": float(p_anx_phq),
-        "n_anx_phq": int(df[["Anx_sum", "PHQ_sum"]].dropna().shape[0]),
+        "r_anx_phq": anx_phq_cor["r"],
+        "df_anx_phq": anx_phq_cor["df"],
+        "ci_low_anx_phq": anx_phq_cor["ci_low"],
+        "ci_high_anx_phq": anx_phq_cor["ci_high"],
+        "p_anx_phq": anx_phq_cor["p"],
+        "n_anx_phq": anx_phq_cor["n"],
         "int_sx_distribution": spss_skew_kurt(df["int_sx"]),
         "gad7_mild_5_9_n": int(((df["Anx_sum"] >= 5) & (df["Anx_sum"] <= 9)).sum()),
         "gad7_mod_10_14_n": int(((df["Anx_sum"] >= 10) & (df["Anx_sum"] <= 14)).sum()),
@@ -326,7 +448,7 @@ def main() -> None:
             int(x) for x in df.loc[df["Sleep_1"].notna() & ~df["Sleep_1"].isin(list(range(16, 25))), "ID"]
         ],
         "unmapped_sleep3_ids": [
-            int(x) for x in df.loc[df["Sleep_3"].notna() & ~df["Sleep_3"].isin([1,2,3,4,5,6,7,8,9,12]), "ID"]
+            int(x) for x in df.loc[df["Sleep_3"].notna() & ~df["Sleep_3"].isin([1, 2, 3, 4, 5, 6, 7, 8, 9, 12]), "ID"]
         ],
     }
 
@@ -355,13 +477,20 @@ def main() -> None:
     for i in range(len(t1_vars)):
         for j in range(i + 1, len(t1_vars)):
             v1, v2 = t1_vars[i], t1_vars[j]
-            sub = df[[v1, v2]].dropna()
-            r, p = stats.pearsonr(sub[v1], sub[v2])
-            table1_correlations[f"{v1}__x__{v2}"] = {
-                "n": int(len(sub)),
-                "r": round(float(r), 6),
-                "p": float(p),
-            }
+            table1_correlations[f"{v1}__x__{v2}"] = pearson_with_ci(df, v1, v2)
+
+    focal_correlations = {
+        "passive_sm__x__active_sm_fam": pearson_with_ci(df, "passive_sm", "active_sm_fam"),
+        "active_sm_online__x__int_sx": pearson_with_ci(df, "active_sm_online", "int_sx"),
+        "active_sm_online__x__negaffect_sum": pearson_with_ci(df, "active_sm_online", "negaffect_sum"),
+        "active_sm_online__x__DERS_full_scale_sum": pearson_with_ci(df, "active_sm_online", "DERS_full_scale_sum"),
+        "active_sm_online__x__PSQI_sum": pearson_with_ci(df, "active_sm_online", "PSQI_sum"),
+        "active_sm_online__x__PSQI_sum_fixed9": pearson_with_ci(df, "active_sm_online", "PSQI_sum_fixed9"),
+        "active_sm_online__x__burnout_total_sum": pearson_with_ci(df, "active_sm_online", "burnout_total_sum"),
+        "active_sm_fam__x__active_sm_online": pearson_with_ci(df, "active_sm_fam", "active_sm_online"),
+        "passive_sm__x__active_sm_online": pearson_with_ci(df, "passive_sm", "active_sm_online"),
+        "Anx_sum__x__PHQ_sum": anx_phq_cor,
+    }
 
     x_cols = ["passive_sm", "active_sm_fam", "active_sm_online"]
     regressions = {
@@ -370,13 +499,235 @@ def main() -> None:
         "Table4_DERS_full_scale_sum_csv": run_ols(df, "DERS_full_scale_sum", x_cols),
         "Table4_DERS_full_scale_sum_unrounded": run_ols(df, "DERS_full_scale_sum_unrounded", x_cols),
         "Table5_PSQI_sum": run_ols(df, "PSQI_sum", x_cols),
+        "Table5_PSQI_sum_fixed9": run_ols(df, "PSQI_sum_fixed9", x_cols),
         "Table6_burnout_total_sum": run_ols(df, "burnout_total_sum", x_cols),
+    }
+
+    # PSQI Component 5 detailed comparison (9-item 5b-5j vs 10-item 5a-5j)
+    both_c5 = df["sleep_dist_final"].notna() & c5_9.notna()
+    changed_mask = both_c5 & (df["sleep_dist_final"] != c5_9)
+    valid_psqi_fixed9 = df["PSQI_sum_fixed9"].dropna()
+    psqi_component5_audit = {
+        "shipped_10item_recomp_max_abs_diff": round(
+            float((c5_10[both_c5] - df.loc[both_c5, "sleep_dist_final"]).abs().max()), 6
+        ),
+        "valid_c5_n": int(both_c5.sum()),
+        "c5_changed_n": int(changed_mask.sum()),
+        "c5_changed_pct": round(float(changed_mask.sum() / both_c5.sum() * 100), 4),
+        "c5_changed_ids": [int(x) for x in df.loc[changed_mask, "ID"]],
+        "shipped_psqi_sum": {
+            "n": int(len(valid_psqi)),
+            "mean": round(float(valid_psqi.mean()), 6),
+            "sd": round(float(valid_psqi.std(ddof=1)), 6),
+            "min": round(float(valid_psqi.min()), 6),
+            "max": round(float(valid_psqi.max()), 6),
+            "gt5_n": int((valid_psqi > 5).sum()),
+            "gt5_pct_valid": round(float((valid_psqi > 5).mean() * 100), 4),
+            "ge5_n": int((valid_psqi >= 5).sum()),
+            "ge5_pct_valid": round(float((valid_psqi >= 5).mean() * 100), 4),
+        },
+        "fixed9_psqi_sum": {
+            "n": int(len(valid_psqi_fixed9)),
+            "mean": round(float(valid_psqi_fixed9.mean()), 6),
+            "sd": round(float(valid_psqi_fixed9.std(ddof=1)), 6),
+            "min": round(float(valid_psqi_fixed9.min()), 6),
+            "max": round(float(valid_psqi_fixed9.max()), 6),
+            "gt5_n": int((valid_psqi_fixed9 > 5).sum()),
+            "gt5_pct_valid": round(float((valid_psqi_fixed9 > 5).mean() * 100), 4),
+            "ge5_n": int((valid_psqi_fixed9 >= 5).sum()),
+            "ge5_pct_valid": round(float((valid_psqi_fixed9 >= 5).mean() * 100), 4),
+        },
+        "cor_active_sm_online_shipped": focal_correlations["active_sm_online__x__PSQI_sum"],
+        "cor_active_sm_online_fixed9": focal_correlations["active_sm_online__x__PSQI_sum_fixed9"],
+        "table5_ols_fixed9": regressions["Table5_PSQI_sum_fixed9"],
+        "n_miss_psqi_counts_all": {
+            f"miss_{k}": int((df["N_miss_PSQI"] == k).sum()) for k in [0, 1, 2, 3, 7]
+        },
+        "valid_psqi_with_1_or_2_missing_n": int(
+            df.loc[df["PSQI_sum"].notna(), "N_miss_PSQI"].isin([1, 2]).sum()
+        ),
+        "valid_psqi_with_1_or_2_missing_pct": round(
+            float(df.loc[df["PSQI_sum"].notna(), "N_miss_PSQI"].isin([1, 2]).mean() * 100), 4
+        ),
+    }
+
+    # MBI reversal & subscale checks
+    mbi_all_raw = df[emot_cols + cyn_cols + raw_eff_cols]
+    burn_complete = df[emot_cols + cyn_cols + eff_cols].notna().all(axis=1)
+    mbi_reversal_and_subscales = {
+        "raw_item_min": round(float(mbi_all_raw.min().min()), 6),
+        "raw_item_max": round(float(mbi_all_raw.max().max()), 6),
+        "theoretical_16item_min": 16,
+        "theoretical_16item_max": 96,
+        "observed_total_min_all": round(float(df["burnout_total_sum"].min()), 6),
+        "observed_total_min_complete16": round(
+            float(df.loc[burn_complete, "burnout_total_sum"].min()), 6
+        ),
+        "rProf_plus_rrProf_minus7_max_abs_diff": round(prof_rev_7_diff, 6),
+        "correlations": {
+            "acad_eff_sum__x__EmotEx_sum": pearson_with_ci(df, "acad_eff_sum", "EmotEx_sum"),
+            "acad_eff_sum__x__cynicism_sum": pearson_with_ci(df, "acad_eff_sum", "cynicism_sum"),
+            "EmotEx_sum__x__cynicism_sum": pearson_with_ci(df, "EmotEx_sum", "cynicism_sum"),
+            "active_sm_online__x__acad_eff_sum": pearson_with_ci(df, "active_sm_online", "acad_eff_sum"),
+            "active_sm_online__x__EmotEx_sum": pearson_with_ci(df, "active_sm_online", "EmotEx_sum"),
+            "active_sm_online__x__cynicism_sum": pearson_with_ci(df, "active_sm_online", "cynicism_sum"),
+        },
+    }
+
+    # GAD-7 & PHQ-8 item/sum checks
+    anx_item_cols = [f"rAnx_{i}" for i in range(1, 8)]
+    phq_item_cols = [f"PHQ_{i}" for i in range(1, 9)]
+    anx_corr_vals = df[anx_item_cols].corr().to_numpy()[np.triu_indices(7, 1)]
+    phq_corr_vals = df[phq_item_cols].corr().to_numpy()[np.triu_indices(8, 1)]
+    check_targets = [
+        "passive_sm",
+        "active_sm_fam",
+        "active_sm_online",
+        "negaffect_sum",
+        "DERS_full_scale_sum",
+        "PSQI_sum",
+        "PSQI_sum_fixed9",
+        "burnout_total_sum",
+    ]
+    gad7_phq8_checks = {
+        "gad7_item_min": round(float(df[anx_item_cols].min().min()), 6),
+        "gad7_item_max": round(float(df[anx_item_cols].max().max()), 6),
+        "gad7_min_pairwise_r": round(float(anx_corr_vals.min()), 6),
+        "gad7_max_pairwise_r": round(float(anx_corr_vals.max()), 6),
+        "phq8_item_min": round(float(df[phq_item_cols].min().min()), 6),
+        "phq8_item_max": round(float(df[phq_item_cols].max().max()), 6),
+        "phq8_min_pairwise_r": round(float(phq_corr_vals.min()), 6),
+        "phq8_max_pairwise_r": round(float(phq_corr_vals.max()), 6),
+        "anx_sum_correlations": {t: pearson_with_ci(df, "Anx_sum", t) for t in check_targets},
+        "phq_sum_correlations": {t: pearson_with_ci(df, "PHQ_sum", t) for t in check_targets},
+    }
+
+    # H1 replication comparison vs Schwartz et al. (2024) (r = .22 and .27, N = 426) & power at n = 139
+    h1_obs = focal_correlations["active_sm_online__x__int_sx"]
+    r_h1_exact = float(
+        stats.pearsonr(
+            df[["active_sm_online", "int_sx"]].dropna()["active_sm_online"],
+            df[["active_sm_online", "int_sx"]].dropna()["int_sx"],
+        )[0]
+    )
+    n_h1 = h1_obs["n"]
+    n_ref = 426
+    se_2samp = float(np.sqrt(1.0 / (n_h1 - 3.0) + 1.0 / (n_ref - 3.0)))
+    z_vs_22 = float((np.arctanh(r_h1_exact) - np.arctanh(0.22)) / se_2samp)
+    z_vs_27 = float((np.arctanh(r_h1_exact) - np.arctanh(0.27)) / se_2samp)
+
+    z_crit = float(stats.norm.ppf(0.975))
+    t_crit_h1 = float(stats.t.ppf(0.975, df=n_h1 - 2))
+
+    def power_fisher_z(r_true: float, n_val: int) -> float:
+        zb = float(np.arctanh(r_true) * np.sqrt(n_val - 3.0))
+        return float(stats.norm.cdf(zb - z_crit) + stats.norm.cdf(-zb - z_crit))
+
+    def power_exact_t(r_true: float, n_val: int) -> float:
+        ncp = float(r_true / np.sqrt(1.0 - r_true**2) * np.sqrt(n_val - 2.0))
+        return float(
+            stats.nct.sf(t_crit_h1, df=n_val - 2, nc=ncp)
+            + stats.nct.cdf(-t_crit_h1, df=n_val - 2, nc=ncp)
+        )
+
+    r80_fisher = float(np.tanh((z_crit + float(stats.norm.ppf(0.80))) / np.sqrt(n_h1 - 3.0)))
+    r80_exact_t = float(
+        optimize.brentq(lambda r_val: power_exact_t(r_val, n_h1) - 0.80, 0.01, 0.50, xtol=1e-10)
+    )
+
+    h1_replication_and_power = {
+        "observed": h1_obs,
+        "fisher_z_vs_schwartz_r22_N426": {
+            "r_ref": 0.22,
+            "n_ref": n_ref,
+            "z": round(z_vs_22, 6),
+            "p": float(2.0 * stats.norm.sf(abs(z_vs_22))),
+        },
+        "fisher_z_vs_schwartz_r27_N426": {
+            "r_ref": 0.27,
+            "n_ref": n_ref,
+            "z": round(z_vs_27, 6),
+            "p": float(2.0 * stats.norm.sf(abs(z_vs_27))),
+        },
+        "sensitivity_power_n139_alpha05_twotailed": {
+            "power_r22_fisher_z": round(power_fisher_z(0.22, n_h1), 6),
+            "power_r22_exact_t": round(power_exact_t(0.22, n_h1), 6),
+            "power_r27_fisher_z": round(power_fisher_z(0.27, n_h1), 6),
+            "power_r27_exact_t": round(power_exact_t(0.27, n_h1), 6),
+            "r_80pct_fisher_z": round(r80_fisher, 6),
+            "r_80pct_exact_t": round(r80_exact_t, 6),
+        },
+    }
+
+    # H2 standardized-beta Wald contrasts & Steiger's dependent-correlation tests
+    contrast_outcomes = [
+        "int_sx",
+        "negaffect_sum",
+        "DERS_full_scale_sum",
+        "PSQI_sum",
+        "PSQI_sum_fixed9",
+        "burnout_total_sum",
+    ]
+    h2_contrasts = {}
+    for y_col in contrast_outcomes:
+        h2_contrasts[y_col] = {
+            "std_beta_wald": std_beta_wald_contrasts(df, y_col, x_cols),
+            "steiger_dependent_r": {
+                "online_vs_fam": steiger_dependent_r(df, y_col, "active_sm_online", "active_sm_fam"),
+                "online_vs_passive": steiger_dependent_r(df, y_col, "active_sm_online", "passive_sm"),
+            },
+        }
+
+    # SMCSQ floor percentages, age quantiles, and gender == 1 uniqueness check
+    s_online = df["active_sm_online"].dropna()
+    online_item_pct1 = {
+        c: round(float((df[c].dropna() == 1).mean() * 100), 4) for c in online_cols
+    }
+    fam_item_pct1 = {
+        c: round(float((df[c].dropna() == 1).mean() * 100), 4) for c in fam_cols
+    }
+    s_age = df["age"].dropna()
+    age_q = np.quantile(s_age.to_numpy(dtype=float), [0.0, 0.25, 0.50, 0.75, 1.0])
+
+    smcsq_floor_and_privacy = {
+        "active_sm_online_floor": {
+            "n": int(len(s_online)),
+            "mean": round(float(s_online.mean()), 6),
+            "sd": round(float(s_online.std(ddof=1)), 6),
+            "exact_1_00_n": int((s_online == 1.0).sum()),
+            "exact_1_00_pct": round(float((s_online == 1.0).mean() * 100), 4),
+            "le_1_50_n": int((s_online <= 1.5).sum()),
+            "le_1_50_pct": round(float((s_online <= 1.5).mean() * 100), 4),
+            "distribution": spss_skew_kurt(s_online),
+        },
+        "online_items_pct_eq_1": online_item_pct1,
+        "online_items_pct_eq_1_min": round(min(online_item_pct1.values()), 4),
+        "online_items_pct_eq_1_max": round(max(online_item_pct1.values()), 4),
+        "fam_items_pct_eq_1": fam_item_pct1,
+        "fam_items_pct_eq_1_min": round(min(fam_item_pct1.values()), 4),
+        "fam_items_pct_eq_1_max": round(max(fam_item_pct1.values()), 4),
+        "age_summary": {
+            "n": int(len(s_age)),
+            "mean": round(float(s_age.mean()), 6),
+            "sd": round(float(s_age.std(ddof=1)), 6),
+            "min": round(float(age_q[0]), 6),
+            "q25": round(float(age_q[1]), 6),
+            "median": round(float(age_q[2]), 6),
+            "q75": round(float(age_q[3]), 6),
+            "max": round(float(age_q[4]), 6),
+            "unique_2dec_values_n": int(s_age.nunique()),
+        },
+        "gender_cell_check": {
+            "gender_0_n": int((df["gender"] == 0).sum()),
+            "gender_1_n": int((df["gender"] == 1).sum()),
+            "gender_2_n": int((df["gender"] == 2).sum()),
+            "singleton_gender_1_ids": [int(x) for x in df.loc[df["gender"] == 1, "ID"]],
+        },
     }
 
     # Sensitivity checks excluding partial-missingness SPSS SUM() artifacts
     phq_complete = df[[f"PHQ_{i}" for i in range(1, 9)]].notna().all(axis=1)
     ders_sub_complete = df[list(ders_subscale_items.keys())].notna().all(axis=1)
-    burn_complete = df[emot_cols + cyn_cols + eff_cols].notna().all(axis=1)
 
     df_t2_cc = df[phq_complete & df[[f"rAnx_{i}" for i in range(1, 8)]].notna().all(axis=1)]
     df_t4_cc = df[ders_sub_complete]
@@ -384,9 +735,15 @@ def main() -> None:
 
     sensitivity_complete_case = {
         "partial_sum_ids": {
-            "phq_incomplete_ids": [int(x) for x in df.loc[~phq_complete & df["PHQ_sum"].notna(), "ID"]],
-            "ders_subscale_incomplete_ids": [int(x) for x in df.loc[~ders_sub_complete & df["DERS_full_scale_sum"].notna(), "ID"]],
-            "burnout_incomplete_ids": [int(x) for x in df.loc[~burn_complete & df["burnout_total_sum"].notna(), "ID"]],
+            "phq_incomplete_ids": [
+                int(x) for x in df.loc[~phq_complete & df["PHQ_sum"].notna(), "ID"]
+            ],
+            "ders_subscale_incomplete_ids": [
+                int(x) for x in df.loc[~ders_sub_complete & df["DERS_full_scale_sum"].notna(), "ID"]
+            ],
+            "burnout_incomplete_ids": [
+                int(x) for x in df.loc[~burn_complete & df["burnout_total_sum"].notna(), "ID"]
+            ],
         },
         "Table2_int_sx_complete": run_ols(df_t2_cc, "int_sx", x_cols),
         "Table4_DERS_complete": {
@@ -415,7 +772,14 @@ def main() -> None:
         "internals_and_cutoffs": internals_and_cutoffs,
         "table1_descriptives": table1_descriptives,
         "table1_correlations": table1_correlations,
+        "focal_correlations": focal_correlations,
         "regressions": regressions,
+        "psqi_component5_audit": psqi_component5_audit,
+        "mbi_reversal_and_subscales": mbi_reversal_and_subscales,
+        "gad7_phq8_checks": gad7_phq8_checks,
+        "h1_replication_and_power": h1_replication_and_power,
+        "h2_contrasts": h2_contrasts,
+        "smcsq_floor_and_privacy": smcsq_floor_and_privacy,
         "sensitivity_complete_case": sensitivity_complete_case,
     }
 

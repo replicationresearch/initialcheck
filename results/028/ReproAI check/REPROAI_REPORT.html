@@ -19,7 +19,7 @@
     --p3-bg: #f1f5f9;
     --p3-ink: #334155;
     --p3-border: #cbd5e1;
-    --accent: #ec4899;
+    --accent: #009dd0;
   }
   * { box-sizing: border-box; }
   body {
@@ -27,7 +27,7 @@
     line-height: 1.55;
     color: var(--ink);
     background: var(--bg);
-    max-width: 1080px;
+    max-width: 1120px;
     margin: 2rem auto;
     padding: 0 1.25rem 3rem;
   }
@@ -46,7 +46,7 @@
   .banner strong { color: var(--ok-ink); font-size: 1.05rem; }
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
     gap: 0.8rem;
     margin: 1rem 0 1.5rem;
   }
@@ -57,16 +57,16 @@
     padding: 0.75rem 0.9rem;
   }
   .card .k { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
-  .card .v { font-size: 1.25rem; font-weight: 700; margin-top: 0.2rem; }
+  .card .v { font-size: 1.22rem; font-weight: 700; margin-top: 0.2rem; }
   table {
     width: 100%;
     border-collapse: collapse;
     margin: 0.8rem 0 1.4rem;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
   }
   th, td {
     border: 1px solid var(--border);
-    padding: 0.45rem 0.6rem;
+    padding: 0.45rem 0.58rem;
     text-align: left;
     vertical-align: top;
   }
@@ -77,7 +77,7 @@
     display: inline-block;
     padding: 0.12rem 0.48rem;
     border-radius: 4px;
-    font-size: 0.76rem;
+    font-size: 0.75rem;
     font-weight: 700;
   }
   .b-ok { background: var(--ok-bg); color: var(--ok-ink); border: 1px solid var(--ok-border); }
@@ -93,45 +93,46 @@
   <strong>Manuscript:</strong> <em>A Replication Study of Social Media Use and Internalizing Risk in the Post COVID-19 Era: Exploring Risk Factors Upstream in Emerging Adulthood</em><br>
   <strong>Authors:</strong> Arabella Jones &amp; Diana R. Samek (Auburn University) &middot;
   <strong>Preprint:</strong> <a href="https://doi.org/10.31235/osf.io/mzb8v_v1">10.31235/osf.io/mzb8v_v1</a> &middot;
-  <strong>Audit Date:</strong> 2026-12-10 &middot;
-  <strong>Engines:</strong> R 4.6.1 &amp; Python 3.12 (independent reimplementation)
+  <strong>Audit Date:</strong> 2026-12-11 &middot;
+  <strong>Engines:</strong> R 4.6.1 &amp; Python 3.12 (independent dual-language reimplementation)
 </div>
 
 <div class="banner">
-  <strong>Verdict: Substantively Reproducible (0 P0 / 0 P1 / 5 P2 / 3 P3)</strong><br>
-  All participant demographics, all 17 reported Cronbach's alphas, all Table 1 means/SDs/ranges/sample sizes, all 28 pairwise correlations, and every regression coefficient, SE, 95% CI, <em>t</em>, standardized &beta;, <em>p</em>-value, and <em>R</em><sup>2</sup> in Tables 2&ndash;6 reproduce from <code>Open access data.csv</code> in both R 4.6.1 and Python 3.12 (0 cross-language discrepancies at tolerance 10<sup>&minus;4</sup>). However, the shipped SPSS syntax in <code>.docx</code> does not execute end-to-end as provided (omits PSQI Component 2, applies an in-place DERS <code>RECODE</code> that would double-reverse pre-reversed CSV items, and contains two syntax errors), the Measures prose swaps SMCSQ example items and alphas between familiar and online-only scales, and undocumented SPSS <code>SUM()</code> partial-missingness and PSQI cutoff mismatches require minor corrections.
+  <strong>Verdict: Substantively Reproducible (0 P0 / 0 P1 / 7 P2 / 3 P3)</strong><br>
+  All participant demographics, all 18 Cronbach's alphas, all Table 1 means/SDs/ranges/sample sizes, all 28 pairwise correlations (with exact <em>df</em> and Fisher-<em>z</em> 95% CIs), and every regression coefficient, SE, 95% CI, <em>t</em>, standardized &beta;, <em>p</em>-value, and <em>R</em><sup>2</sup> in Tables 2&ndash;6 reproduce from <code>Open access data.csv</code> in both base R 4.6.1 and Python 3.12 (<strong>0 cross-language discrepancies across 1,328 verified scalar metrics</strong> at tolerance 10<sup>&minus;6</sup>). Item-level syntax verification uncovered <strong>one confirmed scoring bug in PSQI Component 5</strong> (summing all 10 items <code>5a&ndash;5j</code> and double-counting latency item <code>5a</code>, altering <code>sleep_dist_final</code> for 19/131 = 14.5% of valid cases and shifting <code>PSQI_sum</code> from <em>M</em> = 6.22 to 6.08, though H2c remains significant at <em>r</em>(132) = .217, <em>p</em> = .012; Table 5 <em>B</em> = 0.928, &beta; = .228, <em>p</em> = .010), alongside DERS pre-reversal vs. SPSS <code>RECODE</code> hazards, non-runnable <code>.docx</code> syntax, transposed SMCSQ prose examples/alphas, partial <code>SUM()</code> artifacts, untested H2 passive vs. online-only slope contrasts, and a single-site <code>gender == 1</code> (<em>n</em> = 1) privacy check.
 </div>
 
 <div class="grid">
   <div class="card"><div class="k">Dataset Dimensions</div><div class="v">141 &times; 211</div></div>
-  <div class="card"><div class="k">R vs Python Mismatches</div><div class="v">0 / all metrics</div></div>
-  <div class="card"><div class="k">Tables 1&ndash;6 Exact Match</div><div class="v">100%</div></div>
-  <div class="card"><div class="k">Severity Counts</div><div class="v">0 P0 &middot; 0 P1 &middot; 5 P2 &middot; 3 P3</div></div>
+  <div class="card"><div class="k">R vs Python Mismatches</div><div class="v">0 / 1,328 metrics</div></div>
+  <div class="card"><div class="k">Printed Tables 1&ndash;6 Match</div><div class="v">100%</div></div>
+  <div class="card"><div class="k">PSQI C5 Bug Impact</div><div class="v">19 / 131 (14.5%)</div></div>
+  <div class="card"><div class="k">Severity Counts</div><div class="v">0 P0 &middot; 0 P1 &middot; 7 P2 &middot; 3 P3</div></div>
 </div>
 
-<h2>1. Audit Scope &amp; Four Structural Failure Modes</h2>
+<h2>1. Audit Scope &amp; Structural Failure Modes</h2>
 <table>
-  <thead><tr><th>Check / Failure Mode</th><th>Outcome</th><th>Evidence</th></tr></thead>
+  <thead><tr><th>Check / Failure Mode</th><th>Outcome</th><th>Empirical Verification Evidence</th></tr></thead>
   <tbody>
     <tr>
-      <td>Raw&rarr;clean label / mapping swap</td>
+      <td>PSQI Component 5 scoring bug (double-counted Item <code>5a</code>)</td>
+      <td><span class="badge b-p2">P2 SCORING BUG</span></td>
+      <td>SPSS syntax [821&ndash;831] sums all 10 items <code>rSleep_5a_j_1_1..10</code> (<code>5a&ndash;5j</code>), double-counting latency item <code>5a</code> ("Cannot get to sleep within 30 minutes", Component 2) inside Component 5 instead of Buysse et al.'s (1989) 9 items <code>5b&ndash;5j</code>. Fixing C5 to <code>5b&ndash;5j</code> changes <code>sleep_dist_final</code> for <strong>19/131 (14.5%)</strong> cases, shifting <code>PSQI_sum</code> (<em>n</em> = 135) from <em>M</em> = 6.222, <em>SD</em> = 3.356 (68/135 = 50.4% &gt; 5; &alpha; = .725) to <em>M</em> = 6.081, <em>SD</em> = 3.242 (66/135 = 48.9% &gt; 5; &alpha; = .704). Online-only SMU remains significant: <em>r</em>(132) = .217, 95% CI [.049, .373], <em>p</em> = .012; Table 5 <em>B</em> = 0.928, <em>SE</em> = 0.353, &beta; = .228, <em>t</em> = 2.631, <em>p</em> = .010.</td>
+    </tr>
+    <tr>
+      <td>Raw&rarr;clean SMCSQ label / mapping swap &amp; floor check</td>
       <td><span class="badge b-p2">P2 PROSE SWAP</span></td>
-      <td>In Methods [SMCSQ], example items and Cronbach's alphas are transposed between 7-item familiar partners (printed &alpha; = .91, stranger item) and 6-item online-only (printed &alpha; = .84, familiar item). Data columns (<code>active_sm_fam</code> &alpha; = .842, <code>active_sm_online</code> &alpha; = .905) and all Results tables/regressions are <strong>not</strong> swapped.</td>
+      <td>Item distributions prove CSV variables/regressions are <strong>not</strong> backwards: <code>smcsq_10&ndash;15</code> (<code>active_sm_online</code>, 6 items) has severe floor endorsement (<em>M</em> = 1.64, 59.7%&ndash;72.5% = 1 per item; 32.4% at exact 1.00; 66.2% &le; 1.50; skew +1.550), whereas <code>smcsq_16&ndash;22</code> (<code>active_sm_fam</code>, 7 items) has <em>M</em> = 2.82 (7.9%&ndash;43.6% = 1). Only Methods prose [P40&ndash;P41] transposed the two example items and alphas (actual familiar &alpha; = .842 &rarr; .84; actual online-only &alpha; = .905 &rarr; .91).</td>
     </tr>
     <tr>
-      <td>Double-reversal / semantic spec hazard</td>
-      <td><span class="badge b-p2">P2 HAZ &amp; SENSITIVITY</span></td>
-      <td><code>Open access data.csv</code> ships the 11 DERS reverse items pre-reversed (<code>max |diff| = 0.005</code> without recoding vs. <code>4.000</code> discrepancy on Awareness if SPSS <code>RECODE</code> runs). Complete-case sensitivity regressions excluding partial <code>SUM()</code> IDs (<code>72761</code>, <code>74779</code>, <code>75220</code>, <code>71920</code>) keep all substantive conclusions intact.</td>
+      <td>DERS pre-reversal hazard, MBI 1&ndash;6 reversal &amp; GAD/PHQ checks</td>
+      <td><span class="badge b-p2">P2 CODE / SCORING</span></td>
+      <td>CSV ships the 11 DERS reverse items pre-reversed (no-recode max diff 0.005 vs. 4.000 double-reversal shift on Awareness). MBI-SS uses 1&ndash;6 coding (theoretical 16&ndash;96) and reverses academic efficacy via <code>rrProf_eff_i = 7 &minus; rProf_eff_i</code> (<code>rProf + rrProf == 7.0</code> everywhere; correlates +.241 w/ exhaustion, +.420 w/ cynicism, +.280 w/ online SMU). GAD-7 (min item <em>r</em> = .461) and PHQ-8 (min item <em>r</em> = .412) have zero reverse-scoring errors; <code>Anx_sum</code> (<em>r</em> = .031) and <code>PHQ_sum</code> (<em>r</em> = .075) correlate near zero with online SMU while correlating .469&ndash;.717 with upstream outcomes.</td>
     </tr>
     <tr>
-      <td>Stale artifacts &amp; syntax completeness</td>
-      <td><span class="badge b-p2">P2 NON-RUNNABLE CODE</span></td>
-      <td><code>SPSS code supplemental materials.docx</code> omits the PSQI Component 2 derivation (<code>rSleep_5a</code>, <code>latency</code>, <code>rLatency</code>), includes a broken empty <code>RELIABILITY /VARIABLES=</code> line and missing period on <code>correlations var=acad_eff_sum</code>, duplicates the final <code>int_sx</code> regression, omits Table 1 syntax, and uses <code>.docx</code> instead of <code>.sps</code>. Manuscript also labels Table 2 as <code>Table 1.</code> and retains an unperformed sex-comparison phrase in Analysis Plan.</td>
-    </tr>
-    <tr>
-      <td>No bare "cannot verify"</td>
-      <td><span class="badge b-ok">VERIFIED END-TO-END</span></td>
-      <td>All item-level composites, 17 alphas (+ DERS 6-subscale composite), 28 correlations, 5 OLS regressions, and clinical cutoffs independently recomputed in <code>verify_028.R</code> and <code>verify_028.py</code> from raw CSV items.</td>
+      <td>H1 power/Fisher-<em>z</em> &amp; H2 slope/correlation contrasts</td>
+      <td><span class="badge b-p2">P2 INFERENCE</span></td>
+      <td>H1 <em>r</em>(137) = .057, 95% CI [&minus;.110, .222], <em>p</em> = .503 overlaps Schwartz et al.'s .22&ndash;.27 (Fisher's <em>z</em> vs. .22 at <em>N</em> = 426: <em>z</em> = &minus;1.687, <em>p</em> = .092; vs. .27: <em>z</em> = &minus;2.227, <em>p</em> = .026; power at <em>n</em> = 139 is .742 for <em>r</em> = .22). Standardized-&beta; Wald contrasts show <code>online &minus; familiar</code> is significant across all 4 upstream models (<em>p</em>s = .016, .0005, .033 [.030 fixed C5], .005), whereas <code>online &minus; passive</code> is significant <strong>only</strong> for burnout (<em>d</em><sub>&beta;</sub> = +0.256, <em>t</em> = 2.081, <em>p</em> = .040) and non-significant for negative affect (<em>p</em> = .076), DERS (<em>p</em> = .075), and PSQI (<em>p</em> = .102; fixed C5 <em>p</em> = .087).</td>
     </tr>
   </tbody>
 </table>
@@ -140,83 +141,115 @@
 <table>
   <thead><tr><th>Scale</th><th>CSV Items</th><th class="num">k</th><th class="num">n</th><th class="num">Recomputed &alpha;</th><th class="num">Reported &alpha;</th><th>Status</th></tr></thead>
   <tbody>
-    <tr><td>Passive SMU (SMCSQ)</td><td><code>smcsq_1..8</code></td><td class="num">8</td><td class="num">137</td><td class="num">0.8133</td><td class="num">0.81</td><td><span class="badge b-ok">Match</span></td></tr>
+    <tr><td>Passive SMU (SMCSQ; <code>smcsq_9</code> excluded)</td><td><code>smcsq_1..8</code></td><td class="num">8</td><td class="num">137</td><td class="num">0.8133</td><td class="num">0.81</td><td><span class="badge b-ok">Match</span></td></tr>
     <tr><td>Active SMU, Familiar partners</td><td><code>smcsq_16..22</code></td><td class="num">7</td><td class="num">139</td><td class="num">0.8422</td><td class="num">0.91</td><td><span class="badge b-p2">Swapped in prose</span></td></tr>
     <tr><td>Active SMU, Online-only partners</td><td><code>smcsq_10..15</code></td><td class="num">6</td><td class="num">135</td><td class="num">0.9051</td><td class="num">0.84</td><td><span class="badge b-p2">Swapped in prose</span></td></tr>
-    <tr><td>Anxiety (GAD-7)</td><td><code>rAnx_1..7</code></td><td class="num">7</td><td class="num">141</td><td class="num">0.9249</td><td class="num">0.93</td><td><span class="badge b-ok">Match</span></td></tr>
-    <tr><td>Depression (PHQ-8)</td><td><code>PHQ_1..8</code></td><td class="num">8</td><td class="num">140</td><td class="num">0.9102</td><td class="num">0.91</td><td><span class="badge b-ok">Match</span></td></tr>
-    <tr><td>Trait Negative Affect (PID-5)</td><td><code>rPID_8,9,10,11,15</code></td><td class="num">5</td><td class="num">140</td><td class="num">0.7468</td><td class="num">0.75</td><td><span class="badge b-ok">Match</span></td></tr>
-    <tr><td>DERS Nonacceptance</td><td>6 items</td><td class="num">6</td><td class="num">137</td><td class="num">0.9442</td><td class="num">0.94</td><td><span class="badge b-ok">Match</span></td></tr>
-    <tr><td>DERS Goals</td><td>5 items</td><td class="num">5</td><td class="num">137</td><td class="num">0.8810</td><td class="num">0.88</td><td><span class="badge b-ok">Match</span></td></tr>
-    <tr><td>DERS Impulse</td><td>6 items</td><td class="num">6</td><td class="num">135</td><td class="num">0.8582</td><td class="num">0.86</td><td><span class="badge b-ok">Match</span></td></tr>
-    <tr><td>DERS Awareness</td><td>6 items</td><td class="num">6</td><td class="num">137</td><td class="num">0.7969</td><td class="num">0.80</td><td><span class="badge b-ok">Match</span></td></tr>
-    <tr><td>DERS Strategies</td><td>8 items</td><td class="num">8</td><td class="num">137</td><td class="num">0.9062</td><td class="num">0.91</td><td><span class="badge b-ok">Match</span></td></tr>
-    <tr><td>DERS Clarity</td><td>5 items</td><td class="num">5</td><td class="num">135</td><td class="num">0.8240</td><td class="num">0.82</td><td><span class="badge b-ok">Match</span></td></tr>
+    <tr><td>Anxiety (GAD-7; min item <em>r</em> = .461)</td><td><code>rAnx_1..7</code></td><td class="num">7</td><td class="num">141</td><td class="num">0.9249</td><td class="num">0.93</td><td><span class="badge b-ok">Match</span></td></tr>
+    <tr><td>Depression (PHQ-8; min item <em>r</em> = .412)</td><td><code>PHQ_1..8</code></td><td class="num">8</td><td class="num">140</td><td class="num">0.9102</td><td class="num">0.91</td><td><span class="badge b-ok">Match</span></td></tr>
+    <tr><td>Trait Negative Affect (PID-5)</td><td><code>rPID_8,9,10,11,15</code></td><td class="num">5</td><td class="num">140</td><td class="num">0.7468</td><td class="num">0.75</td><td><span class="badge b-ok">Match (fix prose label)</span></td></tr>
+    <tr><td>DERS Subscales (6 subscales)</td><td>36 items (11 pre-rev.)</td><td class="num">5&ndash;8</td><td class="num">135&ndash;137</td><td class="num">0.7969&ndash;0.9442</td><td class="num">0.80&ndash;0.94</td><td><span class="badge b-ok">All 6 match</span></td></tr>
     <tr><td>DERS 6-Subscale Aggregate</td><td>6 subscale means</td><td class="num">6</td><td class="num">137</td><td class="num">0.8535</td><td class="num">0.85</td><td><span class="badge b-ok">Match</span></td></tr>
-    <tr><td>MBI-SS Emotional Exhaustion</td><td><code>rEmotEx_1..5</code></td><td class="num">5</td><td class="num">125</td><td class="num">0.8745</td><td class="num">0.88</td><td><span class="badge b-ok">Match</span></td></tr>
-    <tr><td>MBI-SS Cynicism</td><td><code>rCynicism_1..5</code></td><td class="num">5</td><td class="num">123</td><td class="num">0.8749</td><td class="num">0.88</td><td><span class="badge b-ok">Match</span></td></tr>
-    <tr><td>MBI-SS Academic Efficacy (rev.)</td><td><code>rrProf_eff_1..6</code></td><td class="num">6</td><td class="num">125</td><td class="num">0.8080</td><td class="num">0.81</td><td><span class="badge b-ok">Match</span></td></tr>
-    <tr><td>MBI-SS Total Burnout</td><td>16 items</td><td class="num">16</td><td class="num">123</td><td class="num">0.8900</td><td class="num">0.89</td><td><span class="badge b-ok">Match</span></td></tr>
-    <tr><td>PSQI Global (7 components)</td><td><code>PSQI_1..7</code></td><td class="num">7</td><td class="num">120</td><td class="num">0.7254</td><td class="num">0.73</td><td><span class="badge b-ok">Match</span></td></tr>
+    <tr><td>MBI-SS Exhaustion / Cynicism / Inefficacy</td><td>5 / 5 / 6 items (1&ndash;6)</td><td class="num">5, 5, 6</td><td class="num">125, 123, 125</td><td class="num">.8745 / .8749 / .8080</td><td class="num">.88 / .88 / .81</td><td><span class="badge b-ok">Match (document 7&minus;x)</span></td></tr>
+    <tr><td>MBI-SS Total Burnout</td><td>16 items (1&ndash;6)</td><td class="num">16</td><td class="num">123</td><td class="num">0.8900</td><td class="num">0.89</td><td><span class="badge b-ok">Match</span></td></tr>
+    <tr><td>PSQI Global (shipped 10-item C5)</td><td><code>PSQI_1..7</code></td><td class="num">7</td><td class="num">120</td><td class="num">0.7254</td><td class="num">0.73</td><td><span class="badge b-p2">Shipped C5 bug</span></td></tr>
+    <tr><td>PSQI Global (corrected 9-item C5 <code>5b&ndash;5j</code>)</td><td><code>PSQI_1..4, C5_9, 6..7</code></td><td class="num">7</td><td class="num">120</td><td class="num">0.7035</td><td class="num">&mdash;</td><td><span class="badge b-ok">Corrected (.70)</span></td></tr>
   </tbody>
 </table>
 
-<h2>3. Table 1 Descriptives &amp; Key Focal Correlations</h2>
+<h2>3. Table 1 Descriptives &amp; Focal Correlations (with Exact <em>df</em> and Fisher-<em>z</em> 95% CIs)</h2>
 <table>
-  <thead><tr><th>Variable</th><th class="num">n</th><th class="num">Mean (Printed)</th><th class="num">SD (Printed)</th><th class="num">Range [Min, Max]</th><th class="num">r w/ Online-only (p)</th></tr></thead>
+  <thead><tr><th>Variable</th><th class="num">n</th><th class="num">Mean (SD)</th><th class="num">Observed [Theoretical]</th><th class="num">r(df) w/ Online SMU</th><th class="num">95% CI</th><th class="num">Exact p</th></tr></thead>
   <tbody>
-    <tr><td>1. Passive SMU</td><td class="num">139</td><td class="num">3.6267 (3.63)</td><td class="num">0.8645 (0.86)</td><td class="num">[1.50, 5.00]</td><td class="num">&minus;0.030 (.729)</td></tr>
-    <tr><td>2. Active SMU, familiar</td><td class="num">140</td><td class="num">2.8214 (2.82)</td><td class="num">0.9819 (0.98)</td><td class="num">[1.00, 5.00]</td><td class="num">0.211 (.013)</td></tr>
-    <tr><td>3. Active SMU, online</td><td class="num">139</td><td class="num">1.6374 (1.64)</td><td class="num">0.8451 (0.85)</td><td class="num">[1.00, 5.00]</td><td class="num">1.000</td></tr>
-    <tr><td>4. Internalizing symptoms</td><td class="num">141</td><td class="num">12.7021 (12.70)</td><td class="num">10.8817 (10.88)</td><td class="num">[0.00, 42.00]</td><td class="num">0.057 (.503)</td></tr>
-    <tr><td>5. Negative affect</td><td class="num">140</td><td class="num">5.8214 (5.82)</td><td class="num">3.5971 (3.60)</td><td class="num">[0.00, 15.00]</td><td class="num">0.231 (.006)</td></tr>
-    <tr><td>6. Emotion dysregulation (DERS)</td><td class="num">138</td><td class="num">13.5429 (13.54)</td><td class="num">4.2484 (4.25)</td><td class="num">[5.33, 25.81]</td><td class="num">0.289 (&lt;.001)</td></tr>
-    <tr><td>7. Sleep problems (PSQI)</td><td class="num">135</td><td class="num">6.2222 (6.22)</td><td class="num">3.3561 (3.36)</td><td class="num">[0.00, 17.00]</td><td class="num">0.218 (.012)</td></tr>
-    <tr><td>8. Academic burnout (MBI)</td><td class="num">126</td><td class="num">46.2857 (46.29)</td><td class="num">12.5500 (12.55)</td><td class="num">[16.00, 83.00]</td><td class="num">0.317 (&lt;.001)</td></tr>
+    <tr><td>1. Passive SMU</td><td class="num">139</td><td class="num">3.63 (0.86)</td><td class="num">[1.50, 5.00] [1&ndash;5]</td><td class="num"><em>r</em>(137) = &minus;.030</td><td class="num">[&minus;.195, .137]</td><td class="num">.729</td></tr>
+    <tr><td>2. Active SMU, familiar</td><td class="num">140</td><td class="num">2.82 (0.98)</td><td class="num">[1.00, 5.00] [1&ndash;5]</td><td class="num"><em>r</em>(137) = .210</td><td class="num">[.046, .364]</td><td class="num">.013</td></tr>
+    <tr><td>3. Active SMU, online-only</td><td class="num">139</td><td class="num">1.64 (0.85)</td><td class="num">[1.00, 5.00] [1&ndash;5]</td><td class="num">1.000</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
+    <tr><td>4. Internalizing symptoms (H1)</td><td class="num">141</td><td class="num">12.70 (10.88)</td><td class="num">[0.00, 42.00] [0&ndash;45]</td><td class="num"><em>r</em>(137) = .057</td><td class="num">[&minus;.110, .222]</td><td class="num">.503</td></tr>
+    <tr><td>5. Trait negative affect (H2a)</td><td class="num">140</td><td class="num">5.82 (3.60)</td><td class="num">[0.00, 15.00] [0&ndash;15]</td><td class="num"><em>r</em>(136) = .231</td><td class="num">[.067, .384]</td><td class="num">.006</td></tr>
+    <tr><td>6. Emotion dysregulation (H2b)</td><td class="num">138</td><td class="num">13.54 (4.25)</td><td class="num">[5.33*, 25.81] [6&ndash;30]</td><td class="num"><em>r</em>(134) = .289</td><td class="num">[.127, .436]</td><td class="num">&lt;.001 (.0007)</td></tr>
+    <tr><td>7a. PSQI shipped (10-item C5)</td><td class="num">135</td><td class="num">6.22 (3.36)</td><td class="num">[0.00, 17.00] [0&ndash;21]</td><td class="num"><em>r</em>(132) = .218</td><td class="num">[.050, .373]</td><td class="num">.012 (.0116)</td></tr>
+    <tr><td>7b. PSQI fixed (9-item C5 <code>5b&ndash;5j</code>)</td><td class="num">135</td><td class="num">6.08 (3.24)</td><td class="num">[0.00, 16.00] [0&ndash;21]</td><td class="num"><em>r</em>(132) = .217</td><td class="num">[.049, .373]</td><td class="num">.012 (.0117)</td></tr>
+    <tr><td>8. Academic burnout (H2d)</td><td class="num">126</td><td class="num">46.29 (12.55)</td><td class="num">[16.00*, 83.00] [16&ndash;96]</td><td class="num"><em>r</em>(122) = .317</td><td class="num">[.149, .467]</td><td class="num">&lt;.001 (.0003)</td></tr>
   </tbody>
 </table>
-<p>Additional single checks verified identically in R and Python: <em>r</em>(<code>Anx_sum</code>, <code>PHQ_sum</code>) = 0.7321 (<em>p</em> = 6.13&times;10<sup>&minus;25</sup>, <em>n</em> = 141); <code>int_sx</code> SPSS skewness <em>G</em><sub>1</sub> = 1.0811, excess kurtosis <em>G</em><sub>2</sub> = 0.4079; GAD-7 mild/moderate/severe = 35 / 16 / 18 (24.8% / 11.3% / 12.8%); PHQ-8 major/severe = 26 / 8 (18.4% / 5.7%); passive vs. familiar SMU <em>r</em> = &minus;0.1641, exact <em>p</em> = .0535 (reported as .05). For PSQI poor sleep, prose states "66.0% (PSQ &ge; 5)" using 93/141 = 65.96% (68.9% of valid <em>n</em> = 135), whereas Buysse et al. (1989) and the authors' own <code>PSQI_cut</code> (<code>PSQI_sum gt 5</code>) yield <strong>68/135 = 50.4%</strong> (48.2% of 141).</p>
+<p><small>*Complete-subscale DERS minimum (<em>n</em> = 137) is <strong>6.37</strong> (5.33 is ID <code>72761</code> with 2/6 subscales); complete-16-item MBI minimum (<em>n</em> = 123) is <strong>22.00</strong> (16.00 is ID <code>72761</code> missing all 6 efficacy items); 15/135 (11.1%) valid PSQI scores miss 1&ndash;2 components summed as zero. Other focal pairs: <code>passive_sm &times; active_sm_fam</code> <em>r</em>(137) = &minus;.164, 95% CI [&minus;.322, .002], <em>p</em> = .054 (exact .0535, printed as .05); <code>Anx_sum &times; PHQ_sum</code> <em>r</em>(139) = .732, 95% CI [.645, .801], <em>p</em> &lt; .001.</small></p>
 
-<h2>4. Tables 2&ndash;6 OLS Regression Verification &amp; Complete-Case Sensitivity</h2>
+<h2>4. Tables 2&ndash;6 Multiple Linear Regressions, Model Fit &amp; Direct H2 Slope Contrasts</h2>
 <table>
   <thead>
-    <tr><th>Table &amp; Outcome</th><th class="num">n</th><th class="num">R<sup>2</sup></th><th>Predictor</th><th class="num">Recomputed B (SE)</th><th class="num">Printed B (SE)</th><th class="num">Std. &beta;</th><th class="num">p</th><th>Sensitivity (excl. partial SUM)</th></tr>
+    <tr><th>Model &amp; Outcome</th><th class="num">N</th><th class="num">Model F, p, R<sup>2</sup> (Adj. R<sup>2</sup>)</th><th class="num">Online B (SE) [95% CI]</th><th class="num">Online &beta; [95% CI], p</th><th class="num">Wald: Online &minus; Fam</th><th class="num">Wald: Online &minus; Passive</th></tr>
   </thead>
   <tbody>
-    <tr><td rowspan="3">Table 2 (mislabeled Table 1.)<br><code>int_sx</code></td><td rowspan="3" class="num">139</td><td rowspan="3" class="num">0.005</td><td>Active online</td><td class="num">0.859 (1.134)</td><td class="num">0.859 (1.134)</td><td class="num">0.066</td><td class="num">.450</td><td rowspan="3">Excl. ID <code>71920</code> (<em>n</em> = 138):<br>Online B = 0.795, &beta; = .062, <em>p</em> = .487</td></tr>
-    <tr><td>Active familiar</td><td class="num">&minus;0.482 (0.986)</td><td class="num">&minus;0.482 (0.986)</td><td class="num">&minus;0.044</td><td class="num">.625</td></tr>
-    <tr><td>Passive SMU</td><td class="num">0.022 (1.099)</td><td class="num">0.022 (1.099)</td><td class="num">0.002</td><td class="num">.984</td></tr>
-
-    <tr><td rowspan="3">Table 3<br><code>negaffect_sum</code></td><td rowspan="3" class="num">138</td><td rowspan="3" class="num">0.060</td><td>Active online</td><td class="num">1.105 (0.384)</td><td class="num">1.105 (0.384)</td><td class="num">0.244</td><td class="num">.005</td><td rowspan="3">No partial-item cases present (&ge;3 valid items holds for all 140)</td></tr>
-    <tr><td>Active familiar</td><td class="num">&minus;0.273 (0.320)</td><td class="num">&minus;0.273 (0.320)</td><td class="num">&minus;0.073</td><td class="num">.395</td></tr>
-    <tr><td>Passive SMU</td><td class="num">0.122 (0.353)</td><td class="num">0.122 (0.353)</td><td class="num">0.029</td><td class="num">.730</td></tr>
-
-    <tr><td rowspan="3">Table 4<br><code>DERS_full_scale_sum</code></td><td rowspan="3" class="num">136</td><td rowspan="3" class="num">0.117</td><td>Active online</td><td class="num">1.644 (0.434)</td><td class="num">1.644 (0.434)</td><td class="num">0.314</td><td class="num">&lt;.001</td><td rowspan="3">Complete 6 subscales (excl. ID <code>72761</code>, <em>n</em> = 136*):<br>Online B = 1.644, &beta; = .314, <em>p</em> = .00023<br><small>(*ID 72761 lacked SMCSQ online)</small></td></tr>
-    <tr><td>Active familiar</td><td class="num">&minus;0.596 (0.366)</td><td class="num">&minus;0.596 (0.366)</td><td class="num">&minus;0.137</td><td class="num">.106</td></tr>
-    <tr><td>Passive SMU</td><td class="num">0.501 (0.400)</td><td class="num">0.501 (0.400)</td><td class="num">0.104</td><td class="num">.212</td></tr>
-
-    <tr><td rowspan="3">Table 5<br><code>PSQI_sum</code></td><td rowspan="3" class="num">134</td><td rowspan="3" class="num">0.052</td><td>Active online</td><td class="num">0.961 (0.365)</td><td class="num">0.961 (0.365)</td><td class="num">0.227</td><td class="num">.010</td><td rowspan="3"><em>N_miss_PSQI &le; 2</em> rule already enforced in SPSS</td></tr>
-    <tr><td>Active familiar</td><td class="num">&minus;0.199 (0.304)</td><td class="num">&minus;0.199 (0.304)</td><td class="num">&minus;0.058</td><td class="num">.513</td></tr>
-    <tr><td>Passive SMU</td><td class="num">0.099 (0.334)</td><td class="num">0.099 (0.334)</td><td class="num">0.026</td><td class="num">.768</td></tr>
-
-    <tr><td rowspan="3">Table 6<br><code>burnout_total_sum</code></td><td rowspan="3" class="num">124</td><td rowspan="3" class="num">0.109</td><td>Active online</td><td class="num">4.989 (1.331)</td><td class="num">4.989 (1.331)</td><td class="num">0.326</td><td class="num">&lt;.001</td><td rowspan="3">Complete 16 MBI items (excl. IDs <code>72761, 74779, 75220</code>, <em>n</em> = 122):<br>Online B = 5.048, &beta; = .324, <em>p</em> = .00034</td></tr>
-    <tr><td>Active familiar</td><td class="num">&minus;0.697 (1.136)</td><td class="num">&minus;0.697 (1.136)</td><td class="num">&minus;0.054</td><td class="num">.541</td></tr>
-    <tr><td>Passive SMU</td><td class="num">0.982 (1.208)</td><td class="num">0.982 (1.208)</td><td class="num">0.071</td><td class="num">.418</td></tr>
+    <tr>
+      <td>Table 2 (printed Table 1.)<br><code>int_sx</code></td>
+      <td class="num">139</td>
+      <td class="num"><em>F</em>(3, 135) = 0.232, <em>p</em> = .874<br><em>R</em><sup>2</sup> = .005 (&minus;.017)</td>
+      <td class="num">0.859 (1.134)<br>[&minus;1.384, 3.101]</td>
+      <td class="num">.066 [&minus;.107, .240]<br><em>p</em> = .450</td>
+      <td class="num">+0.110, <em>t</em> = 0.801<br><em>p</em> = .425</td>
+      <td class="num">+0.065, <em>t</em> = 0.523<br><em>p</em> = .602</td>
+    </tr>
+    <tr>
+      <td>Table 3<br><code>negaffect_sum</code></td>
+      <td class="num">138</td>
+      <td class="num"><em>F</em>(3, 134) = 2.870, <em>p</em> = .039<br><em>R</em><sup>2</sup> = .060 (.039)</td>
+      <td class="num">1.105 (0.384)<br>[0.345, 1.864]</td>
+      <td class="num">.244 [.076, .412]<br><em>p</em> = .005</td>
+      <td class="num">+0.317, <em>t</em> = 2.444<br><strong><em>p</em> = .016</strong></td>
+      <td class="num">+0.215, <em>t</em> = 1.791<br><em>p</em> = .076 (ns)</td>
+    </tr>
+    <tr>
+      <td>Table 4<br><code>DERS_full_scale_sum</code></td>
+      <td class="num">136</td>
+      <td class="num"><em>F</em>(3, 132) = 5.835, <em>p</em> &lt; .001<br><em>R</em><sup>2</sup> = .117 (.097)</td>
+      <td class="num">1.644 (0.434)<br>[0.786, 2.503]</td>
+      <td class="num">.314 [.150, .478]<br><em>p</em> &lt; .001 (.0002)</td>
+      <td class="num">+0.450, <em>t</em> = 3.550<br><strong><em>p</em> &lt; .001 (.0005)</strong></td>
+      <td class="num">+0.210, <em>t</em> = 1.792<br><em>p</em> = .075 (ns)</td>
+    </tr>
+    <tr>
+      <td>Table 5 (shipped 10-item C5)<br><code>PSQI_sum</code></td>
+      <td class="num">134</td>
+      <td class="num"><em>F</em>(3, 130) = 2.364, <em>p</em> = .074<br><em>R</em><sup>2</sup> = .052 (.030)</td>
+      <td class="num">0.961 (0.365)<br>[0.238, 1.684]</td>
+      <td class="num">.227 [.056, .399]<br><em>p</em> = .010 (.0096)</td>
+      <td class="num">+0.285, <em>t</em> = 2.150<br><strong><em>p</em> = .033</strong></td>
+      <td class="num">+0.202, <em>t</em> = 1.647<br><em>p</em> = .102 (ns)</td>
+    </tr>
+    <tr>
+      <td>Table 5 (fixed 9-item C5)<br><code>PSQI_sum_fixed9</code></td>
+      <td class="num">134</td>
+      <td class="num"><em>F</em>(3, 130) = 2.358, <em>p</em> = .075<br><em>R</em><sup>2</sup> = .052 (.030)</td>
+      <td class="num">0.928 (0.353)<br>[0.230, 1.627]</td>
+      <td class="num">.228 [.056, .399]<br><em>p</em> = .010 (.0096)</td>
+      <td class="num">+0.290, <em>t</em> = 2.191<br><strong><em>p</em> = .030</strong></td>
+      <td class="num">+0.212, <em>t</em> = 1.727<br><em>p</em> = .087 (ns)</td>
+    </tr>
+    <tr>
+      <td>Table 6<br><code>burnout_total_sum</code></td>
+      <td class="num">124</td>
+      <td class="num"><em>F</em>(3, 120) = 4.910, <em>p</em> = .003<br><em>R</em><sup>2</sup> = .109 (.087)</td>
+      <td class="num">4.989 (1.331)<br>[2.354, 7.624]</td>
+      <td class="num">.326 [.154, .499]<br><em>p</em> &lt; .001 (.0003)</td>
+      <td class="num">+0.380, <em>t</em> = 2.880<br><strong><em>p</em> = .005</strong></td>
+      <td class="num">+0.256, <em>t</em> = 2.081<br><strong><em>p</em> = .040</strong></td>
+    </tr>
   </tbody>
 </table>
 
-<h2>5. Advisory Findings Register (ADV-001 to ADV-008)</h2>
+<h2>5. Advisory Findings Register (ADV-001 to ADV-010: 0 P0 / 0 P1 / 7 P2 / 3 P3)</h2>
 <table>
-  <thead><tr><th>ID</th><th>Severity</th><th>Issue &amp; Location</th><th>Required / Recommended Action</th></tr></thead>
+  <thead><tr><th>ID</th><th>Severity</th><th>Finding &amp; Empirical Evidence</th><th>Required / Recommended Action</th></tr></thead>
   <tbody>
-    <tr><td><code>ADV-001</code></td><td><span class="badge b-p2">P2</span></td><td><strong>Pre-reversed DERS items vs. in-place SPSS RECODE:</strong> CSV ships the 11 DERS reverse items already reversed (no-recode max diff 0.005 vs. 4.000 double-reversal shift on Awareness).</td><td>State clearly in codebook &amp; syntax header that CSV DERS items are pre-reversed, or supply unrecoded raw items / use <code>RECODE ... INTO</code>.</td></tr>
-    <tr><td><code>ADV-002</code></td><td><span class="badge b-p2">P2</span></td><td><strong>Incomplete &amp; non-runnable <code>.docx</code> SPSS syntax:</strong> Omits PSQI Component 2 derivation (<code>rSleep_5a</code>, <code>latency</code>, <code>rLatency</code>), includes empty <code>RELIABILITY /VARIABLES=</code> error &amp; missing period, lacks Table 1 / CSV load code, duplicates <code>int_sx</code> regression.</td><td>Provide a tested plain-text <code>.sps</code> script starting from <code>Open access data.csv</code> that runs cleanly end-to-end.</td></tr>
-    <tr><td><code>ADV-003</code></td><td><span class="badge b-p2">P2</span></td><td><strong>Transposed SMCSQ example items &amp; &alpha;s in prose:</strong> Familiar 7-item scale given online-only example and &alpha; = .91 (actual .84); online-only 6-item given familiar example and &alpha; = .84 (actual .91).</td><td>Swap both the example items and Cronbach's alphas back to match <code>active_sm_fam</code> (&alpha; = .84) and <code>active_sm_online</code> (&alpha; = .91).</td></tr>
-    <tr><td><code>ADV-004</code></td><td><span class="badge b-p2">P2</span></td><td><strong>SPSS <code>SUM()</code> partial-missingness artifacts &amp; NegAffect rule text:</strong> ID <code>72761</code> gets <code>DERS_full_scale_sum = 5.33</code> (2/6 subscales) and <code>burnout = 16.0</code> (10/16 items); IDs <code>74779, 75220</code> partial burnout; ID <code>71920</code> missing PHQ_4; NegAffect prose says "&gt;3 missing" vs code <code>count &ge; 3</code> ("&gt;2 missing").</td><td>Prorate or apply completeness rules for DERS, Burnout, and PHQ-8 (or document explicitly) and align NegAffect text ("more than 2 items missing").</td></tr>
-    <tr><td><code>ADV-005</code></td><td><span class="badge b-p2">P2</span></td><td><strong>PSQI clinical cutoff mismatch &amp; sleep coding notes:</strong> Prose "66.0% (PSQ &ge; 5)" uses 93/141 whereas Buysse et al. and SPSS <code>PSQI_cut</code> use <code>&gt; 5</code> (68/135 = 50.4%); 10 cases &gt; 100% efficiency; IDs <code>73255, 74302</code> unmapped bed/wake codes.</td><td>Correct to <code>PSQI &gt; 5</code> (50.4% of valid respondents, or explain <code>&ge; 5</code>) and document &gt;100% sleep efficiency &amp; unmapped codes.</td></tr>
-    <tr><td><code>ADV-006</code></td><td><span class="badge b-p3">P3</span></td><td><strong>Table 2 mislabelled <code>Table 1.</code>, unperformed sex comparison, minor rounding/denominator notes:</strong> Analysis Plan promises correlations "for females compared to males" (unperformed); <code>r = -.16</code> exact <em>p</em> = .0535 (.054); 86.4% third-year uses 121/140 vs 121/134 enrolled.</td><td>Renumber second table to <code>Table 2.</code>, delete the sex-comparison clause, report <em>p</em> = .054, and clarify enrollment denominator.</td></tr>
-    <tr><td><code>ADV-007</code></td><td><span class="badge b-p3">P3</span></td><td><strong>Reference / citation mismatches:</strong> <em>Terlizzi &amp; Zablotsky (2024)</em> missing from References; <em>Orben (2020)</em> cited as <em>Orben et al., 2020</em>; minor Mind Garden label variance.</td><td>Add <em>Terlizzi &amp; Zablotsky (2024)</em> to References and change "Orben et al., 2020" to "Orben, 2020".</td></tr>
-    <tr><td><code>ADV-008</code></td><td><span class="badge b-p3">P3</span></td><td><strong>Persistent repository deposit, codebook, &amp; open-peer-review unmasking:</strong> Data/code are not yet in OSF/Zenodo (SocArXiv <code>osf.io/mzb8v</code> holds preprint only), no demographic codebook exists, and manuscript is masked despite R2 open peer review.</td><td>Deposit data, <code>.sps</code> script, and codebook in OSF/Zenodo with DOI, and <strong>unmask the manuscript for R2 open peer review</strong> (merge author details/affiliations/COI/funding from cover page and replace both <code>(masked for anonymous review)</code> placeholders in Participants).</td></tr>
+    <tr><td><code>ADV-001</code></td><td><span class="badge b-p2">P2</span></td><td><strong>PSQI Component 5 scoring bug (Item <code>5a</code> double-counted) + cutoff &amp; Component 1 discrepancies:</strong> Summing 10 items <code>5a&ndash;5j</code> alters C5 for 19/131 (14.5%) cases (PSQI <em>M</em> 6.22 &rarr; 6.08; &gt;5 shifts 50.4% &rarr; 48.9% vs. prose "66.0% (PSQ &ge; 5)"); Component 1 omitted in Methods; 10 cases &gt;100% sleep efficiency; 2 unmapped time codes.</td><td>Fix Component 5 to 9 items <code>5b&ndash;5j</code>, update Tables 1 &amp; 5, PSQI &alpha; (.70), and <code>PSQI &gt; 5</code> prevalence (48.9%), describe Component 1 (<code>Sleep_6</code>), and note efficiency/time anomalies.</td></tr>
+    <tr><td><code>ADV-002</code></td><td><span class="badge b-p2">P2</span></td><td><strong>Pre-reversed DERS CSV items vs. in-place SPSS <code>RECODE</code>:</strong> The 11 reverse-keyed DERS items are already reversed in <code>Open access data.csv</code> (max diff 0.005); running shipped <code>RECODE</code> shifts Awareness <em>M</em> from 2.61 to 3.39.</td><td>Document pre-reversed items in codebook/syntax and remove/guard in-place <code>RECODE</code> (or export raw items with <code>RECODE ... INTO</code>).</td></tr>
+    <tr><td><code>ADV-003</code></td><td><span class="badge b-p2">P2</span></td><td><strong>Non-runnable <code>.docx</code> SPSS syntax &amp; PID-5 label:</strong> Omits PSQI Component 2 block, contains empty <code>RELIABILITY /VARIABLES=</code> error and missing period, lacks CSV/Table 1 code, duplicates <code>int_sx</code> regression; prose writes <code>rPID_8-rPID_15</code> for 5 non-contiguous items.</td><td>Provide a tested plain-text <code>.sps</code> script starting from <code>Open access data.csv</code> and list <code>rPID_8, rPID_9, rPID_10, rPID_11, rPID_15</code>.</td></tr>
+    <tr><td><code>ADV-004</code></td><td><span class="badge b-p2">P2</span></td><td><strong>SMCSQ prose swap &amp; <code>active_sm_online</code> floor effect:</strong> CSV variables are unswapped, but Methods swaps example items and &alpha;s (familiar .84 vs. online-only .91); <code>active_sm_online</code> has 32.4% == 1.00, 66.2% &le; 1.50, skew +1.550.</td><td>Un-swap SMCSQ examples and &alpha;s, verify item order vs. Schwartz et al. (2024), name <code>smcsq_9</code>, note &alpha; = .91 &gt; .77&ndash;.83, and discuss floor restriction.</td></tr>
+    <tr><td><code>ADV-005</code></td><td><span class="badge b-p2">P2</span></td><td><strong>SPSS <code>SUM()</code> partial missingness, theoretical ranges &amp; MBI 1&ndash;6 reversal:</strong> ID <code>72761</code> creates impossible DERS min 5.33 (theoretical 6&ndash;30; complete min 6.37) and MBI min 16.0 (complete min 22.0); 15/135 (11.1%) PSQI sums miss 1&ndash;2 components; MBI 1&ndash;6 coding (16&ndash;96) and <code>7 &minus; x</code> efficacy reversal unstated; observed ranges mislabeled as theoretical scales.</td><td>Document/prorate partial sums, list model <em>N</em>s, align NegAffect rule (&gt;2 missing), distinguish theoretical vs. observed ranges, state MBI 1&ndash;6 coding &amp; reversal, and justify MBI total score.</td></tr>
+    <tr><td><code>ADV-006</code></td><td><span class="badge b-p2">P2</span></td><td><strong>H2 slope contrasts, H1 power/Fisher-<em>z</em>, correlation triangle &amp; APA precision:</strong> <code>online &minus; passive</code> slope contrast is ns on 3/4 upstream models; H1 CI [&minus;.110, .222] overlaps .22&ndash;.27 (power .742); GAD-7/PHQ-8 correlate .031/.075 w/ online SMU vs. .469&ndash;.717 w/ upstream vars; missing 3-dec <em>p</em>s (<code>p = .054</code>), correlation <em>df</em>, 95% CIs on <em>r</em>/&beta;, model <em>F</em>/<em>p</em>/adj. <em>R</em><sup>2</sup>.</td><td>Report Wald/Steiger contrasts and temper passive vs. online claims; reframe H1 with Fisher's <em>z</em> &amp; power; discuss non-internalizing variance; rename to multiple regression with <em>N</em>, <em>F</em>, <em>p</em>, adj. <em>R</em><sup>2</sup>; report 3-dec <em>p</em>s, <em>df</em>, and 95% CIs.</td></tr>
+    <tr><td><code>ADV-007</code></td><td><span class="badge b-p2">P2</span></td><td><strong>Single-site privacy check &amp; cohort/demographic reporting:</strong> Singleton <code>gender == 1</code> cell (<em>n</em> = 1, ID <code>73705</code>) + exact 2-decimal <code>age</code> (86 unique values) in single-university <em>N</em> = 141 sample; race sums to 109.2% ("majority" used for 27.7% Black); age <em>SD</em> = 0.41, baseline response (28.1%), attrition (72.3%), and unused 2023 Wave 1 data unexplained.</td><td>Confirm IRB/consent for public item-level data and coarsen singleton gender / 2-decimal age; clarify multi-select race, age <em>SD</em> = 0.41, 2023 vs. 2025 demographics, response/attrition, and Wave 1 data.</td></tr>
+    <tr><td><code>ADV-008</code></td><td><span class="badge b-p3">P3</span></td><td><strong>Open-peer-review unmasking, OSF/Zenodo + codebook, CRediT/21-word, &amp; Social Impact &amp; Responsibility:</strong> Manuscript is masked despite R2 open peer review; lacks CRediT, 21-word statement, persistent data/code DOI + codebook; Social Impact &amp; Responsibility is generic.</td><td>Unmask author/IRB/COI/funding details, add CRediT &amp; 21-word text, archive data/code/codebook on OSF/Zenodo, and revise Social Impact &amp; Responsibility (youth social-media bans e.g. Australia + 81.6% BIPOC sample).</td></tr>
+    <tr><td><code>ADV-009</code></td><td><span class="badge b-p3">P3</span></td><td><strong>Causal/mediational framing, upstream 'replication' claim, Table 2 label &amp; cutoffs:</strong> Cross-sectional causal/mediational wording; [P83] claims upstream nulls "replicated" Schwartz et al.; unperformed sex comparison in Analysis Plan; Table 2 mislabeled <code>Table 1.</code>; diagnostic "met the criteria for" phrasing.</td><td>Use associative language, distinguish extension vs. replication, reconcile 'upstream'/'proximal'/'dimensional', remove sex clause, fix <code>Table 2.</code> label, and use screening-cutoff wording.</td></tr>
+    <tr><td><code>ADV-010</code></td><td><span class="badge b-p3">P3</span></td><td><strong>References, instrument names &amp; prose polish:</strong> Missing <em>Terlizzi &amp; Zablotsky (2024)</em>; <em>Orben (2020)</em>, <em>Twenge et al. (2018a,b)</em>, <em>Pew (2025)</em>, <em>Frison &amp; Eggermont</em>, and <em>Godard &amp; Holtzman (2024)</em> citation/summary issues; PSQI/PHQ-8/DERS naming; typos &amp; title/abstract polish.</td><td>Add missing reference, correct in-text citations/summaries and scale names, fix typos, and refine Title capitalization and Abstract conclusion.</td></tr>
   </tbody>
 </table>
 
@@ -224,8 +257,8 @@
 <ul>
   <li><a href="verify_028.R">verify_028.R</a> &mdash; Base R 4.6.1 independent verification script (accepts CSV path as CLI argument).</li>
   <li><a href="verify_028.py">verify_028.py</a> &mdash; Python 3.12 independent verification script (accepts CSV path as CLI argument).</li>
-  <li><a href="verification_results.json">verification_results.json</a> &amp; <a href="verification_results_r.json">verification_results_r.json</a> &mdash; Complete JSON outputs with 0 discrepancies between R and Python.</li>
-  <li><a href="risk_register.json">risk_register.json</a>, <a href="architecture_report.json">architecture_report.json</a>, <a href="advisory_plan.json">advisory_plan.json</a> &mdash; Structured ReproAI registers and remediation plan.</li>
+  <li><a href="verification_results.json">verification_results.json</a> &amp; <a href="verification_results_r.json">verification_results_r.json</a> &mdash; Complete JSON outputs with 0 discrepancies across 1,328 verified scalar metrics between R and Python.</li>
+  <li><a href="risk_register.json">risk_register.json</a>, <a href="architecture_report.json">architecture_report.json</a>, <a href="advisory_plan.json">advisory_plan.json</a> &mdash; Structured ReproAI registers and remediation plan (<code>0 P0 / 0 P1 / 7 P2 / 3 P3</code>).</li>
 </ul>
 
 </body>

@@ -1,73 +1,134 @@
 {
   "package": "R2 Samek Social Media (028 / OJS 11860)",
-  "audit_date": "2026-12-10",
-  "audit_summary": "Dual-language R 4.6.1 and Python 3.12 verification against the author-provided Open access data.csv (N = 141, 211 columns). All Table 1 descriptives (n, M, SD, Min, Max), all 28 pairwise correlations, all 17 scale/subscale Cronbach's alphas, clinical threshold counts (GAD-7, PHQ-8), and all 5 OLS regressions (Tables 2-6) reproduce to printed precision (0 R vs Python discrepancies). Zero P0/P1 fatal flaws; 5 P2 and 3 P3 reproducibility, data-pipeline, coding-documentation, and open-science/open-peer-review findings.",
-  "counts": {"P0": 0, "P1": 0, "P2": 5, "P3": 3},
-  "overall_verdict": "Substantively Reproducible (with minor reproducibility, coding, and reporting revisions needed)",
-  "items": [
+  "audit_date": "2026-12-11",
+  "engine": "Antigravity / Dual R 4.6.1 & Python 3.12",
+  "rules": "REPRO_STANDARDS.md",
+  "audit_summary": "Dual-language R 4.6.1 and Python 3.12 verification against the author-provided Open access data.csv (N = 141, 211 columns) and SPSS code supplemental materials.docx. All printed Table 1 descriptives (n, M, SD, Min, Max), all 28 pairwise correlations (with df and Fisher-z 95% CIs), all 18 scale/subscale Cronbach's alphas, GAD-7/PHQ-8 clinical counts, and all 5 OLS regressions (Tables 2-6) reproduce to printed precision (0 R-vs-Python discrepancies across 1,328 verified scalar metrics). Item-level syntax audit uncovered 1 confirmed scoring bug in PSQI Component 5 (summing 10 items 5a-5j and double-counting latency item 5a, altering Component 5 for 19/131 = 14.5% of cases and shifting PSQI_sum from M = 6.22 to 6.08, though H2c online-only SMU remains significant at r(132) = .217, p = .012; Table 5 B = 0.928, beta = .228, p = .010). Overall register: 0 P0 / 0 P1 / 7 P2 / 3 P3.",
+  "counts": {"P0": 0, "P1": 0, "P2": 7, "P3": 3},
+  "overall_verdict": "Substantively Reproducible (1 confirmed PSQI Component 5 scoring bug with unchanged H2c inference; 7 P2 and 3 P3 reproducibility, statistical, privacy, and editorial revisions required)",
+  "verdict": "SUBSTANTIVELY REPRODUCIBLE (0 P0 / 0 P1 / 7 P2 / 3 P3)",
+  "findings": [
     {
       "id": "ADV-001",
       "severity": "P2",
-      "title": "DERS reverse-coded items are already reversed in Open access data.csv, so running the shipped SPSS RECODE double-reverses them",
-      "location": "Open access data.csv vs. SPSS code supplemental materials.docx (DERS syntax block)",
-      "detail": "The 11 reverse-keyed DERS items (DERS_1, 2, 6, 7, 8, 10, 17, 20, 22, 24, 34) in Open access data.csv are exported already reverse-coded: recomputing subscale means directly without recoding matches shipped subscale columns within CSV 2-decimal rounding (max |diff| = 0.005). Running the shipped in-place RECODE (1=5)(2=4)(4=2)(5=1) against the CSV double-reverses those items, causing up to a 4.00-point per-person discrepancy on Awareness (shifting M from 2.61 to 3.39) and distorting Table 4.",
-      "recommendation": "Clarify in the dataset README/codebook and syntax header whether variables are pre-reversed, or export unrecoded raw items (or use RECODE ... INTO new_var rather than mutating source columns in place)."
+      "category": "scoring_bug",
+      "status": "open",
+      "title": "Confirmed PSQI Component 5 scoring bug (Item 5a double-counted in sleep disturbances) plus PSQI cutoff and Component 1 reporting discrepancies",
+      "location": "SPSS code supplemental materials.docx [821-831], Open access data.csv (sleep_dist_final, PSQI_sum), Manuscript Measures [P45] & Results [P52]",
+      "evidence": "SPSS syntax [821-831] executes 'compute sleep_dist=sum(rSleep_5a_j_1_1, ..., rSleep_5a_j_1_10)', summing all 10 items 5a-5j and double-counting Item 5a (\"Cannot get to sleep within 30 minutes\", which belongs strictly in Component 2 rLatency) inside Component 5 instead of Buysse et al.'s (1989) 9 items 5b-5j (rSleep_5a_j_1_2..10, max 27). Recomputing Component 5 from 5b-5j changes sleep_dist_final for 19 of 131 valid cases (14.5%), shifting PSQI_sum (n = 135) from M = 6.222, SD = 3.356 (68/135 = 50.4% > 5; 7-component alpha = .725) to M = 6.081, SD = 3.242 (66/135 = 48.9% > 5; alpha = .704). Results also state \"The majority of the sample (66.0%) met the cut-off for poor sleep quality (PSQ ≥ 5)\" (93/141 = 65.96% using >= 5 over total N = 141), omit Component 1 (Sleep_6 subjective sleep quality) in Methods, and leave 10 hab_sleep_eff > 100% cases (111%-133%) and 2 unmapped time codes (IDs 73255, 74302) undocumented.",
+      "impact": "14.5% of valid Component 5 scores are inflated by 1 point, changing Table 1 PSQI M/SD, Table 5 OLS estimates, 7-component alpha, and clinical prevalence. Crucially, the focal H2c online-only SMU association remains statistically significant after fixing Component 5: r(132) = .217, 95% CI [.049, .373], p = .012 (exact .0117); Table 5 OLS B = 0.928, SE = 0.353, 95% CI [0.230, 1.627], beta = .228, t = 2.631, p = .010 (exact .0096), though omnibus F(3, 130) = 2.358, p = .075.",
+      "fix": "Restrict sleep_dist and Nsleep_dist to the 9 disturbance items 5b-5j (rSleep_5a_j_1_2 through rSleep_5a_j_1_10), update Table 1, Table 5, PSQI alpha, and poor-sleep prevalence using Buysse et al.'s PSQI > 5 cutoff (66/135 = 48.9%), describe Component 1 (Sleep_6) in Methods, and note >100% efficiency and unmapped time codes."
     },
     {
       "id": "ADV-002",
       "severity": "P2",
-      "title": "Shipped SPSS syntax in .docx omits PSQI Component 2 derivation and contains syntax errors / non-runnable packaging",
-      "location": "SPSS code supplemental materials.docx",
-      "detail": "The analytic code is packaged inside a Word .docx file rather than plain-text .sps, has no CSV import or Table 1 correlation/descriptive commands, omits the PSQI Component 2 (Sleep Latency) derivation block (rSleep_5a = Sleep_5a_j_1_1 - 1; latency = minutes_sleep + rSleep_5a; rLatency recode) even though Component 2 is later summed into PSQI_sum, leaves an empty incomplete 'RELIABILITY /VARIABLES=' statement immediately before the 16-item burnout alpha and a period-less 'correlations var=acad_eff_sum' line, and duplicates the final int_sx regression block.",
-      "recommendation": "Provide a clean, tested plain-text .sps script (and/or R script) starting from Open access data.csv that runs end-to-end without syntax errors and includes the missing PSQI Component 2 block and Table 1 commands."
+      "category": "code_reproducibility",
+      "status": "open",
+      "title": "DERS reverse-coded items are pre-reversed in Open access data.csv, so running the shipped SPSS RECODE double-reverses them",
+      "location": "Open access data.csv vs. SPSS code supplemental materials.docx (DERS block)",
+      "evidence": "The 11 reverse-keyed DERS items (DERS_1, 2, 6, 7, 8, 10, 17, 20, 22, 24, 34) in Open access data.csv are exported already reverse-coded: recomputing subscale means directly without recoding matches shipped subscale columns within CSV 2-decimal rounding (max |diff| = 0.005). Running the shipped in-place RECODE (1=5)(2=4)(4=2)(5=1) on the CSV double-reverses those items, shifting \"lack of emotional awareness\" from M = 2.606 to 3.394 (up to a 4.00-point per-person error) and distorting Table 4.",
+      "impact": "An independent analyst executing the shipped DERS RECODE syntax on Open access data.csv obtains corrupted DERS subscale and total scores that fail to match Table 1 or Table 4.",
+      "fix": "Document explicitly in the codebook and syntax header that CSV DERS items are pre-reversed (commenting out or guarding the in-place RECODE), or export raw unrecoded DERS items and use RECODE ... INTO new variable names."
     },
     {
       "id": "ADV-003",
       "severity": "P2",
-      "title": "Measures prose transposes SMCSQ example items and Cronbach's alphas between familiar-partner and online-only subscales",
-      "location": "Manuscript Methods — Measures (SMCSQ paragraphs)",
-      "detail": "In Methods, the 7-item active communication with familiar partners scale (actual variables smcsq_16-smcsq_22, M = 2.82) is illustrated with an online-only item ('people I don't really know') and assigned alpha = 0.91, whereas the 6-item active communication with online-only partners scale (actual variables smcsq_10-smcsq_15, M = 1.64) is illustrated with a familiar-partner item ('people that I already knew') and assigned alpha = 0.84. Recomputing listwise Cronbach's alphas from the data gives active_sm_fam = 0.8422 (alpha = .84, n = 139) and active_sm_online = 0.9051 (alpha = .91, n = 135). Variables, models, and Results tables are NOT swapped.",
-      "recommendation": "Un-swap both the example items and the Cronbach's alphas in the SMCSQ Measures paragraphs so 7-item familiar partners reports alpha = .84 and 6-item online-only reports alpha = .91."
+      "category": "code_reproducibility",
+      "status": "open",
+      "title": "Shipped .docx SPSS syntax omits PSQI Component 2 derivation, contains syntax errors, lacks CSV/Table 1 code, and mislabels PID-5 items in prose",
+      "location": "SPSS code supplemental materials.docx & Manuscript Measures [P43]",
+      "evidence": "Analytic code is packaged in a Word .docx file rather than plain-text .sps, lacks CSV import and Table 1 descriptive/correlation commands, omits the PSQI Component 2 derivation block (rSleep_5a = Sleep_5a_j_1_1 - 1; latency = minutes_sleep + rSleep_5a; rLatency recode), leaves an incomplete 'RELIABILITY /VARIABLES=' syntax error before the 16-item burnout alpha and a missing period on 'correlations var=acad_eff_sum', and duplicates the final int_sx regression. In addition, Measures [P43] lists negative affect items as \"rPID_8-rPID_15\" (implying 8 contiguous items) instead of the 5 actual items rPID_8, rPID_9, rPID_10, rPID_11, rPID_15.",
+      "impact": "The supplemental syntax cannot run end-to-end without manual repair and reconstruction of PSQI Component 2, and variable-range notation in Measures misstates the PID-5 item list.",
+      "fix": "Provide a tested plain-text .sps (and/or .R) script starting cleanly from Open access data.csv that includes PSQI Component 2, fixes syntax errors, computes Table 1 and Tables 2-6, and list the 5 PID-5 items explicitly as rPID_8, rPID_9, rPID_10, rPID_11, rPID_15."
     },
     {
       "id": "ADV-004",
       "severity": "P2",
-      "title": "Undocumented SPSS SUM() partial-missingness artifacts on DERS, MBI Burnout, and PHQ-8 (plus NegAffect missingness rule discrepancy)",
-      "location": "SPSS syntax & Open access data.csv (IDs 72761, 74779, 75220, 71920) vs. Manuscript Table 1 & Results",
-      "detail": "Because SPSS SUM(a,b,...) sums across non-missing arguments unless prorated or restricted by valid-count thresholds, ID=72761 receives DERS_full_scale_sum = 5.33 (the printed Table 1 minimum) from only 2 of 6 subscales and burnout_total_sum = 16.0 (the printed Table 1 minimum) with all 6 academic-efficacy items missing; IDs 74779 and 75220 miss complete burnout subscales; ID=71920 misses PHQ_4. In addition, the NegAffect prose says 'If more than 3 items were missing' whereas the SPSS code keeps cases with count_negaffect >= 3 (i.e., >2 missing; 0 cases affected here). Complete-case sensitivity models excluding partial-SUM cases preserve all substantive findings (Table 4 online-only beta = 0.314, p < .001; Table 6 online-only beta = 0.324, p < .001).",
-      "recommendation": "Prorate or require minimum item/subscale completeness before computing DERS_full_scale_sum, burnout_total_sum, and PHQ_sum (or explicitly document the rule), and align the NegAffect prose with count_negaffect >= 3 ('more than 2 items missing')."
+      "category": "measurement_reporting",
+      "status": "open",
+      "title": "SMCSQ Measures prose transposes example items and Cronbach's alphas between familiar and online-only scales; severe floor effect on active_sm_online",
+      "location": "Manuscript Methods — Measures [P40-P41], Results [P51], Discussion [P81]",
+      "evidence": "Item-level distributions confirm CSV variables and regressions are NOT swapped: smcsq_10-15 (active_sm_online, 6 items, M = 1.637) exhibits severe floor endorsement (59.7%-72.5% = 1 per item; 32.4% at exact floor 1.00; 66.2% <= 1.50; skewness +1.550), whereas smcsq_16-22 (active_sm_fam, 7 items, M = 2.821) has 7.9%-43.6% = 1 per item (with smcsq_9 dropped from the 9-item passive scale). Only Methods prose [P40-P41] transposed both example items (\"I spend a lot of time interacting with people I don't really know using social media\" vs. \"I've gotten closer to other people that I already knew through interactions we had on social media\") and Cronbach's alphas (actual active_sm_fam alpha = .842 -> .84; actual active_sm_online alpha = .905 -> .91, which exceeds Schwartz et al.'s .77-.83).",
+      "impact": "Readers see swapped reliability coefficients and reversed example items for the focal replication predictors, and the severe right-skew/floor restriction on active_sm_online (66.2% <= 1.50), which attenuates correlations, goes undiscussed.",
+      "fix": "Un-swap the SMCSQ example items and Cronbach's alphas in Methods, verify item numbering against Schwartz et al. (2024), explicitly name smcsq_9 as the excluded passive item, note alpha = .91 exceeds .77-.83, and discuss the severe active_sm_online floor effect and sample/site differences."
     },
     {
       "id": "ADV-005",
       "severity": "P2",
-      "title": "PSQI clinical cutoff mismatch ('66.0% (PSQ >= 5)' vs PSQI > 5 = 50.4%) and minor PSQI coding anomalies",
-      "location": "Manuscript Results (clinical cutoffs) & Open access data.csv (PSQI variables)",
-      "detail": "Results state 'The majority of the sample (66.0%) met the cut-off for poor sleep quality (PSQ >= 5)', matching PSQI_sum >= 5 divided by total N = 141 (93/141 = 65.96%; 68.9% of valid n = 135) alongside typo 'PSQ'. Both Buysse et al. (1989) and the authors' own SPSS variable PSQI_cut (PSQI_sum gt 5) define poor sleep as PSQI > 5, which yields 68/135 = 50.4% (48.2% of 141). Additionally, 10 participants have habitual sleep efficiency > 100% (111%-133%), the SPSS efficiency recode leaves unmentioned decimal gaps (64-65, 74.9-75, 84.9-85; 0 cases fall in gaps), and IDs 73255 and 74302 have unmapped Sleep_1 (26, 28) / Sleep_3 (11) codes left missing.",
-      "recommendation": "Correct 'PSQ >= 5' to 'PSQI > 5' (reporting 68/135 = 50.4% of valid respondents, or explain if >= 5 was intentional) and briefly note sleep-efficiency > 100% and out-of-range time codes."
+      "category": "missing_data_and_scoring",
+      "status": "open",
+      "title": "SPSS SUM() partial-missingness artifacts (impossible 5.33 DERS min, partial MBI 16.0 min, 11.1% partial PSQI), observed-vs-theoretical scale ranges, and undocumented MBI 1-6 efficacy reversal",
+      "location": "Manuscript Measures [P43-P47], Results [P51], Table 1, Open access data.csv",
+      "evidence": "Theoretical sum of 6 DERS subscales (each averaged 1-5) is 6-30; observed min 5.33 occurs solely on ID = 72761 (missing 4/6 subscales; complete-6 min = 6.37, n = 137). MBI-SS items (rEmotEx_1-5, rCynicism_1-5, rProf_eff_1-6) use 1-6 coding (16-item theoretical range 16-96, not 0-6); ID = 72761's 16.0 reflects 10 items (all 6 efficacy items missing; complete-16 min = 22.0). Academic efficacy WAS reversed into inefficacy via rrProf_eff_i = 7 - rProf_eff_i (rProf_eff + rrProf_eff == 7.0 everywhere), correlating positively with exhaustion (r = .241), cynicism (r = .420), and active_sm_online (r = .280; exhaustion .214, cynicism .254), but neither 1-6 coding nor reversal is stated in Methods, nor is total-score MBI aggregation justified. Additionally, 15/135 (11.1%) valid PSQI_sum cases miss 1-2 components summed as 0; ID = 71920 misses PHQ_4; NegAffect prose states \"If more than 3 items were missing\" vs. count_negaffect >= 3 (>2 missing); pairwise Table 1 n = 123-141 vs. unlisted OLS listwise n = 139, 138, 136, 134, 124; and Results [P51] mislabels observed ranges (\"on a scale of 0 to 42\", \"on a scale of 5.33 to 25.81\", \"on a scale of 16 to 83\") as theoretical scale ranges (0-45, 6-30, 16-96).",
+      "impact": "Unprorated SUM() downwardly biases partial respondents and creates theoretically impossible minima (5.33 on a 6-30 scale), while missing MBI reversal/coding details obscure construct direction. Complete-case sensitivity regressions confirm H1/H2 conclusions hold.",
+      "fix": "Document or prorate partial-missingness composites, list analytical N per model, align NegAffect prose with count >= 3, report true theoretical ranges (int_sx 0-45, DERS 6-30, MBI 16-96) separately from observed ranges, state MBI 1-6 coding and 7 - x efficacy reversal explicitly, and justify MBI total scoring (or report subscale models)."
     },
     {
       "id": "ADV-006",
-      "severity": "P3",
-      "title": "Analysis Plan mentions unperformed sex-moderation comparison, Table 2 is mislabelled 'Table 1.', and minor rounding/denominator notes",
-      "location": "Manuscript Analysis Plan, Table 2 heading, Results text",
-      "detail": "Analysis Plan says correlations were evaluated 'for females compared to males', which was never performed and is explicitly contradicted in Discussion ('our small sample was not powered to test this adequately'). The second table heading is mislabelled 'Table 1.' instead of 'Table 2.'. Passive vs. active-familiar SMU r = -.164 (exact p = .0535, rounding to .054) is written in prose as 'p = .05'. Third-year student percentage (86.4%) uses 121/140 despite valid howlongcollege n = 134 (121/134 = 90.3% of enrolled, 121/141 = 85.8% of total).",
-      "recommendation": "Delete 'for females compared to males' from the Analysis Plan, renumber the second table to 'Table 2.', report p = .054 for r = -0.16, and clarify the denominator for third-year enrollment."
+      "severity": "P2",
+      "category": "statistical_inference",
+      "status": "open",
+      "title": "Untested 'more relevant than' slope/correlation contrasts, H1 failed-replication framing vs. power/CI overlap, correlation-triangle explanation, and APA precision gaps",
+      "location": "Manuscript Analysis Plan [P49], Results [P50-P59], Tables 1-6, Discussion [P80-P83]",
+      "evidence": "H2 claims online-only SMU is 'more relevant than' familiar and passive SMU by comparing significant vs. non-significant p-values. Standardized-beta Wald contrasts show online - familiar IS significant across all 4 upstream outcomes (negaffect: d_beta = +0.317, t = 2.444, p = .016; DERS: +0.450, t = 3.550, p < .001 [.0005]; PSQI: +0.285, t = 2.150, p = .033 [fixed C5: +0.290, t = 2.191, p = .030]; burnout: +0.380, t = 2.880, p = .005), whereas online - passive reaches p < .05 ONLY for burnout (+0.256, t = 2.081, p = .040; Steiger Z = 1.963, p = .050) and is NOT significant for negaffect (+0.215, t = 1.791, p = .076), DERS (+0.210, t = 1.792, p = .075), or PSQI (+0.202, t = 1.647, p = .102; fixed C5 p = .087). For H1, r(137) = .057, 95% CI [-.110, .222], p = .503 overlaps Schwartz et al.'s .22-.27 (two-sample Fisher's z vs. .22 at N = 426: z = -1.687, p = .092; vs. .27: z = -2.227, p = .026; power at n = 139 is .742 for r = .22, 80% power needs r = .235). Item checks verify GAD-7 (min item r = .461, alpha = .925; r = .031 w/ online SMU) and PHQ-8 (min item r = .412, alpha = .910; r = .075 w/ online SMU) have no reverse-scoring bugs while correlating .469-.717 with upstream outcomes. Tables 2-6 also mislabel multiple linear regression as \"Multivariate Linear Regression\", omit N, F(df1, df2), model p (Table 5 F(3,130) = 2.36, p = .074/.075), adjusted R2, residual checks, multiple-testing discussion (PSQI p = .012/.010 vs. Bonferroni .010), 3-decimal p consistency (\"r = -0.16, p = .05\" has exact p = .0535 -> .054), correlation df, and 95% CIs on r and beta.",
+      "impact": "Difference-in-significance reasoning overstates online-only vs. passive SMU differences on 3 of 4 upstream outcomes, while H1 is underpowered to rule out r = .22 and central correlations/betas lack df and 95% CIs.",
+      "fix": "Report direct Steiger's Z / Wald beta contrasts and temper online-only vs. passive claims; reframe H1 as inconclusive/attenuated with Fisher's z and sensitivity power; discuss why online-only SMU relates only to non-internalizing upstream variance; rename to multiple linear regression with N, F, model p, adj. R2, residual checks, and multiple-comparison context; and report 3-decimal p-values, correlation df = n - 2, and 95% CIs for focal r and beta estimates."
     },
     {
       "id": "ADV-007",
-      "severity": "P3",
-      "title": "Missing Reference entry for Terlizzi & Zablotsky (2024) and minor in-text citation discrepancies",
-      "location": "Manuscript Introduction & References",
-      "detail": "Terlizzi & Zablotsky (2024) is cited in the Introduction but absent from the 35-entry Reference list. Orben (2020) is single-authored in References but cited as 'Orben et al., 2020' in text. Minor mismatch between 'Mind Garden Inc. (2022)' in text and 'Mind Garden (2022)' in References, and an internal 'Buysse et al. 1988' comment in the SPSS file.",
-      "recommendation": "Add the full reference entry (with persistent URL/DOI) for Terlizzi & Zablotsky (2024) and correct 'Orben et al., 2020' to 'Orben, 2020'."
+      "severity": "P2",
+      "category": "privacy_and_cohort",
+      "status": "open",
+      "title": "Single-site item-level re-identification risk (gender == 1 singleton n = 1 plus exact 2-decimal age) and cohort/attrition/demographic reporting gaps",
+      "location": "Open access data.csv (gender, age, BIPOC, LGBTQ, college) & Manuscript Participants [P37-P38]",
+      "evidence": "Open access data.csv (single Southeastern university cohort enrolled Spring 2023, N = 141) contains a singleton gender == 1 cell (n = 1, ID = 73705; gender 0 n = 76, gender 2 n = 64) paired with exact 2-decimal age (86 unique values across n = 139, M = 21.316, SD = 0.408, range 20.54-22.68, IQR 21.03-21.51), BIPOC, LGBTQ, and enrollment variables. In Participants, race/ethnicity percentages sum to 109.2% without clarifying multi-select coding vs. 7.8% Multiracial (and \"the majority of the sample identified as Black/African American (27.7%)\" misuses 'majority' when Asian is 33.3%), narrow age SD = 0.41 and 2023 vs. 2025 demographic timing are unexplained, baseline response (197/700 = 28.1% vs. \"stratified probability sampling\") and Wave 2 attrition (141/195 = 72.3%) lack attrition tests, and omission of 2023 Wave 1 longitudinal data is unexplained.",
+      "impact": "Combining a singleton gender cell with exact 2-decimal age in a known single-university cohort creates avoidable re-identification risk upon public OSF/Zenodo release, and cohort selection/attrition context is incomplete.",
+      "fix": "Confirm IRB/informed-consent authorization for public item-level sharing and coarsen quasi-identifiers (e.g., round/band age and collapse or suppress singleton gender == 1) before repository deposit; clarify multi-select race/ethnicity and 'majority' phrasing; explain age SD = 0.41, demographic wave timing, baseline response/Wave 2 attrition, and why 2023 baseline data were not analyzed."
     },
     {
       "id": "ADV-008",
       "severity": "P3",
-      "title": "Persistent repository deposit & codebook needed, plus manuscript unmasking for R2 open peer review",
-      "location": "Cover page, Manuscript Disclosures/Participants, and OSF/Zenodo availability",
-      "detail": "Although data and syntax were uploaded to OJS for evaluation, only the preprint PDF/DOCX is posted at SocArXiv (10.31235/osf.io/mzb8v_v1) with no persistent public repository (OSF/Zenodo) or codebook decoding numeric demographic codes (e.g., gender 0/1/2, college 1/2/3). In addition, the main manuscript still retains a separate masked cover page and two '(masked for anonymous review)' placeholders in Participants despite Replication Research conducting open peer review.",
-      "recommendation": "Deposit the de-identified CSV, cleaned .sps/.R script, and variable codebook in a persistent DOI-assigning repository (OSF or Zenodo), and unmask the manuscript for R2's open peer review by merging author details, affiliations, COI, and funding from the cover page and replacing the two '(masked for anonymous review)' placeholders in Participants."
+      "category": "open_science_and_impact",
+      "status": "open",
+      "title": "Unmasking for R2 open peer review, persistent OSF/Zenodo repository + codebook, CRediT/21-word statements, and Social Impact & Responsibility revision",
+      "location": "Cover+page+with+identifying+info.docx, Participants [P37], Disclosures, Social Impact & Responsibility [P85-P86]",
+      "evidence": "Despite Replication Research conducting open peer review, the manuscript separates author names, affiliations, COI, and funding into Cover+page+with+identifying+info.docx and retains two \"(masked for anonymous review)\" placeholders in Participants without explicit IRB approval/exemption or consent details. No CRediT statement, complete 21-word statement, persistent data/code DOI (SocArXiv 10.31235/osf.io/mzb8v_v1 hosts DOCX only), or demographic codebook is provided. Furthermore, Social Impact & Responsibility (\"Findings of the present study illustrate the importance of replicating novel measures\") reads as a generic future-research summary without addressing policy or demographic equity.",
+      "impact": "Blocks open peer review readiness, FAIR data/code archiving, and R2's substantive Social Impact & Responsibility mandate.",
+      "fix": "Unmask author/affiliation/COI/funding/IRB details (confirming approval/exemption and consent), add CRediT and 21-word disclosures, deposit CSV + runnable .sps + codebook on OSF/Zenodo, and substantively revise Social Impact & Responsibility to discuss concrete policy implications (such as blanket youth social-media bans/restrictions, e.g., Australia, where null/modest cross-sectional correlations caution against undifferentiated causal claims) and equity/generalizability implications of an 81.6% BIPOC sample."
+    },
+    {
+      "id": "ADV-009",
+      "severity": "P3",
+      "category": "conceptual_and_tables",
+      "status": "open",
+      "title": "Cross-sectional causal/mediational wording, invalid upstream 'replication' claim, unperformed sex-comparison clause, Table 2 misnumbering, and screening-cutoff language",
+      "location": "Abstract, Introduction [P34], Analysis Plan [P49], Results [P51-P55], Table 2 heading, Discussion [P83]",
+      "evidence": "Cross-sectional regressions use causal/mediational framing (\"predicted\", risk factor \"through\" upstream factors) and contradictory \"upstream or more proximal\" / undefined \"dimensional\" labels. Discussion [P83] claims null passive/familiar upstream associations \"replicated Schwartz et al.'s (2024) results\" even though Schwartz et al. never measured those four outcomes. Analysis Plan promises correlations \"for females compared to males\" (never performed), Table 2 is mislabeled \"Table 1. Multivariate Linear Regression Results predicting Internalizing Symptoms\", and Results [P52] states participants \"met the criteria for\" GAD/major depression while characterizing symptoms as \"relatively low\" despite 24.1% scoring PHQ-8 >= 10 (18.4% 10-19 + 5.7% >= 20) and 48.9% GAD-7 >= 5.",
+      "impact": "Overstates cross-sectional design and replication scope, leaves stale/misnumbered elements in Methods/Results, and conflates self-report screening thresholds with clinical diagnoses.",
+      "fix": "Use associative phrasing, distinguish extension from replication in [P83], define 'dimensional' and reconcile 'upstream' vs. 'proximal', delete 'for females compared to males', renumber second table to 'Table 2.', use 'scored at or above the screening cutoff for', and clarify mutually exclusive PHQ-8/GAD-7 bins."
+    },
+    {
+      "id": "ADV-010",
+      "severity": "P3",
+      "category": "references_and_prose",
+      "status": "open",
+      "title": "Missing Terlizzi & Zablotsky (2024) reference, citation/literature accuracy (Orben, Twenge, Pew, Frison & Eggermont, Godard & Holtzman), scale names, and title/abstract/prose edits",
+      "location": "Title, Abstract, Introduction [P25-P31], Measures [P40-P46], Results [P51], Discussion [P80-P84], References",
+      "evidence": "\"Terlizzi & Zablotsky, 2024\" is missing from References; single-author Orben (2020) is cited as \"Orben et al., 2020\"; multi-author Twenge et al. (2018a, 2018b) is cited as \"Twenge, 2018a; 2018b\"; Pew (2025) teen vs. adult stats and the \"more than half (57%) and about half (50%)\" sentence are garbled; Frison & Eggermont is cited as 2015 in text vs. 2016 in print and called \"the earliest to show\"; and Godard & Holtzman (2024) omits that most meta-analytic links were negligible (|r| < .10), context-moderated, and active SMU also correlated positively with anxiety (r = .12). Measures uses \"Pittsburgh Sleep Scale\" instead of Pittsburgh Sleep Quality Index (PSQI), adds \"irritable\" to adult PHQ-8 item 2, and truncates DERS \"Limited access to emotion regulation strategies\". Minor typos include \"less that 65%\", \"original measured\", \"These associates\", \"hypothetical outcomes\", \"Interitem reliability\", \"multi-site\", DERS quote/parenthesis around \"I care about what I am feeling, α = .80)\", and lowercase \"social media use\" in the running title.",
+      "impact": "Reference/citation inaccuracies and minor instrument/copyediting errors detract from archival accuracy.",
+      "fix": "Add Terlizzi & Zablotsky (2024), correct Orben/Twenge/Pew/Frison & Eggermont/Godard & Holtzman citations, use exact PSQI/PHQ-8/DERS nomenclature, clean prose typos, consider a shorter properly capitalized title, and align the Abstract conclusion with inconclusive H1 and non-mediational H2 findings."
     }
+  ],
+  "verified": [
+    "Open access data.csv dimensions (141 rows x 211 numeric columns) and all demographic counts/percentages",
+    "All 18 scale/subscale Cronbach's alphas (plus corrected 7-component PSQI alpha = .704 with 9-item Component 5)",
+    "All Table 1 descriptives (n, M, SD, Min, Max) and all 28 pairwise correlations with df (n - 2) and Fisher-z 95% CIs",
+    "All 5 OLS regressions (Tables 2-6) plus corrected Table 5 OLS with 9-item PSQI Component 5 and complete-case sensitivity models",
+    "PSQI Component 5 9-item (5b-5j) vs. 10-item (5a-5j) audit (19/131 = 14.5% cases changed; H2c robust at r = .217, p = .012; beta = .228, p = .010)",
+    "MBI-SS 1-6 coding and academic efficacy reversal (rProf_eff + rrProf_eff == 7.0 everywhere) plus subscale correlations",
+    "GAD-7 and PHQ-8 item pairwise correlations (min .461 and .412) and separate correlations with online SMU (.031, .075) and upstream outcomes (.469-.717)",
+    "H1 two-sample Fisher's z vs. Schwartz et al. (2024) (N = 426, r = .22/.27) and sensitivity power at n = 139",
+    "H2 standardized-beta Wald slope contrasts and Steiger's dependent-correlation Z tests across all outcomes",
+    "0 cross-language discrepancies across 1,328 scalar metrics between base R 4.6.1 and Python 3.12 (tolerance 1e-6)"
   ]
 }

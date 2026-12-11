@@ -1,10 +1,11 @@
 {
   "doi": "10.31235/osf.io/mzb8v_v1",
   "summary": [
-    "This close replication and extension of Schwartz et al. (2024) examines whether passive social media use (SMU) and active SMU with familiar versus online-only partners relate to internalizing symptoms (Hypothesis 1) and upstream risk factors (trait negative affect, emotion dysregulation, sleep problems, and academic burnout; Hypothesis 2) in a post-pandemic cohort (N = 141, Spring 2025, 81.6% BIPOC).",
-    "Independent dual-language ReproAI verification (R 4.6.1 and Python 3.12) against Open access data.csv (141 x 211) reproduces all demographics, all 17 reported Cronbach's alphas, Table 1 descriptives/28 correlations, and Tables 2-6 OLS regressions to printed precision (0 cross-language discrepancies; Hypothesis 1 null r = .057, p = .503; Hypothesis 2 supported across all four upstream outcomes with active SMU online-only beta = .227-.326, ps <= .010, unchanged in complete-case sensitivity models).",
-    "Automated screening shows low text overlap (1.5% across 10 sources, green), 0 imprecise p-values on remote MetaCheck (0/17), 3 appropriately framed non-significant p-values, 0 retractions, and 22 HTTP 200 + 14 bot-blocked publisher URLs (0 broken).",
-    "Minor revisions are needed before open peer review: (1) unmask the manuscript for R2's open peer review (merge cover page details and replace both '(masked for anonymous review)' placeholders in Participants); (2) deposit data, a tested plain-text .sps script, and a demographic codebook in a persistent DOI-assigning repository (OSF/Zenodo); (3) resolve pre-reversed CSV DERS items vs. in-place SPSS RECODE, insert the omitted PSQI Component 2 derivation and fix two SPSS syntax errors; (4) un-swap transposed SMCSQ example items and alphas in Methods (actual fam alpha = .84, online alpha = .91); (5) document/fix SPSS SUM() partial-missingness cases (IDs 72761, 74779, 75220, 71920), align NegAffect missingness wording, and correct '66.0% (PSQ >= 5)' to PSQI > 5 (50.4%); (6) fix Table 2's 'Table 1.' label, remove the unperformed 'for females compared to males' phrase, add missing Terlizzi & Zablotsky (2024) reference / fix 'Orben et al., 2020', and add CRediT and explicit IRB approval/consent text.",
+    "This close replication and extension of Schwartz et al. (2024) examines whether passive social media use (SMU) and active SMU with familiar versus online-only partners relate to internalizing symptoms (Hypothesis 1) and four conceptually upstream/dimensional correlates (trait negative affect, emotion dysregulation, sleep problems, and academic burnout; Hypothesis 2) in a post-pandemic university cohort (N = 141, Spring 2025, 81.6% BIPOC).",
+    "Independent dual-language ReproAI verification (base R 4.6.1 and Python 3.12) against Open access data.csv (141 x 211) and SPSS code supplemental materials.docx reproduces all printed demographics, 18 Cronbach's alphas, Table 1 descriptives/28 correlations, and Tables 2-6 OLS regressions with 0 cross-language discrepancies across 1,328 scalar metrics. Item-level syntax audit uncovered one confirmed scoring bug in PSQI Component 5 (SPSS sums all 10 items 5a-5j, double-counting latency item 5a; fixing Component 5 to 9 items 5b-5j alters 19/131 = 14.5% of Component 5 scores and shifts PSQI_sum from M = 6.22, SD = 3.36 [50.4% > 5] to M = 6.08, SD = 3.24 [48.9% > 5], while H2c remains significant at r(132) = .217, 95% CI [.049, .373], p = .012; Table 5 B = 0.928, beta = .228, p = .010).",
+    "Direct inferential checks clarify both hypotheses: (a) H1 r(137) = .057, 95% CI [-.110, .222], p = .503 overlaps Schwartz et al.'s .22-.27 (Fisher's z vs. r = .22 at N = 426: z = -1.687, p = .092; vs. r = .27: z = -2.227, p = .026; power = .742 for r = .22) and should be framed as inconclusive/attenuated rather than a definitive non-replication; (b) standardized-beta Wald contrasts show online - familiar is significant across all four upstream models (ps = .016, .0005, .033 [.030 fixed C5], .005), whereas online - passive reaches p < .05 only for burnout (d_beta = +0.256, p = .040) and is non-significant for negative affect (p = .076), DERS (p = .075), and PSQI (p = .102; .087 fixed C5).",
+    "Automated screening shows low text overlap (1.5% across 10 sources, green), 0/17 imprecise p-values on remote MetaCheck, 3 appropriately qualified non-significant p-values, 0 retractions, and 22 HTTP 200 + 14 bot-blocked valid publisher URLs (0 broken).",
+    "Revisions required before open peer review: (1) unmask the manuscript for R2 open peer review (merge cover page details, replace both '(masked for anonymous review)' placeholders, confirm IRB approval/exemption & informed consent, and confirm IRB/consent for public item-level data while addressing the singleton gender == 1 cell + exact 2-decimal age); (2) substantively revise Social Impact & Responsibility to address concrete policy debates such as blanket youth social-media bans (e.g., Australia) and equity/generalizability of an 81.6% BIPOC sample; (3) adopt APA statistical precision (3-decimal p-values including p = .054, correlation df = n - 2, 95% CIs for focal r and beta estimates, plus multiple regression N, F, model p, and adj. R2); (4) fix PSQI Component 5 (5b-5j) and 'PSQI > 5' (48.9%), un-swap SMCSQ prose examples/alphas (fam .84, online .91) and address the severe online-SMU floor (32.4% == 1.00, 66.2% <= 1.50), document MBI 1-6 coding & 7 - x efficacy reversal, resolve DERS/MBI/PSQI partial SUM() rules & theoretical scale ranges, temper H1/H2/cross-sectional causal claims, and archive data, runnable .sps code (fixing pre-reversed DERS RECODE & missing PSQI C2), and a codebook on OSF/Zenodo with CRediT and missing Terlizzi & Zablotsky (2024) reference.",
     "Desk-stage signal: WITHIN_SCOPE_MINOR_REVISION_BEFORE_REVIEW."
   ],
   "outcomes": [
@@ -12,7 +13,7 @@
       "title": "Automated Manuscript Screening (MetaCheck, ChetaMeck & RegCheck)",
       "items": [
         "Remote MetaCheck (v0.5.2.32, GROBID XML): Exact P-Values green (0/17 imprecise or impossible p-values); Non-Significant P Value Check flagged 3 values (p = .503, .729, .450), all phrased appropriately as non-significant; StatCheck & Effect Sizes N/A (regression tables + r/beta formatting rather than APA t/F tests); Ethics Approval green on text detection, though Participants masks the IRB name and omits explicit approval/exemption and consent details.",
-        "ChetaMeck (v0.6.3, filtered): Red on Funding/COI only because disclosures live in a separate Cover+page+with+identifying+info.docx rather than the masked manuscript (must be merged and unmasked for R2 open peer review). Reference consistency (8 post-filter orphans) identifies 1 genuinely missing bibliography entry (Terlizzi & Zablotsky, 2024) plus GROBID corporate-author split artifacts; Reference accuracy flags normal online-first vs. print-issue years (JCMC 2023/2024, SSCR 2015/2016) and single-author Orben (2020) cited as 'Orben et al., 2020'. Zero retractions, zero miscitations, zero PubPeer reference flags.",
+        "ChetaMeck (v0.6.3, filtered): Red on Funding/COI only because disclosures live in a separate Cover+page+with+identifying+info.docx rather than the masked manuscript (must be merged and unmasked for R2 open peer review). Reference consistency (8 post-filter orphans) identifies 1 genuinely missing bibliography entry (Terlizzi & Zablotsky, 2024); Reference accuracy flags online-first vs. print-issue years (JCMC 2023/2024, SSCR 2015/2016), single-author Orben (2020) cited as 'Orben et al., 2020', and multi-author Twenge et al. (2018a, 2018b) cited as 'Twenge, 2018a; 2018b'. Zero retractions, zero miscitations, zero PubPeer reference flags.",
         "URL verification (check_links.py): 22/36 unique URLs/DOIs plus full Buysse et al. (1989) DOI (https://doi.org/10.1016/0165-1781(89)90047-4) returned HTTP 200 OK (including SocArXiv preprint mzb8v_v1/v2, CDC YRBS, Pew Research, Mind Garden, Schwartz et al., and Buysse et al.); 14 publisher landing pages returned HTTP 403/202 bot challenges on valid articles; 0 dead 404 URLs.",
         "RegCheck.app: Scanned manuscript cleanly and returned status 'no_preregistration' ('No preregistration detected in manuscript; RegCheck.app not run'), consistent with explicit Disclosures ('This study was not pre-registered')."
       ]
@@ -27,16 +28,16 @@
     {
       "title": "ReproAI Dual-Language Computational Audit (R 4.6.1 & Python 3.12)",
       "items": [
-        "Independent reimplementation across both base R 4.6.1 and Python 3.12 produced 0 cross-language discrepancies across all demographics, 18 Cronbach's alphas, Table 1 descriptives/28 correlations, and Tables 2-6 OLS regressions against Open access data.csv (141 x 211).",
-        "Substantive findings verified verbatim: Table 2 (int_sx, n=139, R2=.005) active SMU online B=0.859, beta=.066, p=.450; Table 3 (negaffect_sum, n=138, R2=.060) B=1.105, beta=.244, p=.005; Table 4 (DERS, n=136, R2=.117) B=1.644, beta=.314, p<.001; Table 5 (PSQI, n=134, R2=.052) B=0.961, beta=.227, p=.010; Table 6 (burnout, n=124, R2=.109) B=4.989, beta=.326, p<.001.",
-        "Risk register summary (0 P0 / 0 P1 / 5 P2 / 3 P3): DERS CSV items pre-reversed vs. SPSS RECODE (4.00-point Awareness hazard); .docx SPSS syntax omits PSQI Component 2 derivation and has 2 syntax errors plus no CSV/Table 1 code; Methods prose swaps SMCSQ familiar (alpha=.84) vs. online-only (alpha=.91) examples and alphas; partial SUM() missingness (IDs 72761, 74779, 75220, 71920; conclusions robust in complete-case sensitivity models); PSQI clinical cutoff prose '66.0% (PSQ >= 5)' vs. Buysse/SPSS 'PSQI > 5' (50.4%); missing persistent repository deposit/codebook and anonymous masking."
+        "Independent reimplementation across both base R 4.6.1 and Python 3.12 produced 0 cross-language discrepancies across 1,328 verified scalar metrics (demographics, 19 Cronbach's alphas, Table 1 descriptives/28 correlations with Fisher-z 95% CIs, 7 OLS regression specifications, H1 Fisher-z/power checks, H2 Wald/Steiger contrasts, and item-level audits) against Open access data.csv (141 x 211).",
+        "Confirmed PSQI Component 5 scoring bug: SPSS syntax [821-831] sums all 10 items 5a-5j (double-counting latency item 5a from Component 2) instead of Buysse et al.'s (1989) 9 items 5b-5j, altering sleep_dist_final for 19/131 (14.5%) valid cases and shifting PSQI_sum (n = 135) from M = 6.222, SD = 3.356 (68/135 = 50.4% > 5) to M = 6.081, SD = 3.242 (66/135 = 48.9% > 5). H2c online-only SMU remains significant after fixing C5: r(132) = .217, 95% CI [.049, .373], p = .012; Table 5 OLS B = 0.928, SE = 0.353, beta = .228, t = 2.631, p = .010 (model F(3,130) = 2.358, p = .075).",
+        "Empirical hypothesis & measurement audits (0 P0 / 0 P1 / 7 P2 / 3 P3): SMCSQ CSV variables are unswapped (online M = 1.64, 32.4% == 1.00, 66.2% <= 1.50, skew +1.550 vs. familiar M = 2.82), so only Methods prose swapped examples/alphas (.84 vs. .91); DERS CSV items are pre-reversed vs. in-place SPSS RECODE; MBI uses 1-6 coding (16-96) with rrProf_eff = 7 - rProf_eff; GAD-7 (r = .031) & PHQ-8 (r = .075) have zero scoring errors while correlating .469-.717 with upstream outcomes; H1 CI [-.110, .222] overlaps .22-.27 (power .742); H2 Wald slope contrasts support online > familiar on all 4 upstream models but online > passive only on burnout (p = .040; ns on negaffect .076, DERS .075, PSQI .102/.087); single-site CSV has singleton gender == 1 (n = 1) + exact 2-decimal age."
       ]
     }
   ],
   "rows": {
     "Ethical Approval": {
       "status": "BEFORE",
-      "comment": "Participants states 'This study was reviewed by the associated Institution Review Board (masked for anonymous review).' Because R2 conducts open peer review, unmask the approving institution/IRB name, explicitly state whether the protocol was approved or exempted, and confirm informed consent from participants. [Before peer review]"
+      "comment": "Participants states \"This study was reviewed by the associated Institution Review Board (masked for anonymous review).\" Because R2 conducts open peer review, unmask the approving institution/IRB name, explicitly state whether the protocol was approved or exempted, confirm informed consent, and confirm IRB/consent authorization for public item-level data sharing (coarsening singleton gender == 1 [n = 1] and exact 2-decimal age in this single-site N = 141 cohort). [Before peer review]"
     },
     "Author Contributions (CRediT)": {
       "status": "BEFORE",
@@ -60,39 +61,39 @@
     },
     "Study Protocol": {
       "status": "N/A",
-      "comment": "Secondary analysis of Wave 2 data (Spring 2025) from an existing university cohort study; sampling, retention (141/195 = 72.3%), and incentives ($100 baseline / $50 follow-up) are described in Methods. [Not applicable]"
+      "comment": "Secondary analysis of Wave 2 data (Spring 2025) from an existing university cohort study; sampling (197/700 = 28.1% baseline), retention (141/195 = 72.3%), and incentives ($100 baseline / $50 follow-up) are described in Methods (attrition & unused Wave 1 data should be clarified under Analysis Plan / Manuscript Text Quality). [Not applicable]"
     },
     "Analysis Plan": {
       "status": "BEFORE",
-      "comment": "Analysis Plan states correlations were evaluated 'for females compared to males', which was never performed and is contradicted in Discussion ('our small sample was not powered to test this adequately'). Remove that leftover phrase. [Before peer review]"
+      "comment": "Analysis Plan states correlations were evaluated \"for females compared to males\" (never performed), mislabels multiple linear regression as \"multivariate linear regression\", omits missing-data rules (pairwise Table 1 n = 123-141 vs. listwise OLS n = 139, 138, 136, 134, 124), residual diagnostics, multiple-testing context across 5 outcomes, direct H2 slope/correlation contrasts, H1 sensitivity power, and why 2023 Wave 1 longitudinal data were not used. [Before peer review]"
     },
     "Materials Transparency": {
       "status": "BEFORE",
-      "comment": "Methods detail all 6 instruments (and Mind Garden MBI-SS copyright URL), but transpose the SMCSQ example items and alphas between familiar partners (actual alpha = .84) and online-only partners (actual alpha = .91), and lack a persistent repository codebook. [Before peer review]"
+      "comment": "Methods detail all 6 instruments, but transpose SMCSQ example items and alphas between familiar (actual alpha = .84) and online-only (actual alpha = .91) partners without naming excluded smcsq_9, omit MBI-SS 1-6 coding (theoretical 16-96) and 7 - x academic efficacy reversal, omit PSQI Component 1 (Sleep_6), list \"rPID_8-rPID_15\" instead of rPID_8, 9, 10, 11, 15, and need minor PSQI/PHQ-8/DERS naming fixes plus a repository codebook. [Before peer review]"
     },
     "Data Transparency": {
       "status": "MET",
-      "comment": "De-identified CSV (Open access data.csv, 141 x 211 numeric columns, zero PII) uploaded to OJS; all Table 1-6 statistics reproduce in R 4.6.1 and Python 3.12 (see Data Repository Standards for OSF/Zenodo deposit and codebook). [Met]"
+      "comment": "De-identified CSV (Open access data.csv, 141 x 211 numeric columns) uploaded to OJS; all printed Table 1-6 statistics reproduce in R 4.6.1 and Python 3.12 with 0 discrepancies (note singleton gender == 1 [n = 1] and 2-decimal age should be coarsened before public OSF/Zenodo release; see Ethical Approval & Data Repository Standards). [Met]"
     },
     "Analytic CodeTransparency": {
       "status": "BEFORE",
-      "comment": "SPSS syntax is provided in .docx rather than runnable .sps, applies in-place DERS RECODE to items already pre-reversed in the CSV (4.00-point Awareness hazard), omits the PSQI Component 2 derivation block and Table 1 commands, leaves an empty 'RELIABILITY /VARIABLES=' error and missing period on 'correlations var=acad_eff_sum', and duplicates the final int_sx regression. [Before peer review]"
+      "comment": "SPSS syntax is in .docx rather than runnable .sps, double-counts PSQI Item 5a (\"Cannot get to sleep within 30 minutes\") inside Component 5 (changing 19/131 = 14.5% of C5 scores), applies in-place DERS RECODE to pre-reversed CSV items (4.00-point Awareness hazard), omits PSQI Component 2 derivation and CSV/Table 1 commands, has an empty 'RELIABILITY /VARIABLES=' error and period-less 'correlations var=acad_eff_sum', and duplicates the int_sx regression. [Before peer review]"
     },
     "Data Repository Standards": {
       "status": "BEFORE",
-      "comment": "Data and code are currently only uploaded to OJS; SocArXiv (10.31235/osf.io/mzb8v_v1) hosts only the preprint DOCX. Deposit data, cleaned .sps syntax, and a demographic codebook (gender 0/1/2, college 1/2/3) in a persistent DOI-assigning repository (OSF or Zenodo). [Before peer review]"
+      "comment": "Data and code are currently only uploaded to OJS; SocArXiv (10.31235/osf.io/mzb8v_v1) hosts only the preprint DOCX. Deposit privacy-vetted data, corrected plain-text .sps syntax, and a variable codebook (decoding gender, college, howlongcollege, and pre-reversed DERS/MBI items) in a persistent DOI-assigning repository (OSF or Zenodo). [Before peer review]"
     },
     "References": {
       "status": "BEFORE",
-      "comment": "In-text citation Terlizzi & Zablotsky (2024) is absent from References, and single-authored Orben, A. (2020) is cited in text as 'Orben et al., 2020'. All 35 listed references resolve via DOI/URL with 0 retractions or PubPeer flags. [Before peer review]"
+      "comment": "In-text \"Terlizzi & Zablotsky, 2024\" is missing from References; single-authored Orben (2020) is cited as \"Orben et al., 2020\"; multi-authored Twenge et al. (2018a, 2018b) is cited as \"Twenge, 2018a; 2018b\"; Frison & Eggermont year (2015 online vs. 2016 print) and Pew (2025) teen vs. adult attributions need alignment. Zero retractions or PubPeer flags. [Before peer review]"
     },
     "Statistical Reporting Issues": {
       "status": "BEFORE",
-      "comment": "Tables 1-6 reproduce cleanly (0 R vs Python discrepancies; 0 imprecise MetaCheck p-values), but before review fix: (1) Table 2 mislabeled 'Table 1.'; (2) SMCSQ alpha=.84 vs .91 swap; (3) PSQI cutoff '66.0% (PSQ >= 5)' (93/141) vs Buysse/PSQI_cut 'PSQI > 5' (68/135 = 50.4%); (4) undocumented SPSS SUM() partial-missingness (IDs 72761, 74779, 75220, 71920) & NegAffect wording (>3 vs >2 missing); (5) passive x familiar r = -.16 exact p = .054 (printed .05). [Before peer review]"
+      "comment": "Before review: (1) fix PSQI Component 5 to 9 items 5b-5j (updating Table 1 M = 6.08, SD = 3.24; Table 5 online B = 0.928, beta = .228, p = .010; and \"PSQ ≥ 5\" 66.0% -> PSQI > 5 = 48.9%); (2) report 3-decimal p-values consistently (\"r = -0.16, p = .05\" -> p = .054) and correlation df = n - 2; (3) report OLS N, F(df1, df2), model p, and adj. R2, and renumber second \"Table 1.\" to Table 2.; (4) test H2 contrasts directly (online - passive ns on 3/4 upstream models) and add H1 Fisher-z/power (.742); (5) fix unprorated SUM() minima (DERS 5.33 on 6-30 scale; MBI 16.0 on 16-96 scale; 11.1% partial PSQI), observed-vs-theoretical ranges (int_sx 0-45), and diagnostic \"met the criteria for\" phrasing. [Before peer review]"
     },
     "Effect Size Reporting": {
-      "status": "MET",
-      "comment": "Pearson r (Table 1) and unstandardized B with 95% CIs plus standardized beta (Tables 2-6) are consistently reported and verified in R 4.6.1 and Python 3.12. [Met]"
+      "status": "BEFORE",
+      "comment": "Tables report Pearson r and unstandardized B 95% CIs + beta, but prose correlations omit 95% CIs and df (n = 123-141) and Tables 2-6 omit 95% CIs for standardized beta, adjusted R2, and direct effect-size contrasts (Wald d_beta / Steiger's Z; H1 Fisher's z vs. Schwartz et al.). Report 95% CIs for at least all central correlations and standardized effects alongside df = n - 2 and 3-decimal p-values. [Before peer review]"
     },
     "URL Integrity": {
       "status": "MET",
@@ -108,7 +109,7 @@
     },
     "Supplementary Materials": {
       "status": "BEFORE",
-      "comment": "Supplemental data CSV and SPSS syntax DOCX are present in OJS, but syntax should be converted to clean runnable .sps without double-reversal or missing Component 2 logic, accompanied by a codebook. [Before peer review]"
+      "comment": "Supplemental data CSV and SPSS syntax DOCX are present in OJS, but syntax must be converted to clean runnable .sps (fixing PSQI Component 5 item 5a double-counting, inserting PSQI Component 2, guarding pre-reversed DERS items, and fixing 2 syntax errors) accompanied by a variable codebook. [Before peer review]"
     },
     "Open Access Availability (Preprint)": {
       "status": "MET",
@@ -116,19 +117,19 @@
     },
     "Peer Review Transparency": {
       "status": "BEFORE",
-      "comment": "Replication Research conducts open peer review, yet the manuscript uses an anonymous masked cover page and two '(masked for anonymous review)' placeholders in Participants. Authors must unmask the manuscript before review, complete the 21-word transparency statement (sample-size determination, exclusions, manipulations, all measures), and confirm JARS-Quant in Disclosures. [Before peer review]"
+      "comment": "Replication Research conducts open peer review, yet the manuscript uses an anonymous masked cover page and two \"(masked for anonymous review)\" placeholders in Participants. Authors must unmask the manuscript before review, complete the 21-word transparency statement (sample-size determination, exclusions, manipulations, all measures), and confirm JARS-Quant in Disclosures. [Before peer review]"
     },
     "Plagiarism Check": {
       "status": "MET",
       "comment": "Open-corpus similarity check (120/158 phrases searched in Europe PMC & OpenAlex): 1.5% overlap across 10 sources (green; max single source 1.0%, 39 words), restricted to standardized rating-scale anchors and DERS item stems. [Met]"
     },
     "Social Impact & Responsibility": {
-      "status": "MET",
-      "comment": "Dedicated Social Impact & Responsibility section present ([P85-P86]), addressing generalization across socio-historical contexts and racially/ethnically/LGBTQ+ diverse emerging adults. [Met]"
+      "status": "BEFORE",
+      "comment": "The current section (\"Findings of the present study illustrate the importance of replicating novel measures\") reads like a generic conclusion/future-research wrap-up and does not answer R2's Social Impact & Responsibility questions. Substantively revise it to address: (1) concrete policy implications — such as blanket youth social-media restrictions/bans (e.g., as enacted in Australia) and why null H1 and modest cross-sectional H2 correlations caution against undifferentiated harm claims or causal bans; and (2) equity, representation, and generalizability implications of relying on a predominantly BIPOC (81.6%) emerging-adult sample. [Before peer review]"
     },
     "Manuscript Text Quality": {
       "status": "BEFORE",
-      "comment": "Writing is clear with useful italicized reproducibility notes in Methods. Before open peer review: unmask author/IRB/COI/funding text (remove both '(masked for anonymous review)' placeholders), renumber second table to 'Table 2.', un-swap SMCSQ examples/alphas, fix 'PSQ >= 5' -> 'PSQI > 5', fix 'Terlizzi & Zablotsky (2024)' / 'Orben (2020)', and clean minor typos ('less that 65%', quote punctuation around DERS awareness alpha). [Before peer review]"
+      "comment": "Drop cross-sectional causal/mediational framing (\"predicted\", \"through\") and \"This replicated Schwartz et al.'s (2024) results\" on unmeasured upstream outcomes; clarify race multi-select (109.2% vs. \"the majority of the sample identified as Black/African American (27.7%)\"), age SD = 0.41, attrition, and online-SMU floor (32.4% == 1.00); accurately summarize Godard & Holtzman (2024); refine Title/Abstract; and fix minor typos (\"less that 65%\", \"original measured\", \"These associates\", \"hypothetical outcomes\", DERS quote/parenthesis). [Before peer review]"
     },
     "Run through Problematic Paper Screener": {
       "status": "NOTCHK",

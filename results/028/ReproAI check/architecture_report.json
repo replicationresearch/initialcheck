@@ -1,41 +1,46 @@
 {
   "package": "R2 Samek Social Media (028 / OJS 11860)",
-  "audit_date": "2026-12-10",
+  "audit_date": "2026-12-11",
   "input": {
     "manuscript": "Manuscript_to submit Dec 9 2026.docx",
     "cover_page": "Cover+page+with+identifying+info.docx",
     "cover_letter": "Cover letter Dec 7 2026 final.docx",
     "open_access_data": "Open access data.csv (141 rows x 211 numeric columns)",
     "analytic_syntax": "SPSS code supplemental materials.docx (1,091 paragraphs)",
-    "preprint": "https://doi.org/10.31235/osf.io/mzb8v_v1 (SocArXiv, CC BY 4.0; preprint only, no public data/code node yet)"
+    "preprint": "https://doi.org/10.31235/osf.io/mzb8v_v1 (SocArXiv, CC BY 4.0; preprint DOCX only, no public data/code node yet)"
   },
   "analysis": {
-    "mode": "independent dual-language reimplementation (R 4.6.1 + Python 3.12)",
-    "languages": ["R 4.6.1 (base stats::lm, cor.test)", "Python 3.12 (pandas, numpy, scipy.stats)"],
+    "mode": "independent dual-language reimplementation + item-level scoring & contrast audit (R 4.6.1 + Python 3.12)",
+    "languages": [
+      "R 4.6.1 (base stats::lm, cor.test, vcov, pt, uniroot)",
+      "Python 3.12 (pandas, numpy, scipy.stats, scipy.optimize)"
+    ],
     "data_source": "Direct read of Open access data.csv with whitespace (' ') parsed as missing",
     "models_reproduced": [
-      "Table 1 descriptives (n, M, SD, Min, Max) across all 8 focal variables",
-      "Table 1 correlation matrix (all 28 pairwise Pearson r and p-values)",
-      "All 17 reported Cronbach's alphas (plus DERS 6-subscale composite alpha)",
-      "Table 2 (mislabeled Table 1.) OLS regression: int_sx ~ passive_sm + active_sm_fam + active_sm_online (n = 139)",
-      "Table 3 OLS regression: negaffect_sum ~ passive_sm + active_sm_fam + active_sm_online (n = 138)",
-      "Table 4 OLS regression: DERS_full_scale_sum ~ passive_sm + active_sm_fam + active_sm_online (n = 136)",
-      "Table 5 OLS regression: PSQI_sum ~ passive_sm + active_sm_fam + active_sm_online (n = 134)",
-      "Table 6 OLS regression: burnout_total_sum ~ passive_sm + active_sm_fam + active_sm_online (n = 124)",
-      "Complete-case sensitivity regressions excluding SPSS SUM() partial-missingness artifacts (IDs 72761, 74779, 75220, 71920)"
+      "Table 1 descriptives (n, M, SD, Min, Max) across all 8 focal variables + corrected 9-item C5 PSQI_sum",
+      "Table 1 correlation matrix (all 28 pairwise Pearson r, df = n - 2, Fisher-z 95% CIs, and exact p-values)",
+      "All 17 reported Cronbach's alphas + DERS 6-subscale composite alpha + corrected 7-component PSQI alpha",
+      "Table 2 (mislabeled Table 1.) OLS regression: int_sx ~ passive_sm + active_sm_fam + active_sm_online (n = 139, F(3,135) = 0.232, p = .874)",
+      "Table 3 OLS regression: negaffect_sum ~ passive_sm + active_sm_fam + active_sm_online (n = 138, F(3,134) = 2.870, p = .039)",
+      "Table 4 OLS regression: DERS_full_scale_sum ~ passive_sm + active_sm_fam + active_sm_online (n = 136, F(3,132) = 5.835, p < .001)",
+      "Table 5 OLS regression (shipped 10-item C5 & corrected 9-item C5): PSQI_sum ~ passive_sm + active_sm_fam + active_sm_online (n = 134, F(3,130) = 2.364 / 2.358, p = .074 / .075)",
+      "Table 6 OLS regression: burnout_total_sum ~ passive_sm + active_sm_fam + active_sm_online (n = 124, F(3,120) = 4.910, p = .003)",
+      "H1 two-sample Fisher's z vs. Schwartz et al. (2024) (r = .22, .27; N = 426) and sensitivity power at n = 139",
+      "H2 standardized-beta Wald slope contrasts and Steiger's dependent-correlation Z tests (online vs. familiar; online vs. passive)",
+      "Item-level audits of SMCSQ floor endorsement, MBI-SS 1-6 efficacy reversal, GAD-7/PHQ-8 item matrices, complete-case SUM() sensitivity, and single-site quasi-identifier uniqueness"
     ],
     "failure_modes_checked": [
-      "Raw->clean label/mapping swap: detected transposed SMCSQ example items/alphas in prose [P40-P41], while CSV variables/models are unswapped",
-      "Runs-and-reproduces-but-semantically-wrong model spec: OLS predictor ordering verified; double-reversal hazard flagged on pre-reversed DERS CSV items; complete-case SUM() sensitivity verified",
-      "Stale artifacts: PSQI Component 2 block omitted from .docx SPSS syntax; Table 1 misnumbering on Table 2; unperformed sex-moderation clause retained in Analysis Plan",
-      "No bare cannot verify: all 141 rows, 17 alphas, 28 correlations, and 5 OLS models fully recomputed from item-level CSV columns in both R and Python"
+      "Raw->clean label/mapping swap: item-level floor check proves CSV variables/models are NOT swapped (smcsq_10-15 M = 1.64, 32.4% == 1.00 vs. smcsq_16-22 M = 2.82); only Methods prose [P40-P41] transposed example items and alphas (.84 vs. .91)",
+      "Runs-and-reproduces-but-semantically-wrong model spec: caught confirmed PSQI Component 5 bug summing 10 items 5a-5j (double-counting latency item 5a, changing 19/131 = 14.5% of C5 scores; H2c robust at p = .012/.010); caught pre-reversed DERS CSV vs. in-place SPSS RECODE double-reversal hazard; verified MBI rrProf_eff = 7 - rProf_eff; tested H2 slope contrasts directly (online - passive non-significant on 3/4 upstream models)",
+      "Stale artifacts: PSQI Component 2 block omitted from .docx SPSS syntax; broken RELIABILITY line and missing period; Table 2 mislabeled 'Table 1.'; unperformed 'for females compared to males' clause in Analysis Plan; misattributed upstream 'replication' claim in Discussion [P83]",
+      "No bare cannot verify: all 141 rows, 19 alphas, 28+ correlations with df & CIs, 7 OLS specifications, slope/correlation contrasts, power, and privacy checks recomputed in both R and Python"
     ]
   },
   "verification": {
-    "r_vs_python_agreement": "0 discrepancies across all demographics, 17 alphas, DERS checks, 28 correlations, 5 regressions, and sensitivity checks (tolerance 1e-4)",
-    "table1": "Exact match to all printed M, SD, Min, Max, n, and correlation cells",
-    "regressions": "Exact match to all printed B, SE, 95% CI, t, beta, p, and R-squared across Tables 2-6",
-    "findings": "0 P0 / 0 P1 / 5 P2 / 3 P3"
+    "r_vs_python_agreement": "0 discrepancies across 1,328 verified scalar metrics (tolerance 1e-6)",
+    "table1": "Exact match to all printed M, SD, Min, Max, n, and 28 correlation cells (PSQI M shifts from 6.22 to 6.08 after fixing Component 5)",
+    "regressions": "Exact match to all printed B, SE, 95% CI, t, beta, p, and R-squared across Tables 2-6 (Table 5 online-only B shifts from 0.961 to 0.928, beta = .228, p = .010 after fixing Component 5)",
+    "findings": "0 P0 / 0 P1 / 7 P2 / 3 P3"
   },
-  "findings_count": {"P0": 0, "P1": 0, "P2": 5, "P3": 3}
+  "findings_count": {"P0": 0, "P1": 0, "P2": 7, "P3": 3}
 }

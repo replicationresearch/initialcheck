@@ -1,53 +1,65 @@
 {
   "package": "R2 Samek Social Media (028 / OJS 11860)",
-  "audit_date": "2026-12-10",
+  "audit_date": "2026-12-11",
   "remediation": [
     {
       "id": "ADV-001",
       "priority": "P2",
-      "action": "Clarify in the dataset README/codebook and SPSS syntax header that the 11 DERS items are already reverse-coded in Open access data.csv, or remove/convert in-place RECODE to RECODE ... INTO on raw unrecoded items.",
+      "action": "Fix PSQI Component 5 in SPSS syntax to sum only the 9 disturbance items 5b-5j (rSleep_5a_j_1_2..10, removing latency item 5a), update Table 1 (PSQI M = 6.08, SD = 3.24), Table 5 (online-only B = 0.928, SE = 0.353, beta = .228, t = 2.631, p = .010), 7-component alpha (.70), and poor-sleep prevalence using PSQI > 5 (66/135 = 48.9%), describe Component 1 (Sleep_6) in Methods, and note >100% sleep efficiency and unmapped time codes.",
       "effort": "low"
     },
     {
       "id": "ADV-002",
       "priority": "P2",
-      "action": "Export analytic syntax as a plain-text .sps file that imports Open access data.csv, inserts the missing PSQI Component 2 (rSleep_5a / latency / rLatency) block, removes the empty RELIABILITY /VARIABLES= error and incomplete correlation line, adds Table 1 descriptives/correlations, and removes the duplicated int_sx regression.",
-      "effort": "medium"
+      "action": "Clarify in the dataset README/codebook and SPSS syntax header that the 11 reverse-keyed DERS items are already reverse-coded in Open access data.csv (commenting out in-place RECODE), or export raw unrecoded DERS items and use RECODE ... INTO new variable names.",
+      "effort": "low"
     },
     {
       "id": "ADV-003",
       "priority": "P2",
-      "action": "Correct the two transposed SMCSQ example items and Cronbach's alphas in Methods so 7-item familiar partners cites an in-group item and alpha = .84, while 6-item online-only cites a stranger item and alpha = .91.",
-      "effort": "low"
+      "action": "Provide a tested plain-text .sps (and/or .R) script starting from Open access data.csv that inserts the missing PSQI Component 2 derivation block, fixes the empty RELIABILITY /VARIABLES= error and missing period on correlations var=acad_eff_sum, adds CSV import and Table 1 commands, removes the duplicate int_sx regression, and fixes Measures 'rPID_8-rPID_15' to 'rPID_8, rPID_9, rPID_10, rPID_11, rPID_15'.",
+      "effort": "medium"
     },
     {
       "id": "ADV-004",
       "priority": "P2",
-      "action": "Address or explicitly document partial-missingness cases in SPSS SUM() composites (notably ID=72761 on DERS and burnout, IDs 74779/75220 on burnout, ID=71920 on PHQ-8) and align the NegAffect prose missingness rule ('more than 2 items missing') with count_negaffect >= 3.",
+      "action": "Un-swap the SMCSQ example items and Cronbach's alphas in Methods (7-item familiar alpha = .84; 6-item online-only alpha = .91, noting .91 exceeds .77-.83), verify exact item order against Schwartz et al. (2024), identify smcsq_9 as the excluded passive item, and discuss the severe active_sm_online floor effect (32.4% == 1.00, 66.2% <= 1.50, skew +1.550) and site/sample differences.",
       "effort": "low"
     },
     {
       "id": "ADV-005",
       "priority": "P2",
-      "action": "Fix 'PSQ >= 5' to 'PSQI > 5' and report 68/135 (50.4% of valid respondents; or justify >= 5 if intended), and add a short note on >100% sleep efficiency values and unmapped Sleep_1/Sleep_3 codes.",
-      "effort": "low"
+      "action": "Prorate or enforce completeness thresholds for SPSS SUM() composites (ID 72761 DERS = 5.33 and burnout = 16.0; IDs 74779/75220 burnout; 15/135 = 11.1% PSQI cases with 1-2 missing components; ID 71920 PHQ_4), document pairwise vs. listwise analytical N per table, align NegAffect prose ('more than 2 items missing') with count >= 3, distinguish theoretical ranges (int_sx 0-45, DERS 6-30, MBI 16-96) from observed ranges, and state MBI-SS 1-6 coding and 7 - x efficacy reversal while justifying MBI total scoring (or reporting subscales).",
+      "effort": "medium"
     },
     {
       "id": "ADV-006",
-      "priority": "P3",
-      "action": "Remove 'for females compared to males' from the Analysis Plan, fix the second table label from 'Table 1.' to 'Table 2.', report p = .054 for r = -0.16, and verify the third-year enrollment denominator.",
-      "effort": "low"
+      "priority": "P2",
+      "action": "Report direct Wald slope contrasts and/or Steiger's dependent-correlation Z tests for H2 and temper online-only vs. passive claims (non-significant on negaffect, DERS, and PSQI); reframe H1 as inconclusive/attenuated using Fisher's z vs. Schwartz et al. and sensitivity power; discuss the correlation triangle (GAD-7 r = .031, PHQ-8 r = .075 vs. upstream r = .469-.717); rename regressions to 'multiple linear regression' reporting N, F(df1, df2), model p, adj. R2, residual checks, and multiple-comparison context; and report 3-decimal p-values (p = .054 for r = -.164), correlation df = n - 2, and 95% CIs on central r and beta estimates.",
+      "effort": "medium"
     },
     {
       "id": "ADV-007",
-      "priority": "P3",
-      "action": "Add the full reference entry for Terlizzi & Zablotsky (2024), change 'Orben et al., 2020' to 'Orben, 2020', and align Mind Garden citations.",
-      "effort": "low"
+      "priority": "P2",
+      "action": "Confirm IRB and informed-consent authorization for public item-level sharing from a single university cohort (N = 141) and coarsen/suppress re-identifying quasi-identifiers (singleton gender == 1 cell n = 1 plus exact 2-decimal age) prior to OSF/Zenodo release; clarify multi-select race/ethnicity (109.2% sum vs. 7.8% Multiracial; fix 'majority' for 27.7% Black), explain age SD = 0.41 and 2023 vs. 2025 demographic timing, report baseline response (28.1%) and Wave 2 attrition (72.3%) analyses, and clarify why 2023 Wave 1 longitudinal data were not modeled.",
+      "effort": "medium"
     },
     {
       "id": "ADV-008",
       "priority": "P3",
-      "action": "Deposit Open access data.csv, cleaned .sps syntax, and a variable codebook in a persistent DOI-assigning repository (OSF or Zenodo) linked from the manuscript, and unmask the manuscript for R2's open peer review by merging the cover page details and replacing both '(masked for anonymous review)' placeholders in Participants.",
+      "action": "Unmask the manuscript for R2 open peer review (merge cover page details and replace both '(masked for anonymous review)' placeholders in Participants with explicit IRB approval/exemption and informed consent), add CRediT and 21-word transparency statements, deposit CSV + runnable .sps + codebook in OSF/Zenodo, and substantively revise Social Impact & Responsibility to address youth social-media ban policies (e.g., Australia) and the equity/generalizability implications of an 81.6% BIPOC sample.",
+      "effort": "medium"
+    },
+    {
+      "id": "ADV-009",
+      "priority": "P3",
+      "action": "Replace cross-sectional causal/mediational wording ('predicted', 'through') with associative language, reconcile 'upstream' vs. 'proximal' and define 'dimensional', remove the claim that upstream results 'replicated Schwartz et al.'s (2024) results', delete 'for females compared to males' from Analysis Plan, renumber the second table from 'Table 1.' to 'Table 2.', and replace 'met the criteria for' with screening-cutoff phrasing while clarifying PHQ-8/GAD-7 severity bins.",
+      "effort": "low"
+    },
+    {
+      "id": "ADV-010",
+      "priority": "P3",
+      "action": "Add missing Terlizzi & Zablotsky (2024) to References; fix Orben (2020), Twenge et al. (2018a, 2018b), Pew (2025), Frison & Eggermont (2015/2016), and Godard & Holtzman (2024) citations/summaries; use exact Pittsburgh Sleep Quality Index (PSQI), PHQ-8, and DERS subscale names; fix typos; and refine the Title and Abstract conclusion.",
       "effort": "low"
     }
   ]
