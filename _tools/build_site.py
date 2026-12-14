@@ -738,10 +738,10 @@ def render_index(submissions, out_dir, base, logo):
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>R2 Initial Editorial Checks</title>
-<link rel="icon" type="image/png" href="favicon.png?v=red">
+<link rel="icon" type="image/png" href="favicon.png?v=green">
 <style>{CSS}</style></head><body>
 <header class="r2-header">
-  <img src="{url_enc(logo)}?v=red" alt="Replication Research (R2)" class="r2-logo">
+  <img src="{url_enc(logo)}?v=green" alt="Replication Research (R2)" class="r2-logo">
   <div class="r2-brand"><h1>Initial editorial checks</h1></div>
 </header>
 {ai_disclaimer.disclaimer_html()}
@@ -932,10 +932,10 @@ def render_submission(sid, path, base, out_dir, root_rel="../", versions=None, c
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}{html.escape(ver_suffix)} — R2 initial check</title>
-<link rel="icon" type="image/png" href="{root_rel}favicon.png?v=red">
+<link rel="icon" type="image/png" href="{root_rel}favicon.png?v=green">
 <style>{CSS}</style></head><body>
 <header class="r2-header">
-  <img src="{root_rel}logo.png?v=red" alt="Replication Research (R2)" class="r2-logo">
+  <img src="{root_rel}logo.png?v=green" alt="Replication Research (R2)" class="r2-logo">
   <div class="r2-brand">
     <p class="r2-kicker"><a href="{root_rel}index.html">← All submissions</a></p>
     <h1>Initial editorial check</h1>
@@ -989,7 +989,7 @@ def _ensure_subpage_branding(dest: Path, out_dir: Path, logo: Path):
                 head_chunk = fh.read(32768)
             low = head_chunk.lower()
             rel_depth = len(html_file.relative_to(out_dir).parts) - 1
-            fav_href = ("../" * rel_depth) + "favicon.png?v=red"
+            fav_href = ("../" * rel_depth) + "favicon.png?v=green"
             full_bytes = None
             if not (b'rel="icon"' in low or b"rel='icon'" in low or b'rel="shortcut icon"' in low):
                 m = re.search(rb"<head\b[^>]*>", head_chunk, re.IGNORECASE)
@@ -1008,7 +1008,7 @@ def _ensure_subpage_branding(dest: Path, out_dir: Path, logo: Path):
                 if full_bytes is None:
                     full_bytes = html_file.read_bytes()
                 if b'src="logo.png"' in full_bytes:
-                    full_bytes = full_bytes.replace(b'src="logo.png"', b'src="logo.png?v=red"')
+                    full_bytes = full_bytes.replace(b'src="logo.png"', b'src="logo.png?v=green"')
             # AI-generated output disclaimer on every copied report page
             if full_bytes is None:
                 full_bytes = html_file.read_bytes()
