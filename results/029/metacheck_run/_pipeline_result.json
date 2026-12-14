@@ -1,0 +1,272 @@
+{
+  "status": "done",
+  "steps": [
+    {
+      "name": "pdf",
+      "status": "done",
+      "message": "Input was already a PDF."
+    },
+    {
+      "name": "grobid",
+      "status": "running",
+      "message": "Converting PDF to XML via https://grobid.hti.ieis.tue.nl..."
+    },
+    {
+      "name": "grobid",
+      "status": "done",
+      "message": "Produced manuscript.xml."
+    },
+    {
+      "name": "metacheck",
+      "status": "running",
+      "message": "Running metacheck..."
+    },
+    {
+      "name": "metacheck",
+      "status": "done",
+      "message": "metacheck: report generated (html)."
+    },
+    {
+      "name": "metacheck",
+      "status": "running",
+      "message": "Running ChetaMeck..."
+    },
+    {
+      "name": "metacheck",
+      "status": "done",
+      "message": "ChetaMeck: report generated (html)."
+    },
+    {
+      "name": "metacheck",
+      "status": "running",
+      "message": "Running Plagiarism Check..."
+    },
+    {
+      "name": "metacheck",
+      "status": "done",
+      "message": "Plagiarism Check: report generated (html)."
+    }
+  ],
+  "error": null,
+  "xml_path": "results/029/metacheck_run\\manuscript.xml",
+  "report_path": "results/029/metacheck_run\\metacheck_report_Mental-Self-Rotation-During-Passive-Whole-Body-Rot.html",
+  "report_format": "html",
+  "report_json": {
+    "status": "done",
+    "error": {},
+    "format": "html",
+    "paper_id": "manuscript",
+    "report_file": "metacheck_report_Mental-Self-Rotation-During-Passive-Whole-Body-Rot.html"
+  },
+  "pdf_path": "results/029/metacheck_run\\manuscript.pdf",
+  "outdir": "results/029/metacheck_run",
+  "engine": "metacheck,chetameck,plagiarism",
+  "engines": [
+    "metacheck",
+    "chetameck",
+    "plagiarism"
+  ],
+  "reports": [
+    {
+      "engine": "metacheck",
+      "status": "done",
+      "report_json": {
+        "status": "done",
+        "error": {},
+        "format": "html",
+        "paper_id": "manuscript",
+        "report_file": "metacheck_report_Mental-Self-Rotation-During-Passive-Whole-Body-Rot.html"
+      },
+      "report_file": "metacheck_report_Mental-Self-Rotation-During-Passive-Whole-Body-Rot.html",
+      "report_path": "results/029/metacheck_run\\metacheck_report_Mental-Self-Rotation-During-Passive-Whole-Body-Rot.html",
+      "report_format": "html"
+    },
+    {
+      "engine": "chetameck",
+      "status": "done",
+      "report_json": {
+        "status": "done",
+        "format": "html",
+        "engine": "chetameck",
+        "report_file": "chetameck_report_Mental-Self-Rotation-During-Passive-Whole-Body-Rot.html",
+        "paper_id": "manuscript",
+        "title": "Mental Self-Rotation During Passive Whole-Body Rot",
+        "modules": [
+          "funding_check",
+          "coi_check",
+          "power",
+          "stat_check",
+          "stat_p_exact",
+          "stat_p_nonsig",
+          "stat_effect_size",
+          "marginal",
+          "ref_consistency",
+          "ref_summary",
+          "all_urls",
+          "all_p_values",
+          "open_practices",
+          "ref_miscitation",
+          "prereg_check",
+          "ref_accuracy",
+          "repo_check",
+          "code_check",
+          "ref_replication",
+          "ref_retraction",
+          "ref_pubpeer"
+        ],
+        "summary": [
+          {
+            "module": "funding_check",
+            "traffic_light": "green",
+            "summary_text": "A funding statement was detected."
+          },
+          {
+            "module": "coi_check",
+            "traffic_light": "green",
+            "summary_text": "A conflict-of-interest statement was detected."
+          },
+          {
+            "module": "power",
+            "traffic_light": "yellow",
+            "summary_text": "We detected 1 power analysis. The completeness of the reporting could not be fully verified."
+          },
+          {
+            "module": "stat_check",
+            "traffic_light": "red",
+            "summary_text": "3 possible errors in t-tests or F-tests"
+          },
+          {
+            "module": "stat_p_exact",
+            "traffic_light": "red",
+            "summary_text": "We found 1 imprecise *p* value, 1 *p* value reported as exactly zero out of 62 detected *p* values."
+          },
+          {
+            "module": "stat_p_nonsig",
+            "traffic_light": "yellow",
+            "summary_text": "We found 21 non-significant p values that should be checked for appropriate interpretation."
+          },
+          {
+            "module": "stat_effect_size",
+            "traffic_light": "red",
+            "summary_text": "No effect sizes were reported for the detected tests."
+          },
+          {
+            "module": "marginal",
+            "traffic_light": "green",
+            "summary_text": "You described 0 effects with terms related to 'marginally significant'."
+          },
+          {
+            "module": "ref_consistency",
+            "traffic_light": "red",
+            "summary_text": "39 references; 37 cited, 2 not cited, 9 orphan citations"
+          },
+          {
+            "module": "ref_summary",
+            "traffic_light": "info",
+            "summary_text": "39 references found."
+          },
+          {
+            "module": "all_urls",
+            "traffic_light": "info",
+            "summary_text": "We found 9 URLs in the main text."
+          },
+          {
+            "module": "all_p_values",
+            "traffic_light": "info",
+            "summary_text": "We found 62 p-values"
+          },
+          {
+            "module": "open_practices",
+            "traffic_light": "green",
+            "summary_text": "Data are openly available."
+          },
+          {
+            "module": "ref_miscitation",
+            "traffic_light": "green",
+            "summary_text": "No miscitation warnings."
+          },
+          {
+            "module": "prereg_check",
+            "traffic_light": "info",
+            "summary_text": "1 preregistration found."
+          },
+          {
+            "module": "ref_accuracy",
+            "traffic_light": "yellow",
+            "summary_text": "Some references may contain inaccuracies."
+          },
+          {
+            "module": "repo_check",
+            "traffic_light": "green",
+            "summary_text": "2 repositories referenced with 0 files."
+          },
+          {
+            "module": "code_check",
+            "traffic_light": "na",
+            "summary_text": "No code files to review."
+          },
+          {
+            "module": "ref_replication",
+            "traffic_light": "na",
+            "summary_text": "No replication warnings."
+          },
+          {
+            "module": "ref_retraction",
+            "traffic_light": "na",
+            "summary_text": "No retracted references found."
+          },
+          {
+            "module": "ref_pubpeer",
+            "traffic_light": "na",
+            "summary_text": "No PubPeer comments found."
+          }
+        ]
+      },
+      "report_file": "chetameck_report_Mental-Self-Rotation-During-Passive-Whole-Body-Rot.html",
+      "report_path": "results/029/metacheck_run\\chetameck_report_Mental-Self-Rotation-During-Passive-Whole-Body-Rot.html",
+      "report_format": "html"
+    },
+    {
+      "engine": "plagiarism",
+      "status": "done",
+      "report_json": {
+        "status": "done",
+        "format": "html",
+        "engine": "plagiarism",
+        "report_file": "plagiarism_report_Mental-Self-Rotation-During-Passive-Whole-Body-Rot.html",
+        "paper_id": "manuscript",
+        "title": "Mental Self-Rotation During Passive Whole-Body Rotation: A Replication of van Elk & Blanke (2014)",
+        "modules": [
+          "plagiarism"
+        ],
+        "phrases": {
+          "total": 297,
+          "searched": 120,
+          "seed": 332181,
+          "cumulative": 118,
+          "runs": 1
+        },
+        "summary": [
+          {
+            "module": "plagiarism",
+            "traffic_light": "green",
+            "summary_text": "Text overlap 0.0% across 0 source(s); 0.0% from sources not in the reference list."
+          }
+        ]
+      },
+      "report_file": "plagiarism_report_Mental-Self-Rotation-During-Passive-Whole-Body-Rot.html",
+      "report_path": "results/029/metacheck_run\\plagiarism_report_Mental-Self-Rotation-During-Passive-Whole-Body-Rot.html",
+      "report_format": "html"
+    }
+  ],
+  "regcheck": {
+    "status": "no_preregistration",
+    "summary_text": "No accessible preregistration could be submitted to RegCheck.app (1 skipped link(s); see regcheck_result.json).",
+    "base_url": "https://regcheck.app",
+    "detected_preregistrations": [],
+    "json": "results/029/regcheck\\regcheck_result.json",
+    "html": "results/029/regcheck\\regcheck_report.html",
+    "detected_count": 0,
+    "comparisons": []
+  }
+}

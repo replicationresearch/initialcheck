@@ -1,0 +1,61 @@
+AUTHOR EMAIL - Schnyder, Wyssen & Ertl, Submission 029
+"Mental Self-Rotation During Passive Whole-Body Rotation: A Replication of van Elk & Blanke (2014)"
+===========================================================================
+OPTION A - SEND BACK TO AUTHOR (revisions before open peer review)
+===========================================================================
+
+Subject: Replication Research - initial editorial assessment of "Mental Self-Rotation During Passive Whole-Body Rotation: A Replication of van Elk & Blanke (2014)"
+
+Dear Dr. Schnyder,
+
+Thank you for submitting "Mental Self-Rotation During Passive Whole-Body Rotation: A Replication of van Elk & Blanke (2014)" to Replication Research. Your preregistered close replication of van Elk and Blanke (2014) fits the journal's scope well. We have completed our initial editorial assessment (for details see https://zenodo.org/records/18229852) and would like you to revise the following points before we send it out for peer review. Please submit your revised manuscript alongside a point-by-point response letter in the journal system and update the preprint accordingly. Most points are minor; please do not hesitate to reach out if anything is unclear.
+
+We were able to reproduce all reported results from your OSF materials: processing.Rmd regenerates both processed files identically from the raw data, and analysis_real_data.Rmd reproduces Tables A1 to A6 and Table 7, including the mixed model. Thank you for this exemplary package.
+
+1. Codebook: In data_processed_chair_codebook.xlsx, mental_rotation_direction is defined as the direction "the figure had to be rotated mentally if the correct strategy (rotating the avatar and not one's own body) was used", and in data_processed_survey_codebook.xlsx percent_strategy_used refers to "rotating the avatar's body mentally and not one's own body". Both contradict the instructions described in the manuscript and the preregistration (mentally rotating one's own body). Because the two strategies imply opposite rotation directions, a re-user following the codebook would invert the congruency factor. We checked the stimulus images and your analysis coding (L = CCW, R = CW) is correct, so only the codebook needs to be fixed. Please also add the variables colored_hand and color_cue (including the mirror rule at 135 degrees and the convention at 90 degrees), which are in the CSV but not in the codebook.
+2. Deviations from the preregistration (Table 8): The preregistration states that "the same design will be used" and that outliers are excluded "the same way as in the original study". Please add to Table 8 (with reason and influence on the results): (a) the alternating CW/CCW chair order and the fixed 2500 ms constant-speed and no-movement phases (currently listed only as deviations from the original study in Table 2); (b) the outlier criterion being computed on all non-0-degree trials including error and no-response trials, and applied two-sided (the text says "exceeding the participant's mean"); (c) the exclusion of 0-degree, error, and no-response trials. In our sensitivity check none of these changes your conclusions, which you may wish to report.
+3. Exploratory status and data-collection period: The 2 x 2 x 2 ANOVA including rotational phase was preregistered as exploratory ("explorative statistical analysis"). Please label it as preregistered exploratory in the Abstract and in Section 3.3 (instead of "As preregistered"). Please also report the period of data collection, so that readers can confirm that the preregistration (registered 12 February 2024) preceded data collection.
+4. Correctness recoding and deceleration timing: The raw response column marks 2,771 of 5,600 deceleration trials (chance level) but only 187 of 5,600 acceleration trials as incorrect; your processing script recomputes correctness, and the recomputed values look correct (about 97 percent accuracy in both phases). Please document this software issue in the Methods and the README. Because the bug is specific to the deceleration phase, and the deceleration phase also shows a large main effect of chair direction (CW 628 ms vs CCW 558 ms, partial eta squared = .73) that is absent during acceleration and in the original study, please briefly confirm (for example from the PlatformCommander or mpc logs) that stimulus onset and reaction-time measurement in the deceleration phase are correct for both chair directions, and discuss the chair-direction effect accordingly.
+5. Response window: No-response trials are logged with 3000 ms, and 180 responses are slower than 1500 ms, i.e., given after the figure disappeared and after the acceleration phase had ended. Please report the response deadline and how these late responses are treated.
+6. Statistical reporting: (a) Please report 95% confidence intervals for the central effects, for example the congruency effect in ms per phase and the partial eta squared values. Our values for comparison: acceleration 14.89 ms, 95% CI [6.52, 23.27]; deceleration 0.34 ms, 95% CI [-8.80, 9.48]; partial eta squared .42, 95% CI [.09, .63] (original .31, 95% CI [.02, .56]). (b) The statement that the effect size was "about the same as in the original experiment" should be supported by a formal comparison (e.g., dz 0.83 vs 0.65, z = 0.49, p = .627, or a small-telescopes test). (c) Please report both degrees of freedom in Appendix Tables A1 to A6 and state that Greenhouse-Geisser corrections were applied where sphericity was violated. (d) Please correct three rounding slips: Table A3 mental rotation direction F = 0.49 (not 0.50), Table A3 rotational phase partial eta squared = .65 (not .66), and Table A5 colour cue x chair rotation direction partial eta squared = .30 (not .31); the age SD is 1.5 (not 2). (e) In Table 6, the F tests are labelled "one"-tailed although the p-values are ordinary omnibus (non-directional) values; please correct this. (f) The exact power of N = 20 for partial eta squared = .31 is .79 rather than .80.
+7. Code, README, and materials: analysis_real_data.Rmd stops at the first ggsave() call because the plots folder is not included in the OSF project; please add dir.create("../plots", showWarnings = FALSE) or include the folder. Please update the README (it dates from 2024) with the run order, the mixed model, the expected runtime, and the R and package versions (or an renv.lock file). The mpc client cited in the Materials section (https://gitlab.com/rehalab/mpc/) currently redirects to the GitLab sign-in page; please make it public or archive the version you used (for example on Zenodo).
+8. Consent and participant identifiers: The consent form states that data are stored only in anonymised form but does not explicitly mention public deposit. Please confirm that public sharing on OSF is covered by the approved consent, and consider replacing the participant codes with sequential IDs (and dropping the testing order) in the public files.
+9. Social Impact & Responsibility: Section 4.3 currently mainly states that replications make the literature more reliable. Please expand it to address concrete societal relevance (for example implications for people with vestibular dysfunction, older adults, rehabilitation, or the use of VR and motion platforms) and the representativeness of the sample (20 young, right-handed, mostly female psychology students), which is currently only mentioned under Limitations.
+10. Template tables and references: In Table 3, "same" is not one of the closeness categories (exact, close, different, does not apply); please also fill in Remuneration and describe the Language row (Lausanne vs Bern). In Table 6, the "Calculation" column for the replication links to the preregistration rather than to the analysis script. Please add the DOI for Brandt et al. (2014; https://doi.org/10.1016/j.jesp.2013.10.005), check the "[Preprint]" label for Schoene et al. (2026), which has a Brain Communications DOI, and align the year of the replication reference in Table 1 with the preprint version you cite.
+
+Best regards,
+Lukas Röseler
+Replication Research
+
+===========================================================================
+OPTION B - ASSIGN TO AN ASSOCIATE EDITOR (desk check & ReproAI briefing)
+===========================================================================
+
+Subject: R2 initial check & assignment: Submission 029 (Schnyder, Wyssen & Ertl)
+
+Dear Associate Editor,
+
+Below is the initial editorial and computational assessment for Submission 029. Please note that this assessment was generated by an AI agent following the standardized R2 procedure; it is a basis for judging easy-to-check criteria, not a verdict, and should be read alongside the full manuscript.
+
+1. Manuscript and scope
+   - Title: "Mental Self-Rotation During Passive Whole-Body Rotation: A Replication of van Elk & Blanke (2014)" (Sarah Schnyder, Gerda Wyssen, Matthias Ertl; University of Bern / University of Lucerne; preprint https://doi.org/10.31234/osf.io/eb87d_v2).
+   - Article type: preregistered close replication of van Elk and Blanke (2014), Psychological Research, 78, 18-27 (N = 20 vs 18).
+   - Main result: congruency effect during acceleration replicated (F(1, 19) = 13.86, p = .001, partial eta squared = .42 vs .31), no effect during deceleration (F(1, 19) = 0.01, p = .938), exploratory phase difference (three-way F(1, 19) = 5.40, p = .031).
+   - Desk-stage signal: WITHIN_SCOPE_MINOR_REVISION_BEFORE_REVIEW.
+2. Computational reproducibility (ReproAI)
+   - Data and code: https://osf.io/y9xga (CC BY 4.0): raw BIDS-style trial files, survey data, processed CSVs, R Markdown processing and analysis scripts, stimuli.
+   - Verification: live R 4.6.1 run of the authors' scripts plus independent Python and R reimplementations from the raw data. Processed data regenerated identically; Tables A1 to A6 and Table 7 reproduced exactly (including the Kenward-Roger mixed model); only three values differ by 0.01 (rounding).
+   - Register: 0 P0 / 0 P1 / 4 P2 / 6 P3. P2: inverted codebook definition of the mental rotation direction; incomplete preregistration-deviation table; undocumented deceleration-only bug in the raw correctness column (plus a large deceleration-only chair-direction effect that warrants a timing check); missing 95% CIs and formal effect comparison.
+   - Robustness: the acceleration effect holds with the outlier rule on valid trials only (F = 17.88), without the three participants who used the instructed strategy in fewer than 50 percent of trials (F(1, 16) = 12.08, p = .003), and with by-participant random slopes in the mixed model (congruency x phase F(1, 35.1) = 4.50, p = .041).
+3. Preregistration and automated screening
+   - RegCheck.app (OSF a3zqm, registered 2024-02-12): 9 dimensions, 5 potential deviations, 3 consistent, 1 unclear. Direct check: design changes (alternating chair order, fixed timing) and exclusions are disclosed only relative to the original study, not in the preregistration-deviation table; the three-way ANOVA was preregistered as exploratory; the data-collection period is not reported.
+   - MetaCheck: StatCheck found no errors; ChetaMeck: 0 retractions, 0 miscitations, 0 PubPeer comments, funding/COI/AI statements present; reference list complete.
+   - PlagCheck: 0.0% text overlap across open sources.
+   - Links: 16 of 20 checked URLs live; the cited GitLab mpc repository is not public.
+4. Items for peer review (LATER) and checks NOT performed
+   - For reviewers: random-effects structure of the mixed model; role of strategy compliance (one participant reported using the instructed strategy in 5 percent of trials); power based on the original effect size (exact power .79; small-telescopes d33 = 0.38); predictability of the alternating chair order as a possible anticipation confound; interpretation of the deceleration null and of the deceleration-only chair-direction effect.
+   - Not checked at desk stage: Editorial Board commercial plagiarism tool (open-corpus PlagCheck was run), Problematic Paper Screener, manual PubPeer author search, hardware timing of the chair and display, original-study values (taken from the manuscript).
+
+Best regards,
+Editorial Office
+Replication Research

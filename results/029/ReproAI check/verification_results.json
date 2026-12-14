@@ -1,0 +1,857 @@
+{
+  "script": "verify_029.py",
+  "data_folder": "real data",
+  "raw_to_processed": {
+    "rows_mine": 11200,
+    "rows_shipped": 11200,
+    "columns_identical": {
+      "id": true,
+      "phase": true,
+      "chair_rotation_direction": true,
+      "mental_rotation_direction": true,
+      "figure_orientation": true,
+      "colored_hand": true,
+      "rt": true,
+      "correctness": true,
+      "outlier": true,
+      "exclusion": true,
+      "color_cue": true
+    },
+    "all_identical": true
+  },
+  "software_response_column": {
+    "by_phase": {
+      "acc": {
+        "correct": 5411,
+        "incorrect": 187,
+        "no resp": 2
+      },
+      "dec": {
+        "correct": 2813,
+        "incorrect": 2771,
+        "no resp": 16
+      }
+    },
+    "recomputed_by_phase": {
+      "acc": {
+        "correct": 5411,
+        "incorrect": 187,
+        "no resp": 2
+      },
+      "dec": {
+        "correct": 5466,
+        "incorrect": 118,
+        "no resp": 16
+      }
+    },
+    "note": "software flag marks ~50% of deceleration trials incorrect (chance level) but ~3% of acceleration trials; recomputed correctness (pressed button == coloured hand) is ~97% in both phases"
+  },
+  "error_rates": {
+    "incorrect_pct_all_trials": 2.72,
+    "no_response_pct_all_trials": 0.16,
+    "no_response_rt_ms": [
+      3000.0
+    ],
+    "responses_slower_than_1500ms": 180,
+    "max_responded_rt_ms": 2892.7,
+    "outlier_pct_non0": 3.95
+  },
+  "zero_degree_rt": {
+    "M": 550.9,
+    "SD": 158.4,
+    "manuscript": "M = 551 ms, SD = 158"
+  },
+  "anova_A1_acceleration": [
+    {
+      "effect": "chair_rotation_direction",
+      "DFn": 1.0,
+      "DFd": 19.0,
+      "F": 0.197,
+      "p": 0.6622,
+      "pes": 0.0103,
+      "GG_eps": 1.0,
+      "mauchly_p": null,
+      "GG_applied": false,
+      "ges": 0.0001
+    },
+    {
+      "effect": "mental_rotation_direction",
+      "DFn": 1.0,
+      "DFd": 19.0,
+      "F": 1.4119,
+      "p": 0.2494,
+      "pes": 0.0692,
+      "GG_eps": 1.0,
+      "mauchly_p": null,
+      "GG_applied": false,
+      "ges": 0.0011
+    },
+    {
+      "effect": "figure_orientation",
+      "DFn": 1.413,
+      "DFd": 26.8467,
+      "F": 90.8851,
+      "p": 0.0,
+      "pes": 0.8271,
+      "GG_eps": 0.7065,
+      "mauchly_p": 0.008,
+      "GG_applied": true,
+      "ges": 0.1773
+    },
+    {
+      "effect": "chair_rotation_direction x mental_rotation_direction",
+      "DFn": 1.0,
+      "DFd": 19.0,
+      "F": 13.8564,
+      "p": 0.0014,
+      "pes": 0.4217,
+      "GG_eps": 1.0,
+      "mauchly_p": null,
+      "GG_applied": false,
+      "ges": 0.0059
+    },
+    {
+      "effect": "chair_rotation_direction x figure_orientation",
+      "DFn": 2.0,
+      "DFd": 38.0,
+      "F": 0.2965,
+      "p": 0.7451,
+      "pes": 0.0154,
+      "GG_eps": 0.7822,
+      "mauchly_p": 0.053,
+      "GG_applied": false,
+      "ges": 0.0002
+    },
+    {
+      "effect": "mental_rotation_direction x figure_orientation",
+      "DFn": 1.4004,
+      "DFd": 26.6074,
+      "F": 2.295,
+      "p": 0.1337,
+      "pes": 0.1078,
+      "GG_eps": 0.7002,
+      "mauchly_p": 0.0065,
+      "GG_applied": true,
+      "ges": 0.003
+    },
+    {
+      "effect": "chair_rotation_direction x mental_rotation_direction x figure_orientation",
+      "DFn": 2.0,
+      "DFd": 38.0,
+      "F": 0.0536,
+      "p": 0.9479,
+      "pes": 0.0028,
+      "GG_eps": 0.9821,
+      "mauchly_p": 0.8471,
+      "GG_applied": false,
+      "ges": 0.0
+    }
+  ],
+  "anova_A2_deceleration": [
+    {
+      "effect": "chair_rotation_direction",
+      "DFn": 1.0,
+      "DFd": 19.0,
+      "F": 51.0503,
+      "p": 0.0,
+      "pes": 0.7288,
+      "GG_eps": 1.0,
+      "mauchly_p": null,
+      "GG_applied": false,
+      "ges": 0.1279
+    },
+    {
+      "effect": "mental_rotation_direction",
+      "DFn": 1.0,
+      "DFd": 19.0,
+      "F": 0.004,
+      "p": 0.9499,
+      "pes": 0.0002,
+      "GG_eps": 1.0,
+      "mauchly_p": null,
+      "GG_applied": false,
+      "ges": 0.0
+    },
+    {
+      "effect": "figure_orientation",
+      "DFn": 2.0,
+      "DFd": 38.0,
+      "F": 102.1516,
+      "p": 0.0,
+      "pes": 0.8432,
+      "GG_eps": 0.7945,
+      "mauchly_p": 0.0676,
+      "GG_applied": false,
+      "ges": 0.1583
+    },
+    {
+      "effect": "chair_rotation_direction x mental_rotation_direction",
+      "DFn": 1.0,
+      "DFd": 19.0,
+      "F": 0.0061,
+      "p": 0.9384,
+      "pes": 0.0003,
+      "GG_eps": 1.0,
+      "mauchly_p": null,
+      "GG_applied": false,
+      "ges": 0.0
+    },
+    {
+      "effect": "chair_rotation_direction x figure_orientation",
+      "DFn": 2.0,
+      "DFd": 38.0,
+      "F": 5.3691,
+      "p": 0.0088,
+      "pes": 0.2203,
+      "GG_eps": 0.9222,
+      "mauchly_p": 0.4526,
+      "GG_applied": false,
+      "ges": 0.0055
+    },
+    {
+      "effect": "mental_rotation_direction x figure_orientation",
+      "DFn": 2.0,
+      "DFd": 38.0,
+      "F": 4.3501,
+      "p": 0.0199,
+      "pes": 0.1863,
+      "GG_eps": 0.826,
+      "mauchly_p": 0.1189,
+      "GG_applied": false,
+      "ges": 0.0049
+    },
+    {
+      "effect": "chair_rotation_direction x mental_rotation_direction x figure_orientation",
+      "DFn": 1.5505,
+      "DFd": 29.4587,
+      "F": 1.7733,
+      "p": 0.1922,
+      "pes": 0.0854,
+      "GG_eps": 0.7752,
+      "mauchly_p": 0.0459,
+      "GG_applied": true,
+      "ges": 0.0009
+    }
+  ],
+  "anova_A3_phase": [
+    {
+      "effect": "chair_rotation_direction",
+      "DFn": 1.0,
+      "DFd": 19.0,
+      "F": 42.8041,
+      "p": 0.0,
+      "pes": 0.6926,
+      "GG_eps": 1.0,
+      "mauchly_p": null,
+      "GG_applied": false,
+      "ges": 0.0381
+    },
+    {
+      "effect": "mental_rotation_direction",
+      "DFn": 1.0,
+      "DFd": 19.0,
+      "F": 0.4947,
+      "p": 0.4904,
+      "pes": 0.0254,
+      "GG_eps": 1.0,
+      "mauchly_p": null,
+      "GG_applied": false,
+      "ges": 0.0003
+    },
+    {
+      "effect": "phase",
+      "DFn": 1.0,
+      "DFd": 19.0,
+      "F": 36.0125,
+      "p": 0.0,
+      "pes": 0.6546,
+      "GG_eps": 1.0,
+      "mauchly_p": null,
+      "GG_applied": false,
+      "ges": 0.0385
+    },
+    {
+      "effect": "chair_rotation_direction x mental_rotation_direction",
+      "DFn": 1.0,
+      "DFd": 19.0,
+      "F": 7.5074,
+      "p": 0.013,
+      "pes": 0.2832,
+      "GG_eps": 1.0,
+      "mauchly_p": null,
+      "GG_applied": false,
+      "ges": 0.0018
+    },
+    {
+      "effect": "chair_rotation_direction x phase",
+      "DFn": 1.0,
+      "DFd": 19.0,
+      "F": 43.3726,
+      "p": 0.0,
+      "pes": 0.6954,
+      "GG_eps": 1.0,
+      "mauchly_p": null,
+      "GG_applied": false,
+      "ges": 0.0344
+    },
+    {
+      "effect": "mental_rotation_direction x phase",
+      "DFn": 1.0,
+      "DFd": 19.0,
+      "F": 2.2098,
+      "p": 0.1535,
+      "pes": 0.1042,
+      "GG_eps": 1.0,
+      "mauchly_p": null,
+      "GG_applied": false,
+      "ges": 0.0004
+    },
+    {
+      "effect": "chair_rotation_direction x mental_rotation_direction x phase",
+      "DFn": 1.0,
+      "DFd": 19.0,
+      "F": 5.4004,
+      "p": 0.0314,
+      "pes": 0.2213,
+      "GG_eps": 1.0,
+      "mauchly_p": null,
+      "GG_applied": false,
+      "ges": 0.0017
+    }
+  ],
+  "descriptives_text": {
+    "acc": {
+      "by_orientation": {
+        "135": {
+          "mean": 686.0,
+          "std": 109.0
+        },
+        "45": {
+          "mean": 576.0,
+          "std": 93.0
+        },
+        "90": {
+          "mean": 625.0,
+          "std": 90.0
+        }
+      },
+      "by_chair_x_mental": [
+        {
+          "chair_rotation_direction": "CCW",
+          "mental_rotation_direction": "CCW",
+          "mean": 624.0,
+          "std": 101.0
+        },
+        {
+          "chair_rotation_direction": "CCW",
+          "mental_rotation_direction": "CW",
+          "mean": 632.0,
+          "std": 113.0
+        },
+        {
+          "chair_rotation_direction": "CW",
+          "mental_rotation_direction": "CCW",
+          "mean": 641.0,
+          "std": 107.0
+        },
+        {
+          "chair_rotation_direction": "CW",
+          "mental_rotation_direction": "CW",
+          "mean": 619.0,
+          "std": 108.0
+        }
+      ],
+      "by_chair": {
+        "CCW": {
+          "mean": 628.0,
+          "std": 107.0
+        },
+        "CW": {
+          "mean": 630.0,
+          "std": 108.0
+        }
+      }
+    },
+    "dec": {
+      "by_orientation": {
+        "135": {
+          "mean": 641.0,
+          "std": 99.0
+        },
+        "45": {
+          "mean": 545.0,
+          "std": 97.0
+        },
+        "90": {
+          "mean": 594.0,
+          "std": 99.0
+        }
+      },
+      "by_chair_x_mental": [
+        {
+          "chair_rotation_direction": "CCW",
+          "mental_rotation_direction": "CCW",
+          "mean": 558.0,
+          "std": 100.0
+        },
+        {
+          "chair_rotation_direction": "CCW",
+          "mental_rotation_direction": "CW",
+          "mean": 559.0,
+          "std": 103.0
+        },
+        {
+          "chair_rotation_direction": "CW",
+          "mental_rotation_direction": "CCW",
+          "mean": 628.0,
+          "std": 89.0
+        },
+        {
+          "chair_rotation_direction": "CW",
+          "mental_rotation_direction": "CW",
+          "mean": 628.0,
+          "std": 107.0
+        }
+      ],
+      "by_chair": {
+        "CCW": {
+          "mean": 558.0,
+          "std": 101.0
+        },
+        "CW": {
+          "mean": 628.0,
+          "std": 98.0
+        }
+      }
+    }
+  },
+  "anova_A5_spatial_acc": [
+    {
+      "effect": "color_cue",
+      "DFn": 1.0,
+      "DFd": 19.0,
+      "F": 0.0318,
+      "p": 0.8603,
+      "pes": 0.0017,
+      "GG_eps": 1.0,
+      "mauchly_p": null,
+      "GG_applied": false,
+      "ges": 0.0
+    },
+    {
+      "effect": "colored_hand",
+      "DFn": 1.0,
+      "DFd": 19.0,
+      "F": 1.1931,
+      "p": 0.2884,
+      "pes": 0.0591,
+      "GG_eps": 1.0,
+      "mauchly_p": null,
+      "GG_applied": false,
+      "ges": 0.0019
+    },
+    {
+      "effect": "chair_rotation_direction",
+      "DFn": 1.0,
+      "DFd": 19.0,
+      "F": 0.6418,
+      "p": 0.433,
+      "pes": 0.0327,
+      "GG_eps": 1.0,
+      "mauchly_p": null,
+      "GG_applied": false,
+      "ges": 0.0003
+    },
+    {
+      "effect": "color_cue x colored_hand",
+      "DFn": 1.0,
+      "DFd": 19.0,
+      "F": 112.0132,
+      "p": 0.0,
+      "pes": 0.855,
+      "GG_eps": 1.0,
+      "mauchly_p": null,
+      "GG_applied": false,
+      "ges": 0.2278
+    },
+    {
+      "effect": "color_cue x chair_rotation_direction",
+      "DFn": 1.0,
+      "DFd": 19.0,
+      "F": 8.332,
+      "p": 0.0095,
+      "pes": 0.3048,
+      "GG_eps": 1.0,
+      "mauchly_p": null,
+      "GG_applied": false,
+      "ges": 0.006
+    },
+    {
+      "effect": "colored_hand x chair_rotation_direction",
+      "DFn": 1.0,
+      "DFd": 19.0,
+      "F": 0.0502,
+      "p": 0.8251,
+      "pes": 0.0026,
+      "GG_eps": 1.0,
+      "mauchly_p": null,
+      "GG_applied": false,
+      "ges": 0.0
+    },
+    {
+      "effect": "color_cue x colored_hand x chair_rotation_direction",
+      "DFn": 1.0,
+      "DFd": 19.0,
+      "F": 0.4381,
+      "p": 0.516,
+      "pes": 0.0225,
+      "GG_eps": 1.0,
+      "mauchly_p": null,
+      "GG_applied": false,
+      "ges": 0.0002
+    }
+  ],
+  "anova_A6_spatial_dec": [
+    {
+      "effect": "color_cue",
+      "DFn": 1.0,
+      "DFd": 19.0,
+      "F": 1.2203,
+      "p": 0.2831,
+      "pes": 0.0604,
+      "GG_eps": 1.0,
+      "mauchly_p": null,
+      "GG_applied": false,
+      "ges": 0.0013
+    },
+    {
+      "effect": "colored_hand",
+      "DFn": 1.0,
+      "DFd": 19.0,
+      "F": 2.4527,
+      "p": 0.1338,
+      "pes": 0.1143,
+      "GG_eps": 1.0,
+      "mauchly_p": null,
+      "GG_applied": false,
+      "ges": 0.0035
+    },
+    {
+      "effect": "chair_rotation_direction",
+      "DFn": 1.0,
+      "DFd": 19.0,
+      "F": 51.8522,
+      "p": 0.0,
+      "pes": 0.7318,
+      "GG_eps": 1.0,
+      "mauchly_p": null,
+      "GG_applied": false,
+      "ges": 0.1218
+    },
+    {
+      "effect": "color_cue x colored_hand",
+      "DFn": 1.0,
+      "DFd": 19.0,
+      "F": 136.5767,
+      "p": 0.0,
+      "pes": 0.8779,
+      "GG_eps": 1.0,
+      "mauchly_p": null,
+      "GG_applied": false,
+      "ges": 0.2167
+    },
+    {
+      "effect": "color_cue x chair_rotation_direction",
+      "DFn": 1.0,
+      "DFd": 19.0,
+      "F": 0.8037,
+      "p": 0.3812,
+      "pes": 0.0406,
+      "GG_eps": 1.0,
+      "mauchly_p": null,
+      "GG_applied": false,
+      "ges": 0.0003
+    },
+    {
+      "effect": "colored_hand x chair_rotation_direction",
+      "DFn": 1.0,
+      "DFd": 19.0,
+      "F": 0.0006,
+      "p": 0.9813,
+      "pes": 0.0,
+      "GG_eps": 1.0,
+      "mauchly_p": null,
+      "GG_applied": false,
+      "ges": 0.0
+    },
+    {
+      "effect": "color_cue x colored_hand x chair_rotation_direction",
+      "DFn": 1.0,
+      "DFd": 19.0,
+      "F": 12.0102,
+      "p": 0.0026,
+      "pes": 0.3873,
+      "GG_eps": 1.0,
+      "mauchly_p": null,
+      "GG_applied": false,
+      "ges": 0.0077
+    }
+  ],
+  "table7_means_se": [
+    {
+      "phase": "acc",
+      "color_cue": "L",
+      "colored_hand": "L",
+      "chair_rotation_direction": "CCW",
+      "M": 588.0,
+      "SE": 24.0
+    },
+    {
+      "phase": "acc",
+      "color_cue": "L",
+      "colored_hand": "L",
+      "chair_rotation_direction": "CW",
+      "M": 572.0,
+      "SE": 22.0
+    },
+    {
+      "phase": "acc",
+      "color_cue": "L",
+      "colored_hand": "R",
+      "chair_rotation_direction": "CCW",
+      "M": 685.0,
+      "SE": 23.0
+    },
+    {
+      "phase": "acc",
+      "color_cue": "L",
+      "colored_hand": "R",
+      "chair_rotation_direction": "CW",
+      "M": 676.0,
+      "SE": 21.0
+    },
+    {
+      "phase": "acc",
+      "color_cue": "R",
+      "colored_hand": "L",
+      "chair_rotation_direction": "CCW",
+      "M": 680.0,
+      "SE": 25.0
+    },
+    {
+      "phase": "acc",
+      "color_cue": "R",
+      "colored_hand": "L",
+      "chair_rotation_direction": "CW",
+      "M": 701.0,
+      "SE": 28.0
+    },
+    {
+      "phase": "acc",
+      "color_cue": "R",
+      "colored_hand": "R",
+      "chair_rotation_direction": "CCW",
+      "M": 564.0,
+      "SE": 19.0
+    },
+    {
+      "phase": "acc",
+      "color_cue": "R",
+      "colored_hand": "R",
+      "chair_rotation_direction": "CW",
+      "M": 580.0,
+      "SE": 21.0
+    },
+    {
+      "phase": "dec",
+      "color_cue": "L",
+      "colored_hand": "L",
+      "chair_rotation_direction": "CCW",
+      "M": 526.0,
+      "SE": 23.0
+    },
+    {
+      "phase": "dec",
+      "color_cue": "L",
+      "colored_hand": "L",
+      "chair_rotation_direction": "CW",
+      "M": 581.0,
+      "SE": 24.0
+    },
+    {
+      "phase": "dec",
+      "color_cue": "L",
+      "colored_hand": "R",
+      "chair_rotation_direction": "CCW",
+      "M": 595.0,
+      "SE": 21.0
+    },
+    {
+      "phase": "dec",
+      "color_cue": "L",
+      "colored_hand": "R",
+      "chair_rotation_direction": "CW",
+      "M": 683.0,
+      "SE": 19.0
+    },
+    {
+      "phase": "dec",
+      "color_cue": "R",
+      "colored_hand": "L",
+      "chair_rotation_direction": "CCW",
+      "M": 603.0,
+      "SE": 22.0
+    },
+    {
+      "phase": "dec",
+      "color_cue": "R",
+      "colored_hand": "L",
+      "chair_rotation_direction": "CW",
+      "M": 684.0,
+      "SE": 20.0
+    },
+    {
+      "phase": "dec",
+      "color_cue": "R",
+      "colored_hand": "R",
+      "chair_rotation_direction": "CCW",
+      "M": 512.0,
+      "SE": 21.0
+    },
+    {
+      "phase": "dec",
+      "color_cue": "R",
+      "colored_hand": "R",
+      "chair_rotation_direction": "CW",
+      "M": 560.0,
+      "SE": 17.0
+    }
+  ],
+  "additional_checks": {
+    "acc": {
+      "congruency_effect_ms_incong_minus_cong": 14.89,
+      "CI95": [
+        6.52,
+        23.27
+      ],
+      "t": 3.722,
+      "df": 19,
+      "dz": 0.832,
+      "note": "equals the chair x mental interaction (F = t^2) on 2x2 cell means averaged over orientation"
+    },
+    "dec": {
+      "congruency_effect_ms_incong_minus_cong": 0.34,
+      "CI95": [
+        -8.8,
+        9.48
+      ],
+      "t": 0.078,
+      "df": 19,
+      "dz": 0.018,
+      "note": "equals the chair x mental interaction (F = t^2) on 2x2 cell means averaged over orientation"
+    },
+    "acc_minus_dec_difference": {
+      "M": 14.55,
+      "CI95": [
+        1.45,
+        27.66
+      ],
+      "t": 2.324
+    },
+    "pes_CI95_replication_acc_interaction": [
+      0.086,
+      0.629
+    ],
+    "pes_CI95_original_acc_interaction": [
+      0.016,
+      0.559
+    ],
+    "pes_CI95_replication_three_way": [
+      0.0,
+      0.479
+    ],
+    "power_for_original_effect": {
+      "N=18": 0.741,
+      "N=20": 0.791,
+      "N=22": 0.834
+    },
+    "original_vs_replication": {
+      "dz_original": 0.654,
+      "dz_replication": 0.832,
+      "z_difference": 0.486,
+      "p_two_sided": 0.627
+    },
+    "small_telescopes_d33_original": 0.382
+  },
+  "survey": {
+    "n": 20,
+    "female": 16,
+    "male": 4,
+    "age_M": 21.7,
+    "age_SD": 1.53,
+    "age_range": [
+      19,
+      25
+    ],
+    "strategy_pct_M": 73.1,
+    "strategy_pct_SD": 24.22,
+    "strategy_below_50pct": [
+      {
+        "participant_id": "sub-QIFBV",
+        "percent_strategy_used": 5
+      },
+      {
+        "participant_id": "sub-BJBIL",
+        "percent_strategy_used": 45
+      },
+      {
+        "participant_id": "sub-CFLGI",
+        "percent_strategy_used": 40
+      }
+    ],
+    "OSIQ_object_M_SD": [
+      3.37,
+      0.39
+    ],
+    "OSIQ_spatial_M_SD": [
+      2.64,
+      0.54
+    ]
+  },
+  "sensitivity_strategy_compliance": {
+    "strategy>=50%": {
+      "n": 17,
+      "acc_interaction": {
+        "DFn": 1.0,
+        "DFd": 16.0,
+        "F": 12.0764,
+        "p": 0.0031,
+        "pes": 0.4301
+      },
+      "dec_interaction": {
+        "DFn": 1.0,
+        "DFd": 16.0,
+        "F": 0.0345,
+        "p": 0.8549,
+        "pes": 0.0022
+      }
+    },
+    "strategy>=30%": {
+      "n": 19,
+      "acc_interaction": {
+        "DFn": 1.0,
+        "DFd": 18.0,
+        "F": 13.5968,
+        "p": 0.0017,
+        "pes": 0.4303
+      },
+      "dec_interaction": {
+        "DFn": 1.0,
+        "DFd": 18.0,
+        "F": 0.0233,
+        "p": 0.8804,
+        "pes": 0.0013
+      }
+    }
+  }
+}

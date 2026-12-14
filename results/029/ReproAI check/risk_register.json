@@ -1,0 +1,139 @@
+{
+  "package": "R2 Schnyder Self-Rotation (029) - OSF y9xga 'real data'",
+  "audit_date": "2026-12-14",
+  "engine": "Claude Code (Opus 5.5) / live R 4.6.1 run of the authors' Rmd + independent Python 3.12 and R 4.6.1 reimplementations",
+  "rules": "REPRO_STANDARDS.md",
+  "audit_summary": "Live end-to-end run of the authors' processing.Rmd and analysis_real_data.Rmd (purled; pandoc unavailable) regenerates data_processed_chair.csv and data_processed_survey.csv byte-for-byte (all.equal TRUE, 11,200 x 11) and reproduces every statistic in Tables A1-A6 and Table 7, including the Kenward-Roger LMM in Table A4 (F(2, 18.0) = 68.58; congruency F(1, 8978.6) = 9.63; congruency x phase F(1, 8978.3) = 5.96). Independent Python (first-principles RM-ANOVA with Mauchly/Greenhouse-Geisser) and R (afex/lme4) reimplementations from the raw BIDS TSV files reproduce all 35 ANOVA effects, all descriptive statistics in the text, error rates (2.72% / 0.16%), 0-degree RT (551/158 ms), demographics, strategy and OSIQ scores. Semantic labels were re-derived from the stimulus images: L-prefixed images are CCW (figure turned to its left), R-prefixed CW, consistent with the code, Figure 1 and the self-rotation instruction - but the shipped codebook defines the mental rotation direction for the opposite (avatar-rotation) strategy. Only rounding-level discrepancies (3 values off by 0.01) were found. Register: 0 P0 / 0 P1 / 4 P2 / 6 P3.",
+  "counts": {"P0": 0, "P1": 0, "P2": 4, "P3": 6},
+  "overall_verdict": "Computationally reproducible (exact). Conclusions robust to the outlier rule, strategy-compliance exclusions, and by-participant random slopes. 4 P2 and 6 P3 documentation, preregistration-disclosure and reporting items.",
+  "verdict": "REPRODUCIBLE (0 P0 / 0 P1 / 4 P2 / 6 P3)",
+  "findings": [
+    {
+      "id": "ADV-001",
+      "severity": "P2",
+      "category": "semantic_label / stale_artifact",
+      "status": "open",
+      "title": "Codebook defines mental rotation direction for the opposite (avatar-rotation) strategy and omits the 2026 columns colored_hand and color_cue",
+      "location": "real data/data/processed/data_processed_chair_codebook.xlsx (row mental_rotation_direction); data_processed_survey_codebook.xlsx (row percent_strategy_used)",
+      "evidence": "Codebook: mental_rotation_direction = 'in which direction the figure had to be rotated mentally if the correct strategy (rotating the avatar and not one's own body) was used'; percent_strategy_used = '... (rotating the avatar's body mentally and not one's own body)'. The manuscript (Procedure: 'mentally rotate their own body to align with the figure's position'; 'estimate the percentage of trials in which they mentally rotated their own body'), the preregistration (77-73) and the analysis Rmd all state the opposite strategy. The two strategies imply opposite rotation directions, so the codebook text inverts the meaning of 'congruent'. Stimulus images confirm the analysis coding: L90_L shows the figure facing left with its left hand towards the viewer (CCW turn seen from above), R90_L facing right (CW); code maps L -> CCW, R -> CW. The codebook also lists 9 variables while the CSV (regenerated 2026-12-07) has 11 (colored_hand, color_cue missing).",
+      "impact": "No effect on the reported numbers (analysis coding verified correct against 3 sources), but a reader re-using the data with the codebook would invert the congruency factor.",
+      "recommendation": "Correct both codebook definitions to the self-rotation strategy, add colored_hand and color_cue (including the 135-degree mirror rule and the 90-degree convention) and regenerate the codebook from the final CSV."
+    },
+    {
+      "id": "ADV-002",
+      "severity": "P2",
+      "category": "preregistration_disclosure",
+      "status": "open",
+      "title": "Table 8 (Deviations from the Preregistration) omits several deviations; the preregistered-exploratory three-way ANOVA is presented without the exploratory label",
+      "location": "Manuscript Section 3.8 Table 8, Section 3.3 'Direct comparison of rotational phases', Abstract; OSF registration a3zqm (2024-02-12), items 77-25, 77-78, 77-80",
+      "evidence": "The registration promises 'The same design will be used' (77-25) and outlier exclusion 'the same way as in the original study' (77-78). Not listed in Table 8: (a) alternating CW/CCW chair direction instead of random order and fixed 2500 ms constant-speed/no-movement phases instead of 2000-3000 ms (both disclosed only as deviations from the original in Table 2); (b) the 2-SD outlier criterion computed on all non-0-degree trials (including error and no-response trials) instead of the original's all-trial basis; (c) exclusion of 0-degree, error and no-response trials (not in the registration; RegCheck.app flags this dimension); (d) the rule is implemented two-sided (abs(rt - mean) > 2 SD; 377 slow + 2 fast outliers) whereas registration and manuscript say 'exceeding the participant's mean'. The 2x2x2 ANOVA is registered as 'explorative' (77-80) but the Abstract reports the three-way interaction as a finding and Section 3.3 introduces it as 'As preregistered' without saying it was preregistered as exploratory. RegCheck.app (task 44df8901): 9 dimensions, 5 potential deviations, 3 consistent, 1 unclear.",
+      "impact": "Disclosure completeness; all deviations are minor and the authors' own analysis already shows the conclusions are robust (see ADV-004 sensitivity).",
+      "recommendation": "Add (a)-(d) to Table 8 with reason and influence, label the 2x2x2 ANOVA as 'preregistered exploratory' in the Abstract and Section 3.3, and report the data-collection period so readers can confirm the registration (2024-02-12) preceded data collection."
+    },
+    {
+      "id": "ADV-003",
+      "severity": "P2",
+      "category": "data_provenance",
+      "status": "open",
+      "title": "Software correctness flag is wrong only in the deceleration phase; recoding is undocumented and a deceleration-only chair-direction main effect calls for a timing/logging check",
+      "location": "raw/chair data/*_beh.tsv column 'response'; processing.Rmd comment 'The column correctness in the raw data is wrong'; Results p. 10 and Evaluation p. 15",
+      "evidence": "Raw 'response' marks 187/5,600 acceleration trials but 2,771/5,600 deceleration trials (49.5%, chance level) as incorrect. Recomputed correctness (pressed button == coloured hand) is ~97% in both phases and reproduces the reported 2.72% errors and 0.16% omissions, so stimulus and response are aligned in the log. The deceleration phase also shows a large chair-direction main effect (CW M = 628 ms vs CCW M = 558 ms, F(1, 19) = 51.05, partial eta^2 = .73) that is absent during acceleration (F = 0.20) and in the original study.",
+      "impact": "The recomputation is correct, but a phase-specific logging bug plus a phase- and direction-specific RT shift is exactly the pattern a timing/onset artefact would produce; it bears on the central 'no congruency effect during deceleration' claim.",
+      "recommendation": "Explain the software bug in the Methods/README, and confirm (e.g., from PlatformCommander/mpc logs) that stimulus onset and RT timing in the deceleration phase are correct for both chair directions; discuss the CW/CCW deceleration difference accordingly."
+    },
+    {
+      "id": "ADV-004",
+      "severity": "P3",
+      "category": "method_reporting",
+      "status": "open",
+      "title": "Undocumented 3000 ms response window; no-response (3000 ms) and error trials enter the 2-SD outlier mean/SD",
+      "location": "Procedure p. 4; processing.Rmd outlier step",
+      "evidence": "No-response trials are logged with RT = 3000 ms; 180 responses are slower than 1500 ms (max 2893 ms) although the figure is visible for 1500 ms and the acceleration phase ends 1500 ms after stimulus onset. The participant mean/SD for the 2-SD rule includes error and no-response trials. Sensitivity (verify_029.R): computing the rule on correct, responded trials only excludes 6.04% vs 5.77% of trials and gives acceleration interaction F(1, 19) = 17.88, p < .001, partial eta^2 = .48, deceleration F(1, 19) = 0.03, p = .874.",
+      "impact": "None on conclusions.",
+      "recommendation": "Report the response deadline and how responses after stimulus offset / after the end of the (de)acceleration phase are treated; compute the outlier rule on valid trials only or state the current rule exactly."
+    },
+    {
+      "id": "ADV-005",
+      "severity": "P3",
+      "category": "code_runs",
+      "status": "open",
+      "title": "analysis_real_data.Rmd stops at the first ggsave() because ../plots/ is not shipped; README predates the 2026 analyses",
+      "location": "real data/code/analysis_real_data.Rmd line ~288; real data/README.html (2024-07-29)",
+      "evidence": "As shipped: 'Error in ggsave(\"../plots/plot_acceleration_bw.jpg\" ...)' (directory does not exist). After creating plots/ the full script runs in 8.7 min and reproduces all results. README.html (2024) does not mention the LMM, the plots folder, pandoc/RStudio requirement, R/package versions, or the corrected correctness column; processing.Rmd's codebook chunk references an undefined object (data_processed_survey) if the codebook is missing.",
+      "impact": "Minor; prevents a one-click rerun.",
+      "recommendation": "Add dir.create('../plots', showWarnings = FALSE) (or ship the folder), update the README (run order, expected runtime, R 4.6.1 + package versions or renv.lock), and fix the survey codebook chunk."
+    },
+    {
+      "id": "ADV-006",
+      "severity": "P3",
+      "category": "rounding_reporting",
+      "status": "open",
+      "title": "Three values off by 0.01, incomplete df in appendix tables, 'one-tailed' label on omnibus F tests, power .79 reported as .80",
+      "location": "Table A3, Table A5, Participants, Table 6, Appendix Tables A1-A6",
+      "evidence": "Table A3 mental rotation direction F = 0.4947 (printed 0.50); Table A3 rotational phase partial eta^2 = .6546 (printed .66); Table A5 colour cue x chair partial eta^2 = .3048 (printed .31) - consistent across Python, afex and the authors' own rstatix output, i.e. rounding-level. Age SD = 1.53 printed as 2. Appendix tables give only the denominator df and do not say that Greenhouse-Geisser corrections were applied (A1 orientation 1.41/26.85; A1 mental x orientation 1.40/26.61; A2 three-way 1.55/29.46). Table 6 lists 'Tails: one' for F tests with standard (non-directional) p values. Exact power of N = 20 for partial eta^2 = .31 (within 1-df effect, alpha = .05) is .791.",
+      "impact": "Cosmetic.",
+      "recommendation": "Correct the three values and age SD, report both df and the sphericity correction, change 'Tails' to two-sided/omnibus (or report directional t tests), and state power = .79."
+    },
+    {
+      "id": "ADV-007",
+      "severity": "P2",
+      "category": "statistical_reporting",
+      "status": "open",
+      "title": "No 95% CIs for the central effects; 'effect size about the same as the original' is not formally tested",
+      "location": "Results 3.1-3.3, Table 6, Evaluation p. 15",
+      "evidence": "Computed here: congruency effect (incongruent - congruent) acceleration 14.89 ms, 95% CI [6.52, 23.27], t(19) = 3.72, dz = 0.83; deceleration 0.34 ms, 95% CI [-8.80, 9.48], dz = 0.02; acceleration-minus-deceleration difference 14.55 ms, 95% CI [1.45, 27.66]. Partial eta^2 replication .42, 95% CI [.09, .63] vs original .31, 95% CI [.02, .56]; three-way .22, 95% CI [.00, .48]. dz original 0.65 vs replication 0.83, z = 0.49, p = .627; small-telescopes d33 of the original = 0.38.",
+      "impact": "Readers cannot judge precision; the 'about the same' claim is supported but should be shown.",
+      "recommendation": "Report 95% CIs for the central effects (raw ms and partial eta^2) and a formal original-vs-replication comparison (e.g., the values above or a small-telescopes test)."
+    },
+    {
+      "id": "ADV-008",
+      "severity": "P3",
+      "category": "model_specification",
+      "status": "open",
+      "title": "LMM robustness model has no by-participant random slopes for congruency/phase (F tests on ~8,978 df)",
+      "location": "analysis_real_data.Rmd 'Explorative statistical analysis II'; Table A4",
+      "evidence": "Model log(rt) ~ orientation * congruency * phase + (1 + orientation | id). Refit with (1 + orientation + congruency * phase | id) (lmm_random_slopes_029.R, Satterthwaite; singular fit): congruency F(1, 39.8) = 7.61, p = .009; congruency x phase F(1, 35.1) = 4.50, p = .041; acceleration contrast t(65.9) = -3.63, p < .001; deceleration t(31.2) = -0.36, p = .722.",
+      "impact": "Conclusions hold, with larger p values; the current df overstate the evidence.",
+      "recommendation": "For peer review: add random slopes for the within-participant factors of interest (or justify their omission) and report the robustness model accordingly."
+    },
+    {
+      "id": "ADV-009",
+      "severity": "P3",
+      "category": "privacy_consent",
+      "status": "open",
+      "title": "Consent form promises anonymised storage but does not mention public sharing; public files keep the 5-letter participant codes with age, gender, education and testing order",
+      "location": "OSF ethical approval/Einverstaendniserklaerung_Sarah.pdf; real data/data/raw/survey data/data_survey.xlsx; participants.tsv",
+      "evidence": "Consent: 'Ich weiss, dass meine persoenlichen Daten nur in anonymisierter Form gespeichert werden' and withdrawal 'unter Angabe meines Versuchspersonencodes' within 24 h. Public files: participant codes (e.g., sub-QIFBV), age in years, gender, education, testing order; N = 20 with 4 men. Re-identification risk is low but not zero if codes are self-generated from personal information.",
+      "impact": "Low; ethics/consent coverage of public deposit should be confirmed.",
+      "recommendation": "Confirm that the approved consent covers public deposit on OSF and consider replacing participant codes with sequential IDs (and dropping testing order) in the public files."
+    },
+    {
+      "id": "ADV-010",
+      "severity": "P3",
+      "category": "materials_access",
+      "status": "open",
+      "title": "mpc client repository cited in Methods is not publicly accessible",
+      "location": "Materials p. 3: https://gitlab.com/rehalab/mpc/",
+      "evidence": "check_links.py: HTTP 403 redirect to https://gitlab.com/users/sign_in; MetaCheck repository check: 'invalid or inaccessible GitLab repository'.",
+      "impact": "Materials badge / reuse of the synchronisation software.",
+      "recommendation": "Make the repository public or archive the used version (e.g., Zenodo) and cite it."
+    }
+  ],
+  "verified_ok": [
+    "Raw -> processed: data_processed_chair.csv regenerated identically by the authors' processing.Rmd and by both independent reimplementations (11,200 rows x 11 columns; rt, correctness, outlier, exclusion, color_cue identical); data_processed_survey.csv identical.",
+    "Semantic labels: L/R image prefixes -> CCW/CW verified against the stimulus PNGs and Figure 1; 135-degree colour-cue mirror rule verified visually.",
+    "Error rates 2.72% (incorrect) and 0.16% (no response); 0-degree RT M = 550.9, SD = 158.4 ms.",
+    "Tables A1, A2, A3, A5, A6: all 35 effects (F, df incl. GG-corrected df, p, partial and generalized eta^2) reproduced; rounding-level differences listed in ADV-006.",
+    "Table A4 (Kenward-Roger, authors' script) reproduced exactly; Satterthwaite refit and emmeans contrasts (z = -3.92 / -0.47) reproduced independently.",
+    "Table 7 (16 means and SEs) and all M/SD values quoted in the Results text reproduced.",
+    "Participants: N = 20 (16 f, 4 m), age 21.7 (SD 1.53, 19-25); strategy 73.10% (SD 24.22); OSIQ object 3.37 (0.39), spatial 2.64 (0.54).",
+    "Original effect size: partial eta^2 = 7.7 / (7.7 + 17) = .31 consistent with F(1, 17) = 7.7.",
+    "Sensitivity: excluding the 3 participants who used the instructed strategy in < 50% of trials leaves the acceleration interaction at F(1, 16) = 12.08, p = .003 and the deceleration interaction at F(1, 16) = 0.03, p = .855."
+  ],
+  "failure_mode_coverage": {
+    "raw_to_clean_label_swap": "Checked: mapping re-derived from the raw image codes and verified against the stimulus PNGs, Figure 1 and the analysis code; the codebook is the inconsistent source (ADV-001).",
+    "semantically_wrong_model_spec": "Checked: spatial-compatibility 'response hand' equals the coloured hand on the analysed (correct) trials; GG corrections applied by rstatix only when Mauchly is significant; LMM random-effects structure flagged (ADV-008).",
+    "stale_artifacts": "Checked: analysis_real_data.html and processing.html share the Rmd timestamp (2026-12-07); codebook lacks the 2026 columns and README dates from 2024 (ADV-001, ADV-005).",
+    "method_note_on_non_reproduced_values": "Only three rounding-level differences; each given with exact value and cause (ADV-006)."
+  }
+}

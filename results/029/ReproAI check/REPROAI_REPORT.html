@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReproAI Verification Report: Submission 029 (Schnyder, Wyssen &amp; Ertl)</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f8fafc; --border: #e2e8f0; --ink: #0f172a; --muted: #475569;
+    --ok-bg: #ecfdf5; --ok-ink: #065f46; --ok-border: #a7f3d0;
+    --warn-bg: #fffbeb; --warn-ink: #92400e; --warn-border: #fde68a;
+    --p3-bg: #f1f5f9; --p3-ink: #334155; --p3-border: #cbd5e1; --accent: #009dd0;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.55; color: var(--ink);
+         background: var(--bg); max-width: 1120px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+  h1, h2, h3 { line-height: 1.25; margin-top: 1.8rem; }
+  h1 { font-size: 1.55rem; border-bottom: 2px solid var(--border); padding-bottom: 0.6rem; }
+  h2 { font-size: 1.2rem; color: #1e293b; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+  .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.2rem; display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; }
+  .banner { background: var(--ok-bg); border: 1px solid var(--ok-border); border-left: 5px solid #10b981; padding: 1rem 1.2rem; border-radius: 6px; margin: 1rem 0 1.5rem; }
+  .banner strong { color: var(--ok-ink); font-size: 1.05rem; }
+  .ai-note { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 5px solid #3b82f6; padding: 0.8rem 1.1rem; border-radius: 6px; margin: 1rem 0; font-size: 0.92rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.8rem; margin: 1rem 0 1.5rem; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem 0.9rem; }
+  .card .k { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .card .v { font-size: 1.22rem; font-weight: 700; margin-top: 0.2rem; }
+  table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.4rem; font-size: 0.86rem; }
+  th, td { border: 1px solid var(--border); padding: 0.45rem 0.58rem; text-align: left; vertical-align: top; }
+  th { background: var(--surface); font-weight: 600; }
+  tr:nth-child(even) td { background: #fcfdff; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .badge { display: inline-block; padding: 0.12rem 0.48rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .b-ok { background: var(--ok-bg); color: var(--ok-ink); border: 1px solid var(--ok-border); }
+  .b-p2 { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-border); }
+  .b-p3 { background: var(--p3-bg); color: var(--p3-ink); border: 1px solid var(--p3-border); }
+  code { background: #f1f5f9; padding: 0.12rem 0.32rem; border-radius: 3px; font-size: 0.85em; }
+  ul { padding-left: 1.3rem; }
+</style>
+</head>
+<body>
+
+<h1>ReproAI Computational Reproducibility Report: Submission 029</h1>
+<div class="meta">
+  <span><strong>Manuscript:</strong> <em>Mental Self-Rotation During Passive Whole-Body Rotation: A Replication of van Elk &amp; Blanke (2014)</em></span>
+  <span><strong>Authors:</strong> Sarah Schnyder, Gerda Wyssen &amp; Matthias Ertl (University of Bern / University of Lucerne)</span>
+  <span><strong>Preprint:</strong> <a href="https://doi.org/10.31234/osf.io/eb87d_v2">10.31234/osf.io/eb87d_v2</a></span>
+  <span><strong>Data &amp; code:</strong> <a href="https://osf.io/y9xga/">osf.io/y9xga</a> (CC BY 4.0)</span>
+  <span><strong>Preregistration:</strong> <a href="https://osf.io/a3zqm">osf.io/a3zqm</a> (registered 2024-02-12)</span>
+  <span><strong>Audit date:</strong> 2026-12-14</span>
+  <span><strong>Engines:</strong> live R 4.6.1 run of the authors' Rmd files; independent Python 3.12 and R 4.6.1 reimplementations</span>
+</div>
+
+<div class="ai-note"><strong>AI-generated assessment.</strong> This report was produced by an AI coding agent following the standardized R2 initial-check procedure. It is not the editorial verdict: it is an additional basis for judging easy-to-check criteria. The editorial team reads the entire article independently before any decision.</div>
+
+<div class="banner">
+  <strong>Verdict: Reproducible, exact (0 P0 / 0 P1 / 4 P2 / 6 P3)</strong><br>
+  The authors' <code>processing.Rmd</code> regenerates <code>data_processed_chair.csv</code> and <code>data_processed_survey.csv</code> from the raw BIDS-style files <strong>identically</strong> (11,200 &times; 11). After creating the missing <code>plots/</code> folder, <code>analysis_real_data.Rmd</code> runs end-to-end (8.7 min) and reproduces every statistic in Tables A1&ndash;A6 and Table 7, including the Kenward-Roger LMM. Two independent reimplementations (Python, R/afex) reproduce all 35 ANOVA effects, all descriptive statistics, error rates and demographics; only three values differ from the manuscript by 0.01 (rounding). The semantic labels were re-derived from the stimulus images and are correct in the analysis, but the shipped <strong>codebook describes the mental rotation direction for the opposite (avatar-rotation) strategy</strong>. Conclusions are robust to the outlier rule, to excluding low strategy-compliance participants, and to by-participant random slopes.
+</div>
+
+<div class="grid">
+  <div class="card"><div class="k">Trials (raw)</div><div class="v">11,200 (20 &times; 560)</div></div>
+  <div class="card"><div class="k">Raw &rarr; clean</div><div class="v">Identical</div></div>
+  <div class="card"><div class="k">ANOVA effects reproduced</div><div class="v">35 / 35</div></div>
+  <div class="card"><div class="k">LMM (Table A4)</div><div class="v">Exact (KR)</div></div>
+  <div class="card"><div class="k">Severity counts</div><div class="v">0 P0, 0 P1, 4 P2, 6 P3</div></div>
+</div>
+
+<h2>1. Package, license and data-use terms (Step 2b)</h2>
+<table>
+  <tr><th>Item</th><th>Finding</th></tr>
+  <tr><td>License</td><td>OSF project y9xga: <strong>CC BY 4.0</strong>. Stimuli: "Mental Rotation Avatar &copy; 2023 by Michael Rihs, Matthias Ertl is licensed under CC BY 4.0". No clause restricts automated/AI processing or redistribution.</td></tr>
+  <tr><td>Contents</td><td>Raw chair data (BIDS 1.8.0, 20 <code>*_beh.tsv</code>, 560 trials each), raw survey <code>.xlsx</code>, processed CSVs + codebooks, <code>processing.Rmd/.html</code>, <code>analysis_real_data.Rmd/.html</code>, README (2024), stimuli (PNG + Blender file), ethics application, information sheet and consent form, simulated-data analysis for the preregistration.</td></tr>
+  <tr><td>Privacy</td><td>Pseudonymous 5-letter participant codes with age, gender, education and testing order (N = 20; 4 men). The consent form promises anonymised storage and does not explicitly mention public deposit (ADV-009). No direct identifiers found.</td></tr>
+</table>
+
+<h2>2. Verification summary</h2>
+<table>
+  <thead><tr><th>Check</th><th>Outcome</th><th>Evidence</th></tr></thead>
+  <tbody>
+    <tr><td>Live run: <code>processing.Rmd</code></td><td><span class="badge b-ok">EXACT</span></td><td>Purled and sourced (pandoc unavailable). <code>all.equal()</code> TRUE for both processed CSVs vs the shipped files.</td></tr>
+    <tr><td>Live run: <code>analysis_real_data.Rmd</code></td><td><span class="badge b-p3">RUNS AFTER FIX</span></td><td>Stops at the first <code>ggsave("../plots/...")</code> because <code>plots/</code> is not shipped (ADV-005). With the folder created: completes in 8.7 min; all tables reproduced.</td></tr>
+    <tr><td>Independent raw &rarr; clean (Python + R)</td><td><span class="badge b-ok">IDENTICAL</span></td><td>All 11 columns identical (rt, correctness, outlier, exclusion, color_cue, labels).</td></tr>
+    <tr><td>Semantic labels (failure mode 1)</td><td><span class="badge b-p2">CODEBOOK INVERTED</span></td><td>Stimulus PNGs: <code>L90</code> = figure facing left, left hand towards viewer (CCW seen from above); <code>R90</code> = facing right (CW). Code maps L &rarr; CCW, R &rarr; CW, consistent with Figure 1 and the self-rotation instruction. Codebook defines the direction for avatar rotation (opposite) and omits <code>colored_hand</code>/<code>color_cue</code> (ADV-001).</td></tr>
+    <tr><td>Correctness recoding</td><td><span class="badge b-p2">DOCUMENT</span></td><td>Software flag: 187/5,600 acceleration vs <strong>2,771/5,600 deceleration</strong> trials "incorrect" (chance). Recomputed: ~97% correct in both phases; 2.72% errors / 0.16% omissions reproduced (ADV-003).</td></tr>
+    <tr><td>Tables A1, A2, A3 (RM-ANOVA)</td><td><span class="badge b-ok">REPRODUCED</span></td><td>21 effects incl. GG-corrected df (1.41/26.85; 1.40/26.61; 1.55/29.46). Rounding: A3 mental F 0.4947 (printed 0.50), A3 phase &eta;<sup>2</sup><sub>p</sub> .6546 (printed .66).</td></tr>
+    <tr><td>Table A4 (LMM, Kenward-Roger)</td><td><span class="badge b-ok">EXACT</span></td><td>Orientation F(2, 18.0) = 68.58; congruency F(1, 8978.6) = 9.63, p = .002; phase F(1, 8978.7) = 252.36; congruency &times; phase F(1, 8978.3) = 5.96, p = .015. Post-hoc z = &minus;3.92 / &minus;0.47.</td></tr>
+    <tr><td>Tables A5, A6, 7 (spatial compatibility)</td><td><span class="badge b-ok">REPRODUCED</span></td><td>14 effects + 16 means/SEs. Rounding: A5 cue &times; chair &eta;<sup>2</sup><sub>p</sub> .3048 (printed .31).</td></tr>
+    <tr><td>Text descriptives, sample, questionnaire</td><td><span class="badge b-ok">REPRODUCED</span></td><td>All M/SD in Results; 0&deg; RT 550.9/158.4 ms; N = 20, 16 f / 4 m, age 21.7 (SD 1.53, printed 2), strategy 73.10% (24.22), OSIQ 3.37 (0.39) / 2.64 (0.54).</td></tr>
+  </tbody>
+</table>
+
+<h2>3. Robustness checks (not in the manuscript)</h2>
+<table>
+  <thead><tr><th>Check</th><th>Acceleration congruency</th><th>Deceleration congruency</th><th>Phase difference</th></tr></thead>
+  <tbody>
+    <tr><td>Congruency effect, incongruent &minus; congruent (ms, 95% CI)</td><td class="num">14.89 [6.52, 23.27], d<sub>z</sub> = 0.83</td><td class="num">0.34 [&minus;8.80, 9.48], d<sub>z</sub> = 0.02</td><td class="num">14.55 [1.45, 27.66]</td></tr>
+    <tr><td>&eta;<sup>2</sup><sub>p</sub> with 95% CI</td><td class="num">.42 [.09, .63] (original .31 [.02, .56])</td><td class="num">.00</td><td class="num">three-way .22 [.00, .48]</td></tr>
+    <tr><td>2-SD rule on correct, responded trials only</td><td class="num">F(1, 19) = 17.88, p &lt; .001</td><td class="num">F(1, 19) = 0.03, p = .874</td><td>6.04% vs 5.77% excluded</td></tr>
+    <tr><td>Without 3 participants using the instructed strategy &lt; 50%</td><td class="num">F(1, 16) = 12.08, p = .003</td><td class="num">F(1, 16) = 0.03, p = .855</td><td>n = 17</td></tr>
+    <tr><td>LMM with random slopes (1 + orient + cong &times; phase | id)</td><td class="num">t(65.9) = &minus;3.63, p &lt; .001</td><td class="num">t(31.2) = &minus;0.36, p = .722</td><td>cong &times; phase F(1, 35.1) = 4.50, p = .041</td></tr>
+  </tbody>
+</table>
+<p>Original vs replication: d<sub>z</sub> 0.65 vs 0.83, z = 0.49, p = .627 (no evidence the effects differ). Small-telescopes d<sub>33</sub> of the original = 0.38. Exact power of N = 20 for &eta;<sup>2</sup><sub>p</sub> = .31: .79.</p>
+
+<h2>4. Risk register</h2>
+<table>
+  <thead><tr><th>ID</th><th>Severity</th><th>Finding</th><th>Recommendation</th></tr></thead>
+  <tbody>
+    <tr><td>ADV-001</td><td><span class="badge b-p2">P2</span></td><td>Codebook defines <code>mental_rotation_direction</code> and <code>percent_strategy_used</code> for avatar rotation (the opposite of the instruction, which would invert "congruent"); <code>colored_hand</code> and <code>color_cue</code> undocumented.</td><td>Correct the definitions; regenerate the codebook from the final CSV.</td></tr>
+    <tr><td>ADV-002</td><td><span class="badge b-p2">P2</span></td><td>Table 8 omits: alternating chair direction and fixed 2500 ms phases (registration: "same design"), the outlier basis (all non-0&deg; trials incl. errors/omissions; two-sided), and the exclusion of 0&deg;/error/no-response trials. The three-way ANOVA was preregistered as exploratory but is presented as a finding without that label. Data-collection period not reported.</td><td>Complete Table 8; label the 2&times;2&times;2 ANOVA "preregistered exploratory"; report data-collection dates.</td></tr>
+    <tr><td>ADV-003</td><td><span class="badge b-p2">P2</span></td><td>Raw correctness flag is wrong only in the deceleration phase (49.5% "incorrect"); recoding is undocumented. Deceleration also shows a 70 ms CW &gt; CCW main effect (&eta;<sup>2</sup><sub>p</sub> = .73) absent during acceleration and in the original.</td><td>Document the bug; confirm deceleration-phase onset/RT timing for both directions from the platform logs.</td></tr>
+    <tr><td>ADV-007</td><td><span class="badge b-p2">P2</span></td><td>No 95% CIs for central effects; "effect size about the same" not formally tested.</td><td>Report CIs and an original-vs-replication comparison (values in Section 3).</td></tr>
+    <tr><td>ADV-004</td><td><span class="badge b-p3">P3</span></td><td>3000 ms response window undocumented (180 responses &gt; 1500 ms; omissions logged as 3000 ms enter the outlier mean/SD).</td><td>Report the deadline; compute the rule on valid trials.</td></tr>
+    <tr><td>ADV-005</td><td><span class="badge b-p3">P3</span></td><td>Analysis fails as shipped (missing <code>plots/</code>); README from 2024 does not cover the LMM, run order, versions.</td><td><code>dir.create("../plots", showWarnings = FALSE)</code>; update README / add renv.lock.</td></tr>
+    <tr><td>ADV-006</td><td><span class="badge b-p3">P3</span></td><td>Three values off by 0.01; age SD 1.53 printed as 2; appendix tables show only one df and no GG note; "Tails: one" for F tests; power .79 printed as .80.</td><td>Correct values and labels.</td></tr>
+    <tr><td>ADV-008</td><td><span class="badge b-p3">P3</span></td><td>LMM lacks by-participant random slopes for congruency/phase (~8,978 df).</td><td>For peer review: add slopes or justify (results hold, Section 3).</td></tr>
+    <tr><td>ADV-009</td><td><span class="badge b-p3">P3</span></td><td>Consent mentions anonymised storage, not public deposit; public files keep participant codes + age/gender/education/order.</td><td>Confirm consent coverage; use sequential IDs.</td></tr>
+    <tr><td>ADV-010</td><td><span class="badge b-p3">P3</span></td><td><code>https://gitlab.com/rehalab/mpc/</code> redirects to GitLab sign-in.</td><td>Make public or archive the used version.</td></tr>
+  </tbody>
+</table>
+
+<h2>5. Failure-mode coverage (REPRO_STANDARDS.md &sect;2&ndash;&sect;3)</h2>
+<ul>
+  <li><strong>Raw &rarr; clean label swap:</strong> mapping re-derived from raw image codes and verified against the stimulus PNGs, Figure 1 and the analysis code; the codebook is the inconsistent source (ADV-001).</li>
+  <li><strong>Runs but semantically wrong model:</strong> spatial-compatibility "response hand" equals the coloured hand on analysed (correct) trials, so the cue &times; hand interaction is a valid S-R compatibility test; rstatix applies GG only when Mauchly is significant (matches the printed df); LMM random-effects structure flagged (ADV-008).</li>
+  <li><strong>Stale artifacts:</strong> rendered HTML files share the Rmd timestamp (2026-12-07); codebook lacks the 2026 columns and the README dates from 2024 (ADV-001, ADV-005).</li>
+  <li><strong>Method note on every non-reproduced value:</strong> only three rounding-level differences, each with exact value (ADV-006).</li>
+</ul>
+
+<h2>6. Reusable scripts in this folder</h2>
+<ul>
+  <li><code>verify_029.py</code>: Python 3 reimplementation (raw &rarr; clean, first-principles RM-ANOVA with Mauchly/GG, CIs, power, effect comparison, strategy sensitivity). <code>python verify_029.py --data "&lt;OSF 'real data' folder&gt;"</code></li>
+  <li><code>verify_029.R</code>: R reimplementation (afex ANOVAs, LMM with Satterthwaite or <code>--kr</code>, emmeans contrasts, outlier-rule sensitivity). <code>Rscript verify_029.R --data "&lt;OSF 'real data' folder&gt;"</code></li>
+  <li><code>lmm_random_slopes_029.R</code>: LMM robustness with by-participant random slopes. <code>Rscript lmm_random_slopes_029.R --data "&lt;OSF 'real data' folder&gt;"</code></li>
+  <li>Outputs: <code>verification_results.json</code>, <code>verification_results_r.json</code>, <code>lmm_random_slopes_029.json</code>, <code>risk_register.json</code>.</li>
+</ul>
+<p style="color:var(--muted);font-size:0.85rem">The authors' data are not redistributed here; download them from <a href="https://osf.io/y9xga/">osf.io/y9xga</a> (CC BY 4.0).</p>
+</body>
+</html>

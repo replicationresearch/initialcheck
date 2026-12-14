@@ -1,0 +1,1243 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annotated manuscript - Mental Self-Rotation During Passive Whole-Body Rotation: A Replication of van Elk &amp; Blanke (2014)</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<style>
+:root {
+  --bg:#ffffff; --panel:#f6f6f8; --panel2:#eaeaf0; --line:#dcdce4;
+  --text:#1a1a22; --muted:#6b6b7b; --accent:#009dd0; --link:#1a56db;
+  --green:#2e7d32; --yellow:#c9a227; --red:#c0392b; --orange:#e67e22;
+  --blue:#2980b9; --grey:#7f8c8d;
+}
+[data-theme="dark"] {
+  --bg:#1e1e2e; --panel:#27273a; --panel2:#31314a; --line:#3b3b58;
+  --text:#e6e6ee; --muted:#9a9ab5; --accent:#009dd0; --link:#7aa2f7;
+  --green:#2e7d32; --yellow:#c9a227; --red:#c0392b; --orange:#e67e22;
+  --blue:#2980b9; --grey:#7f8c8d;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Segoe UI',system-ui,sans-serif; margin:0; padding:0;
+       background:var(--bg); color:var(--text); line-height:1.5; }
+header { background:var(--panel); padding:18px 32px; border-bottom:1px solid var(--line);
+         display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.header-left { display:flex; align-items:center; gap:16px; }
+.header-left .logo { height:48px; width:auto; }
+header h1 { margin:0 0 4px; font-size:1.2rem; }
+header .sub { color:var(--muted); margin:0; font-size:.85rem; }
+.theme-toggle { background:var(--panel2); color:var(--text); border:1px solid var(--line);
+                width:38px; height:38px; padding:0; border-radius:8px; cursor:pointer; }
+.banner { background:var(--panel); border-left:4px solid var(--accent); margin:16px 32px;
+          padding:12px 16px; border-radius:6px; font-size:.9rem; }
+.layout { display:flex; gap:24px; align-items:flex-start; max-width:1500px;
+          margin:0 auto; padding:0 32px; }
+.content { flex:1 1 auto; min-width:0; max-width:820px; }
+.sidebar { flex:0 0 360px; position:sticky; top:16px; max-height:calc(100vh - 32px);
+           overflow-y:auto; padding-right:4px; }
+@media (max-width: 1100px) {
+  .layout { flex-direction:column; }
+  .sidebar { position:static; max-height:none; width:100%; overflow:visible; }
+}
+
+/* --- manuscript --- */
+.manuscript { font-family:Georgia,'Times New Roman',serif; font-size:1.05rem; }
+.manuscript p { margin:.85rem 0; text-align:justify; }
+.manuscript h3.sec { font-family:'Segoe UI',system-ui,sans-serif; font-size:1.05rem;
+       margin:1.6rem 0 .6rem; padding:.4rem .6rem; background:var(--panel);
+       border-left:4px solid var(--accent); border-radius:4px; }
+.manuscript .cite { color:var(--muted); font-size:.9em; }
+.manuscript .figure { margin:1.2rem 0; padding:.8rem; background:var(--panel);
+       border:1px solid var(--line); border-radius:6px; }
+.manuscript .figure .cap { font-family:'Segoe UI',system-ui,sans-serif;
+       font-size:.8rem; color:var(--muted); margin-bottom:.5rem; }
+.manuscript .figure table { width:100%; border-collapse:collapse; font-size:.85rem;
+       font-family:'Segoe UI',system-ui,sans-serif; }
+.manuscript .figure table td, .manuscript .figure table th { border:1px solid var(--line);
+       padding:3px 6px; vertical-align:top; }
+.manuscript .figdesc { font-size:.85rem; color:var(--muted); font-family:'Segoe UI',system-ui,sans-serif; }
+.manuscript .figimg { color:var(--muted); font-style:italic; padding:1rem 0; }
+.manuscript .note { font-size:.85rem; color:var(--muted); border-top:1px solid var(--line);
+       padding:.5rem 0; font-family:'Segoe UI',system-ui,sans-serif; }
+details.refs { margin-top:2rem; }
+details.refs summary { cursor:pointer; font-weight:600; color:var(--accent); }
+details.refs p { font-size:.9rem; }
+
+/* --- highlights --- */
+mark { padding:0 .1em; border-radius:2px; }
+mark.h-red { background:#ffcdd2; }
+mark.h-orange { background:#ffe0b2; }
+mark.h-yellow { background:#fff3cd; }
+mark.h-green { background:#c8e6c9; }
+mark.h-blue { background:#bbdefb; }
+mark.h-grey { background:#e0e0e0; }
+
+/* --- sidebar cards --- */
+.panel-src { font-size:.85rem; text-transform:uppercase; letter-spacing:.5px;
+       color:var(--muted); border-bottom:1px solid var(--line); padding-bottom:.3rem;
+       margin:1.2rem 0 .5rem; }
+.panel-src .cnt { background:var(--panel2); color:var(--muted); border-radius:10px;
+       padding:1px 8px; font-size:.75em; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:8px;
+       padding:10px 12px; margin:.6rem 0; border-left:4px solid var(--grey); }
+.card.red { border-left-color:var(--red); }
+.card.orange { border-left-color:var(--orange); }
+.card.yellow { border-left-color:var(--yellow); }
+.card.green { border-left-color:var(--green); }
+.card.blue { border-left-color:var(--blue); }
+.card.grey { border-left-color:var(--grey); }
+.card-head { display:flex; align-items:center; gap:8px; margin-bottom:4px; }
+.badge { font-size:.72rem; padding:2px 8px; border-radius:10px; color:#fff; font-weight:700; }
+.badge.red { background:var(--red); } .badge.orange { background:var(--orange); }
+.badge.yellow { background:var(--yellow); } .badge.green { background:var(--green); }
+.badge.blue { background:var(--blue); } .badge.grey { background:var(--grey); }
+.card-id { font-size:.75rem; color:var(--muted); }
+.card .jump { margin-left:auto; font-size:.8rem; color:var(--link); text-decoration:none; }
+.card .jump:hover { text-decoration:underline; }
+.card .jump.off { color:var(--muted); font-size:.72rem; font-style:italic; }
+.card h4 { margin:.1rem 0 .3rem; font-size:.95rem; }
+.card-body { font-size:.85rem; color:var(--text); }
+.card-body strong { color:var(--text); }
+.summary-bar { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:1rem; }
+.summary-bar .s { background:var(--panel); border:1px solid var(--line); border-radius:8px;
+       padding:6px 12px; font-size:.8rem; }
+.summary-bar .s b { display:block; font-size:1.1rem; color:var(--accent); }
+</style></head><body>
+<header>
+  <div class="header-left">
+    <img src="logo.png" alt="R2" class="logo" onerror="this.style.display='none'">
+    <div>
+      <h1>Annotated manuscript</h1>
+      <p class="sub">Mental Self-Rotation During Passive Whole-Body Rotation: A Replication of van Elk &amp; Blanke (2014) (Submission 029, 2026-12-14)</p>
+    </div>
+  </div>
+  <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode">◐</button>
+</header>
+<div class="r2-ai-disclaimer" role="note" data-r2-ai-disclaimer="1" style="box-sizing:border-box;margin:12px auto;max-width:1100px;padding:10px 16px;background:#fff7e6;border:1px solid #f0c36d;border-left:6px solid #d98e04;border-radius:4px;color:#3d2c00;font:14px/1.45 -apple-system,Segoe UI,Calibri,Carlito,Arial,sans-serif;"><strong style="display:block;margin-bottom:2px;">&#9888; AI-generated assessment: not a final verdict</strong>This is AI-generated output based on R2's standardized initial-check procedure. It is not the final verdict on a submission; it provides an additional basis for judgments on easy-to-check criteria (e.g., whether an ethics statement exists). The editorial team does not adopt any of it without having read the entire article independently of this assessment.</div>
+<div class="banner">Everything is read-only. Highlights are placed automatically
+from the findings; click a highlight or a card to jump between them.
+<b>11/39</b> findings have at least one highlight in the text.</div>
+<div class="layout">
+  <div class="content manuscript" id="manuscript">
+<p>(1) Background</p><p>The emerging field of vestibular cognition (T. <span class="cite">Brandt et al., 2014;</span><span class="cite">Macauda et al., 2019;</span><span class="cite">Mast et al., 2014)</span> links peripheral vestibular signals to higher-order cognitive processes, including spatial memory <span class="cite">(Wyssen et al., 2022;</span><span class="cite">Zwergal et al., 2016)</span>, decision-making <span class="cite">(Preuss et al., 2014)</span>, spatial perspective taking <span class="cite">(Deroualle et al., 2019;</span><span class="cite">Falconer &amp; Mast, 2012)</span>, and mental self-rotation <span class="cite">(Klaus et al., 2020;</span><span class="cite">Macauda et al., 2019;</span><span class="cite">Schöne et al., 2026;</span><span class="cite">Wyssen et al., 2026)</span>. Vestibular signals encode linear and angular accelerations in a head-centered, egocentric reference frame <span class="cite">(Angelaki &amp; Cullen, 2008;</span><span class="cite">Ertl &amp; Boegle, 2019;</span><span class="cite">Goldberg et al., 2012)</span>, thus contributing to the representation of an individual&#x27;s orientation and position relative to external space and gravity. In line with this view, a seminal study by <span class="cite">van Elk and Blanke (2014)</span> demonstrated a congruency effect between imagined self-rotation and passive body rotation during angular acceleration in a rotating chair. Notably, however, this effect was absent during deceleration. The authors described the task as measuring spatial perspective taking. However, mental self-rotation, i.e., the mental transformation of All participants were right-handed and had normal or corrected-to-normal vision. Written informed consent was obtained before testing and participants were fully debriefed after testing. The experiment was approved by the Ethics Commission of the Human Sciences Faculty of the University of <span class="cite">Bern (No. 2023-10-11)</span>.</p><h3 class="sec" id="sec-materials">Materials</h3><p>We employed the same task used in the original study, a common paradigm to measure mental self-rotation <span class="cite">(Arzy et al., 2006;</span><span class="cite">Blanke et al., 2010;</span><span class="cite">Mohr et al., 2006;</span><span class="cite">Tadi et al., 2009)</span>. The visual stimuli (licensed under CC BY 4.0) used in the mental self-rotation task depicted a human figure in various orientations in the yaw plane (see Figure <span class="cite">1</span>). The stimuli were created using the MakeHuman software (<span class="cite">http://www.makehumancom  munity.org</span>) and were textured and colored in Blender (<span class="cite">https://www.blender.org</span>), where a two-dimensional image of the figure was generated. The figure was rotated in 45°increments. At 0°, the figure was shown from the back. Else it was rotated either clockwise (CW) (+45°, +90°, +135°) or counterclockwise (CCW) (-45°, -90°, -135°). Each stimulus was presented in two versions: one with the left hand colored and one with the right hand colored, resulting in 14 different stimuli.</p><p>The experiment was conducted using a Virtual Reality (VR) chair (Yaw2, Yaw VR Ltd., Tatabanya, Hungary) and a head-mounted display (Pimax Vision 8K, Pimax Technology, Shanghai, China). The chair motion was controlled by PlatformCommander <span class="cite">(Ertl et al., 2022)</span> in combination with the client application mpc (<span class="cite">https://gitlab.com/rehalab/mpc/</span>) for synchronizing platform motion and visual presentation. The VR chair rotated around the yaw axis, while visual stimuli were presented via the head-mounted display. Participants&#x27; <mark class="h-ADV-003" data-find="ADV-003">response</mark>s were measured using a wireless game controller (Logitech G F710). The participants were seated in the chair with the head-mounted display on their heads and the game controller in their hands. As in the original study, communication was possible between the subject and the experimenter during the experiment. Note. All 7 stimuli in which the figure&#x27;s left hand is a different color from its body are presented. 0°was defined as the figure showing its back. The figure was then rotated around the yaw axis in a CCW direction and in a CW direction with respect to the 0°position. The rotation in a CCW direction resulted in the stimuli on the left panel (-45°, -90°, -135°). The rotation in a CW direction resulted in the stimuli on the right panel (45°, 90°, 135°).</p><h3 class="sec" id="sec-procedure">Procedure</h3><p>Participants performed the mental self-rotation task while being seated on the rotating chair. The task required participants to decide whether the left or right hand of a figure, presented at various angular disparities, was a different color from the rest of its body. Decisions were reported by pressing either the left or the right button of the game controller. There are two potential strategies for solving the task, rotating one&#x27;s own body mentally to align with the figure&#x27;<mark class="h-ADV-001" data-find="ADV-001">s position</mark>, or rotating the figure&#x27;s body mentally to align with one&#x27;s own position. As the primary focus of our study is mental self-rotation rather than object rotation, participants were explicitly instructed to solve the task by adopting the perspective of the figure&#x27;s, i.e., to mentally rotate their own body to align with the figure&#x27;s position. This, combined with the tendency of participants to rotate themselves around the shortest path to match the figure&#x27;s position <span class="cite">(Parsons, 1987)</span>, allowed us to define the implied mental body rotation for each stimulus. Participants were also instructed to respond as fast as possible. At the beginning of the experiment, participants completed 14 practice trials, each featuring one stimulus, with the chair standing still. The experiment started after the participant confirmed that he or she understood the task.</p><p>The sequence of events for one trial is presented in Figure <span class="cite">2</span>. Each trial began with the chair standing still and a fixation cross displayed on the head-mounted display screen for 2500 ms. Following this, the chair accelerated for 2000 ms to a speed of 45°/s. The mental self-rotation task started 500 ms into the acceleration phase, with the figure remaining visible for 1500 ms or until the participant pressed a <mark class="h-ADV-003" data-find="ADV-003">response</mark> button. After acceleration, the chair rotated at a constant speed for 2500 ms, during which a fixation cross was shown. The chair then decelerated over 2000 ms to a speed of 0°/s. Again the mental self-rotation task started 500 ms into the deceleration phase, with a visible figure for 1500 ms or until the participant pressed a response button. Thus, in each acceleration and each deceleration phase of the chair, one stimulus was presented. The velocity and acceleration profile of the chair rotation for one trial is shown in Figure <span class="cite">3</span>.</p><h3 class="sec" id="sec-figure-2-illustration-of-the-experimental-design">Figure 2 Illustration of the Experimental Design</h3><p>Note. Each trial started with a 2500 ms presentation of a fixation cross, followed by the onset or offset of the chair rotation. One visual stimulus was presented in each acceleration and deceleration phase and participants responded to the pictures by making a left/right button press.</p><p>The experiment consisted of 10 blocks, each containing 14 CW and 14 CCW chair rotations. Participants were allowed to take short breaks between blocks if desired. Within each block, each stimulus was presented once during the acceleration phase and once during the deceleration phase for both CW and CCW chair rotations. The order of stimuli was randomized. The direction of chair rotations alternated between CW and CCW. Each of the 10 blocks began with a CW rotation. White noise was played through a speaker during the chair&#x27;s rotation to prevent participants from inferring the rotation direction through auditory cues.</p><p>At the end of the experiment, participants completed a short questionnaire. They were asked to <mark class="h-ADV-001" data-find="ADV-001">estimate the percentage of trials in which they mentally rotated their own body</mark> to align with the figure&#x27;s orientation. Their overall spatial and object imagery abilities were assessed using the object spatial imagery questionnaire (OSIQ; <span class="cite">Blajenkova et al., 2006)</span>. The OSIQ is an instrument to assess visual imagery preferences and experiences. It consists of two scales: the object imagery scale, which measures preferences for visualizing and processing vivid, pictorial, and detailed images of individual objects, and the spatial imagery scale, which assesses preferences for visualizing and processing schematic images, spatial relationships between objects, and spatial transformations.</p><h3 class="sec" id="sec-figure-3-velocity-and-acceleration-profile-for-one-trial">Figure 3 Velocity and Acceleration Profile for One Trial</h3><p>Scores range from 1 (= very low imagery ability) to 5 (= very high imagery ability). Additionally, participants were asked to report age, sex, and highest educational qualification. In total, the experiment took about 75 min.</p><h3 class="sec" id="sec-data-analysis">Data analysis</h3><p>Reaction times for 0°stimuli were excluded, as these trials did not require mental rotation. Additionally, reaction times <mark class="h-analysis-plan" data-find="analysis-plan">exceeding the participant</mark>&#x27;<mark class="h-ADV-002" data-find="ADV-002">s mean</mark> by more than 2 standard deviations were excluded from the analysis. Reaction times from trials with errors or where no <mark class="h-ADV-003" data-find="ADV-003">response</mark> button was pressed were also excluded from the analysis. For each participant, the mean reaction time was calculated grouped by chair rotation direction (CW vs. CCW), figure orientation (45°, 90°, 135°), mental rotation direction (CW vs. CCW) and rotational phase (acceleration vs. deceleration). Reaction times were analyzed using a 2 (chair rotation direction: CW vs. CCW) x 2 (mental rotation direction: CW vs. CCW) x 3 (figure orientation: 45°, 90°, 135°) repeated measures ANOVA. This analysis was conducted separately for reaction times during the acceleration phase and for reaction times during the deceleration phase.</p><p>Further, a 2 (chair rotation direction: CW vs. CCW) x 2 (mental rotation direction: CW vs. CCW) x 2 (rotational phase: acceleration vs. deceleration) repeated measures ANOVA was conducted. This analysis tested whether the potential chair rotation direction × mental rotation direction interaction differed between rotational phases (i.e., a three-way interaction). This direct test was necessary because a significant effect in one phase and a non-significant effect in the other does not demonstrate a difference between the phases.</p><p>To test whether the findings hold under alternative analysis choices, we additionally analyzed the data with a linear mixed-effects model including congruency as a predictor and log-transformed response times as the dependent variable. This approach has several advantages: First, the linear mixed-effects model can incorporate all valid trials instead of participant-level cell means, so no trial-level information is lost and unequal trial numbers per cell after exclusions are handled appropriately. Second, log-transformed response times made the model residuals closer to a normal distribution than in the ANOVAs (see Appendix B). Third, congruency (chair rotation direction matching the implied mental body rotation direction) was entered as a single factor rather than as the interaction of chair rotation direction and mental rotation direction, which makes the effect of interest directly interpretable and reduces the number of terms. Finally, as in the ANOVA including both phases, the phase difference was tested directly rather than inferred from a significant effect in one phase and a non-significant effect in the other. The linear mixed-effects model therefore allowed us to test the congruency × phase interaction effect directly.</p><p>A potential confound in the facilitatory effect of chair rotation on mental self-rotation could be the influence of spatial compatibility effects between the stimulus, the response hand, and the direction of chair rotation. To examine this, analogous to van Elk and Blanke (2014), we assessed spatial compatibility effects by categorizing each stimulus based on whether the colored hand of the figure appeared on the left or right side of the VR display. 90°stimuli were excluded because their side could not be classified clearly by spatial position (see Figure <span class="cite">1</span>). Reaction times were then analyzed separately for the acceleration and deceleration phase using a 2 (color cue position: left vs. right) × 2 (response hand: left vs. right) × 2 (chair rotation direction: CW vs. CCW) repeated measures ANOVA.</p><p>Additionally, the mean percentage of trials in which participants reported using the strategy of mentally rotating their own body to align with the figure&#x27;s orientation and the mean scores on the object and spatial subscales of the OSIQ were calculated.</p><h3 class="sec" id="sec-deviations">Deviations</h3><p>Due to the unavailability of the stimuli used in the original study, similar stimuli were created for this study. Unlike in the original study, there were no stimuli with the figure in a 180°position. This is because, at 180°, either direction could be chosen for mental rotation, making it unusable for testing a congruency effect. In the original study, the experimental setup featured a human motion platform with a chair and a computer screen for stimulus display. Since we did not have access to such a human motion platform, the current study employed a VR chair with a head-mounted display to present the stimuli. As participants in the current study wore a head-mounted display and could not see their surroundings, there was no need to cover the chair with a blanket to eliminate visual cues, as was done in the original study.</p><p>Additionally, while the original study randomized the direction of chair rotations, the present study alternated the rotation direction between CW and CCW. Further, in the present study the constant speed and nomovement phases consistently lasted 2500 ms, rather than varying pseudo-randomly between 2000 and 3000 ms. This consistency in the order of chair rotation direction and the length of the constant speed and no-movement phases was necessary due to the use of the head-mounted display, which worked with a cable. To prevent the cable from wrapping around the participants, it was essential to control how far the chair rotated.</p><p>Regarding instructions, the original study did not provide participants with guidance on how to approach the mental self-rotation task. In this study, participants were explicitly instructed to mentally rotate their own bodies to match the figure&#x27;<mark class="h-ADV-001" data-find="ADV-001">s position</mark>, rather than imagining the figure rotating to align with their body. Participants were also instructed to perform the task from the figure&#x27;s perspective and respond as fast as possible by pressing a response button. That allowed us to define the implied mental body rotation direction for each stimulus.</p><p>In this study, the exclusion of trials with reaction times <mark class="h-analysis-plan" data-find="analysis-plan">exceeding the participant</mark>&#x27;<mark class="h-ADV-002" data-find="ADV-002">s mean</mark> by more than 2 standard deviations was applied based on all trials, except for the 0°stimuli. The original study included 180°s timuli, which typically produce the highest reaction times due to the larger mental rotation required. Since our study did not include 180°stimuli, excluding outliers based on all orientations except 0°helped avoid discarding too many trials. The main data analysis followed the same methodology as van <span class="cite">Elk and Blanke (2014)</span>. Additionally, a 2 (chair rotation direction: CW vs. CCW) x 2 (mental rotation direction: CW vs. CCW) x 2 (rotational phase: acceleration vs. deceleration) repeated measures ANOVA was conducted to further investigate the effect of the rotational phase. </p><h3 class="sec" id="sec-original-and-replication-study-features">2.1 Original and Replication Study Features</h3><h3 class="sec" id="sec-replication-closeness">2.2 Replication Closeness</h3><p><mark class="h-manuscript-text-quality" data-find="manuscript-text-quality">Table 3</mark> Replication Closeness According to Features Proposed by M. J. Brandt et al. (2014) Study Feature Closeness (type: exact, close, different, or does not apply.) Description Instructions close Measures close Stimuli close Stimuli have been designed to match the one used by the original study as good as possible. Though, the replication used a VR device and a different rotatory chair. Procedure close The replication aimed to follow the description provided in the manuscript of the original work as close as possible. Location (e.g., lab vs. online, alone vs. in groups) exact Both studies have been conducted at laboratories. Remuneration --Continued on next page Table 3 (continued) Study Feature Closeness (type: exact, close, different, or does not apply.) Description Participant populations same Both studies recruited University students. Participant exclusions / exclusion criteria same The original work does not mention any exclusion criteria. Language close Nationality of the participants same Both studies have been conducted at Swiss Universities.</p><h3 class="sec" id="sec-involvement-of-original-authors">2.3 Involvement of Original Authors</h3><p>The replication was solely conducted on the original publication. We did not involve the authors at any stage of the replication.</p><h3 class="sec" id="sec-sample-size-justification">2.4 Sample Size Justification</h3><p>Sample size was determined using MorePower 6.0 <span class="cite">(Campbell &amp; Thompson, 2012)</span> based on the effect size reported in the original study (η 2 p = 0.31), a power of .80, and the preregistered analysis plan.</p><h3 class="sec" id="sec-preregistration">2.5 Preregistration</h3><p>The replication w<mark class="h-ADV-002" data-find="ADV-002">as preregistered</mark> (<span class="cite">https://osf.io/a3zqm/overview</span>) using the &quot;Replication Recipe <span class="cite">(Brandt et al., 2014)</span>: Pre-Registration&quot; at osf.io. For clarity, some terms differ from the preregistration: &quot;chair direction&quot; is referred to in this report as chair rotation direction, &quot;stimulus direction&quot; as mental rotation direction and &quot;stimulus orientation&quot; as figure orientation. These changes are purely terminological and do not affect the design or analyses. (3) Results</p><h3 class="sec" id="sec-questionnaire">Questionnaire</h3><p>The mean estimated percentage of trials in which participants mentally rotated their own body to align with the figure&#x27;s orientation was 73.10% (SD = 24.22). The average score on the object imagery abilities subscale was 3.37 (SD = 0.39) and on the spatial imagery abilities subscale 2.64 (SD = 0.54).</p><h3 class="sec" id="sec-hypothesis-tests">Hypothesis tests</h3><p>Errors were made in 2.72% of all trials and in 0.16% of all trials no response button was pressed. These trials were not further analyzed. The mean reaction time for 0°stimuli was 551 ms (SD = 158).</p><p>Tables presenting the results of all statistical tests can be found in Appendix A. The analysis of reaction times for all participants during the acceleration phase revealed a significant main effect of figure orientation, F (1.41, 26.85) = 90.89, p &lt; .001, η 2 p = .83, η 2 g = .18. This finding indicates that reaction times increased as the figure&#x27;<mark class="h-ADV-001" data-find="ADV-001">s position</mark> differed more strongly from the participant&#x27;s position. Participants responded fastest to stimuli with a 45°orientation (M = 576 ms, SD = 93), took longer for 90°stimuli (M = 625 ms, SD = 90) and the longest for 135°stimuli (M = 686 ms, SD = 109). An interaction was found between chair rotation direction and mental rotation direction, F (1, 19) = 13.86, p = .001, η 2 p = .42, η 2 g = .01. During a CW chair rotation participants responded faster to figures implying a mental CW rotation (M = 619 ms, SD = 108) compared to a mental CCW rotation (M = 641 ms, SD = 107). During a CCW chair rotation participants responded faster to figures implying a mental CCW rotation (M = 624 ms, SD = 101) compared to a mental CW rotation (M = 632 ms, SD = 113). This interaction demonstrates a congruency effect: Reaction times were faster when the chair rotation direction and the implied mental body rotation direction were aligned (see left panel in Figure <span class="cite">4</span>).</p><p>Analysis of reaction times for all participants during the deceleration phase revealed a main effect of figure orientation, F (2, 38) = 102.15, p &lt; .001, η 2 p = .84, η 2 g = .16. Reaction times again increased as the figure&#x27;s orientation differed more strongly from the participant&#x27;s body orientation. Participants responded fastest to figures with a 45°orientation (M = 545 ms, SD = 97), took longer for 90°figures (M = 594 ms, SD = 99) and the longest for 135°figures (M = 641 ms, SD = 99). A main effect of chair rotation direction was observed, F (1, 19) = 51.05, p &lt; .001, η 2 p = .73, η 2 g = .13, reflecting longer reaction times during CW chair rotations (M = 628 ms, SD = 98) compared to CCW chair rotations (M = 558 ms, SD = 101). The interaction between chair rotation direction and mental rotation direction was not significant, F (1, 19) = 0.01, p = .938, η 2 p = .00, η 2 g = .00, providing no evidence for a congruency effect during deceleration (see right panel in Figure <span class="cite">4</span>). Moreover, significant interactions were found between chair rotation direction and figure orientation, F (2, 38) = 5.37, p = .009, η 2 p = .22, η 2 g = .01, as well as between mental rotation direction and figure orientation, F (2, 38) = 4.35, p = .020, η 2 p = .19, η 2 g = .01.</p><h3 class="sec" id="sec-original-key-statistical-result-and-interpretation-claim">3.1 Original key statistical result and interpretation (&quot;claim&quot;)</h3><p>In the original study, two separate models were fitted, one for the acceleration phase and one for the deceleration phase. The key statistical result is summarized in Table <span class="cite">5</span>.</p><h3 class="sec" id="sec-table-5-original-key-statistical-result-and-interpretation">Table 5 Original Key Statistical Result and Interpretation</h3><h3 class="sec" id="sec-original-author-s-key-statistical-result-interpretation-page">Original author&#x27;s key statistical result Interpretation Page</h3><p>Acceleration phase: interaction between chair rotation direction and mental rotation direction, F (1, 17) = 7.7, p &lt; .05, η 2 p = .31. Response times were faster for <mark class="h-ADV-001" data-find="ADV-001">congruent</mark> trials (CW: 641 ms; CCW: 643 ms) than for incongruent trials (CW: 654 ms; CCW: 651 ms).</p><p>Vestibular stimulation modulated mental self-rotation during angular acceleration. The result indicates a congruency effect between physical rotation direction and implied mental body rotation direction.</p><h3 class="sec" id="sec-22">22</h3><p>Deceleration phase: no interaction between chair rotation direction and mental rotation direction was found.</p><p>The congruency effect was not observed during deceleration.  </p><h3 class="sec" id="sec-23">23</h3><h3 class="sec" id="sec-comparison-of-effect-sizes-between-original-study-and-replication">3.2 Comparison of Effect Sizes Between Original Study and Replication</h3><h3 class="sec" id="sec-further-results">3.3 <mark class="h-ADV-002" data-find="ADV-002">Further results</mark></h3><h3 class="sec" id="sec-direct-comparison-of-rotational-phases">Direct comparison of rotational phases</h3><p><mark class="h-study-registration" data-find="study-registration">As preregistered</mark>, an additional 2 (chair rotation direction: CW vs. CCW) x 2 (mental rotation direction: CW vs. CCW) x 2 (rotational phase: acceleration vs. deceleration) repeated measures ANOVA was conducted. Analysis of reaction times across both rotational phases revealed a significant main effect of chair rotation direction, F (1, 19) = 42.80, p &lt; .001, η 2 p = .69, η 2 g = .04, and rotational phase, F (1, 19) = 36.01, p &lt; .001, η 2 p = .66, η 2 g = .04. There was a significant interaction between chair rotation direction and mental rotation direction, F (1, 19) = 7.51, p = .013, η 2 p = .28, η 2 g = .00 and between chair rotation direction and rotational phase, F (1, 19) = 43.37, p &lt; .001, η 2 p = .70, η 2 g = .03. Additionally, a three-way interaction was observed between chair rotation direction, mental rotation direction, and rotational phase, F (1, 19) = 5.40, p = .031, η 2 p = .22, η 2 g = .00, indicating that the rotational phase influenced the interaction between chair rotation direction and mental rotation direction (see Figure <span class="cite">5</span>).</p><h3 class="sec" id="sec-robustness-check">Robustness check</h3><p>In the linear mixed-effects model including congruency as a predictor and log-transformed reaction times, there was a main effect of figure orientation, F (2, 18) = 68.58, p &lt; .001, η 2 p = .88. Reaction times increased as the figure&#x27;s orientation differed more strongly from the participant&#x27;s body orientation. Reaction times were longer in the acceleration phase compared to the deceleration phase, F (1, 8978.7) = 252.36, p &lt; .001, η 2 p = .03. Reaction times were shorter for congruent trials compared to incongruent trials, F (1, 8978.6) = 9.63, p = .002, η 2 p = .001. There was a significant interaction between congruency and phase, F (1, 8978.3) = 5.96, p = .015, η 2 p = .001. Post-hoc contrasts showed that response times were significantly shorter for congruent than for incongruent trials in the acceleration phase, ∆M log = -0.022, SE = 0.006, z = -3.92, p &lt; .001, but not in the deceleration phase, ∆M log = -0.003, SE = 0.006, z = -0.47, p = .640. No other effects were significant. Compared to the ANOVAs, the residuals of the linear mixed-effects model were more closely normally distributed, as shown by the QQ-plots (see Appendix B).</p><h3 class="sec" id="sec-control-for-spatial-compatibility-effect">Control for spatial compatibility effect</h3><p>To examine spatial compatibility effects between the figure orientation, the response hand, and the direction of chair rotation, reaction times were analyzed separately for the acceleration and deceleration phases using a 2 (color cue position: left vs. right) × 2 (response hand: left vs. right) × 2 (chair rotation direction: CW vs. CCW) repeated-measures ANOVA. Mean reaction times are shown in Table <span class="cite">7</span>.</p><p>For reaction times during the acceleration phase, a significant interaction between color cue and response hand, F (1, 19) = 112.01, p &lt; .001, η 2 p = .86, η 2 g = .23, was observed, indicating a spatial stimulus-response compatibility effect. When the colored hand of the figure appeared on the left side within the VR display, participants responded faster by pressing the left button (M = 580 ms, SD = 101) compared to the right button (M = 680 ms, SD = 99). Conversely, when the colored hand appeared on the right side within the VR display participants responded faster by pressing the right button (M = 572 ms, SD = 89) compared to the left button (M = 690 ms, SD = 118). Additionally, a significant interaction between color cue and chair rotation direction, F (1, 19) = 8.33, p = .009, η 2 p = .31, η 2 g = .01, was found. When the chair rotated CW, Note. Circles represent CW chair rotations and triangles CCW chair rotations. Error bars indicate standard errors.</p><p>Solid lines represent data from the present study and dashed lines data from the original study (extracted from the graph with WebPlotDigitizer; <span class="cite">Marin et al., 2017)</span>. Stimuli with a negative orientation required a CCW mental rotation, whereas stimuli with a positive orientation required a CW mental rotation. Note. Circles represent CW chair rotations and triangles CCW chair rotations. Gray lines represent data from the original study, extracted from the graph with WebPlotDigitizer (Marin et al., 2017), averaged across figure orientations within each mental rotation direction. Error bars indicate standard errors. participants responded faster when the colored hand appeared on the left side within the VR display (M = 624 ms, SD = 110) compared to when the colored hand appeared on the right side within the VR display (M = 641 ms, SD = 126). However, when the chair rotated CCW, participants responded faster when the colored hand appeared on the right side within the VR display (M = 622 ms, SD = 114) compared to when the colored hand appeared on the left side within the VR display (M = 636 ms, SD = 115).</p><p>For reaction times during the deceleration phase, a main effect of chair rotation direction, F (1, 19) = 51.85, p &lt; .001, η 2 p = .73, η 2 g = .12, revealed faster responses during CCW chair rotations (M = 559 ms, SD = 103) compared to CW chair rotations (M = 627 ms, SD = 106). A significant interaction between color cue and response hand, F (1, 19) = 136.58, p &lt; .001, η 2 p = .88, η 2 g = .22, again indicated a spatial stimulus-response compatibility effect, which is consistent with the results observed during the acceleration phase. When the colored hand of the figure appeared on the left side within the VR display, participants responded faster by pressing the left button (M = 554 ms, SD = 107) compared to the right button (M = 639 ms, SD = 100). When the colored hand appeared on the right side within the VR display participants responded faster by pressing the right button (M = 536 ms, SD = 88) compared to the left button (M = 643 ms, SD = 101). Finally, a three-way interaction between color cue, response hand and chair rotation direction, F (1, 19) = 12.01, p = .003, η 2 p = .39, η 2 g = .01, was found, indicating that chair rotation direction modulates the spatial compatibility effect.</p><h3 class="sec" id="sec-dataset-and-materials-link">3.4 Dataset and Materials link</h3><p>The dataset and materials are available here: <span class="cite">https://osf.io/y9xga/</span> 3.5 Object/file name data_processed_chair.csv</p><h3 class="sec" id="sec-limits-to-sharing">3.6 Limits to sharing</h3><p>All materials are openly available at <span class="cite">https://osf.io/y9xga/</span>. These include the preregistered and final analysis scripts, the data sets, and the preregistration.</p><h3 class="sec" id="sec-fair-data-codebook">3.7 FAIR data/Codebook</h3><p>The data are openly accessible at <span class="cite">https://osf.io/y9xga/</span>.</p><p>A codebook with explanations of all variables is included in the same repository.</p><h3 class="sec" id="sec-deviations-from-the-preregistration">3.8 Deviations from the Preregistration</h3><h3 class="sec" id="sec-table-8"><mark class="h-ADV-002" data-find="ADV-002">Table 8</mark></h3><p>Deviations from the Preregistration</p><h3 class="sec" id="sec-description-of-deviation-reason-for-deviation-influence-on-the-results">Description of Deviation Reason for Deviation Influence on the Results</h3><p>A linear mixed-effects model on log-transformed reaction times was added as a robustness check.</p><p>To test whether the findings hold under alternative analysis choices: the model uses all valid trials, residuals are closer to normal than in the ANOVAs, and the congruency × phase interaction is tested directly.</p><p>Exploratory. It supports the ANOVA results (congruency effect, p = .002; congruency × phase interaction, p = .015). It does not change the preregistered conclusions.</p><h3 class="sec" id="sec-continued-on-next-page">Continued on next page</h3><p><mark class="h-ADV-002" data-find="ADV-002">Table 8</mark> (continued)</p><h3 class="sec" id="sec-description-of-deviation-reason-for-deviation-influence-on-the-results">Description of Deviation Reason for Deviation Influence on the Results</h3><p>A spatial compatibility analysis (color cue position × response hand × chair rotation direction ANOVA, 90 • stimuli excluded) was added.</p><p>To rule out that spatial stimulus-response compatibility explains the congruency effect, analogous to the original study. 90 • stimuli cannot be classified as left or right.</p><p>Exploratory. A compatibility effect was present, but it was unrelated to the congruency effect during acceleration, so the main interpretation is unaffected.</p><h3 class="sec" id="sec-forrt-replication-database-fred-entry">3.9 FORRT Replication Database (FReD) Entry</h3><p>The results of this replication will be entered into the FORRT Replication Database (FReD) once the manuscript is accepted.</p><h3 class="sec" id="sec-4-evaluation">(4) Evaluation</h3><p>In this study, we investigated how vestibular stimulation, induced by passive whole-body rotations on a chair, affects mental self-rotation. A congruency effect, characterized by shorter reaction times when the direction of chair rotation aligned with the implied mental body rotation, was observed during chair acceleration.</p><p>Our findings replicate the results of the original study by <span class="cite">van Elk and Blanke (2014)</span> in accordance with our preregistration, which defined successful replication as the reproduction of the congruency effect during the acceleration phase. In fact, the effect size in our experiment was <mark class="h-effect-size-reporting" data-find="effect-size-reporting">about the same as in the original</mark> experiment, which is noteworthy as effect sizes in replication studies are generally smaller than in the original experiment <span class="cite">(Open Science Collaboration, 2015)</span>. Additional to the predicted effect during acceleration, we could also replicate the second finding by van Elk and Blanke (2014) -the absence of such an effect during the deceleration phase of passive whole-body rotation. In both, acceleration and deceleration, phases of the chair we found that the reaction time increased with mental rotation angle (see Figure <span class="cite">4</span>) in line with the literature on mental self-rotation <span class="cite">(Jola &amp; Mast, 2005;</span><span class="cite">Kessler &amp; Thomson, 2010;</span><span class="cite">Klaus et al., 2020;</span><span class="cite">Parsons, 1987)</span>. Despite the successful replication, some of our findings diverged from the original study. Contrary to the findings of van Elk and <span class="cite">Blanke (2014)</span>, participants in our study generally responded faster when the chair rotated CCW compared to CW during deceleration (see right panel in Figure <span class="cite">5</span>).</p><p>The observed congruency effect regarding imagined and actual body rotation directions provides evidence that vestibular information is relevant for the spatial updating of one&#x27;s own body representation. This is in line with findings showing that mental transformations involve the integration of motor <span class="cite">(Zacks &amp; Michelon, 2005)</span> and proprioceptive <span class="cite">(Wraga et al., 2005)</span> information. The results suggest that mental self-rotation is an embodied process, where self-initiated imitation of body movements or displacement helps in adopting an imposed spatial perspective. We found that facilitation of mental self-rotation, indicated by faster reaction times, occurred only when both the mental and actual body rotations were headed in the same direction. This indicates that vestibular stimulation selectively influences imagined body rotations in a direction-specific manner.</p><p>Interestingly, both the original and the current study found that the congruency effect is absent during the deceleration phase of the chair. This is unexpected under the assumption that the congruency effect results from equal directions of the mental rotation and the registered acceleration signal by the vestibular system. Multiple arguments for the selective occurrence of congruency effects during acceleration can be put forward.</p><p>The authors of the original study proposed that some kind of vestibular after-effect leads, due to the short inter-trial interval, to an unfortunate interference causing a cancellation or attenuation of the congruency effect. However, an exact mechanism of this supposed after-effect has not been presented. Promising candidates are the various time constants involved in vestibular sensation and perception <span class="cite">(Fernandez &amp; Goldberg, 1971;</span><span class="cite">Karmali, 2019)</span>. For example, the time constant of the velocity storage, known to vary with age, pathology, and species, causes a signal decay between 6 and 30 seconds <span class="cite">(Fernandez &amp; Goldberg, 1971;</span><span class="cite">Karmali, 2019)</span>.</p><p>Given the trial duration and short inter-trial interval in the original and current experiment, such non-linear components can certainly interfere with experiments and lead to unexpected results. A second possible argument for the absence of the congruency effect during deceleration addresses the concept of congruency itself. Congruency, as defined by van Elk and <span class="cite">Blanke (2014)</span>, refers to aligned rotation direction (CW or CCW) in mental and physical rotation. Though, the peripheral vestibular organ does not provide information on motion direction, but solely provides a head-centered acceleration signal. This is an important distinction, as acceleration direction and rotation direction are not unambiguously coupled. For example, when starting with zero velocity (standing still), the direction of acceleration and motion direction is the same, e.g., positive, during the acceleration phase. This relation changes during deceleration (negative acceleration), where the rotation direction is still positive. The misalignment of a continued positive rotation direction with a perceived negative acceleration in combination with the mental rotation might be the reason for the missing congruency effect. Both explanations, time constants and acceleration-velocity-direction alignment, can be empirically tested but require modifications of the experiment.</p><p>Previous studies on the mental self-rotation task have shown a spatial compatibility effect <span class="cite">(Gardner &amp; Potts, 2011;</span><span class="cite">May &amp; Wendt, 2012)</span>, meaning that reaction times were faster when the spatial position of a cue within the stimulus matched the side of the response button. In the present study, the same effect was found. The figure&#x27;s colored hand served as the cue, and participants responded more quickly when it appeared on the same side of the VR display as their response hand. However, during the acceleration phase-where the congruency effect was observed-there was no systematic relationship between the side of the colored hand, the response hand, and the chair&#x27;s rotation direction. This rules out the possibility that the spatial compatibility effect explains the selective vestibular influence on mental self-rotation.</p><p>In summary, this study supports the notion that mental self-rotation is an embodied process. It demonstrates that not only motor <span class="cite">(Zacks &amp; Michelon, 2005)</span> and proprioceptive <span class="cite">(Wraga et al., 2005)</span> information, but also vestibular information is utilized in this process. Furthermore, this study adds to the growing body of research indicating that the vestibular system contributes not only to functions such as postural control and self-motion perception <span class="cite">(Mast et al., 2014)</span> but also to higher-order spatial cognition. Furthermore, understanding the selective impact of vestibular information on spatial cognition can improve interventions in patient groups with vestibular dysfunction.</p><h3 class="sec" id="sec-feedback-from-the-original-study-s-authors-optional">4.1 Feedback from the original study&#x27;s authors (optional)</h3><p>No Feedback.</p><h3 class="sec" id="sec-limitations-and-recommendations-for-future-replications">4.2 Limitations and Recommendations for Future Replications</h3><p>Several limitations should be considered when interpreting our findings. The paradigm replicates the original pattern but cannot explain why the congruency effect is absent during deceleration, because the competing accounts (vestibular time constants and the misalignment of acceleration and rotation direction) predict the same results here. Testing them requires an extended paradigm, for example with varied no-acceleration durations or stimuli presented at additional points of the rotation profile. Furthermore, generalizability is limited by the small (N = 20) and homogeneous sample of young, healthy, highly educated students, so the findings may not hold for older adults or clinical groups such as patients with vestibular dysfunction. Future studies should therefore use larger, more diverse samples and an extended paradigm.</p><h3 class="sec" id="sec-social-impact-responsibility">4.3 <mark class="h-social-impact-responsibility" data-find="social-impact-responsibility">Social Impact &amp; Responsibility</mark></h3><p>This preregistered replication strengthens the evidence that vestibular signals contribute to higher-order spatial cognition. It also shows that the original effect, including its absence during deceleration, can be reproduced with a different motion platform and stimulus set. Replications of this kind make the vestibular cognition literature more reliable, and that matters because the literature increasingly informs how cognitive consequences of vestibular dysfunction are understood.</p><h3 class="sec" id="sec-brief-evaluation">4.4 Brief Evaluation</h3><p>⊠ success</p><p>Table A3 Summary of 2 (chair rotation direction: CW vs. CCW) × 2 (mental rotation direction: CW vs. CCW) × 2 (rotational phase: acceleration vs. deceleration) repeated measures ANOVA Effect df F p η 2 p η 2 g Chair rotation direction 19.00 42.80 &lt; .001*** .69 .04 Mental rotation direction 19.00 0.50 .490 .03 .00 Rotational phase 19.00 36.01 &lt; .001*** .66 .04 Chair rotation direction × Mental rotation direction 19.00 7.51 .013* .28 .00 Chair rotation direction × Rotational phase 19.00 43.37 &lt; .001*** .70 .03 Mental rotation direction × Rotational phase 19.00 2.21 .154 .10 .00 Chair rotation direction × Mental rotation direction × Rotational phase 19.00 5.40 .031* .22 .00 Note. *p &lt; .05. ***p &lt; .001.</p><p>Table A4 Summary of the 3 (figure orientation) × 2 (congruency: congruent vs. incongruent) × 2 (phase: acceleration vs. deceleration) linear mixed-effects model on log-transformed reaction times df F p η 2 p Figure orientation 2, 18.0 68.58 &lt; .001*** .88 Congruency 1, 8978.6 9.63 .002** .001 Phase 1, 8978.7 252.36 &lt; .001*** .03 Figure orientation x Congruency 2, 8978.6 0.53 .589 &lt;.001 Figure orientation x Phase 2, 8979.8 1.09 .337 &lt;.001 Congruency x Phase 1, 8978.3 5.96 .015* .001 Figure orientation x Congruency x Phase 2, 8978.8 0.03 .975 &lt;.001 Note. Type III tests with Kenward-Roger degrees of freedom. *p &lt; .05. **p &lt; .01. ***p &lt; .001.</p><p>Table A5 Summary of 2 (color cue position: left vs. right) × 2 (response hand: left vs. right) × 2 (chair rotation direction: CW vs. CCW) repeated measures ANOVA during acceleration df F p η 2 p η 2 g Color cue 19.00 0.03 .860 .00 .00 Response hand 19.00 1.19 .288 .06 .00 Chair rotation direction 19.00 0.64 .433 .03 .00 Color cue x Response hand 19.00 112.01 &lt; .001*** .86 .23 Color cue x Chair rotation direction 19.00 8.33 .009** .31 .01 Response hand x Chair rotation direction 19.00 0.05 .825 .00 .00 Color cue x Response hand x Chair rotation direction 19.00 0.44 .516 .02 .00 Note. **p &lt; .01. ***p &lt; .001.</p><div class="figure"><div class="cap">Figure 1</div><div class="figdesc">Figure 1 Example of stimuli used in the experiment</div></div><div class="figure"><div class="cap">Figure 4</div><div class="figdesc">Figure 4 Mean Reaction Times in the Mental Self-Rotation Task During Acceleration and Deceleration Phase in the Present and Original Study</div></div><div class="figure"><div class="cap">Figure 5</div><div class="figdesc">Figure 5 Mean Reaction Times Across Acceleration and Deceleration Phase for Both Chair and Mental Rotation Directions</div></div><div class="figure"><div class="figimg">(figure image)</div></div><div class="figure"><div class="figimg">(figure image)</div></div><div class="figure"><div class="figimg">(figure image)</div></div><div class="figure"><div class="cap">Table 2</div><table><tr><td>Study Feature</td><td>Original Study</td><td>Replication Study</td><td>Justification and</td></tr><tr><td></td><td></td><td></td><td>Possible Effect on</td></tr><tr><td></td><td></td><td></td><td>Interpretability</td></tr><tr><td>Stimuli</td><td>Figure pictures, 16</td><td>Re-created figure</td><td>Original stimuli were</td></tr><tr><td></td><td>stimuli (0 • , ±45 • , ±90 • ,</td><td>(MakeHuman/Blender),</td><td>unavailable. 180 • is</td></tr><tr><td></td><td>±135 • , 180 • × 2 colored</td><td>14 stimuli, no 180 •</td><td>ambiguous for rotation</td></tr><tr><td></td><td>hands)</td><td></td><td>direction and was not</td></tr><tr><td></td><td></td><td></td><td>analyzed in the original,</td></tr><tr><td></td><td></td><td></td><td>so the key test is</td></tr><tr><td></td><td></td><td></td><td>unaffected. The new</td></tr><tr><td></td><td></td><td></td><td>stimuli may differ in</td></tr><tr><td></td><td></td><td></td><td>appearance.</td></tr><tr><td>Rotation device</td><td>Human motion platform</td><td>VR chair (Yaw2, Yaw</td><td>No access to a human</td></tr><tr><td></td><td>(200 cm beam platform</td><td>VR)</td><td>motion platform. The</td></tr><tr><td></td><td>on a servo-controlled</td><td></td><td>chair&#x27;s acceleration and</td></tr><tr><td></td><td>engine)</td><td></td><td>vibration characteristics</td></tr><tr><td></td><td></td><td></td><td>may differ, which could</td></tr><tr><td></td><td></td><td></td><td>change vestibular</td></tr><tr><td></td><td></td><td></td><td>stimulation strength.</td></tr><tr><td>Display and control of</td><td>Computer screen</td><td>Head-mounted display</td><td>A head-mounted display</td></tr><tr><td>visual cues</td><td>mounted on the chair;</td><td>(Pimax Vision 8K); no</td><td>was needed to present the</td></tr><tr><td></td><td>black blanket over the</td><td>blanket</td><td>stimuli on the VR chair.</td></tr><tr><td></td><td>chair</td><td></td><td>Participants could not</td></tr><tr><td></td><td></td><td></td><td>see their surroundings, so</td></tr><tr><td></td><td></td><td></td><td>no blanket was needed to</td></tr><tr><td></td><td></td><td></td><td>eliminate visual cues.</td></tr><tr><td></td><td></td><td></td><td>The display moves with</td></tr><tr><td></td><td></td><td></td><td>the head in both studies,</td></tr><tr><td></td><td></td><td></td><td>so no added</td></tr><tr><td></td><td></td><td></td><td>visual-vestibular conflict</td></tr><tr><td></td><td></td><td></td><td>is expected.</td></tr><tr><td>Order of chair rotation</td><td>Random</td><td>Alternating CW/CCW</td><td>Needed to prevent the</td></tr><tr><td>directions</td><td></td><td></td><td>head-mounted display</td></tr><tr><td></td><td></td><td></td><td>cable from wrapping</td></tr><tr><td></td><td></td><td></td><td>around participants,</td></tr><tr><td></td><td></td><td></td><td>which required</td></tr><tr><td></td><td></td><td></td><td>controlling how far the</td></tr><tr><td></td><td></td><td></td><td>chair rotated. Chair</td></tr><tr><td></td><td></td><td></td><td>rotation direction</td></tr><tr><td></td><td></td><td></td><td>becomes predictable, so</td></tr><tr><td></td><td></td><td></td><td>anticipation or</td></tr><tr><td></td><td></td><td></td><td>expectation effects</td></tr><tr><td></td><td></td><td></td><td>cannot be ruled out. The</td></tr><tr><td></td><td></td><td></td><td>order of stimuli (and thus</td></tr><tr><td></td><td></td><td></td><td>the implied mental</td></tr><tr><td></td><td></td><td></td><td>rotation direction) was</td></tr><tr><td></td><td></td><td></td><td>still randomized.</td></tr><tr><td></td><td></td><td></td><td>Continued on next page</td></tr></table><div class="figdesc">Differences Between the Original and the Replication Study.</div></div><div class="figure"><div class="cap">Table 4</div><table><tr><td></td><td>Link for preregistration</td></tr><tr><td>Original</td><td>not preregistered</td></tr><tr><td>Replication</td><td>https://osf.io/a3zqm/overview</td></tr></table><div class="figdesc">Preregistration link</div></div><div class="figure"><div class="cap">Table 6</div><table><tr><td>Hypothesis /</td><td>Study</td><td>N</td><td>Test statistic</td><td>p-value</td><td>Tails</td><td>Effect</td><td>Effect</td><td>Type of</td><td>Calculation</td></tr><tr><td>Item / Sample</td><td></td><td></td><td></td><td></td><td></td><td>size</td><td>size type</td><td>analysis</td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td>value</td><td></td><td></td><td></td></tr><tr><td>Congruency effect</td><td>Original</td><td>18</td><td>F (1, 17) = 7.7</td><td>p &lt; .05</td><td>one</td><td>.31</td><td>η 2 p</td><td>ANOVA /</td><td>Reported</td></tr><tr><td>during</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>repeated-</td><td>in</td></tr><tr><td>acceleration</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>measures</td><td>original</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>model</td><td>article</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td colspan="2">Continued on next page</td></tr></table><div class="figdesc">Comparison of Effect Sizes Between the Original Study and the Replication</div></div><div class="figure"><div class="cap">Table 6</div><table><tr><td>Hypothesis /</td><td>Study</td><td>N</td><td>Test statistic</td><td>p-value</td><td>Tails</td><td>Effect</td><td>Effect</td><td>Type of</td><td>Calculation</td></tr><tr><td>Item / Sample</td><td></td><td></td><td></td><td></td><td></td><td>size</td><td>size type</td><td>analysis</td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td>value</td><td></td><td></td><td></td></tr><tr><td>Congruency effect</td><td colspan="2">Replication 20</td><td>F (1, 19) =</td><td>p =</td><td>one</td><td>.42</td><td>η 2 p</td><td>ANOVA /</td><td>https://</td></tr><tr><td>during</td><td></td><td></td><td>13.86</td><td>.001</td><td></td><td></td><td></td><td>repeated-</td><td>osf.io/a</td></tr><tr><td>acceleration</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>measures</td><td>3zqm/o</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>model</td><td>verview</td></tr><tr><td>Congruency effect</td><td>Original</td><td>18</td><td>No interaction</td><td>n.s.</td><td>one</td><td>[not</td><td>[not</td><td>ANOVA /</td><td>Not</td></tr><tr><td>during</td><td></td><td></td><td>reported</td><td></td><td></td><td>reported]</td><td>reported]</td><td>repeated-</td><td>reported</td></tr><tr><td>deceleration</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>measures</td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>model</td><td></td></tr><tr><td>Congruency effect</td><td colspan="2">Replication 20</td><td>F (1, 19) =</td><td>p =</td><td>one</td><td>.00</td><td>η 2 p</td><td>ANOVA /</td><td>https://</td></tr><tr><td>during</td><td></td><td></td><td>0.01</td><td>.938</td><td></td><td></td><td></td><td>repeated-</td><td>osf.io/a</td></tr><tr><td>deceleration</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>measures</td><td>3zqm/o</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>model</td><td>verview</td></tr></table><div class="figdesc">(continued)    </div></div><div class="figure"><div class="cap">Table 7</div><table><tr><td>Chair rotation direction</td><td>CW</td><td></td><td></td><td>CCW</td></tr><tr><td>Response hand</td><td>Left</td><td>Right</td><td>Left</td><td>Right</td></tr><tr><td>Acceleration</td><td></td><td></td><td></td><td></td></tr><tr><td>Color cue left</td><td colspan="4">572 (22) 676 (21) 588 (24) 685 (23)</td></tr><tr><td>Color cue right</td><td colspan="4">701 (28) 580 (21) 680 (25) 564 (19)</td></tr><tr><td>Deceleration</td><td></td><td></td><td></td><td></td></tr><tr><td>Color cue left</td><td colspan="4">581 (24) 683 (19) 526 (23) 595 (21)</td></tr><tr><td>Color cue right</td><td colspan="4">684 (20) 560 (17) 603 (22) 512 (21)</td></tr></table><div class="figdesc">Mean</div></div><details class="refs"><summary>References</summary><p>AcknowledgementsWe would like to thank Carlo Prelz for implementing the additional features in PlatformCommander that made this study possible.</p><p>Funding statement<mark class="h-funding-transparency" data-find="funding-transparency">No 3rd party funding was used to finance this study</mark>.</p><p>Conflicts of interest<mark class="h-conflicts-of-interest" data-find="conflicts-of-interest">The authors declare no conflict of interest</mark> associated with the publication of this manuscript.</p><p>Declaration of AI UseDuring the preparation of this manuscript Claude Sonnet 5.5 has been used for the purposes of grammar and language correction.</p><p>Contribution StatementSarah Schnyder: Conceptualization, Methodology, Investigation, Data curation, Formal analysis, Visualization, Writing -original draft, Writing -review &amp; editing.Gerda Wyssen: Methodology, Formal analysis, Validation, Supervision, Writing -original draft, Writingreview &amp; editing.Matthias Ertl: Conceptualization, Methodology, Software, Supervision, Writing -original draft, Writingreview &amp; editing.</p><p>□ failure □ mixed □ inconclusive</p><p>Other information required for submission, not for review Ethical StatementThe study was reviewed and approved by the Ethics Committee of the Faculty of Human Sciences at the University of <span class="cite">Bern (No. 2023-10-11)</span>.</p><p>Appendix A Statistical tablesTable A1 Summary of 2 (chair rotation direction: CW vs. CCW) × 2 (mental rotation direction: CW vs. CCW) × 3 (figure orientation: 45°, 90°, 135°) repeated measures ANOVA during acceleration Effect df F p η 2 p η 2 g Chair rotation direction 19.00 0.20 .662 .01 .00 Mental rotation direction 19.00 1.41 .249 .07 .00 Figure orientation 26.85 90.89 &lt; .001*** .83 .18 Chair rotation direction × Mental rotation direction 19.00 13.86 .001** .42 .01 Chair rotation direction × Figure orientation 38.00 0.30 .745 .02 .00 Mental rotation direction × Figure orientation 26.61 2.30 .134 .11 .00 Chair rotation direction × Mental rotation direction × Figure orientation 38.00 0.05 .948 .00 .00 Note. **p &lt; .01. ***p &lt; .001.Table A2 Summary of 2 (chair rotation direction: CW vs. CCW) × 2 (mental rotation direction: CW vs. CCW) × 3 (figure orientation: 45°, 90°, 135°) repeated measures ANOVA during deceleration Effect df F p η 2 p η 2 g Chair rotation direction 19.00 51.05 &lt; .001*** .73 .13 Mental rotation direction 19.00 0.00 .950 .00 .00 Figure orientation 38.00 102.15 &lt; .001*** .84 .16 Chair rotation direction × Mental rotation direction 19.00 0.01 .938 .00 .00 Chair rotation direction × Figure orientation 38.00 5.37 .009** .22 .01 Mental rotation direction × Figure orientation 38.00 4.35 .020* .19 .01 Chair rotation direction × Mental rotation direction × Figure orientation 29.46 1.77 .192 .09 .00 Note. *p &lt; .05. **p &lt; .01. ***p &lt; .001.Table A6 Summary of 2 (color cue position: left vs. right) × 2 (response hand: left vs. right) × 2 (chair rotation direction: CW vs. CCW) repeated measures ANOVA during deceleration df F p η 2 p η 2 g Color cue 19.00 1.22 .283 .06 .00 Response hand 19.00 2.45 .134 .11 .00 Chair rotation direction 19.00 51.85 &lt; .001*** .73 .12 Color cue x Response hand 19.00 136.58 &lt; .001*** .88 .22 Color cue x Chair rotation direction 19.00 0.80 .381 .04 .00 Response hand x Chair rotation direction 19.00 0.00 .981 .00 .00 Color cue x Response hand x Chair rotation direction 19.00 12.01 .003** .39 .01 Note. **p &lt; .01. ***p &lt; .001. </p><div class="figure"><div class="cap">of Model Residuals in the Present Study </div><div class="figdesc">of Model Residuals in the Present Study Note. The x-axis shows the theoretical quantiles of a standard normal distribution and the y-axis shows the observed quantiles of the model residuals. Points show the residuals, the solid line the theoretical normal distribution, and the shaded band the 95% confidence interval. Deviations from the line indicate departures from normality.</div></div><p>
+
+
+	
+		Vestibular system: The many facets of a multimodal sense
+		
+			DEAngelaki
+		
+		
+			KECullen
+		
+		10.1146/annurev.neuro.31.060407.125555
+		
+	
+	
+		Annual Review of Neuroscience
+		
+			31
+			
+			2008
+		
+	
+	Angelaki, D. E., &amp; Cullen, K. E. (2008). Vestibular system: The many facets of a multimodal sense. Annual Review of Neuroscience, 31, 125-150. https://doi.org/10.1146/annurev.neuro.31.060407.125555
+
+
+
+	
+		Neural basis of embodiment: Distinct contributions of temporoparietal junction and extrastriate body area
+		
+			SArzy
+		
+		
+			GThut
+		
+		
+			CMohr
+		
+		
+			CMMichel
+		
+		
+			OBlanke
+		
+		10.1523/JNEUROSCI.0745-06.2006
+		
+	
+	
+		Journal of Neuroscience
+		
+			26
+			31
+			
+			2006
+		
+	
+	Arzy, S., Thut, G., Mohr, C., Michel, C. M., &amp; Blanke, O. (2006). Neural basis of embodiment: Distinct contributions of temporoparietal junction and extrastriate body area. Journal of Neuroscience, 26 (31), 8074-8081. https://doi.org/10.1523/JNEUROSCI.0745-06.2006
+
+
+
+	
+		Fitting linear mixed-effects models using lme4
+		
+			DBates
+		
+		
+			MMächler
+		
+		
+			BBolker
+		
+		
+			SWalker
+		
+		10.18637/jss.v067.i01
+		
+	
+	
+		Journal of Statistical Software
+		
+			67
+			1
+			
+			2015
+		
+	
+	Bates, D., Mächler, M., Bolker, B., &amp; Walker, S. (2015). Fitting linear mixed-effects models using lme4. Journal of Statistical Software, 67 (1), 1-48. https://doi.org/10.18637/jss.v067.i01
+
+
+
+	
+		Object-spatial imagery: A new self-report imagery questionnaire
+		
+			OBlajenkova
+		
+		
+			MKozhevnikov
+		
+		
+			MAMotes
+		
+		10.1002/acp.1182
+		
+	
+	
+		Applied Cognitive Psychology
+		
+			20
+			2
+			
+			2006
+		
+	
+	Blajenkova, O., Kozhevnikov, M., &amp; Motes, M. A. (2006). Object-spatial imagery: A new self-report imagery questionnaire. Applied Cognitive Psychology, 20 (2), 239-263. https://doi.org/10.1002/acp.1182
+
+
+
+	
+		Mental imagery for full and upper human bodies: Common right hemisphere activations and distinct extrastriate activations
+		
+			OBlanke
+		
+		
+			SIonta
+		
+		
+			EFornari
+		
+		
+			CMohr
+		
+		
+			PMaeder
+		
+		10.1007/s10548-010-0138-x
+		
+	
+	
+		Brain Topography
+		
+			23
+			
+			2010
+		
+	
+	Blanke, O., Ionta, S., Fornari, E., Mohr, C., &amp; Maeder, P. (2010). Mental imagery for full and upper human bodies: Common right hemisphere activations and distinct extrastriate activations. Brain Topography, 23, 321-332. https://doi.org/10.1007/s10548-010-0138-x
+
+
+
+	
+		The replication recipe: What makes for a convincing replication
+		
+			MJBrandt
+		
+		
+			HIjzerman
+		
+		
+			ADijksterhuis
+		
+		
+			FJFarach
+		
+		
+			JGeller
+		
+		
+			RGiner-Sorolla
+		
+		
+			JAGrange
+		
+		
+			MPerugini
+		
+		
+			JRSpies
+		
+		
+			AVan&#x27;t Veer
+		
+	
+	
+		Journal of Experimental Social Psychology
+		
+			50
+			
+			2014
+		
+	
+	Brandt, M. J., IJzerman, H., Dijksterhuis, A., Farach, F. J., Geller, J., Giner-Sorolla, R., Grange, J. A., Perugini, M., Spies, J. R., &amp; van&#x27;t Veer, A. (2014). The replication recipe: What makes for a convincing replication? Journal of Experimental Social Psychology, 50, 217-224.
+
+
+
+	
+		Towards a concept of disorders of &quot;higher vestibular function
+		
+			TBrandt
+		
+		
+			MStrupp
+		
+		
+			MDieterich
+		
+		10.3389/fnint.2014.00047
+		
+	
+	
+		Frontiers in Integrative Neuroscience
+		
+			8
+			47
+			2014
+		
+	
+	Brandt, T., Strupp, M., &amp; Dieterich, M. (2014). Towards a concept of disorders of &quot;higher vestibular function&quot;. Frontiers in Integrative Neuroscience, 8, 47. https://doi.org/10.3389/fnint.2014.00047
+
+
+
+	
+		MorePower 6.0 for ANOVA with relational confidence intervals and Bayesian analysis
+		
+			JICampbell
+		
+		
+			VAThompson
+		
+		10.3758/s13428-012-0186-0
+		13428-0 12-0186-0
+		
+	
+	
+		Behavior Research Methods
+		
+			44
+			
+			2012
+		
+	
+	Campbell, J. I., &amp; Thompson, V. A. (2012). MorePower 6.0 for ANOVA with relational confidence intervals and Bayesian analysis. Behavior Research Methods, 44, 1255-1265. https://doi.org/10.3758/s13428-0 12-0186-0
+
+
+
+	
+		Unilateral vestibular deafferentation impairs embodied spatial cognition
+		
+			DDeroualle
+		
+		
+			LBorel
+		
+		
+			BTanguy
+		
+		
+			LBernard-Demanze
+		
+		
+			ADevèze
+		
+		
+			MMontava
+		
+		
+			J.-PLavieille
+		
+		
+			CLopez
+		
+		10.1007/s00415-019-09433-7
+		
+	
+	
+		Journal of Neurology
+		
+			266
+			Suppl 1
+			
+			2019
+		
+	
+	Deroualle, D., Borel, L., Tanguy, B., Bernard-Demanze, L., Devèze, A., Montava, M., Lavieille, J.-P., &amp; Lopez, C. (2019). Unilateral vestibular deafferentation impairs embodied spatial cognition. Journal of Neurology, 266 (Suppl 1), 149-159. https://doi.org/10.1007/s00415-019-09433-7
+
+
+
+	
+		Investigating the vestibular system using modern imaging techniques-a review on the available stimulation and imaging methods
+		
+			MErtl
+		
+		
+			RBoegle
+		
+		10.1016/j.jneumeth.2019.108363
+		
+	
+	
+		Journal of Neuroscience Methods
+		
+			326
+			108363
+			2019
+		
+	
+	Ertl, M., &amp; Boegle, R. (2019). Investigating the vestibular system using modern imaging techniques-a review on the available stimulation and imaging methods. Journal of Neuroscience Methods, 326, 108363. https://doi.org/10.1016/j.jneumeth.2019.108363
+
+
+
+	
+		PlatformCommander-An open source software for an easy integration of motion platforms in research laboratories
+		
+			MErtl
+		
+		
+			CPrelz
+		
+		
+			DCFitze
+		
+		
+			GWyssen
+		
+		
+			FWMast
+		
+		10.1016/j.softx.2021.100945
+		
+	
+	
+		SoftwareX
+		
+			17
+			100945
+			2022
+		
+	
+	Ertl, M., Prelz, C., Fitze, D. C., Wyssen, G., &amp; Mast, F. W. (2022). PlatformCommander-An open source software for an easy integration of motion platforms in research laboratories. SoftwareX, 17, 100945. https://doi.org/10.1016/j.softx.2021.100945
+
+
+
+	
+		Balancing the mind: Vestibular induced facilitation of egocentric mental transformations
+		
+			CJFalconer
+		
+		
+			FWMast
+		
+		10.1027/1618-3169/a000161
+		
+	
+	
+		Experimental Psychology
+		
+			6
+			59
+			2012
+		
+	
+	Falconer, C. J., &amp; Mast, F. W. (2012). Balancing the mind: Vestibular induced facilitation of egocentric mental transformations. Experimental Psychology, 59 (6). https://doi.org/10.1027/1618-3169/a000161
+
+
+
+	
+		Physiology of peripheral neurons innervating semicircular canals of the squirrel monkey. II. Response to sinusoidal stimulation and dynamics of peripheral vestibular system
+		
+			CFernandez
+		
+		
+			JMGoldberg
+		
+		10.1152/jn.1971.34.4.661
+		
+	
+	
+		Journal of Neurophysiology
+		
+			34
+			4
+			
+			1971
+		
+	
+	Fernandez, C., &amp; Goldberg, J. M. (1971). Physiology of peripheral neurons innervating semicircular canals of the squirrel monkey. II. Response to sinusoidal stimulation and dynamics of peripheral vestibular system. Journal of Neurophysiology, 34 (4), 661-675. https://doi.org/10.1152/jn.1971.34.4.661
+
+
+
+	
+		Domain general mechanisms account for imagined transformations of whole body perspective
+		
+			MRGardner
+		
+		
+			RPotts
+		
+		10.1016/j.actpsy.2011.04.006
+		
+	
+	
+		Acta Psychologica
+		
+			137
+			3
+			
+			2011
+		
+	
+	Gardner, M. R., &amp; Potts, R. (2011). Domain general mechanisms account for imagined transformations of whole body perspective. Acta Psychologica, 137 (3), 371-381. https://doi.org/10.1016/j.actpsy.2011.04.006
+
+
+
+	
+		
+			JMGoldberg
+		
+		
+			VJWilson
+		
+		
+			KECullen
+		
+		
+			DEAngelaki
+		
+		
+			DMBroussard
+		
+		
+			JButtner-Ennever
+		
+		
+			KFukushima
+		
+		
+			LBMinor
+		
+		10.1093/acprof:oso/9780195167085.001.0001
+		
+		The vestibular system: A sixth sense
+		
+			Oxford University Press
+			2012
+		
+	
+	Goldberg, J. M., Wilson, V. J., Cullen, K. E., Angelaki, D. E., Broussard, D. M., Buttner-Ennever, J., Fukushima, K., &amp; Minor, L. B. (2012). The vestibular system: A sixth sense. Oxford University Press. https://doi.org/10.1093/acprof:oso/9780195167085.001.0001
+
+
+
+	
+		Mental object rotation and egocentric body transformation: Two dissociable processes?
+		
+			CJola
+		
+		
+			FWMast
+		
+		10.1080/13875868.2005.9683804
+		
+	
+	
+		Spatial Cognition &amp; Computation
+		
+			5
+			2-3
+			
+			2005
+		
+	
+	Jola, C., &amp; Mast, F. W. (2005). Mental object rotation and egocentric body transformation: Two dissociable processes? Spatial Cognition &amp; Computation, 5 (2-3), 217-237. https://doi.org/10.1080/13875868.200 5.9683804
+
+
+
+	
+		The velocity storage time constant: Balancing between accuracy and precision
+		
+			FKarmali
+		
+		10.1016/bs.pbr.2019.04.038
+		
+	
+	
+		Progress in Brain Research
+		
+			248
+			
+			2019
+		
+	
+	Karmali, F. (2019). The velocity storage time constant: Balancing between accuracy and precision. Progress in Brain Research, 248, 269-276. https://doi.org/10.1016/bs.pbr.2019.04.038
+
+
+
+	
+		rstatix: Pipe-friendly framework for basic statistical tests
+		
+			AKassambara
+		
+		
+		
+			2026
+		
+	
+	R package version 1.1.0
+	Kassambara, A. (2026). rstatix: Pipe-friendly framework for basic statistical tests [R package version 1.1.0]. https://rpkgs.datanovia.com/rstatix/
+
+
+
+	
+		The embodied nature of spatial perspective taking: Embodied transformation versus sensorimotor interference
+		
+			KKessler
+		
+		
+			LAThomson
+		
+		10.1016/j.cognition.2009.08.015
+		
+	
+	
+		Cognition
+		
+			114
+			1
+			
+			2010
+		
+	
+	Kessler, K., &amp; Thomson, L. A. (2010). The embodied nature of spatial perspective taking: Embodied transformation versus sensorimotor interference. Cognition, 114 (1), 72-88. https://doi.org/10.1016/j .cognition.2009.08.015
+
+
+
+	
+		Vestibular stimulation modulates neural correlates of own-body mental imagery
+		
+			MPKlaus
+		
+		
+			GCWyssen
+		
+		
+			SMFrank
+		
+		
+			WMMalloni
+		
+		
+			MWGreenlee
+		
+		
+			FWMast
+		
+		10.1162/jocn_a_01496
+		
+	
+	
+		Journal of Cognitive Neuroscience
+		
+			32
+			3
+			
+			2020
+		
+	
+	Klaus, M. P., Wyssen, G. C., Frank, S. M., Malloni, W. M., Greenlee, M. W., &amp; Mast, F. W. (2020). Vestibular stimulation modulates neural correlates of own-body mental imagery. Journal of Cognitive Neuroscience, 32 (3), 484-496. https://doi.org/10.1162/jocn_a_01496
+
+
+
+	
+		Shared neural mechanisms between imagined and perceived egocentric motion-a combined GVS and fMRI study
+		
+			GMacauda
+		
+		
+			MMoisa
+		
+		
+			FWMast
+		
+		
+			CCRuff
+		
+		
+			LMichels
+		
+		
+			BLenggenhager
+		
+		10.1016/j.cortex.2019.04.004
+		
+	
+	
+		Cortex
+		
+			119
+			
+			2019
+		
+	
+	Macauda, G., Moisa, M., Mast, F. W., Ruff, C. C., Michels, L., &amp; Lenggenhager, B. (2019). Shared neural mechanisms between imagined and perceived egocentric motion-a combined GVS and fMRI study. Cortex, 119, 20-32. https://doi.org/10.1016/j.cortex.2019.04.004
+
+
+
+	
+		WebPlotDigitizer, a polyvalent and free software to extract spectra from old astronomical publications: Application to ultraviolet spectropolarimetry
+		
+			FMarin
+		
+		
+			ARohatgi
+		
+		
+			SCharlot
+		
+		10.48550/arXiv.1708.02025
+		
+		
+			2017
+		
+	
+	Preprint]. arXiv
+	Marin, F., Rohatgi, A., &amp; Charlot, S. (2017). WebPlotDigitizer, a polyvalent and free software to extract spectra from old astronomical publications: Application to ultraviolet spectropolarimetry <mark class="h-references" data-find="references">[Preprint]</mark>. arXiv. https://doi.org/10.48550/arXiv.1708.02025
+
+
+
+	
+		Spatial cognition, body representation and affective processes: The role of vestibular information beyond ocular reflexes and control of posture
+		
+			FWMast
+		
+		
+			NPreuss
+		
+		
+			MHartmann
+		
+		
+			LGrabherr
+		
+		10.3389/fnint.2014.00044
+		
+	
+	
+		Frontiers in Integrative Neuroscience
+		
+			8
+			44
+			2014
+		
+	
+	Mast, F. W., Preuss, N., Hartmann, M., &amp; Grabherr, L. (2014). Spatial cognition, body representation and affective processes: The role of vestibular information beyond ocular reflexes and control of posture. Frontiers in Integrative Neuroscience, 8, 44. https://doi.org/10.3389/fnint.2014.00044
+
+
+
+	
+		Separating mental transformations and spatial compatibility effects in the own body transformation task
+		
+			MMay
+		
+		
+			MWendt
+		
+		
+			CMohr
+		
+		
+			OBlanke
+		
+		
+			PBrugger
+		
+		10.1037/0735-7044.120.3.528
+		
+	
+	
+		Behavioral Neuroscience
+		
+			13
+			3
+			
+			2012. 2006
+		
+	
+	Perceptual aberrations impair mental own-body transformations Cognitive Processing
+	May, M., &amp; Wendt, M. (2012). Separating mental transformations and spatial compatibility effects in the own body transformation task. Cognitive Processing, 13, 257-260. https://doi.org/10.1007/s10339-012-04 55-y Mohr, C., Blanke, O., &amp; Brugger, P. (2006). Perceptual aberrations impair mental own-body transformations. Behavioral Neuroscience, 120 (3), 528-534. https://doi.org/10.1037/0735-7044.120.3.528
+
+
+
+	
+		Estimating the reproducibility of psychological science
+		
+			Open Science Collaboration
+		
+		10.1126/science.aac4716
+		
+	
+	
+		Science
+		
+			349
+			6251
+			4716
+			2015
+		
+	
+	Open Science Collaboration. (2015). Estimating the reproducibility of psychological science. Science, 349 (6251), aac4716. https://doi.org/10.1126/science.aac4716
+
+
+
+	
+		Imagined spatial transformation of one&#x27;s body
+		
+			LMParsons
+		
+		10.1037/0096-3445.116.2.172
+		
+	
+	
+		Journal of Experimental Psychology: General
+		
+			116
+			2
+			
+			1987
+		
+	
+	Parsons, L. M. (1987). Imagined spatial transformation of one&#x27;s body. Journal of Experimental Psychology: General, 116 (2), 172-191. https://doi.org/10.1037/0096-3445.116.2.172
+
+
+
+	
+		Purchase decision-making is modulated by vestibular stimulation
+		
+			NPreuss
+		
+		
+			FWMast
+		
+		
+			GHasler
+		
+		10.3389/fnbeh.2014.00051
+		
+	
+	
+		Frontiers in Behavioral Neuroscience
+		
+			8
+			51
+			2014
+		
+	
+	Preuss, N., Mast, F. W., &amp; Hasler, G. (2014). Purchase decision-making is modulated by vestibular stimulation. Frontiers in Behavioral Neuroscience, 8, 51. https://doi.org/10.3389/fnbeh.2014.00051
+
+
+
+	
+		R: A language and environment for statistical computing. R Foundation for Statistical Computing
+		
+			R Core Team.
+		
+		
+		
+			2026
+			Vienna, Austria
+		
+	
+	R Core Team. (2026). R: A language and environment for statistical computing. R Foundation for Statistical Computing. Vienna, Austria. https://www.R-project.org/
+
+
+
+	
+		
+			LRöseler
+		
+		
+			MHein
+		
+		
+			POppong Boakye
+		
+		10.17605/OSF.IO/BRXTD
+		
+		StaRT reports. OSF
+		
+			2025
+		
+	
+	Röseler, L., Hein, M., &amp; Oppong Boakye, P. (2025). StaRT reports. OSF. https : / / doi . org / 10 . 17605 /OSF.IO/BRXTD
+
+
+
+	
+		Imagined own-body transformations during passive self-motion: A replication of van Elk &amp; Blanke
+		
+			SSchnyder
+		
+		
+			MErtl
+		
+		
+	
+	
+		OSF
+		
+			2024. 2014
+		
+	
+	Preregistration
+	Schnyder, S., &amp; Ertl, M. (2024). Imagined own-body transformations during passive self-motion: A replication of van Elk &amp; Blanke (2014) [Preregistration]. OSF. https://osf.io/a3zqm
+
+
+
+	
+		The brain&#x27;s mental rotation network in patients with peripheral vestibular dysfunction
+		
+			CGSchöne
+		
+		
+			GWyssen
+		
+		
+			GMacauda
+		
+		
+			DVibert
+		
+		
+			FWMast
+		
+		10.1093/braincomms/fcag440
+		
+	
+	
+		Brain Communications
+		
+			2026
+		
+	
+	Preprint
+	Schöne, C. G., Wyssen, G., Macauda, G., Vibert, D., &amp; Mast, F. W. (2026). The brain&#x27;s mental rotation network in patients with peripheral vestibular dysfunction [Preprint]. Brain Communications. https: //doi.org/10.1093/braincomms/fcag440
+
+
+
+	
+		Three sequential brain activations encode mental transformations of upright and inverted human bodies: A high resolution evoked potential study
+		
+			TTadi
+		
+		
+			LOverney
+		
+		
+			OBlanke
+		
+		10.1016/j.neuroscience.2009.02.012
+		
+	
+	
+		Neuroscience
+		
+			159
+			4
+			
+			2009
+		
+	
+	Tadi, T., Overney, L., &amp; Blanke, O. (2009). Three sequential brain activations encode mental transformations of upright and inverted human bodies: A high resolution evoked potential study. Neuroscience, 159 (4), 1316-1325. https://doi.org/10.1016/j.neuroscience.2009.02.012
+
+
+
+	
+		Imagined own-body transformations during passive self-motion
+		
+			MVan Elk
+		
+		
+			OBlanke
+		
+		10.1007/s00426-013-0486-8
+		
+	
+	
+		Psychological Research
+		
+			78
+			
+			2014
+		
+	
+	van Elk, M., &amp; Blanke, O. (2014). Imagined own-body transformations during passive self-motion. Psychological Research, 78, 18-27. https://doi.org/10.1007/s00426-013-0486-8
+
+
+
+	
+		ggplot2: Elegant graphics for data analysis
+		
+			HWickham
+		
+		
+		
+			2016
+			Springer-Verlag
+			New York
+		
+	
+	Wickham, H. (2016). ggplot2: Elegant graphics for data analysis. Springer-Verlag New York. https://ggplot2.t idyverse.org
+
+
+
+	
+		Imagined rotations of self versus objects: An fMRI study
+		
+			MWraga
+		
+		
+			JMShephard
+		
+		
+			JAChurch
+		
+		
+			SInati
+		
+		
+			SMKosslyn
+		
+		10.1016/j.neuropsychologia.2004.11.028
+		11.028
+		
+	
+	
+		Neuropsychologia
+		
+			43
+			9
+			
+			2005. 2004
+		
+	
+	Wraga, M., Shephard, J. M., Church, J. A., Inati, S., &amp; Kosslyn, S. M. (2005). Imagined rotations of self versus objects: An fMRI study. Neuropsychologia, 43 (9), 1351-1361. https://doi.org/10.1016/j.neuro psychologia.2004.11.028
+
+
+
+	
+		Imagined head rotations facilitate spatial memory
+		
+			GWyssen
+		
+		
+			FWMast
+		
+		
+			MErtl
+		
+		10.21203/rs.3.rs-1316811/v1
+		
+		
+			2022
+		
+	
+	Preprint Research Square
+	Wyssen, G., Mast, F. W., &amp; Ertl, M. (2022). Imagined head rotations facilitate spatial memory [Preprint]. Research Square. https://doi.org/10.21203/rs.3.rs-1316811/v1
+
+
+
+	
+		MRI scanners impact cognitive processes through magnetic vestibular stimulation
+		
+			GWyssen
+		
+		
+			MMorrison
+		
+		
+			MErtl
+		
+		
+			ASzukics
+		
+		
+			AKorda
+		
+		
+			TWyss
+		
+		
+			MDCaversaccio
+		
+		
+			GMantokoudis
+		
+		
+			FWMast
+		
+		10.31234/osf.io/fpq5v
+		
+	
+	
+		PsyArXiv
+		
+			2026
+		
+	
+	Preprint
+	Wyssen, G., Morrison, M., Ertl, M., Szukics, A., Korda, A., Wyss, T., Caversaccio, M. D., Mantokoudis, G., &amp; Mast, F. W. (2026). MRI scanners impact cognitive processes through magnetic vestibular stimulation [Preprint]. PsyArXiv. https://doi.org/10.31234/osf.io/fpq5v
+
+
+
+	
+		Transformations of visuospatial images
+		
+			JMZacks
+		
+		
+			PMichelon
+		
+		10.1177/1534582305281085
+		
+	
+	
+		Behavioral and Cognitive Neuroscience Reviews
+		
+			4
+			2
+			
+			2005
+		
+	
+	Zacks, J. M., &amp; Michelon, P. (2005). Transformations of visuospatial images. Behavioral and Cognitive Neuroscience Reviews, 4 (2), 96-118. https://doi.org/10.1177/1534582305281085
+
+
+
+	
+		Anisotropy of human horizontal and vertical navigation in real space: Behavioral and PET correlates
+		
+			AZwergal
+		
+		
+			FSchöberl
+		
+		
+			GXiong
+		
+		
+			CPradhan
+		
+		
+			ACovic
+		
+		
+			PWerner
+		
+		
+			CTrapp
+		
+		
+			PBartenstein
+		
+		
+			CLa Fougère
+		
+		
+			KJahn
+		
+		
+			MDieterich
+		
+		
+			TBrandt
+		
+		10.1093/cercor/bhv213
+		
+	
+	
+		Cerebral Cortex
+		
+			26
+			11
+			
+			2016
+		
+	
+	Zwergal, A., Schöberl, F., Xiong, G., Pradhan, C., Covic, A., Werner, P., Trapp, C., Bartenstein, P., la Fougère, C., Jahn, K., Dieterich, M., &amp; Brandt, T. (2016). Anisotropy of human horizontal and vertical navigation in real space: Behavioral and PET correlates. Cerebral Cortex, 26 (11), 4392-4404. https://doi.org/10.1093/cercor/bhv213
+
+
+				</p></details>
+  </div>
+  <div class="sidebar" id="sidebar">
+    <div class="summary-bar">
+      <div class="s"><b>23</b>highlight(s)</div>
+      <div class="s"><b>39</b>finding(s)</div>
+      <div class="s"><b>11</b>anchored</div>
+    </div>
+<h3 class="panel-src">ReproAI reproducibility <span class="cnt">10</span></h3><article class="card yellow" id="card-adv-001"><div class="card-head"><span class="badge yellow">P2</span><span class="card-id">ADV-001</span><a href="#mark-adv-001" class="jump" title="5 highlight(s)">5&times;</a></div><h4>Codebook defines mental rotation direction for the opposite (avatar-rotation) strategy and omits the 2026 columns colored_hand and color_cue</h4><div class="card-body">Codebook: mental_rotation_direction = &#x27;in which direction the figure had to be rotated mentally if the correct strategy (rotating the avatar and not one&#x27;s own body) was used&#x27;; percent_strategy_used = &#x27;... (rotating the avatar&#x27;s body mentally and not one&#x27;s own body)&#x27;. The manuscript (Procedure: &#x27;mentally rotate their own body to align with the figure&#x27;s position&#x27;; &#x27;estimate the percentage of trials in which they mentally rotated their own body&#x27;), the preregistration (77-73) and the analysis Rmd all state the opposite strategy. The two strategies imply opposite rotation directions, so the codebook text inverts the meaning of &#x27;congruent&#x27;. Stimulus images confirm the analysis coding: L90_L shows the figure facing left with its left hand towards the viewer (CCW turn seen from above), R90_L facing right (CW); code maps L -&gt; CCW, R -&gt; CW. The codebook also lists 9 variables while the CSV (regenerated 2026-12-07) has 11 (colored_hand, color_cue missing).<br><br><strong>Impact:</strong> No effect on the reported numbers (analysis coding verified correct against 3 sources), but a reader re-using the data with the codebook would invert the congruency factor.</div></article><article class="card yellow" id="card-adv-002"><div class="card-head"><span class="badge yellow">P2</span><span class="card-id">ADV-002</span><a href="#mark-adv-002" class="jump" title="6 highlight(s)">6&times;</a></div><h4>Table 8 (Deviations from the Preregistration) omits several deviations; the preregistered-exploratory three-way ANOVA is presented without the exploratory label</h4><div class="card-body">The registration promises &#x27;The same design will be used&#x27; (77-25) and outlier exclusion &#x27;the same way as in the original study&#x27; (77-78). Not listed in Table 8: (a) alternating CW/CCW chair direction instead of random order and fixed 2500 ms constant-speed/no-movement phases instead of 2000-3000 ms (both disclosed only as deviations from the original in Table 2); (b) the 2-SD outlier criterion computed on all non-0-degree trials (including error and no-response trials) instead of the original&#x27;s all-trial basis; (c) exclusion of 0-degree, error and no-response trials (not in the registration; RegCheck.app flags this dimension); (d) the rule is implemented two-sided (abs(rt - mean) &gt; 2 SD; 377 slow + 2 fast outliers) whereas registration and manuscript say &#x27;exceeding the participant&#x27;s mean&#x27;. The 2x2x2 ANOVA is registered as &#x27;explorative&#x27; (77-80) but the Abstract reports the three-way interaction as a finding and Section 3.3 introduces it as &#x27;As preregistered&#x27; without saying it was preregistered as exploratory. RegCheck.app (task 44df8901): 9 dimensions, 5 potential deviations, 3 consistent, 1 unclear.<br><br><strong>Impact:</strong> Disclosure completeness; all deviations are minor and the authors&#x27; own analysis already shows the conclusions are robust (see ADV-004 sensitivity).</div></article><article class="card yellow" id="card-adv-003"><div class="card-head"><span class="badge yellow">P2</span><span class="card-id">ADV-003</span><a href="#mark-adv-003" class="jump" title="3 highlight(s)">3&times;</a></div><h4>Software correctness flag is wrong only in the deceleration phase; recoding is undocumented and a deceleration-only chair-direction main effect calls for a timing/logging check</h4><div class="card-body">Raw &#x27;response&#x27; marks 187/5,600 acceleration trials but 2,771/5,600 deceleration trials (49.5%, chance level) as incorrect. Recomputed correctness (pressed button == coloured hand) is ~97% in both phases and reproduces the reported 2.72% errors and 0.16% omissions, so stimulus and response are aligned in the log. The deceleration phase also shows a large chair-direction main effect (CW M = 628 ms vs CCW M = 558 ms, F(1, 19) = 51.05, partial eta^2 = .73) that is absent during acceleration (F = 0.20) and in the original study.<br><br><strong>Impact:</strong> The recomputation is correct, but a phase-specific logging bug plus a phase- and direction-specific RT shift is exactly the pattern a timing/onset artefact would produce; it bears on the central &#x27;no congruency effect during deceleration&#x27; claim.</div></article><article class="card grey" id="card-adv-004"><div class="card-head"><span class="badge grey">P3</span><span class="card-id">ADV-004</span><span class="jump off">no anchor</span></div><h4>Undocumented 3000 ms response window; no-response (3000 ms) and error trials enter the 2-SD outlier mean/SD</h4><div class="card-body">No-response trials are logged with RT = 3000 ms; 180 responses are slower than 1500 ms (max 2893 ms) although the figure is visible for 1500 ms and the acceleration phase ends 1500 ms after stimulus onset. The participant mean/SD for the 2-SD rule includes error and no-response trials. Sensitivity (verify_029.R): computing the rule on correct, responded trials only excludes 6.04% vs 5.77% of trials and gives acceleration interaction F(1, 19) = 17.88, p &lt; .001, partial eta^2 = .48, deceleration F(1, 19) = 0.03, p = .874.<br><br><strong>Impact:</strong> None on conclusions.</div></article><article class="card grey" id="card-adv-005"><div class="card-head"><span class="badge grey">P3</span><span class="card-id">ADV-005</span><span class="jump off">no anchor</span></div><h4>analysis_real_data.Rmd stops at the first ggsave() because ../plots/ is not shipped; README predates the 2026 analyses</h4><div class="card-body">As shipped: &#x27;Error in ggsave(&quot;../plots/plot_acceleration_bw.jpg&quot; ...)&#x27; (directory does not exist). After creating plots/ the full script runs in 8.7 min and reproduces all results. README.html (2024) does not mention the LMM, the plots folder, pandoc/RStudio requirement, R/package versions, or the corrected correctness column; processing.Rmd&#x27;s codebook chunk references an undefined object (data_processed_survey) if the codebook is missing.<br><br><strong>Impact:</strong> Minor; prevents a one-click rerun.</div></article><article class="card grey" id="card-adv-006"><div class="card-head"><span class="badge grey">P3</span><span class="card-id">ADV-006</span><span class="jump off">no anchor</span></div><h4>Three values off by 0.01, incomplete df in appendix tables, &#x27;one-tailed&#x27; label on omnibus F tests, power .79 reported as .80</h4><div class="card-body">Table A3 mental rotation direction F = 0.4947 (printed 0.50); Table A3 rotational phase partial eta^2 = .6546 (printed .66); Table A5 colour cue x chair partial eta^2 = .3048 (printed .31) - consistent across Python, afex and the authors&#x27; own rstatix output, i.e. rounding-level. Age SD = 1.53 printed as 2. Appendix tables give only the denominator df and do not say that Greenhouse-Geisser corrections were applied (A1 orientation 1.41/26.85; A1 mental x orientation 1.40/26.61; A2 three-way 1.55/29.46). Table 6 lists &#x27;Tails: one&#x27; for F tests with standard (non-directional) p values. Exact power of N = 20 for partial eta^2 = .31 (within 1-df effect, alpha = .05) is .791.<br><br><strong>Impact:</strong> Cosmetic.</div></article><article class="card yellow" id="card-adv-007"><div class="card-head"><span class="badge yellow">P2</span><span class="card-id">ADV-007</span><span class="jump off">no anchor</span></div><h4>No 95% CIs for the central effects; &#x27;effect size about the same as the original&#x27; is not formally tested</h4><div class="card-body">Computed here: congruency effect (incongruent - congruent) acceleration 14.89 ms, 95% CI [6.52, 23.27], t(19) = 3.72, dz = 0.83; deceleration 0.34 ms, 95% CI [-8.80, 9.48], dz = 0.02; acceleration-minus-deceleration difference 14.55 ms, 95% CI [1.45, 27.66]. Partial eta^2 replication .42, 95% CI [.09, .63] vs original .31, 95% CI [.02, .56]; three-way .22, 95% CI [.00, .48]. dz original 0.65 vs replication 0.83, z = 0.49, p = .627; small-telescopes d33 of the original = 0.38.<br><br><strong>Impact:</strong> Readers cannot judge precision; the &#x27;about the same&#x27; claim is supported but should be shown.</div></article><article class="card grey" id="card-adv-008"><div class="card-head"><span class="badge grey">P3</span><span class="card-id">ADV-008</span><span class="jump off">no anchor</span></div><h4>LMM robustness model has no by-participant random slopes for congruency/phase (F tests on ~8,978 df)</h4><div class="card-body">Model log(rt) ~ orientation * congruency * phase + (1 + orientation | id). Refit with (1 + orientation + congruency * phase | id) (lmm_random_slopes_029.R, Satterthwaite; singular fit): congruency F(1, 39.8) = 7.61, p = .009; congruency x phase F(1, 35.1) = 4.50, p = .041; acceleration contrast t(65.9) = -3.63, p &lt; .001; deceleration t(31.2) = -0.36, p = .722.<br><br><strong>Impact:</strong> Conclusions hold, with larger p values; the current df overstate the evidence.</div></article><article class="card grey" id="card-adv-009"><div class="card-head"><span class="badge grey">P3</span><span class="card-id">ADV-009</span><span class="jump off">no anchor</span></div><h4>Consent form promises anonymised storage but does not mention public sharing; public files keep the 5-letter participant codes with age, gender, education and testing order</h4><div class="card-body">Consent: &#x27;Ich weiss, dass meine persoenlichen Daten nur in anonymisierter Form gespeichert werden&#x27; and withdrawal &#x27;unter Angabe meines Versuchspersonencodes&#x27; within 24 h. Public files: participant codes (e.g., sub-QIFBV), age in years, gender, education, testing order; N = 20 with 4 men. Re-identification risk is low but not zero if codes are self-generated from personal information.<br><br><strong>Impact:</strong> Low; ethics/consent coverage of public deposit should be confirmed.</div></article><article class="card grey" id="card-adv-010"><div class="card-head"><span class="badge grey">P3</span><span class="card-id">ADV-010</span><span class="jump off">no anchor</span></div><h4>mpc client repository cited in Methods is not publicly accessible</h4><div class="card-body">check_links.py: HTTP 403 redirect to https://gitlab.com/users/sign_in; MetaCheck repository check: &#x27;invalid or inaccessible GitLab repository&#x27;.<br><br><strong>Impact:</strong> Materials badge / reuse of the synchronisation software.</div></article><h3 class="panel-src">Editorial form / desk check <span class="cnt">26</span></h3><article class="card green" id="card-ai-use-statement"><div class="card-head"><span class="badge green">MET</span><span class="card-id">ai-use-statement</span><span class="jump off">no anchor</span></div><h4>AI Use Statement</h4><div class="card-body">Declaration of AI Use: Claude Sonnet 5.5 used for grammar and language correction (p. 17). [Met]</div></article><article class="card yellow" id="card-analysis-plan"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">analysis-plan</span><a href="#mark-analysis-plan" class="jump" title="2 highlight(s)">2&times;</a></div><h4>Analysis Plan</h4><div class="card-body">Table 8 lists the added LMM and spatial-compatibility analyses but omits: alternating CW/CCW chair order and fixed 2500 ms phases (registration: &#x27;same design&#x27;); the outlier rule computed on all non-0-degree trials incl. error/no-response trials and applied two-sided (registration and manuscript: &#x27;exceeding the participant&#x27;s mean ... the same way as in the original study&#x27;); exclusion of 0-degree, error and no-response trials. Add these with reason and influence (our sensitivity analysis shows they do not change the conclusions). [Before peer review]</div></article><article class="card yellow" id="card-analytic-codetransparency"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">analytic-codetransparency</span><span class="jump off">no anchor</span></div><h4>Analytic CodeTransparency</h4><div class="card-body">processing.Rmd and analysis_real_data.Rmd reproduce every reported statistic, but the analysis stops at the first ggsave() because the plots/ folder is not shipped (add dir.create(&#x27;../plots&#x27;, showWarnings = FALSE)). Document in the Methods/README that the raw &#x27;response&#x27; column is wrong for deceleration trials (2,771/5,600 &#x27;incorrect&#x27; vs 187/5,600 during acceleration) and is recomputed, and confirm from the platform logs that deceleration-phase stimulus onset/RT timing is correct for both chair directions (deceleration shows a 70 ms CW &gt; CCW main effect absent during acceleration and in the original). [Before peer review]</div></article><article class="card green" id="card-author-contributions-credit"><div class="card-head"><span class="badge green">MET</span><span class="card-id">author-contributions-credit</span><span class="jump off">no anchor</span></div><h4>Author Contributions (CRediT)</h4><div class="card-body">CRediT roles listed for all three authors (p. 17). [Met]</div></article><article class="card green" id="card-conflicts-of-interest"><div class="card-head"><span class="badge green">MET</span><span class="card-id">conflicts-of-interest</span><a href="#mark-conflicts-of-interest" class="jump" title="1 highlight(s)">1&times;</a></div><h4>Conflicts of Interest</h4><div class="card-body">&#x27;The authors declare no conflict of interest&#x27; (p. 17). [Met]</div></article><article class="card yellow" id="card-data-repository-standards"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">data-repository-standards</span><span class="jump off">no anchor</span></div><h4>Data Repository Standards</h4><div class="card-body">The codebook defines mental_rotation_direction and percent_strategy_used for avatar rotation (&#x27;rotating the avatar and not one&#x27;s own body&#x27;), the opposite of the instructed self-rotation strategy, which would invert &#x27;congruent&#x27; for re-users; colored_hand and color_cue are missing. The README (2024) predates the LMM and does not give R/package versions. Confirm that the consent (&#x27;data stored only in anonymised form&#x27;) covers public OSF deposit and consider sequential IDs instead of participant codes (with age, gender, education, testing order; N = 20, 4 men). [Before peer review]</div></article><article class="card green" id="card-data-transparency"><div class="card-head"><span class="badge green">MET</span><span class="card-id">data-transparency</span><span class="jump off">no anchor</span></div><h4>Data Transparency</h4><div class="card-body">Raw BIDS-style trial data (20 x 560 trials), raw survey data and processed CSVs are on OSF (y9xga, CC BY 4.0); the processed files are regenerated identically from the raw data. [Met]</div></article><article class="card yellow" id="card-effect-size-reporting"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">effect-size-reporting</span><a href="#mark-effect-size-reporting" class="jump" title="1 highlight(s)">1&times;</a></div><h4>Effect Size Reporting</h4><div class="card-body">Partial and generalized eta^2 are reported, but no 95% CIs for central effects and the claim that the effect size was &#x27;about the same as in the original&#x27; is not tested. Our values: congruency effect during acceleration 14.89 ms, 95% CI [6.52, 23.27]; deceleration 0.34 ms [-8.80, 9.48]; partial eta^2 .42 [.09, .63] vs original .31 [.02, .56]; three-way .22 [.00, .48]; dz 0.83 vs 0.65, z = 0.49, p = .627 (small-telescopes d33 = 0.38). [Before peer review]</div></article><article class="card green" id="card-ethical-approval"><div class="card-head"><span class="badge green">MET</span><span class="card-id">ethical-approval</span><span class="jump off">no anchor</span></div><h4>Ethical Approval</h4><div class="card-body">Approved by the Ethics Commission of the Human Sciences Faculty, University of Bern (No. 2023-10-11); written informed consent and debriefing reported (pp. 3 and 17); ethics application, information sheet and consent form are on OSF. Public-deposit coverage of the consent is addressed under Data Repository Standards. [Met]</div></article><article class="card green" id="card-funding-transparency"><div class="card-head"><span class="badge green">MET</span><span class="card-id">funding-transparency</span><a href="#mark-funding-transparency" class="jump" title="1 highlight(s)">1&times;</a></div><h4>Funding Transparency</h4><div class="card-body">&#x27;No 3rd party funding was used to finance this study&#x27; (p. 17). [Met]</div></article><article class="card yellow" id="card-manuscript-text-quality"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">manuscript-text-quality</span><a href="#mark-manuscript-text-quality" class="jump" title="1 highlight(s)">1&times;</a></div><h4>Manuscript Text Quality</h4><div class="card-body">Table 3 uses &#x27;same&#x27;, which is not one of the allowed closeness categories (exact, close, different, does not apply), leaves Remuneration as &#x27;-&#x27;, and gives no description for Language (Lausanne vs Bern); Table 6 links the replication &#x27;Calculation&#x27; column to the preregistration instead of the analysis script; discuss the large deceleration-only chair-direction main effect together with the timing check requested under code transparency. [Before peer review]</div></article><article class="card yellow" id="card-materials-transparency"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">materials-transparency</span><span class="jump off">no anchor</span></div><h4>Materials Transparency</h4><div class="card-body">Stimuli (PNG + Blender file, CC BY 4.0) and procedure are shared. Report the 3000 ms response window (180 responses &gt; 1500 ms, i.e. after stimulus offset and after the acceleration phase ended) and how such responses are treated; the cited mpc client (https://gitlab.com/rehalab/mpc/) redirects to the GitLab sign-in page - make it public or archive the used version. [Before peer review]</div></article><article class="card green" id="card-open-access-availability-preprint"><div class="card-head"><span class="badge green">MET</span><span class="card-id">open-access-availability-preprint</span><span class="jump off">no anchor</span></div><h4>Open Access Availability (Preprint)</h4><div class="card-body">Preprint live at https://doi.org/10.31234/osf.io/eb87d_v2 (PsyArXiv, HTTP 200). [Met]</div></article><article class="card green" id="card-osf-repository-links"><div class="card-head"><span class="badge green">MET</span><span class="card-id">osf-repository-links</span><span class="jump off">no anchor</span></div><h4>OSF / Repository Links</h4><div class="card-body">https://osf.io/y9xga (data, code, materials) and https://osf.io/a3zqm (preregistration) are public and live. [Met]</div></article><article class="card green" id="card-peer-review-transparency"><div class="card-head"><span class="badge green">MET</span><span class="card-id">peer-review-transparency</span><span class="jump off">no anchor</span></div><h4>Peer Review Transparency</h4><div class="card-body">Manuscript is unmasked (author names, affiliations and corresponding author on p. 1), suitable for R2 open peer review; the 21-word transparency statement is present (p. 2). [Met]</div></article><article class="card green" id="card-plagiarism-check"><div class="card-head"><span class="badge green">MET</span><span class="card-id">plagiarism-check</span><span class="jump off">no anchor</span></div><h4>Plagiarism Check</h4><div class="card-body">Open-corpus PlagCheck (Europe PMC &amp; OpenAlex, 120 phrases): 0.0% overlap across 0 sources. [Met]</div></article><article class="card yellow" id="card-references"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">references</span><a href="#mark-references" class="jump" title="1 highlight(s)">1&times;</a></div><h4>References</h4><div class="card-body">All references are cited and all citations are listed; 0 retractions. Add the DOI for Brandt et al. (2014, JESP, 10.1016/j.jesp.2013.10.005); Schoene et al. (2026) is labelled &#x27;[Preprint]&#x27; but carries a Brain Communications article DOI; align the replication reference year in Table 1 (2025) with the preprint version cited (v2). [Before peer review]</div></article><article class="card green" id="card-retractions"><div class="card-head"><span class="badge green">MET</span><span class="card-id">retractions</span><span class="jump off">no anchor</span></div><h4>Retractions</h4><div class="card-body">ChetaMeck RetractionWatch screen: 0 retracted references. [Met]</div></article><article class="card grey" id="card-run-through-problematic-paper-screener"><div class="card-head"><span class="badge grey">NOT CHECKED</span><span class="card-id">run-through-problematic-paper-screener</span><span class="jump off">no anchor</span></div><h4>Run through Problematic Paper Screener</h4><div class="card-body">Not run automatically; remains an Editorial Board manual check if desired. [Not checked]</div></article><article class="card grey" id="card-screen-authors-on-pubpeer"><div class="card-head"><span class="badge grey">NOT CHECKED</span><span class="card-id">screen-authors-on-pubpeer</span><span class="jump off">no anchor</span></div><h4>Screen authors on Pubpeer</h4><div class="card-body">ChetaMeck screened cited references on PubPeer (0 flagged); manual PubPeer screening of the submitting authors was not performed. [Not checked]</div></article><article class="card yellow" id="card-social-impact-responsibility"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">social-impact-responsibility</span><a href="#mark-social-impact-responsibility" class="jump" title="1 highlight(s)">1&times;</a></div><h4>Social Impact &amp; Responsibility</h4><div class="card-body">Section 4.3 is brief and mainly restates that the replication makes the literature more reliable. Expand it to engage concrete societal relevance (e.g., implications for people with vestibular dysfunction, older adults, rehabilitation, or VR/motion-platform use) and sample representation (20 young, right-handed, mostly female psychology students; currently only in Limitations). [Before peer review]</div></article><article class="card yellow" id="card-statistical-reporting-issues"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">statistical-reporting-issues</span><span class="jump off">no anchor</span></div><h4>Statistical Reporting Issues</h4><div class="card-body">Correct three rounding slips (Table A3 mental rotation direction F = 0.49, not 0.50; Table A3 phase partial eta^2 = .65, not .66; Table A5 cue x chair partial eta^2 = .30, not .31) and age SD (1.5, not 2). Report both df in Appendix Tables A1-A6 and state that Greenhouse-Geisser corrections were applied where Mauchly&#x27;s test was significant. Table 6 labels the F tests &#x27;one&#x27;-tailed although the p values are omnibus/non-directional. Exact power of N = 20 for partial eta^2 = .31 is .79, not .80. [Before peer review]</div></article><article class="card green" id="card-study-protocol"><div class="card-head"><span class="badge green">MET</span><span class="card-id">study-protocol</span><span class="jump off">no anchor</span></div><h4>Study Protocol</h4><div class="card-body">Procedure, timing, apparatus, stimuli and questionnaire are described in detail (Figures 2-3, Tables 2-3), with stimuli and ethics materials on OSF. The response deadline (3000 ms) is reported under Materials Transparency. [Met]</div></article><article class="card yellow" id="card-study-registration"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">study-registration</span><a href="#mark-study-registration" class="jump" title="1 highlight(s)">1&times;</a></div><h4>Study Registration</h4><div class="card-body">Preregistered on OSF (a3zqm, Replication Recipe template, registered 2024-02-12, public). Report the data-collection period so readers can confirm the registration preceded data collection, and label the 2 x 2 x 2 phase ANOVA as &#x27;preregistered exploratory&#x27; (registration item 77-80) in the Abstract and Section 3.3 instead of &#x27;As preregistered&#x27;. [Before peer review]</div></article><article class="card green" id="card-supplementary-materials"><div class="card-head"><span class="badge green">MET</span><span class="card-id">supplementary-materials</span><span class="jump off">no anchor</span></div><h4>Supplementary Materials</h4><div class="card-body">Appendix A (full statistical tables) and Appendix B (QQ plots) are included; supplementary data/code on OSF. [Met]</div></article><article class="card yellow" id="card-url-integrity"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">url-integrity</span><span class="jump off">no anchor</span></div><h4>URL Integrity</h4><div class="card-body">16 of 20 checked URLs/DOIs return HTTP 200 (incl. preprint, preregistration, OSF project and original article); 3 publisher/blender pages return bot-blocking 403 on valid pages. https://gitlab.com/rehalab/mpc/ redirects to the GitLab sign-in page (repository not public). [Before peer review]</div></article><h3 class="panel-src">Editorial summary <span class="cnt">3</span></h3><article class="card grey" id="card-automated-manuscript-screening-metacheck-chetameck-plagcheck-links"><div class="card-head"><span class="badge grey">INFO</span><span class="card-id">automated-manuscript-screening-metacheck-chetameck-plagcheck-links</span><span class="jump off">no anchor</span></div><h4>Automated manuscript screening (MetaCheck, ChetaMeck, PlagCheck, links)</h4><div class="card-body">MetaCheck (local R, GROBID XML): StatCheck found no errors in t/F tests; the only imprecise p value is the original study&#x27;s &#x27;p &lt; .05&#x27;; the &#x27;p reported as exactly zero&#x27; is a GROBID artefact of the subscript in &#x27;eta^2_p = .00&#x27;; repository check flags the inaccessible GitLab mpc repository; no pinned R environment.<br>ChetaMeck (filtered): funding and COI detected, data openly available, 1 preregistration found, 0 retractions, 0 miscitations, 0 PubPeer comments. Its &#x27;3 possible F-test errors&#x27; are false positives (all F tests recomputed from the data). Its link check ran during a DNS outage; links were re-verified separately.<br>PlagCheck (Europe PMC &amp; OpenAlex, 120 phrases): 0.0% text overlap, 0 sources.<br>check_links.py: 16 of 20 checked URLs/DOIs return HTTP 200 (incl. preprint PsyArXiv eb87d_v2, preregistration, OSF project and original article); blender.org, Hogrefe and OUP return bot-blocking 403 on valid pages; https://gitlab.com/rehalab/mpc/ redirects to the GitLab sign-in page (not public).<br>Manual reference cross-check: every reference is cited and every citation has a reference (automated orphan flags are line-wrap artefacts); Brandt et al. (2014) lacks its DOI and Schoene et al. (2026) is labelled &#x27;[Preprint]&#x27; although it is a Brain Communications article.</div></article><article class="card grey" id="card-preregistration-vs-reported-study-osf-a3zqm-registered-2024-02-12-regcheck-app-direct-check"><div class="card-head"><span class="badge grey">INFO</span><span class="card-id">preregistration-vs-reported-study-osf-a3zqm-registered-2024-02-12-regcheck-app-direct-check</span><span class="jump off">no anchor</span></div><h4>Preregistration vs reported study (OSF a3zqm, registered 2024-02-12; RegCheck.app + direct check)</h4><div class="card-body">Hypothesis, success criterion (congruency effect during acceleration), N = 20 and the phase-specific 2 x 2 x 3 ANOVAs match the registration; the LMM and spatial-compatibility analyses are disclosed as added analyses in Table 8.<br>Not disclosed in Table 8: alternating CW/CCW chair order and fixed 2500 ms phases (registration: &#x27;The same design will be used&#x27;; disclosed only as deviations from the original in Table 2); the 2-SD outlier rule computed on all non-0-degree trials incl. errors/omissions and applied two-sided (registration: &#x27;the same way as in the original study&#x27;, &#x27;exceeding the participant&#x27;s mean&#x27;); exclusion of 0-degree, error and no-response trials (flagged by RegCheck.app).<br>The 2 x 2 x 2 phase ANOVA was registered as &#x27;explorative&#x27; but appears in the Abstract and as &#x27;As preregistered&#x27; without the exploratory label.<br>The data-collection period is not reported, so the registration date (2024-02-12; raw data uploaded 2024-07-29) cannot be confirmed to precede data collection from the manuscript alone.<br>RegCheck.app (psychology dimension set, private): 9 dimensions, 5 potential deviations (inclusion/exclusion, manipulated variables [180-degree stimulus], measured variables, statistical models, transformations), 3 consistent (hypotheses, data source, sample size), 1 unclear (missing data).</div></article><article class="card grey" id="card-reproai-computational-audit-live-r-run-independent-python-and-r-reimplementations"><div class="card-head"><span class="badge grey">INFO</span><span class="card-id">reproai-computational-audit-live-r-run-independent-python-and-r-reimplementations</span><span class="jump off">no anchor</span></div><h4>ReproAI computational audit (live R run + independent Python and R reimplementations)</h4><div class="card-body">Raw -&gt; processed: the authors&#x27; processing.Rmd and both independent reimplementations regenerate data_processed_chair.csv (11,200 x 11) and data_processed_survey.csv identically.<br>Analysis: analysis_real_data.Rmd stops at the first ggsave() as shipped (plots/ folder missing); with the folder it runs in 8.7 min and reproduces Tables A1-A6 and Table 7 exactly, including the Kenward-Roger LMM (orientation F(2, 18.0) = 68.58; congruency F(1, 8978.6) = 9.63; congruency x phase F(1, 8978.3) = 5.96).<br>All 35 RM-ANOVA effects (incl. Greenhouse-Geisser df 1.41/26.85, 1.40/26.61, 1.55/29.46), all M/SD values in the text, Table 7, error rates, 0-degree RT and demographics reproduce. Rounding-level only: Table A3 mental direction F = 0.4947 (printed 0.50), Table A3 phase partial eta^2 = .6546 (printed .66), Table A5 cue x chair partial eta^2 = .3048 (printed .31); age SD 1.53 printed as 2.<br>Label semantics: stimulus images confirm L-prefixed = CCW and R-prefixed = CW (self-rotation coding used in the analysis), but the codebook defines mental_rotation_direction and percent_strategy_used for avatar rotation (opposite direction) and omits colored_hand and color_cue.<br>Software correctness flag in the raw files is wrong only for deceleration trials (2,771/5,600 &#x27;incorrect&#x27; vs 187/5,600 during acceleration); the authors&#x27; recomputation is correct (~97% accuracy in both phases) but undocumented in the manuscript and README.</div></article>
+  </div>
+</div>
+<script>
+function toggleTheme() {
+  var d = document.documentElement;
+  d.setAttribute('data-theme', d.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+}
+// clicking a card scrolls to its first highlight (if any)
+document.querySelectorAll('.card .jump').forEach(function(a) {
+  a.addEventListener('click', function(e) {
+    e.preventDefault();
+    var fid = this.closest('.card').id.replace('card-','');
+    var m = document.querySelector('mark[data-find="'+fid+'"]');
+    if (m) { m.scrollIntoView({behavior:'smooth', block:'center'});
+               m.style.outline='2px solid '+getComputedStyle(document.documentElement).getPropertyValue('--accent');
+               setTimeout(function(){m.style.outline='';},1500); }
+  });
+});
+// clicking a highlight scrolls to its card
+document.querySelectorAll('mark[data-find]').forEach(function(m) {
+  m.style.cursor='pointer';
+  m.addEventListener('click', function() {
+    var c = document.getElementById('card-'+this.getAttribute('data-find'));
+    if (c) { c.scrollIntoView({behavior:'smooth', block:'center'}); c.style.outline='2px solid #009dd0'; setTimeout(function(){c.style.outline='';},1500); }
+  });
+});
+</script>
+</body></html>

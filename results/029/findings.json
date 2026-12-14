@@ -1,0 +1,148 @@
+{
+  "doi": "10.31234/osf.io/eb87d_v2",
+  "summary": [
+    "This preregistered close replication of van Elk and Blanke (2014) tests whether passive whole-body yaw rotation facilitates mental self-rotation when the implied mental rotation direction matches the chair direction (N = 20, Yaw2 VR chair with head-mounted display, 11,200 trials). The manuscript follows the StaRT template, is unmasked, includes ethics approval (Bern, No. 2023-10-11), CRediT, COI, funding and AI-use statements, and shares raw BIDS data, processed data, R Markdown code, stimuli and the preregistration on OSF under CC BY 4.0.",
+    "Computational reproducibility is exact. A live run of the authors' processing.Rmd regenerates both processed CSVs identically, and analysis_real_data.Rmd (after creating the missing plots/ folder) reproduces Tables A1-A6 and Table 7, including the Kenward-Roger LMM. Independent Python and R reimplementations from the raw files reproduce all 35 ANOVA effects, all descriptive values, error rates (2.72% / 0.16%) and demographics; only three values differ by 0.01 (rounding). The semantic labels were verified against the stimulus images (L = CCW, R = CW), but the shipped codebook defines the mental rotation direction for the opposite (avatar-rotation) strategy.",
+    "The central result is robust: acceleration congruency effect 14.89 ms, 95% CI [6.52, 23.27], partial eta^2 = .42, 95% CI [.09, .63] (original .31 [.02, .56]; dz 0.83 vs 0.65, z = 0.49, p = .627); deceleration 0.34 ms [-8.80, 9.48]. It survives an outlier rule on valid trials only (F = 17.88), excluding the three participants who used the instructed strategy in < 50% of trials (F(1, 16) = 12.08, p = .003), and by-participant random slopes in the LMM (congruency x phase F(1, 35.1) = 4.50, p = .041). RegCheck.app (9 dimensions: 5 potential deviations, 3 consistent, 1 unclear), MetaCheck (StatCheck: no errors), 0.0% text overlap and 0 retractions.",
+    "Revisions before open peer review are minor: (1) correct and complete the codebook; (2) complete Table 8 (alternating chair direction and fixed 2500 ms phases, outlier-rule basis and two-sidedness, exclusion of 0-degree/error/no-response trials), label the three-way ANOVA as preregistered exploratory, and report the data-collection period; (3) document the phase-specific software correctness bug and confirm deceleration-phase timing given the 70 ms CW > CCW deceleration main effect; (4) add 95% CIs for central effects and a formal original-vs-replication comparison, fix three rounding slips, both df with GG note, 'one-tailed' F tests and power .79; (5) report the 3000 ms response window, fix the plots/ folder and README, make the mpc repository accessible, confirm consent for public deposit; (6) strengthen Social Impact & Responsibility and fix Table 3 closeness categories and two references.",
+    "Desk-stage signal: WITHIN_SCOPE_MINOR_REVISION_BEFORE_REVIEW."
+  ],
+  "outcomes": [
+    {
+      "title": "ReproAI computational audit (live R run + independent Python and R reimplementations)",
+      "items": [
+        "Raw -> processed: the authors' processing.Rmd and both independent reimplementations regenerate data_processed_chair.csv (11,200 x 11) and data_processed_survey.csv identically.",
+        "Analysis: analysis_real_data.Rmd stops at the first ggsave() as shipped (plots/ folder missing); with the folder it runs in 8.7 min and reproduces Tables A1-A6 and Table 7 exactly, including the Kenward-Roger LMM (orientation F(2, 18.0) = 68.58; congruency F(1, 8978.6) = 9.63; congruency x phase F(1, 8978.3) = 5.96).",
+        "All 35 RM-ANOVA effects (incl. Greenhouse-Geisser df 1.41/26.85, 1.40/26.61, 1.55/29.46), all M/SD values in the text, Table 7, error rates, 0-degree RT and demographics reproduce. Rounding-level only: Table A3 mental direction F = 0.4947 (printed 0.50), Table A3 phase partial eta^2 = .6546 (printed .66), Table A5 cue x chair partial eta^2 = .3048 (printed .31); age SD 1.53 printed as 2.",
+        "Label semantics: stimulus images confirm L-prefixed = CCW and R-prefixed = CW (self-rotation coding used in the analysis), but the codebook defines mental_rotation_direction and percent_strategy_used for avatar rotation (opposite direction) and omits colored_hand and color_cue.",
+        "Software correctness flag in the raw files is wrong only for deceleration trials (2,771/5,600 'incorrect' vs 187/5,600 during acceleration); the authors' recomputation is correct (~97% accuracy in both phases) but undocumented in the manuscript and README."
+      ]
+    },
+    {
+      "title": "Preregistration vs reported study (OSF a3zqm, registered 2024-02-12; RegCheck.app + direct check)",
+      "items": [
+        "Hypothesis, success criterion (congruency effect during acceleration), N = 20 and the phase-specific 2 x 2 x 3 ANOVAs match the registration; the LMM and spatial-compatibility analyses are disclosed as added analyses in Table 8.",
+        "Not disclosed in Table 8: alternating CW/CCW chair order and fixed 2500 ms phases (registration: 'The same design will be used'; disclosed only as deviations from the original in Table 2); the 2-SD outlier rule computed on all non-0-degree trials incl. errors/omissions and applied two-sided (registration: 'the same way as in the original study', 'exceeding the participant's mean'); exclusion of 0-degree, error and no-response trials (flagged by RegCheck.app).",
+        "The 2 x 2 x 2 phase ANOVA was registered as 'explorative' but appears in the Abstract and as 'As preregistered' without the exploratory label.",
+        "The data-collection period is not reported, so the registration date (2024-02-12; raw data uploaded 2024-07-29) cannot be confirmed to precede data collection from the manuscript alone.",
+        "RegCheck.app (psychology dimension set, private): 9 dimensions, 5 potential deviations (inclusion/exclusion, manipulated variables [180-degree stimulus], measured variables, statistical models, transformations), 3 consistent (hypotheses, data source, sample size), 1 unclear (missing data)."
+      ]
+    },
+    {
+      "title": "Automated manuscript screening (MetaCheck, ChetaMeck, PlagCheck, links)",
+      "items": [
+        "MetaCheck (local R, GROBID XML): StatCheck found no errors in t/F tests; the only imprecise p value is the original study's 'p < .05'; the 'p reported as exactly zero' is a GROBID artefact of the subscript in 'eta^2_p = .00'; repository check flags the inaccessible GitLab mpc repository; no pinned R environment.",
+        "ChetaMeck (filtered): funding and COI detected, data openly available, 1 preregistration found, 0 retractions, 0 miscitations, 0 PubPeer comments. Its '3 possible F-test errors' are false positives (all F tests recomputed from the data). Its link check ran during a DNS outage; links were re-verified separately.",
+        "PlagCheck (Europe PMC & OpenAlex, 120 phrases): 0.0% text overlap, 0 sources.",
+        "check_links.py: 16 of 20 checked URLs/DOIs return HTTP 200 (incl. preprint PsyArXiv eb87d_v2, preregistration, OSF project and original article); blender.org, Hogrefe and OUP return bot-blocking 403 on valid pages; https://gitlab.com/rehalab/mpc/ redirects to the GitLab sign-in page (not public).",
+        "Manual reference cross-check: every reference is cited and every citation has a reference (automated orphan flags are line-wrap artefacts); Brandt et al. (2014) lacks its DOI and Schoene et al. (2026) is labelled '[Preprint]' although it is a Brain Communications article."
+      ]
+    }
+  ],
+  "rows": {
+    "Ethical Approval": {
+      "status": "MET",
+      "comment": "Approved by the Ethics Commission of the Human Sciences Faculty, University of Bern (No. 2023-10-11); written informed consent and debriefing reported (pp. 3 and 17); ethics application, information sheet and consent form are on OSF. Public-deposit coverage of the consent is addressed under Data Repository Standards. [Met]"
+    },
+    "Author Contributions (CRediT)": {
+      "status": "MET",
+      "comment": "CRediT roles listed for all three authors (p. 17). [Met]"
+    },
+    "Conflicts of Interest": {
+      "status": "MET",
+      "comment": "'The authors declare no conflict of interest' (p. 17). [Met]"
+    },
+    "Funding Transparency": {
+      "status": "MET",
+      "comment": "'No 3rd party funding was used to finance this study' (p. 17). [Met]"
+    },
+    "AI Use Statement": {
+      "status": "MET",
+      "comment": "Declaration of AI Use: Claude Sonnet 5.5 used for grammar and language correction (p. 17). [Met]"
+    },
+    "Study Registration": {
+      "status": "REVISE",
+      "comment": "Preregistered on OSF (a3zqm, Replication Recipe template, registered 2024-02-12, public). Report the data-collection period so readers can confirm the registration preceded data collection, and label the 2 x 2 x 2 phase ANOVA as 'preregistered exploratory' (registration item 77-80) in the Abstract and Section 3.3 instead of 'As preregistered'. [Before peer review]"
+    },
+    "Study Protocol": {
+      "status": "MET",
+      "comment": "Procedure, timing, apparatus, stimuli and questionnaire are described in detail (Figures 2-3, Tables 2-3), with stimuli and ethics materials on OSF. The response deadline (3000 ms) is reported under Materials Transparency. [Met]"
+    },
+    "Analysis Plan": {
+      "status": "REVISE",
+      "comment": "Table 8 lists the added LMM and spatial-compatibility analyses but omits: alternating CW/CCW chair order and fixed 2500 ms phases (registration: 'same design'); the outlier rule computed on all non-0-degree trials incl. error/no-response trials and applied two-sided (registration and manuscript: 'exceeding the participant's mean ... the same way as in the original study'); exclusion of 0-degree, error and no-response trials. Add these with reason and influence (our sensitivity analysis shows they do not change the conclusions). [Before peer review]"
+    },
+    "Materials Transparency": {
+      "status": "REVISE",
+      "comment": "Stimuli (PNG + Blender file, CC BY 4.0) and procedure are shared. Report the 3000 ms response window (180 responses > 1500 ms, i.e. after stimulus offset and after the acceleration phase ended) and how such responses are treated; the cited mpc client (https://gitlab.com/rehalab/mpc/) redirects to the GitLab sign-in page - make it public or archive the used version. [Before peer review]"
+    },
+    "Data Transparency": {
+      "status": "MET",
+      "comment": "Raw BIDS-style trial data (20 x 560 trials), raw survey data and processed CSVs are on OSF (y9xga, CC BY 4.0); the processed files are regenerated identically from the raw data. [Met]"
+    },
+    "Analytic CodeTransparency": {
+      "status": "REVISE",
+      "comment": "processing.Rmd and analysis_real_data.Rmd reproduce every reported statistic, but the analysis stops at the first ggsave() because the plots/ folder is not shipped (add dir.create('../plots', showWarnings = FALSE)). Document in the Methods/README that the raw 'response' column is wrong for deceleration trials (2,771/5,600 'incorrect' vs 187/5,600 during acceleration) and is recomputed, and confirm from the platform logs that deceleration-phase stimulus onset/RT timing is correct for both chair directions (deceleration shows a 70 ms CW > CCW main effect absent during acceleration and in the original). [Before peer review]"
+    },
+    "Data Repository Standards": {
+      "status": "REVISE",
+      "comment": "The codebook defines mental_rotation_direction and percent_strategy_used for avatar rotation ('rotating the avatar and not one's own body'), the opposite of the instructed self-rotation strategy, which would invert 'congruent' for re-users; colored_hand and color_cue are missing. The README (2024) predates the LMM and does not give R/package versions. Confirm that the consent ('data stored only in anonymised form') covers public OSF deposit and consider sequential IDs instead of participant codes (with age, gender, education, testing order; N = 20, 4 men). [Before peer review]"
+    },
+    "References": {
+      "status": "REVISE",
+      "comment": "All references are cited and all citations are listed; 0 retractions. Add the DOI for Brandt et al. (2014, JESP, 10.1016/j.jesp.2013.10.005); Schoene et al. (2026) is labelled '[Preprint]' but carries a Brain Communications article DOI; align the replication reference year in Table 1 (2025) with the preprint version cited (v2). [Before peer review]"
+    },
+    "Statistical Reporting Issues": {
+      "status": "REVISE",
+      "comment": "Correct three rounding slips (Table A3 mental rotation direction F = 0.49, not 0.50; Table A3 phase partial eta^2 = .65, not .66; Table A5 cue x chair partial eta^2 = .30, not .31) and age SD (1.5, not 2). Report both df in Appendix Tables A1-A6 and state that Greenhouse-Geisser corrections were applied where Mauchly's test was significant. Table 6 labels the F tests 'one'-tailed although the p values are omnibus/non-directional. Exact power of N = 20 for partial eta^2 = .31 is .79, not .80. [Before peer review]"
+    },
+    "Effect Size Reporting": {
+      "status": "REVISE",
+      "comment": "Partial and generalized eta^2 are reported, but no 95% CIs for central effects and the claim that the effect size was 'about the same as in the original' is not tested. Our values: congruency effect during acceleration 14.89 ms, 95% CI [6.52, 23.27]; deceleration 0.34 ms [-8.80, 9.48]; partial eta^2 .42 [.09, .63] vs original .31 [.02, .56]; three-way .22 [.00, .48]; dz 0.83 vs 0.65, z = 0.49, p = .627 (small-telescopes d33 = 0.38). [Before peer review]"
+    },
+    "URL Integrity": {
+      "status": "REVISE",
+      "comment": "16 of 20 checked URLs/DOIs return HTTP 200 (incl. preprint, preregistration, OSF project and original article); 3 publisher/blender pages return bot-blocking 403 on valid pages. https://gitlab.com/rehalab/mpc/ redirects to the GitLab sign-in page (repository not public). [Before peer review]"
+    },
+    "Retractions": {
+      "status": "MET",
+      "comment": "ChetaMeck RetractionWatch screen: 0 retracted references. [Met]"
+    },
+    "OSF / Repository Links": {
+      "status": "MET",
+      "comment": "https://osf.io/y9xga (data, code, materials) and https://osf.io/a3zqm (preregistration) are public and live. [Met]"
+    },
+    "Supplementary Materials": {
+      "status": "MET",
+      "comment": "Appendix A (full statistical tables) and Appendix B (QQ plots) are included; supplementary data/code on OSF. [Met]"
+    },
+    "Open Access Availability (Preprint)": {
+      "status": "MET",
+      "comment": "Preprint live at https://doi.org/10.31234/osf.io/eb87d_v2 (PsyArXiv, HTTP 200). [Met]"
+    },
+    "Peer Review Transparency": {
+      "status": "MET",
+      "comment": "Manuscript is unmasked (author names, affiliations and corresponding author on p. 1), suitable for R2 open peer review; the 21-word transparency statement is present (p. 2). [Met]"
+    },
+    "Plagiarism Check": {
+      "status": "MET",
+      "comment": "Open-corpus PlagCheck (Europe PMC & OpenAlex, 120 phrases): 0.0% overlap across 0 sources. [Met]"
+    },
+    "Social Impact & Responsibility": {
+      "status": "REVISE",
+      "comment": "Section 4.3 is brief and mainly restates that the replication makes the literature more reliable. Expand it to engage concrete societal relevance (e.g., implications for people with vestibular dysfunction, older adults, rehabilitation, or VR/motion-platform use) and sample representation (20 young, right-handed, mostly female psychology students; currently only in Limitations). [Before peer review]"
+    },
+    "Manuscript Text Quality": {
+      "status": "REVISE",
+      "comment": "Table 3 uses 'same', which is not one of the allowed closeness categories (exact, close, different, does not apply), leaves Remuneration as '-', and gives no description for Language (Lausanne vs Bern); Table 6 links the replication 'Calculation' column to the preregistration instead of the analysis script; discuss the large deceleration-only chair-direction main effect together with the timing check requested under code transparency. [Before peer review]"
+    },
+    "Run through Problematic Paper Screener": {
+      "status": "NOT CHECKED",
+      "comment": "Not run automatically; remains an Editorial Board manual check if desired. [Not checked]"
+    },
+    "Screen authors on Pubpeer": {
+      "status": "NOT CHECKED",
+      "comment": "ChetaMeck screened cited references on PubPeer (0 flagged); manual PubPeer screening of the submitting authors was not performed. [Not checked]"
+    }
+  }
+}
