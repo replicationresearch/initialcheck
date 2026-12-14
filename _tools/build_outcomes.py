@@ -38,6 +38,7 @@ if str(_TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(_TOOLS_DIR))
 import run_regcheck  # noqa: E402
 import check_icons  # noqa: E402
+import ai_disclaimer  # noqa: E402
 
 STATUS_ALIASES = {"BEFORE": "REVISE", "AFTER": "LATER", "NOTCHK": "NOT CHECKED"}
 
@@ -604,6 +605,7 @@ hr{{border:none;border-top:2px solid var(--accent);margin:1.5rem 0}}
 <div class="layout">
 {toc_html}
 <main class="content">
+{ai_disclaimer.disclaimer_html()}
 {regcheck_banner}
 <h2 id="documents">Documents</h2>
 <ul>{doc_list}</ul>

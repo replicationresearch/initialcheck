@@ -21,6 +21,11 @@ from pathlib import Path
 
 import lxml.etree as ET
 
+_TOOLS_DIR = Path(__file__).resolve().parent
+if str(_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TOOLS_DIR))
+import ai_disclaimer  # noqa: E402
+
 
 # ---------------------------------------------------------------------------
 # Severity / status -> colour classes
@@ -617,6 +622,7 @@ mark.h-grey {{ background:#e0e0e0; }}
   </div>
   <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode">◐</button>
 </header>
+{ai_disclaimer.disclaimer_html()}
 <div class="banner">Everything is read-only. Highlights are placed automatically
 from the findings; click a highlight or a card to jump between them.
 <b>{anchored}/{len(cards)}</b> findings have at least one highlight in the text.</div>

@@ -35,6 +35,7 @@ _TOOLS_DIR = Path(__file__).resolve().parent
 if str(_TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(_TOOLS_DIR))
 import run_regcheck  # noqa: E402
+import ai_disclaimer  # noqa: E402
 import check_icons  # noqa: E402
 
 # ---------------------------------------------------------------------------
@@ -743,6 +744,7 @@ def render_index(submissions, out_dir, base, logo):
   <img src="{url_enc(logo)}?v=red" alt="Replication Research (R2)" class="r2-logo">
   <div class="r2-brand"><h1>Initial editorial checks</h1></div>
 </header>
+{ai_disclaimer.disclaimer_html()}
 <p class="r2-description">All manuscripts submitted to Replication Research (R2) are subject to an initial editorial assessment before peer review. The assessment is carried out using the Initial Editorial Assessment Form (M&uuml;ller, M., R&ouml;seler, L., &amp; Wallrich, L., 2026), available on Zenodo at <a href="https://doi.org/10.5281/zenodo.17911972" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.17911972</a>; see also the <a href="TEMPLATE_Initial_Check_Report.html">revised checklist &amp; report template (Version 2.0)</a>.</p>
 <h2>Submissions checked</h2>
 {table}
@@ -941,6 +943,7 @@ def render_submission(sid, path, base, out_dir, root_rel="../", versions=None, c
     {prov_html}
   </div>
 </header>
+{ai_disclaimer.disclaimer_html()}
 {version_bar}
 <div class="r2-actions">
   <a class="btn" href="findings.json" download>JSON</a>
@@ -1006,6 +1009,10 @@ def _ensure_subpage_branding(dest: Path, out_dir: Path, logo: Path):
                     full_bytes = html_file.read_bytes()
                 if b'src="logo.png"' in full_bytes:
                     full_bytes = full_bytes.replace(b'src="logo.png"', b'src="logo.png?v=red"')
+            # AI-generated output disclaimer on every copied report page
+            if full_bytes is None:
+                full_bytes = html_file.read_bytes()
+            full_bytes = ai_disclaimer.inject(full_bytes)
             if full_bytes is not None:
                 html_file.write_bytes(full_bytes)
         except Exception:
