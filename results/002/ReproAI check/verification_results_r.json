@@ -1,0 +1,277 @@
+{
+  "script": "verify_002.R",
+  "data_folder": "exec_check",
+  "holm_2013": {
+    "input": [0.45, 0.33, 0.04],
+    "holm": [0.66, 0.66, 0.12]
+  },
+  "bonferroni_2013": [1, 0.99, 0.12],
+  "fpr_three_outcomes": 0.142625,
+  "power_18_per_group": 0.9613,
+  "power_at_d_0_96": 0.7989,
+  "multiverse_2013": {
+    "count": 14,
+    "all_ci_include_zero": true,
+    "specs": [
+      {
+        "outcome": "anxiety",
+        "baseline": true,
+        "bonferroni": false,
+        "g": -0.221665994773064,
+        "lower": -0.860605492317564,
+        "upper": 0.417273502771436,
+        "includes_zero": true
+      },
+      {
+        "outcome": "anxiety",
+        "baseline": true,
+        "bonferroni": true,
+        "g": -0.221665994773064,
+        "lower": -1.00209270796426,
+        "upper": 0.558760718418136,
+        "includes_zero": true
+      },
+      {
+        "outcome": "anxiety",
+        "baseline": false,
+        "bonferroni": false,
+        "g": 0.0571584727885528,
+        "lower": -0.581781024755947,
+        "upper": 0.696097970333053,
+        "includes_zero": true
+      },
+      {
+        "outcome": "anxiety",
+        "baseline": false,
+        "bonferroni": true,
+        "g": 0.0571584727885528,
+        "lower": -0.723268240402647,
+        "upper": 0.837585185979753,
+        "includes_zero": true
+      },
+      {
+        "outcome": "Distress (pooled)",
+        "baseline": true,
+        "bonferroni": false,
+        "g": 0.17121974799987,
+        "lower": -0.471500455488411,
+        "upper": 0.813939951488151,
+        "includes_zero": true
+      },
+      {
+        "outcome": "discomfort",
+        "baseline": true,
+        "bonferroni": false,
+        "g": 0.205275491667761,
+        "lower": -0.443531725783757,
+        "upper": 0.854082709119278,
+        "includes_zero": true
+      },
+      {
+        "outcome": "discomfort",
+        "baseline": true,
+        "bonferroni": true,
+        "g": 0.205275491667761,
+        "lower": -0.58720405632755,
+        "upper": 0.997755039663071,
+        "includes_zero": true
+      },
+      {
+        "outcome": "Distress (pooled)",
+        "baseline": false,
+        "bonferroni": false,
+        "g": 0.306736343260854,
+        "lower": -0.335983860227427,
+        "upper": 0.949456546749135,
+        "includes_zero": true
+      },
+      {
+        "outcome": "discomfort",
+        "baseline": false,
+        "bonferroni": false,
+        "g": 0.491360543479802,
+        "lower": -0.157446673971715,
+        "upper": 1.14016776093132,
+        "includes_zero": true
+      },
+      {
+        "outcome": "discomfort",
+        "baseline": false,
+        "bonferroni": true,
+        "g": 0.491360543479802,
+        "lower": -0.301119004515508,
+        "upper": 1.28384009147511,
+        "includes_zero": true
+      },
+      {
+        "outcome": "stress",
+        "baseline": false,
+        "bonferroni": false,
+        "g": 0.492040271888971,
+        "lower": -0.156794429237583,
+        "upper": 1.14087497301552,
+        "includes_zero": true
+      },
+      {
+        "outcome": "stress",
+        "baseline": false,
+        "bonferroni": true,
+        "g": 0.492040271888971,
+        "lower": -0.300472845785874,
+        "upper": 1.28455338956382,
+        "includes_zero": true
+      },
+      {
+        "outcome": "stress",
+        "baseline": true,
+        "bonferroni": false,
+        "g": 0.598548354644826,
+        "lower": -0.0502863464817276,
+        "upper": 1.24738305577138,
+        "includes_zero": true
+      },
+      {
+        "outcome": "stress",
+        "baseline": true,
+        "bonferroni": true,
+        "g": 0.598548354644826,
+        "lower": -0.193964763030019,
+        "upper": 1.39106147231967,
+        "includes_zero": true
+      }
+    ]
+  },
+  "multiverse_2015": {
+    "count": 14,
+    "all_ci_include_zero": true,
+    "specs": [
+      {
+        "outcome": "anxiety",
+        "baseline": true,
+        "bonferroni": false,
+        "g": 0.10822973661158,
+        "lower": -0.667684473433731,
+        "upper": 0.884143946656891,
+        "includes_zero": true
+      },
+      {
+        "outcome": "anxiety",
+        "baseline": true,
+        "bonferroni": true,
+        "g": 0.10822973661158,
+        "lower": -0.839503466596497,
+        "upper": 1.05596293981966,
+        "includes_zero": true
+      },
+      {
+        "outcome": "discomfort",
+        "baseline": true,
+        "bonferroni": false,
+        "g": 0.121863700134593,
+        "lower": -0.660708350201926,
+        "upper": 0.904435750471112,
+        "includes_zero": true
+      },
+      {
+        "outcome": "discomfort",
+        "baseline": true,
+        "bonferroni": true,
+        "g": 0.121863700134593,
+        "lower": -0.834001660242337,
+        "upper": 1.07772906051152,
+        "includes_zero": true
+      },
+      {
+        "outcome": "Distress (pooled)",
+        "baseline": true,
+        "bonferroni": false,
+        "g": 0.132377661417401,
+        "lower": -0.644762106792758,
+        "upper": 0.909517429627559,
+        "includes_zero": true
+      },
+      {
+        "outcome": "stress",
+        "baseline": false,
+        "bonferroni": false,
+        "g": 0.179492329955205,
+        "lower": -0.594735094312082,
+        "upper": 0.953719754222493,
+        "includes_zero": true
+      },
+      {
+        "outcome": "stress",
+        "baseline": false,
+        "bonferroni": true,
+        "g": 0.179492329955205,
+        "lower": -0.766180564435433,
+        "upper": 1.12516522434584,
+        "includes_zero": true
+      },
+      {
+        "outcome": "stress",
+        "baseline": true,
+        "bonferroni": false,
+        "g": 0.186218376875372,
+        "lower": -0.588009047391915,
+        "upper": 0.96044580114266,
+        "includes_zero": true
+      },
+      {
+        "outcome": "stress",
+        "baseline": true,
+        "bonferroni": true,
+        "g": 0.186218376875372,
+        "lower": -0.759454517515266,
+        "upper": 1.13189127126601,
+        "includes_zero": true
+      },
+      {
+        "outcome": "anxiety",
+        "baseline": false,
+        "bonferroni": false,
+        "g": 0.254734263782947,
+        "lower": -0.521179946262364,
+        "upper": 1.03064847382826,
+        "includes_zero": true
+      },
+      {
+        "outcome": "anxiety",
+        "baseline": false,
+        "bonferroni": true,
+        "g": 0.254734263782947,
+        "lower": -0.69299893942513,
+        "upper": 1.20246746699102,
+        "includes_zero": true
+      },
+      {
+        "outcome": "Distress (pooled)",
+        "baseline": false,
+        "bonferroni": false,
+        "g": 0.297779255105118,
+        "lower": -0.479360513105041,
+        "upper": 1.07491902331528,
+        "includes_zero": true
+      },
+      {
+        "outcome": "discomfort",
+        "baseline": false,
+        "bonferroni": false,
+        "g": 0.441069379649806,
+        "lower": -0.341502670686713,
+        "upper": 1.22364142998632,
+        "includes_zero": true
+      },
+      {
+        "outcome": "discomfort",
+        "baseline": false,
+        "bonferroni": true,
+        "g": 0.441069379649806,
+        "lower": -0.514795980727124,
+        "upper": 1.39693474002674,
+        "includes_zero": true
+      }
+    ]
+  },
+  "table_comparison_all_match": true
+}

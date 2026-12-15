@@ -1,0 +1,1399 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annotated manuscript - No evidence of differences between hierarchical versus distinction relations in self-based ACT exercises: A critical reanalysis of Foody et al. (2013) and Foody et al. (2015)</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<style>
+:root {
+  --bg:#ffffff; --panel:#f6f6f8; --panel2:#eaeaf0; --line:#dcdce4;
+  --text:#1a1a22; --muted:#6b6b7b; --accent:#009dd0; --link:#1a56db;
+  --green:#2e7d32; --yellow:#c9a227; --red:#c0392b; --orange:#e67e22;
+  --blue:#2980b9; --grey:#7f8c8d;
+}
+[data-theme="dark"] {
+  --bg:#1e1e2e; --panel:#27273a; --panel2:#31314a; --line:#3b3b58;
+  --text:#e6e6ee; --muted:#9a9ab5; --accent:#009dd0; --link:#7aa2f7;
+  --green:#2e7d32; --yellow:#c9a227; --red:#c0392b; --orange:#e67e22;
+  --blue:#2980b9; --grey:#7f8c8d;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Segoe UI',system-ui,sans-serif; margin:0; padding:0;
+       background:var(--bg); color:var(--text); line-height:1.5; }
+header { background:var(--panel); padding:18px 32px; border-bottom:1px solid var(--line);
+         display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.header-left { display:flex; align-items:center; gap:16px; }
+.header-left .logo { height:48px; width:auto; }
+header h1 { margin:0 0 4px; font-size:1.2rem; }
+header .sub { color:var(--muted); margin:0; font-size:.85rem; }
+.theme-toggle { background:var(--panel2); color:var(--text); border:1px solid var(--line);
+                width:38px; height:38px; padding:0; border-radius:8px; cursor:pointer; }
+.banner { background:var(--panel); border-left:4px solid var(--accent); margin:16px 32px;
+          padding:12px 16px; border-radius:6px; font-size:.9rem; }
+.layout { display:flex; gap:24px; align-items:flex-start; max-width:1500px;
+          margin:0 auto; padding:0 32px; }
+.content { flex:1 1 auto; min-width:0; max-width:820px; }
+.sidebar { flex:0 0 360px; position:sticky; top:16px; max-height:calc(100vh - 32px);
+           overflow-y:auto; padding-right:4px; }
+@media (max-width: 1100px) {
+  .layout { flex-direction:column; }
+  .sidebar { position:static; max-height:none; width:100%; overflow:visible; }
+}
+
+/* --- manuscript --- */
+.manuscript { font-family:Georgia,'Times New Roman',serif; font-size:1.05rem; }
+.manuscript p { margin:.85rem 0; text-align:justify; }
+.manuscript h3.sec { font-family:'Segoe UI',system-ui,sans-serif; font-size:1.05rem;
+       margin:1.6rem 0 .6rem; padding:.4rem .6rem; background:var(--panel);
+       border-left:4px solid var(--accent); border-radius:4px; }
+.manuscript .cite { color:var(--muted); font-size:.9em; }
+.manuscript .figure { margin:1.2rem 0; padding:.8rem; background:var(--panel);
+       border:1px solid var(--line); border-radius:6px; }
+.manuscript .figure .cap { font-family:'Segoe UI',system-ui,sans-serif;
+       font-size:.8rem; color:var(--muted); margin-bottom:.5rem; }
+.manuscript .figure table { width:100%; border-collapse:collapse; font-size:.85rem;
+       font-family:'Segoe UI',system-ui,sans-serif; }
+.manuscript .figure table td, .manuscript .figure table th { border:1px solid var(--line);
+       padding:3px 6px; vertical-align:top; }
+.manuscript .figdesc { font-size:.85rem; color:var(--muted); font-family:'Segoe UI',system-ui,sans-serif; }
+.manuscript .figimg { color:var(--muted); font-style:italic; padding:1rem 0; }
+.manuscript .note { font-size:.85rem; color:var(--muted); border-top:1px solid var(--line);
+       padding:.5rem 0; font-family:'Segoe UI',system-ui,sans-serif; }
+details.refs { margin-top:2rem; }
+details.refs summary { cursor:pointer; font-weight:600; color:var(--accent); }
+details.refs p { font-size:.9rem; }
+
+/* --- highlights --- */
+mark { padding:0 .1em; border-radius:2px; }
+mark.h-red { background:#ffcdd2; }
+mark.h-orange { background:#ffe0b2; }
+mark.h-yellow { background:#fff3cd; }
+mark.h-green { background:#c8e6c9; }
+mark.h-blue { background:#bbdefb; }
+mark.h-grey { background:#e0e0e0; }
+
+/* --- sidebar cards --- */
+.panel-src { font-size:.85rem; text-transform:uppercase; letter-spacing:.5px;
+       color:var(--muted); border-bottom:1px solid var(--line); padding-bottom:.3rem;
+       margin:1.2rem 0 .5rem; }
+.panel-src .cnt { background:var(--panel2); color:var(--muted); border-radius:10px;
+       padding:1px 8px; font-size:.75em; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:8px;
+       padding:10px 12px; margin:.6rem 0; border-left:4px solid var(--grey); }
+.card.red { border-left-color:var(--red); }
+.card.orange { border-left-color:var(--orange); }
+.card.yellow { border-left-color:var(--yellow); }
+.card.green { border-left-color:var(--green); }
+.card.blue { border-left-color:var(--blue); }
+.card.grey { border-left-color:var(--grey); }
+.card-head { display:flex; align-items:center; gap:8px; margin-bottom:4px; }
+.badge { font-size:.72rem; padding:2px 8px; border-radius:10px; color:#fff; font-weight:700; }
+.badge.red { background:var(--red); } .badge.orange { background:var(--orange); }
+.badge.yellow { background:var(--yellow); } .badge.green { background:var(--green); }
+.badge.blue { background:var(--blue); } .badge.grey { background:var(--grey); }
+.card-id { font-size:.75rem; color:var(--muted); }
+.card .jump { margin-left:auto; font-size:.8rem; color:var(--link); text-decoration:none; }
+.card .jump:hover { text-decoration:underline; }
+.card .jump.off { color:var(--muted); font-size:.72rem; font-style:italic; }
+.card h4 { margin:.1rem 0 .3rem; font-size:.95rem; }
+.card-body { font-size:.85rem; color:var(--text); }
+.card-body strong { color:var(--text); }
+.summary-bar { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:1rem; }
+.summary-bar .s { background:var(--panel); border:1px solid var(--line); border-radius:8px;
+       padding:6px 12px; font-size:.8rem; }
+.summary-bar .s b { display:block; font-size:1.1rem; color:var(--accent); }
+</style></head><body>
+<header>
+  <div class="header-left">
+    <img src="logo.png" alt="R2" class="logo" onerror="this.style.display='none'">
+    <div>
+      <h1>Annotated manuscript</h1>
+      <p class="sub">No evidence of differences between hierarchical versus distinction relations in self-based ACT exercises: A critical reanalysis of Foody et al. (2013) and Foody et al. (2015) (Submission 002, 2026-12-15)</p>
+    </div>
+  </div>
+  <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode">◐</button>
+</header>
+<div class="r2-ai-disclaimer" role="note" data-r2-ai-disclaimer="1" style="box-sizing:border-box;margin:12px auto;max-width:1100px;padding:10px 16px;background:#fff7e6;border:1px solid #f0c36d;border-left:6px solid #d98e04;border-radius:4px;color:#3d2c00;font:14px/1.45 -apple-system,Segoe UI,Calibri,Carlito,Arial,sans-serif;"><strong style="display:block;margin-bottom:2px;">&#9888; AI-generated assessment: not a final verdict</strong>This is AI-generated output based on R2's standardized initial-check procedure. It is not the final verdict on a submission; it provides an additional basis for judgments on easy-to-check criteria (e.g., whether an ethics statement exists). The editorial team does not adopt any of it without having read the entire article independently of this assessment.</div>
+<div class="r2-retrospective" role="note" data-r2-retrospective="1" style="box-sizing:border-box;margin:12px auto;max-width:1100px;padding:10px 16px;background:#eef4fb;border:1px solid #9cc0e6;border-left:6px solid #2f6fb3;border-radius:4px;color:#102a43;font:14px/1.45 -apple-system,Segoe UI,Calibri,Carlito,Arial,sans-serif;"><strong style="display:block;margin-bottom:2px;">&#8634; Retrospective check: not part of the desk assessment</strong>This check was run retrospectively on 2026-12-15 with the current pipeline and model setup (DeepSeek V4 Flash, reviewed by Claude Opus 5.5), following the current standardized procedure, after the submission had already passed the desk stage (submitted 2026-02-03; stage when checked: Copy-Editing). It was not carried out at the desk assessment, was not sent to the authors at that stage, and did not inform the editorial decisions taken so far. Version checked: PsyArXiv v5 (https://doi.org/10.31234/osf.io/ab7de_v5).</div>
+<div class="banner">Everything is read-only. Highlights are placed automatically
+from the findings; click a highlight or a card to jump between them.
+<b>6/33</b> findings have at least one highlight in the text.</div>
+<div class="layout">
+  <div class="content manuscript" id="manuscript">
+<p>lessons for both scientists and practitioners.&quot; <span class="cite">(Hantula, 2019, pp. 4-5)</span>. Encouragingly, however, the Association for Contextual Behavioral Science&#x27;s Task force on the Strategies and Tactics of Contextual Behavioral Science <span class="cite">Research (2021)</span> recently announced its explicit support for Open Science principles. As such, there appears to be growing support for the idea that behavioral research would be enhanced by examining and enhancing the reproducibility and credibility of its claims.</p><p>To this end, a number of studies have examined the replicability and studies that attempt to tie RFT principles to ACT practices, such as the use of metaphor in therapy (e.g., <span class="cite">Sierra et al., 2016)</span> but have failed to replicate (see <span class="cite">Pendrous et al., 2020</span>; for a series of replies, in order of publication, see <span class="cite">: Hussey, 2020;</span><span class="cite">Hulbert-Williams et al., 2020;</span><span class="cite">Ruiz et al., 2020)</span>. As such, it also seems important to reexamine the credibility of similar claims in this literature, such as <span class="cite">Foody et al. (2013</span><span class="cite">Foody et al. ( , 2015) )</span> This paper evaluates only whether these two studies support this specific claim; it is not an assessment of the ACT-RFT literature as a whole.</p><p>The Impact of <span class="cite">Foody et al. (2013</span><span class="cite">Foody et al. ( , , 2015</span>) <span class="cite">Foody et al. (2013)</span> represents a key article in the on-going debate about the strength of the evidence for ACT&#x27;s core processes and their ties to basic science via RFT (see <span class="cite">Barnes-Holmes et al., 2015;</span><span class="cite">McLoughlin &amp; Roche, 2022)</span>, and is itself stated to be a conceptual replication of previous study by <span class="cite">Luciano et al. (2011)</span>. At the time of writing it has 134 citations on Google Scholar, placing it in the top 1% of most-cited psychology articles <span class="cite">(Hussey &amp; Cummins, 2025)</span>. <span class="cite">Foody et al. (2013)</span> is often cited as evidence for (a) the superiority of hierarchy-based interventions <span class="cite">over distinction-based interventions, and therefore (b)</span> as evidence for ACT&#x27;s concept of Self-As-Context. More generally, <span class="cite">Foody et al. (2013)</span> is often cited as evidence of (c) the link between RFT and ACT, in general. I provide several examples below. These examples are intended to be illustrative rather than a systematic review. I have selected them from sources that are likely to be particularly influential such as textbooks, articles providing introductions to the topic, and articles advocating for the expansion of ACT training (e.g., based on its putative links to RFT). In these examples, it is worth noting the pattern that the articles are cited without interrogating the strength of the evidence provided by <span class="cite">Foody et al. (2013)</span> and without acknowledging that these results failed to replicate in <span class="cite">Foody et al. (2015)</span>. The nature of this failed replication is obscured by the fact that <span class="cite">Foody et al. (2015)</span> state in their abstract that the results &quot;somewhat support&quot; <span class="cite">(Foody et al., 2015, p. 231)</span> for differential efficacy and elsewhere in their discussion that the &quot;current data concord almost entirely with those outcomes [in <span class="cite">Foody et al. (2013)</span>]&quot; <span class="cite">(Foody et al., 2015, p. 241)</span>, when in fact the results of the RM-ANOVAs in <span class="cite">Foody et al. (2015)</span> are all non-significant. I return to this point later. <span class="cite">Foody et al. (2013;</span><span class="cite">2015)</span> are cited in three different chapters of the recently published Oxford Handbook of Acceptance and Commitment Therapy <span class="cite">(Twohig et al., 2023)</span>. In their chapter on &quot;Cognitive Defusion&quot;, a key concept within ACT, <span class="cite">Ruiz et al. (2023)</span> state <span class="cite">&quot;Foody, Barnes-Holmes, Barnes-Holmes, and Luciano (2013)</span> found that Defusion II <span class="cite">[hierarchy]</span> was more efficacious in reducing experimentally induced emotional <mark class="h-analysis-plan" data-find="analysis-plan">distress</mark> than Defusion I <span class="cite">[distinction]</span>.&quot; This takes the conclusions of <span class="cite">Foody et al. (2013)</span> at face value without interrogating the strength of the evidence it provides for the claim. Additionally, they erroneously state <span class="cite">&quot;Foody, Barnes-Holmes, Barnes-Holmes, Rai, and Luciano (2015)</span> found that protocols that included framing ongoing private events through hierarchical relations were more efficacious than those that only introduced deictic relations.&quot; (p. 13). This inaccurately characterizes the null results found by <span class="cite">Foody et al. (2015)</span> as if they support the claim.</p><p>In their chapter on &quot;Clinical behavior analysis and RFT: Conceptualizing psychopathology and its treatment&quot;, <span class="cite">Luciano et al. (2023)</span> cite <span class="cite">Foody et al. (2013)</span> as supportive evidence in the section on &quot;Evidence of hierarchically framing ongoing behavior as a central relational process&quot;. Again, this takes the conclusions of <span class="cite">Foody et al. (2013)</span> at face value without interrogating the strength of the evidence it actually provides for the claim. Additionally, they do not cite the failed replication by <span class="cite">Foody et al. (2015)</span>.</p><p>In their chapter on &quot;A primer on Relational Frame Theory&quot;, Harte &amp; Barnes-Holmes (2023) cite <span class="cite">Foody et al. (2013)</span> as a demonstration of hierarchical framing, again without interrogating the strength of the evidence it provides, and do not cite the failed replication by <span class="cite">Foody et al. (2015)</span>.</p><p>Foody and colleagues&#x27; work is also cited in other influential textbooks. In &quot;Behavior Therapy&quot; (O&#x27;Donohue &amp; Masuda, 2022), the chapter &quot;The Future of Third Wave Cognitive Behavior Therapies&quot; <span class="cite">(Zettle &amp; Masuda, 2022)</span> cites both <span class="cite">Foody et al. (2013)</span> and <span class="cite">Foody et al. (2015)</span> as an illustrative example of the link between RFT and ACT. However, they neither interrogate the strength of the evidence nor mention that the latter article is a failed replication. Additionally, they cite <span class="cite">Sierra et al. (2016)</span> without citing or discussing the failed replication of that study by <span class="cite">Pendrous et al. (2020)</span>.</p><p>Many other examples can be found. In their article advocating for the inclusion of ACT training in Applied Behavior Analysis curricula, <span class="cite">Kelly &amp; Kelly (2021)</span> cite <span class="cite">Foody et al. (2013)</span> as evidence of the link between RFT and ACT. They do not examine the strength of the evidence provided by <span class="cite">Foody et al. (2013)</span> or cite the failed replication by <span class="cite">Foody et al. (2015)</span>. In their article on the same topic, <span class="cite">Dixon and Hayes (2022)</span> cite both articles as supportive evidence without acknowledging that the latter is a failed replication. In their article celebrating the contributions of Murray Sidman, <span class="cite">Law &amp; Hayes (2021)</span> state &quot;understanding how to foster healthy perspective-taking seems central to establishing self-direction, independence, and values-based actions <span class="cite">(Foody et al., 2015)</span>&quot;, which inaccurately characterizes the nature of the failed replication and the general nature of the study and its possible conclusions, which were not related to self-direction, independence, or values-based action. Unfortunately, recent research has demonstrated that such inaccurate and biased citations are surprisingly common in the psychology literature, with roughly 9% of all citations checked grossly misrepresenting the original work <span class="cite">(Cobb et al., 2023)</span>.</p><p>Even replication studies, which might be expected to be more aware of the importance of citing failed replications, fall into this pattern. <span class="cite">Gomide et al. (2024)</span> cite <span class="cite">Foody et al. (2013)</span> favorably, without interrogating the strength of the evidence it provided and without citing the failed replication by <span class="cite">Foody et al. (2015)</span>.</p><p>Of course, it is possible to find examples of more critical readings of <span class="cite">Foody et al. (2013)</span>. For example, <span class="cite">Godbee &amp; Kangas (2022)</span> are more circumspect, stating &quot;Although the differences between hierarchical <span class="cite">[Self-as-Context]</span> (&quot;I am more than my experiences&quot;) and distinction <span class="cite">[Self-as-Context]</span> (&quot;I am not my experiences&quot;) have been researched, there is limited evidence that one type is more effective than the other <span class="cite">(Atkins &amp; Styles, 2016;</span><span class="cite">Foody et al., 2013;</span><span class="cite">Foody et al., 2015)</span>.&quot;</p><p>Is such a critical reading of the results of <span class="cite">Foody et al. (2013)</span> necessary? In the next section, I briefly summarize <span class="cite">Foody et al.&#x27;s (2013)</span> purpose, design, results and conclusions. I then provided critiques of the evidence it presents. Lastly, I present a re-analysis of the results of both <span class="cite">Foody et al. (2013)</span> and <span class="cite">Foody et al. (2015)</span> to assess whether these studies can provide robust evidence for their claims. Summary of <span class="cite">Foody et al. (2013)</span> Stated relevance <span class="cite">Foody et al. (2013)</span> stated the relevance of their study as follows: &quot;The current study is among the first to attempt to target specific relational frames in the context of ACT exercises. In doing so, it fits the broader research agenda of scientific bridge building between ACT and RFT, while recognizing the difficulties inherent in the use of middle level terms, such as self as context and defusion. One of the central ways forward in dealing with middle level terms is to replace them with more functionally sound, empirically tested concepts, such as replacing the terms self as context with distinction or hierarchical deictic relations. Although the present study is only one small step in that direction, it does suggest that RFT concepts may have more clinical application than might have been previously recognized.&quot; <span class="cite">(Foody et al., 2013, p. 387)</span>.</p><h3 class="sec" id="sec-social-impact-responsibility">Social Impact &amp; Responsibility</h3><p>The studies reanalysed here inform clinical practice: Acceptance and Commitment Therapy is a widely disseminated psychotherapy, and the claim that hierarchical framing relieves <mark class="h-analysis-plan" data-find="analysis-plan">distress</mark> better than distinction framing has influenced clinical training and practice, with patients in distress as the indirectly affected and vulnerable party. The social value of this reanalysis lies in helping such training and practice rest on credible evidence. These findings concern the credibility of a specific empirical claim, not clinical guidance; decisions about practice rest on the broader evidence base and clinical judgement. It is equally important to bound the claim. I do not show that ACT is ineffective, that self-as-context is invalid, or that those who report benefiting from these exercises are mistaken, only that the specific data in <span class="cite">Foody et al. (2013</span><span class="cite">Foody et al. ( , 2015) )</span> do not support the specific claim examined. These studies form just one line of inquiry into using RFT to inform ACT. Design and method <span class="cite">Foody et al. (2013)</span> employed a 3 (within: baseline, post distress induction, post ACT intervention) X 2 (between: &quot;hierarchical self as context&quot; vs. &quot;distinction self as context&quot; intervention) mixed between-within design. Three primary outcome measures were assessed at each time point: three single-item visual analogue scales (VAS) &quot;were used as distress ratings and assessed discomfort, anxiety, and stress&quot; <span class="cite">(Foody et al., 2013, p. 376)</span>. Each visual analogue scale required participants to indicated &quot;their level of distress on each scale by placing an X on a printed line that ranged from 0% (e.g., no discomfort) to 100% (e.g., very much discomfort).&quot; <span class="cite">(Foody et al., 2013, p. 376)</span>. Other measures (i.e., the Acceptance and Action Questionnaire II, delivered only at baseline, and a Reactions Questionnaire that served as a manipulation check) are not considered here. Participants completed the VAS at baseline, then completed a distress induction task, then were assessed again (post distress induction), then completed an ACT intervention (randomized to either a &quot;hierarchical self as context&quot; or &quot;distinction self as context&quot; exercise), and then completed the assessments again (post intervention). The analyses included 18 participants per intervention group after exclusions.</p><p>Foody et al. (2015) replicate and extend the original study. In addition to the self-focused distinction and hierarchy conditions present in the first study, they add a variation of each that is other-focused to create four conditions (self-distinction, selfhierarchy, object-distinction, and object-hierarchy). In addition to this, participants each received two cycles of baseline measurement, <mark class="h-analysis-plan" data-find="analysis-plan">distress</mark> induction, post induction measurement, intervention, and post intervention measurement. The study reports twelve participants per condition after exclusions. Data was analyzed both between the four conditions, and also by collapsing the self and other conditions to make a general distinction-hierarchy comparison. The direct replication of the first study would be comparison between self-distinction versus self-hierarchy conditions during the first induction and intervention cycle only, although this analysis is not reported.</p><p><mark class="h-ADV-001" data-find="ADV-001">Hypothesis and claims</mark> <span class="cite">Foody et al. (2013)</span> compared the efficacy of two interventions in relieving experimentally induced distress. Their stated claim was that the &quot;hierarchical self as context&quot; intervention is more effective than the &quot;distinction self as context&quot; intervention at reducing distress, and they state that they therefore conceptually replicated the results of the original study by <span class="cite">Luciano et al. (2011)</span>. The key statistical results they provide to support this claim are the interaction effects between time point and group on the 3 X 2 RM-ANOVAs. A statistically significant result was found for one of the three outcome measures (stress, p = .04; anxiety, p = .45, discomfort, p = .33). No statistical tests compared the groups at specific time points.</p><p>In their own words, they summarize their key findings as follows: &quot;The findings demonstrated superiority of the intervention that focused on hierarchical, rather than distinction, deictic relations in terms of reducing distress.&quot; <span class="cite">(Foody et al., 2013, p. 373)</span>; &quot;The hierarchical intervention only resulted in a reduction in all three dependent measures, including a significant reduction in stress.&quot; (p. 385); and &quot;the hierarchical intervention was significantly effective only in the context of stress, and not in discomfort or anxiety (although both of these were also reduced). <span class="cite">&quot; (p. 385)</span>. This implies that all three outcomes showed descriptive differences in the expected direction, although only stress was statistically significant. <span class="cite">Foody et al. (2015)</span> are inconsistent in their claims about successful replication and extension, and indeed do not use the phrase replication despite there being very strong overlaps with <span class="cite">Foody et al. (2013)</span> and arguably weak overlaps between <span class="cite">Foody et al. (2013)</span> and <span class="cite">Luciano et al. (2011)</span>. I return to this status as a replication later. <span class="cite">Foody et al. (2015)</span> state in their discussion that their study &quot;found little or no differences between the hierarchical and distinction interventions on discomfort and anxiety. However, the results suggest that the hierarchical interventions are of more benefit with regard to the stress measure.&quot; <span class="cite">(Foody et al., 2015, p. 241)</span>. In this sense, the claim is the same as that stated in <span class="cite">Foody et al. (2013)</span>, i.e., effects are only found on the stress outcome measure. However, as I discuss later, these claims are not compatible with the reported statistical results from the RM-ANOVAs, which were all non-significant. I return to this point later.</p><p>Critique of the original method &amp; analyses Status as a replication <span class="cite">Foody et al. (2013)</span> state that &quot;the research was a replication of a previous study by <span class="cite">Luciano et al. (2011)&quot; (p. 384)</span>. In order to assess whether &quot;replication&quot; is an appropriate to label for Foody et al.&#x27;s (2013) study or not -a distinction which influences the evidentiary value it represents for the underlying claim -it is therefore useful to examine the overlap between <span class="cite">Foody et al. (2013)</span> and <span class="cite">Luciano et al. (2011)</span>. <span class="cite">Foody et al. (2013)</span> do acknowledge one important difference between their work and <span class="cite">Luciano et al. (2011)</span> when self-identifying the work as a replication: &quot;the research was a replication … except that we were able to use less intensive interventions with our non-clinical sample&quot; (p. 384). However, many other differences between the study exist but were not acknowledged in <span class="cite">Foody et al. (2013)</span>, including the sample, design, number of follow up periods, outcome measures, and analytic strategy (see Table <span class="cite">1</span>).</p><p>There is no single universally accepted definition of a replication, and there is ongoing debate about what nomenclature and taxonomy is useful in distinguishing between subtypes such as conceptual versus direct replications (e.g., <span class="cite">Derksen &amp; Morawski, 2022)</span>. Regardless of the specific framework used, the very low overlap in the details of the design, method and analyses of <span class="cite">Luciano et al. (2011)</span> and <span class="cite">Foody et al. (2013)</span> suggests that the latter cannot be confidently described as a replication of the same underlying claim.</p><h3 class="sec" id="sec-inconsistent-descriptions-of-the-methods">Inconsistent descriptions of the methods</h3><p>Both <span class="cite">Foody et al. (2013)</span> and Foody et al. (2015) report results from a Reactions Questionnaire that includes references to a car accident, e.g., &quot;Please rate how vivid your thoughts and images were of the car accident&quot; (p. 383, p. 420, respectively). However, neither study&#x27;s method section includes any reference to a car accident. The distress induction procedure in both is stated to be requiring the participant to write out a negative self-referential thought. One possibility is that text from a different study was erroneously copy-pasted into the wrong manuscripts. For example, a previous publication by <span class="cite">Foody et al. (2012)</span> compared two versions of a different distress induction procedure that involved having the participant write the sentence &quot;I hope [participants&#x27; loved one] is in a car accident&quot; (p. 128). Another possibility is that the induction did not occur as stated in the texts of <span class="cite">Foody et al. (2013</span><span class="cite">Foody et al. ( , 2015))</span>, and did in fact use the car crash induction from <span class="cite">Foody et al. (2012)</span>. It is unfortunate that these unexplained references to car accidents got through peer review at two different journals apparently without being detected or corrected.  <span class="cite">2015</span>) are seriously undermined by the lack of a control condition that did not receive an intervention. Control conditions are of course needed to determine causality within an experimental approach. Even more than usual, however, the need for a control condition becomes especially obvious when studying effects that are due to short term manipulations of mood, as in Foody et al.&#x27;s work. Mood inductions tend to produce very short-lasting effects, and mood tends to return to baseline levels within a very short period of time. As such, in order to be able to differentiate between any change in mood due to the intervention vs. due to natural improvement over time, a negative control condition is needed (i.e., where participants are given no intervention).</p><p>This is not a case of &quot;hindsight is 20/20&quot; or a post hoc call for rigor: the authors of <span class="cite">Foody et al. (2013</span><span class="cite">Foody et al. ( , 2015) )</span> developed their distress induction procedure from work that demonstrated this natural return to baseline levels over a short period of time (e.g., 2 minutes). In an article they published the previous year which compared versions of distress induction procedures, <span class="cite">Foody et al. (2012)</span> cited work by <span class="cite">Rachman et al. (1996)</span> and <span class="cite">van den Hout et al. (2002)</span>. Like both <span class="cite">Foody et al. (2013)</span> and <span class="cite">Foody et al. (2015)</span>, these studies recorded anxiety scores using a Visual Analogue Scale, and measured affect at baseline and after a distress induction procedure. However, they also included nointervention conditions to study the natural recovery of baseline mood. Both studies demonstrated that mood returned to baseline after a short delay (two minutes) in the absence of any intervention <span class="cite">(Rachman et al., 1996:</span> Hedges&#x27; 𝑔 ! = 3.24, 95% CI [2.51, 3.97]; van den Hout et al., 2002: 𝑔 ! = 1.17, 95% CI [0.69, 1.64]). I extracted the summary statistics from <span class="cite">Rachman et al. (1996)</span> and <span class="cite">van den Hout et al. (2002)</span> and present them in Figure <span class="cite">1</span>. Note the pattern of effect across timepoints can be seen: participants demonstrate low anxiety at baseline; anxiety was higher at postinduction, and at post-delay it returns nearly to baseline. However, these two studies involved no intervention: the reduction in distress after the delay was spontaneous. <span class="cite">Foody et al. (2013)</span> did not include any such control condition where no intervention was provided, and did not discuss the highly plausible possibility that any reductions in distress after intervention were merely due to</p><p>0 25 50 75 100 Baseline Postinduction Postdelay Time point Anxiety VAS Study Rachman et al. (1996) van den Hout et al. (2002) 0 25 50 75 100 Baseline Postin Time Anxiety VAS</p><p>spontaneous recovery rather than due to their intervention. At the same time, it is plausible that Foody and colleagues were aware of this possibility given that they cited both <span class="cite">Rachman et al. (1996)</span> and <span class="cite">van den Hout et al. (2002)</span> in their earlier publication <span class="cite">(Foody et al., 2012)</span>. As such, in the absence of a control condition, it would be erroneous to conclude from <span class="cite">Foody et al.&#x27;s (2013</span><span class="cite">Foody et al.&#x27;s ( , 2015) )</span> results that the interventions caused reductions in distress between timepoints.</p><p><mark class="h-ADV-001" data-find="ADV-001">How to interpret the results</mark> Note that, for brevity, I report only the original articles&#x27; p values throughout the current article. Full test statistics extracted from the original articles are available in the Supplementary Materials (<span class="cite">osf.io/6wz3p</span>).</p><p>Original results represent weak support We can reasonably assume that these claims were based on the statistical significance of the interaction effects in three mixed within-between RM-ANOVAs that employed the outcome measures as dependent variables (in separate models), time point as withinsubjects independent variable, and condition as between-groups independent variable (p. 381-382), as no other set of results in the article followed this pattern (i.e., of one significant result and two nonsignificant results between outcomes) or has the same degree of relevance to the claim. They reported that the interaction effects were significant for stress (&quot;p = .04&quot;) but not discomfort (&quot;p = .45&quot;) or anxiety (&quot;p = .33&quot;; pp. 381-382). <span class="cite">Foody et al. (2015)</span> reported interaction effects for 6X2 RM-ANOVAs that included additional timepoints but are the closest analogue of the results presented in <span class="cite">Foody et al. (2013)</span>, all of which were non-significant: discomfort (&quot;p = .94&quot;), anxiety (&quot;p = .67&quot;), and stress (&quot;p = .47&quot;; pp. 236-238).</p><p>Applying multiple testing corrections produces null results <span class="cite">Foody et al. (2013)</span> stated that their &quot;findings demonstrated superiority of the intervention that focused on hierarchical, rather than distinction, deictic relations in terms of reducing distress.&quot; <span class="cite">(Foody et al., 2013, p. 373)</span>. However, a few paragraphs later they stated that the effect &quot;was significantly effective only in the context of stress, and not in discomfort or anxiety&quot; <span class="cite">(Foody et al., 2013, p. 385)</span>, that is, significant results were obtained for only one of the three outcome measures, without the use of any familywise error corrections. <span class="cite">Foody et al. (2013)</span> therefore make a disjoint claim, where the alternative hypothesis is accepted on the basis of one or more positive results among multiple tests (whereas a joint claim would require positive results on every test).</p><p>For individual tests, the false positive rate is equal to the alpha value (e.g., 5%) when the test&#x27;s assumptions are met. However, disjoint claims suffer from increased false positive rates, because even a single false positive will cause an incorrect claim. With three outcome measures and an alpha value of 5%, the familywise false positive rate for the general claim can be as high as 14.3% (i.e., when tests are fully independent).</p><p>𝐹𝑃𝑅 = 1 -(1 -𝛼) &quot;(1)</p><p>If one is willing to accept the alternative hypothesis on the basis of any result across multiple outcome measures being statistically significant (i.e., a disjoint claim), each of which has a risk of false positives, some form of familywise alpha correction is necessary to keep the long run false positive rate within the nominal alpha value (e.g., 5%). <span class="cite">Foody et al. (2013)</span> do not employ any alpha corrections, but they can be applied post hoc to the reported RM-ANOVAs&#x27; p values.</p><p>Applying even a relatively liberal correction method such as Holm corrections (implemented using R&#x27;s p.adjust function) to <span class="cite">Foody et al.&#x27;s (2013)</span> interaction effects produces three non-significant adjusted p values (i.e., discomfort: padj = .66, anxiety: padj = .66, stress: padj = .12). Results of <span class="cite">Foody et al.&#x27;s (2015)</span> interaction effects are already non-significant. As such, using the results of their own statistical models with appropriate alpha corrections applied to their results, <span class="cite">Foody et al.&#x27;s (2013)</span> results therefore do not support their conclusion that the hierarchy intervention more effectively relieves distress than the distinction intervention.</p><p>The RM-ANOVAs are not suitable to testing the original claim</p><p>Regardless of the results obtained (i.e., even if all results had been statistically significant), I argue that the RM-ANOVAs cannot by themselves support the claims made about the superiority of the hierarchy condition. By including the baseline scores, the interaction effects do not test the hypothesis that the interventions produce differential effects, because interaction effects could be driven by one or more of the baseline, post induction or post intervention time points. That is, a very different pattern of results that does not represent the superiority of the hierarchy condition in reducing experimentally induced distress could nonetheless produce significant p values for the interaction effect.</p><p>In order to support their claim, an elaborated or alternative analytic strategy would be needed. For example, post hoc contrasts could have been used to test for differences in means between the groups at each time points; or to differences in means at the postintervention time point could have simply been assessed via a t-test; or an ANCOVA could have been used to compare differences in means at the post-intervention time point while controlling for differences at baseline. However, <span class="cite">Foody et al. (2013)</span> do not report any such results. As such, in summary, <span class="cite">Foody et al. (2013)</span> suffers from an absence of appropriate analyses to test their stated claim that the hierarchical condition is superior to the distinction condition.</p><p>Reanalysis In this section, I report the results of a reanalysis that sought to provide a direct test of <span class="cite">Foody et al.&#x27;s (2013)</span> central aim, i.e., &quot;The primary aim of the current study was to compare the relative utility of the two selfbased interventions (distinction versus hierarchical relations) in reducing participants&#x27; discomfort, anxiety, and stress after exposure to the distress induction task.&quot; <span class="cite">(Foody et al., 2013, p. 381)</span>. Specifically, I aimed to compare distress between the two groups at the post intervention time point using independent Welch&#x27;s ttests with Hedges&#x27; g standardized effect sizes (i.e., Cohen&#x27;s d with correction for small sample sizes).</p><p>Of course, data analysis involves multiple decisions, each of which may have more than one plausible and defendable choice. In order to understand the robustness of conclusions across multiple plausible choices, I employed a multiverse analyses (aka specification curves: <span class="cite">Simonsohn et al., 2015;</span><span class="cite">Steegen et al., 2016)</span>. I will return to this analysis after first explaining how results were extracted from the articles.</p><h3 class="sec" id="sec-transparency-and-data-availability">Transparency and data availability</h3><p>All data and code for data processing and analyses are available (<span class="cite">osf.io/ztd8n</span>). All analyses were conducted in R. <mark class="h-study-registration" data-find="study-registration">None of the analyses reported in this article were preregistered.</mark> Supplementary Materials include full test statistics from the original studies&#x27; RM-ANOVAs (see <span class="cite">osf.io/6wz3p</span>). <mark class="h-funding-transparency" data-find="funding-transparency">This research was not supported by funding.</mark> <mark class="h-ai-use-statement" data-find="ai-use-statement">No AI was used in the writing of this article.</mark></p><h3 class="sec" id="sec-attempts-to-obtain-the-original-data">Attempts to obtain the original data</h3><p>In the first instance, I attempted to obtain the original data. I contacted all authors of <span class="cite">Foody et al. (2013)</span> requesting the data. Unfortunately, the first author informed me that the dataset no longer exists. Luckily, however, such tests could be conducted or at least closely approximated based on the summary statistics presented in the original article.</p><h3 class="sec" id="sec-low-statistical-power">Low statistical power</h3><p>It is worth noting that the sample size employed (n = 18 in each of two groups) is very small, and the statistical power they provide to test the hypotheses is therefore likely low. If we followed the logic that the authors have powered the study to observe their smallest effect size of interest, 18 participants per group and a two-sided test would provide 80% power to detect Cohen&#x27;s d = 0.96 between the groups at the post time point. Given that this comparison is a difference in efficacy between two active intervention conditions, there is good a priori reason to believe that differential efficacy is unlikely to reach nearly a Cohen&#x27;s d of one. In one sense, the informativeness of the study could be critiqued on this grounds alone.</p><p>Extraction of summary statistics Independent Welch&#x27;s t-tests and Hedges&#x27; g effect sizes were constructed from summary statistics without access to the raw data, specifically from the sample size (n), mean (M) and standard deviation (SD) for each condition and outcome variable at each time point. Results for both the distinction and hierarchy conditions were extracted from <span class="cite">Foody et al. (2013)</span>. I also extracted results for the same two conditions that were replicated in <span class="cite">Foody et al. (2015)</span>. The two additional conditions included in <span class="cite">Foody et al. (2015:</span> i.e., object-distinction and object-hierarchy) were not extracted, as I focused only on the effects that were replicated. Similarly, although <span class="cite">Foody et al. (2015)</span> employed a second cycle of distress induction and intervention, I examined only the first phase of distress induction and intervention that replicated what was done in <span class="cite">Foody et al. (2013)</span>.</p><p>Sample sizes after exclusions for both conditions were reported in text: &quot;Participants were allocated randomly across two conditions denoted as distinction self as context (N= 18) and hierarchical self as context (N= 18).&quot; <span class="cite">(Foody et al., 2013, p. 375)</span>; &quot;self distinction (N =12); self hierarchy (N =12)&quot; <span class="cite">(Foody et al., 2015, p. 233)</span>.</p><p>For the original study reported in <span class="cite">Foody et al. (2013)</span>, means for each time point were not reported in text, only approximate values for the baseline time point (e.g., &quot;&lt;11&quot;). However, (a) change scores for both conditions between the time points were reported in text <span class="cite">(Foody et al., 2013, pp. 381-383)</span> and (b) means were plotted in Figures <span class="cite">1 to 3</span>. Means for the post intervention time point were therefore calculated in two different ways to validate them against one another: using the mean for that time point extracted from the plots using WebPlotDigitizer <span class="cite">(Marin et al., 2017)</span>; and using the mean for the baseline time point adding the change scores between time points reported in text. Both results produced estimates that were all less than ±0.6 (on a 0 to 100 scale), suggesting that the extracted estimates are very close to the values used to generate the plots. Given their extremely high similarity and the fewer number of steps involved in the latter (and therefore fewer opportunities for errors to be introduced, for example via rounding), I employed the estimates extracted from the plots for the reanalyses.  <span class="cite">2</span>.</p><h3 class="sec" id="sec-standard-deviations-for">Standard Deviations for</h3><p>𝑆𝐷 #$% = 𝑖𝑛𝑡𝑒𝑟𝑣𝑎𝑙 𝑤𝑖𝑑𝑡ℎ 2 × √𝑛(2)</p><p>Hypothesis tests for each outcome variable The means, Standard Deviations, and sample sizes were then used to calculate independent Welch&#x27;s t-tests. This was done by calculating the Standard Errors of the differences in means (SE), t values (t), and degrees of freedom (df) using Equations 3-5 (two-sided tests).</p><p>𝑆𝐸 = = 𝑆𝐷 &amp; &#x27; 𝑛 &amp; + 𝑆𝐷 &#x27; &#x27; 𝑛 &#x27;(3)</p><p>𝑡 = 𝑀 &amp; -𝑀 &#x27; 𝑆𝐸 (4) 𝑑𝑓 = C 𝑆𝐷 &amp; &#x27; 𝑛 &amp; + 𝑆𝐷 &#x27; &#x27; 𝑛 &#x27; D &#x27; 𝑆𝐷 &amp; &#x27; 𝑛 &amp; -1 + 𝑆𝐷 &#x27; &#x27; 𝑛 &#x27; -1(5)</p><p>Hedges&#x27; g effect size, a version of Cohen&#x27;s d with a bias correction for small sample sizes, was calculated using Equation <span class="cite">6</span>. Positive values represent greater reductions in distress in the hierarchical condition then the distinction condition.</p><p>𝑔 = 𝑀 &amp; -𝑀 &#x27; F 𝑆𝐷 &amp; &#x27; + 𝑆𝐷 &#x27; &#x27; 2 × G1 -C 3 4 × (𝑛 &amp; + 𝑛 &#x27; -2) -1 DH (6</p><p>)</p><p>p values and multiple testing corrections When performing multiple tests of a more general hypothesis using multiple correlated outcome measures, as here where measures of anxiety, discomfort, and stress are used to make conclusions about distress more generally, researchers are typically advised to maintain the severity of their hypothesis test (i.e., their false positive rate) using familywise error corrections. Although not doing so provides a weaker test, this may still represent a legitimate choice between researchers (i.e., some may be more willing to provide a weaker test). I therefore calculated both p values (using t and df) and Bonferroni-corrected p values. For Hedges&#x27; g effect sizes, I calculated both 95% Confidence Intervals and 98.33% Confidence Intervals, which correspond to the correct Bonferroni adjustment for three outcome variables (i.e., 1 -[0.05 / 3]). Both intervals were employed in the multiverse analysis to assess the robustness of conclusions to this analytic choice.</p><p>Hypothesis tests using a pooled outcome measure of distress</p><p>As discussed previously, <span class="cite">Foody et al. (2013)</span> make claims in their abstract and discussion regarding the superiority of the hierarchical intervention over the distinction intervention with regard to decreasing &quot;distress&quot; in general rather than with regards to their three component outcome measures (discomfort, anxiety, and stress). Whether or not it is appropriate from a measurement perspective to treat these three ad hoc measures as valid measures of a latent &quot;distress&quot; variable cannot be answered without access to the original data (or possibly via new data collection). Nonetheless, it is possible to calculate a single pooled outcome measure to test this more general claim. This would also serve to avoid any potential issues with regard to how to interpret a mix of significant and nonsignificant results between outcome measures, as observed in <span class="cite">Foody et al. (2013)</span>, where significant results were found for only one of three outcome measures (&quot;stress&quot;) but the authors made more conclusions about &quot;distress&quot;. I therefore calculated pooled means for each condition by averaging them, and pooled Standard Deviations using the following formula. These were used to calculate a further set of Welch&#x27;s t-tests and effect sizes for both the original study and the replication using Equation <span class="cite">7</span>.</p><p>𝑆𝐷 ())*+, = = 𝑆𝐷 &amp; &#x27; + 𝑆𝐷 &#x27; &#x27; + 𝑆𝐷 - &#x27; 3 (7</p><p>)</p><p>Note that because the pooled effect size provides a single test of the hypothesis, no Bonferroni-adjusted version of the Confidence Intervals was corrected. All four outcome measures (anxiety, discomfort, stress, and the pooled outcome measure) were employed in the multiverse analysis in order to attempt to understand the robustness of conclusions to the choice of outcome measure.</p><p>Figure <span class="cite">2</span>. Multiverse plot for the original study <span class="cite">(Foody et al., 2013)</span>. Error bars represent 95% Confidence Intervals.</p><p>Figure <span class="cite">3</span>. Multiverse plot for the replication study&#x27;s direct replication <span class="cite">(Foody et al., 2015)</span>. Error bars represent 95% Confidence Intervals. Controlling for baseline A common analytic decision that must be made when analyzing differences between conditions after an intervention is whether or not to control for baseline differences <span class="cite">(Morris, 2008)</span>. Given only access to the summary statistics and not the original data (i.e., in order to estimate the correlation between time points), it was nonetheless possible to use Morris corrections <span class="cite">(Morris, 2008)</span> to control for these differences (i.e., corrected Hedges&#x27; 𝑔 .)//+.0+, = Hedges&#x27; 𝑔 ()!0120+/3+201)2 -Hedges&#x27; 𝑔 45!+*12+ ). Both Hedges&#x27; g (not correcting for baseline scores) and Hedges&#x27; 𝑔 .)//+.0+, (corrected for baseline scores) were entered into the multiverse analysis in order to assess the robustness of conclusions to this analytic choice.</p><h3 class="sec" id="sec-results">Results</h3><p>Multiverse analyses involve calculating a metric under all permutations of analytic choices using data from a given underlying dataset. In this case, the outcome metric was Hedges&#x27; g (including its variation controlling for baseline scores), and the analytic choices were 1) the outcome measure (anxiety, discomfort, stress, and pooled), 2) whether baseline scores were controlled for or not, and 3) whether corrections for familywise error rate were used to choose the width of the Confidence Interval (95% vs. 98.33%, corresponding to a Bonferroni correction for the three correlated outcomes). This produces 14 different sets of analytic choices: 4 outcomes * 2 baseline control * 2 familywise error corrections, where the familywise corrections are never applied to the pooled outcome given that a single pooled outcome involves only one test and does not need to be corrected.</p><p>Figure <span class="cite">2</span> presents the results of the first multiverse analysis for the data extracted from original study by <span class="cite">Foody et al. (2013)</span>. The upper panel presents the distribution of Hedges&#x27; g effect sizes arranged from lowest to highest values. These plots should be interpreted as follows: each vertical column between the upper and lower panels provides the effect size and its confidence intervals (upper panel) and the analytic choices that produced this effect size (lower panel). For example, the first column on the left of Figure <span class="cite">2</span> presents a Hedges&#x27; g = -0.22 under the analytic choices of the anxiety outcome, controlling for baseline scores, without Bonferroni corrections. Across the columns, the pattern of effect sizes under different analytic choices can be seen. In this case, it demonstrates that statistically significant results (via the exclusion of the zero point from the confidence intervals) are not observed under any set of analytic choices. Figure <span class="cite">3</span> presents the results of the same multiverse analysis applied to data extracted from the replication study by <span class="cite">Foody et al. (2015)</span>. As can be seen from the figures, specifically the failure of all Confidence Intervals to exclude the zero point, no significant differences were found between the distinction and hierarchy conditions at the post-intervention time point under any set of analytic choices in either the original study or the replication. That is, the results very robustly fail to support the original conclusion that &quot;The findings demonstrated superiority of the intervention that focused on hierarchical, rather than distinction, deictic relations in terms of reducing distress.&quot; <span class="cite">(Foody et al., 2013, p. 373)</span>. This result of the reanalysis does not support the conclusion reached by <span class="cite">Foody et al. (2013)</span>.</p><h3 class="sec" id="sec-discussion">Discussion</h3><p>The combined results of the critiques and reanalyses are presented as a decision chart in Figure <span class="cite">4</span>. Starting from the top left, the reader can make one analytic decision at a time: starting with whether the results of <span class="cite">Foody et al.&#x27;s (2013)</span> RM-ANOVAs should simply be accepted on face value; if not, followed by whether merely correcting their results for multiple testing is sufficient; and if not, followed by which form of between groups effect size should be calculated. In summary, no set of analytic choices for <span class="cite">Foody et al. (2013)</span> followed by applying the same choice to the replication study in <span class="cite">Foody et al. (2015)</span> produce (a) a replicable result, and (b) all choices other than accepting <span class="cite">Foody et al.&#x27;s (2013)</span> RM-ANOVA results provide null results for all tests in both studies. Even for that exception, support for the hypothesis is limited to one out of three outcome measures, undermining <span class="cite">Foody et al.&#x27;s (2013)</span> general claim. This is remarkable given the way that the results of <span class="cite">Foody et al. (2013)</span> are referred to in other work, that is, as evidence for the utility of RFT to ACT, and support for the ACT model of psychotherapy (e.g., <span class="cite">Harte &amp; Barnes-Holmes, 2023;</span><span class="cite">Luciano et al., 2023;</span><span class="cite">Ruiz et al., 2023;</span><span class="cite">Zettle &amp; Masuda, 2022)</span>.</p><p>The literature (currently) presents the results of <span class="cite">Foody et al. (2013)</span> as supportive of the claim that interventions to promote hierarchical relations with mental content produce superior therapeutic outcomes to distinction relations; therefore contributing to ACT&#x27;s model of self-as-context and the claim that ACT benefits from its close links to basic RFT research. Closer reinspection suggests that the first link in this evidential chain is not the case, which should therefore undermine all subsequent links in the belief chain. However, correcting these erroneous beliefs in clinicians and scientists will likely be far from trivial.</p><p>The results of this reanalysis are agnostic to whether new, large, well-designed studies are likely to generate evidence for or against the claim that hierarchical relations produce better efficacy than distinction relations, and whether either can out perform a control condition to account for regression to the mean (see Figure <span class="cite">1</span>). These analyses consider only the credibility of the claim with regard to existing data in the paper cited for this claim: currently, there is no credible evidence for the claim based on the data presented by <span class="cite">Foody et al. (2013)</span> or <span class="cite">Foody et al. (2015)</span>.</p><p>Other work attempting to tie RFT principles to ACT practices, such as the use of metaphor in therapy, have also been presented <span class="cite">(Sierra et al., 2016)</span> but have also failed to replicate <span class="cite">(Pendrous et al., 2020</span>; for a series of replies, in order of publication, see <span class="cite">: Hussey, 2020;</span><span class="cite">Hulbert-Williams et al., 2020;</span><span class="cite">Ruiz et al., 2020</span>).</p><p>An isolated case?</p><p>The collective rendering by the ACT/RFT literature of <span class="cite">Foody et al.&#x27;s (2013</span><span class="cite">Foody et al.&#x27;s ( , 2015) )</span> results into an incorrect but widely believed scientific claim should give us pause for thought. Some may be quick to suggest that this is a single unfortunate example. It may be worth recalling that similar appeals to exceptionalism were made early in the replication crisis, and yet the problems kept spreading to new areas of work people previously argued to be unaffected. We must be careful to avoid hubris here too, and instead be open to the possibility that many areas of our work are built on shaky foundations. Only large scale assessment of the credibility and trustworthiness of highly cited or influential work can determine the prevalence of such cases <span class="cite">(Gelman &amp; King, 2025;</span><span class="cite">Hussey &amp; Cummins, 2025;</span><span class="cite">Wilkinson, Heal, Antoniou, et al., 2025;</span><span class="cite">Wilkinson, Heal, Flemyng, et al., 2025)</span>.</p><div class="figure"><div class="cap">Figure 1 .</div><div class="figdesc">Figure 1. Results from no-intervention negative control conditions reported in previous distress induction studies. Points represent means, error bars represent 95% Confidence Intervals.</div></div><div class="figure"><div class="cap">Foody et al. (2013) were recalculated fr</div><div class="figdesc">Foody et al. (2013) were recalculated from the Standard Error intervals reported in their Figures 1 to 3 and their sample sizes using Equation 2. Data extraction was much simpler for Foody et al. (2015) as all means and SDs were reported in Table</div></div><div class="figure"><div class="cap">Figure 4 .</div><div class="figdesc">Figure 4. Flow chart for the interpretation of results from Foody et al. (2013) and Foody et al. (2015)</div></div><div class="figure"><div class="figimg">(figure image)</div></div><div class="figure"><div class="cap">Table 1 .</div><table><tr><td></td><td>Luciano et al. (2011)</td><td>Foody et al. (2013)</td></tr><tr><td>Component of the</td><td>Cognitive fusion</td><td>Self-as-context</td></tr><tr><td>ACT hexaflex</td><td></td><td></td></tr><tr><td>model</td><td></td><td></td></tr><tr><td>Relational responses</td><td>Deictic (here/there) vs. hierarchical</td><td>Distinction (different from) vs. hierarchical</td></tr><tr><td>targeted by</td><td>(containment)</td><td>(containment)</td></tr><tr><td>intervention</td><td></td><td></td></tr><tr><td>Sample</td><td>Adolescent clinical</td><td>Adult healthy</td></tr><tr><td>Design</td><td>Quasi-experiment</td><td>Laboratory analogue study</td></tr><tr><td>Randomization</td><td>No, assignment based on baseline severity</td><td>Yes</td></tr><tr><td>Control condition</td><td>No</td><td>No</td></tr><tr><td>Distress induction</td><td>No</td><td>Yes</td></tr><tr><td>Timepoints</td><td>5 therapy sessions over 4 months</td><td>Single experimental session</td></tr><tr><td>Follow up period</td><td>2 weeks and 4 months</td><td>Single experimental session</td></tr><tr><td>Outcome variables</td><td>Spanish Avoidance and Fusion Questionnaire</td><td>Single-item Visual Analogue Scales for discomfort,</td></tr><tr><td></td><td>(AFQ-S)</td><td>anxiety, and stress (ad hoc measures created for the</td></tr><tr><td></td><td>Accepting without Judgment Scale of the</td><td>study)</td></tr><tr><td></td><td>Kentucky Inventory of Mindfulness Skills</td><td></td></tr><tr><td></td><td>(KIMS)</td><td></td></tr><tr><td></td><td>Impulsive Behavior Inventory (IBI)</td><td></td></tr><tr><td></td><td>Emotional Behavior Inventory (EBI)</td><td></td></tr><tr><td>Primary analysis</td><td>Mann-Whitney U tests</td><td>RM-ANOVAs</td></tr><tr><td>No control condition</td><td></td><td></td></tr></table><div class="figdesc">Comparisons between<span class="cite">Luciano et al. (2011)</span> and<span class="cite">Foody et al. (2013)</span> </div></div><details class="refs"><summary>References</summary><p>Conflict of InterestProf Dermot Barnes-Holmes, one of the authors of <span class="cite">Foody et al. (2013)</span>, was my PhD supervisor between 2010 and 2015. I have not actively collaborated with Prof Barnes-Holmes since 2015. Articles led by third parties of which we were both co-authors were published up to 2018. I declare that I have no other conflicts of interest associated with the publication of this manuscript. I declare that I share a coauthorship with editor of the Journal of Replication Research: the Replication Database, a Big Team Science project with over 100 authors <span class="cite">(Röseler et al., 2024)</span>.&quot;</p><p>CRediT Contributorship Statement <mark class="h-author-contributions-credit" data-find="author-contributions-credit">IH was responsible for all aspects of this research.</mark></p><p>
+
+
+	
+		Scientific ambition: The relationship between Relational Frame Theory and middle-level terms in acceptance and commitment therapy
+		
+			YBarnes-Holmes
+		
+		
+			IHussey
+		
+		
+			CMcenteggart
+		
+		
+			DBarnes-Holmes
+		
+		
+			MFoody
+		
+	
+	
+		The Wiley Handbook of Contextual Behavioral Science
+		
+			RDZettle
+		
+		
+			SCHayes
+		
+		
+			DBarnes-Holmes
+		
+		
+			&amp;ABiglan
+		
+		
+			
+			2015
+			Blackwell-Wiley
+		
+	
+	Barnes-Holmes, Y., Hussey, I., McEnteggart, C., Barnes-Holmes, D., &amp; Foody, M. (2015). Scientific ambition: The relationship between Relational Frame Theory and middle-level terms in acceptance and commitment therapy. In R. D. Zettle, S. C. Hayes, D. Barnes-Holmes, &amp; A. Biglan (Eds.), The Wiley Handbook of Contextual Behavioral Science (pp. 365-382). Blackwell- Wiley.
+
+
+
+	
+		The problem of miscitation in psychological science: Righting the ship
+		
+			CLCobb
+		
+		
+			BCrumly
+		
+		
+			PMontero-Zamora
+		
+		
+			SJSchwartz
+		
+		
+			CRMartínezJr
+		
+		10.1002/9781118489857
+		
+	
+	
+		American Psychologist
+		
+			79
+			2
+			
+			2023
+		
+	
+	http://onlinelibrary.wiley.com/doi/10.1002/97811 18489857.ch18/ Cobb, C. L., Crumly, B., Montero-Zamora, P., Schwartz, S. J., &amp; Martínez Jr., C. R. (2023). The problem of miscitation in psychological science: Righting the ship. American Psychologist, 79(2), 299-311. https://doi.org/10.1037/amp0001138
+
+
+
+	
+		Kinds of Replication: Examining the Meanings of &quot;Conceptual Replication&quot; and &quot;Direct Replication
+		
+			MDerksen
+		
+		
+			JMorawski
+		
+		10.1177/17456916211041116
+		
+	
+	
+		Perspectives on Psychological Science
+		
+			17
+			5
+			
+			2022
+		
+	
+	Derksen, M., &amp; Morawski, J. (2022). Kinds of Replication: Examining the Meanings of &quot;Conceptual Replication&quot; and &quot;Direct Replication.&quot; Perspectives on Psychological Science, 17(5), 1490-1505. https://doi.org/10.1177/17456916211041116
+
+
+
+	
+		On the Disruptive Effects of Behavior Analysis on Behavior Analysis: The High Cost of Keeping Out Acceptance and Commitment Therapy and Training
+		
+			MRDixon
+		
+		
+			SCHayes
+		
+		10.1007/s40617-022-00742-4
+		
+	
+	
+		Behavior Analysis in Practice
+		
+			18
+			
+			2022
+		
+	
+	Dixon, M. R., &amp; Hayes, S. C. (2022). On the Disruptive Effects of Behavior Analysis on Behavior Analysis: The High Cost of Keeping Out Acceptance and Commitment Therapy and Training. Behavior Analysis in Practice, 18, 1-7. https://doi.org/10.1007/s40617-022-00742-4
+
+
+
+	
+		An Empirical Investigation of Hierarchical versus Distinction Relations in a Self-based ACT Exercise
+		
+			MFoody
+		
+		
+			YBarnes-Holmes
+		
+		
+			DBarnes-Holmes
+		
+		
+			CLuciano
+		
+	
+	
+		International Journal of Psychology
+		
+			13
+			3
+			
+			2013
+		
+	
+	Foody, M., Barnes-Holmes, Y., Barnes-Holmes, D., &amp; Luciano, C. (2013). An Empirical Investigation of Hierarchical versus Distinction Relations in a Self-based ACT Exercise. International Journal of Psychology, 13(3), 373-388.
+
+
+
+	
+		An Empirical Investigation of the Role of Self, Hierarchy, and Distinction in a Common Act Exercise
+		
+			MFoody
+		
+		
+			YBarnes-Holmes
+		
+		
+			DBarnes-Holmes
+		
+		
+			LRai
+		
+		
+			CLuciano
+		
+		10.1007/s40732-014-0103-2
+		
+	
+	
+		The Psychological Record
+		
+			65
+			2
+			
+			2015
+		
+	
+	Foody, M., Barnes-Holmes, Y., Barnes-Holmes, D., Rai, L., &amp; Luciano, C. (2015). An Empirical Investigation of the Role of Self, Hierarchy, and Distinction in a Common Act Exercise. The Psychological Record, 65(2), 231-243. https://doi.org/10.1007/s40732-014-0103-2
+
+
+
+	
+		What has happened down here is the winds have changed
+		
+			AGelman
+		
+		
+	
+	
+		Statistical Modeling, Causal Inference, and Social Science
+		
+			2016. September 21
+		
+	
+	Gelman, A. (2016, September 21). What has happened down here is the winds have changed. Statistical Modeling, Causal Inference, and Social Science. http://andrewgelman.com/2016/09/21/what-has- happened-down-here-is-the-winds-have-changed/
+
+
+
+	
+		Social Science Is Broken. Here&#x27;s How to Fix It
+		
+			AGelman
+		
+		
+			AKing
+		
+		
+	
+	
+		The Chronicle of Higher Education
+		
+			2025. February 25
+		
+	
+	Gelman, A., &amp; King, A. (2025, February 25). Social Science Is Broken. Here&#x27;s How to Fix It. The Chronicle of Higher Education. https://www.chronicle.com/article/social-science- is-broken-heres-how-to-fix-it
+
+
+
+	
+		Focusing on the self in context as an emotion regulatory strategy: An evaluation of the &quot;self-as-context&quot; component of ACT compared to cognitive reappraisal in managing stress
+		
+			MGodbee
+		
+		
+			MKangas
+		
+		10.1080/10615806.2021.1985472
+		
+	
+	
+		Stress, &amp; Coping
+		
+			35
+			5
+			
+			2022
+		
+	
+	Anxiety
+	Godbee, M., &amp; Kangas, M. (2022). Focusing on the self in context as an emotion regulatory strategy: An evaluation of the &quot;self-as-context&quot; component of ACT compared to cognitive reappraisal in managing stress. Anxiety, Stress, &amp; Coping, 35(5), 557-573. https://doi.org/10.1080/10615806.2021.1985472
+
+
+
+	
+		Perspective taking reduces the correspondence bias: A systematically replication of Hooper et al. (2015)
+		
+			CPGomide
+		
+		
+			WFPerez
+		
+		
+			CV B BPessôa
+		
+		10.1016/j.jcbs.2024.100735
+		
+	
+	
+		Journal of Contextual Behavioral Science
+		
+			32
+			100735
+			2024
+		
+	
+	Gomide, C. P., Perez, W. F., &amp; Pessôa, C. V. B. B. (2024). Perspective taking reduces the correspondence bias: A systematically replication of Hooper et al. (2015). Journal of Contextual Behavioral Science, 32, 100735. https://doi.org/10.1016/j.jcbs.2024.100735
+
+
+
+	
+		Editorial: Replication and Reliability in Behavior Science and Behavior Analysis: A Call for a Conversation
+		
+			DAHantula
+		
+		10.1007/s40614-019-00194-2
+		
+	
+	
+		Perspectives on Behavior Science
+		
+			42
+			1
+			
+			2019
+		
+	
+	Hantula, D. A. (2019). Editorial: Replication and Reliability in Behavior Science and Behavior Analysis: A Call for a Conversation. Perspectives on Behavior Science, 42(1), 1-11. https://doi.org/10.1007/s40614-019-00194-2
+
+
+
+	
+		A primer on relational frame theory (RFT)
+		
+			CHarte
+		
+		
+			DBarnes-Holmes
+		
+		10.1093/oxfordhb/9780197550076.001.0001
+		
+	
+	
+		The Oxford Handbook of Acceptance and Commitment Therapy
+		
+			MPTwohig
+		
+		
+			MELevin
+		
+		
+			JMPetersen
+		
+		
+			Oxford University Press
+			2023
+		
+	
+	st ed.
+	Harte, C., &amp; Barnes-Holmes, D. (2023). A primer on relational frame theory (RFT). In M. P. Twohig, M. E. Levin, &amp; J. M. Petersen (Eds.), The Oxford Handbook of Acceptance and Commitment Therapy (1st ed.). Oxford University Press. https://doi.org/10.1093/oxfordhb/9780197550076. 001.0001
+
+
+
+	
+		Relational frame theory: A post-Skinnerian account of human language and cognition
+		
+			SCHayes
+		
+		
+			DBarnes-Holmes
+		
+		
+			BRoche
+		
+		
+			2001
+			Kluwer Academic/Plenum Press
+		
+	
+	Hayes, S. C., Barnes-Holmes, D., &amp; Roche, B. (2001). Relational frame theory: A post-Skinnerian account of human language and cognition. Kluwer Academic/Plenum Press.
+
+
+
+	
+		Acceptance and Commitment Therapy: An experiential approach to behavior change
+		
+			SCHayes
+		
+		
+			KStrosahl
+		
+		
+			KGWilson
+		
+		
+			1999
+			Guilford Press
+		
+	
+	Hayes, S. C., Strosahl, K., &amp; Wilson, K. G. (1999). Acceptance and Commitment Therapy: An experiential approach to behavior change. Guilford Press.
+
+
+
+	
+		In search of scope: A response to Ruiz et al. (2020)
+		
+			LHulbert-Williams
+		
+		
+			RPendrous
+		
+		
+			KDHochard
+		
+		
+			NJHulbert-Williams
+		
+		10.1016/j.jcbs.2020.10.008
+		
+	
+	
+		Journal of Contextual Behavioral Science
+		
+			18
+			
+			2020
+		
+	
+	Hulbert-Williams, L., Pendrous, R., Hochard, K. D., &amp; Hulbert-Williams, N. J. (2020). In search of scope: A response to Ruiz et al. (2020). Journal of Contextual Behavioral Science, 18, 306-311. https://doi.org/10.1016/j.jcbs.2020.10.008
+
+
+
+	
+		General claims require generalized effects: A reply to Ruiz et al.&#x27;s (2020) &#x27;A systematic and critical response to Pendrous et al. (2020) replication study
+		
+			IHussey
+		
+		10.31234/osf.io/83z2y
+		
+	
+	
+		PsyArXiv
+		
+			2020
+		
+	
+	Hussey, I. (2020). General claims require generalized effects: A reply to Ruiz et al.&#x27;s (2020) &#x27;A systematic and critical response to Pendrous et al. (2020) replication study.&#x27; PsyArXiv. https://doi.org/10.31234/osf.io/83z2y
+
+
+
+	
+		Postpublication peer-review should focus on highly influential articles
+		
+			IHussey
+		
+		
+			JCummins
+		
+		
+	
+	
+		Mmmdata.Io
+		
+			2025. August 11
+		
+	
+	Hussey, I., &amp; Cummins, J. (2025, August 11). Post- publication peer-review should focus on highly influential articles. Mmmdata.Io. https://mmmdata.io/posts/2025/08/post- publication-peer-review-should-focus-on-highly- influential-articles/
+
+
+
+	
+		Acceptance and Commitment Training in Applied Behavior Analysis: Where Have You Been All My Life? Behavior Analysis in Practice
+		
+			ADKelly
+		
+		
+			MEKelly
+		
+		10.1007/s40617-021-00587-3
+		
+		
+			2021
+			15
+		
+	
+	Kelly, A. D., &amp; Kelly, M. E. (2021). Acceptance and Commitment Training in Applied Behavior Analysis: Where Have You Been All My Life? Behavior Analysis in Practice, 15(1), Article 1. https://doi.org/10.1007/s40617-021-00587-3
+
+
+
+	
+		Murray Sidman: Fostering progress through foundational choices
+		
+			SLaw
+		
+		
+			SCHayes
+		
+		10.1002/jeab.640
+		
+	
+	
+		Journal of the Experimental Analysis of Behavior
+		
+			115
+			1
+			
+			2021
+		
+	
+	Law, S., &amp; Hayes, S. C. (2021). Murray Sidman: Fostering progress through foundational choices. Journal of the Experimental Analysis of Behavior, 115(1), 21-30. https://doi.org/10.1002/jeab.640
+
+
+
+	
+		
+			FLeichsenring
+		
+		
+			AAbbass
+		
+		
+			MJHilsenroth
+		
+		
+			FLeweke
+		
+		
+			PLuyten
+		
+		
+			JRKeefe
+		
+		
+			NMidgley
+		
+		
+			SRabung
+		
+		
+			SSalzer
+		
+		
+			CSteinert
+		
+		10.1017/S003329171600324X
+		
+	
+	
+		Biases in research: Risk factors for nonreplicability in psychotherapy and pharmacotherapy research
+		
+			2017
+			47
+			
+		
+	
+	Leichsenring, F., Abbass, A., Hilsenroth, M. J., Leweke, F., Luyten, P., Keefe, J. R., Midgley, N., Rabung, S., Salzer, S., &amp; Steinert, C. (2017). Biases in research: Risk factors for non- replicability in psychotherapy and pharmacotherapy research. Psychological Medicine, 47(6), 1000-1011. https://doi.org/10.1017/S003329171600324X
+
+
+
+	
+		A Relational Frame Analysis of Defusion Interactions in Acceptance and Commitment Therapy. A Preliminary and Quasi-Experimental Study with At-Risk Adolescents
+		
+			CLuciano
+		
+		
+			FJRuiz
+		
+		
+			RM VTorres
+		
+		
+			VSMar
+		
+	
+	
+		International Journal of Psychology
+		
+			11
+			2
+			
+			2011
+		
+	
+	Luciano, C., Ruiz, F. J., Torres, R. M. V., &amp; Mar, V. S. (2011). A Relational Frame Analysis of Defusion Interactions in Acceptance and Commitment Therapy. A Preliminary and Quasi- Experimental Study with At-Risk Adolescents. International Journal of Psychology, 11(2), 165- 182.
+
+
+
+	
+		Clinical Behavior Analysis and RFT: Conceptualizing Psychopathology and Its Treatment
+		
+			CLuciano
+		
+		
+			NTörneke
+		
+		
+			FJRuiz
+		
+		10.1093/oxfordhb/9780197550076.013.5
+		
+	
+	
+		The Oxford Handbook of Acceptance and Commitment Therapy
+		
+			MPTwohig
+		
+		
+			MELevin
+		
+		
+			JMPetersen
+		
+		
+			Oxford University Press
+			2023
+			
+		
+	
+	st ed.
+	Luciano, C., Törneke, N., &amp; Ruiz, F. J. (2023). Clinical Behavior Analysis and RFT: Conceptualizing Psychopathology and Its Treatment. In M. P. Twohig, M. E. Levin, &amp; J. M. Petersen (Eds.), The Oxford Handbook of Acceptance and Commitment Therapy (1st ed., pp. 109-142). Oxford University Press. https://doi.org/10.1093/oxfordhb/9780197550076. 013.5
+
+
+
+	
+		WebPlotDigitizer, a polyvalent and free software to extract spectra from old astronomical publications: Application to ultraviolet spectropolarimetry
+		
+			FMarin
+		
+		
+			ARohatgi
+		
+		
+			SCharlot
+		
+		arXiv:1708.02025
+		
+		
+			2017
+		
+	
+	Marin, F., Rohatgi, A., &amp; Charlot, S. (2017). WebPlotDigitizer, a polyvalent and free software to extract spectra from old astronomical publications: Application to ultraviolet spectropolarimetry (arXiv:1708.02025). arXiv. http://arxiv.org/abs/1708.02025
+
+
+
+	
+		ACT: A Process-Based Therapy in search of a process
+		
+			SMcloughlin
+		
+		
+			BTRoche
+		
+		10.1016/j.beth.2022.07.010
+		
+	
+	
+		Behavior Therapy
+		
+			54
+			6
+			
+			2022
+		
+	
+	McLoughlin, S., &amp; Roche, B. T. (2022). ACT: A Process-Based Therapy in search of a process. Behavior Therapy, 54(6), 939-955. https://doi.org/10.1016/j.beth.2022.07.010
+
+
+
+	
+		Estimating Effect Sizes From Pretest-Posttest-Control Group Designs
+		
+			SBMorris
+		
+		10.1177/1094428106291059
+		
+	
+	
+		Organizational Research Methods
+		
+			11
+			2
+			
+			2008
+		
+	
+	Morris, S. B. (2008). Estimating Effect Sizes From Pretest-Posttest-Control Group Designs. Organizational Research Methods, 11(2), 364-386. https://doi.org/10.1177/1094428106291059
+
+
+
+	
+		Behavior therapy: First, second, and third waves
+		10.1007/978-3-031-11677-3
+		
+		O&#x27;Donohue, W., &amp; Masuda, A.
+		
+			2022
+			Springer Nature
+		
+	
+	O&#x27;Donohue, W., &amp; Masuda, A. (Eds.). (2022). Behavior therapy: First, second, and third waves. Springer Nature. https://doi.org/10.1007/978-3- 031-11677-3
+
+
+
+	
+		Appetitive augmental functions and common physical properties in a pain-tolerance metaphor: An extended replication
+		
+			RPendrous
+		
+		
+			LHulbert-Williams
+		
+		
+			KDHochard
+		
+		
+			NJHulbert-Williams
+		
+		10.1016/j.jcbs.2020.02.003
+		
+	
+	
+		Journal of Contextual Behavioral Science
+		
+			16
+			
+			2020
+		
+	
+	Pendrous, R., Hulbert-Williams, L., Hochard, K. D., &amp; Hulbert-Williams, N. J. (2020). Appetitive augmental functions and common physical properties in a pain-tolerance metaphor: An extended replication. Journal of Contextual Behavioral Science, 16, 17-24. https://doi.org/10.1016/j.jcbs.2020.02.003
+
+
+
+	
+		How to remain neutral: An experimental analysis of neutralization
+		
+			SRachman
+		
+		
+			RShafran
+		
+		
+			DMitchell
+		
+		
+			JTrant
+		
+		
+			BTeachman
+		
+		10.1016/S0005-7967(96)00051-4
+		
+	
+	
+		Behaviour Research and Therapy
+		
+			34
+			11-12
+			
+			1996
+		
+	
+	Rachman, S., Shafran, R., Mitchell, D., Trant, J., &amp; Teachman, B. (1996). How to remain neutral: An experimental analysis of neutralization. Behaviour Research and Therapy, 34(11-12), 889-898. https://doi.org/10.1016/S0005-7967(96)00051-4
+
+
+
+	
+		The Replication Database: Documenting the Replicability of Psychological Science
+		
+			LRöseler
+		
+		
+			LKaiser
+		
+		
+			CDoetsch
+		
+		
+			NKlett
+		
+		
+			CSeida
+		
+		
+			ASchütz
+		
+		
+			BAczel
+		
+		
+			NAdelina
+		
+		
+			VAgostini
+		
+		
+			SAlarie
+		
+		
+			NAlbayrak-Aydemir
+		
+		
+			AAldoh
+		
+		
+			AHAl-Hoorie
+		
+		
+			FAzevedo
+		
+		
+			BJBaker
+		
+		
+			CLBarth
+		
+		
+			JBeitner
+		
+		
+			CBrick
+		
+		
+			HBrohmer
+		
+		
+			YZhang
+		
+		10.5334/jopd.101
+		
+	
+	
+		Journal of Open Psychology Data
+		
+			12
+			1
+			2024
+		
+	
+	Röseler, L., Kaiser, L., Doetsch, C., Klett, N., Seida, C., Schütz, A., Aczel, B., Adelina, N., Agostini, V., Alarie, S., Albayrak-Aydemir, N., Aldoh, A., Al-Hoorie, A. H., Azevedo, F., Baker, B. J., Barth, C. L., Beitner, J., Brick, C., Brohmer, H., … Zhang, Y. (2024). The Replication Database: Documenting the Replicability of Psychological Science. Journal of Open Psychology Data, 12(1), 8. https://doi.org/10.5334/jopd.101
+
+
+
+	
+		Cognitive defusion
+		
+			FJRuiz
+		
+		
+			BGil-Luciano
+		
+		
+			MASegura-Vargas
+		
+		10.1093/oxfordhb/9780197550076.001.0001
+		
+	
+	
+		The Oxford Handbook of Acceptance and Commitment Therapy
+		
+			MPTwohig
+		
+		
+			MELevin
+		
+		
+			JMPetersen
+		
+		
+			Oxford University Press
+			2023
+		
+	
+	Ruiz, F. J., Gil-Luciano, B., &amp; Segura-Vargas, M. A. (2023). Cognitive defusion. In M. P. Twohig, M. E. Levin, &amp; J. M. Petersen (Eds.), The Oxford Handbook of Acceptance and Commitment Therapy. Oxford University Press. https://doi.org/10.1093/oxfordhb/9780197550076. 001.0001
+
+
+
+	
+		A systematic and critical response to Pendrous et al. (2020) replication study
+		
+			FJRuiz
+		
+		
+			CLuciano
+		
+		
+			MASierra
+		
+		10.1016/j.jcbs.2020.04.011
+		
+	
+	
+		Journal of Contextual Behavioral Science
+		
+			17
+			
+			2020
+		
+	
+	Ruiz, F. J., Luciano, C., &amp; Sierra, M. A. (2020). A systematic and critical response to Pendrous et al. (2020) replication study. Journal of Contextual Behavioral Science, 17, 39-45. https://doi.org/10.1016/j.jcbs.2020.04.011
+
+
+
+	
+		The Role of Common Physical Properties and Augmental Functions in Metaphor Effect
+		
+			MASierra
+		
+		
+			FJRuiz
+		
+		
+			CLFlórez
+		
+		
+			DRHernández
+		
+		
+			CLuciano
+		
+	
+	
+		International Journal of Psychology
+		
+			16
+			3
+			
+			2016
+		
+	
+	Sierra, M. A., Ruiz, F. J., Flórez, C. L., Hernández, D. R., &amp; Luciano, C. (2016). The Role of Common Physical Properties and Augmental Functions in Metaphor Effect. International Journal of Psychology, 16(3), 265-279.
+
+
+
+	
+		
+			USimonsohn
+		
+		
+			JPSimmons
+		
+		
+			LDNelson
+		
+		
+		Specification Curve: Descriptive and Inferential Statistics on All Reasonable Specifications
+		
+			2015
+		
+	
+	Simonsohn, U., Simmons, J. P., &amp; Nelson, L. D. (2015). Specification Curve: Descriptive and Inferential Statistics on All Reasonable Specifications. https://papers.ssrn.com/sol3/papers.cfm?abstract _id=2694998
+
+
+
+	
+		A short (personal) future history of revolution 2.0
+		
+			BASpellman
+		
+		10.1177/1745691615609918
+		
+	
+	
+		Perspectives on Psychological Science
+		
+			10
+			6
+			
+			2015
+		
+	
+	Spellman, B. A. (2015). A short (personal) future history of revolution 2.0. Perspectives on Psychological Science, 10(6), 886-899. https://doi.org/10.1177/1745691615609918
+
+
+
+	
+		Increasing transparency through a multiverse analysis
+		
+			SSteegen
+		
+		
+			FTuerlinckx
+		
+		
+			AGelman
+		
+		
+			WVanpaemel
+		
+	
+	
+		Perspectives on Psychological Science
+		
+			11
+			5
+			
+			2016
+		
+	
+	Steegen, S., Tuerlinckx, F., Gelman, A., &amp; Vanpaemel, W. (2016). Increasing transparency through a multiverse analysis. Perspectives on Psychological Science, 11(5), 702-712.
+
+
+
+	
+		Psychology&#x27;s Replication Crisis and Clinical Psychological Science
+		
+			JLTackett
+		
+		
+			CMBrandes
+		
+		
+			KMKing
+		
+		
+			KEMarkon
+		
+		10.1146/annurev-clinpsy-050718-095710
+		
+	
+	
+		Annual Review of Clinical Psychology
+		
+			15
+			1
+			
+			2019
+		
+	
+	Tackett, J. L., Brandes, C. M., King, K. M., &amp; Markon, K. E. (2019). Psychology&#x27;s Replication Crisis and Clinical Psychological Science. Annual Review of Clinical Psychology, 15(1), 579-604. https://doi.org/10.1146/annurev-clinpsy-050718- 095710
+
+
+
+	
+		Task Force on the Strategies and Tactics of Contextual Behavioral Science Research
+		
+	
+	
+		Adoption of Open Science Recommendations | Association for Contextual Behavioral Science
+		
+			2021
+		
+	
+	Task Force on the Strategies and Tactics of Contextual Behavioral Science Research. (2021). Adoption of Open Science Recommendations | Association for Contextual Behavioral Science. https://contextualscience.org/news/adoption_of _open_science_recommendations
+
+
+
+	
+		
+			MPTwohig
+		
+		
+			MELevin
+		
+		
+			Petersen
+		
+		10.1093/oxfordhb/9780197550076.001.0001
+		
+		The Oxford Handbook of Acceptance and Commitment Therapy
+		
+			JM
+		
+		
+			Oxford University Press
+			2023
+		
+	
+	st ed.
+	Twohig, M. P., Levin, M. E., &amp; Petersen, J. M. (Eds.). (2023). The Oxford Handbook of Acceptance and Commitment Therapy (1st ed.). Oxford University Press. https://doi.org/10.1093/oxfordhb/9780197550076. 001.0001
+
+
+
+	
+		Instructed neutralization, spontaneous neutralization and prevented neutralization after an obsession-like thought
+		
+			MVan Den Hout
+		
+		
+			MKindt
+		
+		
+			TWeiland
+		
+		
+			MPeters
+		
+		10.1016/S0005-7916
+		
+	
+	
+		Journal of Behavior Therapy and Experimental Psychiatry
+		
+			33
+			3-4
+			
+			2002
+		
+	
+	van den Hout, M., Kindt, M., Weiland, T., &amp; Peters, M. (2002). Instructed neutralization, spontaneous neutralization and prevented neutralization after an obsession-like thought. Journal of Behavior Therapy and Experimental Psychiatry, 33(3-4), 177-189. https://doi.org/10.1016/S0005- 7916(02)00048-4
+
+
+
+	
+		Assessing the feasibility and impact of clinical trial trustworthiness checks via an application to Cochrane Reviews: Stage 2 of the INSPECT-SR project
+		
+			JWilkinson
+		
+		
+			CHeal
+		
+		
+			GAAntoniou
+		
+		
+			EFlemyng
+		
+		
+			LAhnström
+		
+		
+			AAlteri
+		
+		
+			AAvenell
+		
+		
+			THBarker
+		
+		
+			DNBorg
+		
+		
+			NJBrown
+		
+		
+			RBuhmann
+		
+		
+			JACalvache
+		
+		
+			RCarlsson
+		
+		
+			L.-ACarter
+		
+		
+			AGCashin
+		
+		
+			SCotterill
+		
+		
+			KFärnqvist
+		
+		
+			MCFerraro
+		
+		
+			SGrohmann
+		
+		
+			JJKirkham
+		
+		10.1101/2024.11.25.24316905
+		
+		
+			2025
+		
+	
+	Wilkinson, J., Heal, C., Antoniou, G. A., Flemyng, E., Ahnström, L., Alteri, A., Avenell, A., Barker, T. H., Borg, D. N., Brown, N. J., Buhmann, R., Calvache, J. A., Carlsson, R., Carter, L.-A., Cashin, A. G., Cotterill, S., Färnqvist, K., Ferraro, M. C., Grohmann, S., … Kirkham, J. J. (2025). Assessing the feasibility and impact of clinical trial trustworthiness checks via an application to Cochrane Reviews: Stage 2 of the INSPECT-SR project. medRxiv. https://doi.org/10.1101/2024.11.25.24316905
+
+
+
+	
+		INSPECT-SR: A tool for assessing trustworthiness of randomised controlled trials
+		
+			JWilkinson
+		
+		
+			CHeal
+		
+		
+			EFlemyng
+		
+		
+			GAAntoniou
+		
+		
+			TAburrow
+		
+		
+			ZAlfirevic
+		
+		
+			AAvenell
+		
+		
+			VBarbour
+		
+		
+			VBerghella
+		
+		
+			DV MBishop
+		
+		
+			EMBordewijk
+		
+		
+			NJ LBrown
+		
+		
+			JChristopher
+		
+		
+			MClarke
+		
+		
+			DDahly
+		
+		
+			JDennis
+		
+		
+			PDicker
+		
+		
+			JDumville
+		
+		
+			HFrankish
+		
+		
+			Kirkham
+		
+		10.1101/2025.09.03.25334905
+		2025.09.03.25334905). medRxiv
+		
+	
+	
+		J. J
+		
+			2025
+		
+	
+	Wilkinson, J., Heal, C., Flemyng, E., Antoniou, G. A., Aburrow, T., Alfirevic, Z., Avenell, A., Barbour, V., Berghella, V., Bishop, D. V. M., Bordewijk, E. M., Brown, N. J. L., Christopher, J., Clarke, M., Dahly, D., Dennis, J., Dicker, P., Dumville, J., Frankish, H., … Kirkham, J. J. (2025). INSPECT-SR: A tool for assessing trustworthiness of randomised controlled trials (p. 2025.09.03.25334905). medRxiv. https://doi.org/10.1101/2025.09.03.25334905
+
+
+
+	
+		The Future of Third Wave Cognitive Behavior Therapies
+		
+			RDZettle
+		
+		
+			AMasuda
+		
+		10.1007/978-3-031-11677-3_34
+		
+	
+	
+		Behavior Therapy
+		
+			WO&#x27;donohue
+		
+		
+			&amp;AMasdua
+		
+		
+			2022
+		
+	
+	Zettle, R. D., &amp; Masuda, A. (2022). The Future of Third Wave Cognitive Behavior Therapies. In W. O&#x27;Donohue &amp; A. Masdua (Eds.), Behavior Therapy. https://doi.org/10.1007/978-3-031- 11677-3_34
+
+
+				</p></details>
+  </div>
+  <div class="sidebar" id="sidebar">
+    <div class="summary-bar">
+      <div class="s"><b>9</b>highlight(s)</div>
+      <div class="s"><b>33</b>finding(s)</div>
+      <div class="s"><b>6</b>anchored</div>
+    </div>
+<h3 class="panel-src">ReproAI reproducibility <span class="cnt">5</span></h3><article class="card yellow" id="card-adv-001"><div class="card-head"><span class="badge yellow">P2</span><span class="card-id">ADV-001</span><a href="#mark-adv-001" class="jump" title="2 highlight(s)">2&times;</a></div><h4>Manuscript reports the Foody et al. (2013) interaction p-values inconsistently (anxiety and discomfort swapped in one passage)</h4><div class="card-body">The original Foody et al. (2013), reproduced in Supplementary Materials I, reports: discomfort interaction F(2, 33) = .81, p = .45, partial eta^2 = .05; anxiety interaction F(2, 33) = 1.14, p = .33, partial eta^2 = .07; stress interaction F(2, 33) = 3.46, p = .04, partial eta^2 = .17. The manuscript&#x27;s &#x27;How to interpret the results&#x27; passage (stress .04, discomfort .45, anxiety .33) matches this. The &#x27;Hypothesis and claims&#x27; passage (stress .04, anxiety .45, discomfort .33) swaps anxiety and discomfort. The author&#x27;s own analysis_no_corrections.Rmd uses p.adjust(c(.45, .33, .04)), which is consistent with the correct assignment, so the multiverse/reanalysis is unaffected. The swapped values also do not change the Holm-adjusted set (.66/.66/.12) because both .45 and .33 map to .66, but the reader is given two contradictory statements about which outcome had p = .45.<br><br><strong>Impact:</strong> Reader-facing inconsistency; does not change any analysis result. The Holm correction and the FPR argument are unaffected, but a reader reconciling the two passages would be misled about which outcome was significant at .04 (correct: stress only).</div></article><article class="card grey" id="card-adv-002"><div class="card-head"><span class="badge grey">P3</span><span class="card-id">ADV-002</span><span class="jump off">no anchor</span></div><h4>No raw participant data are available; the reanalysis rests on published summary statistics</h4><div class="card-body">The author states he contacted all authors of Foody et al. (2013) and the first author reported that the dataset no longer exists. The OSF project and GitHub repository contain the processing/analysis R Markdown and the processed summary CSVs but no raw per-participant data (the original 2013 dataset is unavailable; the 2015 Table 2 means/SDs are used). This is by design for a critical reanalysis, but the reproducibility of the effect sizes is bounded by the accuracy of the extracted summary statistics.<br><br><strong>Impact:</strong> Low; inherent to the study design. The author documents the extraction method and cross-validation (2013 means within +/-0.6 on a 0-100 scale).</div></article><article class="card grey" id="card-adv-003"><div class="card-head"><span class="badge grey">P3</span><span class="card-id">ADV-003</span><span class="jump off">no anchor</span></div><h4>2013 means extracted from figures (WebPlotDigitizer) and SDs from error bars; inherently approximate</h4><div class="card-body">Foody et al. (2013) means were not reported in text; the author extracted the post-intervention means from Figures 1-3 with WebPlotDigitizer and cross-validated them against baseline + change scores (all within +/-0.6 on a 0-100 scale). SDs were recomputed from the reported Standard Error intervals (Equation 2). The two variants (sd_assuming_ci and sd_assuming_sem) are retained in the processed data. This is a documented, validated method but less precise than raw data.<br><br><strong>Impact:</strong> Low; the author cross-validated two independent extraction routes and the multiverse result is robust. The choice between ci- and sem-derived SDs does not change the null conclusion.</div></article><article class="card grey" id="card-adv-004"><div class="card-head"><span class="badge grey">P3</span><span class="card-id">ADV-004</span><span class="jump off">no anchor</span></div><h4>No pinned R environment (renv.lock / renv) shipped</h4><div class="card-body">The scripts use tidyverse, knitr, kableExtra, janitor, forcats, ggtext, cowplot, patchwork, statcheck, readxl, scrutiny, psych, pwr, emmeans. All were present in the audit environment (R 4.6.1) and the scripts ran cleanly. No renv.lock or package-version manifest is provided, so exact reproduction across environments may require installing matching versions.<br><br><strong>Impact:</strong> Low; scripts run with current CRAN versions. A future environment could produce minor differences.</div></article><article class="card grey" id="card-adv-005"><div class="card-head"><span class="badge grey">P3</span><span class="card-id">ADV-005</span><span class="jump off">no anchor</span></div><h4>Scripts assume the repository&#x27;s relative layout and create plots/ and tables/ under the working directory</h4><div class="card-body">The scripts use fixed relative paths from the repo root and create their own plots/ and tables/ folders. They run as-is from the repository root (as the author intends) and reproduce all artifacts. They are not parameterized to arbitrary base paths (no here::here / rprojroot), so a re-user must preserve the folder layout.<br><br><strong>Impact:</strong> Low; does not affect the reproduced numbers when run from the repo root.</div></article><h3 class="panel-src">Editorial form / desk check <span class="cnt">25</span></h3><article class="card green" id="card-ai-use-statement"><div class="card-head"><span class="badge green">MET</span><span class="card-id">ai-use-statement</span><a href="#mark-ai-use-statement" class="jump" title="1 highlight(s)">1&times;</a></div><h4>AI Use Statement</h4><div class="card-body">&#x27;No AI was used in the writing of this article.&#x27; [Met]</div></article><article class="card green" id="card-analysis-plan"><div class="card-head"><span class="badge green">MET</span><span class="card-id">analysis-plan</span><a href="#mark-analysis-plan" class="jump" title="3 highlight(s)">3&times;</a></div><h4>Analysis Plan</h4><div class="card-body">The analysis plan is transparent and fully specified: independent two-sample Welch&#x27;s t-tests, Hedges&#x27; g with 95% and 98.33% CIs, Morris baseline adjustment, a pooled &#x27;distress&#x27; outcome, and a 14-specification multiverse. All equations (2)-(7) are given. [Met]</div></article><article class="card green" id="card-analytic-codetransparency"><div class="card-head"><span class="badge green">MET</span><span class="card-id">analytic-codetransparency</span><span class="jump off">no anchor</span></div><h4>Analytic CodeTransparency</h4><div class="card-body">Seven R Markdown files (2013 &amp; 2015 processing/analysis + multiverse) are public on OSF/GitHub. A live run under R 4.6.1 reproduces every shipped artifact byte-for-byte, and two independent reimplementations match. No hardcoded machine paths in the shipped scripts. [Met]</div></article><article class="card green" id="card-author-contributions-credit"><div class="card-head"><span class="badge green">MET</span><span class="card-id">author-contributions-credit</span><a href="#mark-author-contributions-credit" class="jump" title="1 highlight(s)">1&times;</a></div><h4>Author Contributions (CRediT)</h4><div class="card-body">CRediT statement present: &#x27;IH was responsible for all aspects of this research.&#x27; [Met]</div></article><article class="card green" id="card-conflicts-of-interest"><div class="card-head"><span class="badge green">MET</span><span class="card-id">conflicts-of-interest</span><span class="jump off">no anchor</span></div><h4>Conflicts of Interest</h4><div class="card-body">Declared: the author discloses that Dermot Barnes-Holmes (a co-author of Foody et al. 2013) was his PhD supervisor 2010-2015, that he shares co-authorship with the editor of the Journal of Replication Research via the Replication Database (Roseler et al., 2024), and that he has no other conflicts. [Met]</div></article><article class="card green" id="card-data-repository-standards"><div class="card-head"><span class="badge green">MET</span><span class="card-id">data-repository-standards</span><span class="jump off">no anchor</span></div><h4>Data Repository Standards</h4><div class="card-body">OSF project ztd8n (CC BY 4.0) contains code and processed data; GitHub ianhussey/verification_foody_et_al_2013 mirrors it. No raw data are available (by design). The manuscript is self-contained. [Met]</div></article><article class="card green" id="card-data-transparency"><div class="card-head"><span class="badge green">MET</span><span class="card-id">data-transparency</span><span class="jump off">no anchor</span></div><h4>Data Transparency</h4><div class="card-body">The original raw data no longer exist (first author confirmed); the reanalysis is built from published summary statistics. All processed data and code are on OSF (ztd8n) and GitHub. The author documents the extraction method and cross-validation. [Met]</div></article><article class="card yellow" id="card-effect-size-reporting"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">effect-size-reporting</span><span class="jump off">no anchor</span></div><h4>Effect Size Reporting</h4><div class="card-body">Hedges&#x27; g with 95% and 98.33% CIs are reported graphically (multiverse figures). Add the numeric 95% CIs for at least the central effects in the text (e.g., the anxiety/baseline-controlled g = -0.22, 95% CI [-0.88, 0.43]), so readers can verify precision without reading the figures. The original effect sizes are not compared formally with a test (appropriate here, as the claim is null-vs-null). [Before peer review]</div></article><article class="card green" id="card-ethical-approval"><div class="card-head"><span class="badge green">MET</span><span class="card-id">ethical-approval</span><span class="jump off">no anchor</span></div><h4>Ethical Approval</h4><div class="card-body">Not applicable - this is a critical reanalysis of published summary statistics, not new data collection; no ethics approval is required or reported. The original studies&#x27; ethics are not re-assessed here. [Not applicable]</div></article><article class="card green" id="card-funding-transparency"><div class="card-head"><span class="badge green">MET</span><span class="card-id">funding-transparency</span><a href="#mark-funding-transparency" class="jump" title="1 highlight(s)">1&times;</a></div><h4>Funding Transparency</h4><div class="card-body">&#x27;This research was not supported by funding.&#x27; (MetaCheck&#x27;s &#x27;funding statement detected&#x27; flag is a false positive of this sentence.) [Met]</div></article><article class="card green" id="card-materials-transparency"><div class="card-head"><span class="badge green">MET</span><span class="card-id">materials-transparency</span><span class="jump off">no anchor</span></div><h4>Materials Transparency</h4><div class="card-body">No new materials are used. The two original studies&#x27; materials are described (VAS items, distress induction, ACT exercises). [Met]</div></article><article class="card green" id="card-open-access-availability-preprint"><div class="card-head"><span class="badge green">MET</span><span class="card-id">open-access-availability-preprint</span><span class="jump off">no anchor</span></div><h4>Open Access Availability (Preprint)</h4><div class="card-body">Preprint live at https://doi.org/10.31234/osf.io/ab7de_v5 (PsyArXiv v5, CC BY 4.0, HTTP 200). [Met]</div></article><article class="card green" id="card-osf-repository-links"><div class="card-head"><span class="badge green">MET</span><span class="card-id">osf-repository-links</span><span class="jump off">no anchor</span></div><h4>OSF / Repository Links</h4><div class="card-body">https://osf.io/ztd8n (data + code) is public and live; GitHub https://github.com/ianhussey/verification_foody_et_al_2013 is public. [Met]</div></article><article class="card green" id="card-peer-review-transparency"><div class="card-head"><span class="badge green">MET</span><span class="card-id">peer-review-transparency</span><span class="jump off">no anchor</span></div><h4>Peer Review Transparency</h4><div class="card-body">Manuscript is unmasked (single author, name and affiliation on p. 1, ORCID), suitable for R2 open peer review. No 21-word transparency statement is present, but the manuscript explicitly states the analyses were not preregistered and that no AI was used. [Met]</div></article><article class="card green" id="card-plagiarism-check"><div class="card-head"><span class="badge green">MET</span><span class="card-id">plagiarism-check</span><span class="jump off">no anchor</span></div><h4>Plagiarism Check</h4><div class="card-body">Open-corpus PlagCheck (Europe PMC &amp; OpenAlex, 120 of 287 phrases): 4.0% overlap across 7 sources; 3.1% from sources not in the reference list (Source 1 = Foody et al. 2013 at 2.9%, direct quotes, in reference list; Source 2 = Foody 2013 &#x27;Bridging the Gap&#x27; at 2.0%, not in the reference list; Source 3 = Hussey 2023 at 0.6%). Low overlap, legitimate quotation. [Met]</div></article><article class="card yellow" id="card-references"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">references</span><span class="jump off">no anchor</span></div><h4>References</h4><div class="card-body">42 references, 40 cited, 2 not cited (5 orphan flags are line-wrap artefacts). Two references lack full details: Simonsohn et al. (2015) is cited as a preprint/SSRN working paper (no journal/volume); Gelman (2016) and several chapters could benefit from DOIs (several OUP Oxford Handbook chapters share the same parent DOI). All reference links resolve. [Before peer review]</div></article><article class="card green" id="card-retractions"><div class="card-head"><span class="badge green">MET</span><span class="card-id">retractions</span><span class="jump off">no anchor</span></div><h4>Retractions</h4><div class="card-body">ChetaMeck RetractionWatch screen: 0 retracted references. [Met]</div></article><article class="card grey" id="card-run-through-problematic-paper-screener"><div class="card-head"><span class="badge grey">NOT CHECKED</span><span class="card-id">run-through-problematic-paper-screener</span><span class="jump off">no anchor</span></div><h4>Run through Problematic Paper Screener</h4><div class="card-body">Not run automatically; remains an Editorial Board manual check if desired. [Not checked]</div></article><article class="card grey" id="card-screen-authors-on-pubpeer"><div class="card-head"><span class="badge grey">NOT CHECKED</span><span class="card-id">screen-authors-on-pubpeer</span><span class="jump off">no anchor</span></div><h4>Screen authors on Pubpeer</h4><div class="card-body">ChetaMeck screened cited references on PubPeer (2 commented: Gomide et al. 2024 and Roseler et al. 2024); manual PubPeer screening of the submitting author was not performed. [Not checked]</div></article><article class="card yellow" id="card-social-impact-responsibility"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">social-impact-responsibility</span><span class="jump off">no anchor</span></div><h4>Social Impact &amp; Responsibility</h4><div class="card-body">The section engages the societal relevance of the claim (ACT is widely disseminated, the superiority claim has influenced clinical training/practice, with patients in distress as the indirectly affected and vulnerable party) and carefully bounds the claim (does not show ACT is ineffective or self-as-context invalid). It is stronger than a generic conclusion but could add a short sentence on sample representation (both original studies used small, non-clinical adult samples) and the generalisability limits. [Before peer review]</div></article><article class="card yellow" id="card-statistical-reporting-issues"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">statistical-reporting-issues</span><span class="jump off">no anchor</span></div><h4>Statistical Reporting Issues</h4><div class="card-body">p-values are reported to 3 decimals throughout (with p &lt; .001 below .001) - good. However, the manuscript reports the Foody et al. (2013) interaction p-values inconsistently: &#x27;Hypothesis and claims&#x27; says stress p = .04, anxiety p = .45, discomfort p = .33, while &#x27;How to interpret the results&#x27; says stress p = .04, discomfort p = .45, anxiety p = .33 (the original reports discomfort p = .45, anxiety p = .33, stress p = .04). Correct the first passage. Degrees of freedom for the reported original RM-ANOVAs are given in the supplementary materials but not in the main text (acceptable for a reanalysis, but adding them improves precision). [Before peer review]</div></article><article class="card green" id="card-study-protocol"><div class="card-head"><span class="badge green">MET</span><span class="card-id">study-protocol</span><span class="jump off">no anchor</span></div><h4>Study Protocol</h4><div class="card-body">The two original studies&#x27; designs are summarised in detail (3x2 and 6x2/6x4 mixed RM-ANOVA designs, measures, time points, samples n = 18 and n = 12 per condition). The reanalysis protocol (Welch&#x27;s t-tests, Hedges&#x27; g, Morris baseline adjustment, multiverse) is fully described with equations. [Met]</div></article><article class="card green" id="card-study-registration"><div class="card-head"><span class="badge green">MET</span><span class="card-id">study-registration</span><a href="#mark-study-registration" class="jump" title="1 highlight(s)">1&times;</a></div><h4>Study Registration</h4><div class="card-body">None. The manuscript states &#x27;None of the analyses reported in this article were preregistered.&#x27; This is appropriate and transparent for a critical reanalysis; RegCheck.app found no preregistration. [Met]</div></article><article class="card green" id="card-supplementary-materials"><div class="card-head"><span class="badge green">MET</span><span class="card-id">supplementary-materials</span><span class="jump off">no anchor</span></div><h4>Supplementary Materials</h4><div class="card-body">Supplementary Materials I (original RM-ANOVA results from Foody et al. 2013, 2015) and II (examples of citations) are referenced (osf.io/6wz3p) and public. They were used to verify the original p-values. [Met]</div></article><article class="card green" id="card-url-integrity"><div class="card-head"><span class="badge green">MET</span><span class="card-id">url-integrity</span><span class="jump off">no anchor</span></div><h4>URL Integrity</h4><div class="card-body">All checked URLs/DOIs resolve (HTTP 200), incl. preprint (10.31234/osf.io/ab7de_v5), OSF ztd8n and 6wz3p. Sage, APA, OUP, Wiley, Taylor &amp; Francis and Annual Reviews pages return bot-blocking 403 on valid articles; the Gelman blog redirects to statmodeling.stat.columbia.edu. No broken links. [Met]</div></article><h3 class="panel-src">Editorial summary <span class="cnt">3</span></h3><article class="card grey" id="card-automated-manuscript-screening-metacheck-chetameck-plagcheck-links"><div class="card-head"><span class="badge grey">INFO</span><span class="card-id">automated-manuscript-screening-metacheck-chetameck-plagcheck-links</span><span class="jump off">no anchor</span></div><h4>Automated Manuscript Screening (MetaCheck, ChetaMeck, PlagCheck, links)</h4><div class="card-body">MetaCheck (local R, GROBID XML): StatCheck found no errors in t/F tests; the only &#x27;funding statement detected&#x27; flag is a false positive (the text says &#x27;This research was not supported by funding.&#x27;). 42 references, 40 cited, 2 not cited; 5 orphan flags after filtering are line-wrap artefacts. Repository check could not download OSF file links for ztd8n (Malformed input to URL).<br>ChetaMeck (filtered): 9 p-values, 7 non-significant flagged (correctly interpreted); StatCheck N/A (no t/F in APA); 0 retractions; 0 miscitations; a declared conflict of interest detected; 2 PubPeer-commented references (Gomide et al. 2024, DOI 10.1016/j.jcbs.2024.100735; Roseler et al. 2024, DOI 10.5334/jopd.101).<br>PlagCheck (Europe PMC &amp; OpenAlex, 120 of 287 phrases): 4.0% text overlap across 7 sources; 3.1% from sources not in the reference list. Source 1 = Foody et al. 2013 (2.9%, direct quotes, in reference list); Source 2 = Foody 2013 &#x27;Bridging the Gap&#x27; (2.0%, not in reference list); Source 3 = Hussey 2023 systematic review (0.6%); Source 4 = Avcioglu 2026 RFT book (0.3%); sources 6-7 = medical papers (0.0%). Low overlap, legitimate quotation.<br>check_links.py: preprint (10.31234/osf.io/ab7de_v5), OSF ztd8n and 6wz3p, and all DOIs resolve (HTTP 200). Sage, APA, OUP, Wiley, Taylor &amp; Francis and Annual Reviews pages return bot-blocking 403 on valid articles; the Gelman blog redirects to statmodeling.stat.columbia.edu (403 to the head request but the page is live). No broken links found.</div></article><article class="card grey" id="card-regcheck-app-preregistration-comparison"><div class="card-head"><span class="badge grey">INFO</span><span class="card-id">regcheck-app-preregistration-comparison</span><span class="jump off">no anchor</span></div><h4>RegCheck.app preregistration comparison</h4><div class="card-body">The manuscript states explicitly: &#x27;None of the analyses reported in this article were preregistered.&#x27; RegCheck.app (psychology dimension set, private, task 65a2f574-a75e-42f6-b0da-b3d740f2deaa) auto-detected the OSF supplementary-materials file (osf.io/6wz3p, &#x27;supplementary materials.pdf&#x27;, registered 2026-06-16), which is NOT a preregistration.<br>Comparison (9 dimensions): 1 potential deviation, 1 consistent, 7 unclear. Not applicable - no preregistration exists for this reanalysis, so the preregistration-vs-study comparison does not apply. The supplementary-materials file was used only to verify the original studies&#x27; reported p-values (see ReproAI).</div></article><article class="card grey" id="card-reproai-computational-reproducibility-check-live-r-run-independent-python-and-r-reimplementations"><div class="card-head"><span class="badge grey">INFO</span><span class="card-id">reproai-computational-reproducibility-check-live-r-run-independent-python-and-r-reimplementations</span><span class="jump off">no anchor</span></div><h4>ReproAI Computational Reproducibility Check (live R run + independent Python and R reimplementations)</h4><div class="card-body">Execution: the author&#x27;s seven R Markdown files (2013 &amp; 2015 processing/analysis + multiverse) were purled and sourced under R 4.6.1; run completed with exit code 0, no errors (only masked-package warnings for cowplot/patchwork/lubridate).<br>Regeneration: both data_processed.csv files and all ten tables/*.csv (table_1, table_2, table_3, table_1_bonferroni, table_3_bonferroni for 2013 and 2015) were regenerated byte-for-byte, identical to the shipped versions.<br>Independent reimplementation: Python and R recomputed the two-sample Welch&#x27;s t-tests, Hedges&#x27; g (95% and 98.33% CI) and Morris baseline-adjusted g from the means/SDs. Both reproduce the author&#x27;s table_1.csv and table_3.csv exactly (all values match to &lt; 0.02). Example: anxiety, controlling for baseline, no Bonferroni -&gt; g = -0.222 (author&#x27;s table: -0.22).<br>Multiverse central claim confirmed: 14 specifications per study (4 outcomes x 2 baseline x 2 familywise, pooled never Bonferroni-corrected); every confidence interval includes zero in both the original (2013) and the replication (2015).<br>Reporting checks reproduced: Holm-corrected 2013 interaction p-values (.45,.33,.04) -&gt; .66/.66/.12; FPR = 1-(1-.05)^3 = 14.3%; implied power 18/group, two-sided, 80% -&gt; d = 0.961 (manuscript: 0.96); power at d = 0.96 is .799.<br>Risk register: 0 P0 / 0 P1 / 1 P2 / 4 P3. The sole P2 (ADV-001) is a reporting-consistency error in the manuscript (2013 interaction p-values for anxiety/discomfort are swapped between two passages); it does not affect any computed number. The 4 P3 items are transparency (no raw data by design), data-extraction method (WebPlotDigitizer), unpinned R environment, and relative-path assumptions.</div></article>
+  </div>
+</div>
+<script>
+function toggleTheme() {
+  var d = document.documentElement;
+  d.setAttribute('data-theme', d.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+}
+// clicking a card scrolls to its first highlight (if any)
+document.querySelectorAll('.card .jump').forEach(function(a) {
+  a.addEventListener('click', function(e) {
+    e.preventDefault();
+    var fid = this.closest('.card').id.replace('card-','');
+    var m = document.querySelector('mark[data-find="'+fid+'"]');
+    if (m) { m.scrollIntoView({behavior:'smooth', block:'center'});
+               m.style.outline='2px solid '+getComputedStyle(document.documentElement).getPropertyValue('--accent');
+               setTimeout(function(){m.style.outline='';},1500); }
+  });
+});
+// clicking a highlight scrolls to its card
+document.querySelectorAll('mark[data-find]').forEach(function(m) {
+  m.style.cursor='pointer';
+  m.addEventListener('click', function() {
+    var c = document.getElementById('card-'+this.getAttribute('data-find'));
+    if (c) { c.scrollIntoView({behavior:'smooth', block:'center'}); c.style.outline='2px solid #009dd0'; setTimeout(function(){c.style.outline='';},1500); }
+  });
+});
+</script>
+</body></html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReproAI Verification Report: Submission 008 (Lakens, Leach, Haans, Uygun Tunç &amp; Tunç)</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f8fafc; --border: #e2e8f0; --ink: #0f172a; --muted: #475569;
+    --ok-bg: #ecfdf5; --ok-ink: #065f46; --ok-border: #a7f3d0;
+    --warn-bg: #fffbeb; --warn-ink: #92400e; --warn-border: #fde68a;
+    --p1-bg: #fef2f2; --p1-ink: #991b1b; --p1-border: #fecaca;
+    --p3-bg: #f1f5f9; --p3-ink: #334155; --p3-border: #cbd5e1; --accent: #009dd0;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.55; color: var(--ink);
+         background: var(--bg); max-width: 1120px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+  h1, h2, h3 { line-height: 1.25; margin-top: 1.8rem; }
+  h1 { font-size: 1.55rem; border-bottom: 2px solid var(--border); padding-bottom: 0.6rem; }
+  h2 { font-size: 1.2rem; color: #1e293b; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+  .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.2rem; display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; }
+  .banner { background: var(--warn-bg); border: 1px solid var(--warn-border); border-left: 5px solid #f59e0b; padding: 1rem 1.2rem; border-radius: 6px; margin: 1rem 0 1.5rem; }
+  .banner strong { color: var(--warn-ink); font-size: 1.05rem; }
+  .ai-note { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 5px solid #3b82f6; padding: 0.8rem 1.1rem; border-radius: 6px; margin: 1rem 0; font-size: 0.92rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.8rem; margin: 1rem 0 1.5rem; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem 0.9rem; }
+  .card .k { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .card .v { font-size: 1.22rem; font-weight: 700; margin-top: 0.2rem; }
+  table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.4rem; font-size: 0.86rem; }
+  th, td { border: 1px solid var(--border); padding: 0.45rem 0.58rem; text-align: left; vertical-align: top; }
+  th { background: var(--surface); font-weight: 600; }
+  tr:nth-child(even) td { background: #fcfdff; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .badge { display: inline-block; padding: 0.12rem 0.48rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .b-ok { background: var(--ok-bg); color: var(--ok-ink); border: 1px solid var(--ok-border); }
+  .b-p1 { background: var(--p1-bg); color: var(--p1-ink); border: 1px solid var(--p1-border); }
+  .b-p3 { background: var(--p3-bg); color: var(--p3-ink); border: 1px solid var(--p3-border); }
+  code { background: #f1f5f9; padding: 0.12rem 0.32rem; border-radius: 3px; font-size: 0.85em; }
+  ul { padding-left: 1.3rem; }
+</style>
+</head>
+<body>
+
+<h1>ReproAI Computational Reproducibility Report: Submission 008</h1>
+<div class="meta">
+  <span><strong>Manuscript:</strong> <em>How to analyze a replication study</em></span>
+  <span><strong>Authors:</strong> Daniël Lakens, Nina Leach, Antal Haans, Duygu Uygun Tunç &amp; Mehmet Necip Tunç (Eindhoven University of Technology; University of Chicago)</span>
+  <span><strong>Preprint:</strong> <a href="https://doi.org/10.31234/osf.io/7ydgu_v1">10.31234/osf.io/7ydgu_v1</a> (PsyArXiv, CC0)</span>
+  <span><strong>Article type:</strong> Theoretical / methodological paper (no empirical data; no shipped code repository)</span>
+  <span><strong>Audit date:</strong> 2026-12-15</span>
+  <span><strong>Engines:</strong> independent R 4.6.1 (TOSTER 0.8.6) and Python 3.12 (scipy) recomputation of every worked number and probability claim</span>
+</div>
+
+<div class="ai-note"><strong>AI-generated assessment.</strong> This report was produced by an AI coding agent following the standardized R2 initial-check procedure. It is not the editorial verdict: it is an additional basis for judging easy-to-check criteria. The editorial team reads the entire article independently before any decision.</div>
+
+<div class="banner">
+  <strong>Verdict: Reproducible (0 P0 / 2 P1 / 0 P2 / 3 P3)</strong><br>
+  This is a theoretical / methodological manuscript, so the reproducibility surface is the worked numerical example comparing two correlations (r1 = .6, n1 = 20; r2 = .8, n2 = 25; equivalence bound &Delta;r = 0.4) and the R code printed in the manuscript (p. 18). Independent R and Python recomputation reproduces <strong>all 24 worked numbers and probability claims exactly</strong>. Two substantive findings: (1) the R code as printed <strong>does not run</strong> &mdash; it errors on the undefined lowercase <code>se</code> (only <code>SE</code> is defined), so it cannot reproduce the steps it claims to; (2) the equivalence example's <strong>verbal conclusion is reversed</strong> relative to its own computed p-values and 90% CI (a sign/direction inconsistency: the narrative uses 0.8&minus;0.6 = +0.2 while the math uses r1&minus;r2 = &minus;0.2). No P0/P2; three P3 reporting/hygiene items.
+</div>
+
+<div class="grid">
+  <div class="card"><div class="k">Worked numbers checked</div><div class="v">24 / 24</div></div>
+  <div class="card"><div class="k">R code as printed</div><div class="v">Does not run</div></div>
+  <div class="card"><div class="k">Equivalence conclusion</div><div class="v">Reversed</div></div>
+  <div class="card"><div class="k">Severity counts</div><div class="v">0 P0, 2 P1, 0 P2, 3 P3</div></div>
+</div>
+
+<h2>1. Scope, license and data-use terms (Step 2b)</h2>
+<table>
+  <tr><th>Item</th><th>Finding</th></tr>
+  <tr><td>Article type</td><td>Theoretical / methodological paper on how to analyze replication studies. It presents a conceptual argument and one worked numerical example; it does not collect or analyse data.</td></tr>
+  <tr><td>Preprint license</td><td><strong>CC0 1.0 Universal</strong> (public domain) &mdash; full redistribution and derivative use permitted.</td></tr>
+  <tr><td>Data</td><td>None. The OSF preprint record reports <code>has_data_links = not_applicable</code>.</td></tr>
+  <tr><td>Code</td><td>The only code is the TOSTER <code>compare_cor</code> example printed on p. 18. No repository, no supplementary code, no local-path dependency.</td></tr>
+  <tr><td>Preregistration</td><td>Not applicable &mdash; not an empirical study. <code>has_prereg_links = not_applicable</code>.</td></tr>
+</table>
+
+<h2>2. Verification summary</h2>
+<table>
+  <thead><tr><th>Check</th><th>Outcome</th><th>Evidence</th></tr></thead>
+  <tbody>
+    <tr><td>Fisher z transform (z1, z2, z1&minus;z2)</td><td><span class="badge b-ok">EXACT</span></td><td>0.6931, 1.0986, &minus;0.4055 (reproduced).</td></tr>
+    <tr><td>SE and null-hypothesis Z test</td><td><span class="badge b-ok">EXACT</span></td><td>SE = 0.3229; Z = &minus;1.256; two-tailed p = .209.</td></tr>
+    <tr><td>Equivalence bounds and two one-sided tests</td><td><span class="badge b-ok">EXACT</span></td><td>&Delta;z = 0.4236; z_l = 0.0561, z_u = &minus;2.568; p = 0.4776 / 0.0051.</td></tr>
+    <tr><td>90% CI (z and r)</td><td><span class="badge b-ok">EXACT</span></td><td>z [&minus;0.9366, 0.1256]; r [&minus;0.734, 0.125].</td></tr>
+    <tr><td>Probability / likelihood claims</td><td><span class="badge b-ok">EXACT</span></td><td>51.2%, 14.3%, 16x, 36x, 256x, 5.26, 80x, 0.0025; power &ge; 0.34 for LR = 32 (computed 0.339).</td></tr>
+    <tr><td>Live run of the printed TOSTER code</td><td><span class="badge b-p1">DOES NOT RUN</span></td><td><code>compare_cor()</code> runs (z = 0.018184, p = 0.4775) but the script then errors on the undefined <code>se</code> (ADV-001).</td></tr>
+    <tr><td>Equivalence interpretation vs computation</td><td><span class="badge b-p1">REVERSED</span></td><td>Prose says the &minus;0.4 bound is rejected and the +0.4 bound is not; the p-values show the opposite (ADV-002).</td></tr>
+  </tbody>
+</table>
+
+<h2>3. Numerical reproducibility table (all worked numbers)</h2>
+<table>
+  <thead><tr><th>Quantity</th><th>Manuscript</th><th>Reimplementation (R / Python)</th><th>Verdict</th></tr></thead>
+  <tbody>
+    <tr><td>z1 (Fisher, r = .6)</td><td class="num">0.6931</td><td class="num">0.693147</td><td>✅</td></tr>
+    <tr><td>z2 (Fisher, r = .8)</td><td class="num">1.0986</td><td class="num">1.098612</td><td>✅</td></tr>
+    <tr><td>z1 &minus; z2</td><td class="num">&minus;0.4055</td><td class="num">&minus;0.405465</td><td>✅</td></tr>
+    <tr><td>SE(z1&minus;z2)</td><td class="num">0.3229</td><td class="num">0.322921</td><td>✅</td></tr>
+    <tr><td>Z (two-sided)</td><td class="num">&minus;1.256</td><td class="num">&minus;1.255616</td><td>✅</td></tr>
+    <tr><td>two-tailed p</td><td class="num">.209</td><td class="num">0.209255</td><td>✅</td></tr>
+    <tr><td>&Delta;z (r = 0.4)</td><td class="num">0.4236</td><td class="num">0.423649</td><td>✅</td></tr>
+    <tr><td>z_l (lower bound)</td><td class="num">0.0561</td><td class="num">0.056310</td><td>✅</td></tr>
+    <tr><td>z_u (upper bound)</td><td class="num">&minus;2.568</td><td class="num">&minus;2.567543</td><td>✅</td></tr>
+    <tr><td>p (lower bound)</td><td class="num">0.4776</td><td class="num">0.477547</td><td>✅</td></tr>
+    <tr><td>p (upper bound)</td><td class="num">0.0051</td><td class="num">0.005121</td><td>✅</td></tr>
+    <tr><td>90% CI z low / high</td><td class="num">&minus;0.9366 / 0.1256</td><td class="num">&minus;0.936623 / 0.125693</td><td>✅</td></tr>
+    <tr><td>90% CI r low / high</td><td class="num">&minus;0.734 / 0.125</td><td class="num">&minus;0.733667 / 0.125035</td><td>✅</td></tr>
+    <tr><td>0.8^3 (all 3 significant)</td><td class="num">51.2%</td><td class="num">0.512</td><td>✅</td></tr>
+    <tr><td>1&minus;0.95^3 (&ge;1 significant by chance)</td><td class="num">14.3%</td><td class="num">0.142625</td><td>✅</td></tr>
+    <tr><td>0.8/0.05</td><td class="num">16x</td><td class="num">16</td><td>✅</td></tr>
+    <tr><td>0.3^2/0.05^2</td><td class="num">36x</td><td class="num">36</td><td>✅</td></tr>
+    <tr><td>0.8^2/0.05^2</td><td class="num">256x</td><td class="num">256</td><td>✅</td></tr>
+    <tr><td>0.5&times;0.5/(0.05&times;0.95)</td><td class="num">5.26</td><td class="num">5.263158</td><td>✅</td></tr>
+    <tr><td>0.8/0.01</td><td class="num">80x</td><td class="num">80</td><td>✅</td></tr>
+    <tr><td>0.05&times;0.05</td><td class="num">0.0025</td><td class="num">0.0025</td><td>✅</td></tr>
+    <tr><td>power for LR = 32 (2 of 3 sig.)</td><td class="num">&ge; 0.34</td><td class="num">0.339</td><td>✅</td></tr>
+  </tbody>
+</table>
+
+<h2>4. Risk register</h2>
+<table>
+  <thead><tr><th>ID</th><th>Severity</th><th>Finding</th><th>Recommendation</th></tr></thead>
+  <tbody>
+    <tr><td>ADV-001</td><td><span class="badge b-p1">P1</span></td><td>The R code printed on p. 18 does not run: it errors on the undefined lowercase <code>se</code> (only <code>SE</code> is defined), so the back-transformed 90% CI is never computed and the code cannot reproduce all the steps above as claimed.</td><td>Change <code>se</code> to <code>SE</code> (or rename); re-run; note that TOSTER's <code>compare_cor</code> reports z = 0.018184 (raw difference-from-bound), not the standardized 0.0561 in the text.</td></tr>
+    <tr><td>ADV-002</td><td><span class="badge b-p1">P1</span></td><td>The equivalence example's verbal conclusion is reversed relative to its own p-values and 90% CI: the narrative uses 0.8&minus;0.6 = +0.2 while the math uses r1&minus;r2 = &minus;0.2, so it wrongly states the &minus;0.4 bound is rejected (p = .478, not rejected) and the +0.4 bound is not (p = .005, rejected).</td><td>Fix the sign convention consistently and restate the conclusion (with the difference = +0.2, the &minus;0.4 bound is rejected and the +0.4 is not).</td></tr>
+    <tr><td>ADV-003</td><td><span class="badge b-p3">P3</span></td><td>Two p-values reported to four decimals (0.4776, 0.0051) rather than the three-decimal APA standard.</td><td>Report .478 and .005 (or note exact computed values).</td></tr>
+    <tr><td>ADV-004</td><td><span class="badge b-p3">P3</span></td><td>No data / code availability statement (theoretical paper, but the worked example's code is in the manuscript).</td><td>Add a one-line note that there is no empirical data and the example code is in the manuscript (TOSTER).</td></tr>
+    <tr><td>ADV-005</td><td><span class="badge b-p3">P3</span></td><td>Two in-text citations (Lakatos 1978, Giere 1976) are missing from the reference list; one reference URL (philsci-archive.pitt.edu/27848/) returns HTTP 410 Gone.</td><td>Add the two references; update or correct the philsci-archive URL.</td></tr>
+  </tbody>
+</table>
+
+<h2>5. Failure-mode coverage (REPRO_STANDARDS.md &sect;2&ndash;&sect;3)</h2>
+<ul>
+  <li><strong>Raw &rarr; clean label swap:</strong> not applicable &mdash; no raw/clean dataset (theoretical paper).</li>
+  <li><strong>Runs but semantically wrong model:</strong> checked. The TOSTER <code>compare_cor</code> call runs and its p-value (0.4775) matches the manuscript's p_l (0.4776), but the output's z statistic (0.018184) is the raw difference-from-bound rather than the standardized 0.0561 shown in the text; and the equivalence conclusion is reversed in the prose (ADV-001, ADV-002).</li>
+  <li><strong>Stale artifacts:</strong> not applicable &mdash; no shipped repository or output files.</li>
+  <li><strong>Method note on every non-reproduced value:</strong> all 24 worked numbers reproduced at the printed precision; the two non-reproductions are that the printed code cannot run (ADV-001) and the reversed verbal conclusion (ADV-002), each with exact evidence.</li>
+</ul>
+
+<h2>6. Reusable scripts in this folder</h2>
+<ul>
+  <li><code>verify_008.R</code>: R 4.6.1 reimplementation (TOSTER 0.8.6) of the worked example and all probability/likelihood claims. <code>Rscript verify_008.R</code> (no arguments, no input files, no local paths).</li>
+  <li><code>verify_008.py</code>: independent Python 3.12 (scipy) reimplementation of the same numbers. <code>python verify_008.py --json verification_results.json</code>.</li>
+  <li><code>authors_code_from_manuscript.R</code>: the manuscript's R code transcribed verbatim, run unchanged to demonstrate the <code>se</code>/<code>SE</code> error.</li>
+  <li>Outputs: <code>verification_results.json</code> (Python), <code>verification_results_r.json</code> (R), <code>risk_register.json</code>.</li>
+</ul>
+<p style="color:var(--muted);font-size:0.85rem">No empirical data are involved in this check. The manuscript is available from <a href="https://doi.org/10.31234/osf.io/7ydgu_v1">doi.org/10.31234/osf.io/7ydgu_v1</a> (CC0).</p>
+</body>
+</html>

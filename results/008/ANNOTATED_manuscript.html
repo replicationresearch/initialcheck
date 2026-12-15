@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annotated manuscript - How to analyze a replication study</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<style>
+:root {
+  --bg:#ffffff; --panel:#f6f6f8; --panel2:#eaeaf0; --line:#dcdce4;
+  --text:#1a1a22; --muted:#6b6b7b; --accent:#009dd0; --link:#1a56db;
+  --green:#2e7d32; --yellow:#c9a227; --red:#c0392b; --orange:#e67e22;
+  --blue:#2980b9; --grey:#7f8c8d;
+}
+[data-theme="dark"] {
+  --bg:#1e1e2e; --panel:#27273a; --panel2:#31314a; --line:#3b3b58;
+  --text:#e6e6ee; --muted:#9a9ab5; --accent:#009dd0; --link:#7aa2f7;
+  --green:#2e7d32; --yellow:#c9a227; --red:#c0392b; --orange:#e67e22;
+  --blue:#2980b9; --grey:#7f8c8d;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Segoe UI',system-ui,sans-serif; margin:0; padding:0;
+       background:var(--bg); color:var(--text); line-height:1.5; }
+header { background:var(--panel); padding:18px 32px; border-bottom:1px solid var(--line);
+         display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.header-left { display:flex; align-items:center; gap:16px; }
+.header-left .logo { height:48px; width:auto; }
+header h1 { margin:0 0 4px; font-size:1.2rem; }
+header .sub { color:var(--muted); margin:0; font-size:.85rem; }
+.theme-toggle { background:var(--panel2); color:var(--text); border:1px solid var(--line);
+                width:38px; height:38px; padding:0; border-radius:8px; cursor:pointer; }
+.banner { background:var(--panel); border-left:4px solid var(--accent); margin:16px 32px;
+          padding:12px 16px; border-radius:6px; font-size:.9rem; }
+.layout { display:flex; gap:24px; align-items:flex-start; max-width:1500px;
+          margin:0 auto; padding:0 32px; }
+.content { flex:1 1 auto; min-width:0; max-width:820px; }
+.sidebar { flex:0 0 360px; position:sticky; top:16px; max-height:calc(100vh - 32px);
+           overflow-y:auto; padding-right:4px; }
+@media (max-width: 1100px) {
+  .layout { flex-direction:column; }
+  .sidebar { position:static; max-height:none; width:100%; overflow:visible; }
+}
+
+/* --- manuscript --- */
+.manuscript { font-family:Georgia,'Times New Roman',serif; font-size:1.05rem; }
+.manuscript p { margin:.85rem 0; text-align:justify; }
+.manuscript h3.sec { font-family:'Segoe UI',system-ui,sans-serif; font-size:1.05rem;
+       margin:1.6rem 0 .6rem; padding:.4rem .6rem; background:var(--panel);
+       border-left:4px solid var(--accent); border-radius:4px; }
+.manuscript .cite { color:var(--muted); font-size:.9em; }
+.manuscript .figure { margin:1.2rem 0; padding:.8rem; background:var(--panel);
+       border:1px solid var(--line); border-radius:6px; }
+.manuscript .figure .cap { font-family:'Segoe UI',system-ui,sans-serif;
+       font-size:.8rem; color:var(--muted); margin-bottom:.5rem; }
+.manuscript .figure table { width:100%; border-collapse:collapse; font-size:.85rem;
+       font-family:'Segoe UI',system-ui,sans-serif; }
+.manuscript .figure table td, .manuscript .figure table th { border:1px solid var(--line);
+       padding:3px 6px; vertical-align:top; }
+.manuscript .figdesc { font-size:.85rem; color:var(--muted); font-family:'Segoe UI',system-ui,sans-serif; }
+.manuscript .figimg { color:var(--muted); font-style:italic; padding:1rem 0; }
+.manuscript .note { font-size:.85rem; color:var(--muted); border-top:1px solid var(--line);
+       padding:.5rem 0; font-family:'Segoe UI',system-ui,sans-serif; }
+details.refs { margin-top:2rem; }
+details.refs summary { cursor:pointer; font-weight:600; color:var(--accent); }
+details.refs p { font-size:.9rem; }
+
+/* --- highlights --- */
+mark { padding:0 .1em; border-radius:2px; }
+mark.h-red { background:#ffcdd2; }
+mark.h-orange { background:#ffe0b2; }
+mark.h-yellow { background:#fff3cd; }
+mark.h-green { background:#c8e6c9; }
+mark.h-blue { background:#bbdefb; }
+mark.h-grey { background:#e0e0e0; }
+
+/* --- sidebar cards --- */
+.panel-src { font-size:.85rem; text-transform:uppercase; letter-spacing:.5px;
+       color:var(--muted); border-bottom:1px solid var(--line); padding-bottom:.3rem;
+       margin:1.2rem 0 .5rem; }
+.panel-src .cnt { background:var(--panel2); color:var(--muted); border-radius:10px;
+       padding:1px 8px; font-size:.75em; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:8px;
+       padding:10px 12px; margin:.6rem 0; border-left:4px solid var(--grey); }
+.card.red { border-left-color:var(--red); }
+.card.orange { border-left-color:var(--orange); }
+.card.yellow { border-left-color:var(--yellow); }
+.card.green { border-left-color:var(--green); }
+.card.blue { border-left-color:var(--blue); }
+.card.grey { border-left-color:var(--grey); }
+.card-head { display:flex; align-items:center; gap:8px; margin-bottom:4px; }
+.badge { font-size:.72rem; padding:2px 8px; border-radius:10px; color:#fff; font-weight:700; }
+.badge.red { background:var(--red); } .badge.orange { background:var(--orange); }
+.badge.yellow { background:var(--yellow); } .badge.green { background:var(--green); }
+.badge.blue { background:var(--blue); } .badge.grey { background:var(--grey); }
+.card-id { font-size:.75rem; color:var(--muted); }
+.card .jump { margin-left:auto; font-size:.8rem; color:var(--link); text-decoration:none; }
+.card .jump:hover { text-decoration:underline; }
+.card .jump.off { color:var(--muted); font-size:.72rem; font-style:italic; }
+.card h4 { margin:.1rem 0 .3rem; font-size:.95rem; }
+.card-body { font-size:.85rem; color:var(--text); }
+.card-body strong { color:var(--text); }
+.summary-bar { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:1rem; }
+.summary-bar .s { background:var(--panel); border:1px solid var(--line); border-radius:8px;
+       padding:6px 12px; font-size:.8rem; }
+.summary-bar .s b { display:block; font-size:1.1rem; color:var(--accent); }
+</style></head><body>
+<header>
+  <div class="header-left">
+    <img src="logo.png" alt="R2" class="logo" onerror="this.style.display='none'">
+    <div>
+      <h1>Annotated manuscript</h1>
+      <p class="sub">How to analyze a replication study (Submission 008, 2026-12-15)</p>
+    </div>
+  </div>
+  <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode">◐</button>
+</header>
+<div class="r2-ai-disclaimer" role="note" data-r2-ai-disclaimer="1" style="box-sizing:border-box;margin:12px auto;max-width:1100px;padding:10px 16px;background:#fff7e6;border:1px solid #f0c36d;border-left:6px solid #d98e04;border-radius:4px;color:#3d2c00;font:14px/1.45 -apple-system,Segoe UI,Calibri,Carlito,Arial,sans-serif;"><strong style="display:block;margin-bottom:2px;">&#9888; AI-generated assessment: not a final verdict</strong>This is AI-generated output based on R2's standardized initial-check procedure. It is not the final verdict on a submission; it provides an additional basis for judgments on easy-to-check criteria (e.g., whether an ethics statement exists). The editorial team does not adopt any of it without having read the entire article independently of this assessment.</div>
+<div class="r2-retrospective" role="note" data-r2-retrospective="1" style="box-sizing:border-box;margin:12px auto;max-width:1100px;padding:10px 16px;background:#eef4fb;border:1px solid #9cc0e6;border-left:6px solid #2f6fb3;border-radius:4px;color:#102a43;font:14px/1.45 -apple-system,Segoe UI,Calibri,Carlito,Arial,sans-serif;"><strong style="display:block;margin-bottom:2px;">&#8634; Retrospective check: not part of the desk assessment</strong>This check was run retrospectively on 2026-12-15 with the current pipeline and model setup (DeepSeek V4 Flash, reviewed by Claude Opus 5.5), following the current standardized procedure, after the submission had already passed the desk stage (submitted 2026-04-30; stage when checked: With authors (1st revision)). It was not carried out at the desk assessment, was not sent to the authors at that stage, and did not inform the editorial decisions taken so far. Version checked: PsyArXiv v1 (https://doi.org/10.31234/osf.io/7ydgu_v1).</div>
+<div class="banner">Everything is read-only. Highlights are placed automatically
+from the findings; click a highlight or a card to jump between them.
+<b>5/33</b> findings have at least one highlight in the text.</div>
+<div class="layout">
+  <div class="content manuscript" id="manuscript">
+<p>One of the most important lessons from the Reproducibility Project: Psychology (Open Science Collaboration, 2015) was that psychologists lacked a shared understanding of how to conclude whether a finding was successfully replicated or not. Despite a large body of work offering methodological guidance on how to analyze replication studies, existing accounts fail to provide a unified framework that connects epistemological aims (i.e., how do replication studies contribute to scientific knowledge generation?) to statistical aims (i.e., which statistical inferences lead to the claim that a finding has been replicated?). In this paper, we develop a coherent account of how to analyze replication studies that connects principles of the Neyman-Pearson approach to statistical inferences with a methodological falsificationist philosophy of testing and evidence.</p><p>Methodological falsificationism is the philosophy of science where scientific claims are subjected to tests that can potentially &quot;falsify&quot; them and falsification decisions are made in accordance with pre-established and collectively recognized &quot;methodological rules&quot; <span class="cite">(Popper 2002;</span><mark class="h-references" data-find="references"><span class="cite">also Lakatos, 1978)</span></mark>. Although researchers&#x27; actual implementations of falsificationist principles often leave much to be desired, this philosophy is widely adopted among scientists who generate knowledge through their use of hypothesis tests. <span class="cite">Popper (2002, p. 23)</span> argues that &quot;Only when certain events recur in accordance with rules or regularities, as is the case with repeatable experiments, can our observations be tested-in principle-by anyone. We do not take even our own observations quite seriously, or accept them as scientific observations, until we have repeated and tested them.&quot; Given the important role that replications play in methodological falsificationism, it is surprising that so little attention was given to the question of how replication studies should be analyzed, and how researchers might be able to conclude that the data in a replication study were not in line with the claims that were made in an original study.</p><p>A challenge for the falsificationist approach to scientific knowledge generation is that the data researchers collect are probabilistic, which means that there is inherent variability in each observation (e.g., the average of a dependent variable across individuals in an experimental condition) sampled from a population. Given this variability in probabilistic data, any pattern within the set of possible outcomes can occur as often as dictated by chance.</p><p>Popper realized this was a problem for his account of falsification, as it means that &quot;probability statements will not be falsifiable&quot; <span class="cite">(Popper, 2002, p. 181)</span>. After all, if all possible data patterns have a non-zero probability, even if they are extremely rare, they are not logically ruled out.</p><p>Instead of abandoning the idea of falsification, Popper proposes a more pragmatic approach to falsification for probabilistic theories: &quot;It is fairly clear that this &#x27;practical falsification&#x27; can be obtained only through a methodological decision to regard highly improbable events as ruled out -as prohibited&quot; <span class="cite">(Popper, 2002, p. 182)</span>. The question then becomes when the methodological decision should be made to declare a data pattern as highly improbable. In methodological falsificationism, this decision is guided by shared methodological rules.</p><p>Accordingly, in Neyman-Pearson hypothesis testing, highly improbable events are specified by data patterns that are unlikely under a null model where data patterns are only generated through random variation. If the probability of the observed data under the null hypothesis is sufficiently low, researchers reject the null model. In practice, this is typically indicated by a p value smaller than a prespecified alpha level. The observed data pattern is then treated as evidence of a genuine effect rather than random noise.</p><p>Although any data pattern can occur, frequentist approaches to statistical inferences are based on the idea that improbable data patterns will not occur regularly in the long run.</p><p>Therefore, although any single study can provide evidence for any possible effect, Popper argues a prediction should be considered falsified if researchers fail to see &quot;the predictable and reproducible occurrence of systematic deviations&quot; <span class="cite">(Popper, 2002, p. 197)</span>. He also writes: &quot;a few stray basic statements contradicting a theory will hardly induce us to reject it as falsified.</p><p>We shall take it as falsified only if we discover a reproducible effect which refutes the theory&quot; <span class="cite">(Popper, 2002, p. 66)</span>. This is why replication is considered a cornerstone of the scientific method in methodological falsificationism: When observations are probabilistic, only the replicable occurrence of low probability events can be taken as the falsification of a prediction.</p><p>Ideally, theories make narrow range predictions, and data that are very unlikely under H1 can be interpreted as the falsification of H1. In most scientific disciplines, theories don&#x27;t make range predictions, and therefore tests are performed to reject the null hypothesis of no effect. In null hypothesis tests, data that are unlikely under the null hypothesis is interpreted as the falsification of H0. A single p value is not considered sufficient to establish or refute a claim, but repeatedly observing a predicted data pattern offers a performance-based approach that enables probabilistic predictions to be corroborated or falsified. Successful replications are never sufficient to conclude that a theory is supported, for one reason because artefactual findings can replicate consistently (Uygun-Tunç &amp; Tunç, 2023), but successful replications make it less likely that the original observation was a statistical Type I error, and provide a starting point to investigate the mechanisms that underlie an observed effect. That is, replication serves as an important methodological tool to distinguish random Type I errors from positive results that arise from unknown confounds, as the Type I error rate stays the same across independent replications, whereas unknown confounds often (although not necessarily always) vary across replication studies.</p><h3 class="sec" id="sec-replication-studies-as-claims">Replication studies as claims</h3><p>In methodological falsificationism, the statistical rejection of the null hypothesis is a methodological justification to accept a basic statement that a true effect has been observed <span class="cite">(Uygun Tunç et al., 2023)</span>. <mark class="h-references" data-find="references">As </mark><mark class="h-references" data-find="references">Giere (1976)</mark><mark class="h-references" data-find="references"> writes</mark>: &quot;The &#x27;operational meaning&#x27; of this acceptance as true is, first, that the hypothesis is regarded as something that must be explained by any proposed general theory of the relevant kind of system, and, secondly, that an accepted hypothesis is assumed to be true when one designs new experiments to test further hypotheses.&quot; In other words, basic statements determine which facts enter a &#x27;corpus of claims&#x27; <span class="cite">(Frick, 1996)</span>. The Neyman-Pearson approach uses data to make decisions about how to act. <span class="cite">Neyman (1957)</span> calls his approach inductive behavior. A researcher who wants to test a hypothesis from a Neyman-Pearson approach to statistical inferences should therefore be interested in making a decision to, at least tentatively, act as if an effect observed in a specific empirical realization of a test of a prediction is true, given the error rates based on statistical and theoretical auxiliary assumptions of the testing procedure.</p><p>One of the main functions of a replication study where an experimental procedure is repeated in an empirical realization (see <span class="cite">Suppes, 2002</span>) that is as close as possible to the original study <span class="cite">(LeBel et al., 2019)</span> is to determine the stability (see <span class="cite">Radder, 1996)</span> of a finding, which should not be present if the original finding was a Type I error <span class="cite">(Schmidt, 2009)</span>.</p><p>Researchers typically prespecify a Type I error rate of 0.05 by setting alpha to this level. At the same time, they usually tolerate a much higher Type II error rate, often up to 0.20, corresponding to the conventional minimum power of 0.80. As a consequence, and given auxiliary assumptions, at most 5% of claims that an effect is present, and 20% of claims that the predicted effect is not present, are errors. Replication studies function as a double check.</p><p>However, replication studies themselves lead to claims with error rates. In any set of studies where researchers transparently report all results, mixed results should be expected <span class="cite">(Lakens &amp; Etz, 2017)</span>. For example, in a set of 3 studies (e.g., one original study, and two replication studies) all performed with an alpha level of 0.05 and a statistical power of 0.8, the probability that all three results are statistically significant if there is a true effect is only 51.2%, and the probability that at least one study is significant even though there is no true effect is 14.3%.</p><p>What is evaluated in replication studies is not the result of any single replication study, but the pattern across replication studies. This pattern will look more like that expected when the null is true (i.e., a rate of significant results close to the alpha level), or more like what is expected when there is a true effect (i.e., a rate of significant results close to the power of the tests). As the true power of tests is unknown, and sample sizes across studies are rarely identical, it is often difficult to exactly pinpoint the expected rate of significant results if there is a true effect. However, a range of the expected rate of significant results can be calculated for plausible power levels for each study. Binomial likelihood ratios can be used to express the evidence for a null effect or a true effect, given a pattern of outcomes <span class="cite">(Lakens &amp; Etz, 2017)</span>. If only a single study is performed, with an alpha of 0.05 and a power of 0.8, it is 16 times (0.8/0.05=16) more likely that there is a true effect, than that there is no true effect. According to <span class="cite">Royall (1997)</span> a likelihood of more than 32 can be considered strong evidence, but this ratio can&#x27;t be achieved in a single study with an alpha level of 0.05.</p><p>When two studies in a row yield statistically significant results, the evidence in favor of an effect increases substantially. Under the assumptions of an alpha level of 0.05 and a statistical power of 0.30, such a pattern is 36 times more likely if a true effect exists than if the null hypothesis is true. Two significant results in a row provide strong evidence for a true effect, if it is assumed that studies achieved a power of at least 0.3. Under the assumptions of an alpha level of 0.05 and a statistical power of 0.80, such a pattern is approximately 256 times more likely if a true effect exists than if the null hypothesis is true; accordingly, as statistical power increases, the evidential strength of the observed pattern also increases. Had only one of the two studies yielded a significant result, the likelihood ratio would at most be 5.26 (under the assumption of a power of 0.5), which is considered weak evidence by Royall. If an additional study is performed, which yields a significant result, a pattern of two out of three significant results is strong evidence if studies are assumed to have a power of at least 0.34.</p><p>Three significant results out of four, or five, or even six studies is strong evidence under a wide range of assumptions about the statistical power (to perform these calculations, see: <span class="cite">https://shiny.ieis.tue.nl/mixed_results_likelihood/</span>). To summarize, unless the pattern of results consists of mainly non-significant results, the accumulated results can relatively quickly become much more likely under a true-effect model than under a null model, especially if studies are designed based on a well justified a priori power analysis.</p><p>If the goal of replication studies were merely to collect sufficient evidence in favor of one hypothesis over another, one could argue that replication studies are unnecessary, as a simpler solution is to perform a single study with a lower alpha level. For example, for a single study with an assumed power of 0.8, and an alpha level of 0.01, a significant result is 80 times more likely if there is an effect, than if there is no effect. Instead of performing a replication study, researchers could choose an alpha level that reduces the Type I error rate just as much, by setting alpha to 0.05 × 0.05 = 0.0025. This would achieve the same reduction in false claims as two studies in a row, each with an alpha of 0.05. If statistical evidence were all that mattered, lowering the alpha level would indeed remove the need for replication studies. However, there is more to knowledge generation than statistics.</p><p>First, as <span class="cite">Radder (1996, p. 29)</span> notes: &quot;By reproducing an experiment or experimental result, it becomes more stable, that is, less sensitive to locally varying factors&quot;. When a researcher repeats their own experiment, this is referred to as a self-replication. When another researcher replicates a study, this is referred to as an independent replication. In independent replications, a number of supposedly irrelevant factors will inevitably vary from the original study. For example, in a replication study, a different experimenter interacts with participants.</p><p>If these factors are not part of the theory under examination, these auxiliary hypotheses are relegated to the ceteris paribus clause <span class="cite">(Meehl, 1978)</span>, and not explicitly stated or tested <span class="cite">(Uygun-Tunç &amp; Tunç, 2023)</span>. The ceteris paribus clause contains a vast number of auxiliary assumptions that are assumed to be irrelevant. These include, for example, the physical properties of experimental materials, linguistic details in participant instructions, and participants&#x27; physical or mental states. Because of their sheer number, it is impossible to examine all such factors systematically. But independent replication studies will introduce some variation on a number of these auxiliary hypotheses. Therefore, the value of an independent replication is not just the reduction in the probability of a Type I error, but also the reduction of concerns about factors relegated to the ceteris paribus clause influencing the observed effect <span class="cite">(Neher, 1967)</span>. As <span class="cite">Lubin (1957)</span> already noted: &quot;Our confidence in a study will be a positive monotonic function of the extent to which replication designs are used which vary these supposedly irrelevant factors&quot;. It is possible that certain characteristics of an experimenter might have caused an original effect. There might have been experimenter bias in the original study, and such a confound might have been the actual source of the effect. But if the same effect is observed in independent replications with different experimenters, the scientific community can increase its confidence -even though it is impossible to quantify exactly how much -that the original effect was not confounded by auxiliary hypotheses. It is still possible that confounds are repeated across empirical realizations of studies, but the probability that unknown confounders cause the effect is reduced in independent replications (although some unknown confounders can remain constant across replication studies). Both self-replication and independent replication are useful in science. For example, research collaborations such as the Large Hadron Collider at CERN prefer to not only replicate studies with the same detector, but also replicate studies across different detectors. The CERN research collaboration has four detectors (ATLAS, CMS, ALICE, and LHCb), and experiments can be self-replicated in the same detector by collecting more data (referred to by physicists as a &#x27;replica&#x27;), where, as Junk and Lyons (2020) note: &quot;The statistical variations are expected to be different in the replica and the original, but the sources of systematic errors are expected to be unchanged.&quot; Systematic error (such as physical properties of the experimental material) vary across detectors, which are not exact copies of each other, and by having different teams independently replicate studies across detectors, the research collaboration increases its confidence that observed effects are not due to confounds.</p><p>There is also a social epistemological reason that independent replication studies are desirable. Science is often characterized by low levels of coordination <span class="cite">(Rasti et al., 2026)</span>, and social processes determine which research lines become popular. In such environments, initial findings established under standard evidential thresholds (e.g., p &lt; α) enter the literature with varying degrees of reliability (e.g., single studies with a modest sample size versus multi-site studies with a large sample size). From our perspective, which combines Neyman-Pearson hypothesis testing and methodological falsificationism, replication is primarily a mechanism to regulate the long-run socially distributed epistemic performance of research programs. As claims become more central within a research program (for instance, by serving as the basis for further theoretical or methodological developments) their role within the inferential structure of the field expands. This increased centrality amplifies the epistemic consequences of potential error, because errors at such nodes propagate more widely through the system.</p><p>Replication studies function as a method to reduce the risk of persistent false positive claims within an evolving body of knowledge. Importantly, this process reflects the internal dynamics of a knowledge production system that aims to maintain its long-run reliability (Uygun Tunç &amp; Tunç, 2025). This perspective is compatible with recent work suggesting that replication efforts should track the perceived impact of findings. Isager and colleagues have argued that the more impactful a study has become <span class="cite">(Isager et al., 2023)</span>, where impact can, for example, be quantified by the number of citations to an article <span class="cite">(Isager et al., 2025)</span>, the greater the value of performing a replication study. On our account, such patterns are best understood as part of an epistemic process in which the structure of inquiry itself determines where increased scrutiny is warranted. While there is no necessary and unique stopping point for replications, epistemic criteria offer guidance about when further replication studies cease to yield meaningful epistemic gains. As <span class="cite">Popper (2002, p. 86)</span> writes: &quot;Every test of a theory, whether resulting in its corroboration or falsification, must stop at some basic statement or other which we decide to accept.&quot; &quot;This procedure has no natural end. Thus, if the test is to lead us anywhere, nothing remains but to stop at some point or other and say that we are satisfied, for the time being.&quot; He adds, though, that ideally scientific scrutiny stops when we arrive at results &quot;about whose acceptance or rejection the various investigators are likely to reach agreement&quot; (ibid.)</p><h3 class="sec" id="sec-which-test-is-appropriate-when-analyzing-a-replication-study">Which test is appropriate when analyzing a replication study?</h3><p>The Reproducibility Project: Psychology sparked a discussion about how to best analyze replication studies. In the paper itself <span class="cite">(Open Science Collaboration, 2015)</span>, the authors presented five approaches to conclude whether or not a finding replicated. First, a significant effect in the replication study, in the same direction as the original study. Second, a test of whether the original effect size falls within the 95% confidence interval of the replication study&#x27;s effect size. Third, there is a difference between the effect sizes in the original and replication.</p><p>Fourth, a significant meta-analytic effect size when combining the original and replication study, and fifth, a subjective judgment by the researchers replicating the study about whether the effect replicated, or not. A wide range of additional statistical proposals has been published since, such as whether the replication effect size falls within the 95% prediction interval around the original effect size <span class="cite">(Patil et al., 2016</span>, but see <span class="cite">Morey &amp; Lakens, 2016)</span>, an equivalence test where the smallest effect size of interest is set to the effect size the original study had 33% power to detect <span class="cite">(Simonsohn, 2015)</span> and equivalence tests in general <span class="cite">(Lakens, 2017)</span>, replication Bayes factors <span class="cite">(Ly et al., 2019)</span> and normal Bayes factors <span class="cite">(Etz &amp; Vandekerckhove, 2016)</span>, directly testing whether effect sizes in original and replication studies differ meaningfully <span class="cite">(Anderson &amp; Maxwell, 2016)</span>, and skeptical p values <span class="cite">(Held, 2020)</span>.</p><p>Each statistical test answers a different research question <span class="cite">(Hand, 1994)</span>. What is the research question that a replication study aims to answer? From a strict methodological falsificationist viewpoint, this question has a straightforward answer: A replication study uses the same empirical realization of a test -including all theoretical and auxiliary assumptions, the measures and manipulations, and the same statistical method to turn probabilistic data into a claim -to examine if the same basic statement can be made as in the original study. This implies that a replication study needs to use the same criteria to determine if a basic statement can be made as the original study. If an original study made a claim based on whether a statistical test yielded a p value smaller than 0.05, then the same criterion to make a claim should be used for a replication study<span class="cite">foot_0</span> . Basic statements can also be made based on statistics other than p values. The general pattern is that researchers specify a statistical analysis result (which can be for example a p value, confidence interval, Bayes factor, likelihood ratio, root mean square error of approximation, variance inflation factor), compare it against a criterion value based on an operator (e.g., &gt; 0, ≤ 0.05), and evaluate whether a prediction is corroborated or not, which leads to a basic statement that a data pattern has been observed, or not <span class="cite">(Lakens &amp; DeBruine, 2021)</span>.</p><p>If a significant result is observed in a replication study the interpretation is straightforward. Researchers can argue that when attempting to recreate the empirical realization used in the original study the same effect was observed, at a different time and in a different place. Non-significant results are more difficult to interpret. Non-significant results are expected with a frequency determined by the power of the test. For example, if tests have 80% power, 20% of these tests should be expected to yield a non-significant result. It is therefore premature to interpret a single replication study with a non-significant effect as an indication that an effect can&#x27;t be replicated (just as it is premature to consider an effect to be demonstrated after a single significant result). A replication study is expected to lead to a rate of significant results that approaches the statistical power of the test in the long run if there is a true effect, or the alpha level if there is no true effect. Replications are sometimes described as &quot;failed&quot; when they produce a p value greater than 0.05. However, a replication study only truly fails when researchers are unable to recreate the empirical realization of the original test.</p><p>The basic statement that researchers make based on their data often involves an ordinal claim, such as &#x27;the score in group 1 is larger than the score in group 2&#x27;, or &#x27;the correlation between x and y is positive&#x27;. If such an ordinal claim was tested in the original study (e.g., by performing a one-sided test, or if the verbally specified test was clearly directional) then the replication study needs to test the same ordinal claim. Formally, if the original study performed a two-sided test, and authors made no specific directional prediction, the replication study would lead to the same basic statement of &#x27;an effect&#x27; regardless of whether the direction of the effect size corresponded between studies. This might be counterintuitive, but it follows logically from the correct use of two-sided as opposed to one-sided tests (for a discussion, see <span class="cite">Lakens et al., 2026)</span>, as a rejection in the opposite direction of the true effect is part of the power of a two-sided test.</p><p>Beyond an ordinal claim about the presence of an effect, researchers are often required to report an effect size. <span class="cite">Cohen (1990</span><span class="cite">Cohen ( , p. 1310</span>) even states that &quot;the primary product of a research inquiry is one or more measures of effect size, not p values&quot;. This raises the question whether an effect size estimate should be treated as a claim. Researchers might limit themselves to an ordinal claim and state that there is a non-zero effect, based on p &lt; 0.05.</p><p>Alternatively, researchers might claim that a confidence interval contains the population effect size. Note that this statement is not interpreted in terms of uncertainty about whether the parameter lies in the interval, nor in terms of a belief; rather, it is a dichotomous statement whose validity is justified by a procedure with 95% coverage in repeated sampling. This is identical to how long-run frequencies justify the practice of claiming that an effect has been observed if p &lt; 0.05. <span class="cite">Neyman (1941, p. 133)</span> refers to this as stating that the true value lies between the bounds indicated by the confidence interval, which is justified by the frequency interpretation of estimates <span class="cite">(Neyman, 1937, p. 133)</span>. Suppose an original study reports an effect size of 0.5 with a 95% confidence interval of [0.4, 0.6]. A replication study might then observe an effect size of 0.15 with a 95% confidence interval of [0.05, 0.25]. Although both estimates point in the same direction, they support substantively different claims about the magnitude of the effect. If the effect size is considered part of the claims that scientists make when they report a test -and we will argue below that effect size estimates should be considered a scientific claim -then it is appropriate to test whether the effect sizes in the original and replication study are similar.</p><p>Researchers increasingly report effect sizes, but it is often unclear if they explicitly treat these effect size estimates as basic statements. In the past, effect sizes were often not reported or interpreted at all, and it is still rare to see researchers explicitly predict or interpret effect size estimates. At the same time, it is clear from research practices, for example, when researchers use the effect size in an earlier study in an a priori power analysis of a follow-up study, that they treat original studies as basic statements about the observed effect size. Furthermore, at least anecdotally, researchers consider large differences between original and replication studies as consequential, and they sometimes remark that an effect is no longer worth investigating, or no longer theoretically or practically relevant, if unbiased large replication studies suggest that the effect size estimate is much smaller than originally believed. These views are expressed, even if the original study did not calculate the effect size, and the effect size was recalculated from reported statistics in the replication study.</p><p>There are situations where researchers are only interested in ordinal claims, and the size of the effect is considered irrelevant. These cases exemplify what <span class="cite">Meehl (1990)</span> refers to as the &#x27;weak use&#x27; of hypothesis testing, where theories are so underspecified that they predict any non-zero effect. This weak use of hypothesis testing is problematic, as it leads to tests that can&#x27;t be falsified. After all, if a researcher believes that any effect is in line with their prediction, this includes effects of 0.0001, and it is practically impossible to differentiate between the absence of an effect, and the presence of a tiny effect. To make claims falsifiable, researchers have argued for the importance of specifying a smallest effect size of interest <span class="cite">(Lakens, 2021)</span>.</p><p>When analyzing replication studies proposals have been made to determine the smallest effect size of interest when it is not explicitly stated based on the design of the original study, for example by setting it to the effect size the original study had 33% power to detect <span class="cite">(Simonsohn, 2015)</span>. Researchers can argue that they did not make any claim about the size of an effect, but within a methodological falsificationist framework, such claims risk becoming scientifically unfalsifiable. We therefore take the normative view, in line with a methodologically falsificationist philosophy of science, that effect size estimates should be treated as part of the claim in original studies (even if researchers do not explicitly report or interpret them). Therefore, substantial differences between effect sizes from original and replication studies (especially if the effect size in the replication study is smaller) should lead to the conclusion that the basic statement in the original study was not replicated.</p><p>There are also situations where researchers are only interested in estimates, and not in ordinal claims. The most obvious case is when the original research question was descriptive, or used an estimation approach to statistical inferences, instead of a hypothesis testing approach. Such studies lead to a claim that an estimate has been observed that falls within a range indicated by the confidence interval, with an error rate of α. The claim made in the original study was an estimate, and an empirical realization in a replication study has the goal to examine if the same basic statement can be made when collecting a new dataset.</p><p>To summarize our arguments so far, if studies are used to make claims through a methodological procedure that turns probabilistic data into basic statements about having observed an effect with a given empirical realization of a test, the replications of these studies should examine whether the same basic statement can be made, in an empirical realization of the original study that is faithful to all theoretical and statistical auxiliaries. We can rephrase this in less philosophical terms as follows: A replication study recreates all aspects of the original study that are thought to matter to examine if repeating an analysis on a new dataset leads to an identical claim about an observed empirical fact as was made in the original study.</p><p>If original scientific claims are made based on p &lt; 0.05, then the replication study should evaluate if the same claim can be made based on p &lt; 0.05. If one treats the original effect size as part of the original claim, then the same basic statement can only be made if the effect size in the replication study is not substantially different from the effect size in the original study. This approach to analyzing replication studies has been recommended in the literature <span class="cite">(Anderson &amp; Maxwell, 2016;</span><span class="cite">Morey &amp; Lakens, 2016)</span>, although it is still rare to see it applied in practice.</p><h3 class="sec" id="sec-statistically-testing-if-effect-sizes-differ">Statistically testing if effect sizes differ</h3><p>Where it is straightforward to repeat the analysis that was used in the original study, researchers who perform a replication study need to add a test to compare the effect sizes in the original and replication study. We will illustrate how to test two correlation effect size estimates in detail, and then discuss how to perform these comparisons in general. <span class="cite">Fisher (1925)</span> provides an example (Ex. 32) to test whether two correlations are statistically different.</p><p>The first correlation r1 is .6 based on 20 pairs (N1), and the second correlation r2 is 0.8 based on 25 pairs (N2). To test whether the difference between these two correlations is significant, both correlations are transformed into z-scores using the Fisher-z transformation:</p><p>𝑧 1 = 1 2 ln ( 1 + 𝑟 1 1 -𝑟 1 ) = 1 2 ln ( 1 + 0.6 1 -0.6 ) = 0.6931 𝑧 2 = 1 2 ln ( 1 + 𝑟 2 1 -𝑟 2 ) = 1 2 ln ( 1 + 0.8 1 -0.8 ) = 1.0986</p><p>The standard error of the difference can be computed by:</p><p>𝑆𝐸 𝑧 1 -𝑧 2 = √ 1 𝑁 1 -3 + 1 𝑁 2 -3 = √ 1 20 -3 + 1 25 -3 = 0.3229</p><p>Under the null hypothesis of equal population correlations, the expected difference between Fisher-transformed correlations is 𝑧 𝐻 0 = 0. In a null hypothesis significance test the test statistic compares the observed difference in correlations to the hypothesized value of 0:</p><p>𝑍 = (𝑧 1 -𝑧 2 ) -𝑧 𝐻 0 𝑆𝐸 𝑧 1 -𝑧 2 = 0.6931 -1.0986 -0 0.3229 = 0.4055 0.3229 = -1.256</p><p>The test statistic of Z = -1.256 corresponds to a two-tailed p value of .209, indicating that the difference is not statistically significant at an alpha level of 0.05.</p><p>If a statistically sufficient difference had been observed, it would have been straightforward to conclude that the two correlations (which could have come from an original and replication study) were statistically different, and therefore, that the basic statement in the original study about the size of the effect is not in line with the basic statement made in the replication study about the size of the effect. A non-significant difference leads to the inference that the null hypothesis of no difference can&#x27;<mark class="h-statistical-reporting-issues" data-find="statistical-reporting-issues">t be rejected</mark>. <span class="cite">Anderson and Maxwell (2016)</span> remind researchers that a non-significant difference between two effect sizes is not sufficient to conclude the effects are similar. To test whether the difference between two effect sizes is too small to matter, an equivalence test should be performed. Before we explain how to perform such a test, we should note that many fields might not be ready to perform meaningful equivalence tests, as they require agreement within a field (or at least agreement between researchers involved in the original and replication study) about which differences are too small to matter. If fields did not reflect on this topic, there is no way to agree on which differences between effect size fall in the range of values that will constitute the equivalence range.</p><p>Researchers can still perform equivalence tests against differences they believe are too small to matter, but without an intersubjectively agreed upon justification for the equivalence range, these tests might not be accepted as a valid claim that two effect sizes are sufficiently similar.</p><p>An equivalence test is performed by first specifying a smallest effect size of interest, which is subsequently used as the equivalence bound. If effects outside the equivalence bound can be statistically rejected, the effect, if any, is considered too small to matter. To determine whether two effect sizes from an original study and a replication study are practically equivalent, an equivalence test should be performed.</p><p>For example, assume researchers consider a difference between two correlations that is less than r = 0.4 too small to matter. When the equivalence bound is Δr = 0.40 two one-sided tests are performed to infer if the observed difference between the correlations in the original and replication study (0.8 -0.6 = 0.2) is statistically smaller than 0.4. Equivalently, researchers can perform this test by examining if the upper and lower limit of a 90% confidence interval around the difference fall within the bounds of -0.4 to 0.4. The equivalence bound Δr specified on the correlation scale is converted to the z scale using the Fisher z-transformation discussed above, which leads to lower and upper equivalence bounds on a z-scale from Δzl = -0.4236 to Δzu = 0.4236. The two tests are:</p><p>𝑧 𝑙 = (𝑧 1 -𝑧 2 ) -Δ𝑧 𝑙 𝜎 𝑧 1 -𝑧 2 , 𝑎𝑛𝑑 𝑧 𝑢 = (𝑧 1 -𝑧 2 ) -Δ𝑧 𝑢 𝜎 𝑧 1 -𝑧 2</p><p>Continuing the example from above, the two tests are: 𝑧 𝑙 = (0.6931 -1.0986) --0.4236 0.3229 = 0.0561 𝑧 𝑢 = (0.6931 -1.0986) -0.4236 0.3229 = -2.568</p><p>These two z-scores correspond to p = 0.4776 and p = 0.0051. This indicates that given the difference in correlations of 0.2, <mark class="h-ADV-002" data-find="ADV-002">a difference more extreme than -0.4 can be rejected, but a difference more extreme than 0.4 can</mark>&#x27;<mark class="h-statistical-reporting-issues" data-find="statistical-reporting-issues">t be rejected</mark>. A 90% confidence interval in Fisher-z units is calculated as:</p><p>𝐶𝐼 1-2𝛼 = (𝑍 1 -𝑍 2 ) ± 𝑍 1-𝛼 × 𝑆𝐸 𝑍 1 -𝑍 2</p><p>For the lower bound, the bound is -0.4055 -1.6449 × 0.3229 = -0.9366, and the upper bound is -0.4055 + 1.6449 × 0.3229 = 0.1256. This leads to the conclusion that despite a very large equivalence range, the hypothesis that the difference in effect sizes between the two studies is too small to matter can&#x27;<mark class="h-statistical-reporting-issues" data-find="statistical-reporting-issues">t be rejected</mark>. In other words, statistical inferences lead to an inconclusive result. Based on the 95% CI it is unclear if the observed difference is statistically different from 0, and based on the 90% CI, it is unclear if the difference is smaller than deemed interesting based on the equivalence bound of r = 0.4. Note that alternative approaches to constructing confidence intervals for the difference between correlations exist that are more accurate, and would give slightly different values <span class="cite">(Zou, 2007</span>, as implemented in the cocor R package). Converted back to correlations, the 90% confidence interval is [-0.734, 0.125]. It is clear based on the confidence interval that neither a difference in correlations of 0, nor a difference more extreme than 0.4 can be rejected. The test of the differences between the two correlations is mainly uninformative due to the small sample sizes in the original and replication study (n = 20 and n = 25), which leads to a wide confidence interval and low statistical power for most effects of interest. The following code <mark class="h-analytic-codetransparency" data-find="analytic-codetransparency">reproduces all steps above</mark>, with the TOSTER R package <span class="cite">(Lakens, 2017)</span>.</p><p>library(TOSTER) r1 &lt;-0.6 n1 &lt;-20 r2 &lt;-0.8 n2 &lt;-25 eq_bound_r &lt;-0.4 alpha &lt;-0.05 Z_diff &lt;-0.5 * (log((1 + r1)/(1 -r1)) -log((1 + r2)/(1 -r2))) SE &lt;-sqrt(1/(n1-3) + 1/(n2-3))</p><p>compare_cor( r1 = r1, df1 = n1 -2, r2 = r2, df2 = n2 -2, null = eq_bound_r, method = &quot;fisher&quot;, alternative = &quot;equivalence&quot; )</p><p>ci90_l &lt;-Z_diff -qnorm(1 -alpha) * se ci90_u &lt;-Z_diff + qnorm(1 -alpha) * se ci95_l &lt;-Z_diff -qnorm(1 -alpha/2) * se ci95_u &lt;-Z_diff + qnorm(1 -alpha/2) * se ci90_r_l &lt;-tanh(ci90_l) ci90_r_u &lt;-tanh(ci90_u)</p><p>The equivalence test is the formally correct approach to draw statistical inferences about the absence of an effect, but it is also important to evaluate whether statistically significant differences are large enough to matter. In the current example, sample sizes in the original and replication study were small. If both studies estimated effects based on very large samples tiny difference between correlations in the original and replication study would lead to a rejection of the null hypothesis. These small differences might not be practically relevant, in the sense that the scientific community would not consider such small differences theoretically or practically meaningful. For example, if an original study with 20000 observations observes a r = 0.6, and a replication study with 25000 observations observes a r = 0.65, researchers might consider the difference -even if statistically significant -not large enough to matter. An equivalence test with a relatively narrow equivalence range of Δr = 0.1 would indicate that the difference between observed effect sizes is both statistically different from 0, but also statistically smaller than effect sizes that are considered large enough to matter. Which equivalence bounds are reasonable when analyzing replication studies is an important question for future research, and is likely dependent on the research question, the strength of the theory under investigation, and the resources available to empirically examine the research question.</p><p>In the example above we have focused on comparing two correlation effect sizes, but the same rationale applies to other standardized effect sizes, as well as non-standardized effect sizes. The testing logic remains the same, where the effect sizes from an original and replication study are directly compared in a statistical test, an equivalence range is chosen that represents difference between effect sizes that is considered too small to matter, and a test against the equivalence bounds is performed (or a 90% confidence interval is computed). A serious challenge to incorporating this approach into the evaluation of replication studies is that the statistical power of the test for differences is limited by the sample size of the original study <span class="cite">(Morey &amp; Lakens, 2016)</span>. The sample size of the original study has been collected, and can&#x27;t be changed. As a consequence, it might not be possible to design an informative replication study for the test of differences in effect sizes. This led <span class="cite">Morey and Lakens (2016)</span> to conclude that &quot;as a consequence many of the findings in the psychological literature are in practice unfalsifiable&quot;. Ideally, original studies would be designed with a sample size that allows future replication studies to achieve sufficient power for test of differences between effect sizes against a smallest effect size of interest. This introduces a temporal dependency in scientific research that can only be achieved with sufficient coordination <span class="cite">(Rasti et al., 2025</span><span class="cite">(Rasti et al., , 2026))</span>.</p><p>Another challenge for future research is how to set the equivalence range when comparing the effect sizes of an original and replication study. It is widely accepted that &#x27;there is no such thing as an exact replication&#x27; <span class="cite">(Schmidt, 2009, p. 92)</span>, or as <span class="cite">Popper (2002, p. 199)</span> notes: &quot;We can never repeat an experiment precisely-all we can do is to keep certain conditions constant, within certain limits&quot;. At the same time, only a small subset of all possible auxiliary hypotheses are expected to influence effects sizes, and the influence of these auxiliary hypotheses can be systematically investigated, if authors so desire (Uygun-Tunç &amp; Tunç, 2023). In practice, and especially in novel research lines, there might be some auxiliary hypotheses that are incorrectly relegated to the ceteris paribus clause, while they influence the effect estimate to some extent. As it takes considerable time and resources to examine the influence of auxiliary hypotheses, researchers might accept such misspecified models for the time being, as long as they have at best a small influence on the observed effect size. It might be possible to incorporate the differences in effect sizes between original and replication studies that are considered acceptable given the theoretical understanding of the effect under investigation into the equivalence range. Given that equivalence tests need to be performed to analyze whether the effect sizes in an original and replication study are sufficiently similar, the question of how to set the equivalence range, for example, as a function of how well the research question is understood, is an extremely important question for future research.</p><h3 class="sec" id="sec-discussion">Discussion</h3><p>Statisticians inform us about how to compute numbers, but philosophers of statistics inform us about why to compute numbers. The question of how replication studies should be analyzed can only be answered from a specific philosophy of science. In this manuscript, we have approached this question from the perspective of methodological falsificationism, and the aligned Neyman-Pearson approach to statistical inferences. From this philosophy, the goal of whether the same basic statement can be made based on new data, then Neyman-Pearson hypothesis testing offers a coherent method to analyze the data. Other coherent approaches might exist, and we strongly urge scientists who prefer an alternative coherent account than methodological falsificationism to formalize their views as we have done here.</p><p>The call to publish more independent replication studies has been made for more than half a century <span class="cite">(Lubin, 1957;</span><span class="cite">Lykken, 1968;</span><span class="cite">Neher, 1967)</span>. It is long overdue that more independent replication studies are performed and published, and recent efforts to reward replication studies are a necessary step towards a more reliable scientific knowledge base.</p><p>From the wide range of possible analysis strategies that researchers can choose from after they have performed a replication study, researchers should pick a coherent approach that aligns with their philosophy of science. Given the important role that replication studies play in methodological falsificationism, it is about time that researchers learn how to ground their analysis strategy in their philosophy of scientific knowledge generation.</p><div class="note">The proposal to use the same significance threshold in the original study and its replication assumes a stable evidential environment (e.g., such as the same cost of data collection). If a change in the error profile can be theoretically substantiated (e.g., based on a compromise power analysis) there might be compelling methodological grounds to adopt a revised threshold.</div><details class="refs"><summary>References</summary><p>This work was funded with the support of the Netherlands Organization for Scientific Research (NWO Vici grant</p><p>
+				
+					Vici
+				
+			</p><p><mark class="h-conflicts-of-interest" data-find="conflicts-of-interest">The authors have no conflict of interest to declare</mark>.</p><p>conceptualization, writing, formal analysis, funding acquisition. Antal Haans: writing -review and editing. Nina Leach: writing -review and editing, formal analysis. Duygu Uygun Tunç: writing -review and editing. Mehmet Necip Tunç: writing -review and editing.</p><p>a replication study is to examine whether the basic statement that was made in an original study can also be made in a replication study where new data are collected. We have distinguished two types of basic statements that researchers make, namely 1) ordinal claims, and 2) (para)metric claims, typically expressed as estimates. Ordinal claims are made when a statistic surpasses (or fails to surpass) a criterion. The most common example of an ordinal claim is to infer that there is a non-zero effect when p &lt; 0.05. A replication study leads to the same basic statement if the statistical inference allows for the same ordinal claim. This implies that the analysis from the original study should be repeated in the replication study. For estimates, the statistical inference concerns the parameter of interest (for example, an effect size), and its uncertainty (for example expressed by a confidence interval). To conclude that the same basic statement is made about an estimate, the corresponding statistical test is to examine if the effect size estimates are statistically different. As the interest is in determining that two estimates are similar, and a non-significant null hypothesis test for the difference between two estimates is not sufficient grounds to conclude the estimates do not differ, an equivalence test is the appropriate analysis <span class="cite">(Anderson &amp; Maxwell, 2016)</span>.Of course, researchers do not have to follow a methodological falsificationist approach to scientific knowledge generation when analyzing a replication study, and even if they do, they can ask other statistical questions when analyzing a replication study. For example, researchers might be interested in the question &#x27;if we pool all the data collected so far, what is the outcome of a null hypothesis test?&#x27; Such a question is answered by testing the metaanalytic effect size estimate against zero. Although there are substantial challenges in interpreting such a test <span class="cite">(Kvarven et al., 2020;</span><span class="cite">ter Schure &amp; Grünwald, 2019)</span>, it can be a question of interest. The reason we have focused on Neyman-Pearson tests from a methodological falsificationist approach is not because it is the only defensible approach to the analysis of replication studies, but because it is a coherent approach. We follow Laudan, who stresses the importance of coherence between aims, theories, and methods <span class="cite">(Laudan, 1986)</span>.If the goal in science is to make basic statements that can corroborate or falsify predictions, and direct independent replications are empirical realizations of an original study that test</p><p>
+
+
+	
+		There&#x27;s more than one way to conduct a replication study: Beyond statistical significance
+		
+			SFAnderson
+		
+		
+			SEMaxwell
+		
+		10.1037/met0000051
+		
+	
+	
+		Psychological Methods
+		
+			21
+			1
+			
+			2016
+		
+	
+	Anderson, S. F., &amp; Maxwell, S. E. (2016). There&#x27;s more than one way to conduct a replication study: Beyond statistical significance. Psychological Methods, 21(1), 1-12. https://doi.org/10.1037/met0000051
+
+
+
+	
+		Things I have learned (so far)
+		
+			JCohen
+		
+		10.1037/0003-066X.45.12.1304
+		
+	
+	
+		American Psychologist
+		
+			45
+			12
+			
+			1990
+		
+	
+	Cohen, J. (1990). Things I have learned (so far). American Psychologist, 45(12), 1304-1312. https://doi.org/10.1037/0003-066X.45.12.1304
+
+
+
+	
+		A Bayesian Perspective on the Reproducibility Project
+		
+			AEtz
+		
+		
+			JVandekerckhove
+		
+		10.1371/journal.pone.0149794
+		
+	
+	
+		Psychology. PLOS ONE
+		
+			11
+			2
+			149794
+			2016
+		
+	
+	Etz, A., &amp; Vandekerckhove, J. (2016). A Bayesian Perspective on the Reproducibility Project: Psychology. PLOS ONE, 11(2), e0149794. https://doi.org/10.1371/journal.pone.0149794
+
+
+
+	
+		
+			RAFisher
+		
+		
+		Statistical methods for research workers. Edinburgh, Oliver and Boyd
+		
+			1925
+		
+	
+	with Internet Archive
+	Fisher, R. A. (with Internet Archive). (1925). Statistical methods for research workers. Edinburgh, Oliver and Boyd. http://archive.org/details/statisticalmethoe7fish
+
+
+
+	
+		The appropriate use of null hypothesis testing
+		
+			RWFrick
+		
+		10.1037/1082-989X.1.4.379
+		
+	
+	
+		Psychological Methods
+		
+			1
+			4
+			
+			1996
+		
+	
+	Frick, R. W. (1996). The appropriate use of null hypothesis testing. Psychological Methods, 1(4), 379-390. https://doi.org/10.1037/1082-989X.1.4.379
+
+
+
+	
+		Deconstructing Statistical Questions
+		
+			DJHand
+		
+		10.2307/2983526
+		
+	
+	
+		Journal of the Royal Statistical Society. Series A (Statistics in Society)
+		
+			157
+			3
+			
+			1994
+		
+	
+	Hand, D. J. (1994). Deconstructing Statistical Questions. Journal of the Royal Statistical Society. Series A (Statistics in Society), 157(3), 317-356. https://doi.org/10.2307/2983526
+
+
+
+	
+		A New Standard for the Analysis and Design of Replication Studies
+		
+			LHeld
+		
+		10.1111/rssa.12493
+		
+	
+	
+		Journal of the Royal Statistical Society Series A: Statistics in Society
+		
+			183
+			2
+			
+			2020
+		
+	
+	Held, L. (2020). A New Standard for the Analysis and Design of Replication Studies. Journal of the Royal Statistical Society Series A: Statistics in Society, 183(2), 431-448. https://doi.org/10.1111/rssa.12493
+
+
+
+	
+		Deciding what to replicate: A decision model for replication study selection under resource and knowledge constraints
+		
+			PMIsager
+		
+		
+			RC MVan Aert
+		
+		
+			ŠBahník
+		
+		
+			MJBrandt
+		
+		
+			KADesoto
+		
+		
+			RGiner-Sorolla
+		
+		
+			JIKrueger
+		
+		
+			MPerugini
+		
+		
+			IRopovik
+		
+		
+			AEVan &#x27;t Veer
+		
+		
+			MVranka
+		
+		
+			DLakens
+		
+		10.1037/met0000438
+		
+	
+	
+		Psychological Methods
+		
+			28
+			2
+			
+			2023
+		
+	
+	Isager, P. M., van Aert, R. C. M., Bahník, Š., Brandt, M. J., DeSoto, K. A., Giner-Sorolla, R., Krueger, J. I., Perugini, M., Ropovik, I., van &#x27;t Veer, A. E., Vranka, M., &amp; Lakens, D. (2023). Deciding what to replicate: A decision model for replication study selection under resource and knowledge constraints. Psychological Methods, 28(2), 438-451. https://doi.org/10.1037/met0000438
+
+
+
+	
+		Replication value as a function of citation impact and sample size
+		
+			PMIsager
+		
+		
+			AVeer
+		
+		
+			Van &#x27;t
+		
+		
+			DLakens
+		
+		10.15626/MP.2022.3300
+		
+	
+	
+		Meta-Psychology
+		
+			9
+			2025
+		
+	
+	Isager, P. M., Veer, A. van &#x27;t, &amp; Lakens, D. (2025). Replication value as a function of citation impact and sample size. Meta-Psychology, 9. https://doi.org/10.15626/MP.2022.3300
+
+
+
+	
+		Reproducibility and Replication of Experimental Particle Physics Results
+		
+			TJunk
+		
+		
+			LLyons
+		
+		10.1162/99608f92.250f995b
+		
+	
+	
+		Harvard Data Science Review
+		
+			2
+			4
+			2020
+		
+	
+	Junk, T., &amp; Lyons, L. (2020). Reproducibility and Replication of Experimental Particle Physics Results. Harvard Data Science Review, 2(4). https://doi.org/10.1162/99608f92.250f995b
+
+
+
+	
+		Comparing meta-analyses and preregistered multiple-laboratory replication projects
+		
+			AKvarven
+		
+		
+			EStrømland
+		
+		
+			MJohannesson
+		
+		10.1038/s41562-019-0787-z
+		
+	
+	
+		Nature Human Behaviour
+		
+			4
+			4
+			2020
+		
+	
+	Kvarven, A., Strømland, E., &amp; Johannesson, M. (2020). Comparing meta-analyses and preregistered multiple-laboratory replication projects. Nature Human Behaviour, 4(4), Article 4. https://doi.org/10.1038/s41562-019-0787-z
+
+
+
+	
+		Equivalence Tests: A Practical Primer for t Tests, Correlations, and Meta-Analyses
+		
+			DLakens
+		
+		10.1177/1948550617697177
+		
+	
+	
+		Social Psychological and Personality Science
+		
+			8
+			4
+			
+			2017
+		
+	
+	Lakens, D. (2017). Equivalence Tests: A Practical Primer for t Tests, Correlations, and Meta- Analyses. Social Psychological and Personality Science, 8(4), 355-362. https://doi.org/10.1177/1948550617697177
+
+
+
+	
+		The practical alternative to the p value is the correctly used p value
+		
+			DLakens
+		
+		10.1177/1745691620958012
+		
+	
+	
+		Perspectives on Psychological Science
+		
+			16
+			3
+			
+			2021
+		
+	
+	Lakens, D. (2021). The practical alternative to the p value is the correctly used p value. Perspectives on Psychological Science, 16(3), 639-648. https://doi.org/10.1177/1745691620958012
+
+
+
+	
+		Improving Transparency, Falsifiability, and Rigor by Making Hypothesis Tests Machine-Readable
+		
+			DLakens
+		
+		
+			LMDebruine
+		
+		10.1177/2515245920970949
+		
+	
+	
+		Advances in Methods and Practices in Psychological Science
+		
+			2021
+			4
+			2515245920970949
+		
+	
+	Lakens, D., &amp; DeBruine, L. M. (2021). Improving Transparency, Falsifiability, and Rigor by Making Hypothesis Tests Machine-Readable. Advances in Methods and Practices in Psychological Science, 4(2), 2515245920970949. https://doi.org/10.1177/2515245920970949
+
+
+
+	
+		Too True to be Bad: When Sets of Studies With Significant and Nonsignificant Findings Are Probably True
+		
+			DLakens
+		
+		
+			AJEtz
+		
+		10.1177/1948550617693058
+		
+	
+	
+		Social Psychological and Personality Science
+		
+			8
+			8
+			
+			2017
+		
+	
+	Lakens, D., &amp; Etz, A. J. (2017). Too True to be Bad: When Sets of Studies With Significant and Nonsignificant Findings Are Probably True. Social Psychological and Personality Science, 8(8), 875-881. https://doi.org/10.1177/1948550617693058
+
+
+
+	
+		
+			DLakens
+		
+		
+			CMesquida
+		
+		
+			GXavier-Quintais
+		
+		
+			SRasti
+		
+		
+			EToffalini
+		
+		
+			GAltoè
+		
+		10.31234/osf.io/2phzb_v1
+		
+		Rethinking Type S and M Errors. Advances in Methods and Practices in Psychological Science
+		
+			2026
+		
+	
+	Lakens, D., Mesquida, C., Xavier-Quintais, G., Rasti, S., Toffalini, E., &amp; Altoè, G. (2026). Rethinking Type S and M Errors. Advances in Methods and Practices in Psychological Science. https://doi.org/10.31234/osf.io/2phzb_v1
+
+
+
+	
+		
+			LLaudan
+		
+		Science and Values: The Aims of Science and Their Role in Scientific Debate
+		
+			1986
+		
+	
+	Laudan, L. (1986). Science and Values: The Aims of Science and Their Role in Scientific Debate.
+
+
+
+	
+		A Brief Guide to Evaluate Replications
+		
+			EPLebel
+		
+		
+			WVanpaemel
+		
+		
+			ICheung
+		
+		
+			LCampbell
+		
+		10.15626/MP.2018.843
+		
+	
+	
+		Meta-Psychology
+		
+			3
+			2019
+		
+	
+	LeBel, E. P., Vanpaemel, W., Cheung, I., &amp; Campbell, L. (2019). A Brief Guide to Evaluate Replications. Meta-Psychology, 3. https://doi.org/10.15626/MP.2018.843
+
+
+
+	
+		Replicability as a publication criterion
+		
+			ALubin
+		
+		10.1037/h0039746
+		
+	
+	
+		American Psychologist
+		
+			12
+			
+			1957
+		
+	
+	Lubin, A. (1957). Replicability as a publication criterion. American Psychologist, 12, 519-520. https://doi.org/10.1037/h0039746
+
+
+
+	
+		Replication Bayes factors from evidence updating
+		
+			ALy
+		
+		
+			AEtz
+		
+		
+			MMarsman
+		
+		
+			E.-JWagenmakers
+		
+		10.3758/s13428-018-1092-x
+		
+	
+	
+		Behavior Research Methods
+		
+			51
+			6
+			
+			2019
+		
+	
+	Ly, A., Etz, A., Marsman, M., &amp; Wagenmakers, E.-J. (2019). Replication Bayes factors from evidence updating. Behavior Research Methods, 51(6), 2498-2508. https://doi.org/10.3758/s13428-018-1092-x
+
+
+
+	
+		Statistical significance in psychological research
+		
+			DTLykken
+		
+		10.1037/h0026141
+		
+	
+	
+		Psychological Bulletin
+		
+			70
+			3
+			
+			1968
+		
+	
+	Pt.1
+	Lykken, D. T. (1968). Statistical significance in psychological research. Psychological Bulletin, 70(3, Pt.1), 151-159. https://doi.org/10.1037/h0026141
+
+
+
+	
+		Theoretical Risks and Tabular Asterisks: Sir Karl, Sir Ronald, and the Slow Progress of Soft Psychology
+		
+			PEMeehl
+		
+		10.1037/0022-006X.46.4.806
+		
+	
+	
+		Journal of Consulting and Clinical Psychology
+		
+			46
+			4
+			
+			1978
+		
+	
+	Meehl, P. E. (1978). Theoretical Risks and Tabular Asterisks: Sir Karl, Sir Ronald, and the Slow Progress of Soft Psychology. Journal of Consulting and Clinical Psychology, 46(4), 806-834. https://doi.org/10.1037/0022-006X.46.4.806
+
+
+
+	
+		Appraising and amending theories: The strategy of Lakatosian defense and two principles that warrant it
+		
+			PEMeehl
+		
+		10.1207/s15327965pli0102_1
+		
+	
+	
+		Psychological Inquiry
+		
+			1
+			2
+			
+			1990
+		
+	
+	Meehl, P. E. (1990). Appraising and amending theories: The strategy of Lakatosian defense and two principles that warrant it. Psychological Inquiry, 1(2), 108-141. https://doi.org/10.1207/s15327965pli0102_1
+
+
+
+	
+		Why most of psychology is statistically unfalsifiable
+		
+			RDMorey
+		
+		
+			DLakens
+		
+		
+		
+			2016
+		
+	
+	Morey, R. D., &amp; Lakens, D. (2016). Why most of psychology is statistically unfalsifiable. https://raw.githubusercontent.com/richarddmorey/psychology_resolution/master/pape r/response.pdf
+
+
+
+	
+		Probability Pyramiding, Research Error and the Need for Independent Replication
+		
+			ANeher
+		
+		10.1007/BF03393713
+		
+	
+	
+		The Psychological Record
+		
+			17
+			2
+			
+			1967
+		
+	
+	Neher, A. (1967). Probability Pyramiding, Research Error and the Need for Independent Replication. The Psychological Record, 17(2), 257-262. https://doi.org/10.1007/BF03393713
+
+
+
+	
+		Outline of a Theory of Statistical Estimation Based on the Classical Theory of Probability
+		
+			JNeyman
+		
+		
+	
+	
+		Philosophical Transactions of the Royal Society A: Mathematical, Physical and Engineering Sciences
+		
+			236
+			767
+			
+			1937
+		
+	
+	Neyman, J. (1937). Outline of a Theory of Statistical Estimation Based on the Classical Theory of Probability. Philosophical Transactions of the Royal Society A: Mathematical, Physical and Engineering Sciences, 236(767), 333-380. https://doi.org/10/b79jvq
+
+
+
+	
+		Fiducial Argument and the Theory of Confidence Intervals
+		
+			JNeyman
+		
+		10.2307/2332207
+		
+	
+	
+		Biometrika
+		
+			32
+			2
+			
+			1941
+		
+	
+	Neyman, J. (1941). Fiducial Argument and the Theory of Confidence Intervals. Biometrika, 32(2), 128-150. https://doi.org/10.2307/2332207
+
+
+
+	
+		Inductive Behavior&quot; as a Basic Concept of Philosophy of Science
+		
+			JNeyman
+		
+		10.2307/1401671
+		
+	
+	
+		Revue de l&#x27;Institut International de Statistique / Review of the International Statistical Institute
+		
+			25
+			1/3
+			
+			1957
+		
+	
+	Neyman, J. (1957). &quot;Inductive Behavior&quot; as a Basic Concept of Philosophy of Science. Revue de l&#x27;Institut International de Statistique / Review of the International Statistical Institute, 25(1/3), 7-22. https://doi.org/10.2307/1401671
+
+
+
+	
+		Estimating the reproducibility of psychological science
+		
+			Open Science Collaboration
+		
+		10.1126/science.aac4716
+		
+	
+	
+		Science
+		
+			349
+			6251
+			
+			2015
+		
+	
+	Open Science Collaboration. (2015). Estimating the reproducibility of psychological science. Science, 349(6251), aac4716-aac4716. https://doi.org/10.1126/science.aac4716
+
+
+
+	
+		What should researchers expect when they replicate studies? A statistical view of replicability in psychological science
+		
+			PPatil
+		
+		
+			RDPeng
+		
+		
+			JTLeek
+		
+		10.1177/1745691616646366
+		
+	
+	
+		Perspectives on Psychological Science
+		
+			11
+			4
+			
+			2016
+		
+	
+	Patil, P., Peng, R. D., &amp; Leek, J. T. (2016). What should researchers expect when they replicate studies? A statistical view of replicability in psychological science. Perspectives on Psychological Science, 11(4), 539-544. https://doi.org/10.1177/1745691616646366
+
+
+
+	
+		
+			KRPopper
+		
+		The logic of scientific discovery
+		
+			Routledge
+			2002
+		
+	
+	Popper, K. R. (2002). The logic of scientific discovery. Routledge.
+
+
+
+	
+		
+			HRadder
+		
+		and About the World: Philosophical Studies of Science and Technology
+		
+			SUNY Press
+			1996
+		
+	
+	Radder, H. (1996). In and About the World: Philosophical Studies of Science and Technology. SUNY Press.
+
+
+
+	
+		A systemic approach to better coordination in science
+		
+			SRasti
+		
+		
+			KVaesen
+		
+		
+			DLakens
+		
+		10.1038/s41562-025-02260-z
+		
+	
+	
+		Nature Human Behaviour
+		
+			
+			2025
+		
+	
+	Rasti, S., Vaesen, K., &amp; Lakens, D. (2025). A systemic approach to better coordination in science. Nature Human Behaviour, 1-3. https://doi.org/10.1038/s41562-025-02260-z
+
+
+
+	
+		
+			SRasti
+		
+		
+			KVaesen
+		
+		
+			DLakens
+		
+		10.1525/collabra.156501
+		
+	
+	
+		A Conceptual Model of the Dimensions of Scientific Coordination
+		
+			2026
+			12
+			156501
+		
+	
+	Rasti, S., Vaesen, K., &amp; Lakens, D. (2026). A Conceptual Model of the Dimensions of Scientific Coordination. Collabra: Psychology, 12(1), 156501. https://doi.org/10.1525/collabra.156501
+
+
+
+	
+		Statistical Evidence: A Likelihood Paradigm
+		
+			RRoyall
+		
+		
+			1997
+			Chapman and Hall/CRC
+		
+	
+	Royall, R. (1997). Statistical Evidence: A Likelihood Paradigm. Chapman and Hall/CRC.
+
+
+
+	
+		Shall we really do it again? The powerful concept of replication is neglected in the social sciences
+		
+			SSchmidt
+		
+		10.1037/a0015108
+		
+	
+	
+		Review of General Psychology
+		
+			13
+			2
+			
+			2009
+		
+	
+	Schmidt, S. (2009). Shall we really do it again? The powerful concept of replication is neglected in the social sciences. Review of General Psychology, 13(2), 90-100. https://doi.org/10.1037/a0015108
+
+
+
+	
+		Small telescopes: Detectability and the evaluation of replication results
+		
+			USimonsohn
+		
+		10.1177/0956797614567341
+		
+	
+	
+		Psychological Science
+		
+			26
+			5
+			
+			2015
+		
+	
+	Simonsohn, U. (2015). Small telescopes: Detectability and the evaluation of replication results. Psychological Science, 26(5), 559-569. https://doi.org/10.1177/0956797614567341
+
+
+
+	
+		Representation and invariance of scientific structures
+		
+			PSuppes
+		
+		
+			2002
+			CSLI Publications
+		
+	
+	Suppes, P. (2002). Representation and invariance of scientific structures. CSLI Publications.
+
+
+
+	
+		Accumulation Bias in meta-analysis: The need to consider time in error control
+		
+			JTer Schure
+		
+		
+			PGrünwald
+		
+		10.12688/f1000research.19375.1
+		
+	
+	
+		F1000Research
+		
+			8
+			962
+			2019
+		
+	
+	ter Schure, J., &amp; Grünwald, P. (2019). Accumulation Bias in meta-analysis: The need to consider time in error control. F1000Research, 8, 962. https://doi.org/10.12688/f1000research.19375.1
+
+
+
+	
+		Inductive Risks and Evidential Thresholds: A Reliabilist Case for Value-Freedom in Science
+		
+			DUygun Tunç
+		
+		
+			MNTunç
+		
+		
+		
+			2025
+		
+	
+	Preprint
+	Uygun Tunç, D., &amp; Tunç, M. N. (2025). Inductive Risks and Evidential Thresholds: A Reliabilist Case for Value-Freedom in Science [Preprint]. https://philsci-archive.pitt.edu/27848/
+
+
+
+	
+		The epistemic and pragmatic function of dichotomous claims based on statistical hypothesis tests
+		
+			DUygun Tunç
+		
+		
+			MNTunç
+		
+		
+			DLakens
+		
+		10.1177/09593543231160112
+		
+	
+	
+		Theory &amp; Psychology
+		
+			33
+			3
+			
+			2023
+		
+	
+	Uygun Tunç, D., Tunç, M. N., &amp; Lakens, D. (2023). The epistemic and pragmatic function of dichotomous claims based on statistical hypothesis tests. Theory &amp; Psychology, 33(3), 403-423. https://doi.org/10.1177/09593543231160112
+
+
+
+	
+		A Falsificationist Treatment of Auxiliary Hypotheses in Social and Behavioral Sciences: Systematic Replications Framework
+		
+			DUygun-Tunç
+		
+		
+			MNTunç
+		
+		10.15626/MP.2021.2756
+		
+	
+	
+		Meta-Psychology
+		
+			7
+			2023
+		
+	
+	Uygun-Tunç, D., &amp; Tunç, M. N. (2023). A Falsificationist Treatment of Auxiliary Hypotheses in Social and Behavioral Sciences: Systematic Replications Framework. Meta- Psychology, 7. https://doi.org/10.15626/MP.2021.2756
+
+
+
+	
+		Toward using confidence intervals to compare correlations
+		
+			GYZou
+		
+		10.1037/1082-989X.12.4.399
+		
+	
+	
+		Psychological Methods
+		
+			12
+			4
+			
+			2007
+		
+	
+	Zou, G. Y. (2007). Toward using confidence intervals to compare correlations. Psychological Methods, 12(4), 399-413. https://doi.org/10.1037/1082-989X.12.4.399
+
+
+				</p></details>
+  </div>
+  <div class="sidebar" id="sidebar">
+    <div class="summary-bar">
+      <div class="s"><b>10</b>highlight(s)</div>
+      <div class="s"><b>33</b>finding(s)</div>
+      <div class="s"><b>5</b>anchored</div>
+    </div>
+<h3 class="panel-src">ReproAI reproducibility <span class="cnt">5</span></h3><article class="card orange" id="card-adv-001"><div class="card-head"><span class="badge orange">P1</span><span class="card-id">ADV-001</span><span class="jump off">no anchor</span></div><h4>The R code printed in the manuscript (p. 18) does not run as written: it errors on the undefined variable &#x27;se&#x27; and therefore cannot &#x27;reproduce all steps above&#x27;</h4><div class="card-body">The code defines &#x27;SE &lt;- sqrt(1/(n1-3) + 1/(n2-3))&#x27; but then computes &#x27;ci90_l &lt;- Z_diff - qnorm(1 - alpha) * se&#x27; using the undefined lowercase &#x27;se&#x27;. Run verbatim in a fresh R 4.6.1 session: the compare_cor() call succeeds (prints the equivalence test, z = 0.018184, p = 0.4775) and then R stops with &#x27;Fehler: Objekt &quot;se&quot; nicht gefunden&#x27; (object &#x27;se&#x27; not found). The back-transformed CI (ci90_r_l, ci90_r_u) is never computed. (transcribed verbatim in authors_code_from_manuscript.R).<br><br><strong>Impact:</strong> The only code artifact in the paper does not reproduce the worked example it claims to; the 90% CI in r that the text reports ([ -0.734, 0.125]) cannot be obtained from the printed code without a fix.</div></article><article class="card orange" id="card-adv-002"><div class="card-head"><span class="badge orange">P1</span><span class="card-id">ADV-002</span><a href="#mark-adv-002" class="jump" title="1 highlight(s)">1&times;</a></div><h4>The equivalence example&#x27;s verbal conclusion is reversed relative to its own computed p-values and 90% CI (sign / direction inconsistency)</h4><div class="card-body">The narrative says &#x27;the observed difference between the correlations in the original and replication study (0.8 - 0.6 = 0.2)&#x27; and then concludes &#x27;a difference more extreme than -0.4 can be rejected, but a difference more extreme than 0.4 can&#x27;t be rejected&#x27;. But the computation uses z1 - z2 = 0.6931 - 1.0986 = -0.4055, i.e. r1 - r2 = -0.2 (TOSTER also reports &#x27;difference between correlations: -0.2&#x27;). For that difference the p-values are the reverse: the -0.4 bound is NOT rejected (z_l = 0.0561, p = 0.4776) and the +0.4 bound IS rejected (z_u = -2.568, p = 0.0051). The 90% CI [-0.9366, 0.1256] z / [-0.734, 0.125] r contains -0.4 but not +0.4. (The two-sided Z test and the overall &#x27;uninformative due to small sample&#x27; conclusion are unaffected.)<br><br><strong>Impact:</strong> For a methodological/tutorial paper whose purpose is to teach correct analysis, the central worked example states the wrong conclusion. A reader following the math (or the TOSTER output) would infer the opposite of what the text says.</div></article><article class="card grey" id="card-adv-003"><div class="card-head"><span class="badge grey">P3</span><span class="card-id">ADV-003</span><span class="jump off">no anchor</span></div><h4>The two p-values in the worked example are reported to four decimals (0.4776, 0.0051), not the three-decimal APA standard</h4><div class="card-body">The recomputed values are p = 0.47755 and p = 0.00512. R2 requires three decimals (p &lt; .001 below .001). Reporting 0.4776 / 0.0051 is more precise than APA; the p = 0.0051 in particular could be .005.<br><br><strong>Impact:</strong> Minor; the paper otherwise uses &#x27;p &lt; 0.05&#x27; as a criterion and &#x27;p = .209&#x27; (three decimals) for the two-sided test.</div></article><article class="card grey" id="card-adv-004"><div class="card-head"><span class="badge grey">P3</span><span class="card-id">ADV-004</span><span class="jump off">no anchor</span></div><h4>No data / code availability statement (the manuscript is theoretical but contains reproducible R code)</h4><div class="card-body">ChetaMeck open_practices: &#x27;No data availability statement found.&#x27; The manuscript contains an R code block (TOSTER example) but no statement about code availability, and the OSF preprint record has has_data_links = &#x27;not_applicable&#x27; and has_prereg_links = &#x27;not_applicable&#x27;.<br><br><strong>Impact:</strong> For a purely theoretical paper a data statement is N/A, but a brief code-availability note (the worked example&#x27;s code is in the manuscript; the TOSTER package is open source) would satisfy the transparency expectation.</div></article><article class="card grey" id="card-adv-005"><div class="card-head"><span class="badge grey">P3</span><span class="card-id">ADV-005</span><span class="jump off">no anchor</span></div><h4>Two in-text citations are missing from the reference list; one reference URL is dead</h4><div class="card-body">ChetaMeck (filtered) orphan-citation list: &#x27;Lakatos (1978)&#x27; and &#x27;Giere (1976)&#x27; are cited in the text but have no matching reference-list entry. check_links.py: https://philsci-archive.pitt.edu/27848/ (Uygun Tunc &amp; Tunc, 2025 [Preprint]) returns HTTP 410 Gone.<br><br><strong>Impact:</strong> Editorial; a reader cannot resolve two cited sources and one preprint URL is broken.</div></article><h3 class="panel-src">Editorial form / desk check <span class="cnt">25</span></h3><article class="card yellow" id="card-ai-use-statement"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">ai-use-statement</span><span class="jump off">no anchor</span></div><h4>AI Use Statement</h4><div class="card-body">No declaration of AI use is present anywhere in the manuscript (Author note, p. 1). R2 requires an AI-use statement; please add a declaration (e.g. &#x27;No generative AI was used&#x27; or a disclosure of the tool and its role). [Before peer review]</div></article><article class="card grey" id="card-analysis-plan"><div class="card-head"><span class="badge grey">N/A</span><span class="card-id">analysis-plan</span><span class="jump off">no anchor</span></div><h4>Analysis Plan</h4><div class="card-body">Not applicable - no empirical analysis plan; the paper&#x27;s worked numerical example (Fisher-z correlation comparison) is verified under Analytic Code Transparency. [Not applicable]</div></article><article class="card yellow" id="card-analytic-codetransparency"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">analytic-codetransparency</span><a href="#mark-analytic-codetransparency" class="jump" title="1 highlight(s)">1&times;</a></div><h4>Analytic CodeTransparency</h4><div class="card-body">The manuscript prints an R code block (p. 18) that &#x27;reproduces all steps above&#x27; with the TOSTER package, but it does not run as written: it defines &#x27;SE&#x27; and then uses the undefined lowercase &#x27;se&#x27;, so it errors and cannot produce the 90% CI in r [-0.734, 0.125] that the text reports. Also add a short code-availability note (there is no data/code-availability statement). [Before peer review]</div></article><article class="card green" id="card-author-contributions-credit"><div class="card-head"><span class="badge green">MET</span><span class="card-id">author-contributions-credit</span><span class="jump off">no anchor</span></div><h4>Author Contributions (CRediT)</h4><div class="card-body">CRediT roles are listed in the Author note (p. 1): Lakens conceptualization, writing, formal analysis, funding acquisition; Haans, Leach, Uygun Tunc and Tunc writing - review and editing; Leach also formal analysis. [Met]</div></article><article class="card green" id="card-conflicts-of-interest"><div class="card-head"><span class="badge green">MET</span><span class="card-id">conflicts-of-interest</span><a href="#mark-conflicts-of-interest" class="jump" title="1 highlight(s)">1&times;</a></div><h4>Conflicts of Interest</h4><div class="card-body">&#x27;The authors have no conflict of interest to declare&#x27; (Author note, p. 1). [Met]</div></article><article class="card grey" id="card-data-repository-standards"><div class="card-head"><span class="badge grey">N/A</span><span class="card-id">data-repository-standards</span><span class="jump off">no anchor</span></div><h4>Data Repository Standards</h4><div class="card-body">Not applicable - no data repository (theoretical paper; no dataset deposited). The preprint is on PsyArXiv under CC0 1.0. [Not applicable]</div></article><article class="card grey" id="card-data-transparency"><div class="card-head"><span class="badge grey">N/A</span><span class="card-id">data-transparency</span><span class="jump off">no anchor</span></div><h4>Data Transparency</h4><div class="card-body">Not applicable - theoretical paper with no dataset; see Analytic Code Transparency for the reproducible R code in the manuscript. [Not applicable]</div></article><article class="card green" id="card-effect-size-reporting"><div class="card-head"><span class="badge green">MET</span><span class="card-id">effect-size-reporting</span><span class="jump off">no anchor</span></div><h4>Effect Size Reporting</h4><div class="card-body">The paper&#x27;s subject is exactly how to compare effect sizes: it reports the two correlations (r = .6, r = .8), their Fisher-z transforms, the 90% and 95% confidence intervals of the difference, and a formal comparison (Fisher-z test and a TOSTER equivalence test) with df (n1 = 20, n2 = 25). [Met]</div></article><article class="card grey" id="card-ethical-approval"><div class="card-head"><span class="badge grey">N/A</span><span class="card-id">ethical-approval</span><span class="jump off">no anchor</span></div><h4>Ethical Approval</h4><div class="card-body">Not applicable - this is a theoretical/methodological paper; there is no human-subjects study and no ethics approval is required. [Not applicable]</div></article><article class="card green" id="card-funding-transparency"><div class="card-head"><span class="badge green">MET</span><span class="card-id">funding-transparency</span><span class="jump off">no anchor</span></div><h4>Funding Transparency</h4><div class="card-body">&#x27;This work was funded with the support of the Netherlands Organization for Scientific Research (NWO Vici grant VI.C.241.013)&#x27; (Author note, p. 1). [Met]</div></article><article class="card grey" id="card-materials-transparency"><div class="card-head"><span class="badge grey">N/A</span><span class="card-id">materials-transparency</span><span class="jump off">no anchor</span></div><h4>Materials Transparency</h4><div class="card-body">Not applicable - theoretical paper, no study materials. [Not applicable]</div></article><article class="card green" id="card-open-access-availability-preprint"><div class="card-head"><span class="badge green">MET</span><span class="card-id">open-access-availability-preprint</span><span class="jump off">no anchor</span></div><h4>Open Access Availability (Preprint)</h4><div class="card-body">Preprint live at https://doi.org/10.31234/osf.io/7ydgu_v1 (PsyArXiv, HTTP 200), licensed CC0 1.0, which permits redistribution of the full text and derived/annotated versions. [Met]</div></article><article class="card grey" id="card-osf-repository-links"><div class="card-head"><span class="badge grey">N/A</span><span class="card-id">osf-repository-links</span><span class="jump off">no anchor</span></div><h4>OSF / Repository Links</h4><div class="card-body">Not applicable - no data/code repository (theoretical paper). The manuscript is on PsyArXiv (https://doi.org/10.31234/osf.io/7ydgu_v1). [Not applicable]</div></article><article class="card green" id="card-peer-review-transparency"><div class="card-head"><span class="badge green">MET</span><span class="card-id">peer-review-transparency</span><span class="jump off">no anchor</span></div><h4>Peer Review Transparency</h4><div class="card-body">Manuscript is unmasked: author names, affiliations and ORCIDs (p. 1) and the corresponding author (Daniël Lakens) are in the main text, suitable for R2 open peer review. The 21-word transparency statement and a reporting guideline (e.g. JARS) are not present but do not apply to a theoretical/methodological paper. [Met]</div></article><article class="card green" id="card-plagiarism-check"><div class="card-head"><span class="badge green">MET</span><span class="card-id">plagiarism-check</span><span class="jump off">no anchor</span></div><h4>Plagiarism Check</h4><div class="card-body">Open-corpus PlagCheck (Europe PMC &amp; OpenAlex, 120 of 378 phrases): 2.1% text overlap across 12 sources; the largest (1.6%, 111 words) is legitimate self-overlap with the first author&#x27;s own related paper (see References), the rest are short quoted passages from Popper (2002). [Met]</div></article><article class="card yellow" id="card-references"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">references</span><a href="#mark-references" class="jump" title="4 highlight(s)">4&times;</a></div><h4>References</h4><div class="card-body">Two in-text citations are missing from the reference list: Lakatos (1978) (p. 3: &#x27;also Lakatos, 1978&#x27;) and Giere (1976) (p. 5: &#x27;As Giere (1976) writes&#x27;). The Uygun Tunc &amp; Tunc (2025) [Preprint] reference URL (https://philsci-archive.pitt.edu/27848/) returns HTTP 410 Gone. The first author&#x27;s own related paper &#x27;There are 13 ways to analyse a replication study, but only one of them is coherent&#x27; (2026, https://doi.org/10.59350/t0jc2-6eq26) overlaps 1.6% with this manuscript but is not cited. [Before peer review]</div></article><article class="card green" id="card-retractions"><div class="card-head"><span class="badge green">MET</span><span class="card-id">retractions</span><span class="jump off">no anchor</span></div><h4>Retractions</h4><div class="card-body">ChetaMeck RetractionWatch screen: 0 retracted references. [Met]</div></article><article class="card grey" id="card-run-through-problematic-paper-screener"><div class="card-head"><span class="badge grey">NOT CHECKED</span><span class="card-id">run-through-problematic-paper-screener</span><span class="jump off">no anchor</span></div><h4>Run through Problematic Paper Screener</h4><div class="card-body">Not run automatically; remains an Editorial Board manual check if desired. [Not checked]</div></article><article class="card grey" id="card-screen-authors-on-pubpeer"><div class="card-head"><span class="badge grey">NOT CHECKED</span><span class="card-id">screen-authors-on-pubpeer</span><span class="jump off">no anchor</span></div><h4>Screen authors on Pubpeer</h4><div class="card-body">ChetaMeck screened cited references on PubPeer (0 flagged); manual PubPeer screening of the submitting authors was not performed. [Not checked]</div></article><article class="card grey" id="card-social-impact-responsibility"><div class="card-head"><span class="badge grey">N/A</span><span class="card-id">social-impact-responsibility</span><span class="jump off">no anchor</span></div><h4>Social Impact &amp; Responsibility</h4><div class="card-body">Not applicable - this is a theoretical/methodological paper, not an empirical study, so there is no sample-representation or societal-implications section to evaluate. [Not applicable]</div></article><article class="card yellow" id="card-statistical-reporting-issues"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">statistical-reporting-issues</span><a href="#mark-statistical-reporting-issues" class="jump" title="3 highlight(s)">3&times;</a></div><h4>Statistical Reporting Issues</h4><div class="card-body">The central worked example&#x27;s verbal conclusion is reversed relative to its own computed p-values and 90% CI: the narrative uses &#x27;0.8 - 0.6 = 0.2&#x27; and says &#x27;a difference more extreme than -0.4 can be rejected, but a difference more extreme than 0.4 can&#x27;t be rejected&#x27;, whereas the computation (z1 - z2 = -0.4055, i.e. r1 - r2 = -0.2) gives the opposite (the -0.4 bound is NOT rejected, p = 0.478; the +0.4 bound IS rejected, p = 0.005; the 90% CI [-0.734, 0.125] contains -0.4 but not +0.4). Report the two p-values to three decimals (.478, .005) per APA. [Before peer review]</div></article><article class="card grey" id="card-study-protocol"><div class="card-head"><span class="badge grey">N/A</span><span class="card-id">study-protocol</span><span class="jump off">no anchor</span></div><h4>Study Protocol</h4><div class="card-body">Not applicable - theoretical paper, no experimental protocol. [Not applicable]</div></article><article class="card grey" id="card-study-registration"><div class="card-head"><span class="badge grey">N/A</span><span class="card-id">study-registration</span><span class="jump off">no anchor</span></div><h4>Study Registration</h4><div class="card-body">Not applicable - theoretical paper, no empirical study to register; RegCheck.app correctly found no preregistration. [Not applicable]</div></article><article class="card grey" id="card-supplementary-materials"><div class="card-head"><span class="badge grey">N/A</span><span class="card-id">supplementary-materials</span><span class="jump off">no anchor</span></div><h4>Supplementary Materials</h4><div class="card-body">Not applicable - no supplementary materials (theoretical paper). [Not applicable]</div></article><article class="card yellow" id="card-url-integrity"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">url-integrity</span><span class="jump off">no anchor</span></div><h4>URL Integrity</h4><div class="card-body">The preprint DOI, the only in-text URL (https://shiny.ieis.tue.nl/mixed_results_likelihood/) and the Morey &amp; Lakens raw-GitHub PDF all return HTTP 200. The Uygun Tunc &amp; Tunc (2025) preprint reference URL (https://philsci-archive.pitt.edu/27848/) returns HTTP 410 Gone and should be corrected or removed. [Before peer review]</div></article><h3 class="panel-src">Editorial summary <span class="cnt">3</span></h3><article class="card grey" id="card-automated-manuscript-screening-metacheck-chetameck-regcheck-app"><div class="card-head"><span class="badge grey">INFO</span><span class="card-id">automated-manuscript-screening-metacheck-chetameck-regcheck-app</span><span class="jump off">no anchor</span></div><h4>Automated manuscript screening (MetaCheck, ChetaMeck, RegCheck.app)</h4><div class="card-body">MetaCheck (local R, GROBID XML): StatCheck found no errors in t/F tests; no t- or F-tests detected (the paper&#x27;s example uses z-tests and correlations, which StatCheck does not parse). ChetaMeck: 6 p-values, 4 flagged imprecise (&#x27;p &lt; 0.05&#x27; criterion usage and the four-decimal 0.4776/0.0051) and 1 non-significant value to check; no data-availability statement; 2 references not cited and 4 orphan citations (2 genuine: Lakatos 1978, Giere 1976); 0 retractions, 0 miscitations, 0 PubPeer comments.<br>RegCheck.app: no preregistration detected in the manuscript (theoretical paper), so the automatic preregistration comparison was not run (status &#x27;no_preregistration&#x27;). This is expected for a non-empirical manuscript.<br>URL verification (check_links.py): the preprint DOI (https://doi.org/10.31234/osf.io/7ydgu_v1) returns HTTP 200; the only in-text URL (https://shiny.ieis.tue.nl/mixed_results_likelihood/) returns HTTP 200; the Morey &amp; Lakens raw-GitHub PDF returns HTTP 200; the Uygun Tunc &amp; Tunc (2025) preprint URL (https://philsci-archive.pitt.edu/27848/) returns HTTP 410 Gone.</div></article><article class="card grey" id="card-plagiarism-text-overlap-screening"><div class="card-head"><span class="badge grey">INFO</span><span class="card-id">plagiarism-text-overlap-screening</span><span class="jump off">no anchor</span></div><h4>Plagiarism &amp; text-overlap screening</h4><div class="card-body">Open-corpus PlagCheck (Europe PMC &amp; OpenAlex, 120 of 378 phrases): 2.1% text overlap across 12 sources (green). The largest match (1.6%, 111 words, 6 passages) is with the first author&#x27;s own related paper &#x27;There are 13 ways to analyse a replication study, but only one of them is coherent&#x27; (2026), which is legitimate self-overlap but is not cited in the reference list; the remaining matches are short quoted passages from Popper (2002).</div></article><article class="card grey" id="card-reproai-computational-audit-independent-r-4-6-1-python-3-12-recomputation-no-dataset-code-repo"><div class="card-head"><span class="badge grey">INFO</span><span class="card-id">reproai-computational-audit-independent-r-4-6-1-python-3-12-recomputation-no-dataset-code-repo</span><span class="jump off">no anchor</span></div><h4>ReproAI computational audit (independent R 4.6.1 + Python 3.12 recomputation, no dataset/code repo)</h4><div class="card-body">All 24 worked numbers reproduce exactly: Fisher z1 = 0.6931, z2 = 1.0986, z1 - z2 = -0.4055, SE = 0.3229, Z = -1.256, two-tailed p = .209; delta z = 0.4236, z_l = 0.0561, z_u = -2.568, p_l = 0.4776, p_u = 0.0051; 90% CI in z [-0.9366, 0.1256] and in r [-0.734, 0.125]. The Fisher (1925) Ex. 32 source values (r1 = .6, N1 = 20; r2 = .8, N2 = 25) match.<br>Every probability / likelihood claim reproduces: 0.8^3 = 51.2%; 1 - 0.95^3 = 14.3%; 0.8/0.05 = 16x; 0.3^2/0.05^2 = 36x; 0.8^2/0.05^2 = 256x; 0.5*0.5/(0.05*0.95) = 5.26; 0.8/0.01 = 80x; 0.05*0.05 = 0.0025; and the power giving a likelihood ratio of 32 for two-of-three significant results is 0.339 (manuscript: &#x27;at least 0.34&#x27;).<br>P1 (ADV-001): the R code printed on p. 18 does not run as written. The code defines &#x27;SE&#x27; but the confidence-interval lines use the undefined lowercase &#x27;se&#x27;; run verbatim it errors (&#x27;Objekt se nicht gefunden&#x27;) after the compare_cor() call, so the 90% CI in r [-0.734, 0.125] reported in the text cannot be obtained from the printed code without a fix.<br>P1 (ADV-002): the equivalence example&#x27;s verbal conclusion is reversed. The narrative says the difference is &#x27;0.8 - 0.6 = 0.2&#x27; and concludes &#x27;a difference more extreme than -0.4 can be rejected, but a difference more extreme than 0.4 can&#x27;t be rejected&#x27;, but the computation (z1 - z2 = -0.4055, i.e. r1 - r2 = -0.2, which TOSTER also reports as -0.2) gives the opposite: the -0.4 bound is NOT rejected (p = 0.478) and the +0.4 bound IS rejected (p = 0.005). The 90% CI [-0.734, 0.125] contains -0.4 but not +0.4, confirming this.<br>Three P3 items: p-values reported to four decimals (0.4776, 0.0051) instead of the three-decimal APA standard; no data/code-availability statement (the paper contains reproducible R code); two in-text citations (Lakatos, 1978; Giere, 1976) missing from the reference list and one reference URL (philsci-archive.pitt.edu/27848) returning HTTP 410 Gone.</div></article>
+  </div>
+</div>
+<script>
+function toggleTheme() {
+  var d = document.documentElement;
+  d.setAttribute('data-theme', d.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+}
+// clicking a card scrolls to its first highlight (if any)
+document.querySelectorAll('.card .jump').forEach(function(a) {
+  a.addEventListener('click', function(e) {
+    e.preventDefault();
+    var fid = this.closest('.card').id.replace('card-','');
+    var m = document.querySelector('mark[data-find="'+fid+'"]');
+    if (m) { m.scrollIntoView({behavior:'smooth', block:'center'});
+               m.style.outline='2px solid '+getComputedStyle(document.documentElement).getPropertyValue('--accent');
+               setTimeout(function(){m.style.outline='';},1500); }
+  });
+});
+// clicking a highlight scrolls to its card
+document.querySelectorAll('mark[data-find]').forEach(function(m) {
+  m.style.cursor='pointer';
+  m.addEventListener('click', function() {
+    var c = document.getElementById('card-'+this.getAttribute('data-find'));
+    if (c) { c.scrollIntoView({behavior:'smooth', block:'center'}); c.style.outline='2px solid #009dd0'; setTimeout(function(){c.style.outline='';},1500); }
+  });
+});
+</script>
+</body></html>

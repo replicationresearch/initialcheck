@@ -1,0 +1,135 @@
+{
+  "z1": {
+    "value": 0.6931471805599453,
+    "printed": 0.6931,
+    "match": true
+  },
+  "z2": {
+    "value": 1.0986122886681098,
+    "printed": 1.0986,
+    "match": true
+  },
+  "z1_minus_z2": {
+    "value": -0.4054651081081645,
+    "printed": -0.4055,
+    "match": true
+  },
+  "SE": {
+    "value": 0.3229211589015346,
+    "printed": 0.3229,
+    "match": true
+  },
+  "Z": {
+    "value": -1.2556164157449938,
+    "printed": -1.256,
+    "match": true
+  },
+  "p_two_tailed": {
+    "value": 0.2092550767234368,
+    "printed": 0.209,
+    "match": true
+  },
+  "delta_z": {
+    "value": 0.42364893019360184,
+    "printed": 0.4236,
+    "match": true
+  },
+  "z_l": {
+    "value": 0.05631040761556899,
+    "printed": 0.0561,
+    "match": true
+  },
+  "z_u": {
+    "value": -2.567543239105557,
+    "printed": -2.568,
+    "match": true
+  },
+  "p_l": {
+    "value": 0.4775472639566756,
+    "printed": 0.4776,
+    "match": true
+  },
+  "p_u": {
+    "value": 0.005121100743104005,
+    "printed": 0.0051,
+    "match": true
+  },
+  "ci90_z_low": {
+    "value": -0.9366231475467264,
+    "printed": -0.9366,
+    "match": true
+  },
+  "ci90_z_high": {
+    "value": 0.12569293133039738,
+    "printed": 0.1256,
+    "match": true
+  },
+  "ci90_r_low": {
+    "value": -0.7336669084039213,
+    "printed": -0.734,
+    "match": true
+  },
+  "ci90_r_high": {
+    "value": 0.12503515895186415,
+    "printed": 0.125,
+    "match": true
+  },
+  "ci95_z": [
+    -1.0383789494011082,
+    0.2274487331847792
+  ],
+  "p_all3_significant_true_effect": {
+    "value": 0.5120000000000001,
+    "printed": 0.512,
+    "match": true
+  },
+  "p_at_least1_significant_no_effect": {
+    "value": 0.1426250000000001,
+    "printed": 0.143,
+    "match": true
+  },
+  "LR_single_power8": {
+    "value": 16.0,
+    "printed": 16.0,
+    "match": true
+  },
+  "LR_two_significant_power3": {
+    "value": 35.99999999999999,
+    "printed": 36.0,
+    "match": true
+  },
+  "LR_two_significant_power8": {
+    "value": 256.0,
+    "printed": 256.0,
+    "match": true
+  },
+  "LR_one_of_two_power5": {
+    "value": 5.2631578947368425,
+    "printed": 5.26,
+    "match": true
+  },
+  "LR_single_alpha01_power8": {
+    "value": 80.0,
+    "printed": 80.0,
+    "match": true
+  },
+  "alpha_product": {
+    "value": 0.0025000000000000005,
+    "printed": 0.0025,
+    "match": true
+  },
+  "power_LR32_2of3": {
+    "value": 0.33911168991877294,
+    "printed": 0.34,
+    "match": true
+  },
+  "lr_2of3_at_0.34": 32.124631578947366,
+  "_summary": {
+    "manuscript": "How to analyze a replication study (Lakens, Leach, Haans, Uygun Tunc & Tunc, 2026)",
+    "preprint_doi": "10.31234/osf.io/7ydgu_v1",
+    "note": "Theoretical/methodological manuscript: no empirical dataset. Verification = independent recomputation of every worked numeric example and probability claim, cross-checked against the authors' own R code in verify_008.R.",
+    "claims_checked": 24,
+    "claims_matched": 24,
+    "language": "Python 3 (scipy) independent recomputation"
+  }
+}

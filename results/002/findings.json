@@ -1,0 +1,148 @@
+{
+  "doi": "10.31234/osf.io/ab7de_v5",
+  "summary": [
+    "This is a single-author critical reanalysis (computational reproduction) of two studies: Foody et al. (2013) and its failed replication Foody et al. (2015), both testing whether a 'hierarchy' self-as-context ACT exercise relieves experimentally induced distress more than a 'distinction' exercise. There is no raw participant data: the author rebuilt independent two-sample Welch's t-tests and Hedges' g effect sizes from summary statistics extracted from the two papers (2013 means from figures via WebPlotDigitizer, cross-validated against change scores; 2013 SDs from error bars; 2015 means/SDs from Table 2), then ran a 14-specification multiverse (outcome x baseline control x familywise correction). The preprint (PsyArXiv v5, CC BY 4.0) is unmasked, is in scope as a critical reanalysis of highly cited work, and shares all code and processed data on OSF (ztd8n) and GitHub. The manuscript's central claim, that null results hold under every analytic choice, is confirmed.",
+    "Computational reproducibility is exact. A live R 4.6.1 run of the author's seven R Markdown files (purl + source) completes with exit code 0 and regenerates both data_processed.csv files and all ten analysis tables byte-for-byte (Compare-Object clean). Independent Python and R reimplementations recompute the Welch's t-tests, Hedges' g (95% and 98.33% CI) and Morris baseline-adjusted g from the means/SDs; both reproduce the author's table_1.csv and table_3.csv exactly (all values match to < 0.02). All 14 multiverse specifications in each study have confidence intervals that include zero, so the null result is robust across every analytic choice. Reporting checks reproduce: Holm-corrected 2013 interaction p-values (.66/.66/.12), FPR = 1-(1-.05)^3 = 14.3%, and implied power (18/group, two-sided, 80% -> d = 0.96). Register: 0 P0 / 0 P1 / 1 P2 / 4 P3.",
+    "Automated screening: MetaCheck (local R) found no StatCheck errors; the 'funding statement detected' flag is a false positive (it caught 'This research was not supported by funding.'). ChetaMeck flagged 7 non-significant p-values (correctly interpreted as non-significant), detected a declared conflict of interest, and found 0 retractions, 0 miscitations, 2 PubPeer-commented references (Gomide et al. 2024 and Roseler et al. 2024), and no actual F-test errors. RegCheck.app ran on 9 dimensions (auto-detected OSF supplementary-materials file 6wz3p, which is NOT a preregistration): 1 potential deviation, 1 consistent, 7 unclear - not applicable since the manuscript explicitly states no analyses were preregistered. Open-corpus PlagCheck found 4.0% text overlap across 7 sources (3.1% from sources not in the reference list; Source 1 = Foody et al. 2013 at 2.9%, a direct quote, in the reference list; Source 2 = Foody 2013 'Bridging the Gap' at 2.0%, not in the reference list; Source 3 = Hussey 2023 systematic review at 0.6%). check_links.py: all checked URLs/DOIs resolve (200); a handful of publisher pages (Sage, APA, OUP, Wiley, Taylor & Francis, Annual Reviews) return bot-blocking 403 on valid pages.",
+    "Before open peer review, the revisions are minor: (1) correct the manuscript's inconsistent reporting of the 2013 interaction p-values (one passage swaps anxiety and discomfort; the original reports discomfort p = .45, anxiety p = .33, stress p = .04); (2) add 95% confidence intervals for at least the central multiverse effects (currently only presented graphically), and report degrees of freedom for the reported test statistics; (3) strengthen the Social Impact & Responsibility section to engage concrete societal/policy relevance and sample representation; (4) add a few missing reference details (Simonsohn et al. 2015 is a preprint/SSRN, and a couple of references omit DOIs). The manuscript is unmasked and requires no data/code deposit beyond what is already public.",
+    "Desk-stage signal: WITHIN_SCOPE_MINOR_REVISION_BEFORE_REVIEW (retrospective: signal for the checked version; not used at the desk stage)"
+  ],
+  "outcomes": [
+    {
+      "title": "Automated Manuscript Screening (MetaCheck, ChetaMeck, PlagCheck, links)",
+      "items": [
+        "MetaCheck (local R, GROBID XML): StatCheck found no errors in t/F tests; the only 'funding statement detected' flag is a false positive (the text says 'This research was not supported by funding.'). 42 references, 40 cited, 2 not cited; 5 orphan flags after filtering are line-wrap artefacts. Repository check could not download OSF file links for ztd8n (Malformed input to URL).",
+        "ChetaMeck (filtered): 9 p-values, 7 non-significant flagged (correctly interpreted); StatCheck N/A (no t/F in APA); 0 retractions; 0 miscitations; a declared conflict of interest detected; 2 PubPeer-commented references (Gomide et al. 2024, DOI 10.1016/j.jcbs.2024.100735; Roseler et al. 2024, DOI 10.5334/jopd.101).",
+        "PlagCheck (Europe PMC & OpenAlex, 120 of 287 phrases): 4.0% text overlap across 7 sources; 3.1% from sources not in the reference list. Source 1 = Foody et al. 2013 (2.9%, direct quotes, in reference list); Source 2 = Foody 2013 'Bridging the Gap' (2.0%, not in reference list); Source 3 = Hussey 2023 systematic review (0.6%); Source 4 = Avcioglu 2026 RFT book (0.3%); sources 6-7 = medical papers (0.0%). Low overlap, legitimate quotation.",
+        "check_links.py: preprint (10.31234/osf.io/ab7de_v5), OSF ztd8n and 6wz3p, and all DOIs resolve (HTTP 200). Sage, APA, OUP, Wiley, Taylor & Francis and Annual Reviews pages return bot-blocking 403 on valid articles; the Gelman blog redirects to statmodeling.stat.columbia.edu (403 to the head request but the page is live). No broken links found."
+      ]
+    },
+    {
+      "title": "RegCheck.app preregistration comparison",
+      "items": [
+        "The manuscript states explicitly: 'None of the analyses reported in this article were preregistered.' RegCheck.app (psychology dimension set, private, task 65a2f574-a75e-42f6-b0da-b3d740f2deaa) auto-detected the OSF supplementary-materials file (osf.io/6wz3p, 'supplementary materials.pdf', registered 2026-06-16), which is NOT a preregistration.",
+        "Comparison (9 dimensions): 1 potential deviation, 1 consistent, 7 unclear. Not applicable - no preregistration exists for this reanalysis, so the preregistration-vs-study comparison does not apply. The supplementary-materials file was used only to verify the original studies' reported p-values (see ReproAI)."
+      ]
+    },
+    {
+      "title": "ReproAI Computational Reproducibility Check (live R run + independent Python and R reimplementations)",
+      "items": [
+        "Execution: the author's seven R Markdown files (2013 & 2015 processing/analysis + multiverse) were purled and sourced under R 4.6.1; run completed with exit code 0, no errors (only masked-package warnings for cowplot/patchwork/lubridate).",
+        "Regeneration: both data_processed.csv files and all ten tables/*.csv (table_1, table_2, table_3, table_1_bonferroni, table_3_bonferroni for 2013 and 2015) were regenerated byte-for-byte, identical to the shipped versions.",
+        "Independent reimplementation: Python and R recomputed the two-sample Welch's t-tests, Hedges' g (95% and 98.33% CI) and Morris baseline-adjusted g from the means/SDs. Both reproduce the author's table_1.csv and table_3.csv exactly (all values match to < 0.02). Example: anxiety, controlling for baseline, no Bonferroni -> g = -0.222 (author's table: -0.22).",
+        "Multiverse central claim confirmed: 14 specifications per study (4 outcomes x 2 baseline x 2 familywise, pooled never Bonferroni-corrected); every confidence interval includes zero in both the original (2013) and the replication (2015).",
+        "Reporting checks reproduced: Holm-corrected 2013 interaction p-values (.45,.33,.04) -> .66/.66/.12; FPR = 1-(1-.05)^3 = 14.3%; implied power 18/group, two-sided, 80% -> d = 0.961 (manuscript: 0.96); power at d = 0.96 is .799.",
+        "Risk register: 0 P0 / 0 P1 / 1 P2 / 4 P3. The sole P2 (ADV-001) is a reporting-consistency error in the manuscript (2013 interaction p-values for anxiety/discomfort are swapped between two passages); it does not affect any computed number. The 4 P3 items are transparency (no raw data by design), data-extraction method (WebPlotDigitizer), unpinned R environment, and relative-path assumptions."
+      ]
+    }
+  ],
+  "rows": {
+    "Ethical Approval": {
+      "status": "MET",
+      "comment": "Not applicable - this is a critical reanalysis of published summary statistics, not new data collection; no ethics approval is required or reported. The original studies' ethics are not re-assessed here. [Not applicable]"
+    },
+    "Author Contributions (CRediT)": {
+      "status": "MET",
+      "comment": "CRediT statement present: 'IH was responsible for all aspects of this research.' [Met]"
+    },
+    "Conflicts of Interest": {
+      "status": "MET",
+      "comment": "Declared: the author discloses that Dermot Barnes-Holmes (a co-author of Foody et al. 2013) was his PhD supervisor 2010-2015, that he shares co-authorship with the editor of the Journal of Replication Research via the Replication Database (Roseler et al., 2024), and that he has no other conflicts. [Met]"
+    },
+    "Funding Transparency": {
+      "status": "MET",
+      "comment": "'This research was not supported by funding.' (MetaCheck's 'funding statement detected' flag is a false positive of this sentence.) [Met]"
+    },
+    "AI Use Statement": {
+      "status": "MET",
+      "comment": "'No AI was used in the writing of this article.' [Met]"
+    },
+    "Study Registration": {
+      "status": "MET",
+      "comment": "None. The manuscript states 'None of the analyses reported in this article were preregistered.' This is appropriate and transparent for a critical reanalysis; RegCheck.app found no preregistration. [Met]"
+    },
+    "Study Protocol": {
+      "status": "MET",
+      "comment": "The two original studies' designs are summarised in detail (3x2 and 6x2/6x4 mixed RM-ANOVA designs, measures, time points, samples n = 18 and n = 12 per condition). The reanalysis protocol (Welch's t-tests, Hedges' g, Morris baseline adjustment, multiverse) is fully described with equations. [Met]"
+    },
+    "Analysis Plan": {
+      "status": "MET",
+      "comment": "The analysis plan is transparent and fully specified: independent two-sample Welch's t-tests, Hedges' g with 95% and 98.33% CIs, Morris baseline adjustment, a pooled 'distress' outcome, and a 14-specification multiverse. All equations (2)-(7) are given. [Met]"
+    },
+    "Materials Transparency": {
+      "status": "MET",
+      "comment": "No new materials are used. The two original studies' materials are described (VAS items, distress induction, ACT exercises). [Met]"
+    },
+    "Data Transparency": {
+      "status": "MET",
+      "comment": "The original raw data no longer exist (first author confirmed); the reanalysis is built from published summary statistics. All processed data and code are on OSF (ztd8n) and GitHub. The author documents the extraction method and cross-validation. [Met]"
+    },
+    "Analytic CodeTransparency": {
+      "status": "MET",
+      "comment": "Seven R Markdown files (2013 & 2015 processing/analysis + multiverse) are public on OSF/GitHub. A live run under R 4.6.1 reproduces every shipped artifact byte-for-byte, and two independent reimplementations match. No hardcoded machine paths in the shipped scripts. [Met]"
+    },
+    "Data Repository Standards": {
+      "status": "MET",
+      "comment": "OSF project ztd8n (CC BY 4.0) contains code and processed data; GitHub ianhussey/verification_foody_et_al_2013 mirrors it. No raw data are available (by design). The manuscript is self-contained. [Met]"
+    },
+    "References": {
+      "status": "REVISE",
+      "comment": "42 references, 40 cited, 2 not cited (5 orphan flags are line-wrap artefacts). Two references lack full details: Simonsohn et al. (2015) is cited as a preprint/SSRN working paper (no journal/volume); Gelman (2016) and several chapters could benefit from DOIs (several OUP Oxford Handbook chapters share the same parent DOI). All reference links resolve. [Before peer review]"
+    },
+    "Statistical Reporting Issues": {
+      "status": "REVISE",
+      "comment": "p-values are reported to 3 decimals throughout (with p < .001 below .001) - good. However, the manuscript reports the Foody et al. (2013) interaction p-values inconsistently: 'Hypothesis and claims' says stress p = .04, anxiety p = .45, discomfort p = .33, while 'How to interpret the results' says stress p = .04, discomfort p = .45, anxiety p = .33 (the original reports discomfort p = .45, anxiety p = .33, stress p = .04). Correct the first passage. Degrees of freedom for the reported original RM-ANOVAs are given in the supplementary materials but not in the main text (acceptable for a reanalysis, but adding them improves precision). [Before peer review]"
+    },
+    "Effect Size Reporting": {
+      "status": "REVISE",
+      "comment": "Hedges' g with 95% and 98.33% CIs are reported graphically (multiverse figures). Add the numeric 95% CIs for at least the central effects in the text (e.g., the anxiety/baseline-controlled g = -0.22, 95% CI [-0.88, 0.43]), so readers can verify precision without reading the figures. The original effect sizes are not compared formally with a test (appropriate here, as the claim is null-vs-null). [Before peer review]"
+    },
+    "URL Integrity": {
+      "status": "MET",
+      "comment": "All checked URLs/DOIs resolve (HTTP 200), incl. preprint (10.31234/osf.io/ab7de_v5), OSF ztd8n and 6wz3p. Sage, APA, OUP, Wiley, Taylor & Francis and Annual Reviews pages return bot-blocking 403 on valid articles; the Gelman blog redirects to statmodeling.stat.columbia.edu. No broken links. [Met]"
+    },
+    "Retractions": {
+      "status": "MET",
+      "comment": "ChetaMeck RetractionWatch screen: 0 retracted references. [Met]"
+    },
+    "OSF / Repository Links": {
+      "status": "MET",
+      "comment": "https://osf.io/ztd8n (data + code) is public and live; GitHub https://github.com/ianhussey/verification_foody_et_al_2013 is public. [Met]"
+    },
+    "Supplementary Materials": {
+      "status": "MET",
+      "comment": "Supplementary Materials I (original RM-ANOVA results from Foody et al. 2013, 2015) and II (examples of citations) are referenced (osf.io/6wz3p) and public. They were used to verify the original p-values. [Met]"
+    },
+    "Open Access Availability (Preprint)": {
+      "status": "MET",
+      "comment": "Preprint live at https://doi.org/10.31234/osf.io/ab7de_v5 (PsyArXiv v5, CC BY 4.0, HTTP 200). [Met]"
+    },
+    "Peer Review Transparency": {
+      "status": "MET",
+      "comment": "Manuscript is unmasked (single author, name and affiliation on p. 1, ORCID), suitable for R2 open peer review. No 21-word transparency statement is present, but the manuscript explicitly states the analyses were not preregistered and that no AI was used. [Met]"
+    },
+    "Plagiarism Check": {
+      "status": "MET",
+      "comment": "Open-corpus PlagCheck (Europe PMC & OpenAlex, 120 of 287 phrases): 4.0% overlap across 7 sources; 3.1% from sources not in the reference list (Source 1 = Foody et al. 2013 at 2.9%, direct quotes, in reference list; Source 2 = Foody 2013 'Bridging the Gap' at 2.0%, not in the reference list; Source 3 = Hussey 2023 at 0.6%). Low overlap, legitimate quotation. [Met]"
+    },
+    "Social Impact & Responsibility": {
+      "status": "REVISE",
+      "comment": "The section engages the societal relevance of the claim (ACT is widely disseminated, the superiority claim has influenced clinical training/practice, with patients in distress as the indirectly affected and vulnerable party) and carefully bounds the claim (does not show ACT is ineffective or self-as-context invalid). It is stronger than a generic conclusion but could add a short sentence on sample representation (both original studies used small, non-clinical adult samples) and the generalisability limits. [Before peer review]"
+    },
+    "Run through Problematic Paper Screener": {
+      "status": "NOT CHECKED",
+      "comment": "Not run automatically; remains an Editorial Board manual check if desired. [Not checked]"
+    },
+    "Screen authors on Pubpeer": {
+      "status": "NOT CHECKED",
+      "comment": "ChetaMeck screened cited references on PubPeer (2 commented: Gomide et al. 2024 and Roseler et al. 2024); manual PubPeer screening of the submitting author was not performed. [Not checked]"
+    }
+  },
+  "retrospective": {
+    "check_date": "2026-12-15",
+    "model": "DeepSeek V4 Flash, reviewed by Claude Opus 5.5",
+    "submitted": "2026-02-03",
+    "stage": "Copy-Editing",
+    "checked_version": "PsyArXiv v5 (https://doi.org/10.31234/osf.io/ab7de_v5)"
+  }
+}

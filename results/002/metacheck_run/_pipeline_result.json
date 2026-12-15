@@ -1,0 +1,41 @@
+{
+  "regcheck": {
+    "status": "completed",
+    "summary_text": "RegCheck.app compared 1 preregistration (9 dimensions): 1 potential deviation(s), 1 consistent, 7 unclear.",
+    "base_url": "https://regcheck.app",
+    "detected_preregistrations": [
+      {
+        "kind": "osf_file",
+        "mode": "remote_file",
+        "osf_guid": "6wz3p",
+        "osf_url": "https://osf.io/6wz3p",
+        "download_url": "https://osf.io/download/6wz3p/",
+        "file_name": "supplementary materials.pdf",
+        "source": "https://osf.io/6wz3p",
+        "label": "OSF file 6wz3p (supplementary materials.pdf)",
+        "title": "supplementary materials.pdf",
+        "date_registered": "2026-06-16T08:20:50.977360Z",
+        "rank_score": 0
+      }
+    ],
+    "json": "results/002/regcheck\\regcheck_result.json",
+    "html": "results/002/regcheck\\regcheck_report.html",
+    "detected_count": 1,
+    "comparisons": [
+      {
+        "status": "success",
+        "task_id": "65a2f574-a75e-42f6-b0da-b3d740f2deaa",
+        "view_url": "https://regcheck.app/result/65a2f574-a75e-42f6-b0da-b3d740f2deaa",
+        "dimension_set": "psychology",
+        "counts": {
+          "total_dimensions": 9,
+          "deviations": 1,
+          "consistent": 1,
+          "unclear": 7
+        },
+        "error": null,
+        "preregistration": "OSF file 6wz3p (supplementary materials.pdf)"
+      }
+    ]
+  }
+}

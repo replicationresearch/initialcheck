@@ -1,0 +1,146 @@
+{
+  "doi": "10.31234/osf.io/7ydgu_v1",
+  "retrospective": {
+    "check_date": "2026-12-15",
+    "model": "DeepSeek V4 Flash, reviewed by Claude Opus 5.5",
+    "submitted": "2026-04-30",
+    "stage": "With authors (1st revision)",
+    "checked_version": "PsyArXiv v1 (https://doi.org/10.31234/osf.io/7ydgu_v1)"
+  },
+  "summary": [
+    "This is a conceptual/methodological paper rather than an empirical replication study: Lakens, Leach, Haans, Uygun Tunc and Tunc develop a coherent account of how to analyze replication studies, connecting methodological falsificationism with the Neyman-Pearson approach and arguing that the original effect size should be treated as part of the claim. The manuscript is unmasked, is published on PsyArXiv under CC0 1.0 (which permits redistribution of the full text and the annotated derivative), and carries CRediT, conflict-of-interest and funding (NWO Vici VI.C.241.013) statements. Because it is theoretical, the empirical-data checks (ethics, protocol, data/materials transparency, preregistration, repository standards, supplementary materials) are marked N/A; the reproducibility check instead verifies the paper's worked numerical example and the R code it prints.",
+    "ReproAI computational verification (no dataset or code repository to run): all 24 worked numbers and probability/likelihood claims reproduce exactly in independent R 4.6.1 (TOSTER 0.8.6) and Python 3.12 (scipy) recomputations - Fisher z1 = 0.6931, z2 = 1.0986, SE = 0.3229, Z = -1.256, p = .209; delta z = 0.4236, z_l = 0.0561, z_u = -2.568, p = 0.4776 / 0.0051; 90% CI z [-0.9366, 0.1256], r [-0.734, 0.125]; and the binomial likelihood claims (51.2%, 14.3%, 16x, 36x, 256x, 5.26, 80x, alpha 0.0025, power >= 0.34). Two P1 findings: the R code printed on p. 18 does not run as written (it uses the undefined lowercase 'se' instead of 'SE', so it cannot reproduce the worked example), and the verbal conclusion of the central equivalence example is reversed relative to its own computed p-values and 90% CI (the narrative uses '0.8 - 0.6 = 0.2' while the computation uses z1 - z2 = -0.4055, i.e. r1 - r2 = -0.2). Register: 0 P0 / 2 P1 / 0 P2 / 3 P3.",
+    "Automated manuscript screening: MetaCheck (local R, GROBID XML) found no t/F test errors. ChetaMeck (filtered) flagged 4 imprecise p values out of 6 (the 'p < 0.05' criterion usage and the four-decimal 0.4776/0.0051), 1 non-significant p value to check, no data-availability statement, 2 references not cited and 4 orphan citations (the two genuine orphans are Lakatos (1978) and Giere (1976), both cited in the text but absent from the reference list; the other two are GROBID line-wrap artefacts); 0 retractions, 0 miscitations, 0 PubPeer comments, and a conflict-of-interest and funding statement detected. RegCheck.app correctly reports no preregistration (theoretical paper, no preregistration links; status 'no_preregistration').",
+    "PlagCheck (Europe PMC & OpenAlex, 120 of 378 phrases): 2.1% text overlap across 12 sources; the largest (1.6%, 111 words) is with the first author's own related paper 'There are 13 ways to analyse a replication study, but only one of them is coherent' (2026, https://doi.org/10.59350/t0jc2-6eq26), which is legitimate self-overlap but is not cited in the reference list; the remaining matches (0.3% each) are short quoted passages from Popper (2002).",
+    "Revisions before open peer review: (1) fix the R code ('se' -> 'SE') so it reproduces the worked example and add a note that the TOSTER compare_cor z statistic is the raw difference-from-bound (0.018184) rather than the standardized 0.0561 shown in the text; (2) correct the reversed equivalence-test conclusion and report p-values to three decimals (.478 and .005); (3) add the two missing references (Lakatos, 1978; Giere, 1976), fix the dead philsci-archive URL for Uygun Tunc & Tunc (2025, HTTP 410 Gone), and cite the authors' own related paper that overlaps 1.6%; (4) add an AI-use declaration and a brief code-availability note (the paper contains reproducible R code but has no data-availability statement); (5) the manuscript is already unmasked, so it is suitable for R2 open peer review without change. The Social Impact & Responsibility and data-availability requirements are not applicable to this theoretical paper.",
+    "Desk-stage signal: WITHIN_SCOPE_MINOR_REVISION_BEFORE_REVIEW (retrospective: signal for the checked version; not used at the desk stage)"
+  ],
+  "outcomes": [
+    {
+      "title": "ReproAI computational audit (independent R 4.6.1 + Python 3.12 recomputation, no dataset/code repo)",
+      "items": [
+        "All 24 worked numbers reproduce exactly: Fisher z1 = 0.6931, z2 = 1.0986, z1 - z2 = -0.4055, SE = 0.3229, Z = -1.256, two-tailed p = .209; delta z = 0.4236, z_l = 0.0561, z_u = -2.568, p_l = 0.4776, p_u = 0.0051; 90% CI in z [-0.9366, 0.1256] and in r [-0.734, 0.125]. The Fisher (1925) Ex. 32 source values (r1 = .6, N1 = 20; r2 = .8, N2 = 25) match.",
+        "Every probability / likelihood claim reproduces: 0.8^3 = 51.2%; 1 - 0.95^3 = 14.3%; 0.8/0.05 = 16x; 0.3^2/0.05^2 = 36x; 0.8^2/0.05^2 = 256x; 0.5*0.5/(0.05*0.95) = 5.26; 0.8/0.01 = 80x; 0.05*0.05 = 0.0025; and the power giving a likelihood ratio of 32 for two-of-three significant results is 0.339 (manuscript: 'at least 0.34').",
+        "P1 (ADV-001): the R code printed on p. 18 does not run as written. The code defines 'SE' but the confidence-interval lines use the undefined lowercase 'se'; run verbatim it errors ('Objekt se nicht gefunden') after the compare_cor() call, so the 90% CI in r [-0.734, 0.125] reported in the text cannot be obtained from the printed code without a fix.",
+        "P1 (ADV-002): the equivalence example's verbal conclusion is reversed. The narrative says the difference is '0.8 - 0.6 = 0.2' and concludes 'a difference more extreme than -0.4 can be rejected, but a difference more extreme than 0.4 can't be rejected', but the computation (z1 - z2 = -0.4055, i.e. r1 - r2 = -0.2, which TOSTER also reports as -0.2) gives the opposite: the -0.4 bound is NOT rejected (p = 0.478) and the +0.4 bound IS rejected (p = 0.005). The 90% CI [-0.734, 0.125] contains -0.4 but not +0.4, confirming this.",
+        "Three P3 items: p-values reported to four decimals (0.4776, 0.0051) instead of the three-decimal APA standard; no data/code-availability statement (the paper contains reproducible R code); two in-text citations (Lakatos, 1978; Giere, 1976) missing from the reference list and one reference URL (philsci-archive.pitt.edu/27848) returning HTTP 410 Gone."
+      ]
+    },
+    {
+      "title": "Automated manuscript screening (MetaCheck, ChetaMeck, RegCheck.app)",
+      "items": [
+        "MetaCheck (local R, GROBID XML): StatCheck found no errors in t/F tests; no t- or F-tests detected (the paper's example uses z-tests and correlations, which StatCheck does not parse). ChetaMeck: 6 p-values, 4 flagged imprecise ('p < 0.05' criterion usage and the four-decimal 0.4776/0.0051) and 1 non-significant value to check; no data-availability statement; 2 references not cited and 4 orphan citations (2 genuine: Lakatos 1978, Giere 1976); 0 retractions, 0 miscitations, 0 PubPeer comments.",
+        "RegCheck.app: no preregistration detected in the manuscript (theoretical paper), so the automatic preregistration comparison was not run (status 'no_preregistration'). This is expected for a non-empirical manuscript.",
+        "URL verification (check_links.py): the preprint DOI (https://doi.org/10.31234/osf.io/7ydgu_v1) returns HTTP 200; the only in-text URL (https://shiny.ieis.tue.nl/mixed_results_likelihood/) returns HTTP 200; the Morey & Lakens raw-GitHub PDF returns HTTP 200; the Uygun Tunc & Tunc (2025) preprint URL (https://philsci-archive.pitt.edu/27848/) returns HTTP 410 Gone."
+      ]
+    },
+    {
+      "title": "Plagiarism & text-overlap screening",
+      "items": [
+        "Open-corpus PlagCheck (Europe PMC & OpenAlex, 120 of 378 phrases): 2.1% text overlap across 12 sources (green). The largest match (1.6%, 111 words, 6 passages) is with the first author's own related paper 'There are 13 ways to analyse a replication study, but only one of them is coherent' (2026), which is legitimate self-overlap but is not cited in the reference list; the remaining matches are short quoted passages from Popper (2002)."
+      ]
+    }
+  ],
+  "rows": {
+    "Ethical Approval": {
+      "status": "N/A",
+      "comment": "Not applicable - this is a theoretical/methodological paper; there is no human-subjects study and no ethics approval is required. [Not applicable]"
+    },
+    "Author Contributions (CRediT)": {
+      "status": "MET",
+      "comment": "CRediT roles are listed in the Author note (p. 1): Lakens conceptualization, writing, formal analysis, funding acquisition; Haans, Leach, Uygun Tunc and Tunc writing - review and editing; Leach also formal analysis. [Met]"
+    },
+    "Conflicts of Interest": {
+      "status": "MET",
+      "comment": "'The authors have no conflict of interest to declare' (Author note, p. 1). [Met]"
+    },
+    "Funding Transparency": {
+      "status": "MET",
+      "comment": "'This work was funded with the support of the Netherlands Organization for Scientific Research (NWO Vici grant VI.C.241.013)' (Author note, p. 1). [Met]"
+    },
+    "AI Use Statement": {
+      "status": "REVISE",
+      "comment": "No declaration of AI use is present anywhere in the manuscript (Author note, p. 1). R2 requires an AI-use statement; please add a declaration (e.g. 'No generative AI was used' or a disclosure of the tool and its role). [Before peer review]"
+    },
+    "Study Registration": {
+      "status": "N/A",
+      "comment": "Not applicable - theoretical paper, no empirical study to register; RegCheck.app correctly found no preregistration. [Not applicable]"
+    },
+    "Study Protocol": {
+      "status": "N/A",
+      "comment": "Not applicable - theoretical paper, no experimental protocol. [Not applicable]"
+    },
+    "Analysis Plan": {
+      "status": "N/A",
+      "comment": "Not applicable - no empirical analysis plan; the paper's worked numerical example (Fisher-z correlation comparison) is verified under Analytic Code Transparency. [Not applicable]"
+    },
+    "Materials Transparency": {
+      "status": "N/A",
+      "comment": "Not applicable - theoretical paper, no study materials. [Not applicable]"
+    },
+    "Data Transparency": {
+      "status": "N/A",
+      "comment": "Not applicable - theoretical paper with no dataset; see Analytic Code Transparency for the reproducible R code in the manuscript. [Not applicable]"
+    },
+    "Analytic CodeTransparency": {
+      "status": "REVISE",
+      "comment": "The manuscript prints an R code block (p. 18) that 'reproduces all steps above' with the TOSTER package, but it does not run as written: it defines 'SE' and then uses the undefined lowercase 'se', so it errors and cannot produce the 90% CI in r [-0.734, 0.125] that the text reports. Also add a short code-availability note (there is no data/code-availability statement). [Before peer review]"
+    },
+    "Data Repository Standards": {
+      "status": "N/A",
+      "comment": "Not applicable - no data repository (theoretical paper; no dataset deposited). The preprint is on PsyArXiv under CC0 1.0. [Not applicable]"
+    },
+    "References": {
+      "status": "REVISE",
+      "comment": "Two in-text citations are missing from the reference list: Lakatos (1978) (p. 3: 'also Lakatos, 1978') and Giere (1976) (p. 5: 'As Giere (1976) writes'). The Uygun Tunc & Tunc (2025) [Preprint] reference URL (https://philsci-archive.pitt.edu/27848/) returns HTTP 410 Gone. The first author's own related paper 'There are 13 ways to analyse a replication study, but only one of them is coherent' (2026, https://doi.org/10.59350/t0jc2-6eq26) overlaps 1.6% with this manuscript but is not cited. [Before peer review]"
+    },
+    "Statistical Reporting Issues": {
+      "status": "REVISE",
+      "comment": "The central worked example's verbal conclusion is reversed relative to its own computed p-values and 90% CI: the narrative uses '0.8 - 0.6 = 0.2' and says 'a difference more extreme than -0.4 can be rejected, but a difference more extreme than 0.4 can't be rejected', whereas the computation (z1 - z2 = -0.4055, i.e. r1 - r2 = -0.2) gives the opposite (the -0.4 bound is NOT rejected, p = 0.478; the +0.4 bound IS rejected, p = 0.005; the 90% CI [-0.734, 0.125] contains -0.4 but not +0.4). Report the two p-values to three decimals (.478, .005) per APA. [Before peer review]"
+    },
+    "Effect Size Reporting": {
+      "status": "MET",
+      "comment": "The paper's subject is exactly how to compare effect sizes: it reports the two correlations (r = .6, r = .8), their Fisher-z transforms, the 90% and 95% confidence intervals of the difference, and a formal comparison (Fisher-z test and a TOSTER equivalence test) with df (n1 = 20, n2 = 25). [Met]"
+    },
+    "URL Integrity": {
+      "status": "REVISE",
+      "comment": "The preprint DOI, the only in-text URL (https://shiny.ieis.tue.nl/mixed_results_likelihood/) and the Morey & Lakens raw-GitHub PDF all return HTTP 200. The Uygun Tunc & Tunc (2025) preprint reference URL (https://philsci-archive.pitt.edu/27848/) returns HTTP 410 Gone and should be corrected or removed. [Before peer review]"
+    },
+    "Retractions": {
+      "status": "MET",
+      "comment": "ChetaMeck RetractionWatch screen: 0 retracted references. [Met]"
+    },
+    "OSF / Repository Links": {
+      "status": "N/A",
+      "comment": "Not applicable - no data/code repository (theoretical paper). The manuscript is on PsyArXiv (https://doi.org/10.31234/osf.io/7ydgu_v1). [Not applicable]"
+    },
+    "Supplementary Materials": {
+      "status": "N/A",
+      "comment": "Not applicable - no supplementary materials (theoretical paper). [Not applicable]"
+    },
+    "Open Access Availability (Preprint)": {
+      "status": "MET",
+      "comment": "Preprint live at https://doi.org/10.31234/osf.io/7ydgu_v1 (PsyArXiv, HTTP 200), licensed CC0 1.0, which permits redistribution of the full text and derived/annotated versions. [Met]"
+    },
+    "Peer Review Transparency": {
+      "status": "MET",
+      "comment": "Manuscript is unmasked: author names, affiliations and ORCIDs (p. 1) and the corresponding author (Daniël Lakens) are in the main text, suitable for R2 open peer review. The 21-word transparency statement and a reporting guideline (e.g. JARS) are not present but do not apply to a theoretical/methodological paper. [Met]"
+    },
+    "Plagiarism Check": {
+      "status": "MET",
+      "comment": "Open-corpus PlagCheck (Europe PMC & OpenAlex, 120 of 378 phrases): 2.1% text overlap across 12 sources; the largest (1.6%, 111 words) is legitimate self-overlap with the first author's own related paper (see References), the rest are short quoted passages from Popper (2002). [Met]"
+    },
+    "Social Impact & Responsibility": {
+      "status": "N/A",
+      "comment": "Not applicable - this is a theoretical/methodological paper, not an empirical study, so there is no sample-representation or societal-implications section to evaluate. [Not applicable]"
+    },
+    "Run through Problematic Paper Screener": {
+      "status": "NOT CHECKED",
+      "comment": "Not run automatically; remains an Editorial Board manual check if desired. [Not checked]"
+    },
+    "Screen authors on Pubpeer": {
+      "status": "NOT CHECKED",
+      "comment": "ChetaMeck screened cited references on PubPeer (0 flagged); manual PubPeer screening of the submitting authors was not performed. [Not checked]"
+    }
+  }
+}

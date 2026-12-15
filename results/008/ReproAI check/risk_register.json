@@ -1,0 +1,81 @@
+{
+  "package": "R2 Lakens 'How to analyze a replication study' (008) - theoretical/methodological manuscript, PsyArXiv 10.31234/osf.io/7ydgu_v1",
+  "audit_date": "2026-12-15",
+  "engine": "Claude Code (DeepSeek V4 Flash, reviewed by Claude Opus 5.5) / independent R 4.6.1 (TOSTER 0.8.6) and Python 3.12 (scipy) recomputation",
+  "rules": "REPRO_STANDARDS.md",
+  "audit_summary": "This is a theoretical/methodological manuscript with no empirical dataset and no shipped code repository: the entire 'reproducibility' surface is (a) the worked numerical example comparing two correlations via Fisher's z (r1 = .6, n1 = 20; r2 = .8, n2 = 25; equivalence bound delta r = 0.4) and (b) the R code printed in the manuscript (p. 18) that 'reproduces all steps above' with the TOSTER package. Independent R and Python recomputation reproduces every worked number exactly (z1 = 0.6931, z2 = 1.0986, SE = 0.3229, Z = -1.256, p = .209; delta z = 0.4236; z_l = 0.0561, z_u = -2.568; p = 0.4776 / 0.0051; 90% CI in z [-0.9366, 0.1256], in r [-0.734, 0.125]) and every probability / likelihood claim (51.2%, 14.3%, 16x, 36x, 256x, 5.26, 80x, alpha 0.0025, power >= 0.34 for LR = 32). Two substantive findings: (1) the R code as printed does not run - it errors on the undefined lowercase 'se' (only 'SE' is defined) at the CI line, so it cannot reproduce 'all steps above'; (2) the verbal conclusion of the equivalence example is reversed relative to the computed p-values and CI - the manuscript says 'a difference more extreme than -0.4 can be rejected, but a difference more extreme than 0.4 can't be rejected', whereas the p-values show the -0.4 bound is NOT rejected (p = .478) and the +0.4 bound IS rejected (p = .005). This stems from a sign inconsistency (narrative '0.8 - 0.6 = 0.2' vs the computation z1 - z2, i.e. r1 - r2 = -0.2). Register: 0 P0 / 2 P1 / 0 P2 / 3 P3.",
+  "counts": {"P0": 0, "P1": 2, "P2": 0, "P3": 3},
+  "overall_verdict": "All 24 worked numbers and probability claims reproduce exactly. Two P1 findings: the printed R code does not run as written, and the equivalence example's verbal conclusion is reversed relative to its own computed p-values (a sign/direction inconsistency). No P0/P2. Three P3 reporting/hygiene items.",
+  "verdict": "REPRODUCIBLE (0 P0 / 2 P1 / 0 P2 / 3 P3)",
+  "findings": [
+    {
+      "id": "ADV-001",
+      "severity": "P1",
+      "category": "code_runs",
+      "status": "open",
+      "title": "The R code printed in the manuscript (p. 18) does not run as written: it errors on the undefined variable 'se' and therefore cannot 'reproduce all steps above'",
+      "location": "Manuscript p. 18 (code block introduced as 'The following code reproduces all steps above, with the TOSTER R package'); the two CI lines",
+      "evidence": "The code defines 'SE <- sqrt(1/(n1-3) + 1/(n2-3))' but then computes 'ci90_l <- Z_diff - qnorm(1 - alpha) * se' using the undefined lowercase 'se'. Run verbatim in a fresh R 4.6.1 session: the compare_cor() call succeeds (prints the equivalence test, z = 0.018184, p = 0.4775) and then R stops with 'Fehler: Objekt \"se\" nicht gefunden' (object 'se' not found). The back-transformed CI (ci90_r_l, ci90_r_u) is never computed. (transcribed verbatim in authors_code_from_manuscript.R).",
+      "impact": "The only code artifact in the paper does not reproduce the worked example it claims to; the 90% CI in r that the text reports ([ -0.734, 0.125]) cannot be obtained from the printed code without a fix.",
+      "recommendation": "Change 'se' to 'SE' (or rename the variable) and re-run; add a note that the TOSTER compare_cor z statistic is reported as the raw difference-from-bound (0.018184) rather than the standardized 0.0561 shown in the text."
+    },
+    {
+      "id": "ADV-002",
+      "severity": "P1",
+      "category": "self_contradictory_value",
+      "status": "open",
+      "title": "The equivalence example's verbal conclusion is reversed relative to its own computed p-values and 90% CI (sign / direction inconsistency)",
+      "location": "Manuscript p. 17 (the paragraph after the two z-scores) vs the computation on the same page",
+      "evidence": "The narrative says 'the observed difference between the correlations in the original and replication study (0.8 - 0.6 = 0.2)' and then concludes 'a difference more extreme than -0.4 can be rejected, but a difference more extreme than 0.4 can't be rejected'. But the computation uses z1 - z2 = 0.6931 - 1.0986 = -0.4055, i.e. r1 - r2 = -0.2 (TOSTER also reports 'difference between correlations: -0.2'). For that difference the p-values are the reverse: the -0.4 bound is NOT rejected (z_l = 0.0561, p = 0.4776) and the +0.4 bound IS rejected (z_u = -2.568, p = 0.0051). The 90% CI [-0.9366, 0.1256] z / [-0.734, 0.125] r contains -0.4 but not +0.4. (The two-sided Z test and the overall 'uninformative due to small sample' conclusion are unaffected.)",
+      "impact": "For a methodological/tutorial paper whose purpose is to teach correct analysis, the central worked example states the wrong conclusion. A reader following the math (or the TOSTER output) would infer the opposite of what the text says.",
+      "recommendation": "Decide the sign convention for the difference (replication minus original = +0.2) and recompute consistently: with the difference = +0.2 the conclusion is correctly 'more extreme than -0.4 can be rejected, more extreme than 0.4 cannot be rejected'; either state that, or flip the computation (z2 - z1) and the p-values/CI, and note TOSTER reports the difference as -0.2 (r1 - r2)."
+    },
+    {
+      "id": "ADV-003",
+      "severity": "P3",
+      "category": "statistical_reporting",
+      "status": "open",
+      "title": "The two p-values in the worked example are reported to four decimals (0.4776, 0.0051), not the three-decimal APA standard",
+      "location": "Manuscript p. 17: 'These two z-scores correspond to p = 0.4776 and p = 0.0051.'",
+      "evidence": "The recomputed values are p = 0.47755 and p = 0.00512. R2 requires three decimals (p < .001 below .001). Reporting 0.4776 / 0.0051 is more precise than APA; the p = 0.0051 in particular could be .005.",
+      "impact": "Minor; the paper otherwise uses 'p < 0.05' as a criterion and 'p = .209' (three decimals) for the two-sided test.",
+      "recommendation": "Report to three decimals (.478 and .005) for consistency with APA, or add a note that exact computed values are given in the worked example."
+    },
+    {
+      "id": "ADV-004",
+      "severity": "P3",
+      "category": "transparency",
+      "status": "open",
+      "title": "No data / code availability statement (the manuscript is theoretical but contains reproducible R code)",
+      "location": "Manuscript end matter / author note",
+      "evidence": "ChetaMeck open_practices: 'No data availability statement found.' The manuscript contains an R code block (TOSTER example) but no statement about code availability, and the OSF preprint record has has_data_links = 'not_applicable' and has_prereg_links = 'not_applicable'.",
+      "impact": "For a purely theoretical paper a data statement is N/A, but a brief code-availability note (the worked example's code is in the manuscript; the TOSTER package is open source) would satisfy the transparency expectation.",
+      "recommendation": "Add a one-line statement that this is a theoretical paper with no empirical data and that the example code is in the manuscript (TOSTER, CRAN)."
+    },
+    {
+      "id": "ADV-005",
+      "severity": "P3",
+      "category": "reference_integrity",
+      "status": "open",
+      "title": "Two in-text citations are missing from the reference list; one reference URL is dead",
+      "location": "Reference list (pp. 23-27); in-text 'also Lakatos, 1978' and 'As Giere (1976) writes'; reference Uygun Tunc & Tunc (2025) [Preprint]",
+      "evidence": "ChetaMeck (filtered) orphan-citation list: 'Lakatos (1978)' and 'Giere (1976)' are cited in the text but have no matching reference-list entry. check_links.py: https://philsci-archive.pitt.edu/27848/ (Uygun Tunc & Tunc, 2025 [Preprint]) returns HTTP 410 Gone.",
+      "impact": "Editorial; a reader cannot resolve two cited sources and one preprint URL is broken.",
+      "recommendation": "Add Lakatos (1978, The methodology of scientific research programmes) and Giere (1976) to the reference list; update or correct the philsci-archive URL for Uygun Tunc & Tunc (2025)."
+    }
+  ],
+  "verified_ok": [
+    "z1 = 0.6931, z2 = 1.0986, z1 - z2 = -0.4055, SE = sqrt(1/17 + 1/22) = 0.3229, Z = -1.256, two-tailed p = .209 (all reproduce exactly).",
+    "delta z for r = 0.4 = 0.4236; z_l = 0.0561, z_u = -2.568; p = 0.4776 and 0.0051 (reproduce exactly).",
+    "90% CI (z) = [-0.9366, 0.1256]; back-transformed r = [-0.734, 0.125] (reproduce exactly).",
+    "Probability / likelihood claims: 0.8^3 = 51.2%, 1-0.95^3 = 14.3%, 0.8/0.05 = 16x, 0.3^2/0.05^2 = 36x, 0.8^2/0.05^2 = 256x, 0.5*0.5/(0.05*0.95) = 5.26, 0.8/0.01 = 80x, 0.05*0.05 = 0.0025, and power giving LR = 32 for 2-of-3 significant = 0.339 (the manuscript's 'at least 0.34').",
+    "The two-sided Z test and the overall conclusion that the comparison is 'mainly uninformative due to the small sample sizes' are correct.",
+    "The Fisher (1925) Ex. 32 source values (r1 = .6, N1 = 20; r2 = .8, N2 = 25) match the example."
+  ],
+  "failure_mode_coverage": {
+    "raw_to_clean_label_swap": "Not applicable - no raw/clean dataset (theoretical paper, no empirical data).",
+    "semantically_wrong_model_spec": "Checked: the TOSTER compare_cor call runs and its p-value (0.4775) matches the manuscript's p_l (0.4776), but the output's z statistic (0.018184) is the raw difference-from-bound rather than the standardized 0.0561 shown in the text (ADV-001/ADV-003); the equivalence conclusion is reversed in the prose (ADV-002).",
+    "stale_artifacts": "Not applicable - no shipped artifacts (no repository).",
+    "method_note_on_non_reproduced_values": "Every worked number reproduced at the printed precision; the only non-trivial 'non-reproduction' is that the printed code cannot run (ADV-001) and the reversed verbal conclusion (ADV-002), both with exact evidence."
+  }
+}

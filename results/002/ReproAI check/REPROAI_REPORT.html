@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReproAI Verification Report: Submission 002 (Hussey)</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f8fafc; --border: #e2e8f0; --ink: #0f172a; --muted: #475569;
+    --ok-bg: #ecfdf5; --ok-ink: #065f46; --ok-border: #a7f3d0;
+    --warn-bg: #fffbeb; --warn-ink: #92400e; --warn-border: #fde68a;
+    --p3-bg: #f1f5f9; --p3-ink: #334155; --p3-border: #cbd5e1; --accent: #009dd0;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.55; color: var(--ink);
+         background: var(--bg); max-width: 1120px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+  h1, h2, h3 { line-height: 1.25; margin-top: 1.8rem; }
+  h1 { font-size: 1.55rem; border-bottom: 2px solid var(--border); padding-bottom: 0.6rem; }
+  h2 { font-size: 1.2rem; color: #1e293b; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+  .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.2rem; display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; }
+  .banner { background: var(--ok-bg); border: 1px solid var(--ok-border); border-left: 5px solid #10b981; padding: 1rem 1.2rem; border-radius: 6px; margin: 1rem 0 1.5rem; }
+  .banner strong { color: var(--ok-ink); font-size: 1.05rem; }
+  .ai-note { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 5px solid #3b82f6; padding: 0.8rem 1.1rem; border-radius: 6px; margin: 1rem 0; font-size: 0.92rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.8rem; margin: 1rem 0 1.5rem; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem 0.9rem; }
+  .card .k { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .card .v { font-size: 1.22rem; font-weight: 700; margin-top: 0.2rem; }
+  table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.4rem; font-size: 0.86rem; }
+  th, td { border: 1px solid var(--border); padding: 0.45rem 0.58rem; text-align: left; vertical-align: top; }
+  th { background: var(--surface); font-weight: 600; }
+  tr:nth-child(even) td { background: #fcfdff; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .badge { display: inline-block; padding: 0.12rem 0.48rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .b-ok { background: var(--ok-bg); color: var(--ok-ink); border: 1px solid var(--ok-border); }
+  .b-p2 { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-border); }
+  .b-p3 { background: var(--p3-bg); color: var(--p3-ink); border: 1px solid var(--p3-border); }
+  code { background: #f1f5f9; padding: 0.12rem 0.32rem; border-radius: 3px; font-size: 0.85em; }
+  ul { padding-left: 1.3rem; }
+</style>
+</head>
+<body>
+
+<h1>ReproAI Computational Reproducibility Report: Submission 002</h1>
+<div class="meta">
+  <span><strong>Manuscript:</strong> <em>No evidence of differences between hierarchical versus distinction relations in self-based ACT exercises: A critical reanalysis of Foody et al. (2013) and Foody et al. (2015)</em></span>
+  <span><strong>Author:</strong> Ian Hussey (University of Bern)</span>
+  <span><strong>Preprint:</strong> <a href="https://doi.org/10.31234/osf.io/ab7de_v5">10.31234/osf.io/ab7de_v5</a> (PsyArXiv v5)</span>
+  <span><strong>Data &amp; code:</strong> <a href="https://osf.io/ztd8n/">osf.io/ztd8n</a>; <a href="https://github.com/ianhussey/verification_foody_et_al_2013">github.com/ianhussey/verification_foody_et_al_2013</a></span>
+  <span><strong>Audit date:</strong> 2026-12-15</span>
+  <span><strong>Engines:</strong> live R 4.6.1 run of the authors' Rmd files; independent Python 3.12 and R 4.6.1 reimplementations</span>
+</div>
+
+<div class="ai-note"><strong>AI-generated assessment.</strong> This report was produced by an AI coding agent following the standardized R2 initial-check procedure. It is not the editorial verdict: it is an additional basis for judging easy-to-check criteria. The editorial team reads the entire article independently before any decision.</div>
+
+<div class="banner">
+  <strong>Verdict: Reproducible, exact (0 P0 / 0 P1 / 1 P2 / 4 P3)</strong><br>
+  The authors' R Markdown pipeline (purl + source) runs cleanly under R 4.6.1 and <strong>regenerates both <code>data_processed.csv</code> files and all ten analysis tables byte-for-byte</strong> (2013 and 2015, including the Bonferroni variants). Two independent reimplementations (Python and R) recompute the same two-sample Welch's t-tests, Hedges' g (95% and 98.33% CI) and Morris baseline-adjusted g from the means/SDs, and both reproduce the author's <code>table_1.csv</code> and <code>table_3.csv</code> exactly (all values match to &lt; 0.02). The central claim is confirmed: <strong>all 14 multiverse specifications in each study have confidence intervals that include zero</strong>. The only finding of substance is that the manuscript reports the original interaction p-values inconsistently (anxiety/discomfort are swapped in one passage).
+</div>
+
+<div class="grid">
+  <div class="card"><div class="k">Authors' code run</div><div class="v">Clean (exit 0)</div></div>
+  <div class="card"><div class="k">Regenerated CSVs</div><div class="v">Byte-identical</div></div>
+  <div class="card"><div class="k">Tables reproduced</div><div class="v">10 / 10</div></div>
+  <div class="card"><div class="k">Multiverse specs</div><div class="v">14 &times; 2 (all null)</div></div>
+  <div class="card"><div class="k">Severity counts</div><div class="v">0 P0, 0 P1, 1 P2, 4 P3</div></div>
+</div>
+
+<h2>1. Package, license and data-use terms (Step 2b)</h2>
+<table>
+  <tr><th>Item</th><th>Finding</th></tr>
+  <tr><td>License</td><td>OSF project ztd8n and the manuscript preprint (PsyArXiv v5) are <strong>CC BY 4.0</strong>. No clause restricts automated/AI processing or redistribution.</td></tr>
+  <tr><td>Contents</td><td>Seven R Markdown files (2013 &amp; 2015 processing and analysis, multiverse), the processed summary CSVs, the generated analysis tables, and a <code>comparisons with previous publications</code> analysis. <strong>No raw participant data</strong> are included or needed: this is a critical reanalysis of summary statistics.</td></tr>
+  <tr><td>Privacy</td><td>No participant-level or person-level data are shipped. The author states the first author of Foody et al. (2013) reported that the original dataset no longer exists; the reanalysis is built from published summary statistics (means, SDs, sample sizes) extracted from the papers.</td></tr>
+  <tr><td>Preregistration</td><td>None. The manuscript states "None of the analyses reported in this article were preregistered." RegCheck.app auto-detected the OSF <em>supplementary-materials</em> file (osf.io/6wz3p), which is not a preregistration.</td></tr>
+</table>
+
+<h2>2. Verification summary</h2>
+<table>
+  <thead><tr><th>Check</th><th>Outcome</th><th>Evidence</th></tr></thead>
+  <tbody>
+    <tr><td>Authors' code runs</td><td><span class="badge b-ok">Pass</span></td><td>All seven Rmd files purled and sourced under R 4.6.1; no errors, exit code 0. The <code>multiverse.Rmd</code> warns only about masked packages (cowplot/patchwork/lubridate).</td></tr>
+    <tr><td>Data regeneration</td><td><span class="badge b-ok">Identical</span></td><td>Both <code>data_processed.csv</code> files (2013, 2015) and all ten <code>tables/*.csv</code> are byte-identical to the shipped versions (<code>Compare-Object</code> clean).</td></tr>
+    <tr><td>Independent Welch's t + Hedges' g</td><td><span class="badge b-ok">Match</span></td><td>Python and R reimplementations of the two-sample Welch's t-test, Hedges' g and 95%/98.33% CI reproduce <code>table_1.csv</code> and <code>table_1_bonferroni.csv</code> exactly for 2013 and 2015.</td></tr>
+    <tr><td>Independent Morris baseline-adjusted g</td><td><span class="badge b-ok">Match</span></td><td>Both reimplementations reproduce <code>table_3.csv</code> / <code>table_3_bonferroni.csv</code>. Example: anxiety, baseline-controlled, no Bonferroni, g = &minus;0.222 (author's table: &minus;0.22).</td></tr>
+    <tr><td>Pooled "distress" outcome</td><td><span class="badge b-ok">Match</span></td><td>Pooled means and SDs (Eq. 7) reproduce <code>table_2.csv</code> for both studies.</td></tr>
+    <tr><td>Multiverse central claim</td><td><span class="badge b-ok">Confirmed</span></td><td>14 specifications per study (4 outcomes &times; 2 baseline &times; 2 familywise, pooled never Bonferroni-corrected). Every confidence interval includes zero in both the original and the replication. See table in &sect;3.</td></tr>
+    <tr><td>Reporting checks</td><td><span class="badge b-ok">Match</span></td><td>Holm correction of the 2013 interaction p-values (.45,.33,.04) &rarr; .66, .66, .12; FPR = 1&minus;(1&minus;.05)&sup3; = 14.3%; power of 18/group, two-sided, 80% &rarr; d = 0.961 (0.96).</td></tr>
+  </tbody>
+</table>
+
+<h2>3. Multiverse (specification-curve) reproduction</h2>
+<p>The author's multiverse maps directly onto the original claim (hierarchy reduces distress more than distinction) and uses four analytic choices: outcome measure, baseline control (Morris), and familywise-error correction (95% vs 98.33% CI; never applied to the pooled outcome). Both independent reimplementations reproduce all 14 specifications per study and confirm that <strong>every confidence interval includes zero</strong>.</p>
+
+<h3>Original study (Foody et al., 2013)</h3>
+<table>
+  <thead><tr><th>Outcome</th><th>Baseline</th><th>Bonferroni</th><th class="num">Hedges' g</th><th class="num">95%/98.33% CI</th><th>Includes 0</th></tr></thead>
+  <tbody>
+    <tr><td>Anxiety</td><td>Yes</td><td>No</td><td class="num">&minus;0.222</td><td class="num">[&minus;0.861, 0.417]</td><td>Yes</td></tr>
+    <tr><td>Anxiety</td><td>Yes</td><td>Yes</td><td class="num">&minus;0.222</td><td class="num">[&minus;1.002, 0.559]</td><td>Yes</td></tr>
+    <tr><td>Anxiety</td><td>No</td><td>No</td><td class="num">0.057</td><td class="num">[&minus;0.582, 0.696]</td><td>Yes</td></tr>
+    <tr><td>Anxiety</td><td>No</td><td>Yes</td><td class="num">0.057</td><td class="num">[&minus;0.723, 0.838]</td><td>Yes</td></tr>
+    <tr><td>Discomfort</td><td>Yes</td><td>No</td><td class="num">0.205</td><td class="num">[&minus;0.444, 0.854]</td><td>Yes</td></tr>
+    <tr><td>Discomfort</td><td>Yes</td><td>Yes</td><td class="num">0.205</td><td class="num">[&minus;0.587, 0.998]</td><td>Yes</td></tr>
+    <tr><td>Discomfort</td><td>No</td><td>No</td><td class="num">0.491</td><td class="num">[&minus;0.157, 1.140]</td><td>Yes</td></tr>
+    <tr><td>Discomfort</td><td>No</td><td>Yes</td><td class="num">0.491</td><td class="num">[&minus;0.301, 1.284]</td><td>Yes</td></tr>
+    <tr><td>Stress</td><td>Yes</td><td>No</td><td class="num">0.599</td><td class="num">[&minus;0.050, 1.247]</td><td>Yes</td></tr>
+    <tr><td>Stress</td><td>Yes</td><td>Yes</td><td class="num">0.599</td><td class="num">[&minus;0.194, 1.391]</td><td>Yes</td></tr>
+    <tr><td>Stress</td><td>No</td><td>No</td><td class="num">0.492</td><td class="num">[&minus;0.157, 1.141]</td><td>Yes</td></tr>
+    <tr><td>Stress</td><td>No</td><td>Yes</td><td class="num">0.492</td><td class="num">[&minus;0.300, 1.285]</td><td>Yes</td></tr>
+    <tr><td>Distress (pooled)</td><td>Yes</td><td>No</td><td class="num">0.171</td><td class="num">[&minus;0.472, 0.814]</td><td>Yes</td></tr>
+    <tr><td>Distress (pooled)</td><td>No</td><td>No</td><td class="num">0.307</td><td class="num">[&minus;0.336, 0.949]</td><td>Yes</td></tr>
+  </tbody>
+</table>
+
+<h3>Replication study (Foody et al., 2015)</h3>
+<table>
+  <thead><tr><th>Outcome</th><th>Baseline</th><th>Bonferroni</th><th class="num">Hedges' g</th><th class="num">95%/98.33% CI</th><th>Includes 0</th></tr></thead>
+  <tbody>
+    <tr><td>Anxiety</td><td>Yes</td><td>No</td><td class="num">0.108</td><td class="num">[&minus;0.668, 0.884]</td><td>Yes</td></tr>
+    <tr><td>Anxiety</td><td>Yes</td><td>Yes</td><td class="num">0.108</td><td class="num">[&minus;0.840, 1.056]</td><td>Yes</td></tr>
+    <tr><td>Anxiety</td><td>No</td><td>No</td><td class="num">0.255</td><td class="num">[&minus;0.521, 1.031]</td><td>Yes</td></tr>
+    <tr><td>Anxiety</td><td>No</td><td>Yes</td><td class="num">0.255</td><td class="num">[&minus;0.693, 1.202]</td><td>Yes</td></tr>
+    <tr><td>Discomfort</td><td>Yes</td><td>No</td><td class="num">0.122</td><td class="num">[&minus;0.661, 0.904]</td><td>Yes</td></tr>
+    <tr><td>Discomfort</td><td>Yes</td><td>Yes</td><td class="num">0.122</td><td class="num">[&minus;0.834, 1.078]</td><td>Yes</td></tr>
+    <tr><td>Discomfort</td><td>No</td><td>No</td><td class="num">0.441</td><td class="num">[&minus;0.342, 1.224]</td><td>Yes</td></tr>
+    <tr><td>Discomfort</td><td>No</td><td>Yes</td><td class="num">0.441</td><td class="num">[&minus;0.515, 1.397]</td><td>Yes</td></tr>
+    <tr><td>Stress</td><td>Yes</td><td>No</td><td class="num">0.186</td><td class="num">[&minus;0.588, 0.960]</td><td>Yes</td></tr>
+    <tr><td>Stress</td><td>Yes</td><td>Yes</td><td class="num">0.186</td><td class="num">[&minus;0.759, 1.132]</td><td>Yes</td></tr>
+    <tr><td>Stress</td><td>No</td><td>No</td><td class="num">0.179</td><td class="num">[&minus;0.595, 0.954]</td><td>Yes</td></tr>
+    <tr><td>Stress</td><td>No</td><td>Yes</td><td class="num">0.179</td><td class="num">[&minus;0.766, 1.125]</td><td>Yes</td></tr>
+    <tr><td>Distress (pooled)</td><td>Yes</td><td>No</td><td class="num">0.132</td><td class="num">[&minus;0.645, 0.910]</td><td>Yes</td></tr>
+    <tr><td>Distress (pooled)</td><td>No</td><td>No</td><td class="num">0.298</td><td class="num">[&minus;0.479, 1.075]</td><td>Yes</td></tr>
+  </tbody>
+</table>
+
+<h2>4. Risk register (REPRO_STANDARDS.md &sect;2&ndash;&sect;3)</h2>
+<table>
+  <thead><tr><th>ID</th><th>Severity</th><th>Category</th><th>Finding</th></tr></thead>
+  <tbody>
+    <tr><td>ADV-001</td><td><span class="badge b-p2">P2</span></td><td>reporting_consistency</td><td>The manuscript reports the Foody et al. (2013) interaction p-values inconsistently. In "Hypothesis and claims" it gives <em>stress p = .04; anxiety p = .45; discomfort p = .33</em>, but in "How to interpret the results" it gives <em>stress p = .04; discomfort p = .45; anxiety p = .33</em> (pp. 381&ndash;382 quoted from the original). The original (Supplementary Materials I) reports <strong>discomfort F(2,33) = .81, p = .45; anxiety F(2,33) = 1.14, p = .33; stress F(2,33) = 3.46, p = .04</strong>. The second passage is correct; the first swaps anxiety and discomfort. (The author's own <code>analysis_no_corrections.Rmd</code> uses <code>p.adjust(c(.45, .33, .04))</code>, consistent with the correct values.)</td></tr>
+    <tr><td>ADV-002</td><td><span class="badge b-p3">P3</span></td><td>transparency</td><td>Article is a critical reanalysis of published summary statistics; the author documents that the original raw data no longer exists. The OSF ztd8n project contains the processing/analysis code and processed data but no raw data (by design, since the original dataset is unavailable).</td></tr>
+    <tr><td>ADV-003</td><td><span class="badge b-p3">P3</span></td><td>data_extraction</td><td>The 2013 means were extracted from figures via WebPlotDigitizer (and cross-validated against change scores); SDs were recomputed from reported error bars. This is a documented, validated method (all estimates within &plusmn;0.6 on a 0&ndash;100 scale) but is inherently less precise than the original raw data.</td></tr>
+    <tr><td>ADV-004</td><td><span class="badge b-p3">P3</span></td><td>code_environment</td><td>No <code>renv.lock</code> / pinned R environment is shipped. All packages used (tidyverse, knitr, kableExtra, janitor, forcats, ggtext, cowplot, patchwork, statcheck, readxl, scrutiny, psych, pwr, emmeans) were installed in the audit environment; a fresh environment may need package versions pinned for exact reproduction.</td></tr>
+    <tr><td>ADV-005</td><td><span class="badge b-p3">P3</span></td><td>hardcoded_path</td><td>The scripts assume the repository's relative layout (e.g., <code>../../../data/processed/...</code>) and create <code>plots/</code> and <code>tables/</code> under the working directory. They run as-is from the repo root but are not self-contained to arbitrary paths (no <code>here</code>/<code>rprojroot</code>). This does not affect the reproduced numbers.</td></tr>
+  </tbody>
+</table>
+
+<h2>5. Verified good</h2>
+<ul>
+  <li>Both <code>data_processed.csv</code> files and all ten analysis tables regenerated byte-for-byte by the authors' R Markdown pipeline (2013 &amp; 2015, including Bonferroni variants).</li>
+  <li>All Welch's t-tests, Hedges' g (95% and 98.33% CI) and Morris baseline-adjusted g reproduced independently in Python and R; every value matches the author's tables to &lt; 0.02.</li>
+  <li>Multiverse central claim confirmed: 14 specifications per study, all confidence intervals include zero.</li>
+  <li>Reporting checks reproduced: Holm-corrected 2013 interaction p-values (.66/.66/.12), FPR = 14.3%, implied power d = 0.96 for 18/group at 80%.</li>
+  <li>The manuscript is unmasked (single author, named affiliations), includes a CRediT statement, a declared conflict of interest, a "not supported by funding" statement and a "No AI was used" statement.</li>
+</ul>
+
+</body>
+</html>
