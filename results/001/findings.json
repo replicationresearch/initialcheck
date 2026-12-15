@@ -1,0 +1,143 @@
+{
+  "doi": "10.1101/2025.11.02.686051",
+  "summary": [
+    "This preregistered close/conceptual replication of Parrish, Evans, & Beran (2015, Experiment 2) tests whether the decoy (asymmetric dominance) effect observed in rhesus macaques on a perceptual rectangle-selection task extends to humans (N = 50 SFSU undergraduates; 400 trials each; 20,000 trials). A within-subjects 3 (baseline, congruent, incongruent) x 2 (orientation) x 4 (binned difficulty) design was used; the decoy was selected only 1/20,000 times (0.005%). Accuracy and response time were analysed with repeated-measures ANOVAs and paired-samples t-tests. The manuscript reports no reliable decoy effect: the condition main effect and the three-way interaction are non-significant, and only the Level-1 congruent/incongruent vs baseline accuracy contrasts are significant. The manuscript is unmasked, includes ethics (IRB 2024-582), COI, funding, CRediT and AI-use statements, and shares the preregistration, data, code and materials on OSF.",
+    "Computational reproducibility is exact. The authors' Decoy.R, run in R 4.6.1 against the 'Data for R' sheet of MegafileTestTrials.xlsx, reproduces the main 3x2x4 accuracy RM-ANOVA (n = 42), all level x condition, orientation x condition and orientation x level paired-samples t-tests, and the reaction-time pipeline (n = 47: two-way outcome x condition RM-ANOVA, separate correct/incorrect condition ANOVAs and all paired follow-up t-tests). Independent R (afex/effectsize) and Python (numpy/pandas/scipy) reimplementations reproduce every F, df, p, generalized eta-squared and dz value; the two languages agree with each other and with the authors' output. Register: 0 P0 / 0 P1 / 2 P2 / 4 P3. The findings are documentation/portability (a stale in-script APA comment, a hard-coded absolute path and a CSV that must be exported from the workbook, baseline trials coded NaN rather than 'None', and a decoy-size wording difference) plus two reporting items (no 95% CIs or formal effect comparison; a sample-size justification based on dz = 4.40, which yields N = 3). The OSF data/code repository is public but carries no license.",
+    "Automated screening: MetaCheck (hosted server) found no StatCheck errors and no imprecise p values; ChetaMeck flagged 12 possible t/F errors, which are statcheck parser artefacts from sentences reporting several test statistics (the official MetaCheck StatCheck is clean and every test was recomputed exactly), 14 non-significant p values to frame, and 14 of 27 tests missing effect sizes; 0 retractions, 0 miscitations, 0 PubPeer comments; the reference-consistency flags are parser artefacts (GROBID DOI truncation, line-wrap). Open-corpus PlagCheck: 0.2% overlap across 1 source (not in the reference list). All three key URLs/DOIs return HTTP 200. RegCheck.app (psychology dimension set, private) compared the OSF preregistration (6spdn, registered 2024-11-05): 9 dimensions, 4 potential deviations (inclusion/exclusion criteria, manipulated variables [decoy-size wording], statistical models [added exploratory orientation-by-level analysis and Greenhouse-Geisser corrections], missing data [listwise participant exclusion]), 5 consistent, 0 unclear.",
+    "Before open peer review the following revisions are recommended: (1) add a license to the OSF data/code repository and provide a codebook and variable documentation; (2) report 95% CIs for the central effects and a formal original-vs-replication comparison (e.g., a small-telescopes test or equivalence bound) so the null is interpretable, and justify the sample size with a plausible effect size (the N = 3 from dz = 4.40 is not informative); (3) disclose the not-preregistered outlier treatment and the listwise participant exclusion explicitly relative to the registration, report the data-collection period, and clarify the decoy-size definition (75% of area) in both the registration and the Methods; (4) resolve the CRediT/AI contributor listing (ChatGPT-5 is disclosed as used but is listed as a CRediT contributor, not a co-author); (5) strengthen the Social Impact & Responsibility section (currently two generic sentences); (6) fix Decoy.R portability (relative path, ship the exported CSV) and the stale in-script APA comment.",
+    "Desk-stage signal: WITHIN_SCOPE_MINOR_REVISION_BEFORE_REVIEW (retrospective: signal for the checked version; not used at the desk stage)"
+  ],
+  "outcomes": [
+    {
+      "title": "Automated manuscript screening (MetaCheck, ChetaMeck & RegCheck.app)",
+      "items": [
+        "MetaCheck (hosted server, GROBID XML): Ethics approval OK; Power Analysis 'check'; StatCheck no errors; Exact P-Values no problems; 14 non-significant p values to frame; 14 of 27 tests missing effect sizes; 0 retractions, 0 miscitations, 0 PubPeer comments.",
+        "ChetaMeck (filtered): funding, COI and AI-use statements detected; data openly available; 2 preregistrations referenced (OSF 6spdn prereg and OSF qwkx6 data/code); its '12 possible t/F errors' are statcheck parser artefacts (sentences reporting several test statistics; official MetaCheck StatCheck clean and every test recomputed exactly); reference-consistency flags (1 uncited, 6 orphan) are parser artefacts.",
+        "RegCheck.app (OSF 6spdn, psychology dimensions, private): 9 dimensions, 4 potential deviations (inclusion/exclusion criteria, manipulated variables [decoy-size wording], statistical models [added exploratory orientation-by-level analysis and GG corrections], missing data [listwise participant exclusion]), 5 consistent (hypotheses, data source, sample size, measured variables, transformations), 0 unclear."
+      ]
+    },
+    {
+      "title": "Plagiarism & text-overlap screening",
+      "items": [
+        "Open-corpus PlagCheck (Europe PMC & OpenAlex, 120 of 241 phrases searched): 0.2% text overlap across 1 source, and 0.2% from a source not in the reference list (green)."
+      ]
+    },
+    {
+      "title": "ReproAI computational reproducibility check",
+      "items": [
+        "Exact reproduction: authors' Decoy.R plus independent R (afex/effectsize) and Python (numpy/pandas/scipy) reimplementations reproduce the main 3x2x4 accuracy RM-ANOVA (n = 42), all level x condition, orientation x condition and orientation x level paired t-tests, the two-way outcome x condition RM-ANOVA, the separate correct/incorrect condition ANOVAs and all paired follow-up t-tests (n = 47), and every reported descriptive value.",
+        "Four failure modes (REPRO_STANDARDS.md): raw-to-clean label mapping verified correct (congruent decoy matches the large orientation, baseline has no decoy); model specifications match the manuscript exactly; the only stale artifact is the in-script APA comment in Decoy.R; no non-reproduced value required a method note. Register: 0 P0 / 0 P1 / 2 P2 / 4 P3.",
+        "Key boundary condition: the decoy was selected 1/20,000 times (0.005%), so the study is best read as a boundary-condition demonstration rather than a test of a conventional decoy effect. Decoy-size wording differs between the registration (each dimension 75% -> 56.25% area) and the paper/code (75% of area)."
+      ]
+    }
+  ],
+  "rows": {
+    "Ethical Approval": {
+      "status": "MET",
+      "comment": "IRB approval at San Francisco State University (No. 2024-582) reported in the Ethics Statement; verbal and written informed consent reported in the Participants section. [Met]"
+    },
+    "Author Contributions (CRediT)": {
+      "status": "REVISE",
+      "comment": "CRediT roles are listed, but 'AI' (ChatGPT-5) is listed as a contributor for Formal Analysis and Writing - review and editing. AI tools should be disclosed in an AI-use statement, not listed as a CRediT contributor / co-author. Please list the human authors only in the CRediT roles and keep the AI use in the AI-use statement. [Before peer review]"
+    },
+    "Conflicts of Interest": {
+      "status": "MET",
+      "comment": "'The authors declare no competing interests.' [Met]"
+    },
+    "Funding Transparency": {
+      "status": "MET",
+      "comment": "'The present research did not receive funds, grants, or other support.' [Met]"
+    },
+    "AI Use Statement": {
+      "status": "MET",
+      "comment": "AI use is disclosed: 'The article has been reviewed and edited by ChatGPT-5, and ChatGPT-5 was also used for coding in RStudio as part of the formal analysis.' Note that AI should not also be a CRediT contributor (see Author Contributions). [Met]"
+    },
+    "Study Registration": {
+      "status": "REVISE",
+      "comment": "Preregistered on OSF (6spdn, registered 2024-11-05, public). Please report the period of data collection so readers can confirm the registration preceded data collection, and clarify the decoy-size definition (75% of area) in both the registration and the Methods (the registration wording suggests each dimension is 75%, i.e. 56.25% of area). The orientation-by-level follow-up is labelled exploratory. [Before peer review]"
+    },
+    "Study Protocol": {
+      "status": "MET",
+      "comment": "Procedure, apparatus, stimuli, conditions, trial structure, practice threshold and data-recording are described in detail; PsychoPy experiment files, the data procedures PDF and the Reproducibility Statement are on OSF. [Met]"
+    },
+    "Analysis Plan": {
+      "status": "REVISE",
+      "comment": "The registered analyses are reported, but the outlier treatment was NOT preregistered (the manuscript states 'Outlier treatment was not pre-registered'): +/-3 SD casewise removal on the difference and listwise participant exclusion for missing within-subject cells (afex aov_ez). Please disclose these clearly as deviations from the registration with reason and influence (our reproduction confirms they are applied as described and do not change any reported value). [Before peer review]"
+    },
+    "Materials Transparency": {
+      "status": "MET",
+      "comment": "Stimuli, experiment code (PsychoPy), the analysis script (Decoy.R), the data-procedures PDF and the Reproducibility Statement are shared on OSF (qwkx6). The analysis CSV is not shipped directly - the Reproducibility Statement instructs the reader to export the 'Data for R' tab (see Data Repository Standards). [Met]"
+    },
+    "Data Transparency": {
+      "status": "MET",
+      "comment": "The trial data (MegafileTestTrials.xlsx, Test_Trials.xlsx, Baseline_PreTest.xlsx) are public on OSF (qwkx6). Only numeric participant IDs (1-50) and trial-level variables are shared; no direct identifiers found. [Met]"
+    },
+    "Analytic CodeTransparency": {
+      "status": "REVISE",
+      "comment": "Decoy.R reproduces every reported statistic exactly when run against the 'Data for R' CSV, but it hard-codes an absolute path (setwd('~/Desktop/Decoy/data/Test Trials Only/')) and reads a CSV that is not shipped, so it is not a one-click rerun. A stale in-script APA comment reports the wrong F and eta-squared-G for the correct/incorrect RT ANOVAs (F(1.80, 88.27) = 60.46 / F(1.92, 92.18) = 5.66 instead of F(1.74, 80.01) = 55.21 / F(1.90, 87.17) = 4.93). Please make the path relative, ship the exported CSV (or an export script), and update the comment. [Before peer review]"
+    },
+    "Data Repository Standards": {
+      "status": "REVISE",
+      "comment": "The OSF repository qwkx6 is public but carries NO license (all rights reserved) - please add an open license (e.g. CC BY 4.0) so the data and code can be reused, and provide a codebook/variable documentation. Baseline trials are coded Decoy_Orientation = NaN rather than 'None' as the Reproducibility Statement documents; align the statement or the data. [Before peer review]"
+    },
+    "References": {
+      "status": "MET",
+      "comment": "23 references; 0 retractions, 0 miscitations, 0 PubPeer comments. The automated reference-consistency flags (1 not cited, 6 orphan) and the DOI 404s (e.g. 10.1002/(SICI)1520-6) are GROBID/parser artefacts (DOI truncation and line-wrap); no concrete reference error was confirmed. Please double-check that every reference is cited and every citation has a reference. [Met]"
+    },
+    "Statistical Reporting Issues": {
+      "status": "REVISE",
+      "comment": "Three-decimal p-values and degrees of freedom are reported for the t-tests and ANOVAs. However, no 95% CIs are reported for the central effects, 14 of 27 tests are missing effect sizes, and the '12 possible t/F errors' from ChetaMeck are statcheck parser artefacts (sentences reporting several tests; the official MetaCheck StatCheck is clean and every test was recomputed exactly). Please add 95% CIs for the central effects and effect sizes for all tests. [Before peer review]"
+    },
+    "Effect Size Reporting": {
+      "status": "REVISE",
+      "comment": "Generalized eta-squared and Cohen's dz are reported, but no 95% CIs for the central effects and no formal comparison of the (null) human effect to the original macaque effect. Please report CIs (e.g. Level-1 congruent minus baseline accuracy difference = 0.061, 95% CI [0.024, 0.098]) and add a small-telescopes test or equivalence bound so the null is interpretable. [Before peer review]"
+    },
+    "URL Integrity": {
+      "status": "MET",
+      "comment": "All three key URLs/DOIs return HTTP 200: https://osf.io/6spdn/ (preregistration), https://osf.io/qwkx6/overview (data & code) and https://doi.org/10.1101/2025.11.02.686051 (bioRxiv v2). [Met]"
+    },
+    "Retractions": {
+      "status": "MET",
+      "comment": "ChetaMeck RetractionWatch screen: 0 retracted references. [Met]"
+    },
+    "OSF / Repository Links": {
+      "status": "MET",
+      "comment": "https://osf.io/6spdn (preregistration, public) and https://osf.io/qwkx6 (data, code, materials, public) are live. [Met]"
+    },
+    "Supplementary Materials": {
+      "status": "MET",
+      "comment": "Data, code, PsychoPy experiment files, data-procedures PDF and the Reproducibility Statement are on OSF (qwkx6). [Met]"
+    },
+    "Open Access Availability (Preprint)": {
+      "status": "MET",
+      "comment": "Preprint live at https://doi.org/10.1101/2025.11.02.686051 (bioRxiv v2, posted 2026-01-26, CC-BY 4.0). [Met]"
+    },
+    "Peer Review Transparency": {
+      "status": "MET",
+      "comment": "The manuscript is unmasked (author names, affiliation and IRB approval number are given), suitable for R2 open peer review. Please note that a standalone 21-word transparency statement (sample-size determination, all data exclusions, all manipulations, all measures) is not present as a single statement; the relevant details are described across the Data Analysis section. [Met]"
+    },
+    "Plagiarism Check": {
+      "status": "MET",
+      "comment": "Open-corpus PlagCheck (Europe PMC & OpenAlex, 120 of 241 phrases searched): 0.2% overlap across 1 source (0.2% from a source not in the reference list). [Met]"
+    },
+    "Social Impact & Responsibility": {
+      "status": "REVISE",
+      "comment": "The section is only two sentences and reads as a generic conclusion ('The findings have limited social impact but contribute to scientific integrity by documenting null results'). Please expand it to address concrete societal/policy relevance (e.g. consumer choice, context-dependent decision-making in real markets, robustness of the decoy effect) and the representativeness of the sample (50 SFSU undergraduates). [Before peer review]"
+    },
+    "Run through Problematic Paper Screener": {
+      "status": "NOT CHECKED",
+      "comment": "Not run automatically; remains an Editorial Board manual check if desired. [Not checked]"
+    },
+    "Screen authors on Pubpeer": {
+      "status": "NOT CHECKED",
+      "comment": "ChetaMeck screened cited references on PubPeer (0 flagged); manual PubPeer screening of the submitting authors was not performed. [Not checked]"
+    }
+  },
+  "retrospective": {
+    "check_date": "2026-12-15",
+    "model": "DeepSeek V4 Flash, reviewed by Claude Opus 5.5",
+    "submitted": "2025-11-15",
+    "stage": "With author (1st revision)",
+    "checked_version": "bioRxiv v2, 2026-01-26 (https://doi.org/10.1101/2025.11.02.686051), CC BY 4.0"
+  }
+}

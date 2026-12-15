@@ -1,0 +1,720 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xml:space="preserve" xmlns="http://www.tei-c.org/ns/1.0" 
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+xsi:schemaLocation="http://www.tei-c.org/ns/1.0 https://raw.githubusercontent.com/kermitt2/grobid/master/grobid-home/schemas/xsd/Grobid.xsd"
+ xmlns:xlink="http://www.w3.org/1999/xlink">
+	<teiHeader xml:lang="en">
+		<fileDesc>
+			<titleStmt>
+				<title level="a" type="main">Perceptual Decoys Do Not Reliably Bias Choice: Boundary-Condition Evidence</title>
+			</titleStmt>
+			<publicationStmt>
+				<publisher/>
+				<availability  status="unknown">
+					<licence/>
+				</availability>
+				<date type="published" when="2026-10-27">October 27, 2026</date>
+			</publicationStmt>
+			<sourceDesc>
+				<biblStruct status="extracted">
+					<analytic>
+						<author role="corresp">
+							<persName><forename type="first">Daniela</forename><surname>Ibarra</surname></persName>
+							<email>dibarra8@sfsu.edu</email>
+							<affiliation key="aff0">
+								<orgName type="department" key="dep1">Department of Psychology</orgName>
+								<orgName type="department" key="dep2">Ethnic Studies &amp; Psychology</orgName>
+								<orgName type="institution">San Francisco State University San Francisco State University</orgName>
+								<address>
+									<addrLine>1600 Holloway Ave</addrLine>
+									<postCode>94132</postCode>
+									<settlement>San Francisco</settlement>
+									<region>CA</region>
+								</address>
+							</affiliation>
+						</author>
+						<author>
+							<persName><forename type="first">Gaurav</forename><surname>Suri</surname></persName>
+							<affiliation key="aff0">
+								<orgName type="department" key="dep1">Department of Psychology</orgName>
+								<orgName type="department" key="dep2">Ethnic Studies &amp; Psychology</orgName>
+								<orgName type="institution">San Francisco State University San Francisco State University</orgName>
+								<address>
+									<addrLine>1600 Holloway Ave</addrLine>
+									<postCode>94132</postCode>
+									<settlement>San Francisco</settlement>
+									<region>CA</region>
+								</address>
+							</affiliation>
+						</author>
+						<title level="a" type="main">Perceptual Decoys Do Not Reliably Bias Choice: Boundary-Condition Evidence</title>
+					</analytic>
+					<monogr>
+						<imprint>
+							<date type="published" when="2026-10-27">October 27, 2026</date>
+						</imprint>
+					</monogr>
+					<idno type="MD5">2BCF3D4885EDBE6FE56DDF8AC451552F</idno>
+					<idno type="DOI">10.1101/2025.11.02.686051</idno>
+				</biblStruct>
+			</sourceDesc>
+		</fileDesc>
+		<encodingDesc>
+			<appInfo>
+				<application version="0.9.0" ident="GROBID" when="2026-12-15T12:30+0000">
+					<desc>GROBID - A machine learning software for extracting information from scholarly documents</desc>
+					<label type="revision">0.9.0</label>
+					<label type="parameters">startPage=-1, endPage=-1, consolidateCitations=0, consolidateHeader=0, consolidateFunders=0, includeRawAffiliations=false, includeRawCitations=true, includeRawCopyrights=false, generateTeiIds=false, generateTeiCoordinates=[], flavor=null</label>
+					<ref target="https://github.com/kermitt2/grobid"/>
+				</application>
+			</appInfo>
+		</encodingDesc>
+		<profileDesc>
+			<textClass>
+				<keywords>
+					<term>Perceptual Decoys Do Not Reliably Bias Choice</term>
+					<term>Boundary-Condition Evidence Perceptual Decoys Do Not Reliably Bias Choice</term>
+					<term>Boundary-Condition Evidence</term>
+				</keywords>
+			</textClass>
+			<abstract>
+<div xmlns="http://www.tei-c.org/ns/1.0"><p>The decoy effect occurs when adding an inferior third option biases choice between two others, even though the decoy is rarely chosen. While robust in value-based decisions, evidence in perceptual tasks is mixed. Using the rhesus-macaque paradigm from <ref type="bibr" target="#b14">Parrish et al. (2015)</ref>, we tested whether a perceptual decoy effect generalizes to humans. Participants (n = 50) completed 400 trials. Contrary to our preregistered prediction, we found no reliable decoy effect. Accuracy improved on the hardest trials (Level 1) when a decoy was present, response times were slower in decoy conditions than baseline, and accuracy was higher for tall versus wide rectangles, consistent with the vertical-horizontal asymmetry. The relatively wide spacing of stimuli may have reduced grouping and attentional clustering; because spacing was not manipulated, this remains a hypothesis for future tests. Results suggest that context effects in perceptual choice operate under narrower boundary conditions than in value-based domains.</p></div>
+			</abstract>
+		</profileDesc>
+	</teiHeader>
+	<text xml:lang="en">
+		<body>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Introduction</head><p>The decoy effect, used interchangeably with the asymmetric dominance effect, is a form of context-dependent bias in which the probability of selecting one of two options is impacted by the addition of a third, inferior alternative <ref type="bibr" target="#b6">(Huber, Payne, &amp; Puto, 1982)</ref>. The decoy effect occurs when the original two options dominate each other on opposing dimensions. The first option dominates the second on one dimension, while the second option dominates the first on a different dimension. The decoy stimulus is the inferior and irrelevant option in the choice set, yet it serves to "help" the option it most closely resembles by increasing that option's likelihood of being chosen <ref type="bibr" target="#b6">(Huber et al., 1982)</ref>.</p><p>If a customer walks into an electronics store with hopes to buy a camera that is both economic in price and sufficient in storage, then the dimensions in this scenario are price and storage. If the first camera the customer considers is a $200 camera with 50 GB of storage and the second camera is a $350 camera with 90GB of storage, these two cameras dominate each other on opposing dimensions. The first camera dominates in the dimension of economic price, while the second camera dominates in the dimension of sufficient storage. As the customer walks around the store, another camera catches their attention. This third (decoy) camera is $400 and has 80GB of storage. The introduction of this third camera influences the customer to purchase the second camera. While the third camera was inferior to both the original cameras on at least one dimension, it served to increase the probability of selecting the second camera because the decoy was dominated by the second camera on both dimensions. This phenomenon contradicts the rational choice theory <ref type="bibr" target="#b21">(Tversky, 1972)</ref>, demonstrating how irrelevant alternatives can sway decision-making.</p><p>The decoy effect belongs to a family of conceptually related, context-driven phenomena that depend on the availability of other options. These context effects include the attraction or decoy effect <ref type="bibr" target="#b6">(Huber et al., 1982)</ref>, similarity <ref type="bibr" target="#b21">(Tversky, 1972)</ref>, and compromise <ref type="bibr" target="#b17">(Simonson, 1989)</ref> effects. The extensive research on context effects in value-based tasks finds that decision-making between two options is influenced by the addition of a third alternative, demonstrating how choice behavior is sensitive to contextual factors. Many theoretical models of decision-making that account for these effects, such as the Decision Field Theory <ref type="bibr" target="#b1">(Busemeyer &amp; Townsend, 1993)</ref>, often highlight attention as a key mechanism driving choice behavior. According to this framework, the decoy effect arises from an attentional bias, where individuals pay more attention to the cluster formed by the decoy and its dominant option than to the standalone alternative.</p><p>Research on the decoy effect has been concentrated primarily in the value-based domain, where it has been ubiquitously observed <ref type="bibr" target="#b3">(Doyle, O'Connor, Reynolds, &amp; Bottomley, 1999;</ref><ref type="bibr" target="#b5">Herne, K. 1997;</ref><ref type="bibr" target="#b6">Huber et al., 1982;</ref><ref type="bibr" target="#b9">Kurniawati, Febriyani, &amp; Nicko, 2024;</ref><ref type="bibr" target="#b11">Pan, O'Curry, &amp; Pitts, 1995;</ref><ref type="bibr" target="#b12">Parducci, 1965;</ref><ref type="bibr" target="#b16">Pettibone &amp; Wedell, 2000;</ref><ref type="bibr" target="#b22">Wu, Liu, Chen, Hu, Fan, &amp; Chen, 2020)</ref>.</p><p>To investigate the underlying mechanisms of this phenomenon, researchers have sought to replicate the decoy effect in the perceptual domain. Conducting research through perceptual tasks rather than value-based tasks allows for the exploration of context effects at their most basic.</p><p>There are various advantages to exploring the decoy effect in a perceptual domain. Perceptual tasks elicit quick, low deliberation decisions <ref type="bibr">(Dutilh &amp; Rieskamp, 2016)</ref> and minimize the influence of extraneous variables, which are prevalent in value-based decision-making, such as affect and formal calculations of value (e.g., comparing a $200 camera with 50 GB of storage to a $350 camera with 90GB of storage). Perceptual tasks strip away these extraneous influences, making them well-suited for isolating the cognitive mechanisms that drive the decoy effect.</p><p>Findings from perceptual studies, however, have been mixed. Some have reported evidence for the decoy effect in perceptual tasks <ref type="bibr" target="#b2">(Choplin &amp; Hummel, 2005;</ref><ref type="bibr" target="#b14">Parrish, Evans, &amp; Beran, 2015;</ref><ref type="bibr" target="#b20">Trueblood, Brown, Heathcote, &amp; Busemeyer, 2013)</ref>, whereas others have not <ref type="bibr" target="#b13">(Parrish, Dawes, &amp; Thompson, 2024;</ref><ref type="bibr" target="#b19">Spektor, Kellen, &amp; Hotaling, 2018;</ref><ref type="bibr" target="#b18">Spektor, Bhatia, &amp; Gluth, 2021)</ref>. A strikingly clean design was offered by <ref type="bibr" target="#b14">Parrish et al. (2015)</ref>, who demonstrated the decoy effect in a perceptual discrimination task with rhesus macaques. In the present study, we sought to extend their paradigm to human participants to determine whether the same effect would emerge. Successful replication of this phenomenon in humans would provide a strong foundation for future investigations into the mechanisms underlying the decoy effect and related context-dependent biases.</p><p>It is unknown whether the findings observed in rhesus macaques will replicate in humans.</p><p>We hypothesize that the decoy effect will emerge. If our hypothesis is on the right track, we anticipate increased accuracy (selection of the largest rectangle) in the congruent condition, relative to the baseline condition. Conversely, we anticipate decreased accuracy in the incongruent condition, relative to the baseline condition. Additionally, we anticipate faster response time in the congruent condition and slower response time in the incongruent condition, relative to the baseline condition.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Methods</head><p>The study pre-registration, programming, data, and code are available on Open Science Framework (OSF): (<ref type="url" target="https://osf.io/6spdn">https://osf.io/6spdn</ref>).</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Participants</head><p>Fifty undergraduate students from San Francisco State University, all aged 18 or older, participated in the present experiment. Each participant provided verbal and written consent. A priori analysis using G*Power <ref type="bibr" target="#b4">(Faul, F., Erdfelder, E., Lang, A. G., &amp; Buchner, A., 2007)</ref> Version 3.1.9.6 was used to determine sample size. We based the expected effect size on the largest within-subjects effect reported in the replicated study (paired-samples t-test, dz = 4.40).</p><p>Using this effect size, α = .05, and .80 power, the analysis indicated that a minimum of N = 3 was a sufficient number of participants to observe an effect. To ensure stability and generalizability in humans, we recruited a substantially larger sample, far exceeding the minimum requirement. The Institutional Review Board at San Francisco State University approved human participant involvement. Each participant registered through SONA, the university's psychology research participation system, and received course credit. To incentivize accuracy, the participant with the highest overall accuracy score across all sessions was awarded a $100 Amazon certificate via email after the experiment concluded.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Apparatus and Stimuli</head><p>The task was programmed using PsychoPy Builder (v2024.2.3), which controlled stimulus presentation and data recording. Stimuli were presented on a 24-inch Dell monitor (2408WFPb, Dell Inc., One Dell Way, Round Rock, Texas 78682) at an approximate viewing distance of 120 cm. Participants used a Dell keyboard (Dell L30U Ext. No. D11) and Dell USB laser mouse (MOCZUL DP/N: 0Y357C) on a mousepad to respond during the task.</p><p>The stimulus set was modeled after the study by <ref type="bibr" target="#b14">Parrish et al. (2015,</ref> Experiment 2), which demonstrated the decoy effect in rhesus macaques (Macaca mulatta). All on-screen instructions were presented in black sentence-case font (Open Sans, 0.05 height units).</p><p>Rectangles appeared in gray on a white background. One rectangle was designated as 'tall' (height greater than its width) and the other as 'wide' (width greater than its height). In the baseline condition, two rectangles were shown, the largest and the smaller rectangles, randomly positioned on the left or right positions of the screen, with 400 pixels of separation. For half of the trials, the 'small' rectangle in the choice set was generated by the program with a width randomly selected between 120 to 169 pixels and a height randomly selected between 60 to 109 pixels. The other half of the trials used a 'small' rectangle with a height randomly selected between 120 to 169 pixels and a width randomly selected between 60 to 109 pixels. The 'large' rectangle's height was computed by applying the formula [1 + (Level * 0.015)] to the width of the 'small' rectangle. The 'large' rectangle's width was computed by the same formula being applied to the height of the 'small' rectangle. This formula, derived from <ref type="bibr" target="#b14">Parrish et al. (2015,</ref> Experiment 2), ensures each rectangle appears in both orientations. Level values was randomly generated between 1 to 8 for each trial, with Level 1 being the most difficult (smallest area difference) and Level 8 being the least difficult. The 'large' rectangle was equally likely to appear in either orientation. In trials with a 'decoy' rectangle (i.e. congruent and incongruent conditions), the 'decoy' rectangle had 75% of the area of its same-orientation counterpart. When three rectangles appeared, they were positioned on the left, center, and right of the screen, spaced 400 pixels apart. Rectangle positions and condition types were randomized for each trial.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Procedure</head></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Practice Session</head><p>Consistent with the replicated study, <ref type="bibr">Parrish et al. (2015, Experiment 2)</ref>, each participant began with a practice session to become familiar with selecting the largest rectangle in a choice set. This session included only the baseline condition, where two rectangles, the 'large' and 'small', were presented in opposing orientations. Participants completed the same 20 baseline trials, with randomized trial order and on-screen positions.</p><p>To advance to the test session, participants needed to achieve at least 70% accuracy in the practice session. If this threshold was not met, the session was repeated until the criterion was met. 90% of participants passed the practice session on the first attempt; the remaining 10% succeeded after a second round.</p><p>Prior to the practice trials, the participant read a text screen instructing them to select the largest of two rectangles. After clicking a gray rectangle centered on the screen, a 1s blank screen appeared, followed by the presentation of the baseline stimuli. A 1-second blank screen followed between trials. The participant did not receive a visual accuracy score but instead heard a melodic tone for correct responses and a buzz tone for incorrect ones. Participants had up to 10 seconds per trial; failing to respond in time triggered a buzz tone and marked the trial as incomplete. The practice session concluded when the participant pressed the spacebar after completing all 20 trials.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Test Session</head><p>The test session consisted of 400 trials, divided into three conditions: baseline (70%), congruent (15%), and incongruent (15%). Baseline trials were identical to those completed in the practice session. In the congruent and incongruent conditions, a third, even smaller 'decoy' rectangle was introduced to the choice set. In the congruent condition, the decoy matched the orientation of the 'large' rectangle; in the incongruent condition, it matched the orientation of the 'small' rectangle.</p><p>When three rectangles were shown, they were displayed in the left, center, and right positions of the screen, spaced 400 pixels apart. Trial condition and rectangle positioning were randomized. The same formula used during the practice session was applied to compute the rectangle dimensions, with the decoy set to 75% of the area of its same-orientation counterpart.</p><p>Trial difficulty continued to be randomly selected from Level 1 to 8 across all conditions.</p><p>Before the test session began, a text screen instructed the participant to select the largest rectangle from either a two-or three-rectangle set. As in the practice session, after clicking a gray rectangle centered on the screen, a 1s blank screen appeared, followed by the presentation of the trial display. A melodic tone followed correct selections, and a buzz tone followed incorrect ones, each followed by a 1s blank screen before the new trial. The accuracy score was not shown on the screen. The participant continued to have up to 10 seconds to select a rectangle; exceeding the time limit was marked as incomplete. After 400 trials, the session ended when the participant pressed the spacebar.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Data Analysis</head><p>Data analysis was conducted in RStudio (Version 2024.09.0+375) using the afex package for repeated-measures ANOVAs and the stats package for t-tests. Trials with no response (10-s deadline) were marked incomplete and excluded. Trial-level outliers were removed casewise when response time or accuracy values exceeded ±3 SD from a participant's mean within the relevant analysis. For repeated-measures ANOVAs, participants missing data in any within-subject condition were excluded listwise as required by aov_ez (afex). Outlier treatment was not pre-registered.</p><p>Accuracy analyses removed 1.28 % of trials overall (Baseline = 1.31 %, Congruent = 0.83 %, Incongruent = 1.57 %). Response time analyses removed 1.97 % overall (Baseline = 1.61 %, Congruent = 2.00 %, Incongruent = 3.60 %). Greenhouse-Geisser corrections were applied when sphericity was violated; multiple comparisons used Bonferroni-adjusted α. We report generalized eta squared (η² G ) because it is comparable across designs and less biased than partial η² in within-subjects contexts <ref type="bibr" target="#b0">(Bakeman, 2005)</ref>. The top panel shows the baseline condition (no decoy). The middle panel shows the congruent condition (small rectangle on the left, decoy in the middle, and large rectangle on the right). The bottom panel shows the incongruent condition (large rectangle on the left, small rectangle in the middle, and decoy on the right).</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Alt text</head><p>Visual representation of all three conditions in the testing phase. The top panel shows the baseline condition, the condition where no decoy stimulus is present. In the baseline condition, the small rectangle is on the left and the large rectangle is on the right. The middle panel shows the congruent condition. The small rectangle is on the left, the decoy is in the middle, and the large rectangle is on the right. The bottom panel shows the incongruent condition. Here, the large rectangle on the left, the small rectangle is in the middle, and the decoy is on the right.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Results</head><p>During the testing phase, out of the total 20,000 trials completed (50 participants each completed 400 trials), the decoy rectangle was selected once. This indicates that the decoy rectangle was not a viable choice, as it was rarely (0.005%) selected.</p><p>Consistent with the analysis conducted in the replicated study, the data from the eight original difficulty levels were collapsed into four categories by combining pairs of levels.</p><p>Specifically, Levels 1-2 were combined to form the new Level 1, Levels 3-4 formed the new Level 2, Levels 5-6 formed the new Level 3, and Levels 7-8 formed the new Level 4.</p><p>Figure <ref type="figure" target="#fig_1">2</ref> shows the mean percentages of trials correct at each binned stimulus level for each condition and each orientation. Of 50 participants, 14 trials were excluded for no response.</p><p>Fourteen participant × condition cells (|z| &gt; 3) were removed casewise. Eight participants were excluded listwise by afex due to incomplete within-subject cells, yielding n = 42 for the present analysis. A within-subjects repeated measures analysis of variance (RMANOVA) with a Greenhouse-Geisser correction was conducted to examine the effects of binned level (1-4), condition (baseline, congruent, incongruent), and correct stimulus orientation (tall, wide) on participants' selection of the larger rectangle. Significant main effects emerged of level F(2.60, 106.52) = 184.83, p &lt; .001, η 2 G = .278, and orientation F(1, 41) = 33.21, p &lt; .001, η 2 G = .157.</p><p>However, there was no significant main effect of condition F(1.83, 74.86) = 1.15, p = .318, η 2 G = .002, indicating that performance did not vary significantly between the three conditions. There was a significant interaction effect between level and condition, F(3.90, 159.92) = 4.36, p = .002, η 2 G = .016, level and orientation, F(2.31, 94.64) = 13.58, p &lt; .001, η² G = .042, and between condition and orientation, F(1.99, 81.47) = 3.22, p = .045, η 2 G = .005. There was no three-way interaction F(4.22, 173.10) = 1.51, p = .198, η² G = .006. Alt text: The top image shows the mean percentage of correct trials at each binned stimulus Level (1-4), with Level 1 representing the most difficult discrimination and Level 4 representing the least difficult discrimination, shown separately for each condition (baseline, congruent, and incongruent), for the tall orientation. The bottom image shows the mean percentage of correct trials at each binned stimulus Level (1-4), with Level 1 representing the most difficult discrimination and Level 4 representing the least difficult discrimination, shown separately for each condition (baseline, congruent, and incongruent), for the wide orientation. Both orientations show a positive slope, demonstrating performance increased at the easier levels. Participants demonstrated higher accuracy for the tall orientation than for the wide orientation. Error bars indicate 95% confidence intervals.</p><p>To explore the interaction of level and condition, we compared each condition to each of the others (baseline vs. congruent, baseline vs. incongruent, congruent vs. incongruent) at each level (1, 2, 3, 4) using a paired-samples t-test (n = 42). A Bonferroni-adjusted α level of .017 was used per test (.05/3). Outliers were defined as data points exceeding ±3 SD from the mean difference and were removed casewise where detected: one participant was excluded in Level 2 for the baseline-congruent and congruent-incongruent comparisons, and another participant was excluded in Level 4 for the baseline-incongruent comparison. For Level 1, participants' performance was significantly higher in the congruent condition (M = 0.72, SD = 0.11) than in the baseline condition (M = 0.66, SD = 0.08), t(41) = 3.36, p = .002, d = 0.52. Additionally, participants' performance was significantly higher in the incongruent condition (M = 0.74, SD = 0.14) than in the baseline condition (M = 0.66, SD = 0.08), t(41) = 3.35, p = .002, d = 0.52.</p><p>Congruent and incongruent conditions were not statistically different, t(41) = -0.75, p = .456. At Level 2, performance did not differ significantly across conditions [baseline vs. congruent, t(40) = 1.56, p = .126; baseline vs. incongruent, t(41) = -0.24, p = .810; and congruent vs. incongruent, t(40) = -1.03, p = .311]. At Level 3, performance did not differ significantly between conditions [baseline vs. congruent, t(41) = 1.10, p = .278; baseline and incongruent, t(41) = -0.43, p = .672; congruent and incongruent, t(41) = -1.46, p = .153] At Level 4, performance did not differ significantly between conditions [baseline vs. congruent, t(41) = -1.59, p = .120; baseline vs.</p><p>incongruent, t(40) = -1.32, p = .194; congruent vs. incongruent, t(41) = 0.86, p = .393].</p><p>To examine the interaction between orientation and condition, paired-samples t-tests were conducted to compare the effects of orientation within each condition, collapsing across levels (n = 42). A Bonferroni-adjusted α level of .017 (.05/3) was applied. In the baseline condition, performance was significantly higher in tall orientation (M = 0.9, SD = 0.06) than in wide orientation (M = 0.75, SD = 0.14), t(41) = 5.89, p &lt; .001, d = 0.91. In the congruent condition, performance was significantly higher in tall orientation (M = 0.9, SD = 0.08) than in wide orientation (M = 0.78, SD = 0.13), t(41) = 4.19, p &lt; .001, d = 0.65. In the incongruent condition, performance was significantly higher in tall orientation (M = 0.92, SD = 0.06) than in wide orientation (M = 0.82, SD = 0.11), t(41) = 4.91, p &lt; .001, d = 0.76. These results indicate that performance was higher when the correct stimulus appeared in the tall orientation, regardless of condition.</p><p>To explore the interaction of orientation and level (this analysis was exploratory as we did not expect this interaction), we compared both orientations to each other (wide vs. tall) at each level (1, 2, 3, 4) using a paired-samples t-test (n = 42). A Bonferroni-adjusted α level of .0125 will be used per test (.05/4). In Level 1, performance was significantly higher in the tall orientation (M = 0.79, SD = 0.13) than in the wide orientation (M = 0.54, SD = 0.16), t(41) = 6.14, p &lt; .001, d = 0.95. In Level 2, performance was significantly higher in the tall orientation (M = 0.9, SD = 0.07) than in the wide orientation (M = 0.71, SD = 0.17), t(41) = 5.87, p &lt; .001, d = 0.91. In Level 3, performance was significantly higher in the tall orientation (M = 0.95, SD = 0.05) than in the wide orientation (M = 0.83, SD = 0.12), t(41) = 5.70, p &lt; .001, d = 0.88. In Level 4, performance was significantly higher in the tall orientation (M = 0.98, SD = 0.03) than in the wide orientation (M = 0.93, SD = 0.08), t(41) = 4.42, p &lt; .001, d = 0.68. These results indicate that performance was higher when the correct stimulus appeared in the tall orientation, regardless of difficulty level.</p><p>We examined whether response times within a trial differed across conditions for both correct and incorrect trials, based on the assumption that condition effects would be more likely to emerge in correctly completed trials. To test this, a two-way repeated-measures ANOVA with a Greenhouse-Geisser correction was conducted with outcome (correct vs. incorrect) and condition as factors. Mean response times were then calculated for each participant in each condition, separately for correct and incorrect trials. Three participants were excluded listwise (afex listwise criterion), leaving n = 47. There were significant main effects of condition, F(1.89, 86.97) = 18.61, p &lt; .001, η 2 G = .032, and outcome, F(1, 46) = 53.96, p &lt; .001, η² G = .072, on response times. However, there was no significant interaction between condition and outcome F(1.97, 90.44) = 1.45, p = .241, η² G = .002.</p><p>We conducted separate repeated measures ANOVAs with a Greenhouse-Geisser correction for correct and incorrect trials, comparing the response times in each condition (n = 47; Fig. <ref type="figure" target="#fig_2">3</ref>). We found significant effects of condition for correct trials F(1.74, 80.01) = 55.21, p &lt; .001, η 2 G = .067, and incorrect trials, F(1.90, 87.17) = 4.93, p = .010, η² G = .020.</p><p>We then compared each condition to the others using paired-samples t-tests for correct and incorrect trials (n = 47; Bonferroni-adjusted α = .017). Outliers were defined as data points exceeding ±3 SD from the mean difference and were removed casewise when detected. For correct trials, two participants were excluded for the baseline-congruent comparison, and one participant was excluded for the incongruent-congruent comparison. In correct trials, participants' response times were significantly faster in the baseline condition (M = 1.55, SD = 0.33) than in the congruent condition (M = 1.76, SD = 0.39), t(44) = 10.74, p &lt; .001, d = 1.60.</p><p>Additionally, participants' response times were significantly faster in the baseline condition (M = 1.57, SD = 0.33) than in the incongruent condition (M = 1.74, SD = 0.38), t(46) = 9.53, p &lt; .001, d = 1.39. There was no significant effect between participants' response times in the incongruent condition (M = 1.74, SD = 0.38) and the congruent condition (M = 1.79, SD = 0.42), t(45) = 2.22, p = 0.032, d = .33. In incorrect trials, participants' response times were significantly faster in the baseline condition (M = 1.87, SD = 0.58) than in the congruent condition (M = 2.02, SD = 0.61), t(46) = 2.54, p = 0.015, d = 0.37. Additionally, participants' response times were significantly faster in the baseline condition (M = 1.87, SD = 0.58) than in the incongruent condition (M = 2.08, SD = 0.66), t(46) = 2.87, p = 0.006, d = 0.42. There was no significant difference between participants' response times in the incongruent condition (M = 2.08, SD = 0.66) and the congruent condition (M = 2.02, SD = 0.61), t(46) = 0.77, p = 0.443, d = .11. Alt text: The figure shows the mean response times by condition for correct and incorrect trials. Across both correct and incorrect trials, response times were longer for the congruent and incongruent conditions than in the baseline condition. Error bars represent standard errors of the mean.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Discussion</head><p>The present study aimed to determine whether the decoy effect, a phenomenon ubiquitously observed in value-based decision-making, would extend to perceptual choice. Our findings show that under conditions mirroring the Parrish et al. (2015) paradigm, we found no reliable evidence of a decoy effect, suggesting that the mechanisms underlying perceptual context effects may differ from those driving value-based context effects. Consistent with this interpretation, our findings reveal minimal influence of the decoy itself. Participants rarely selected the decoy, and accuracy did not differ overall across baseline, congruent, and incongruent conditions. Instead, three main results emerged: (a) accuracy improvement on the most difficult trials when a decoy was present, (b) slower response times in decoy conditions compared to baseline, and (c) a robust orientation effect favoring tall rectangles, consistent with the vertical-horizontal illusion <ref type="bibr" target="#b8">(Künnapas, 1955;</ref><ref type="bibr" target="#b10">Mamassian &amp; de Montalembert, 2010)</ref>. These findings suggest that perceptual asymmetries shaped performance and that adding a third item increased processing demands without reliably biasing choice. Together, the null on choice, the reaction time cost of adding an alternative, and the tall-wide asymmetry point to perceptual constraints and attentional allocation as boundary conditions for attraction effects in perceptual tasks.</p><p>Our findings contribute to a growing body of literature reporting null results for the decoy effect in the perceptual domain. This contrast is striking given that the decoy effect is ubiquitous in the value-based domain. This discrepancy highlights an imperative question: What is the fundamental difference between perceptual and value-based decision processes? <ref type="bibr" target="#b20">Trueblood et al. (2013)</ref> argued that context effects are a fundamental feature of decision-making processes, a position with which we agree. We extend this perspective by proposing that value itself is a context variable, one that is so attentionally salient that it may engage in formal systems and, in doing so, overwhelms or washes away other contextual influences. Consequently, the mechanisms underlying context effects may differ between perceptual and value-based domains. In value-based tasks, affective evaluation, high attention salience, and formal logic reasoning about value calculations all contribute to decision outcomes.</p><p>In contrast, perceptual tasks require attention to stimulus-level and design-related factors.</p><p>In the perceptual domain, the literature includes null findings and even reversals under manipulations such as spacing, attribute distance, grouping, and time pressure <ref type="bibr">(Pettibone, J.C. 2012;</ref><ref type="bibr" target="#b19">Spektor, Kellen, &amp; Hotaling, 2018;</ref><ref type="bibr" target="#b18">Spektor, Bhatia, &amp; Gluth, 2021)</ref>. One possible explanation for the absence of a decoy effect is that the relatively wide spatial separation between stimuli may have reduced opportunities for grouping and attentional clustering.</p><p>However, because spacing was not experimentally manipulated, this interpretation remains speculative and should be tested in future research. This interpretation aligns with models emphasizing the role of grouping, similarity, and attentional allocation in context effects <ref type="bibr" target="#b7">(Izakson, Zeevi, &amp; Levy, 2020;</ref><ref type="bibr" target="#b18">Spektor et al., 2021)</ref>. In particular, Gestalt principles such as proximity may be critical for enabling perceptual decoy-driven biases. When grouping is disrupted, as in our design with wide spacing, the decoy may remain perceptually isolated, leading to slower processing but no systematic bias in choice.</p><p>Our findings provide boundary-condition evidence suggesting that perceptual and value-based decision processes may rely on partly distinct mechanisms. However, stronger claims will require direct cross-domain comparisons and convergent evidence across paradigms.</p><p>Value may act as a dominating contextual variable that minimizes other influences in value-based domains, whereas perceptual context effects may rely on design or display features of the stimuli. Any mechanistic theory of the decoy effect, and of any other related</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Social Impact and Responsibility</head><p>This study investigates perceptual choice behavior and boundary conditions of the decoy effect, contributing to a more robust understanding of context-dependent decision-making. The findings have limited social impact but contribute to scientific integrity by documenting null results.</p></div><figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_0"><head>Figure 1 .</head><label>1</label><figDesc>Figure 1. Testing conditions</figDesc><graphic coords="11,73.50,89.59,277.50,369.75" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_1"><head>Figure 2 .</head><label>2</label><figDesc>Figure 2. Mean percentage of correct trials at each binned stimulus level (1-4), where Level 1 represents the most difficult discrimination and Level 4 the least difficult, shown separately for each condition (baseline, congruent, and incongruent) and orientation (tall and wide). The top panel depicts the tall orientation, and the bottom panel depicts the wide orientation. Error bars represent 95% confidence intervals.</figDesc><graphic coords="13,73.50,372.83,343.50,228.75" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_2"><head>Figure 3 .</head><label>3</label><figDesc>Figure 3. Mean response times by condition for correct and incorrect trials. Error bars represent standard errors of the mean.</figDesc><graphic coords="18,73.50,89.59,347.25,347.25" type="bitmap" /></figure>
+		</body>
+		<back>
+
+			<div type="acknowledgement">
+<div><p>context-dependent bias, must therefore take the saliency of context across both domains into account.</p></div>
+<div><head>Acknowledgements</head><p>The authors would like to thank the research assistants in the Readiness, Activation, and <rs type="institution">Decision-making Laboratory at San Francisco State University</rs> who assisted with data collection.</p></div>
+			</div>
+			
+			<div type="funding">
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Funding Information</head><p>The present research did not receive funds, grants, or other support.</p></div>
+			</div>
+
+
+			<div type="availability">
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Data Accessibility</head><p>The present research was pre-registered on Open Science Framework (OSF): <ref type="url" target="https://osf.io/6spdn/overview">https://osf.io/6spdn/overview</ref> Additionally, the programming, data, and analysis codes used have been made public on OSF: <ref type="url" target="https://osf.io/qwkx6/overview">https://osf.io/qwkx6/overview</ref> The repository includes a file named "Reproducibility Statement" describing the analysis software, necessary packages, and instructions for reproducing the reported analysis.</p></div>
+			</div>
+
+
+			<div type="conflict">
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Competing Interests</head><p>The authors declare no competing interests.</p></div>
+			</div>
+
+
+			<div type="contribution">
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Contributions</head><p>The article has been reviewed and edited by ChatGPT-5, and ChatGPT-5 was also used for coding in RStudio as part of the formal analysis. Conceptualization: GS, DI Data Curation: DI Formal Analysis: DI, AI Funding Acquisition: N/A Investigation: DI, GS Methodology: DI, GS Project Administration: DI, GS Resources: DI Software: DI Supervision: GS, DI Validation: GS, DI Visualization: DI Writing -original draft: DI Writing -review and editing: DI, GS, AI</p></div>
+			</div>
+
+			<div type="annex">
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Ethics Statement</head><p>IRB approval for this study was obtained (2024-582) by San Francisco State University.</p></div>			</div>
+			<div type="references">
+
+				<listBibl>
+
+<biblStruct status="extracted" xml:id="b0">
+	<analytic>
+		<title level="a" type="main">Recommended effect size statistics for repeated measures designs</title>
+		<author>
+			<persName><forename type="first">R</forename><surname>Bakeman</surname></persName>
+		</author>
+		<idno type="DOI">10.3758/BF03192707</idno>
+		<ptr target="https://doi.org/10.3758/BF03192707" />
+	</analytic>
+	<monogr>
+		<title level="j">Behavior Research Methods</title>
+		<imprint>
+			<biblScope unit="volume">37</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="379" to="384" />
+			<date type="published" when="2005">2005</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Bakeman, R. (2005). Recommended effect size statistics for repeated measures designs. Behavior Research Methods, 37(3), 379-384. https://doi.org/10.3758/BF03192707</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b1">
+	<analytic>
+		<title level="a" type="main">Decision Field Theory: A Dynamic-Cognitive Approach to Decision Making in an Uncertain Environment</title>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">R</forename><surname>Busemeyer</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">T</forename><surname>Townsend</surname></persName>
+		</author>
+		<idno type="DOI">10.1037/0033-295X.100.3.432</idno>
+		<ptr target="https://doi.org/10.1037/0033-295X.100.3.432" />
+	</analytic>
+	<monogr>
+		<title level="j">Psychological Review</title>
+		<imprint>
+			<biblScope unit="volume">100</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="432" to="459" />
+			<date type="published" when="1993">1993</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Busemeyer, J. R., &amp; Townsend, J. T. (1993). Decision Field Theory: A Dynamic-Cognitive Approach to Decision Making in an Uncertain Environment. Psychological Review, 100(3), 432-459. https://doi.org/10.1037/0033-295X.1 00.3.432</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b2">
+	<analytic>
+		<title level="a" type="main">Comparison-induced decoy effects</title>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">M</forename><surname>Choplin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">E</forename><surname>Hummel</surname></persName>
+		</author>
+		<idno type="DOI">10.3758/BF03195321</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Memory &amp; Cognition</title>
+		<imprint>
+			<biblScope unit="volume">33</biblScope>
+			<biblScope unit="page" from="332" to="343" />
+			<date type="published" when="2005">2005</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Choplin, J. M., &amp; Hummel, J. E. (2005). Comparison-induced decoy effects. Memory &amp; Cognition, 33, 332-343. doi:10.3758/BF03195321</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b3">
+	<analytic>
+		<title level="a" type="main">The robustness of the asymmetrically dominated effect: Buying frames, phantom alternatives, and in-store purchases</title>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">R</forename><surname>Doyle</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><forename type="middle">J</forename><surname>O'connor</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">G</forename><forename type="middle">M</forename><surname>Reynolds</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">P</forename><forename type="middle">A</forename><surname>Bottomley</surname></persName>
+		</author>
+		<idno type="DOI">10.3758/s13423-015-0941-1</idno>
+		<ptr target="https://doi.org/10.3758/s13423-015-0941-1" />
+	</analytic>
+	<monogr>
+		<title level="j">Psychonomic Bulletin &amp; Review</title>
+		<editor>
+			<persName><forename type="first">G</forename><surname>Rieskamp</surname></persName>
+		</editor>
+		<editor>
+			<persName><forename type="first">J</forename></persName>
+		</editor>
+		<imprint>
+			<biblScope unit="volume">16</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="723" to="737" />
+			<date type="published" when="1999">1999. 199905. 2016</date>
+		</imprint>
+	</monogr>
+	<note>&lt;225::AID-MAR3 &gt;3.0.CO;2-X Dutilh Comparing perceptual and preferential decision making Psychology &amp; Marketing</note>
+	<note type="raw_reference">Doyle, J. R., O&apos;Connor, D. J., Reynolds, G. M., &amp; Bottomley, P. A. (1999). The robustness of the asymmetrically dominated effect: Buying frames, phantom alternatives, and in-store purchases. Psychology &amp; Marketing, 16(3), 225-243. https://doi.org/10.1002/(SICI)1520-6 793(199905)16:3&lt;225::AID-MAR3 &gt;3.0.CO;2-X Dutilh, G., &amp; Rieskamp, J. (2016). Comparing perceptual and preferential decision making. Psychonomic Bulletin &amp; Review, 23(3), 723-737. https://doi.org/10.3758/s13423-015-0 941-1</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b4">
+	<analytic>
+		<title level="a" type="main">G*Power 3: a flexible statistical power analysis program for the social, behavioral, and biomedical sciences</title>
+		<author>
+			<persName><forename type="first">F</forename><surname>Faul</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">E</forename><surname>Erdfelder</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">G</forename><surname>Lang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Buchner</surname></persName>
+		</author>
+		<idno type="DOI">10.3758/bf03193146</idno>
+		<ptr target="https://doi.org/10.3758/bf03193146" />
+	</analytic>
+	<monogr>
+		<title level="j">Behavior research methods</title>
+		<imprint>
+			<biblScope unit="volume">39</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="175" to="191" />
+			<date type="published" when="2007">2007</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Faul, F., Erdfelder, E., Lang, A. G., &amp; Buchner, A. (2007). G*Power 3: a flexible statistical power analysis program for the social, behavioral, and biomedical sciences. Behavior research methods, 39(2), 175-191. https://doi.org/10.3758/bf03193146</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b5">
+	<analytic>
+		<title level="a" type="main">Decoy alternatives in policy choices: Asymmetric domination and compromise effects</title>
+		<author>
+			<persName><forename type="first">K</forename><surname>Herne</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/S0176-2680(97</idno>
+		<ptr target="https://doi.org/10.1016/S0176-2680(97" />
+	</analytic>
+	<monogr>
+		<title level="j">European Journal of Political Economy</title>
+		<imprint>
+			<biblScope unit="volume">13</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="20" to="27" />
+			<date type="published" when="1997">1997</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Herne, K. (1997). Decoy alternatives in policy choices: Asymmetric domination and compromise effects. European Journal of Political Economy, 13(3), 575-589. https://doi.org/10.1016/S0176-2680( 97)00020-7</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b6">
+	<analytic>
+		<title level="a" type="main">Adding Asymmetrically Dominated Alternatives: Violations of Regularity and the Similarity Hypothesis</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Huber</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">W</forename><surname>Payne</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><surname>Puto</surname></persName>
+		</author>
+		<idno type="DOI">10.1086/208899</idno>
+		<ptr target="https://doi.org/10.1086/208899" />
+	</analytic>
+	<monogr>
+		<title level="j">The Journal of Consumer Research</title>
+		<imprint>
+			<biblScope unit="volume">9</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page" from="90" to="98" />
+			<date type="published" when="1982">1982</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Huber, J., Payne, J. W., &amp; Puto, C. (1982). Adding Asymmetrically Dominated Alternatives: Violations of Regularity and the Similarity Hypothesis. The Journal of Consumer Research, 9(1), 90-98. https://doi.org/10.1086/208899</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b7">
+	<analytic>
+		<title level="a" type="main">Attraction to similar options: The Gestalt law of proximity is related to the attraction effect</title>
+		<author>
+			<persName><forename type="first">L</forename><surname>Izakson</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Zeevi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><forename type="middle">J</forename><surname>Levy</surname></persName>
+		</author>
+		<idno type="DOI">10.1371/journal.pone.0240937</idno>
+		<ptr target="https://doi.org/10.1371/journal.pone.0240937" />
+	</analytic>
+	<monogr>
+		<title level="j">PloS One</title>
+		<imprint>
+			<biblScope unit="volume">15</biblScope>
+			<biblScope unit="issue">10</biblScope>
+			<biblScope unit="page">240937</biblScope>
+			<date type="published" when="2020">2020</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Izakson, L., Zeevi, Y., &amp; Levy, D. J. (2020). Attraction to similar options: The Gestalt law of proximity is related to the attraction effect. PloS One, 15(10), e0240937. https://doi.org/10.1371/journal.pone. 0240937</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b8">
+	<analytic>
+		<title level="a" type="main">An Analysis of the &quot;Vertical-Horizontal Illusion</title>
+		<author>
+			<persName><forename type="first">T</forename><forename type="middle">M</forename><surname>Künnapas</surname></persName>
+		</author>
+		<idno type="DOI">10.1037/h0045229</idno>
+		<ptr target="https://doi.org/10.1037/h0045229" />
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Experimental Psychology</title>
+		<imprint>
+			<biblScope unit="volume">49</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="134" to="140" />
+			<date type="published" when="1955">1955</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Künnapas, T. M. (1955). An Analysis of the &quot;Vertical-Horizontal Illusion.&quot; Journal of Experimental Psychology, 49(2), 134-140. https://doi.org/10.1037/h0045229</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b9">
+	<monogr>
+		<title level="m" type="main">The Influence of Decoy Effect on Consumer Purchasing Decisions at Starbucks Jakarta</title>
+		<author>
+			<persName><forename type="first">R</forename><surname>Kurniawati</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">E</forename><forename type="middle">T</forename><surname>Prishilla Febriyani</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">G</forename><forename type="middle">S</forename><surname>Nicko</surname></persName>
+		</author>
+		<idno type="DOI">10.1051/shsconf/202418204004</idno>
+		<ptr target="https://doi.org/10.1051/shsconf/202418204004" />
+		<imprint>
+			<date type="published" when="2024">2024</date>
+			<publisher>EDP Sciences</publisher>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Kurniawati, R., Prishilla Febriyani, E. T., &amp; Nicko, G. S. (2024). The Influence of Decoy Effect on Consumer Purchasing Decisions at Starbucks Jakarta. EDP Sciences. https://doi.org/10.1051/shsconf/2024 18204004</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b10">
+	<analytic>
+		<title level="a" type="main">A simple model of the vertical-horizontal illusion</title>
+		<author>
+			<persName><forename type="first">P</forename><surname>Mamassian</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>De Montalembert</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/j.visres.2010</idno>
+		<idno>03.005</idno>
+		<ptr target="https://doi.org/10.1016/j.visres.2010" />
+	</analytic>
+	<monogr>
+		<title level="j">Vision Research (Oxford)</title>
+		<imprint>
+			<biblScope unit="volume">50</biblScope>
+			<biblScope unit="issue">10</biblScope>
+			<biblScope unit="page" from="956" to="962" />
+			<date type="published" when="2010">2010</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Mamassian, P., &amp; de Montalembert, M. (2010). A simple model of the vertical-horizontal illusion. Vision Research (Oxford), 50(10), 956-962. https://doi.org/10.1016/j.visres.2010. 03.005</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b11">
+	<analytic>
+		<title level="a" type="main">The Attraction Effect and Political Choice in Two Elections</title>
+		<author>
+			<persName><forename type="first">S</forename><surname>O'curry</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Pan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><surname>Pitts</surname></persName>
+		</author>
+		<idno type="DOI">10.1207/s15327663jc</idno>
+		<ptr target="https://doi.org/10.1207/s15327663jc" />
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Consumer Psychology</title>
+		<imprint>
+			<biblScope unit="volume">4</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page" from="85" to="101" />
+			<date type="published" when="1995">1995</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">O&apos;Curry, S., Pan, Y., &amp; Pitts, R. (1995). The Attraction Effect and Political Choice in Two Elections. Journal of Consumer Psychology, 4(1), 85-101. https://doi.org/10.1207/s15327663jc</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b12">
+	<analytic>
+		<title level="a" type="main">Category judgment: A range-frequency model</title>
+		<author>
+			<persName><forename type="first">A</forename><surname>Parducci</surname></persName>
+		</author>
+		<idno type="DOI">10.1037/h0022602</idno>
+		<ptr target="https://doi.org/10.1037/h0022602" />
+	</analytic>
+	<monogr>
+		<title level="j">Psychological Review</title>
+		<imprint>
+			<biblScope unit="volume">72</biblScope>
+			<biblScope unit="issue">6</biblScope>
+			<biblScope unit="page" from="407" to="418" />
+			<date type="published" when="1965">1965</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Parducci, A. (1965). Category judgment: A range-frequency model. Psychological Review, 72(6), 407-418. https://doi.org/10.1037/h0022602</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b13">
+	<analytic>
+		<title level="a" type="main">Exploring the Impact of Decoys on Decision-Making by Young Children</title>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">E</forename><surname>Parrish</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Dawes</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">H</forename><forename type="middle">L</forename><surname>Thompson</surname></persName>
+		</author>
+		<idno type="DOI">10.1002/bdm.2385</idno>
+		<ptr target="https://doi.org/10.1002/bdm.2385" />
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Behavioral Decision Making</title>
+		<imprint>
+			<biblScope unit="volume">37</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Parrish, A. E., Dawes, J., &amp; Thompson, H. L. (2024). Exploring the Impact of Decoys on Decision-Making by Young Children. Journal of Behavioral Decision Making, 37(3). https://doi.org/10.1002/bdm.2385</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b14">
+	<analytic>
+		<title level="a" type="main">Rhesus macaques (Macaca mulatta) exhibit the decoy effect in a perceptual discrimination task. Attention</title>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">E</forename><surname>Parrish</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">T</forename><forename type="middle">A</forename><surname>Evans</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">J</forename><surname>Beran</surname></persName>
+		</author>
+		<idno>13414-015-0 885-6</idno>
+		<ptr target="https://doi.org/10.3758/s" />
+	</analytic>
+	<monogr>
+		<title level="j">Perception &amp; Psychophysics</title>
+		<imprint>
+			<biblScope unit="volume">77</biblScope>
+			<biblScope unit="issue">5</biblScope>
+			<biblScope unit="page" from="1715" to="1725" />
+			<date type="published" when="2015">2015</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Parrish, A. E., Evans, T. A., &amp; Beran, M. J. (2015). Rhesus macaques (Macaca mulatta) exhibit the decoy effect in a perceptual discrimination task. Attention, Perception &amp; Psychophysics, 77(5), 1715-1725. https://doi.org/10.3758/s13414-015-0 885-6</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b15">
+	<analytic>
+		<title level="a" type="main">Testing the Effect of Time Pressure on Asymmetric Dominance and Compromise Decoys in Choice</title>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">C</forename><surname>Pettibone</surname></persName>
+		</author>
+		<ptr target="https://doi.org/10.1017/s" />
+	</analytic>
+	<monogr>
+		<title level="j">Judgment and Decision Making</title>
+		<imprint>
+			<biblScope unit="volume">7</biblScope>
+			<biblScope unit="issue">4</biblScope>
+			<biblScope unit="page" from="513" to="521" />
+			<date type="published" when="2012">2012. 1930297500 002849</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Pettibone, J. C. (2012). Testing the Effect of Time Pressure on Asymmetric Dominance and Compromise Decoys in Choice. Judgment and Decision Making, 7(4), 513-521. https://doi.org/10.1017/s1930297500 002849</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b16">
+	<analytic>
+		<title level="a" type="main">Examining Models of Nondominated Decoy Effects across Judgment and Choice</title>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">C</forename><surname>Pettibone</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><forename type="middle">H</forename><surname>Wedell</surname></persName>
+		</author>
+		<idno type="DOI">10.1006/obhd.1999.28</idno>
+		<ptr target="https://doi.org/10.1006/obhd.1999.28" />
+	</analytic>
+	<monogr>
+		<title level="j">Organizational Behavior and Human Decision Processes</title>
+		<imprint>
+			<biblScope unit="volume">81</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="300" to="328" />
+			<date type="published" when="2000">2000</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Pettibone, J. C., &amp; Wedell, D. H. (2000). Examining Models of Nondominated Decoy Effects across Judgment and Choice. Organizational Behavior and Human Decision Processes, 81(2), 300-328. https://doi.org/10.1006/obhd.1999.28</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b17">
+	<analytic>
+		<title level="a" type="main">Choice Based on Reasons: The Case of Attraction and Compromise Effects</title>
+		<author>
+			<persName><forename type="first">I</forename><surname>Simonson</surname></persName>
+		</author>
+		<idno type="DOI">10.1086/209205</idno>
+		<ptr target="https://doi.org/10.1086/209205" />
+	</analytic>
+	<monogr>
+		<title level="j">The Journal of Consumer Research</title>
+		<imprint>
+			<biblScope unit="volume">16</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="158" to="174" />
+			<date type="published" when="1989">1989</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Simonson, I. (1989). Choice Based on Reasons: The Case of Attraction and Compromise Effects. The Journal of Consumer Research, 16(2), 158-174. https://doi.org/10.1086/209205</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b18">
+	<analytic>
+		<title level="a" type="main">The elusiveness of context effects in decision making</title>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">S</forename><surname>Spektor</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Bhatia</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Gluth</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/j.tics.2021.07.011</idno>
+		<ptr target="https://doi.org/10.1016/j.tics.2021.07.011" />
+	</analytic>
+	<monogr>
+		<title level="j">Trends in Cognitive Sciences</title>
+		<imprint>
+			<biblScope unit="volume">25</biblScope>
+			<biblScope unit="issue">10</biblScope>
+			<biblScope unit="page" from="843" to="854" />
+			<date type="published" when="2021">2021</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Spektor, M. S., Bhatia, S., &amp; Gluth, S. (2021). The elusiveness of context effects in decision making. Trends in Cognitive Sciences, 25(10), 843-854. https://doi.org/10.1016/j.tics.2021.07 .011</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b19">
+	<analytic>
+		<title level="a" type="main">When the Good Looks Bad: An Experimental Exploration of the Repulsion Effect</title>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">S</forename><surname>Spektor</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Kellen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">M</forename><surname>Hotaling</surname></persName>
+		</author>
+		<idno type="DOI">10.1177/09567976187</idno>
+		<ptr target="https://doi.org/10.1177/09567976187" />
+	</analytic>
+	<monogr>
+		<title level="j">Psychological Science</title>
+		<imprint>
+			<biblScope unit="volume">29</biblScope>
+			<biblScope unit="issue">8</biblScope>
+			<biblScope unit="page" from="1309" to="1320" />
+			<date type="published" when="2018">2018</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Spektor, M. S., Kellen, D., &amp; Hotaling, J. M. (2018). When the Good Looks Bad: An Experimental Exploration of the Repulsion Effect. Psychological Science, 29(8), 1309-1320. https://doi.org/10.1177/09567976187</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b20">
+	<analytic>
+		<title level="a" type="main">Not Just for Consumers: Context Effects Are Fundamental to Decision Making</title>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">S</forename><surname>Trueblood</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><forename type="middle">D</forename><surname>Brown</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Heathcote</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">R</forename><surname>Busemeyer</surname></persName>
+		</author>
+		<idno type="DOI">10.1177/09567976124</idno>
+		<ptr target="https://doi.org/10.1177/09567976124" />
+	</analytic>
+	<monogr>
+		<title level="j">Psychological Science</title>
+		<imprint>
+			<biblScope unit="volume">24</biblScope>
+			<biblScope unit="issue">6</biblScope>
+			<biblScope unit="page" from="901" to="908" />
+			<date type="published" when="2013">2013</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Trueblood, J. S., Brown, S. D., Heathcote, A., &amp; Busemeyer, J. R. (2013). Not Just for Consumers: Context Effects Are Fundamental to Decision Making. Psychological Science, 24(6), 901-908. https://doi.org/10.1177/09567976124</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b21">
+	<analytic>
+		<title level="a" type="main">Elimination by aspects: A theory of choice</title>
+		<author>
+			<persName><forename type="first">A</forename><surname>Tversky</surname></persName>
+		</author>
+		<idno type="DOI">10.1037/h0032955</idno>
+		<ptr target="https://doi.org/10.1037/h0032955" />
+	</analytic>
+	<monogr>
+		<title level="j">Psychological Review</title>
+		<imprint>
+			<biblScope unit="volume">79</biblScope>
+			<biblScope unit="issue">4</biblScope>
+			<biblScope unit="page" from="281" to="299" />
+			<date type="published" when="1972">1972</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Tversky, A. (1972). Elimination by aspects: A theory of choice. Psychological Review, 79(4), 281-299. https://doi.org/10.1037/h0032955</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b22">
+	<analytic>
+		<title level="a" type="main">Decoy effect in food appearance, traceability, and price: Case of consumer preference for pork hindquarters</title>
+		<author>
+			<persName><forename type="first">L</forename><surname>Wu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">P</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">X</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">W</forename><surname>Hu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">X</forename><surname>Fan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Chen</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/j.socec.2020.101553</idno>
+		<ptr target="https://doi.org/10.1016/j.socec.2020.101553" />
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Behavioral and Experimental Economics</title>
+		<imprint>
+			<biblScope unit="page" from="87" to="101553" />
+			<date type="published" when="2020">2020</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Wu, L., Liu, P., Chen, X., Hu, W., Fan, X., &amp; Chen, Y. (2020). Decoy effect in food appearance, traceability, and price: Case of consumer preference for pork hindquarters. Journal of Behavioral and Experimental Economics, 87, Article 101553. https://doi.org/10.1016/j.socec.2020. 101553</note>
+</biblStruct>
+
+				</listBibl>
+			</div>
+		</back>
+	</text>
+</TEI>

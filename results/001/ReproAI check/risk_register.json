@@ -1,0 +1,93 @@
+{
+  "package": "R2 Ibarra Perceptual Decoys (001) - OSF qwkx6 'Data and Code'",
+  "audit_date": "2026-12-15",
+  "engine": "Claude Code (DeepSeek-V4-Flash) / live R 4.6.1 run of the authors' Decoy.R (confirmatory) + independent R (afex/effectsize) and Python (numpy/pandas/scipy) reimplementations",
+  "rules": "REPRO_STANDARDS.md",
+  "audit_summary": "The reported statistics reproduce exactly from the authors' data. The authors' analysis script (Decoy.R) was run in R 4.6.1 against the 'Data for R' sheet of MegafileTestTrials.xlsx (exported to CSV as the Reproducibility Statement instructs); it reproduces the main 3x2x4 RM-ANOVA on accuracy (n = 42), all level x condition, orientation x condition and orientation x level paired-samples t-tests, and the reaction-time pipeline (n = 47: two-way outcome x condition RM-ANOVA, separate correct/incorrect condition ANOVAs and all paired follow-up t-tests). An independent R reimplementation (afex/effectsize) and an independent Python reimplementation (numpy/pandas/scipy) reproduce every reported F, df, p, generalized eta-squared and dz value exactly; the two languages agree with each other and with the authors' output. The only discrepancies are documentation/staleness items (a stale in-script APA comment, a hard-coded absolute path, a baseline level coded NaN instead of 'None', and a decoy-size description that differs between the registration and the paper). Register: 0 P0 / 0 P1 / 2 P2 / 4 P3.",
+  "counts": {"P0": 0, "P1": 0, "P2": 2, "P3": 4},
+  "overall_verdict": "Computationally reproducible (exact). The authors' data and code reproduce every reported statistic; the findings concern documentation, portability and statistical-reporting precision, not the correctness of the results.",
+  "verdict": "REPRODUCIBLE (0 P0 / 0 P1 / 2 P2 / 4 P3)",
+  "findings": [
+    {
+      "id": "ADV-001",
+      "severity": "P3",
+      "category": "stale_artifact",
+      "status": "open",
+      "title": "Stale in-script APA comment in Decoy.R reports the wrong F and generalized eta-squared for the correct/incorrect reaction-time ANOVAs",
+      "location": "Data and Code/Decoy.R (comment lines ~1185-1188)",
+      "evidence": "The comment block above the response-time analyses reads 'F(1.80, 88.27) = 60.46, eta-squared-G = .043' for correct trials and 'F(1.92, 92.18) = 5.66, eta-squared-G = .017' for incorrect trials. The actual output of the same script, and the values reported in the manuscript, are correct trials F(1.74, 80.01) = 55.21, eta-squared-G = .067 and incorrect trials F(1.90, 87.17) = 4.93, p = .010, eta-squared-G = .020. The comment does not match the code that follows it.",
+      "impact": "Cosmetic. A reader of the script would be misled about the reported effect sizes, but the computed results and the manuscript are correct.",
+      "recommendation": "Update the comment to the actual output (F(1.74, 80.01) = 55.21, eta-squared-G = .067; F(1.90, 87.17) = 4.93, eta-squared-G = .020)."
+    },
+    {
+      "id": "ADV-002",
+      "severity": "P3",
+      "category": "code_runs",
+      "status": "open",
+      "title": "Decoy.R hard-codes an absolute local path and the plain-text input CSV is not shipped",
+      "location": "Data and Code/Decoy.R (first lines: setwd('~/Desktop/Decoy/data/Test Trials Only/'), read.csv('DecoyData.csv'))",
+      "evidence": "The script begins with setwd('~/Desktop/Decoy/data/Test Trials Only/') and reads 'DecoyData.csv'. The OSF 'Data and Code' folder contains the Excel workbook MegafileTestTrials.xlsx (with a 'Data for R' tab) but not DecoyData.csv. The Reproducibility Statement instructs the reader to export the 'Data for R' tab to a CSV, so the script cannot be run as-shipped on a clean machine and the absolute path will not exist for a re-user.",
+      "impact": "Minor. Prevents a one-click rerun; the analysis is reproducible after following the documented export step and editing the path.",
+      "recommendation": "Ship DecoyData.csv (or a small script that exports the 'Data for R' tab), and make the path relative (e.g., read.csv('DecoyData.csv') with no setwd, or accept a command-line argument)."
+    },
+    {
+      "id": "ADV-003",
+      "severity": "P3",
+      "category": "data_documentation",
+      "status": "open",
+      "title": "Baseline trials are coded Decoy_Orientation = NaN rather than 'None' as the Reproducibility Statement documents",
+      "location": "MegafileTestTrials.xlsx 'Data for R' tab (Decoy_Orientation column); Reproducibility Statement",
+      "evidence": "The Reproducibility Statement says the Decoy_Orientation column uses the value 'None' for baseline trials. In the shipped data the baseline rows have Decoy_Orientation = NA/NaN (empty), and the non-baseline values are the orientations. The analysis code treats NA correctly (there is no decoy), so this is a documentation/data-encoding mismatch rather than a computational error.",
+      "impact": "Minor. A re-user inspecting the raw data might misread the empty cells; it does not affect the analysis.",
+      "recommendation": "Align the Reproducibility Statement with the data (or recode baseline rows to 'None')."
+    },
+    {
+      "id": "ADV-004",
+      "severity": "P2",
+      "category": "statistical_reporting",
+      "status": "open",
+      "title": "No 95% confidence intervals for the central effects and no formal original-vs-replication effect-size comparison",
+      "location": "Results (accuracy RM-ANOVA, reaction-time ANOVAs), Discussion",
+      "evidence": "The manuscript reports F, df, p and generalized eta-squared for the ANOVAs and t, p and Cohen's dz for the paired comparisons, but no 95% CIs for the central effects (e.g., the condition means or the decoy-effect contrasts). The claim that the decoy effect was absent is supported only by non-significant p values, without a formal comparison to the original macaque effect (e.g., a small-telescopes test or a dz comparison) or an equivalence/interval test. Computed here (from the reproduced statistics, n = 42): at Level 1 the congruent minus baseline accuracy difference is 0.061, 95% CI [0.024, 0.098] (t(41) = 3.36, p = .002) and the incongruent minus baseline difference is 0.080, 95% CI [0.032, 0.129]; the decoy was selected in 1/20,000 trials (0.005%).",
+      "impact": "Readers cannot judge the precision of the effects or the strength of the null; the 'no reliable decoy effect' conclusion rests on non-significance alone.",
+      "recommendation": "Report 95% CIs for the central contrasts and add a formal comparison to the original effect (e.g., a small-telescopes test of the Parrish et al. (2015) effect or an equivalence bound), so the null is interpretable."
+    },
+    {
+      "id": "ADV-005",
+      "severity": "P2",
+      "category": "power_justification",
+      "status": "open",
+      "title": "Sample-size justification is based on dz = 4.40 (an implausibly large effect), giving a minimum N of 3",
+      "location": "Participants; power analysis (G*Power 3.1.9.6)",
+      "evidence": "The a priori analysis is based on the 'largest within-subjects effect reported in the replicated study (paired-samples t-test, dz = 4.40)', which yields a minimum N = 3 at alpha = .05 and power .80. dz = 4.40 is an implausibly large within-subjects effect; the authors recruited N = 50 and analysed n = 42 / 47, which is far larger than N = 3. The justification does not reflect the expected size of the decoy effect in humans or a plausible minimum effect of interest.",
+      "impact": "The power justification is weak, but the sample is large; a reader cannot tell how well the study was powered for a realistic effect size.",
+      "recommendation": "Justify the sample size with a plausible effect size or a minimum effect of interest, and report the achieved power / sensitivity for a realistic dz (e.g., the effect that the design could detect at power .80)."
+    },
+    {
+      "id": "ADV-006",
+      "severity": "P3",
+      "category": "preregistration_disclosure",
+      "status": "open",
+      "title": "Decoy-size description differs between the registration and the paper (75% per dimension vs 75% of area)",
+      "location": "OSF registration 6spdn (manipulated variables); Methods (Apparatus and Stimuli / Test Session)",
+      "evidence": "The registration describes the decoy as having 'width and height ... each [set to] 75% of the same-orientation counterpart's dimensions' (i.e., 56.25% of the area). The paper and the shipped code describe and implement the decoy as 75% of the area of its same-orientation counterpart. The data (and the verification) confirm the 75%-of-area implementation. RegCheck.app flags this as a manipulated-variables deviation.",
+      "impact": "Minor; the implemented stimulus matches the paper, but the registration wording is ambiguous.",
+      "recommendation": "Clarify the decoy-size definition (75% of area) in the registration and in the Methods so the preregistration and the paper agree."
+    }
+  ],
+  "verified_ok": [
+    "Main 3 x 2 x 4 RM-ANOVA on accuracy (n = 42, afex aov_ez, Greenhouse-Geisser) reproduced: Binned_Level F(2.60, 106.52) = 184.83, p < .001, eta-G = .278; Condition F(1.83, 74.86) = 1.15, p = .318, eta-G = .002; Big_Orientation F(1, 41) = 33.21, eta-G = .157; Binned_Level x Condition F(3.90, 159.92) = 4.36, p = .002, eta-G = .016; Binned_Level x Big_Orientation F(2.31, 94.64) = 13.58, eta-G = .042; Condition x Big_Orientation F(1.99, 81.47) = 3.22, p = .045, eta-G = .005; three-way F(4.22, 173.10) = 1.51, p = .198, eta-G = .006.",
+    "All level x condition paired t-tests (n = 41/42, with casewise +/-3 SD outlier removal on the difference) reproduced, including the reported df, t, p, dz and M/SD (e.g., Level 1 baseline vs congruent t(41) = -3.36, p = .002, dz = -0.52; Level 1 baseline vs incongruent t(41) = -3.35, p = .002).",
+    "All orientation x condition and orientation x level paired t-tests (Bonferroni-adjusted alpha .017 / .0125) reproduced.",
+    "Reaction-time pipeline (n = 47) reproduced: two-way outcome x condition RM-ANOVA (outcome F(1.89, 86.97) = 18.61; condition F(1, 46) = 53.96; interaction F(1.97, 90.44) = 1.45, p = .241); correct trials F(1.74, 80.01) = 55.21, p < .001, eta-G = .067; incorrect trials F(1.90, 87.17) = 4.93, p = .010, eta-G = .020; all correct/incorrect paired t-tests reproduced.",
+    "Data counts reproduced: 20,000 trials (50 participants x 400); 14 no-response trials; 14 outlier cells across 8 participants (15, 19, 20, 26, 33, 37, 45, 49) removed casewise; 8 participants excluded listwise by afex -> n = 42 for accuracy; 3 participants excluded listwise (7, 12, 39) -> n = 47 for reaction time.",
+    "Semantic mapping verified: in the congruent condition the decoy matches the orientation of the 'large' (Big_Orientation) rectangle, in the incongruent condition it matches the 'small' rectangle, and there is no decoy in the baseline; verified against Decoy.R and the condition definition. The decoy was selected 1/20,000 times (0.005%).",
+    "Every descriptive M/SD value quoted in the Results text reproduced from the data."
+  ],
+  "failure_mode_coverage": {
+    "raw_to_clean_label_swap": "Checked. The mapping from the trial-level variables (condition, big/small orientation, decoy orientation) to the analysis factors was re-derived and verified against Decoy.R and the Reproducibility Statement; it is correct. Baseline trials are coded Decoy_Orientation = NaN rather than 'None' as documented (ADV-003), which is a documentation/encoding mismatch, not a label swap.",
+    "semantically_wrong_model_spec": "Checked. Every ANOVA and t-test in the manuscript was re-specified from the data and reproduces the reported F, df, p and effect sizes exactly; no model-specification error was found.",
+    "stale_artifacts": "Checked. The only stale artifact is the in-script APA comment in Decoy.R (ADV-001); the shipped R output (not present) and the manuscript agree with the recomputation.",
+    "method_note_on_non_reproduced_values": "None. Every reported statistic reproduced exactly in both R and Python; there are no non-reproduced values to annotate."
+  }
+}

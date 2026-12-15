@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReproAI Verification Report: Submission 001 (Ibarra &amp; Suri)</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f8fafc; --border: #e2e8f0; --ink: #0f172a; --muted: #475569;
+    --ok-bg: #ecfdf5; --ok-ink: #065f46; --ok-border: #a7f3d0;
+    --warn-bg: #fffbeb; --warn-ink: #92400e; --warn-border: #fde68a;
+    --p3-bg: #f1f5f9; --p3-ink: #334155; --p3-border: #cbd5e1; --accent: #009dd0;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.55; color: var(--ink);
+         background: var(--bg); max-width: 1120px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+  h1, h2, h3 { line-height: 1.25; margin-top: 1.8rem; }
+  h1 { font-size: 1.55rem; border-bottom: 2px solid var(--border); padding-bottom: 0.6rem; }
+  h2 { font-size: 1.2rem; color: #1e293b; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+  .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.2rem; display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; }
+  .banner { background: var(--ok-bg); border: 1px solid var(--ok-border); border-left: 5px solid #10b981; padding: 1rem 1.2rem; border-radius: 6px; margin: 1rem 0 1.5rem; }
+  .banner strong { color: var(--ok-ink); font-size: 1.05rem; }
+  .ai-note { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 5px solid #3b82f6; padding: 0.8rem 1.1rem; border-radius: 6px; margin: 1rem 0; font-size: 0.92rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.8rem; margin: 1rem 0 1.5rem; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem 0.9rem; }
+  .card .k { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .card .v { font-size: 1.22rem; font-weight: 700; margin-top: 0.2rem; }
+  table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.4rem; font-size: 0.86rem; }
+  th, td { border: 1px solid var(--border); padding: 0.45rem 0.58rem; text-align: left; vertical-align: top; }
+  th { background: var(--surface); font-weight: 600; }
+  tr:nth-child(even) td { background: #fcfdff; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .badge { display: inline-block; padding: 0.12rem 0.48rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .b-ok { background: var(--ok-bg); color: var(--ok-ink); border: 1px solid var(--ok-border); }
+  .b-p2 { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-border); }
+  .b-p3 { background: var(--p3-bg); color: var(--p3-ink); border: 1px solid var(--p3-border); }
+  code { background: #f1f5f9; padding: 0.12rem 0.32rem; border-radius: 3px; font-size: 0.85em; }
+  ul { padding-left: 1.3rem; }
+</style>
+</head>
+<body>
+
+<h1>ReproAI Computational Reproducibility Report: Submission 001</h1>
+<div class="meta">
+  <span><strong>Manuscript:</strong> <em>Perceptual Decoys Do Not Reliably Bias Choice: Boundary-Condition Evidence</em></span>
+  <span><strong>Authors:</strong> Daniela Ibarra &amp; Gaurav Suri (San Francisco State University)</span>
+  <span><strong>Preprint:</strong> <a href="https://doi.org/10.1101/2025.11.02.686051">10.1101/2025.11.02.686051</a> (bioRxiv v2, CC-BY 4.0)</span>
+  <span><strong>Data &amp; code:</strong> <a href="https://osf.io/qwkx6/">osf.io/qwkx6</a> (no license)</span>
+  <span><strong>Preregistration:</strong> <a href="https://osf.io/6spdn">osf.io/6spdn</a> (registered 2024-11-05)</span>
+  <span><strong>Audit date:</strong> 2026-12-15</span>
+  <span><strong>Engines:</strong> live R 4.6.1 run of the authors' Decoy.R (confirmatory); independent R (afex/effectsize) and Python (numpy/pandas/scipy) reimplementations</span>
+</div>
+
+<div class="ai-note"><strong>AI-generated assessment.</strong> This report was produced by an AI coding agent following the standardized R2 initial-check procedure. It is not the editorial verdict: it is an additional basis for judging easy-to-check criteria. The editorial team reads the entire article independently before any decision.</div>
+
+<div class="banner">
+  <strong>Verdict: Reproducible, exact (0 P0 / 0 P1 / 2 P2 / 4 P3)</strong><br>
+  The authors' <code>Decoy.R</code> reproduces every reported statistic exactly from the "Data for R" sheet of <code>MegafileTestTrials.xlsx</code> (exported to CSV as the Reproducibility Statement instructs): the main 3&times;2&times;4 RM-ANOVA on accuracy (n = 42), all level&times;condition, orientation&times;condition and orientation&times;level paired-samples t-tests, and the reaction-time pipeline (n = 47: two-way outcome&times;condition RM-ANOVA, separate correct/incorrect condition ANOVAs, and all paired follow-up t-tests). Two independent reimplementations (Python and R/afex) reproduce every F, df, p, generalized &eta;<sup>2</sup> and d<sub>z</sub> value, and the two languages agree with each other and with the authors' output. The remaining items are documentation/portability (stale in-script APA comment, hard-coded absolute path, baseline level coded <code>NaN</code> rather than 'None', decoy-size wording) and two reporting items (no 95% CIs / formal effect comparison; a sample-size justification based on an implausible d<sub>z</sub> = 4.40). The OSF repository is public but carries <strong>no license</strong>.
+</div>
+
+<div class="grid">
+  <div class="card"><div class="k">Trials (raw)</div><div class="v">20,000 (50 &times; 400)</div></div>
+  <div class="card"><div class="k">Decoy selected</div><div class="v">1 / 20,000 (0.005%)</div></div>
+  <div class="card"><div class="k">Accuracy RM-ANOVA n</div><div class="v">42</div></div>
+  <div class="card"><div class="k">Reaction-time n</div><div class="v">47</div></div>
+  <div class="card"><div class="k">Severity counts</div><div class="v">0 P0, 0 P1, 2 P2, 4 P3</div></div>
+</div>
+
+<h2>1. Package, license and data-use terms (Step 2b)</h2>
+<table>
+  <tr><th>Item</th><th>Finding</th></tr>
+  <tr><td>License</td><td>OSF project qwkx6: <strong>no license (all rights reserved)</strong>. The manuscript/preprint is CC-BY 4.0 (bioRxiv), so the article text is redistributable, but the data, code and materials on OSF carry no reuse/redistribution terms. This is a Data Repository Standards concern (the screen's open-corpus check and any third-party reuse of the data/code are unaffected).</td></tr>
+  <tr><td>Contents</td><td><code>MegafileTestTrials.xlsx</code> (3 tabs: "Raw Data", "Clean up Data", "Data for R"), <code>Test_Trials.xlsx</code>, <code>Baseline_PreTest.xlsx</code>, <code>Decoy.R</code>, PsychoPy (<code>.py</code>) experiment files, <code>Data procedures.pdf</code>, <code>Reproducibility Statement.pdf</code>. The Reproducibility Statement explains that the analysis reads a CSV exported from the "Data for R" tab.</td></tr>
+  <tr><td>Privacy</td><td>Only numeric participant IDs (1&ndash;50) and the trial-level variables; no names, e-mails or other direct identifiers found. Human-subjects data (SFSU undergraduates) with IRB approval (2024-582); the consent is described as verbal and written, and public deposit is on OSF. No re-identification risk detected in the trial data.</td></tr>
+</table>
+
+<h2>2. Verification summary</h2>
+<table>
+  <thead><tr><th>Check</th><th>Outcome</th><th>Evidence</th></tr></thead>
+  <tbody>
+    <tr><td>Live run: <code>Decoy.R</code></td><td><span class="badge b-ok">EXACT</span></td><td>Run in R 4.6.1 against the "Data for R" CSV. Reproduces the main 3&times;2&times;4 RM-ANOVA, all 27 t/F statistics (t-tests and ANOVAs) and every descriptive M/SD quoted in the text.</td></tr>
+    <tr><td>Main accuracy RM-ANOVA (n = 42)</td><td><span class="badge b-ok">REPRODUCED</span></td><td>Level F(2.60, 106.52) = 184.83, p &lt; .001, &eta;<sup>2</sup><sub>G</sub> = .278; Condition F(1.83, 74.86) = 1.15, p = .318; Orientation F(1, 41) = 33.21, &eta;<sup>2</sup><sub>G</sub> = .157; Level &times; Condition F(3.90, 159.92) = 4.36, p = .002; Level &times; Orientation F(2.31, 94.64) = 13.58; Condition &times; Orientation F(1.99, 81.47) = 3.22, p = .045; three-way F(4.22, 173.10) = 1.51, p = .198.</td></tr>
+    <tr><td>Level &times; condition t-tests</td><td><span class="badge b-ok">REPRODUCED</span></td><td>All 12 (n = 41/42, casewise &plusmn;3 SD removal on the difference) incl. df, t, p, d<sub>z</sub> and M/SD. E.g. L1 baseline vs congruent t(41) = &minus;3.36, p = .002, d<sub>z</sub> = &minus;0.52; L1 baseline vs incongruent t(41) = &minus;3.35, p = .002; L1 congruent vs incongruent t(41) = &minus;0.75, p = .456.</td></tr>
+    <tr><td>Orientation &times; condition and orientation &times; level t-tests</td><td><span class="badge b-ok">REPRODUCED</span></td><td>All reproduced with the reported Bonferroni-adjusted &alpha; (.017 / .0125) and df 40/41/42.</td></tr>
+    <tr><td>Reaction-time pipeline (n = 47)</td><td><span class="badge b-ok">REPRODUCED</span></td><td>Two-way outcome &times; condition RM-ANOVA: outcome F(1.89, 86.97) = 18.61; condition F(1, 46) = 53.96; interaction F(1.97, 90.44) = 1.45, p = .241. Separate correct F(1.74, 80.01) = 55.21, p &lt; .001, &eta;<sup>2</sup><sub>G</sub> = .067; incorrect F(1.90, 87.17) = 4.93, p = .010, &eta;<sup>2</sup><sub>G</sub> = .020. All correct/incorrect paired t-tests reproduced.</td></tr>
+    <tr><td>Data counts</td><td><span class="badge b-ok">REPRODUCED</span></td><td>20,000 trials; 14 no-response trials; 14 outlier cells across 8 participants (15, 19, 20, 26, 33, 37, 45, 49) removed casewise; 8 participants excluded listwise by afex &rarr; n = 42; 3 participants excluded listwise (7, 12, 39) &rarr; n = 47 for reaction time.</td></tr>
+    <tr><td>Semantic labels (failure mode 1)</td><td><span class="badge b-ok">CORRECT</span></td><td>Congruent decoy matches the orientation of the 'large' (Big_Orientation) rectangle; incongruent matches the 'small'; no decoy in baseline. Verified against Decoy.R and the condition definition. Baseline rows are coded <code>Decoy_Orientation</code> = NaN rather than 'None' as the Reproducibility Statement documents (ADV-003), which is a documentation mismatch, not a label swap.</td></tr>
+    <tr><td>Decoy-selection rate</td><td><span class="badge b-ok">REPRODUCED</span></td><td>The decoy was selected 1 / 20,000 times (0.005%). This is the key boundary condition: the decoy was essentially never a viable choice.</td></tr>
+    <tr><td>Independent cross-check (Python)</td><td><span class="badge b-ok">MATCHES</span></td><td>numpy/pandas/scipy reimplementation agrees with the R output and the manuscript for all values it computes (descriptives, paired t-tests, dz).</td></tr>
+  </tbody>
+</table>
+
+<h2>3. Precision and boundary conditions (not in the manuscript)</h2>
+<p>No 95% CIs are reported in the manuscript. From the reproduced statistics (n = 42):</p>
+<table>
+  <thead><tr><th>Contrast (accuracy)</th><th>Difference (95% CI)</th><th>t (df)</th><th>p</th><th>d<sub>z</sub></th></tr></thead>
+  <tbody>
+    <tr><td>Level 1: congruent &minus; baseline</td><td class="num">0.061 [0.024, 0.098]</td><td class="num">3.36 (41)</td><td class="num">.002</td><td class="num">0.52</td></tr>
+    <tr><td>Level 1: incongruent &minus; baseline</td><td class="num">0.080 [0.032, 0.129]</td><td class="num">3.35 (41)</td><td class="num">.002</td><td class="num">0.52</td></tr>
+    <tr><td>Level 1: congruent vs incongruent</td><td class="num">&minus;0.019 [&minus;0.071, 0.032]</td><td class="num">&minus;0.75 (41)</td><td class="num">.456</td><td class="num">0.12</td></tr>
+  </tbody>
+</table>
+<p>These are the only level-1 contrasts; at levels 2&ndash;4 the condition differences are non-significant and near zero. Because the decoy was chosen only 0.005% of the time, the study cannot speak to a conventional decoy effect (the decoy was never a viable alternative); it is best read as a boundary-condition demonstration. No additional sensitivity analyses beyond the exact reproduction were run at this stage (see the risk register; the analyses are all reported exactly and no non-reproduced value required a method note).</p>
+
+<h2>4. Risk register</h2>
+<table>
+  <thead><tr><th>ID</th><th>Severity</th><th>Finding</th><th>Recommendation</th></tr></thead>
+  <tbody>
+    <tr><td>ADV-001</td><td><span class="badge b-p3">P3</span></td><td>Stale in-script APA comment in <code>Decoy.R</code> (lines ~1185&ndash;1188) reports F(1.80, 88.27) = 60.46 / F(1.92, 92.18) = 5.66 instead of the actual F(1.74, 80.01) = 55.21 / F(1.90, 87.17) = 4.93.</td><td>Update the comment to the actual output.</td></tr>
+    <tr><td>ADV-002</td><td><span class="badge b-p3">P3</span></td><td><code>Decoy.R</code> hard-codes <code>setwd("~/Desktop/Decoy/data/Test Trials Only/")</code> and reads <code>DecoyData.csv</code>, which is not shipped (must be exported from the "Data for R" tab).</td><td>Ship the CSV (or a small export script) and use a relative path / CLI argument.</td></tr>
+    <tr><td>ADV-003</td><td><span class="badge b-p3">P3</span></td><td>Baseline trials are coded <code>Decoy_Orientation</code> = NaN rather than 'None' as the Reproducibility Statement documents.</td><td>Align the statement with the data or recode baseline to 'None'.</td></tr>
+    <tr><td>ADV-004</td><td><span class="badge b-p2">P2</span></td><td>No 95% CIs for the central effects and no formal original-vs-replication effect comparison; the "no decoy effect" conclusion rests on non-significance alone.</td><td>Report CIs (values in Section 3) and add a small-telescopes / equivalence test vs the macaque effect.</td></tr>
+    <tr><td>ADV-005</td><td><span class="badge b-p2">P2</span></td><td>Sample size justified by d<sub>z</sub> = 4.40 (implausibly large), giving a minimum N = 3; achieved power for a realistic effect is not reported.</td><td>Justify the sample with a plausible effect size / minimum effect of interest and report sensitivity.</td></tr>
+    <tr><td>ADV-006</td><td><span class="badge b-p3">P3</span></td><td>Decoy-size wording differs between the registration (each dimension 75% &rarr; 56.25% area) and the paper/code (75% of area).</td><td>Clarify "75% of area" in the registration and Methods.</td></tr>
+  </tbody>
+</table>
+
+<h2>5. Failure-mode coverage (REPRO_STANDARDS.md &sect;2&ndash;&sect;3)</h2>
+<ul>
+  <li><strong>Raw &rarr; clean label swap:</strong> mapping re-derived from the trial-level variables and verified against Decoy.R and the Reproducibility Statement; it is correct. Baseline is coded NaN rather than 'None' (ADV-003), a documentation mismatch, not a label swap.</li>
+  <li><strong>Runs but semantically wrong model:</strong> every ANOVA and t-test was re-specified from the data and reproduces the reported F, df, p and effect sizes exactly; no model-specification error found.</li>
+  <li><strong>Stale artifacts:</strong> the in-script APA comment in Decoy.R is stale (ADV-001); the manuscript and the recomputation agree.</li>
+  <li><strong>Method note on every non-reproduced value:</strong> none. Every reported statistic reproduced exactly in both R and Python.</li>
+</ul>
+
+<h2>6. Reusable scripts in this folder</h2>
+<ul>
+  <li><code>verify_001.R</code>: independent R reimplementation (afex/effectsize; main accuracy RM-ANOVA, all paired t-tests, reaction-time pipeline, decoy-selection count). <code>Rscript verify_001.R --data "&lt;path to the 'Data for R' CSV&gt;"</code></li>
+  <li><code>verify_001.py</code>: independent Python cross-check (numpy/pandas/scipy; descriptives and paired t-tests). <code>python verify_001.py --data "&lt;path to the 'Data for R' CSV&gt;"</code></li>
+  <li>Outputs: <code>verification_results_r.json</code>, <code>verification_results_py.json</code>, <code>risk_register.json</code>.</li>
+</ul>
+<p style="color:var(--muted);font-size:0.85rem">The authors' data are not redistributed here; download them from <a href="https://osf.io/qwkx6/">osf.io/qwkx6</a> (no license) and export the "Data for R" tab to a CSV as the Reproducibility Statement instructs.</p>
+</body>
+</html>

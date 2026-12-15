@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annotated manuscript - Perceptual Decoys Do Not Reliably Bias Choice: Boundary-Condition Evidence</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<style>
+:root {
+  --bg:#ffffff; --panel:#f6f6f8; --panel2:#eaeaf0; --line:#dcdce4;
+  --text:#1a1a22; --muted:#6b6b7b; --accent:#009dd0; --link:#1a56db;
+  --green:#2e7d32; --yellow:#c9a227; --red:#c0392b; --orange:#e67e22;
+  --blue:#2980b9; --grey:#7f8c8d;
+}
+[data-theme="dark"] {
+  --bg:#1e1e2e; --panel:#27273a; --panel2:#31314a; --line:#3b3b58;
+  --text:#e6e6ee; --muted:#9a9ab5; --accent:#009dd0; --link:#7aa2f7;
+  --green:#2e7d32; --yellow:#c9a227; --red:#c0392b; --orange:#e67e22;
+  --blue:#2980b9; --grey:#7f8c8d;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Segoe UI',system-ui,sans-serif; margin:0; padding:0;
+       background:var(--bg); color:var(--text); line-height:1.5; }
+header { background:var(--panel); padding:18px 32px; border-bottom:1px solid var(--line);
+         display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.header-left { display:flex; align-items:center; gap:16px; }
+.header-left .logo { height:48px; width:auto; }
+header h1 { margin:0 0 4px; font-size:1.2rem; }
+header .sub { color:var(--muted); margin:0; font-size:.85rem; }
+.theme-toggle { background:var(--panel2); color:var(--text); border:1px solid var(--line);
+                width:38px; height:38px; padding:0; border-radius:8px; cursor:pointer; }
+.banner { background:var(--panel); border-left:4px solid var(--accent); margin:16px 32px;
+          padding:12px 16px; border-radius:6px; font-size:.9rem; }
+.layout { display:flex; gap:24px; align-items:flex-start; max-width:1500px;
+          margin:0 auto; padding:0 32px; }
+.content { flex:1 1 auto; min-width:0; max-width:820px; }
+.sidebar { flex:0 0 360px; position:sticky; top:16px; max-height:calc(100vh - 32px);
+           overflow-y:auto; padding-right:4px; }
+@media (max-width: 1100px) {
+  .layout { flex-direction:column; }
+  .sidebar { position:static; max-height:none; width:100%; overflow:visible; }
+}
+
+/* --- manuscript --- */
+.manuscript { font-family:Georgia,'Times New Roman',serif; font-size:1.05rem; }
+.manuscript p { margin:.85rem 0; text-align:justify; }
+.manuscript h3.sec { font-family:'Segoe UI',system-ui,sans-serif; font-size:1.05rem;
+       margin:1.6rem 0 .6rem; padding:.4rem .6rem; background:var(--panel);
+       border-left:4px solid var(--accent); border-radius:4px; }
+.manuscript .cite { color:var(--muted); font-size:.9em; }
+.manuscript .figure { margin:1.2rem 0; padding:.8rem; background:var(--panel);
+       border:1px solid var(--line); border-radius:6px; }
+.manuscript .figure .cap { font-family:'Segoe UI',system-ui,sans-serif;
+       font-size:.8rem; color:var(--muted); margin-bottom:.5rem; }
+.manuscript .figure table { width:100%; border-collapse:collapse; font-size:.85rem;
+       font-family:'Segoe UI',system-ui,sans-serif; }
+.manuscript .figure table td, .manuscript .figure table th { border:1px solid var(--line);
+       padding:3px 6px; vertical-align:top; }
+.manuscript .figdesc { font-size:.85rem; color:var(--muted); font-family:'Segoe UI',system-ui,sans-serif; }
+.manuscript .figimg { color:var(--muted); font-style:italic; padding:1rem 0; }
+.manuscript .note { font-size:.85rem; color:var(--muted); border-top:1px solid var(--line);
+       padding:.5rem 0; font-family:'Segoe UI',system-ui,sans-serif; }
+details.refs { margin-top:2rem; }
+details.refs summary { cursor:pointer; font-weight:600; color:var(--accent); }
+details.refs p { font-size:.9rem; }
+
+/* --- highlights --- */
+mark { padding:0 .1em; border-radius:2px; }
+mark.h-red { background:#ffcdd2; }
+mark.h-orange { background:#ffe0b2; }
+mark.h-yellow { background:#fff3cd; }
+mark.h-green { background:#c8e6c9; }
+mark.h-blue { background:#bbdefb; }
+mark.h-grey { background:#e0e0e0; }
+
+/* --- sidebar cards --- */
+.panel-src { font-size:.85rem; text-transform:uppercase; letter-spacing:.5px;
+       color:var(--muted); border-bottom:1px solid var(--line); padding-bottom:.3rem;
+       margin:1.2rem 0 .5rem; }
+.panel-src .cnt { background:var(--panel2); color:var(--muted); border-radius:10px;
+       padding:1px 8px; font-size:.75em; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:8px;
+       padding:10px 12px; margin:.6rem 0; border-left:4px solid var(--grey); }
+.card.red { border-left-color:var(--red); }
+.card.orange { border-left-color:var(--orange); }
+.card.yellow { border-left-color:var(--yellow); }
+.card.green { border-left-color:var(--green); }
+.card.blue { border-left-color:var(--blue); }
+.card.grey { border-left-color:var(--grey); }
+.card-head { display:flex; align-items:center; gap:8px; margin-bottom:4px; }
+.badge { font-size:.72rem; padding:2px 8px; border-radius:10px; color:#fff; font-weight:700; }
+.badge.red { background:var(--red); } .badge.orange { background:var(--orange); }
+.badge.yellow { background:var(--yellow); } .badge.green { background:var(--green); }
+.badge.blue { background:var(--blue); } .badge.grey { background:var(--grey); }
+.card-id { font-size:.75rem; color:var(--muted); }
+.card .jump { margin-left:auto; font-size:.8rem; color:var(--link); text-decoration:none; }
+.card .jump:hover { text-decoration:underline; }
+.card .jump.off { color:var(--muted); font-size:.72rem; font-style:italic; }
+.card h4 { margin:.1rem 0 .3rem; font-size:.95rem; }
+.card-body { font-size:.85rem; color:var(--text); }
+.card-body strong { color:var(--text); }
+.summary-bar { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:1rem; }
+.summary-bar .s { background:var(--panel); border:1px solid var(--line); border-radius:8px;
+       padding:6px 12px; font-size:.8rem; }
+.summary-bar .s b { display:block; font-size:1.1rem; color:var(--accent); }
+</style></head><body>
+<header>
+  <div class="header-left">
+    <img src="logo.png" alt="R2" class="logo" onerror="this.style.display='none'">
+    <div>
+      <h1>Annotated manuscript</h1>
+      <p class="sub">Perceptual Decoys Do Not Reliably Bias Choice: Boundary-Condition Evidence (Submission 001, 2026-12-15)</p>
+    </div>
+  </div>
+  <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode">◐</button>
+</header>
+<div class="r2-ai-disclaimer" role="note" data-r2-ai-disclaimer="1" style="box-sizing:border-box;margin:12px auto;max-width:1100px;padding:10px 16px;background:#fff7e6;border:1px solid #f0c36d;border-left:6px solid #d98e04;border-radius:4px;color:#3d2c00;font:14px/1.45 -apple-system,Segoe UI,Calibri,Carlito,Arial,sans-serif;"><strong style="display:block;margin-bottom:2px;">&#9888; AI-generated assessment: not a final verdict</strong>This is AI-generated output based on R2's standardized initial-check procedure. It is not the final verdict on a submission; it provides an additional basis for judgments on easy-to-check criteria (e.g., whether an ethics statement exists). The editorial team does not adopt any of it without having read the entire article independently of this assessment.</div>
+<div class="r2-retrospective" role="note" data-r2-retrospective="1" style="box-sizing:border-box;margin:12px auto;max-width:1100px;padding:10px 16px;background:#eef4fb;border:1px solid #9cc0e6;border-left:6px solid #2f6fb3;border-radius:4px;color:#102a43;font:14px/1.45 -apple-system,Segoe UI,Calibri,Carlito,Arial,sans-serif;"><strong style="display:block;margin-bottom:2px;">&#8634; Retrospective check: not part of the desk assessment</strong>This check was run retrospectively on 2026-12-15 with the current pipeline and model setup (DeepSeek V4 Flash, reviewed by Claude Opus 5.5), following the current standardized procedure, after the submission had already passed the desk stage (submitted 2025-11-15; stage when checked: With author (1st revision)). It was not carried out at the desk assessment, was not sent to the authors at that stage, and did not inform the editorial decisions taken so far. Version checked: bioRxiv v2, 2026-01-26 (https://doi.org/10.1101/2025.11.02.686051), CC BY 4.0.</div>
+<div class="banner">Everything is read-only. Highlights are placed automatically
+from the findings; click a highlight or a card to jump between them.
+<b>6/34</b> findings have at least one highlight in the text.</div>
+<div class="layout">
+  <div class="content manuscript" id="manuscript">
+<h3 class="sec" id="sec-introduction">Introduction</h3><p>The decoy effect, used interchangeably with the asymmetric dominance effect, is a form of context-dependent bias in which the probability of selecting one of two options is impacted by the addition of a third, inferior alternative <span class="cite">(Huber, Payne, &amp; Puto, 1982)</span>. The decoy effect occurs when the original two options dominate each other on opposing dimensions. The first option dominates the second on one dimension, while the second option dominates the first on a different dimension. The decoy stimulus is the inferior and irrelevant option in the choice set, yet it serves to &quot;help&quot; the option it most closely resembles by increasing that option&#x27;s likelihood of being chosen <span class="cite">(Huber et al., 1982)</span>.</p><p>If a customer walks into an electronics store with hopes to buy a camera that is both economic in price and sufficient in storage, then the dimensions in this scenario are price and storage. If the first camera the customer considers is a $200 camera with 50 GB of storage and the second camera is a $350 camera with 90GB of storage, these two cameras dominate each other on opposing dimensions. The first camera dominates in the dimension of economic price, while the second camera dominates in the dimension of sufficient storage. As the customer walks around the store, another camera catches their attention. This third (decoy) camera is $400 and has 80GB of storage. The introduction of this third camera influences the customer to purchase the second camera. While the third camera was inferior to both the original cameras on at least one dimension, it served to increase the probability of selecting the second camera because the decoy was dominated by the second camera on both dimensions. This phenomenon contradicts the rational choice theory <span class="cite">(Tversky, 1972)</span>, demonstrating how irrelevant alternatives can sway decision-making.</p><p>The decoy effect belongs to a family of conceptually related, context-driven phenomena that depend on the availability of other options. These context effects include the attraction or decoy effect <span class="cite">(Huber et al., 1982)</span>, similarity <span class="cite">(Tversky, 1972)</span>, and compromise <span class="cite">(Simonson, 1989)</span> effects. The extensive research on context effects in value-based tasks finds that decision-making between two options is influenced by the addition of a third alternative, demonstrating how choice behavior is sensitive to contextual factors. Many theoretical models of decision-making that account for these effects, such as the Decision Field Theory <span class="cite">(Busemeyer &amp; Townsend, 1993)</span>, often highlight attention as a key mechanism driving choice behavior. According to this framework, the decoy effect arises from an attentional bias, where individuals pay more attention to the cluster formed by the decoy and its dominant option than to the standalone alternative.</p><p>Research on the decoy effect has been concentrated primarily in the value-based domain, where it has been ubiquitously observed <span class="cite">(Doyle, O&#x27;Connor, Reynolds, &amp; Bottomley, 1999;</span><span class="cite">Herne, K. 1997;</span><span class="cite">Huber et al., 1982;</span><span class="cite">Kurniawati, Febriyani, &amp; Nicko, 2024;</span><span class="cite">Pan, O&#x27;Curry, &amp; Pitts, 1995;</span><span class="cite">Parducci, 1965;</span><span class="cite">Pettibone &amp; Wedell, 2000;</span><span class="cite">Wu, Liu, Chen, Hu, Fan, &amp; Chen, 2020)</span>.</p><p>To investigate the underlying mechanisms of this phenomenon, researchers have sought to replicate the decoy effect in the perceptual domain. Conducting research through perceptual tasks rather than value-based tasks allows for the exploration of context effects at their most basic.</p><p>There are various advantages to exploring the decoy effect in a perceptual domain. Perceptual tasks elicit quick, low deliberation decisions <span class="cite">(Dutilh &amp; Rieskamp, 2016)</span> and minimize the influence of extraneous variables, which are prevalent in value-based decision-making, such as affect and formal calculations of value (e.g., comparing a $200 camera with 50 GB of storage to a $350 camera with 90GB of storage). Perceptual tasks strip away these extraneous influences, making them well-suited for isolating the cognitive mechanisms that drive the decoy effect.</p><p>Findings from perceptual studies, however, have been mixed. Some have reported evidence for the decoy effect in perceptual tasks <span class="cite">(Choplin &amp; Hummel, 2005;</span><span class="cite">Parrish, Evans, &amp; Beran, 2015;</span><span class="cite">Trueblood, Brown, Heathcote, &amp; Busemeyer, 2013)</span>, whereas others have not <span class="cite">(Parrish, Dawes, &amp; Thompson, 2024;</span><span class="cite">Spektor, Kellen, &amp; Hotaling, 2018;</span><span class="cite">Spektor, Bhatia, &amp; Gluth, 2021)</span>. A strikingly clean design was offered by <span class="cite">Parrish et al. (2015)</span>, who demonstrated the decoy effect in a perceptual discrimination task with rhesus macaques. In the present study, we sought to extend their paradigm to human participants to determine whether the same effect would emerge. Successful replication of this phenomenon in humans would provide a strong foundation for future investigations into the mechanisms underlying the decoy effect and related context-dependent biases.</p><p>It is unknown whether the findings observed in rhesus macaques will replicate in humans.</p><p>We hypothesize that the decoy effect will emerge. If our hypothesis is on the right track, we anticipate increased accuracy (selection of the largest rectangle) in the congruent condition, relative to the baseline condition. Conversely, we anticipate decreased accuracy in the incongruent condition, relative to the baseline condition. Additionally, we anticipate faster response time in the congruent condition and slower response time in the incongruent condition, relative to the baseline condition.</p><h3 class="sec" id="sec-methods">Methods</h3><p>The study pre-registration, programming, data, and code are available on Open Science Framework (OSF): (<span class="cite">https://osf.io/6spdn</span>).</p><h3 class="sec" id="sec-participants">Participants</h3><p>Fifty undergraduate students from San Francisco State University, all aged 18 or older, participated in the present experiment. Each participant provided verbal and written consent. A priori analysis using G*Power <span class="cite">(Faul, F., Erdfelder, E., Lang, A. G., &amp; Buchner, A., 2007)</span> Version 3.1.9.6 was used to determine sample size. We based the expected effect size on the <mark class="h-ADV-005" data-find="ADV-005">largest within-subjects effect reported in the replicated study (paired-samples t-test, dz = 4.40)</mark>.</p><p>Using this effect size, α = .05, and .80 power, the analysis indicated that a minimum of N = 3 was a sufficient number of participants to observe an effect. To ensure stability and generalizability in humans, we recruited a substantially larger sample, far exceeding the minimum requirement. The Institutional Review Board at San Francisco State University approved human participant involvement. Each participant registered through SONA, the university&#x27;s psychology research participation system, and received course credit. To incentivize accuracy, the participant with the highest overall accuracy score across all sessions was awarded a $100 Amazon certificate via email after the experiment concluded.</p><h3 class="sec" id="sec-apparatus-and-stimuli">Apparatus and Stimuli</h3><p>The task was programmed using PsychoPy Builder (v2024.2.3), which controlled stimulus presentation and data recording. Stimuli were presented on a 24-inch Dell monitor (2408WFPb, Dell Inc., One Dell Way, Round Rock, Texas 78682) at an approximate viewing distance of 120 cm. Participants used a Dell keyboard (Dell L30U Ext. No. D11) and Dell USB laser mouse (MOCZUL DP/N: 0Y357C) on a mousepad to respond during the task.</p><p>The stimulus set was modeled after the study by <span class="cite">Parrish et al. (2015,</span> Experiment 2), which demonstrated the decoy effect in rhesus macaques (Macaca mulatta). All on-screen instructions were presented in black sentence-case font (Open Sans, 0.05 height units).</p><p>Rectangles appeared in gray on a white background. One rectangle was designated as &#x27;tall&#x27; (height greater than its width) and the other as &#x27;wide&#x27; (width greater than its height). In the baseline condition, two rectangles were shown, the largest and the smaller rectangles, randomly positioned on the left or right positions of the screen, with 400 pixels of separation. For half of the trials, the &#x27;small&#x27; rectangle in the choice set was generated by the program with a width randomly selected between 120 to 169 pixels and a height randomly selected between 60 to 109 pixels. The other half of the trials used a &#x27;small&#x27; rectangle with a height randomly selected between 120 to 169 pixels and a width randomly selected between 60 to 109 pixels. The &#x27;large&#x27; rectangle&#x27;s height was computed by applying the formula [1 + (Level * 0.015)] to the width of the &#x27;small&#x27; rectangle. The &#x27;large&#x27; rectangle&#x27;s width was computed by the same formula being applied to the height of the &#x27;small&#x27; rectangle. This formula, derived from <span class="cite">Parrish et al. (2015,</span> Experiment 2), ensures each rectangle appears in both orientations. Level values was randomly generated between 1 to 8 for each trial, with Level 1 being the most difficult (smallest area difference) and Level 8 being the least difficult. The &#x27;large&#x27; rectangle was equally likely to appear in either orientation. In trials with a &#x27;decoy&#x27; rectangle (i.e. congruent and incongruent conditions), the &#x27;decoy&#x27; rectangle had 75% of the area of its same-orientation counterpart. When three rectangles appeared, they were positioned on the left, center, and right of the screen, spaced 400 pixels apart. Rectangle positions and condition types were randomized for each trial.</p><h3 class="sec" id="sec-procedure">Procedure</h3><h3 class="sec" id="sec-practice-session">Practice Session</h3><p>Consistent with the replicated study, <span class="cite">Parrish et al. (2015, Experiment 2)</span>, each participant began with a practice session to become familiar with selecting the largest rectangle in a choice set. This session included only the baseline condition, where two rectangles, the &#x27;large&#x27; and &#x27;small&#x27;, were presented in opposing orientations. Participants completed the same 20 baseline trials, with randomized trial order and on-screen positions.</p><p>To advance to the test session, participants needed to achieve at least 70% accuracy in the practice session. If this threshold was not met, the session was repeated until the criterion was met. 90% of participants passed the practice session on the first attempt; the remaining 10% succeeded after a second round.</p><p>Prior to the practice trials, the participant read a text screen instructing them to select the largest of two rectangles. After clicking a gray rectangle centered on the screen, a 1s blank screen appeared, followed by the presentation of the baseline stimuli. A 1-second blank screen followed between trials. The participant did not receive a visual accuracy score but instead heard a melodic tone for correct responses and a buzz tone for incorrect ones. Participants had up to 10 seconds per trial; failing to respond in time triggered a buzz tone and marked the trial as incomplete. The practice session concluded when the participant pressed the spacebar after completing all 20 trials.</p><h3 class="sec" id="sec-test-session">Test Session</h3><p>The test session consisted of 400 trials, divided into three conditions: baseline (70%), congruent (15%), and incongruent (15%). Baseline trials were identical to those completed in the practice session. In the congruent and incongruent conditions, a third, even smaller &#x27;decoy&#x27; rectangle was introduced to the choice set. In the congruent condition, the decoy matched the orientation of the &#x27;large&#x27; rectangle; in the incongruent condition, it matched the orientation of the &#x27;small&#x27; rectangle.</p><p>When three rectangles were shown, they were displayed in the left, center, and right positions of the screen, spaced 400 pixels apart. Trial condition and rectangle positioning were randomized. The same formula used during the practice session was applied to compute the rectangle dimensions, with the decoy set to 75% of the area of its same-orientation counterpart.</p><p>Trial difficulty continued to be randomly selected from Level 1 to 8 across all conditions.</p><p>Before the test session began, a text screen instructed the participant to select the largest rectangle from either a two-or three-rectangle set. As in the practice session, after clicking a gray rectangle centered on the screen, a 1s blank screen appeared, followed by the presentation of the trial display. A melodic tone followed correct selections, and a buzz tone followed incorrect ones, each followed by a 1s blank screen before the new trial. The accuracy score was not shown on the screen. The participant continued to have up to 10 seconds to select a rectangle; exceeding the time limit was marked as incomplete. After 400 trials, the session ended when the participant pressed the spacebar.</p><h3 class="sec" id="sec-data-analysis">Data Analysis</h3><p>Data analysis was conducted in RStudio (Version 2024.09.0+375) using the afex package for repeated-measures ANOVAs and the stats package for t-tests. Trials with no response (10-s deadline) were marked incomplete and excluded. Trial-level outliers were removed casewise when response time or accuracy values exceeded ±3 SD from a participant&#x27;s mean within the relevant analysis. For repeated-measures ANOVAs, participants missing data in any within-subject condition were excluded listwise as required by aov_ez (afex). <mark class="h-analysis-plan" data-find="analysis-plan">Outlier treatment was not pre-registered</mark>.</p><p>Accuracy analyses removed 1.28 % of trials overall (Baseline = 1.31 %, Congruent = 0.83 %, Incongruent = 1.57 %). Response time analyses removed 1.97 % overall (Baseline = 1.61 %, Congruent = 2.00 %, Incongruent = 3.60 %). Greenhouse-Geisser corrections were applied when sphericity was violated; multiple comparisons used Bonferroni-adjusted α. We report generalized eta squared (η² G ) because it is comparable across designs and less biased than partial η² in within-subjects contexts <span class="cite">(Bakeman, 2005)</span>. The top panel shows the baseline condition (no decoy). The middle panel shows the congruent condition (small rectangle on the left, decoy in the middle, and large rectangle on the right). The bottom panel shows the incongruent condition (large rectangle on the left, small rectangle in the middle, and decoy on the right).</p><h3 class="sec" id="sec-alt-text">Alt text</h3><p>Visual representation of all three conditions in the testing phase. The top panel shows the baseline condition, the condition where no decoy stimulus is present. In the baseline condition, the small rectangle is on the left and the large rectangle is on the right. The middle panel shows the congruent condition. The small rectangle is on the left, the decoy is in the middle, and the large rectangle is on the right. The bottom panel shows the incongruent condition. Here, the large rectangle on the left, the small rectangle is in the middle, and the decoy is on the right.</p><h3 class="sec" id="sec-results">Results</h3><p>During the testing phase, out of the total 20,000 trials completed (50 participants each completed 400 trials), the decoy rectangle was selected once. This indicates that the decoy rectangle was not a viable choice, as it was rarely (0.005%) selected.</p><p>Consistent with the analysis conducted in the replicated study, the data from the eight original difficulty levels were collapsed into four categories by combining pairs of levels.</p><p>Specifically, Levels 1-2 were combined to form the new Level 1, Levels 3-4 formed the new Level 2, Levels 5-6 formed the new Level 3, and Levels 7-8 formed the new Level 4.</p><p>Figure <span class="cite">2</span> shows the mean percentages of trials correct at each binned stimulus level for each condition and each orientation. Of 50 participants, 14 trials were excluded for no response.</p><p>Fourteen participant × condition cells (|z| &gt; 3) were removed casewise. Eight participants were excluded listwise by afex due to incomplete within-subject cells, yielding n = 42 for the present analysis. A within-subjects repeated measures analysis of variance (RMANOVA) with a Greenhouse-Geisser correction was conducted to examine the effects of binned level (1-4), condition (baseline, congruent, incongruent), and correct stimulus orientation (tall, wide) on participants&#x27; selection of the larger rectangle. Significant main effects emerged of level F(2.60, 106.52) = 184.83, p &lt; .001, η 2 G = .278, and orientation F(1, 41) = 33.21, p &lt; .001, η 2 G = .157.</p><p>However, there was no significant main effect of condition F(1.83, 74.86) = 1.15, p = .318, η 2 G = .002, indicating that performance did not vary significantly between the three conditions. There was a significant interaction effect between level and condition, F(3.90, 159.92) = 4.36, p = .002, η 2 G = .016, level and orientation, F(2.31, 94.64) = 13.58, p &lt; .001, η² G = .042, and between condition and orientation, F(1.99, 81.47) = 3.22, p = .045, η 2 G = .005. There was no three-way interaction F(4.22, 173.10) = 1.51, p = .198, η² G = .006. Alt text: The top image shows the mean percentage of correct trials at each binned stimulus Level (1-4), with Level 1 representing the most difficult discrimination and Level 4 representing the least difficult discrimination, shown separately for each condition (baseline, congruent, and incongruent), for the tall orientation. The bottom image shows the mean percentage of correct trials at each binned stimulus Level (1-4), with Level 1 representing the most difficult discrimination and Level 4 representing the least difficult discrimination, shown separately for each condition (baseline, congruent, and incongruent), for the wide orientation. Both orientations show a positive slope, demonstrating performance increased at the easier levels. Participants demonstrated higher accuracy for the tall orientation than for the wide orientation. Error bars indicate 95% confidence intervals.</p><p>To explore the interaction of level and condition, we compared each condition to each of the others (baseline vs. congruent, baseline vs. incongruent, congruent vs. incongruent) at each level (1, 2, 3, 4) using a paired-samples t-test (n = 42). A Bonferroni-adjusted α level of .017 was used per test (.05/3). Outliers were defined as data points exceeding ±3 SD from the mean difference and were removed casewise where detected: one participant was excluded in Level 2 for the baseline-congruent and congruent-incongruent comparisons, and another participant was excluded in Level 4 for the baseline-incongruent comparison. For Level 1, participants&#x27; performance was significantly higher in the congruent condition (M = 0.72, SD = 0.11) than in the baseline condition (M = 0.66, SD = 0.08), t(41) = 3.36, p = .002, d = 0.52. Additionally, participants&#x27; performance was significantly higher in the incongruent condition (M = 0.74, SD = 0.14) than in the baseline condition (M = 0.66, SD = 0.08), t(41) = 3.35, p = .002, d = 0.52.</p><p>Congruent and incongruent conditions were not statistically different, t(41) = -0.75, p = .456. At Level 2, performance did not differ significantly across conditions [baseline vs. congruent, t(40) = 1.56, p = .126; baseline vs. incongruent, t(41) = -0.24, p = .810; and congruent vs. incongruent, t(40) = -1.03, p = .311]. At Level 3, performance did not differ significantly between conditions [baseline vs. congruent, t(41) = 1.10, p = .278; baseline and incongruent, t(41) = -0.43, p = .672; congruent and incongruent, t(41) = -1.46, p = .153] At Level 4, performance did not differ significantly between conditions [baseline vs. congruent, t(41) = -1.59, p = .120; baseline vs.</p><p>incongruent, t(40) = -1.32, p = .194; congruent vs. incongruent, t(41) = 0.86, p = .393].</p><p>To examine the interaction between orientation and condition, paired-samples t-tests were conducted to compare the effects of orientation within each condition, collapsing across levels (n = 42). A Bonferroni-adjusted α level of .017 (.05/3) was applied. In the baseline condition, performance was significantly higher in tall orientation (M = 0.9, SD = 0.06) than in wide orientation (M = 0.75, SD = 0.14), t(41) = 5.89, p &lt; .001, d = 0.91. In the congruent condition, performance was significantly higher in tall orientation (M = 0.9, SD = 0.08) than in wide orientation (M = 0.78, SD = 0.13), t(41) = 4.19, p &lt; .001, d = 0.65. In the incongruent condition, performance was significantly higher in tall orientation (M = 0.92, SD = 0.06) than in wide orientation (M = 0.82, SD = 0.11), t(41) = 4.91, p &lt; .001, d = 0.76. These results indicate that performance was higher when the correct stimulus appeared in the tall orientation, regardless of condition.</p><p>To explore the interaction of orientation and level (this analysis was exploratory as we did not expect this interaction), we compared both orientations to each other (wide vs. tall) at each level (1, 2, 3, 4) using a paired-samples t-test (n = 42). A Bonferroni-adjusted α level of .0125 will be used per test (.05/4). In Level 1, performance was significantly higher in the tall orientation (M = 0.79, SD = 0.13) than in the wide orientation (M = 0.54, SD = 0.16), t(41) = 6.14, p &lt; .001, d = 0.95. In Level 2, performance was significantly higher in the tall orientation (M = 0.9, SD = 0.07) than in the wide orientation (M = 0.71, SD = 0.17), t(41) = 5.87, p &lt; .001, d = 0.91. In Level 3, performance was significantly higher in the tall orientation (M = 0.95, SD = 0.05) than in the wide orientation (M = 0.83, SD = 0.12), t(41) = 5.70, p &lt; .001, d = 0.88. In Level 4, performance was significantly higher in the tall orientation (M = 0.98, SD = 0.03) than in the wide orientation (M = 0.93, SD = 0.08), t(41) = 4.42, p &lt; .001, d = 0.68. These results indicate that performance was higher when the correct stimulus appeared in the tall orientation, regardless of difficulty level.</p><p>We examined whether response times within a trial differed across conditions for both correct and incorrect trials, based on the assumption that condition effects would be more likely to emerge in correctly completed trials. To test this, a two-way repeated-measures ANOVA with a Greenhouse-Geisser correction was conducted with outcome (correct vs. incorrect) and condition as factors. Mean response times were then calculated for each participant in each condition, separately for correct and incorrect trials. Three participants were excluded listwise (afex listwise criterion), leaving n = 47. There were significant main effects of condition, F(1.89, 86.97) = 18.61, p &lt; .001, η 2 G = .032, and outcome, F(1, 46) = 53.96, p &lt; .001, η² G = .072, on response times. However, there was no significant interaction between condition and outcome F(1.97, 90.44) = 1.45, p = .241, η² G = .002.</p><p>We conducted separate repeated measures ANOVAs with a Greenhouse-Geisser correction for correct and incorrect trials, comparing the response times in each condition (n = 47; Fig. <span class="cite">3</span>). We found significant effects of condition for correct trials F(1.74, 80.01) = 55.21, p &lt; .001, η 2 G = .067, and incorrect trials, F(1.90, 87.17) = 4.93, p = .010, η² G = .020.</p><p>We then compared each condition to the others using paired-samples t-tests for correct and incorrect trials (n = 47; Bonferroni-adjusted α = .017). Outliers were defined as data points exceeding ±3 SD from the mean difference and were removed casewise when detected. For correct trials, two participants were excluded for the baseline-congruent comparison, and one participant was excluded for the incongruent-congruent comparison. In correct trials, participants&#x27; response times were significantly faster in the baseline condition (M = 1.55, SD = 0.33) than in the congruent condition (M = 1.76, SD = 0.39), t(44) = 10.74, p &lt; .001, d = 1.60.</p><p>Additionally, participants&#x27; response times were significantly faster in the baseline condition (M = 1.57, SD = 0.33) than in the incongruent condition (M = 1.74, SD = 0.38), t(46) = 9.53, p &lt; .001, d = 1.39. There was no significant effect between participants&#x27; response times in the incongruent condition (M = 1.74, SD = 0.38) and the congruent condition (M = 1.79, SD = 0.42), t(45) = 2.22, p = 0.032, d = .33. In incorrect trials, participants&#x27; response times were significantly faster in the baseline condition (M = 1.87, SD = 0.58) than in the congruent condition (M = 2.02, SD = 0.61), t(46) = 2.54, p = 0.015, d = 0.37. Additionally, participants&#x27; response times were significantly faster in the baseline condition (M = 1.87, SD = 0.58) than in the incongruent condition (M = 2.08, SD = 0.66), t(46) = 2.87, p = 0.006, d = 0.42. There was no significant difference between participants&#x27; response times in the incongruent condition (M = 2.08, SD = 0.66) and the congruent condition (M = 2.02, SD = 0.61), t(46) = 0.77, p = 0.443, d = .11. Alt text: The figure shows the mean response times by condition for correct and incorrect trials. Across both correct and incorrect trials, response times were longer for the congruent and incongruent conditions than in the baseline condition. Error bars represent standard errors of the mean.</p><h3 class="sec" id="sec-discussion">Discussion</h3><p>The present study aimed to determine whether the decoy effect, a phenomenon ubiquitously observed in value-based decision-making, would extend to perceptual choice. Our findings show that under conditions mirroring the Parrish et al. (2015) paradigm, we found no reliable evidence of a decoy effect, suggesting that the mechanisms underlying perceptual context effects may differ from those driving value-based context effects. Consistent with this interpretation, our findings reveal minimal influence of the decoy itself. Participants rarely selected the decoy, and accuracy did not differ overall across baseline, congruent, and incongruent conditions. Instead, three main results emerged: (a) accuracy improvement on the most difficult trials when a decoy was present, (b) slower response times in decoy conditions compared to baseline, and (c) a robust orientation effect favoring tall rectangles, consistent with the vertical-horizontal illusion <span class="cite">(Künnapas, 1955;</span><span class="cite">Mamassian &amp; de Montalembert, 2010)</span>. These findings suggest that perceptual asymmetries shaped performance and that adding a third item increased processing demands without reliably biasing choice. Together, the null on choice, the reaction time cost of adding an alternative, and the tall-wide asymmetry point to perceptual constraints and attentional allocation as boundary conditions for attraction effects in perceptual tasks.</p><p>Our findings contribute to a growing body of literature reporting null results for the decoy effect in the perceptual domain. This contrast is striking given that the decoy effect is ubiquitous in the value-based domain. This discrepancy highlights an imperative question: What is the fundamental difference between perceptual and value-based decision processes? <span class="cite">Trueblood et al. (2013)</span> argued that context effects are a fundamental feature of decision-making processes, a position with which we agree. We extend this perspective by proposing that value itself is a context variable, one that is so attentionally salient that it may engage in formal systems and, in doing so, overwhelms or washes away other contextual influences. Consequently, the mechanisms underlying context effects may differ between perceptual and value-based domains. In value-based tasks, affective evaluation, high attention salience, and formal logic reasoning about value calculations all contribute to decision outcomes.</p><p>In contrast, perceptual tasks require attention to stimulus-level and design-related factors.</p><p>In the perceptual domain, the literature includes null findings and even reversals under manipulations such as spacing, attribute distance, grouping, and time pressure <span class="cite">(Pettibone, J.C. 2012;</span><span class="cite">Spektor, Kellen, &amp; Hotaling, 2018;</span><span class="cite">Spektor, Bhatia, &amp; Gluth, 2021)</span>. One possible explanation for the absence of a decoy effect is that the relatively wide spatial separation between stimuli may have reduced opportunities for grouping and attentional clustering.</p><p>However, because spacing was not experimentally manipulated, this interpretation remains speculative and should be tested in future research. This interpretation aligns with models emphasizing the role of grouping, similarity, and attentional allocation in context effects <span class="cite">(Izakson, Zeevi, &amp; Levy, 2020;</span><span class="cite">Spektor et al., 2021)</span>. In particular, Gestalt principles such as proximity may be critical for enabling perceptual decoy-driven biases. When grouping is disrupted, as in our design with wide spacing, the decoy may remain perceptually isolated, leading to slower processing but no systematic bias in choice.</p><p>Our findings provide boundary-condition evidence suggesting that perceptual and value-based decision processes may rely on partly distinct mechanisms. However, stronger claims will require direct cross-domain comparisons and convergent evidence across paradigms.</p><p>Value may act as a dominating contextual variable that minimizes other influences in value-based domains, whereas perceptual context effects may rely on design or display features of the stimuli. Any mechanistic theory of the decoy effect, and of any other related</p><h3 class="sec" id="sec-social-impact-and-responsibility">Social Impact and Responsibility</h3><p>This study investigates perceptual choice behavior and boundary conditions of the decoy effect, contributing to a more robust understanding of context-dependent decision-making. <mark class="h-social-impact-responsibility" data-find="social-impact-responsibility">The findings have limited social impact but contribute to scientific integrity by documenting null results</mark>.</p><div class="figure"><div class="cap">Figure 1 .</div><div class="figdesc">Figure 1. Testing conditions</div></div><div class="figure"><div class="cap">Figure 2 .</div><div class="figdesc">Figure 2. Mean percentage of correct trials at each binned stimulus level (1-4), where Level 1 represents the most difficult discrimination and Level 4 the least difficult, shown separately for each condition (baseline, congruent, and incongruent) and orientation (tall and wide). The top panel depicts the tall orientation, and the bottom panel depicts the wide orientation. Error bars represent 95% confidence intervals.</div></div><div class="figure"><div class="cap">Figure 3 .</div><div class="figdesc">Figure 3. Mean response times by condition for correct and incorrect trials. Error bars represent standard errors of the mean.</div></div><details class="refs"><summary>References</summary><p>context-dependent bias, must therefore take the saliency of context across both domains into account.</p><p>AcknowledgementsThe authors would like to thank the research assistants in the Readiness, Activation, and Decision-making Laboratory at San Francisco State University who assisted with data collection.</p><p>Funding Information<mark class="h-funding-transparency" data-find="funding-transparency">The present research did not receive funds, grants, or other support.</mark></p><p>Data AccessibilityThe present research was pre-registered on Open Science Framework (OSF): <span class="cite">https://osf.io/6spdn/overview</span> Additionally, the programming, data, and analysis codes used have been made public on OSF: <span class="cite">https://osf.io/qwkx6/overview</span> The repository includes a file named &quot;Reproducibility Statement&quot; describing the analysis software, necessary packages, and instructions for reproducing the reported analysis.</p><p>Competing Interests<mark class="h-conflicts-of-interest" data-find="conflicts-of-interest">The authors declare no competing interests.</mark></p><p>Contributions<mark class="h-ai-use-statement" data-find="ai-use-statement">The article has been reviewed and edited by ChatGPT-5, and ChatGPT-5 was also used for coding in RStudio as part of the formal analysis.</mark> Conceptualization: GS, DI Data Curation: DI Formal Analysis: DI, AI Funding Acquisition: N/A Investigation: DI, GS Methodology: DI, GS Project Administration: DI, GS Resources: DI Software: DI Supervision: GS, DI Validation: GS, DI Visualization: DI Writing -original draft: DI Writing -review and editing: DI, GS, AI</p><p>Ethics StatementIRB approval for this study was obtained (2024-582) by San Francisco State University.</p><p>
+
+
+	
+		Recommended effect size statistics for repeated measures designs
+		
+			RBakeman
+		
+		10.3758/BF03192707
+		
+	
+	
+		Behavior Research Methods
+		
+			37
+			3
+			
+			2005
+		
+	
+	Bakeman, R. (2005). Recommended effect size statistics for repeated measures designs. Behavior Research Methods, 37(3), 379-384. https://doi.org/10.3758/BF03192707
+
+
+
+	
+		Decision Field Theory: A Dynamic-Cognitive Approach to Decision Making in an Uncertain Environment
+		
+			JRBusemeyer
+		
+		
+			JTTownsend
+		
+		10.1037/0033-295X.100.3.432
+		
+	
+	
+		Psychological Review
+		
+			100
+			3
+			
+			1993
+		
+	
+	Busemeyer, J. R., &amp; Townsend, J. T. (1993). Decision Field Theory: A Dynamic-Cognitive Approach to Decision Making in an Uncertain Environment. Psychological Review, 100(3), 432-459. https://doi.org/10.1037/0033-295X.1 00.3.432
+
+
+
+	
+		Comparison-induced decoy effects
+		
+			JMChoplin
+		
+		
+			JEHummel
+		
+		10.3758/BF03195321
+	
+	
+		Memory &amp; Cognition
+		
+			33
+			
+			2005
+		
+	
+	Choplin, J. M., &amp; Hummel, J. E. (2005). Comparison-induced decoy effects. Memory &amp; Cognition, 33, 332-343. doi:10.3758/BF03195321
+
+
+
+	
+		The robustness of the asymmetrically dominated effect: Buying frames, phantom alternatives, and in-store purchases
+		
+			JRDoyle
+		
+		
+			DJO&#x27;connor
+		
+		
+			GMReynolds
+		
+		
+			PABottomley
+		
+		10.3758/s13423-015-0941-1
+		
+	
+	
+		Psychonomic Bulletin &amp; Review
+		
+			GRieskamp
+		
+		
+			J
+		
+		
+			16
+			3
+			
+			1999. 199905. 2016
+		
+	
+	&lt;225::AID-MAR3 &gt;3.0.CO;2-X Dutilh Comparing perceptual and preferential decision making Psychology &amp; Marketing
+	Doyle, J. R., O&#x27;Connor, D. J., Reynolds, G. M., &amp; Bottomley, P. A. (1999). The robustness of the asymmetrically dominated effect: Buying frames, phantom alternatives, and in-store purchases. Psychology &amp; Marketing, 16(3), 225-243. https://doi.org/10.1002/(SICI)1520-6 793(199905)16:3&lt;225::AID-MAR3 &gt;3.0.CO;2-X Dutilh, G., &amp; Rieskamp, J. (2016). Comparing perceptual and preferential decision making. Psychonomic Bulletin &amp; Review, 23(3), 723-737. https://doi.org/10.3758/s13423-015-0 941-1
+
+
+
+	
+		G*Power 3: a flexible statistical power analysis program for the social, behavioral, and biomedical sciences
+		
+			FFaul
+		
+		
+			EErdfelder
+		
+		
+			AGLang
+		
+		
+			ABuchner
+		
+		10.3758/bf03193146
+		
+	
+	
+		Behavior research methods
+		
+			39
+			2
+			
+			2007
+		
+	
+	Faul, F., Erdfelder, E., Lang, A. G., &amp; Buchner, A. (2007). G*Power 3: a flexible statistical power analysis program for the social, behavioral, and biomedical sciences. Behavior research methods, 39(2), 175-191. https://doi.org/10.3758/bf03193146
+
+
+
+	
+		Decoy alternatives in policy choices: Asymmetric domination and compromise effects
+		
+			KHerne
+		
+		10.1016/S0176-2680(97
+		
+	
+	
+		European Journal of Political Economy
+		
+			13
+			3
+			
+			1997
+		
+	
+	Herne, K. (1997). Decoy alternatives in policy choices: Asymmetric domination and compromise effects. European Journal of Political Economy, 13(3), 575-589. https://doi.org/10.1016/S0176-2680( 97)00020-7
+
+
+
+	
+		Adding Asymmetrically Dominated Alternatives: Violations of Regularity and the Similarity Hypothesis
+		
+			JHuber
+		
+		
+			JWPayne
+		
+		
+			CPuto
+		
+		10.1086/208899
+		
+	
+	
+		The Journal of Consumer Research
+		
+			9
+			1
+			
+			1982
+		
+	
+	Huber, J., Payne, J. W., &amp; Puto, C. (1982). Adding Asymmetrically Dominated Alternatives: Violations of Regularity and the Similarity Hypothesis. The Journal of Consumer Research, 9(1), 90-98. https://doi.org/10.1086/208899
+
+
+
+	
+		Attraction to similar options: The Gestalt law of proximity is related to the attraction effect
+		
+			LIzakson
+		
+		
+			YZeevi
+		
+		
+			DJLevy
+		
+		10.1371/journal.pone.0240937
+		
+	
+	
+		PloS One
+		
+			15
+			10
+			240937
+			2020
+		
+	
+	Izakson, L., Zeevi, Y., &amp; Levy, D. J. (2020). Attraction to similar options: The Gestalt law of proximity is related to the attraction effect. PloS One, 15(10), e0240937. https://doi.org/10.1371/journal.pone. 0240937
+
+
+
+	
+		An Analysis of the &quot;Vertical-Horizontal Illusion
+		
+			TMKünnapas
+		
+		10.1037/h0045229
+		
+	
+	
+		Journal of Experimental Psychology
+		
+			49
+			2
+			
+			1955
+		
+	
+	Künnapas, T. M. (1955). An Analysis of the &quot;Vertical-Horizontal Illusion.&quot; Journal of Experimental Psychology, 49(2), 134-140. https://doi.org/10.1037/h0045229
+
+
+
+	
+		The Influence of Decoy Effect on Consumer Purchasing Decisions at Starbucks Jakarta
+		
+			RKurniawati
+		
+		
+			ETPrishilla Febriyani
+		
+		
+			GSNicko
+		
+		10.1051/shsconf/202418204004
+		
+		
+			2024
+			EDP Sciences
+		
+	
+	Kurniawati, R., Prishilla Febriyani, E. T., &amp; Nicko, G. S. (2024). The Influence of Decoy Effect on Consumer Purchasing Decisions at Starbucks Jakarta. EDP Sciences. https://doi.org/10.1051/shsconf/2024 18204004
+
+
+
+	
+		A simple model of the vertical-horizontal illusion
+		
+			PMamassian
+		
+		
+			MDe Montalembert
+		
+		10.1016/j.visres.2010
+		03.005
+		
+	
+	
+		Vision Research (Oxford)
+		
+			50
+			10
+			
+			2010
+		
+	
+	Mamassian, P., &amp; de Montalembert, M. (2010). A simple model of the vertical-horizontal illusion. Vision Research (Oxford), 50(10), 956-962. https://doi.org/10.1016/j.visres.2010. 03.005
+
+
+
+	
+		The Attraction Effect and Political Choice in Two Elections
+		
+			SO&#x27;curry
+		
+		
+			YPan
+		
+		
+			RPitts
+		
+		10.1207/s15327663jc
+		
+	
+	
+		Journal of Consumer Psychology
+		
+			4
+			1
+			
+			1995
+		
+	
+	O&#x27;Curry, S., Pan, Y., &amp; Pitts, R. (1995). The Attraction Effect and Political Choice in Two Elections. Journal of Consumer Psychology, 4(1), 85-101. https://doi.org/10.1207/s15327663jc
+
+
+
+	
+		Category judgment: A range-frequency model
+		
+			AParducci
+		
+		10.1037/h0022602
+		
+	
+	
+		Psychological Review
+		
+			72
+			6
+			
+			1965
+		
+	
+	Parducci, A. (1965). Category judgment: A range-frequency model. Psychological Review, 72(6), 407-418. https://doi.org/10.1037/h0022602
+
+
+
+	
+		Exploring the Impact of Decoys on Decision-Making by Young Children
+		
+			AEParrish
+		
+		
+			JDawes
+		
+		
+			HLThompson
+		
+		10.1002/bdm.2385
+		
+	
+	
+		Journal of Behavioral Decision Making
+		
+			37
+			3
+			2024
+		
+	
+	Parrish, A. E., Dawes, J., &amp; Thompson, H. L. (2024). Exploring the Impact of Decoys on Decision-Making by Young Children. Journal of Behavioral Decision Making, 37(3). https://doi.org/10.1002/bdm.2385
+
+
+
+	
+		Rhesus macaques (Macaca mulatta) exhibit the decoy effect in a perceptual discrimination task. Attention
+		
+			AEParrish
+		
+		
+			TAEvans
+		
+		
+			MJBeran
+		
+		13414-015-0 885-6
+		
+	
+	
+		Perception &amp; Psychophysics
+		
+			77
+			5
+			
+			2015
+		
+	
+	Parrish, A. E., Evans, T. A., &amp; Beran, M. J. (2015). Rhesus macaques (Macaca mulatta) exhibit the decoy effect in a perceptual discrimination task. Attention, Perception &amp; Psychophysics, 77(5), 1715-1725. https://doi.org/10.3758/s13414-015-0 885-6
+
+
+
+	
+		Testing the Effect of Time Pressure on Asymmetric Dominance and Compromise Decoys in Choice
+		
+			JCPettibone
+		
+		
+	
+	
+		Judgment and Decision Making
+		
+			7
+			4
+			
+			2012. 1930297500 002849
+		
+	
+	Pettibone, J. C. (2012). Testing the Effect of Time Pressure on Asymmetric Dominance and Compromise Decoys in Choice. Judgment and Decision Making, 7(4), 513-521. https://doi.org/10.1017/s1930297500 002849
+
+
+
+	
+		Examining Models of Nondominated Decoy Effects across Judgment and Choice
+		
+			JCPettibone
+		
+		
+			DHWedell
+		
+		10.1006/obhd.1999.28
+		
+	
+	
+		Organizational Behavior and Human Decision Processes
+		
+			81
+			2
+			
+			2000
+		
+	
+	Pettibone, J. C., &amp; Wedell, D. H. (2000). Examining Models of Nondominated Decoy Effects across Judgment and Choice. Organizational Behavior and Human Decision Processes, 81(2), 300-328. https://doi.org/10.1006/obhd.1999.28
+
+
+
+	
+		Choice Based on Reasons: The Case of Attraction and Compromise Effects
+		
+			ISimonson
+		
+		10.1086/209205
+		
+	
+	
+		The Journal of Consumer Research
+		
+			16
+			2
+			
+			1989
+		
+	
+	Simonson, I. (1989). Choice Based on Reasons: The Case of Attraction and Compromise Effects. The Journal of Consumer Research, 16(2), 158-174. https://doi.org/10.1086/209205
+
+
+
+	
+		The elusiveness of context effects in decision making
+		
+			MSSpektor
+		
+		
+			SBhatia
+		
+		
+			SGluth
+		
+		10.1016/j.tics.2021.07.011
+		
+	
+	
+		Trends in Cognitive Sciences
+		
+			25
+			10
+			
+			2021
+		
+	
+	Spektor, M. S., Bhatia, S., &amp; Gluth, S. (2021). The elusiveness of context effects in decision making. Trends in Cognitive Sciences, 25(10), 843-854. https://doi.org/10.1016/j.tics.2021.07 .011
+
+
+
+	
+		When the Good Looks Bad: An Experimental Exploration of the Repulsion Effect
+		
+			MSSpektor
+		
+		
+			DKellen
+		
+		
+			JMHotaling
+		
+		10.1177/09567976187
+		
+	
+	
+		Psychological Science
+		
+			29
+			8
+			
+			2018
+		
+	
+	Spektor, M. S., Kellen, D., &amp; Hotaling, J. M. (2018). When the Good Looks Bad: An Experimental Exploration of the Repulsion Effect. Psychological Science, 29(8), 1309-1320. https://doi.org/10.1177/09567976187
+
+
+
+	
+		Not Just for Consumers: Context Effects Are Fundamental to Decision Making
+		
+			JSTrueblood
+		
+		
+			SDBrown
+		
+		
+			AHeathcote
+		
+		
+			JRBusemeyer
+		
+		10.1177/09567976124
+		
+	
+	
+		Psychological Science
+		
+			24
+			6
+			
+			2013
+		
+	
+	Trueblood, J. S., Brown, S. D., Heathcote, A., &amp; Busemeyer, J. R. (2013). Not Just for Consumers: Context Effects Are Fundamental to Decision Making. Psychological Science, 24(6), 901-908. https://doi.org/10.1177/09567976124
+
+
+
+	
+		Elimination by aspects: A theory of choice
+		
+			ATversky
+		
+		10.1037/h0032955
+		
+	
+	
+		Psychological Review
+		
+			79
+			4
+			
+			1972
+		
+	
+	Tversky, A. (1972). Elimination by aspects: A theory of choice. Psychological Review, 79(4), 281-299. https://doi.org/10.1037/h0032955
+
+
+
+	
+		Decoy effect in food appearance, traceability, and price: Case of consumer preference for pork hindquarters
+		
+			LWu
+		
+		
+			PLiu
+		
+		
+			XChen
+		
+		
+			WHu
+		
+		
+			XFan
+		
+		
+			YChen
+		
+		10.1016/j.socec.2020.101553
+		
+	
+	
+		Journal of Behavioral and Experimental Economics
+		
+			
+			2020
+		
+	
+	Wu, L., Liu, P., Chen, X., Hu, W., Fan, X., &amp; Chen, Y. (2020). Decoy effect in food appearance, traceability, and price: Case of consumer preference for pork hindquarters. Journal of Behavioral and Experimental Economics, 87, Article 101553. https://doi.org/10.1016/j.socec.2020. 101553
+
+
+				</p></details>
+  </div>
+  <div class="sidebar" id="sidebar">
+    <div class="summary-bar">
+      <div class="s"><b>6</b>highlight(s)</div>
+      <div class="s"><b>34</b>finding(s)</div>
+      <div class="s"><b>6</b>anchored</div>
+    </div>
+<h3 class="panel-src">ReproAI reproducibility <span class="cnt">6</span></h3><article class="card grey" id="card-adv-001"><div class="card-head"><span class="badge grey">P3</span><span class="card-id">ADV-001</span><span class="jump off">no anchor</span></div><h4>Stale in-script APA comment in Decoy.R reports the wrong F and generalized eta-squared for the correct/incorrect reaction-time ANOVAs</h4><div class="card-body">The comment block above the response-time analyses reads &#x27;F(1.80, 88.27) = 60.46, eta-squared-G = .043&#x27; for correct trials and &#x27;F(1.92, 92.18) = 5.66, eta-squared-G = .017&#x27; for incorrect trials. The actual output of the same script, and the values reported in the manuscript, are correct trials F(1.74, 80.01) = 55.21, eta-squared-G = .067 and incorrect trials F(1.90, 87.17) = 4.93, p = .010, eta-squared-G = .020. The comment does not match the code that follows it.<br><br><strong>Impact:</strong> Cosmetic. A reader of the script would be misled about the reported effect sizes, but the computed results and the manuscript are correct.</div></article><article class="card grey" id="card-adv-002"><div class="card-head"><span class="badge grey">P3</span><span class="card-id">ADV-002</span><span class="jump off">no anchor</span></div><h4>Decoy.R hard-codes an absolute local path and the plain-text input CSV is not shipped</h4><div class="card-body">The script begins with setwd(&#x27;~/Desktop/Decoy/data/Test Trials Only/&#x27;) and reads &#x27;DecoyData.csv&#x27;. The OSF &#x27;Data and Code&#x27; folder contains the Excel workbook MegafileTestTrials.xlsx (with a &#x27;Data for R&#x27; tab) but not DecoyData.csv. The Reproducibility Statement instructs the reader to export the &#x27;Data for R&#x27; tab to a CSV, so the script cannot be run as-shipped on a clean machine and the absolute path will not exist for a re-user.<br><br><strong>Impact:</strong> Minor. Prevents a one-click rerun; the analysis is reproducible after following the documented export step and editing the path.</div></article><article class="card grey" id="card-adv-003"><div class="card-head"><span class="badge grey">P3</span><span class="card-id">ADV-003</span><span class="jump off">no anchor</span></div><h4>Baseline trials are coded Decoy_Orientation = NaN rather than &#x27;None&#x27; as the Reproducibility Statement documents</h4><div class="card-body">The Reproducibility Statement says the Decoy_Orientation column uses the value &#x27;None&#x27; for baseline trials. In the shipped data the baseline rows have Decoy_Orientation = NA/NaN (empty), and the non-baseline values are the orientations. The analysis code treats NA correctly (there is no decoy), so this is a documentation/data-encoding mismatch rather than a computational error.<br><br><strong>Impact:</strong> Minor. A re-user inspecting the raw data might misread the empty cells; it does not affect the analysis.</div></article><article class="card yellow" id="card-adv-004"><div class="card-head"><span class="badge yellow">P2</span><span class="card-id">ADV-004</span><span class="jump off">no anchor</span></div><h4>No 95% confidence intervals for the central effects and no formal original-vs-replication effect-size comparison</h4><div class="card-body">The manuscript reports F, df, p and generalized eta-squared for the ANOVAs and t, p and Cohen&#x27;s dz for the paired comparisons, but no 95% CIs for the central effects (e.g., the condition means or the decoy-effect contrasts). The claim that the decoy effect was absent is supported only by non-significant p values, without a formal comparison to the original macaque effect (e.g., a small-telescopes test or a dz comparison) or an equivalence/interval test. Computed here (from the reproduced statistics, n = 42): at Level 1 the congruent minus baseline accuracy difference is 0.061, 95% CI [0.024, 0.098] (t(41) = 3.36, p = .002) and the incongruent minus baseline difference is 0.080, 95% CI [0.032, 0.129]; the decoy was selected in 1/20,000 trials (0.005%).<br><br><strong>Impact:</strong> Readers cannot judge the precision of the effects or the strength of the null; the &#x27;no reliable decoy effect&#x27; conclusion rests on non-significance alone.</div></article><article class="card yellow" id="card-adv-005"><div class="card-head"><span class="badge yellow">P2</span><span class="card-id">ADV-005</span><a href="#mark-adv-005" class="jump" title="1 highlight(s)">1&times;</a></div><h4>Sample-size justification is based on dz = 4.40 (an implausibly large effect), giving a minimum N of 3</h4><div class="card-body">The a priori analysis is based on the &#x27;largest within-subjects effect reported in the replicated study (paired-samples t-test, dz = 4.40)&#x27;, which yields a minimum N = 3 at alpha = .05 and power .80. dz = 4.40 is an implausibly large within-subjects effect; the authors recruited N = 50 and analysed n = 42 / 47, which is far larger than N = 3. The justification does not reflect the expected size of the decoy effect in humans or a plausible minimum effect of interest.<br><br><strong>Impact:</strong> The power justification is weak, but the sample is large; a reader cannot tell how well the study was powered for a realistic effect size.</div></article><article class="card grey" id="card-adv-006"><div class="card-head"><span class="badge grey">P3</span><span class="card-id">ADV-006</span><span class="jump off">no anchor</span></div><h4>Decoy-size description differs between the registration and the paper (75% per dimension vs 75% of area)</h4><div class="card-body">The registration describes the decoy as having &#x27;width and height ... each [set to] 75% of the same-orientation counterpart&#x27;s dimensions&#x27; (i.e., 56.25% of the area). The paper and the shipped code describe and implement the decoy as 75% of the area of its same-orientation counterpart. The data (and the verification) confirm the 75%-of-area implementation. RegCheck.app flags this as a manipulated-variables deviation.<br><br><strong>Impact:</strong> Minor; the implemented stimulus matches the paper, but the registration wording is ambiguous.</div></article><h3 class="panel-src">Editorial form / desk check <span class="cnt">25</span></h3><article class="card green" id="card-ai-use-statement"><div class="card-head"><span class="badge green">MET</span><span class="card-id">ai-use-statement</span><a href="#mark-ai-use-statement" class="jump" title="1 highlight(s)">1&times;</a></div><h4>AI Use Statement</h4><div class="card-body">AI use is disclosed: &#x27;The article has been reviewed and edited by ChatGPT-5, and ChatGPT-5 was also used for coding in RStudio as part of the formal analysis.&#x27; Note that AI should not also be a CRediT contributor (see Author Contributions). [Met]</div></article><article class="card yellow" id="card-analysis-plan"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">analysis-plan</span><a href="#mark-analysis-plan" class="jump" title="1 highlight(s)">1&times;</a></div><h4>Analysis Plan</h4><div class="card-body">The registered analyses are reported, but the outlier treatment was NOT preregistered (the manuscript states &#x27;Outlier treatment was not pre-registered&#x27;): +/-3 SD casewise removal on the difference and listwise participant exclusion for missing within-subject cells (afex aov_ez). Please disclose these clearly as deviations from the registration with reason and influence (our reproduction confirms they are applied as described and do not change any reported value). [Before peer review]</div></article><article class="card yellow" id="card-analytic-codetransparency"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">analytic-codetransparency</span><span class="jump off">no anchor</span></div><h4>Analytic CodeTransparency</h4><div class="card-body">Decoy.R reproduces every reported statistic exactly when run against the &#x27;Data for R&#x27; CSV, but it hard-codes an absolute path (setwd(&#x27;~/Desktop/Decoy/data/Test Trials Only/&#x27;)) and reads a CSV that is not shipped, so it is not a one-click rerun. A stale in-script APA comment reports the wrong F and eta-squared-G for the correct/incorrect RT ANOVAs (F(1.80, 88.27) = 60.46 / F(1.92, 92.18) = 5.66 instead of F(1.74, 80.01) = 55.21 / F(1.90, 87.17) = 4.93). Please make the path relative, ship the exported CSV (or an export script), and update the comment. [Before peer review]</div></article><article class="card yellow" id="card-author-contributions-credit"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">author-contributions-credit</span><span class="jump off">no anchor</span></div><h4>Author Contributions (CRediT)</h4><div class="card-body">CRediT roles are listed, but &#x27;AI&#x27; (ChatGPT-5) is listed as a contributor for Formal Analysis and Writing - review and editing. AI tools should be disclosed in an AI-use statement, not listed as a CRediT contributor / co-author. Please list the human authors only in the CRediT roles and keep the AI use in the AI-use statement. [Before peer review]</div></article><article class="card green" id="card-conflicts-of-interest"><div class="card-head"><span class="badge green">MET</span><span class="card-id">conflicts-of-interest</span><a href="#mark-conflicts-of-interest" class="jump" title="1 highlight(s)">1&times;</a></div><h4>Conflicts of Interest</h4><div class="card-body">&#x27;The authors declare no competing interests.&#x27; [Met]</div></article><article class="card yellow" id="card-data-repository-standards"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">data-repository-standards</span><span class="jump off">no anchor</span></div><h4>Data Repository Standards</h4><div class="card-body">The OSF repository qwkx6 is public but carries NO license (all rights reserved) - please add an open license (e.g. CC BY 4.0) so the data and code can be reused, and provide a codebook/variable documentation. Baseline trials are coded Decoy_Orientation = NaN rather than &#x27;None&#x27; as the Reproducibility Statement documents; align the statement or the data. [Before peer review]</div></article><article class="card green" id="card-data-transparency"><div class="card-head"><span class="badge green">MET</span><span class="card-id">data-transparency</span><span class="jump off">no anchor</span></div><h4>Data Transparency</h4><div class="card-body">The trial data (MegafileTestTrials.xlsx, Test_Trials.xlsx, Baseline_PreTest.xlsx) are public on OSF (qwkx6). Only numeric participant IDs (1-50) and trial-level variables are shared; no direct identifiers found. [Met]</div></article><article class="card yellow" id="card-effect-size-reporting"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">effect-size-reporting</span><span class="jump off">no anchor</span></div><h4>Effect Size Reporting</h4><div class="card-body">Generalized eta-squared and Cohen&#x27;s dz are reported, but no 95% CIs for the central effects and no formal comparison of the (null) human effect to the original macaque effect. Please report CIs (e.g. Level-1 congruent minus baseline accuracy difference = 0.061, 95% CI [0.024, 0.098]) and add a small-telescopes test or equivalence bound so the null is interpretable. [Before peer review]</div></article><article class="card green" id="card-ethical-approval"><div class="card-head"><span class="badge green">MET</span><span class="card-id">ethical-approval</span><span class="jump off">no anchor</span></div><h4>Ethical Approval</h4><div class="card-body">IRB approval at San Francisco State University (No. 2024-582) reported in the Ethics Statement; verbal and written informed consent reported in the Participants section. [Met]</div></article><article class="card green" id="card-funding-transparency"><div class="card-head"><span class="badge green">MET</span><span class="card-id">funding-transparency</span><a href="#mark-funding-transparency" class="jump" title="1 highlight(s)">1&times;</a></div><h4>Funding Transparency</h4><div class="card-body">&#x27;The present research did not receive funds, grants, or other support.&#x27; [Met]</div></article><article class="card green" id="card-materials-transparency"><div class="card-head"><span class="badge green">MET</span><span class="card-id">materials-transparency</span><span class="jump off">no anchor</span></div><h4>Materials Transparency</h4><div class="card-body">Stimuli, experiment code (PsychoPy), the analysis script (Decoy.R), the data-procedures PDF and the Reproducibility Statement are shared on OSF (qwkx6). The analysis CSV is not shipped directly - the Reproducibility Statement instructs the reader to export the &#x27;Data for R&#x27; tab (see Data Repository Standards). [Met]</div></article><article class="card green" id="card-open-access-availability-preprint"><div class="card-head"><span class="badge green">MET</span><span class="card-id">open-access-availability-preprint</span><span class="jump off">no anchor</span></div><h4>Open Access Availability (Preprint)</h4><div class="card-body">Preprint live at https://doi.org/10.1101/2025.11.02.686051 (bioRxiv v2, posted 2026-01-26, CC-BY 4.0). [Met]</div></article><article class="card green" id="card-osf-repository-links"><div class="card-head"><span class="badge green">MET</span><span class="card-id">osf-repository-links</span><span class="jump off">no anchor</span></div><h4>OSF / Repository Links</h4><div class="card-body">https://osf.io/6spdn (preregistration, public) and https://osf.io/qwkx6 (data, code, materials, public) are live. [Met]</div></article><article class="card green" id="card-peer-review-transparency"><div class="card-head"><span class="badge green">MET</span><span class="card-id">peer-review-transparency</span><span class="jump off">no anchor</span></div><h4>Peer Review Transparency</h4><div class="card-body">The manuscript is unmasked (author names, affiliation and IRB approval number are given), suitable for R2 open peer review. Please note that a standalone 21-word transparency statement (sample-size determination, all data exclusions, all manipulations, all measures) is not present as a single statement; the relevant details are described across the Data Analysis section. [Met]</div></article><article class="card green" id="card-plagiarism-check"><div class="card-head"><span class="badge green">MET</span><span class="card-id">plagiarism-check</span><span class="jump off">no anchor</span></div><h4>Plagiarism Check</h4><div class="card-body">Open-corpus PlagCheck (Europe PMC &amp; OpenAlex, 120 of 241 phrases searched): 0.2% overlap across 1 source (0.2% from a source not in the reference list). [Met]</div></article><article class="card green" id="card-references"><div class="card-head"><span class="badge green">MET</span><span class="card-id">references</span><span class="jump off">no anchor</span></div><h4>References</h4><div class="card-body">23 references; 0 retractions, 0 miscitations, 0 PubPeer comments. The automated reference-consistency flags (1 not cited, 6 orphan) and the DOI 404s (e.g. 10.1002/(SICI)1520-6) are GROBID/parser artefacts (DOI truncation and line-wrap); no concrete reference error was confirmed. Please double-check that every reference is cited and every citation has a reference. [Met]</div></article><article class="card green" id="card-retractions"><div class="card-head"><span class="badge green">MET</span><span class="card-id">retractions</span><span class="jump off">no anchor</span></div><h4>Retractions</h4><div class="card-body">ChetaMeck RetractionWatch screen: 0 retracted references. [Met]</div></article><article class="card grey" id="card-run-through-problematic-paper-screener"><div class="card-head"><span class="badge grey">NOT CHECKED</span><span class="card-id">run-through-problematic-paper-screener</span><span class="jump off">no anchor</span></div><h4>Run through Problematic Paper Screener</h4><div class="card-body">Not run automatically; remains an Editorial Board manual check if desired. [Not checked]</div></article><article class="card grey" id="card-screen-authors-on-pubpeer"><div class="card-head"><span class="badge grey">NOT CHECKED</span><span class="card-id">screen-authors-on-pubpeer</span><span class="jump off">no anchor</span></div><h4>Screen authors on Pubpeer</h4><div class="card-body">ChetaMeck screened cited references on PubPeer (0 flagged); manual PubPeer screening of the submitting authors was not performed. [Not checked]</div></article><article class="card yellow" id="card-social-impact-responsibility"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">social-impact-responsibility</span><a href="#mark-social-impact-responsibility" class="jump" title="1 highlight(s)">1&times;</a></div><h4>Social Impact &amp; Responsibility</h4><div class="card-body">The section is only two sentences and reads as a generic conclusion (&#x27;The findings have limited social impact but contribute to scientific integrity by documenting null results&#x27;). Please expand it to address concrete societal/policy relevance (e.g. consumer choice, context-dependent decision-making in real markets, robustness of the decoy effect) and the representativeness of the sample (50 SFSU undergraduates). [Before peer review]</div></article><article class="card yellow" id="card-statistical-reporting-issues"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">statistical-reporting-issues</span><span class="jump off">no anchor</span></div><h4>Statistical Reporting Issues</h4><div class="card-body">Three-decimal p-values and degrees of freedom are reported for the t-tests and ANOVAs. However, no 95% CIs are reported for the central effects, 14 of 27 tests are missing effect sizes, and the &#x27;12 possible t/F errors&#x27; from ChetaMeck are statcheck parser artefacts (sentences reporting several tests; the official MetaCheck StatCheck is clean and every test was recomputed exactly). Please add 95% CIs for the central effects and effect sizes for all tests. [Before peer review]</div></article><article class="card green" id="card-study-protocol"><div class="card-head"><span class="badge green">MET</span><span class="card-id">study-protocol</span><span class="jump off">no anchor</span></div><h4>Study Protocol</h4><div class="card-body">Procedure, apparatus, stimuli, conditions, trial structure, practice threshold and data-recording are described in detail; PsychoPy experiment files, the data procedures PDF and the Reproducibility Statement are on OSF. [Met]</div></article><article class="card yellow" id="card-study-registration"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">study-registration</span><span class="jump off">no anchor</span></div><h4>Study Registration</h4><div class="card-body">Preregistered on OSF (6spdn, registered 2024-11-05, public). Please report the period of data collection so readers can confirm the registration preceded data collection, and clarify the decoy-size definition (75% of area) in both the registration and the Methods (the registration wording suggests each dimension is 75%, i.e. 56.25% of area). The orientation-by-level follow-up is labelled exploratory. [Before peer review]</div></article><article class="card green" id="card-supplementary-materials"><div class="card-head"><span class="badge green">MET</span><span class="card-id">supplementary-materials</span><span class="jump off">no anchor</span></div><h4>Supplementary Materials</h4><div class="card-body">Data, code, PsychoPy experiment files, data-procedures PDF and the Reproducibility Statement are on OSF (qwkx6). [Met]</div></article><article class="card green" id="card-url-integrity"><div class="card-head"><span class="badge green">MET</span><span class="card-id">url-integrity</span><span class="jump off">no anchor</span></div><h4>URL Integrity</h4><div class="card-body">All three key URLs/DOIs return HTTP 200: https://osf.io/6spdn/ (preregistration), https://osf.io/qwkx6/overview (data &amp; code) and https://doi.org/10.1101/2025.11.02.686051 (bioRxiv v2). [Met]</div></article><h3 class="panel-src">Editorial summary <span class="cnt">3</span></h3><article class="card grey" id="card-automated-manuscript-screening-metacheck-chetameck-regcheck-app"><div class="card-head"><span class="badge grey">INFO</span><span class="card-id">automated-manuscript-screening-metacheck-chetameck-regcheck-app</span><span class="jump off">no anchor</span></div><h4>Automated manuscript screening (MetaCheck, ChetaMeck &amp; RegCheck.app)</h4><div class="card-body">MetaCheck (hosted server, GROBID XML): Ethics approval OK; Power Analysis &#x27;check&#x27;; StatCheck no errors; Exact P-Values no problems; 14 non-significant p values to frame; 14 of 27 tests missing effect sizes; 0 retractions, 0 miscitations, 0 PubPeer comments.<br>ChetaMeck (filtered): funding, COI and AI-use statements detected; data openly available; 2 preregistrations referenced (OSF 6spdn prereg and OSF qwkx6 data/code); its &#x27;12 possible t/F errors&#x27; are statcheck parser artefacts (sentences reporting several test statistics; official MetaCheck StatCheck clean and every test recomputed exactly); reference-consistency flags (1 uncited, 6 orphan) are parser artefacts.<br>RegCheck.app (OSF 6spdn, psychology dimensions, private): 9 dimensions, 4 potential deviations (inclusion/exclusion criteria, manipulated variables [decoy-size wording], statistical models [added exploratory orientation-by-level analysis and GG corrections], missing data [listwise participant exclusion]), 5 consistent (hypotheses, data source, sample size, measured variables, transformations), 0 unclear.</div></article><article class="card grey" id="card-plagiarism-text-overlap-screening"><div class="card-head"><span class="badge grey">INFO</span><span class="card-id">plagiarism-text-overlap-screening</span><span class="jump off">no anchor</span></div><h4>Plagiarism &amp; text-overlap screening</h4><div class="card-body">Open-corpus PlagCheck (Europe PMC &amp; OpenAlex, 120 of 241 phrases searched): 0.2% text overlap across 1 source, and 0.2% from a source not in the reference list (green).</div></article><article class="card grey" id="card-reproai-computational-reproducibility-check"><div class="card-head"><span class="badge grey">INFO</span><span class="card-id">reproai-computational-reproducibility-check</span><span class="jump off">no anchor</span></div><h4>ReproAI computational reproducibility check</h4><div class="card-body">Exact reproduction: authors&#x27; Decoy.R plus independent R (afex/effectsize) and Python (numpy/pandas/scipy) reimplementations reproduce the main 3x2x4 accuracy RM-ANOVA (n = 42), all level x condition, orientation x condition and orientation x level paired t-tests, the two-way outcome x condition RM-ANOVA, the separate correct/incorrect condition ANOVAs and all paired follow-up t-tests (n = 47), and every reported descriptive value.<br>Four failure modes (REPRO_STANDARDS.md): raw-to-clean label mapping verified correct (congruent decoy matches the large orientation, baseline has no decoy); model specifications match the manuscript exactly; the only stale artifact is the in-script APA comment in Decoy.R; no non-reproduced value required a method note. Register: 0 P0 / 0 P1 / 2 P2 / 4 P3.<br>Key boundary condition: the decoy was selected 1/20,000 times (0.005%), so the study is best read as a boundary-condition demonstration rather than a test of a conventional decoy effect. Decoy-size wording differs between the registration (each dimension 75% -&gt; 56.25% area) and the paper/code (75% of area).</div></article>
+  </div>
+</div>
+<script>
+function toggleTheme() {
+  var d = document.documentElement;
+  d.setAttribute('data-theme', d.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+}
+// clicking a card scrolls to its first highlight (if any)
+document.querySelectorAll('.card .jump').forEach(function(a) {
+  a.addEventListener('click', function(e) {
+    e.preventDefault();
+    var fid = this.closest('.card').id.replace('card-','');
+    var m = document.querySelector('mark[data-find="'+fid+'"]');
+    if (m) { m.scrollIntoView({behavior:'smooth', block:'center'});
+               m.style.outline='2px solid '+getComputedStyle(document.documentElement).getPropertyValue('--accent');
+               setTimeout(function(){m.style.outline='';},1500); }
+  });
+});
+// clicking a highlight scrolls to its card
+document.querySelectorAll('mark[data-find]').forEach(function(m) {
+  m.style.cursor='pointer';
+  m.addEventListener('click', function() {
+    var c = document.getElementById('card-'+this.getAttribute('data-find'));
+    if (c) { c.scrollIntoView({behavior:'smooth', block:'center'}); c.style.outline='2px solid #009dd0'; setTimeout(function(){c.style.outline='';},1500); }
+  });
+});
+</script>
+</body></html>

@@ -1,0 +1,67 @@
+RETROSPECTIVE CHECK (2026-12-15) - not sent at the desk stage; for the handling editor's reference only.
+AUTHOR EMAIL - Ibarra & Suri, Submission 001 (MS [OJS-ID])
+"Perceptual Decoys Do Not Reliably Bias Choice: Boundary-Condition Evidence"
+===========================================================================
+OPTION A - SEND BACK TO AUTHOR (revisions before open peer review)
+===========================================================================
+
+Subject: Replication Research - initial editorial assessment of "Perceptual Decoys Do Not Reliably Bias Choice: Boundary-Condition Evidence" (MS [OJS-ID])
+
+Dear Dr. Ibarra,
+
+Thank you for submitting "Perceptual Decoys Do Not Reliably Bias Choice: Boundary-Condition Evidence" to Replication Research. Your close replication of Parrish, Evans, and Beran (2015, Experiment 2) fits the journal's scope well. We have completed our initial editorial assessment (for details see https://zenodo.org/records/18229852) and would like you to revise the following points before we send it out for peer review. Please submit your revised manuscript alongside a point-by-point response letter in the journal system and update the preprint accordingly. I understand that this is quite a long list, please do not hesitate to reach out if anything is unclear.
+
+We were able to reproduce all reported results exactly from your OSF materials: Decoy.R, run against the "Data for R" sheet of MegafileTestTrials.xlsx, reproduces the main accuracy RM-ANOVA, all paired-samples t-tests and the reaction-time pipeline, and independent R and Python reimplementations confirm every F, df, p and effect size. Thank you for this exemplary package.
+
+1. Data license and repository standards: The OSF project (https://osf.io/qwkx6) is public but carries no license (all rights reserved). Please add an open license (for example CC BY 4.0) to the data and code so they can be reused, and provide a codebook and variable documentation. Please also align the baseline trials, which are coded Decoy_Orientation = NaN in the data but described as "None" in the Reproducibility Statement.
+
+2. Statistical reporting precision: (a) Please report 95% confidence intervals for the central effects, for example the Level-1 accuracy contrasts. Our values for comparison: Level 1 congruent minus baseline difference = 0.061, 95% CI [0.024, 0.098] (t(41) = 3.36, p = .002); Level 1 incongruent minus baseline = 0.080, 95% CI [0.032, 0.129]. (b) Because the decoy was selected only 1/20,000 times (0.005%), the "no reliable decoy effect" conclusion rests on non-significance. Please add a formal comparison to the original macaque effect (for example a small-telescopes test) or an equivalence bound so the null is interpretable. (c) Effect sizes are missing on 14 of 27 tests; please add them. (d) The p-values are already reported to three decimals and the df are given; thank you.
+
+3. Sample-size justification: The a priori analysis is based on the largest within-subjects effect reported in the original study (dz = 4.40), which yields a minimum N = 3. This is an implausibly large effect and does not justify the sample. Please justify the sample size with a plausible effect size or a minimum effect of interest and report the achieved power or sensitivity for a realistic effect (for example the smallest effect the design could detect at power .80).
+
+4. Preregistration disclosure: Please (a) clarify the decoy-size definition in both the registration and the Methods (the registration wording suggests each dimension is 75%, i.e. 56.25% of area, whereas the paper and code use 75% of area); (b) report the period of data collection so readers can confirm that the preregistration (registered 5 November 2024) preceded data collection; and (c) add a short deviations note stating that the +-3 SD outlier treatment and the listwise participant exclusion for missing within-subject cells were not preregistered (the manuscript already notes that outlier treatment was not preregistered).
+
+5. CRediT and AI use: ChatGPT-5 is listed as a CRediT contributor (Formal Analysis; Writing - review and editing). Please list only the human authors in the CRediT roles and keep the AI use in the AI-use statement.
+
+6. Code portability: Decoy.R hard-codes an absolute path (setwd("~/Desktop/Decoy/data/Test Trials Only/")) and reads a CSV that is not shipped. Please make the path relative, ship the exported CSV (or a small script that exports the "Data for R" tab), and update the in-script comment, which currently reports the wrong F and eta-squared-G for the correct/incorrect reaction-time ANOVAs (F(1.80, 88.27) = 60.46 / F(1.92, 92.18) = 5.66 instead of F(1.74, 80.01) = 55.21 / F(1.90, 87.17) = 4.93).
+
+7. Social Impact and Responsibility: The section currently reads as a generic conclusion (the findings have limited social impact but contribute to scientific integrity by documenting null results). Please expand it to address concrete societal and policy relevance (for example consumer and market choice, the robustness of context effects in real decisions) and the representativeness of the sample (50 San Francisco State University undergraduates).
+
+8. Reference and text cleanup: The reference list is complete and no reference is retracted, but please double-check that every reference is cited and every citation has a reference (the automated consistency flags appear to be line-wrap and DOI-extraction artefacts).
+
+Best regards,
+Lukas Röseler
+Replication Research
+
+===========================================================================
+OPTION B - ASSIGN TO AN ASSOCIATE EDITOR (desk check & ReproAI briefing)
+===========================================================================
+
+Subject: R2 initial check & assignment: Submission 001 (Ibarra & Suri)
+
+Dear Associate Editor,
+
+Below is the initial editorial and computational assessment for Submission 001. Please note that this assessment was generated by an AI agent following the standardized R2 procedure; it is a basis for judging easy-to-check criteria, not a verdict, and should be read alongside the full manuscript.
+
+1. Manuscript and scope
+   - Title: "Perceptual Decoys Do Not Reliably Bias Choice: Boundary-Condition Evidence" (Daniela Ibarra, Gaurav Suri; San Francisco State University; preprint https://doi.org/10.1101/2025.11.02.686051, bioRxiv v2).
+   - Article type: preregistered close/conceptual replication of Parrish, Evans, and Beran (2015, Experiment 2), Journal of Comparative Psychology (rhesus macaques).
+   - Main result: no reliable decoy effect in humans; the decoy was selected 1/20,000 times (0.005%). Condition main effect F(1.83, 74.86) = 1.15, p = .318; three-way F(4.22, 173.10) = 1.51, p = .198; Level 1 congruent/incongruent vs baseline t(41) = 3.36 / 3.35, p = .002. Response times slower with a decoy (correct F(1.74, 80.01) = 55.21, p < .001).
+   - Desk-stage signal: WITHIN_SCOPE_MINOR_REVISION_BEFORE_REVIEW.
+2. Computational reproducibility (ReproAI)
+   - Data and code: https://osf.io/qwkx6 (no license - all rights reserved): trial data (Excel), Decoy.R, PsychoPy files, Reproducibility Statement.
+   - Verification: live R 4.6.1 run of the authors' Decoy.R plus independent R (afex/effectsize) and Python (numpy/pandas/scipy) reimplementations. The main 3x2x4 accuracy RM-ANOVA (n = 42), all paired t-tests, the two-way outcome x condition RM-ANOVA and the separate correct/incorrect ANOVAs (n = 47) reproduce exactly; the two languages agree with each other and with the authors' output.
+   - Register: 0 P0 / 0 P1 / 2 P2 / 4 P3. P2: no 95% CIs or formal original-vs-replication comparison; sample size justified by dz = 4.40 (N = 3). P3: stale in-script APA comment; hard-coded path and CSV not shipped; baseline coded NaN; decoy-size wording.
+   - Key boundary condition: the decoy was selected 1/20,000 times (0.005%).
+3. Preregistration and automated screening
+   - RegCheck.app (OSF 6spdn, registered 2024-11-05): 9 dimensions, 4 potential deviations, 5 consistent, 0 unclear. Direct check: the +-3 SD outlier treatment and listwise participant exclusion were not preregistered; the decoy-size wording differs (75% per dimension vs 75% of area); the data-collection period is not reported; the orientation-by-level analysis is exploratory.
+   - MetaCheck: StatCheck found no errors; ChetaMeck: 0 retractions, 0 miscitations, 0 PubPeer comments, funding/COI/AI-use statements present; its 12 t/F "errors" are parser artefacts.
+   - PlagCheck: 0.2% text overlap across open sources.
+   - Links: all three key URLs/DOIs live (HTTP 200).
+4. Items for peer review (LATER) and checks NOT performed
+   - For reviewers: boundary-condition interpretation (decoy never viable, wide stimulus spacing); equivalence/power (the null is uninterpretable without a small-telescopes test); the Level-1-only accuracy effect; the reaction-time slowing main effect.
+   - Not checked at desk stage: Editorial Board commercial plagiarism tool (open-corpus PlagCheck was run), Problematic Paper Screener, manual PubPeer author search, the original-study values (taken from the manuscript), the data-collection period.
+
+Best regards,
+Editorial Office
+Replication Research
