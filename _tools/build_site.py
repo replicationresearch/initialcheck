@@ -715,6 +715,9 @@ def render_index(submissions, out_dir, base, logo):
         else:
             sub_cell = f'<a href="{sid}/">{sid}</a>'
             date_cell = date
+        if s.get("retrospective"):
+            date_cell += ('<span class="signal-note" title="Run after the desk stage with the current pipeline and model setup; '
+                          'not part of the desk assessment">Retrospective check</span>')
         rows.append(
             f'<tr data-id="{int(str(s["id"]))}" data-title="{html.escape(title_text)}" '
             f'data-date="{date}" data-signal="{html.escape(label)}">'
@@ -944,6 +947,7 @@ def render_submission(sid, path, base, out_dir, root_rel="../", versions=None, c
   </div>
 </header>
 {ai_disclaimer.disclaimer_html()}
+{ai_disclaimer.retrospective_html(ai_disclaimer.retrospective_info(findings))}
 {version_bar}
 <div class="r2-actions">
   <a class="btn" href="findings.json" download>JSON</a>
@@ -975,7 +979,7 @@ def iter_submissions(results_dir: Path):
             yield p.name, p
 
 
-def _ensure_subpage_branding(dest: Path, out_dir: Path, logo: Path):
+def _ensure_subpage_branding(dest: Path, out_dir: Path, logo: Path, retro: dict | None = None):
     """Ensure every copied submission subpage under _site/<sid>/ uses the
     /initialcheck logo.png and links to /initialcheck/favicon.png."""
     if logo and logo.exists():
@@ -1013,6 +1017,8 @@ def _ensure_subpage_branding(dest: Path, out_dir: Path, logo: Path):
             if full_bytes is None:
                 full_bytes = html_file.read_bytes()
             full_bytes = ai_disclaimer.inject(full_bytes)
+            if retro and html_file.name != "index.html":
+                full_bytes = ai_disclaimer.inject_retrospective(full_bytes, retro)
             if full_bytes is not None:
                 html_file.write_bytes(full_bytes)
         except Exception:
@@ -1075,7 +1081,7 @@ def build(results_dir: Path, out_dir: Path, base: str, logo: Path):
                     shutil.copyfile(logo, vdest / "logo.png")
                 except Exception:
                     pass
-        _ensure_subpage_branding(dest, out_dir, logo)
+        _ensure_subpage_branding(dest, out_dir, logo, ai_disclaimer.retrospective_info(v1_findings))
 
         latest = versions[-1]
         latest_path = latest["path"]
@@ -1091,6 +1097,7 @@ def build(results_dir: Path, out_dir: Path, base: str, logo: Path):
                     break
         meta.setdefault("title", str(sid))
         meta["date"] = latest["date"]
+        meta["retrospective"] = bool(ai_disclaimer.retrospective_info(latest_findings))
         submissions.append(meta)
 
     if logo and logo.exists():

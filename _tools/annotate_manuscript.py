@@ -623,6 +623,7 @@ mark.h-grey {{ background:#e0e0e0; }}
   <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode">◐</button>
 </header>
 {ai_disclaimer.disclaimer_html()}
+{ai_disclaimer.retrospective_html(ai_disclaimer.retrospective_info_from_dir(Path(args.out).resolve().parent))}
 <div class="banner">Everything is read-only. Highlights are placed automatically
 from the findings; click a highlight or a card to jump between them.
 <b>{anchored}/{len(cards)}</b> findings have at least one highlight in the text.</div>

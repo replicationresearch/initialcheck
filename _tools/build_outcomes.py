@@ -606,6 +606,7 @@ hr{{border:none;border-top:2px solid var(--accent);margin:1.5rem 0}}
 {toc_html}
 <main class="content">
 {ai_disclaimer.disclaimer_html()}
+{ai_disclaimer.retrospective_html(ai_disclaimer.retrospective_info_from_dir(out_dir))}
 {regcheck_banner}
 <h2 id="documents">Documents</h2>
 <ul>{doc_list}</ul>

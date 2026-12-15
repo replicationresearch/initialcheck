@@ -7,7 +7,10 @@ styles so it renders consistently inside third-party report HTML as well.
 """
 from __future__ import annotations
 
+import html
+import json
 import re
+from pathlib import Path
 
 MARKER = "data-r2-ai-disclaimer"
 
@@ -41,4 +44,72 @@ def inject(html_bytes: bytes) -> bytes:
     if not m:
         return html_bytes
     block = ("\n" + disclaimer_html() + "\n").encode("utf-8")
+    return html_bytes[: m.end()] + block + html_bytes[m.end():]
+
+
+# ---------------------------------------------------------------------------
+# Retrospective checks: run after the desk stage with the current pipeline/model setup.
+# findings.json may carry
+#   "retrospective": {"check_date": "2026-12-15", "model": "Claude Opus 5.5",
+#                     "submitted": "2025-11-15", "stage": "Under review (1st round)",
+#                     "checked_version": "bioRxiv v1 (https://doi.org/...)"}
+# ---------------------------------------------------------------------------
+RETRO_MARKER = "data-r2-retrospective"
+RETRO_TITLE = "Retrospective check: not part of the desk assessment"
+
+
+def retrospective_info(findings: dict) -> dict:
+    r = findings.get("retrospective") if isinstance(findings, dict) else None
+    if r is True:
+        return {"_": True}
+    return r if isinstance(r, dict) and r else {}
+
+
+def retrospective_info_from_dir(path) -> dict:
+    try:
+        return retrospective_info(json.loads((Path(path) / "findings.json").read_text(encoding="utf-8")))
+    except Exception:
+        return {}
+
+
+def retrospective_html(info: dict) -> str:
+    """Banner for a check that was run after the desk stage (empty string otherwise)."""
+    if not info:
+        return ""
+    e = lambda k: html.escape(str(info.get(k, "")).strip())
+    when = f" on {e('check_date')}" if info.get("check_date") else ""
+    model = f" ({e('model')})" if info.get("model") else ""
+    ctx = []
+    if info.get("submitted"):
+        ctx.append(f"submitted {e('submitted')}")
+    if info.get("stage"):
+        ctx.append(f"stage when checked: {e('stage')}")
+    ctx_txt = f" ({'; '.join(ctx)})" if ctx else ""
+    ver = f" Version checked: {e('checked_version')}." if info.get("checked_version") else ""
+    text = (
+        f"This check was run retrospectively{when} with the current pipeline and model setup{model}, following the "
+        f"current standardized procedure, after the submission had already passed the desk stage{ctx_txt}. "
+        "It was not carried out at the desk assessment, was not sent to the authors at that stage, and did "
+        f"not inform the editorial decisions taken so far.{ver}"
+    )
+    return (
+        f'<div class="r2-retrospective" role="note" {RETRO_MARKER}="1" '
+        'style="box-sizing:border-box;margin:12px auto;max-width:1100px;padding:10px 16px;'
+        'background:#eef4fb;border:1px solid #9cc0e6;border-left:6px solid #2f6fb3;border-radius:4px;'
+        'color:#102a43;font:14px/1.45 -apple-system,Segoe UI,Calibri,Carlito,Arial,sans-serif;">'
+        f'<strong style="display:block;margin-bottom:2px;">&#8634; {RETRO_TITLE}</strong>'
+        f"{text}</div>"
+    )
+
+
+def inject_retrospective(html_bytes: bytes, info: dict) -> bytes:
+    """Insert the retrospective banner after the AI disclaimer (or after <body>)."""
+    if not info or RETRO_MARKER.encode("utf-8") in html_bytes:
+        return html_bytes
+    block = ("\n" + retrospective_html(info) + "\n").encode("utf-8")
+    m = re.search(rb'<div class="r2-ai-disclaimer"[^>]*>.*?</div>', html_bytes, re.DOTALL)
+    if not m:
+        m = re.search(rb"<body\b[^>]*>", html_bytes, re.IGNORECASE)
+    if not m:
+        return html_bytes
     return html_bytes[: m.end()] + block + html_bytes[m.end():]
