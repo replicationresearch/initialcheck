@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annotated manuscript - No evidence for Nonconscious Goal Pursuit in Novel Environments: A Replication of Eitam et al.&#x27;s (2008) Experiment 2</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<style>
+:root {
+  --bg:#ffffff; --panel:#f6f6f8; --panel2:#eaeaf0; --line:#dcdce4;
+  --text:#1a1a22; --muted:#6b6b7b; --accent:#009dd0; --link:#1a56db;
+  --green:#2e7d32; --yellow:#c9a227; --red:#c0392b; --orange:#e67e22;
+  --blue:#2980b9; --grey:#7f8c8d;
+}
+[data-theme="dark"] {
+  --bg:#1e1e2e; --panel:#27273a; --panel2:#31314a; --line:#3b3b58;
+  --text:#e6e6ee; --muted:#9a9ab5; --accent:#009dd0; --link:#7aa2f7;
+  --green:#2e7d32; --yellow:#c9a227; --red:#c0392b; --orange:#e67e22;
+  --blue:#2980b9; --grey:#7f8c8d;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Segoe UI',system-ui,sans-serif; margin:0; padding:0;
+       background:var(--bg); color:var(--text); line-height:1.5; }
+header { background:var(--panel); padding:18px 32px; border-bottom:1px solid var(--line);
+         display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.header-left { display:flex; align-items:center; gap:16px; }
+.header-left .logo { height:48px; width:auto; }
+header h1 { margin:0 0 4px; font-size:1.2rem; }
+header .sub { color:var(--muted); margin:0; font-size:.85rem; }
+.theme-toggle { background:var(--panel2); color:var(--text); border:1px solid var(--line);
+                width:38px; height:38px; padding:0; border-radius:8px; cursor:pointer; }
+.banner { background:var(--panel); border-left:4px solid var(--accent); margin:16px 32px;
+          padding:12px 16px; border-radius:6px; font-size:.9rem; }
+.layout { display:flex; gap:24px; align-items:flex-start; max-width:1500px;
+          margin:0 auto; padding:0 32px; }
+.content { flex:1 1 auto; min-width:0; max-width:820px; }
+.sidebar { flex:0 0 360px; position:sticky; top:16px; max-height:calc(100vh - 32px);
+           overflow-y:auto; padding-right:4px; }
+@media (max-width: 1100px) {
+  .layout { flex-direction:column; }
+  .sidebar { position:static; max-height:none; width:100%; overflow:visible; }
+}
+
+/* --- manuscript --- */
+.manuscript { font-family:Georgia,'Times New Roman',serif; font-size:1.05rem; }
+.manuscript p { margin:.85rem 0; text-align:justify; }
+.manuscript h3.sec { font-family:'Segoe UI',system-ui,sans-serif; font-size:1.05rem;
+       margin:1.6rem 0 .6rem; padding:.4rem .6rem; background:var(--panel);
+       border-left:4px solid var(--accent); border-radius:4px; }
+.manuscript .cite { color:var(--muted); font-size:.9em; }
+.manuscript .figure { margin:1.2rem 0; padding:.8rem; background:var(--panel);
+       border:1px solid var(--line); border-radius:6px; }
+.manuscript .figure .cap { font-family:'Segoe UI',system-ui,sans-serif;
+       font-size:.8rem; color:var(--muted); margin-bottom:.5rem; }
+.manuscript .figure table { width:100%; border-collapse:collapse; font-size:.85rem;
+       font-family:'Segoe UI',system-ui,sans-serif; }
+.manuscript .figure table td, .manuscript .figure table th { border:1px solid var(--line);
+       padding:3px 6px; vertical-align:top; }
+.manuscript .figdesc { font-size:.85rem; color:var(--muted); font-family:'Segoe UI',system-ui,sans-serif; }
+.manuscript .figimg { color:var(--muted); font-style:italic; padding:1rem 0; }
+.manuscript .note { font-size:.85rem; color:var(--muted); border-top:1px solid var(--line);
+       padding:.5rem 0; font-family:'Segoe UI',system-ui,sans-serif; }
+details.refs { margin-top:2rem; }
+details.refs summary { cursor:pointer; font-weight:600; color:var(--accent); }
+details.refs p { font-size:.9rem; }
+
+/* --- highlights --- */
+mark { padding:0 .1em; border-radius:2px; }
+mark.h-red { background:#ffcdd2; }
+mark.h-orange { background:#ffe0b2; }
+mark.h-yellow { background:#fff3cd; }
+mark.h-green { background:#c8e6c9; }
+mark.h-blue { background:#bbdefb; }
+mark.h-grey { background:#e0e0e0; }
+
+/* --- sidebar cards --- */
+.panel-src { font-size:.85rem; text-transform:uppercase; letter-spacing:.5px;
+       color:var(--muted); border-bottom:1px solid var(--line); padding-bottom:.3rem;
+       margin:1.2rem 0 .5rem; }
+.panel-src .cnt { background:var(--panel2); color:var(--muted); border-radius:10px;
+       padding:1px 8px; font-size:.75em; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:8px;
+       padding:10px 12px; margin:.6rem 0; border-left:4px solid var(--grey); }
+.card.red { border-left-color:var(--red); }
+.card.orange { border-left-color:var(--orange); }
+.card.yellow { border-left-color:var(--yellow); }
+.card.green { border-left-color:var(--green); }
+.card.blue { border-left-color:var(--blue); }
+.card.grey { border-left-color:var(--grey); }
+.card-head { display:flex; align-items:center; gap:8px; margin-bottom:4px; }
+.badge { font-size:.72rem; padding:2px 8px; border-radius:10px; color:#fff; font-weight:700; }
+.badge.red { background:var(--red); } .badge.orange { background:var(--orange); }
+.badge.yellow { background:var(--yellow); } .badge.green { background:var(--green); }
+.badge.blue { background:var(--blue); } .badge.grey { background:var(--grey); }
+.card-id { font-size:.75rem; color:var(--muted); }
+.card .jump { margin-left:auto; font-size:.8rem; color:var(--link); text-decoration:none; }
+.card .jump:hover { text-decoration:underline; }
+.card .jump.off { color:var(--muted); font-size:.72rem; font-style:italic; }
+.card h4 { margin:.1rem 0 .3rem; font-size:.95rem; }
+.card-body { font-size:.85rem; color:var(--text); }
+.card-body strong { color:var(--text); }
+.summary-bar { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:1rem; }
+.summary-bar .s { background:var(--panel); border:1px solid var(--line); border-radius:8px;
+       padding:6px 12px; font-size:.8rem; }
+.summary-bar .s b { display:block; font-size:1.1rem; color:var(--accent); }
+</style></head><body>
+<header>
+  <div class="header-left">
+    <img src="logo.png" alt="R2" class="logo" onerror="this.style.display='none'">
+    <div>
+      <h1>Annotated manuscript</h1>
+      <p class="sub">No evidence for Nonconscious Goal Pursuit in Novel Environments: A Replication of Eitam et al.&#x27;s (2008) Experiment 2 (Submission 013, 2026-12-15)</p>
+    </div>
+  </div>
+  <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode">◐</button>
+</header>
+<div class="r2-ai-disclaimer" role="note" data-r2-ai-disclaimer="1" style="box-sizing:border-box;margin:12px auto;max-width:1100px;padding:10px 16px;background:#fff7e6;border:1px solid #f0c36d;border-left:6px solid #d98e04;border-radius:4px;color:#3d2c00;font:14px/1.45 -apple-system,Segoe UI,Calibri,Carlito,Arial,sans-serif;"><strong style="display:block;margin-bottom:2px;">&#9888; AI-generated assessment: not a final verdict</strong>This is AI-generated output based on R2's standardized initial-check procedure. It is not the final verdict on a submission; it provides an additional basis for judgments on easy-to-check criteria (e.g., whether an ethics statement exists). The editorial team does not adopt any of it without having read the entire article independently of this assessment.</div>
+<div class="r2-retrospective" role="note" data-r2-retrospective="1" style="box-sizing:border-box;margin:12px auto;max-width:1100px;padding:10px 16px;background:#eef4fb;border:1px solid #9cc0e6;border-left:6px solid #2f6fb3;border-radius:4px;color:#102a43;font:14px/1.45 -apple-system,Segoe UI,Calibri,Carlito,Arial,sans-serif;"><strong style="display:block;margin-bottom:2px;">&#8634; Retrospective check: not part of the desk assessment</strong>This check was run retrospectively on 2026-12-15 with the current pipeline and model setup (DeepSeek V4 Flash, reviewed by Claude Opus 5.5), following the current standardized procedure, after the submission had already passed the desk stage (submitted 2026-09-03; stage when checked: Under review (1st round)). It was not carried out at the desk assessment, was not sent to the authors at that stage, and did not inform the editorial decisions taken so far. Version checked: PsyArXiv v1 (https://doi.org/10.31234/osf.io/2wpqe_v1).</div>
+<div class="banner">Everything is read-only. Highlights are placed automatically
+from the findings; click a highlight or a card to jump between them.
+<b>6/36</b> findings have at least one highlight in the text.</div>
+<div class="layout">
+  <div class="content manuscript" id="manuscript">
+<p>1. Background <span class="cite">Eitam, Hassin, and Schul (2008, p. 261)</span> asked the question: &#x27;To what degree can people count on unconscious processes to pilot them toward the future they desire, that is, toward their goals?&quot; Dual-system models have proposed that there are two distinct cognitive systems involved in human reasoning: an associative one that is automatic and more domainspecific and one that is more deliberate and might involve &quot;constructing mental models or simulations of future possibilities&quot; a process that has been called hypothetical thinking <span class="cite">(Evans, 2003, p. 454)</span>.</p><p>The unconscious processes, or nonconscious goal pursuit (NCGP), that Eitam and colleagues are referring to in their question above had typically been assumed to only play a role in the associative reasoning system. Thus, NCGP would only be helpful in facilitating goals through past associations that were not intentional or conscious (e.g., <span class="cite">Kruglanski et al., 2002)</span>. Eitam and colleagues highlighted that consistent with this, the existing research on NCGP focused on domain-specific goals that had strong existing associations. One example of this is the finding that participants are more likely to choose a low-fat food option when the goal of dieting was nonconsciously primed <span class="cite">(Fishbach et al., 2003)</span>. <span class="cite">Eitam, Hassin, and Schul (2008)</span> noted the limited usefulness of NCGP if it could only impact existing, overlearned associations and wanted to see if NCGP could facilitate novel learning, specifically implicit learning. Since implicit learning involves learning something without intending to and without awareness, such learning could not be the result of activating past learning associations. Eitam and colleagues performed two separate experiments where participants were randomly assigned to either a goal-priming (exposed to goal-directed words) or control condition (exposed to neutral words not related to goal achievement). In both experiments they found that those participants in the goal-priming conditions outperformed those in the control conditions on implicit learning tasks even though the NCGP priming words were not necessary or needed for accurate performance on the implicit learning task. Thus, they demonstrated that it was possible for NCGP to facilitate learning in novel environments.</p><p>The only attempt to replicate the findings of <span class="cite">Eitam and colleagues (2008)</span> that we have been able to locate was <span class="cite">Gamble et al.&#x27;s (2014)</span> study which used a comparable goal priming task, but looked at learning on an Alternating Serial Reaction Time (ASRT) task as opposed to the Serial Reaction Time (SRT) task used by Eitam and colleagues. Gamble and colleagues indicated that they used the ASRT in order to address two limitations of the original study. First, they indicated that the ASRT might be a better measure of implicit learning than the SRT as participants are unable to differentiate the sequence they&#x27;ve unconsciously learned from those that they haven&#x27;t even after they have received extensive training on the sequence <span class="cite">(Howard et al. 2004)</span>. They argued that even though Eitam and colleagues did not see a difference in explicit knowledge between their goal-priming and control condition, they did not examine whether or not the explicit knowledge displayed was greater than that expected by chance. Thus, it is possible that it was explicit, and not implicit learning that was being assessed by Eitam and colleagues with the SRT. Second, unlike the SRT which only assessed learning at one time-point (after the four training blocks were administered), the ASRT assesses learning during training, which enabled Howard and colleagues to compare learning in the goal-priming and control conditions throughout training.</p><p>In this replication of <span class="cite">Eitam et al.&#x27;s (2008)</span> experiment 2, the ASRT repeated the pattern to be learned ten times per block and participants experienced fifteen blocks (see <span class="cite">Gamble et al., 2014</span> for additional details). To examine the time-course of learning, and any differences in learning between the goal-priming and control conditions, Gamble et al.</p><p>divided the fifteen blocks into 5 epochs of time, with each epoch being made up of 3 blocks (no justification was provided for creating 5 epochs in this manner). Because Gamble et al. looked at different epochs, their examination of learning differences between the two groups involved testing the main effect of group (goal-priming versus control) as well as a 3-way interaction of group by triplet type by epoch; the response time comparison of high to low probability triplet types was used as the indicator of sequence learning (see <span class="cite">Gamble et al. for details)</span>. Although neither the group (p &gt; .10) nor group by triplet type by epoch (p = .07) achieved statistical significance, the authors used the .07 as evidence of a &#x27;marginal&#x27; interaction that justified comparing the group by triplet type interaction at different epochs.</p><p>Although none of the interactions were significant for any of the 5 epochs, the authors indicated that they found a &quot;trend toward learning differences between the two groups&quot; <span class="cite">(Gamble et al.,</span><span class="cite">p. 3639</span>) such that the goal-priming condition showed faster responding (i.e., enhanced implicit learning) in the second epoch (p = .067), whereas the control condition showed faster responding in the fourth epoch (p = .077). <span class="cite">Gamble et al. (2014)</span> conducted a second experiment which was the same as the first except they had 15 epochs (45 blocks) of the ASRT task instead of 5 epochs. Gamble and colleagues indicated that this was to &quot;replicate these findings, and also to allow extended training in the ASRT to better determine the time course of the goal motivation effect&quot; (p.</p><p>3640). This time they did find a significant group by triplet type by epoch interaction, p = .03, with post-hoc tests revealing enhanced implicit learning in the goal-priming condition during the fourth epoch (p = .006), enhanced implicit learning in the control condition during the sixth epoch (p = .02), and no significant differences in implicit learning between the goalpriming and control groups for any other epoch.</p><p>Given that there has never been a study that attempted to replicate the exact methods of <span class="cite">Eitam, Hassin, and Schul&#x27;s (2008)</span> second experiment, and that there were somewhat mixed findings for the one study that did a replication with a different outcome measure, the present study sought to do as close to an exact replication as possible to see if the finding that NCGP enhances implicit learning could be replicated. Experiment 2 was the one replicated because this study was conducted as part of the Reproducibility Project: Psychology, which asked researchers to replicate the final study in an article (if there were multiple studies).</p><p>Although a sample size was collected to yield a power of .80 to detect the original effect size when running the same analyses as Eitam and colleagues, <mark class="h-ADV-001" data-find="ADV-001">additional analyses</mark> were conducted which resulted in 99.5% power to detect the original effect. In an effort to match the procedures and materials of the original study as closely as possible, we consulted with the original authors and asked for their materials; all materials requested were graciously provided.</p><h3 class="sec" id="sec-social-impact-responsibility">1.1. Social Impact &amp; Responsibility</h3><p>If NCGP can enhance implicit learning, this has potential implications for society with regards to how people might enhance their ability to work towards goals. However, the use of nonconscious goal priming also carries potential risks; for example, people engaging in phishing attacks might use NCGP to activate somebody&#x27;s goals related to financial outcomes which might make them more susceptible to being scammed by the phishing attack. However, many of the potential risks are related to NCGP more generally and not specific to the research hypothesis being replicated here, which is specific to NCGP and implicit learning.</p><p>1.2. Original and Replication Study References APA-formatted reference with DOI Original Eitam, B., Hassin, R. R., &amp; Schul, Y. (2008). Nonconscious goal pursuit in novel environments: The case of implicit learning. Psychological Science, 19, 261-267. <span class="cite">https://doi.org/10.1111/j.1467-9280.2008.02078.x</span> Replication Prenoveau, J. M., &amp; Kirkhart, M. W. No evidence for Nonconscious Goal Pursuit in Novel Environments: A Replication of Eitam et al.&#x27;s (2008) Experiment 2.</p><p><span class="cite">https://osf.io/edcr7</span> </p><h3 class="sec" id="sec-replicated-study-and-hypothesis">1.3. Replicated Study and Hypothesis</h3><p>While the original article conducted and reported two experiments, we replicated Experiment 2, &#x27;Unintentional Learning&#x27;. The main hypothesis of this experiment that we were re-testing was that participants who were primed for NCGP would show greater learning on an implicit learning task (the serial reaction time, or SRT, task) than those in a control condition who were not primed for NCGP.</p><h3 class="sec" id="sec-methods">2. Methods</h3><h3 class="sec" id="sec-proposed-materials-and-procedures">2.1. Proposed Materials and Procedures</h3><p>This section details the proposed methods and procedures that were originally specified in the preregistration of this replication. Preregistration and materials can be found at <span class="cite">https://osf.io/edcr7</span>. Deviations from these materials and procedures are documented in Section 2.2 below.</p><h3 class="sec" id="sec-materials">Materials</h3><p>Goal priming task. The NCGP priming task was a word-search puzzle. An 11 x 11 array of letters comprised the word-search task, within which the participants were asked to locate 13 target words. Six words were the same for both conditions (blue, building, candle, chair, stamp, and tree). For the goal-directed condition seven of the words were associated with achievement (ambitious, competition, excellence, first, goal, racing, and win). For the control condition seven motivationally neutral words of approximately the same length were used instead (carpeting, diamonds, farm, hat, limestone, table, and window).</p><p>Priming awareness probes. Awareness probes were used to assess the extent to which &quot;participants believed the cover story, and whether they had any suspicion regarding the priming manipulation. First, they were asked to speculate, in their own words, on the &#x27;purpose of the word-search task&#x27; (which served as the priming manipulation). Next, they were asked &#x27;whether there was anything noteworthy in the word-search task,&#x27; and last, they were asked directly whether the word-search task had affected their performance&quot; <span class="cite">(Eitam et al., 2008, p. 263)</span> on the SRT task.</p><h3 class="sec" id="sec-srt-task">SRT task.</h3><p>A widely used incidental-learning task, the serial reaction time task (SRT; <span class="cite">Nissen &amp; Bullemer, 1987)</span> was used as a measure of implicit learning. It is widely accepted that participants can demonstrate significant learning of complex sequences in this task without intention or awareness of the predictability of the sequences.</p><p>DirectRT software was used to deliver the SRT task. An SRT block was made up of 50 trials; an SRT trial consisted of a circle being displayed to participants on a computer screen in one of four possible locations along a horizontal line <span class="cite">(Eitam et al., 2008)</span>.</p><p>Participants were told to record the location of the circle by pressing the number key which corresponded to the circle&#x27;s relative location on the screen: 3 for the far left location, 5 for the second to the left location, 7 for the second to the right location, and 9 for the far right location. As soon as participants pressed one of these keys, the circle vanished from the screen and 200 ms later, another circle appeared at one of the four locations. If the participant responded incorrectly, a red &#x27;X&#x27; would appear in the middle of the screen; the X and displayed circle would both continue to be displayed until the correct number key was entered <span class="cite">(Eitam et al., 2008, p. 264)</span>.</p><p>During the first block (50 trials), the circle location was random <span class="cite">(Eitam et al., 2008, p. 264)</span>. This practice block allowed participants to get used to doing the SRT task and the circle locations were randomized because if they wouldn&#x27;t think there was a specified sequence, they would be less likely to attempt to try to explicitly learn a sequence. After the practice block, participants received four training blocks: the order of circle locations was fixed at 3759757975 and this sequence was repeated five times in each block <span class="cite">(Eitam et al., 2008)</span>.</p><p>After these training blocks, participants were administered three &#x27;test&#x27; blocks <span class="cite">(Eitam et al., 2008)</span>. The first and third of these blocks, which Eitam et al. called &#x27;random&#x27; blocks, involved random presentation of circle locations with the following two constraints: the circle appeared at the same frequency in each location in the random blocks as in the fixedsequence training blocks and the circle never consecutively appeared in the same location.</p><p>Circle locations in the second test block were presented in the same order as that of the four earlier training blocks <span class="cite">(Eitam et al., 2008)</span>. As described below in the Analysis Plan section, reaction time is used as an indicator of incidental learning by comparing reaction times during the test fixed block to reaction times during the test random blocks.</p><p>SRT task awareness probes. To determine if participants were aware that there was a repeating fixed sequence of circle locations during certain blocks, they were asked to describe the circle location sequence in their own words and these descriptions were scored using a modified version of <span class="cite">Seger&#x27;s (1997)</span> scoring <span class="cite">(Eitam et al., 2008)</span>. Participants were then informed that the circle locations had been displayed in a fixed order and they were asked to indicate the circle location order for a sequence of 10 locations. Participants were assigned a knowledge score ranging from 0 (no knowledge) to 10 (full knowledge) based on a scoring algorithm that compared their sequence to that of the sequence used in the training blocks <span class="cite">(Eitam et al., 2008)</span>.</p><h3 class="sec" id="sec-self-reported-explicit-achievement-motivation">Self-reported explicit achievement motivation.</h3><p>Participants completed three Likerttype items on a 9-point scale ranging from 1 (not at all important) to 9 (very important) to assess their explicit achievement motivation: how important it was for them to respond quickly, how important it was for them to respond accurately, and how important it was for them to succeed. <span class="cite">(Eitam et al., 2008, p. 264)</span>.</p><h3 class="sec" id="sec-self-reported-intention-to-learn-sequence">Self-reported intention to learn sequence.</h3><p>Using the same Likert-type scale described above, participants were asked how important it was for them to learn the sequence of the circle locations <span class="cite">(Eitam et al., 2008)</span>.</p><h3 class="sec" id="sec-procedure">Procedure</h3><p>All participants were provided with a consent form prior to participation. A research assistant reviewed the key points of the consent form with participants and answered any questions they had as part of the informed consent process. The consent form detailed the fact that participants would be completing two unrelated experiments, with the first -a wordsearch task -being described as a pilot experiment for a task that will be used in future research. The second experiment, the &#x27;main study&#x27; was described as a cognitive investigation of college student reaction times.</p><p>Block randomization was used to randomly assign participants to either the goalpriming or control condition <span class="cite">(Eitam et al., 2008)</span>. Participants in both conditions were given a paper handout with an 11 by 11 letter array and were instructed to find and circle 13 words.</p><p>As detailed above, seven of the words in the goal-priming condition were associated with achievement; in the control condition, these were replaced with seven motivationally neutral words of approximately the same length <span class="cite">(Eitam et al., 2008)</span>.</p><p>Participants were thanked after completing the word-search task and were then brought to a computer station and asked to complete the &#x27;second experiment&#x27; <span class="cite">(Eitam et al., 2008)</span>. Participants then completed the eight blocks (fifty trials each) of the SRT task described above: a practice block (random circle location), four training blocks (fixed circle location), a random test block (random circle location), a test block (fixed circle location), and a random test block (random circle location). Participants were instructed to press the number key corresponding to the circle location; no information was provided about the learnable fixed pattern <span class="cite">(Eitam et al., 2008)</span>.</p><p>Upon completion of the eight SRT task blocks, participants were administered the SRT task awareness probes, self-reported achievement motivation items, self-reported intention to learn sequence item, and priming awareness probes <span class="cite">(Eitam et al., 2008)</span>.</p><h3 class="sec" id="sec-analysis-plan">Analysis Plan</h3><p>Participants&#x27; data were excluded from the analyses if they demonstrated awareness of the motivation link between the goal-priming word-search task and the SRT task. In addition, participants&#x27; whose learning performance on the SRT task was 4 standard deviations from the mean were also excluded.</p><h3 class="sec" id="sec-srt-learning">SRT learning.</h3><p>The index of SRT learning was calculated by subtracting the average response time of the two random blocks from the response time of the fixed block. Thus, larger negative difference scores are indicative of greater learning. Typically, only correct responses are used to assess learning differences; although it is not explicitly stated in the original manuscript, it was confirmed with the authors that this is what was done in the original study, so that is what was done in the replication. The mean difference score for the control condition was then compared to the mean difference score for the experimental condition using an independent samples t-test. Likewise, to assure that the differences observed between the control and experimental condition was due to improvements in learning the fixed sequence, the means for the two random blocks of trials were compared for the two conditions using an independent samples t-test. Finally, as done in the original study, mean reaction times for the experimental and control conditions were compared regardless of type of test block. An index of SRT learning using the median, rather than mean, response times was also calculated because the original article indicated that an analysis using the median response times produced an identical pattern of results to that of the mean response times.</p><h3 class="sec" id="sec-explicit-achievement-motivation">Explicit achievement motivation.</h3><p>A series of t-tests were conducted to determine if the control and experimental groups differed on their explicit motivation when performing the SRT task. Specifically, the mean answers on the post-experimental questionnaire about performing the SRT task accurately, quickly, and general desire to succeed at the task were each compared with a t-test. Intention to learn the fixed sequence was also compared between the two groups with a t-test.</p><p>Explicit knowledge of the SRT task. Additional t-test analyses were conducted for the two measures of explicit knowledge about the SRT task, specifically the degree of accuracy of describing the SRT task in their own words, and the accuracy of their graphic predictions of the fixed sequence in the SRT task.</p><h3 class="sec" id="sec-additional-analyses"><mark class="h-ADV-001" data-find="ADV-001">Additional Analyses</mark>.</h3><p>Although not done in the original study, the authors&#x27; preregistration proposed doing additional analyses for the replication in an a priori manner.</p><p>Specifically, the design of this study lends itself well to using a repeated-measures ANOVA to test the effect of the manipulation on implicit learning (as compared to the multiple t-tests used in the original manuscript). Therefore, the authors proposed to examine the impact of the manipulation on implicit learning by using a 2 (condition: experimental vs. control) x 2 (test block type: fixed vs. random) ANOVA looking at response times, where condition is a between-subjects factor and test block type is a within-subjects factor. The question under investigation would be examined by testing the interaction of condition and block type: one would expect a significant interaction such that those in the experimental condition show a significantly larger decrease in response time when comparing random to fixed blocks than those in the control condition. If the interactive effect is as large as the observed effect size in the original manuscript (Cohen&#x27;s d = .451 translates to an effect f = .226), then for an alpha of 0.05, a correlation among measures of 0 (most conservative possible), and a nonsphericity correction of 1, the planned sample size of 158 would yield a power of 99.5%.</p><h3 class="sec" id="sec-a-priori-sample-size-determination">A Priori Sample Size Determination</h3><p>The effect size for the finding that has been targeted for replication is a Cohen&#x27;s d of .451. Consistent with the original study, a two-tailed test with an alpha of .05 was used.</p><p>Assuming an equal number of participants in each group, a sample size of 158 participants are needed to achieve a power of 80% to detect an effect this large or larger. Although this sample size was targeted to give a power of 80% to detect an effect size as large, or larger, than that found in the original study, additional analyses were proposed which resulted in 99.5% power to detect this effect with a sample size of 158 (see additional analyses above).</p><h3 class="sec" id="sec-sample">Sample</h3><p>As with the original study, participants were undergraduate university students recruited from an Introduction to Psychology course pool of volunteers who received course credit for participation, or were from the general student body who received nominal monetary compensation for participation. Students were recruited from Loyola University Maryland, a private, liberal-arts school that is located in the Mid-Atlantic region of the United States. at the time of recruitment, there were approximately 4,000 undergraduates, roughly 60% were female, and the ethnic distribution of the students at Loyola as determined by self-report was approximately: 78% Caucasian, 10% Hispanic, 4% African American, 3%</p><p>Asian, 3% two or more ethnicities, less than 1% American Indian / Alaskan Native, and less than 1% Pacific Islander / Hawaiian Native. The majority of students, roughly 73%, came from the Middle States region, which includes Delaware, the District of Columbia, Maryland, New Jersey, New York, and Pennsylvania.</p><p>Given the target sample size of 158, 79 participants with usable data were needed in each condition. Because the data was not scored and analyzed during the data collection time period, and because those scoring the data were blinded to condition, data was collected for 206 participants with the expectation that this would provide at least 79 usable cases in each condition and the first 79 usable cases in each condition would be used for the analyses in order to provide a power of .80 based on the original effect size.</p><p>Of the first 79 participants run in the goal-priming condition, 5 had to be excluded.</p><p>One participant had to be excluded because it was suspected that they were aware of the motivation link between the goal-priming word-search task and the SRT task. The other four participants had to be excluded for technical reasons (see section 2.2 Deviations from the Proposed Materials and Procedures below for details). Thus, goal-priming participants 80 through 84 were included in the sample. Of the first 79 participants run in the control condition, 4 had to be excluded for technical reasons. Thus, control participants 80 through 83 were included in the sample. Two participants, one in each condition, had SRT learning scores (-486.5 and -472.9) that were 4 or more standard deviations from the mean of the SRT learning scores of the 158 participants (M = -33.4, SD = 72.5); as done in the original paper, negative numbers indicate learning: faster times in the fixed sequence block relative to the two random blocks. The next participant in the goal-priming condition had technical difficulties so the subsequent participant was included to bring the sample size of the goalpriming condition to 79. The next participant in the control condition was included to bring the control condition sample size to 79. Thus, data was used for 79 of the first 86 participants in the goal-priming condition; 5 were excluded for technical reasons, 1 was excluded because it was suspected that they were aware of the motivation link between the goal-priming wordsearch task and the SRT task, and 1 was excluded because their SRT learning score was 4 standard deviations from the mean of the SRT learning scores. Data was used for 79 of the first 84 participants in the control condition; 4 were excluded for technical reasons and 1 was excluded because their SRT learning score was 4 standard deviations from the mean of the SRT learning scores.</p><h3 class="sec" id="sec-deviations-from-the-proposed-materials-and-procedures">2.2. Deviations from the Proposed Materials and Procedures</h3><p>Although the originally proposed and preregistered method plan did not explicitly state that participant age and gender would be assessed, it could be inferred that they would be assessed by the fact that age and gender of the sample was discussed. However, we forgot to assess this information and did not realize they we were not collecting it (when we should have been) until after the first 115 participants had been run. At this point, questions to assess gender and age were added to the very end of the procedure (so that subsequent participants&#x27; experience of the remainder of the experiment would be no different from the first 115 participants). After IRB approval was obtained, gender and age data was sought from the first 115 participants by sending them a follow-up email. However, not all participants responded to provide this information. For the 115 of 158 who did provide gender and age data, 74.8%</p><p>(n = 86) were female and the mean age was 19.65 (SD = 1.1).</p><p>Although &#x27;technical reasons&#x27; were not given as exclusionary criteria in the original methods, it was deemed necessary to include technical reasons as an exclusionary criterion after we reviewed all participant data. Of all those excluded for technical reasons, the majority of participants excluded did not have response time data for the SRT task because the task shut down before the relevant blocks were recorded. Therefore, they could not be included in the key analysis (SRT learning) because they did not have data for this variable.</p><p>One participant did have data for these blocks, but was excluded because they had already run part-way through the SRT task before it shut down. After the task shut down, the research assistant restarted the task at the beginning. Therefore, this participant&#x27;s learning history would be different than that of all the other participants (they underwent more training blocks than other participants).</p><p>A couple of the variables assessed required subjective assessment of the responses provided by participants (e.g., knowledge of the motivation link between the word-search task and the SRT task, degree of accuracy of describing the SRT sequence in their own words). The original method section did not provide detail as to how these variables would be assessed. The scoring protocol for these (and other) variables are provided at <span class="cite">https://osf.io/edcr7</span>. These variables were first scored by research assistants who were blind to condition during scoring. The variables assessing suspected knowledge of the motivation link between the word-search task and the SRT task were then verified by the two primary researchers who were also blind to condition while scoring participant responses.  </p><h3 class="sec" id="sec-original-and-replication-study-features">2.3. Original and Replication Study Features</h3><h3 class="sec" id="sec-involvement-of-original-authors">2.5. Involvement of Original Authors</h3><p>Drs. Hassin and Eitam were contacted during the design stage of the replication and they were incredibly generous in sharing materials and helpful in answering questions. As far as we can tell, they provided us with all the materials that they used for the original study, including the coding used for the SRT task, the written materials provided to participants, and the instructions guiding the researchers who were carrying out the protocols. They also answered all questions that we put to them about how the experiment was carried out, the laboratory set-up, etc.</p><h3 class="sec" id="sec-sample-size-justification">2.6. Sample Size Justification</h3><p>As detailed above, the target sample size was 158 participants (79 per condition) to achieve 80% power to detect the original effect size with a two-tailed test for an alpha of 0.05. As also noted above, this sample size provided a power of 99.5% when the hypothesis of interest was tested by examining the interaction of a repeated-measures ANOVA.</p><h3 class="sec" id="sec-preregistration">2.7. Preregistration</h3><p>Link for preregistration Type of template Original Replication <span class="cite">https://osf.io/edcr7</span> Replication Recipe</p><h3 class="sec" id="sec-results">3. Results</h3><h3 class="sec" id="sec-srt-learning">SRT learning</h3><p>Figure <span class="cite">1</span> presents the mean RTs of correct responses in the three test blocks. The average learning score (average fixed block response time minus the average response time of the two random blocks) for those in the goal priming condition (M = -22.3, SD = 51.3) was not significantly different from those in the control condition (M = -33.1, SD = 52.1), t(156) = 1.318, p = .189, d = -0.21. When averaging across all participants and all three blocks, the average accuracy was 93.3%: out of 150 trials, the mean number of correct trials was 139.96 (SD = 8.65). The average accuracy did not differ between groups for any of the three blocks, <mark class="h-statistical-reporting-issues" data-find="statistical-reporting-issues">all ts(156) &lt; 1.71</mark>.</p><p>Although the average SRT learning score for those in the goal priming condition was not significantly different from those in the control condition, response time performance in the two random blocks was still compared, as done in the original study, to determine if one condition showed enhanced performance in general (not necessarily related to learning). No significant differences were found between the goal priming and control conditions when using either mean or median response times, <mark class="h-statistical-reporting-issues" data-find="statistical-reporting-issues">all ts(156) &lt; 1.25</mark>.</p><h3 class="sec" id="sec-explicit-achievement-motivation">Explicit achievement motivation</h3><p>The average score for explicit motivation to perform the SRT task accurately did not differ significantly between the goal priming condition (M = 7.6, SD = 1.3) and the control condition (M = 7.7, SD = 1.1), t(156) = -.514, p = .608, d = 0.08. The average score for explicit motivation to perform the SRT task quickly did not differ significantly between the goal priming condition (M = 7.2, SD = 1.4) and the control condition (M = 7.2, SD = 1.4), t(156) = -.229, p = .819, d = 0.04. The average score for explicit motivation to generally succeed at the task did not differ significantly between the goal priming condition (M = 7.3, SD = 1.5) and the control condition (M = 7.4, SD = 1.3), t(156) = -.409, p = .683, d = 0.07.</p><p>The average score for explicit motivation to learn the fixed sequence did not differ significantly between the goal priming condition (M = 5.5, SD = 2.5) and the control condition (M = 5.0, SD = 2.7), t(156) = 1.354, p = .178, d = -0.22.</p><h3 class="sec" id="sec-explicit-knowledge-of-the-srt-task">Explicit knowledge of the SRT task</h3><p>Explicit knowledge of the fixed sequence order as measured by the degree of accuracy in describing the SRT task in their own words did not differ significantly between the goal priming condition (M = 1.9, SD = 1.2) and the control condition (M = 2.1, SD = 1.2), t(156) = -0.668, p = .505, d = 0.11. Explicit knowledge of the fixed sequence order as measured by their graphic predictions of the fixed sequence in the SRT task was not significantly different when comparing the goal priming condition (M = 4.0, SD = 1.9) and the control condition (M = 3.4, SD = 2.0), t(156) = 1.949, p = .053, d = -0.31.</p><h3 class="sec" id="sec-additional-analyses">Additional analyses</h3><h3 class="sec" id="sec-original-key-statistical-result-and-interpretation-claim">3.1. Original key statistical result and interpretation (&quot;claim&quot;)</h3><p>&quot;As hypothesized, primed participants learned more than participants in the control group, t(84) = 2.09, prep = .92, d = 0.45&quot; <span class="cite">(Eitam et al., 2008, p. 265)</span>.</p><p>&quot;The results of the second experiment, which used the SRT task, replicated this pattern. Goal priming led to improved learning, even though learning was incidental and implicit&quot; <span class="cite">(Eitam et al., 2008, pp. 265-266)</span>. The authors did not report a confidence interval so the 95% confidence interval was calculated by the replication authors using the means, standard deviations, and sample sizes reported in the original research.</p><h3 class="sec" id="sec-comparison-of-effect-sizes-between-original-study-and-replication">3.2. Comparison of Effect Sizes Between Original Study and Replication</h3><h3 class="sec" id="sec-further-results">3.3. Further results</h3><p>As noted above, the authors preregistered an additional analysis in an a priori manner. Specifically, SRT learning was also examined using a <mark class="h-ADV-001" data-find="ADV-001">2 (condition: goal priming vs. control) x 2 (block type: test fixed vs. test random)</mark> ANOVA looking at response times, where condition is a between-subjects factor and block type is a within-subjects factor. There was not a significant main effect of condition, F(1, 156) = 0.85, p = .359, η2 = .01. Not surprisingly, there was a large, significant effect of block type on response times, F(2, 312) = 20.14, p &lt; .001, η2 = .11. Examination of this effect of block type revealed that the average response time during the two random blocks was significantly slower than that of the fixed sequence block, F(1, 156) = 45.35, p &lt; .001, η2 = .23; in other words, implicit learning had occurred for participants in both conditions. However, the hypothesized block by condition interaction was not significant, F(2, 312) = 0.88, p = .42, η2 = .01.</p><h3 class="sec" id="sec-dataset-and-materials-link">3.4. Dataset and Materials link</h3><p>SPSS dataset with raw and processed data as well as SPSS syntax for analyses and SPSS output for results can be found at <span class="cite">https://osf.io/br2id/overview</span>.</p><h3 class="sec" id="sec-object-file-name">3.5. Object/file name</h3><p>The exact name of the dataset used to arrive at the replication results is SPSS dataset replication of Study 2 Eitam et al 2008 PS.sav.</p><h3 class="sec" id="sec-limits-to-sharing">3.6. Limits to sharing</h3><p><mark class="h-ADV-005" data-find="ADV-005">There are no limits to sharing</mark> and all data and materials can be found at <span class="cite">https://osf.io/edcr7</span>.</p><h3 class="sec" id="sec-forrt-replication-database-fred-entry">3.4. FORRT Replication Database (FReD) Entry</h3><p>The results of the current replication have already been entered into the FORRT Replication Database.</p><h3 class="sec" id="sec-evaluation">4. Evaluation</h3><p>Please carefully describe everything you learned from your replication. This may include acknowledging strengths and limitations of the original or replication study or materials, recommendations for future research on the topic, or how the findings are related to other studies in the area or previous replication studies. Make sure to use neutral and descriptive language.</p><p>The current study did not replicate the primary finding from <span class="cite">Eitam and colleagues&#x27; (2008)</span> experiment 2 that individuals who engaged in a nonconscious goal priming task performed better on an implicit learning task than those participants who did not engage in a goal priming task. The direction of the expected effect was actually reversed, with the control group having a larger mean learning score than that of the goal priming group; however, the difference between the groups was not statistically significant. <span class="cite">Gamble et al. (2014)</span> examined the time course of learning differences between a goal priming group and control group and found that there was no difference between the two groups initially, then the goal priming group outperformed the control group, then there was no difference between them again, then the control group outperformed the goal priming group, and then there was no difference between them for the remainder of the experiment. They saw a similar pattern in two experiments that they ran, but the findings were not statistically significant in the first experiment. Also, although the pattern was the same, the time period they saw the differences were not the same for the two experiments <span class="cite">(Gamble et al., 2014)</span>.</p><p>Thus, it is possible that the goal priming condition in the present study would have outperformed the control condition at some time point, but that unlike the original study <span class="cite">(Eitam et al., 2008)</span>, that time point did not coincide with when the test of learning occurred.</p><p>There are a few differences between the current replication and the original study that might have contributed to changing when the goal priming effect materialized; these differences may have contributed to the failure to replicate the primary result of the original study in other ways too.</p><p>Probably the most obvious differences between the two studies were cultural ones related to where the study was carried out and who participated in it. Specifically, the original study was conducted in Israel, with participants who were attending school there, and using materials presented in Hebrew, which was likely the native language of most if not all of the participants. Conversely, the replication was carried out in the United States, with participants attending school in the United States, using materials presented in English, which was likely participants&#x27; native language. While the replication materials were translated by someone who was fluent in both Hebrew and English, it is still possible that linguistic and cultural differences played a role in the different outcomes of the two studies. Even though efforts were made to assure equivalency between the original Hebrew words and the English words used in the replication, it is possible that the cultural meaning of the achievement words was more profound in the context of the Hebrew language in the Israeli culture relative to the English language in the American culture.</p><p>Also, while participants in both studies were enrolled in an institution of higher learning, the average age of participants in the original study (M = 23.9 years) was higher than the average age of the replication study participants (M = 19.65, SD = 1.1). Another demographic difference was a higher proportion of female participants in the replication study (74.8%) as compared to the original study (60.5%). It is possible that cultural, demographic, or the interaction of the two contributed to the failure to replicate the original study&#x27;s primary finding of NCGP resulting in greater implicit learning. Additional research is needed to better understand the conditions under which nonconscious goal pursuit impacts implicit learning. Specifically, the extent to which these effects may differ based on age, gender, and/or culture as well as the extent to which these effects are impacted by time.</p><p>While the primary result from the original study was not replicated, we did replicate the long-standing finding that the implicit learning of complex patterns can occur without intention or awareness. Consistent with the original study <span class="cite">(Eitam et al., 2008)</span>, all participants regardless of condition demonstrated significant implicit learning: their mean response times during the fixed test blocks were significantly faster than their mean response times during random blocks. Thus, our results are consistent with a large body of research which shows that humans are able to acquire and apply complex knowledge without intention or awareness.</p><h3 class="sec" id="sec-feedback-from-the-original-study-s-authors">4.1. Feedback from the original study&#x27;s authors</h3><p>As part of the Reproducibility Project: Psychology (Open Science Collaboration, 2015), the authors of the original study were asked if they would like to provide any commentary on our replication attempt and that this commentary would be uploaded as a supplementary file on our OSF website. The authors took us up on this offer and their reply can be found at <span class="cite">https://osf.io/edcr7</span> (reaction to replication final.docx).</p><h3 class="sec" id="sec-limitations-and-recommendations-for-future-replications">4.2. Limitations and Recommendations for Future Replications</h3><p>As indicated above, the generalizability of this study&#x27;s finding is limited by the demographic and cultural make-up of its participants. Future work could examine the extent to which demographic and cultural variables might be moderators of the relation between NCGP and implicit learning. Also, aside from the present study, only one other study that we have been able to find has attempted to <span class="cite">replicate Eitam et al.&#x27;s (2008)</span> finding and while one of their two experiments found significant effects, they were transient and the effect actually reversed (also in a transient manner). Therefore, it would also be important to do more research examining the time course of the impacts of NCGP.</p><h3 class="sec" id="sec-brief-evaluation">4.3. Brief Evaluation</h3><p>The replication was an informative failure to replicate: the replication study worked as planned, but findings did not confirm the original results. 470 480 490 500 510 520 530 Random Fixed Random Response Time (Ms) Test Blocks</p><h3 class="sec" id="sec-goal-primed-control">Goal Primed Control</h3><div class="figure"><div class="cap">Figure 1 .</div><div class="figdesc">Figure 1. Response times of the goal-priming and control groups in the three test blocks.</div></div><div class="figure"><div class="cap">Table 1</div><table><tr><td>Study Feature</td><td>Original Study</td><td colspan="2">Replication Study Justification and</td></tr><tr><td></td><td></td><td></td><td>Possible Effect on</td></tr><tr><td></td><td></td><td></td><td>Interpretability</td></tr><tr><td>Data collection</td><td>Prior to 2009</td><td colspan="2">10/2013 -04/2014 Does not apply.</td></tr><tr><td>time</td><td></td><td></td><td></td></tr><tr><td>Language of</td><td>Hebrew</td><td>English</td><td>Participants in</td></tr><tr><td>written materials</td><td></td><td></td><td>replication were</td></tr><tr><td>(e.g., consent form,</td><td></td><td></td><td>English.</td></tr><tr><td>word-search task)</td><td></td><td></td><td></td></tr></table><div class="figdesc">Differences Between the Original and the Replication Study.</div></div><div class="figure"><div class="cap">Table 2</div><table><tr><td>Study Feature</td><td>Closeness rating:</td><td>Justification for closeness rating</td></tr><tr><td></td><td>exact, close, different,</td><td></td></tr><tr><td></td><td>or does not apply.</td><td></td></tr><tr><td>Instructions</td><td>Close</td><td>Replication materials were</td></tr><tr><td></td><td></td><td>translated into English from the</td></tr><tr><td></td><td></td><td>original Hebrew materials.</td></tr><tr><td>Measures</td><td>Close</td><td>Replication materials were</td></tr><tr><td></td><td></td><td>translated into English from the</td></tr><tr><td></td><td></td><td>original Hebrew materials.</td></tr><tr><td colspan="2">Stimuli: Word-search Close</td><td>Replication materials were</td></tr><tr><td></td><td></td><td>translated into English from the</td></tr><tr><td></td><td></td><td>original Hebrew materials.</td></tr><tr><td>Stimuli: SRT task</td><td>Exact</td><td>The program and image(s)</td></tr><tr><td></td><td></td><td>displayed as part of the task was</td></tr><tr><td></td><td></td><td>the same in the replication as in</td></tr><tr><td></td><td></td><td>the original.</td></tr></table><div class="figdesc">Replication Closeness According to Features Proposed by<span class="cite">Brandt et al. (2014)</span> </div></div><div class="figure"><div class="cap">Table 3</div><table><tr><td></td><td>N</td><td>Test</td><td>p-</td><td>Test</td><td>Effect Size</td><td>Effect</td><td>Calculation</td></tr><tr><td></td><td></td><td>statistic</td><td>value</td><td>tails</td><td>Value (95%</td><td>Size</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>C.I.)</td><td>Type</td></tr><tr><td colspan="8">Hypothesis: implicit learning as indexed by the difference in response time between the</td></tr><tr><td colspan="8">test fixed block and the test random blocks would be greater in the achievement prime</td></tr><tr><td colspan="4">condition compared to the control condition.</td><td></td><td></td><td></td></tr><tr><td>Original</td><td colspan="2">86 t(84) = 2.09</td><td colspan="3">.040 * Two 0.45 (.02, .88) **</td><td>d</td><td>p. 265</td></tr><tr><td>study</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Replication</td><td colspan="2">158 t(156) =</td><td>.189</td><td colspan="2">Two 0.21 (-.10, .52)</td><td>d</td></tr><tr><td>study</td><td></td><td>1.32</td><td></td><td></td><td></td><td></td></tr></table><div class="figdesc">Comparison of Statistics Between Original Study and ReplicationThe authors reported a prep value in the original research. This value has been calculated by the replication authors using the t value and df reported in the original research.</div></div><details class="refs"><summary>References</summary><p>AcknowledgementsThe authors would like to extend a huge thank you to Shira and Joseph Bechhofer who were invaluable to this replication project being conducted. Shira and Joseph translated the original materials from Hebrew to English and without these translations, the project would never have happened. Thank you Shira and Joseph!</p><p><mark class="h-funding-transparency" data-find="funding-transparency">This research was supported in part by a grant from the </mark><mark class="h-funding-transparency" data-find="funding-transparency">Center for Open Science</mark><mark class="h-funding-transparency" data-find="funding-transparency">.</mark></p><p>Funding statement<mark class="h-funding-transparency" data-find="funding-transparency">This research was supported in part by a grant from the </mark><mark class="h-funding-transparency" data-find="funding-transparency">Center for Open Science</mark><mark class="h-funding-transparency" data-find="funding-transparency">.</mark></p><p>
+			</p><p>The authors report there are no competing interests to declare.</p><p>Conflicts of interest<mark class="h-conflicts-of-interest" data-find="conflicts-of-interest">The authors declare no conflict of interest associated with the publication of this manuscript.</mark></p><p></p><div class="figure"><div class="cap">Prenoveau: Conceptualization, Data curat</div><div class="figdesc">Prenoveau: Conceptualization, Data curation, Formal analysis, Investigation, Methodology, Project administration, Resources, Software, Supervision, Writing: original draft, and Writing: review &amp; editing Matthew W. Kirkhart: Conceptualization, Investigation, Methodology, Project administration, Resources, Supervision, Writing: original draft, and Writing: review &amp; editing Ethical Statement All procedures performed in this study, which involved human participants, were in accordance with APA ethical principles and the ethical standards of the 1964 Helsinki Declaration. The study was approved by the Institutional Review Board of Loyola University of Maryland and informed consent was obtained from all study participants.</div></div><p>
+
+
+	
+		The replication recipe: What makes for a convincing replication
+		
+			MJBrandt
+		
+		
+			HIjzerman
+		
+		
+			ADijksterhuis
+		
+		
+			FJFarach
+		
+		
+			JGeller
+		
+		
+			RGiner-Sorolla
+		
+		
+			..Van&#x27;t Veer
+		
+		
+			A
+		
+		10.1016/j.jesp.2013.10.005
+		
+	
+	
+		Journal of Experimental Social Psychology
+		
+			50
+			
+			2014
+		
+	
+	Brandt, M. J., IJzerman, H., Dijksterhuis, A., Farach, F. J., Geller, J., Giner-Sorolla, R., ... &amp; Van&#x27;t Veer, A. (2014). The replication recipe: What makes for a convincing replication?. Journal of Experimental Social Psychology, 50, 217-224. https://doi.org/10.1016/j.jesp.2013.10.005
+
+
+
+	
+		Nonconscious goal pursuit in novel environments: The case of implicit learning
+		
+			BEitam
+		
+		
+			RRHassin
+		
+		
+			YSchul
+		
+		10.1111/j.1467-9280.2008.02078.x
+		
+	
+	
+		Psychological Science
+		
+			19
+			
+			2008
+		
+	
+	Eitam, B., Hassin, R. R., &amp; Schul, Y. (2008). Nonconscious goal pursuit in novel environments: The case of implicit learning. Psychological Science, 19, 261-267. https://doi.org/10.1111/j.1467-9280.2008.02078.x
+
+
+
+	
+		In two minds: Dual process accounts of reasoning
+		
+			JSEvans
+		
+		10.1016/j.tics.2003.08.012
+		
+	
+	
+		Trends in Cognitive Sciences
+		
+			7
+			10
+			
+			2003
+		
+	
+	Evans, J. S. (2003). In two minds: Dual process accounts of reasoning. Trends in Cognitive Sciences, 7(10), 454-459. https://doi.org/10.1016/j.tics.2003.08.012
+
+
+
+	
+		Journal of Open Psychology Data -Data Paper Template
+		
+			TREvans
+		
+		10.31234/osf.io/9ms7h
+		
+		
+			2024
+		
+	
+	<mark class="h-ADV-008" data-find="ADV-008">Evans, T. R. (2024)</mark>. Journal of Open Psychology Data -Data Paper Template. https://doi.org/10.31234/osf.io/9ms7h
+
+
+
+	
+		Leading us not into temptation: Momentary allurements elicit overriding goal activation
+		
+			AFishbach
+		
+		
+			RSFriedman
+		
+		
+			AWKruglanski
+		
+		10.1037/0022-3514.84.2.296
+		
+	
+	
+		Journal of Personality and Social Psychology
+		
+			84
+			2
+			
+			2003
+		
+	
+	Fishbach, A., Friedman, R. S., &amp; Kruglanski, A. W. (2003). Leading us not into temptation: Momentary allurements elicit overriding goal activation. Journal of Personality and Social Psychology, 84(2), 296-309. https://doi.org/10.1037/0022-3514.84.2.296
+
+
+
+	
+		Effects of priming goal pursuit on implicit sequence learning
+		
+			KRGamble
+		
+		
+			JMLee
+		
+		
+			JHHoward
+		
+		
+			Jr
+		
+		
+			DVHoward
+		
+		10.1007/s00221-014-4054-2
+		
+	
+	
+		Experimental Brain Research
+		
+			232
+			11
+			
+			2014
+		
+	
+	Gamble, K. R., Lee, J. M., Howard, J. H., Jr, &amp; Howard, D. V. (2014). Effects of priming goal pursuit on implicit sequence learning. Experimental Brain Research, 232(11), 3635-3643. https://doi.org/10.1007/s00221-014-4054-2
+
+
+
+	
+		Implicit spatial contextual learning in healthy aging
+		
+			JHHoward
+		
+		
+			Jr
+		
+		
+			NADennis
+		
+		
+			DVHoward
+		
+		
+			HYankovich
+		
+		
+			CJVaidya
+		
+		10.1037/0894-4105.18.1.124
+		
+	
+	
+		Neuropsychology
+		
+			18
+			1
+			
+			2004
+		
+	
+	Howard, J. H., Jr, Dennis, N. A., Howard, D. V., Yankovich, H., &amp; Vaidya, C. J. (2004). Implicit spatial contextual learning in healthy aging. Neuropsychology, 18(1), 124- 134. https://doi.org/10.1037/0894-4105.18.1.124
+
+
+
+	
+		A theory of goal systems
+		
+			AWKruglanski
+		
+		
+			JYShah
+		
+		
+			AFishbach
+		
+		
+			RFriedman
+		
+		
+			WYChun
+		
+		
+			DSleeth-Keppler
+		
+		10.1016/S0065-2601(02)80008-9
+		
+	
+	
+		Advances in Experimental Social Psychology
+		
+			MPZanna
+		
+		
+			34
+			
+			2002
+			Academic Press
+		
+	
+	Kruglanski, A. W., Shah, J. Y., Fishbach, A., Friedman, R., Chun, W. Y., &amp; Sleeth-Keppler, D. (2002). A theory of goal systems. In M. P. Zanna (Ed.), Advances in Experimental Social Psychology, Vol. 34, pp. 331-378). Academic Press. https://doi.org/10.1016/S0065-2601(02)80008-9
+
+
+
+	
+		Attentional requirements of learning: Evidence from performance measures
+		
+			MJNissen
+		
+		
+			PBullemer
+		
+		10.1016/0010-0285(87)90002-8
+		
+	
+	
+		Cognitive Psychology
+		
+			19
+			
+			1987
+		
+	
+	Nissen, M. J., &amp; Bullemer, P. (1987). Attentional requirements of learning: Evidence from performance measures. Cognitive Psychology, 19, 1-32. https://doi.org/10.1016/0010- 0285(87)90002-8
+
+
+
+	
+		Estimating the reproducibility of psychological science
+		
+			Open Science Collaboration
+		
+		10.1126/science.aac4716
+	
+	
+		Science
+		
+			349
+			2015
+		
+	
+	Open Science Collaboration. (2015). Estimating the reproducibility of psychological science. Science, 349. doi: 10.1126/science.aac4716
+
+
+
+	
+		
+			LRöseler
+		
+		
+			MHein
+		
+		
+			POppong Boakye
+		
+		10.17605/osf.io/brxtd
+		
+		StaRT Reports
+		
+			2025
+		
+	
+	Röseler, L., Hein, M., &amp; Oppong Boakye, P. (2025). StaRT Reports. https://doi.org/10.17605/osf.io/brxtd
+
+
+
+	
+		Two forms of sequential implicit learning
+		
+			CASeger
+		
+	
+	
+		Consciousness and Cognition
+		
+			6
+			
+			1997
+		
+	
+	Seger, C. A. (1997). Two forms of sequential implicit learning. Consciousness and Cognition, 6, 108-131.
+
+
+				</p></details>
+  </div>
+  <div class="sidebar" id="sidebar">
+    <div class="summary-bar">
+      <div class="s"><b>14</b>highlight(s)</div>
+      <div class="s"><b>36</b>finding(s)</div>
+      <div class="s"><b>6</b>anchored</div>
+    </div>
+<h3 class="panel-src">ReproAI reproducibility <span class="cnt">8</span></h3><article class="card yellow" id="card-adv-001"><div class="card-head"><span class="badge yellow">P2</span><span class="card-id">ADV-001</span><a href="#mark-adv-001" class="jump" title="3 highlight(s)">3&times;</a></div><h4>The reported repeated-measures ANOVA is described as a 2 (condition) x 2 (block type: fixed vs random) design but is computed on a 3-level test-block factor; the preregistration specified the 2 x 2</h4><div class="card-body">Section 3.3 states the ANOVA used &#x27;2 (condition: goal priming vs. control) x 2 (block type: test fixed vs. test random)&#x27; but then reports F(2, 312) = 20.14 for block and F(2, 312) = 0.88 for the block x condition interaction. A 2 x 2 design would give F(1, 156) for both. The df (2, 312) correspond to a 3-level within factor, i.e. the three test blocks (random-1, fixed, random-2) entered as separate levels. Independent recomputation of the condition x 3-block ANOVA gives exactly the reported F(2, 312) = 20.14 (block) and F(2, 312) = 0.88 (interaction), confirming the analysis used 3 blocks. The preregistration (Section &#x27;Additional Analyses&#x27;) proposed a 2 (condition) x 2 (block type: fixed vs random) ANOVA with block type as a 2-level within factor. RegCheck.app flags this dimension as a deviation (statistical models / transformations).<br><br><strong>Impact:</strong> The analysis actually performed (2 x 3) differs from both the described design and the preregistered 2 x 2; readers and the authors&#x27; own framing cannot tell that the two random blocks were kept separate rather than averaged. Conclusions are unaffected (no interaction either way).</div></article><article class="card yellow" id="card-adv-002"><div class="card-head"><span class="badge yellow">P2</span><span class="card-id">ADV-002</span><span class="jump off">no anchor</span></div><h4>The preregistered overall motivation MANOVA is not reported; only the four separate motivation t-tests appear in Results</h4><div class="card-body">The preregistration&#x27;s Analysis Plan specifies: &#x27;An overall MANOVA also was conducted using the above questions to detect any motivational differences between the experimental and control groups.&#x27; The manuscript&#x27;s Results report only four independent t-tests (accurate, quickly, succeed, intention-to-learn) and do not report any MANOVA. RegCheck.app flags the missing MANOVA under &#x27;Statistical models&#x27;.<br><br><strong>Impact:</strong> The preregistered omnibus motivation test is absent; a MANOVA could yield a different (multivariate) conclusion than the four univariate t-tests.</div></article><article class="card grey" id="card-adv-003"><div class="card-head"><span class="badge grey">P3</span><span class="card-id">ADV-003</span><span class="jump off">no anchor</span></div><h4>No trial-level raw data; the public dataset is per-participant aggregate only, so raw-to-clean cannot be traced</h4><div class="card-body">The public .sav contains one row per participant (206 rows) with aggregate means/medians/counts per block (e.g. R1Mean, FSMean, R2Mean, R1Correct) - not the 50-trial per-block trial data. Consequently the pipeline from raw responses to the reported per-participant aggregates (including the correct-response-only selection and the error/omission handling) cannot be verified from the shared files. The SRT sequence (SRT_Seger_ABCDBCBDBC_1324323432.csv) is shared, but not the trial-level response log.<br><br><strong>Impact:</strong> A core &#x27;raw -&gt; clean&#x27; link in REPRO_STANDARDS.md cannot be checked; the aggregation (e.g. correct-response-only, block averaging) is taken on trust.</div></article><article class="card grey" id="card-adv-004"><div class="card-head"><span class="badge grey">P3</span><span class="card-id">ADV-004</span><span class="jump off">no anchor</span></div><h4>The RPP audit script uses the opposite sign convention for the learning score</h4><div class="card-body">The authors&#x27; learning index is FSMean - RB12Mean (more negative = more learning; the manuscript reports d = -0.21). The shared RPP audit script RPP_edcr7.R computes RB12Mean - FSMean, i.e. the same magnitude with the opposite sign. Both give |t(156)| = 1.318, p = .189, so the inference is unchanged, but the sign of the effect flips between the manuscript and the audit script.<br><br><strong>Impact:</strong> A re-user running the audit script would report a positive d where the manuscript reports a negative d, which could confuse the direction of the (null) effect.</div></article><article class="card grey" id="card-adv-005"><div class="card-head"><span class="badge grey">P3</span><span class="card-id">ADV-005</span><a href="#mark-adv-005" class="jump" title="1 highlight(s)">1&times;</a></div><h4>The OSF project and data are CC0 1.0 Universal but the manuscript does not state a license for data/code</h4><div class="card-body">The OSF API confirms all four nodes carry the CC0 1.0 Universal license (no attribution/copyright restrictions, no clause against automated or AI processing). However, the manuscript does not state the license for the data or code anywhere (Section 3.4 gives the dataset link, 3.5 the file name, 3.6 says &#x27;There are no limits to sharing&#x27;) and provides no data/code license statement. License metadata is only discoverable via the OSF page.<br><br><strong>Impact:</strong> CC0 1.0 permits unrestricted reuse and automated processing, which is ideal for R2; but the manuscript should make this explicit so readers are not left to infer it.</div></article><article class="card grey" id="card-adv-006"><div class="card-head"><span class="badge grey">P3</span><span class="card-id">ADV-006</span><span class="jump off">no anchor</span></div><h4>The median-based learning index is described in the Analysis Plan but never reported in Results; sphericity correction and boundary roundings are not reported</h4><div class="card-body">The Analysis Plan says a median-based learning index was also calculated, but no median-learning result appears in Results. The ANOVA reports uncorrected df (2, 312) although Mauchly&#x27;s W = .937, p = .006 is significant, so the Greenhouse-Geisser-corrected df (1.88, 293.39) should be reported. Boundary claims &#x27;all ts(156) &lt; 1.71&#x27; (R1Correct t = 1.7103) and &#x27;all ts(156) &lt; 1.25&#x27; (R2Mean t = 1.2501) are marginally false as written; p = .42 (interaction) is given to only 2 decimals.<br><br><strong>Impact:</strong> Minor; the median index is unreported and the ANOVA df/sphericity and two boundary &#x27;all ts &lt;&#x27; claims are imprecise. No effect on conclusions.</div></article><article class="card grey" id="card-adv-007"><div class="card-head"><span class="badge grey">P3</span><span class="card-id">ADV-007</span><span class="jump off">no anchor</span></div><h4>The descriptive mean/SD quoted for the 4-SD exclusion criterion is for a 160-case pool, not the 158 analysed participants</h4><div class="card-body">Recomputed over the 158 analysed participants the learning score has M = -27.69, SD = 51.81. The manuscript&#x27;s M = -33.4, SD = 72.5 matches the 160-case pool that also includes the two excluded learning outliers (-486.5, -472.9): M = -33.34, SD = 72.03. The manuscript labels this as the mean &#x27;of the 158 participants&#x27;, which is the value before the two outliers were removed.<br><br><strong>Impact:</strong> Descriptive only; the 4-SD rule itself is unaffected (the two cases remain &gt; 4 SD in either case).</div></article><article class="card grey" id="card-adv-008"><div class="card-head"><span class="badge grey">P3</span><span class="card-id">ADV-008</span><a href="#mark-adv-008" class="jump" title="1 highlight(s)">1&times;</a></div><h4>Evans, T. R. (2024) is listed in the references but never cited in the text</h4><div class="card-body">No in-text citation of &#x27;Evans, T. R. (2024)&#x27; or &#x27;Evans (2024)&#x27; appears anywhere in the manuscript. (Evans, J. S. (2003) is a different author and is cited.) The automated reference-consistency check flags this as an orphan citation; the other flagged &#x27;orphans&#x27; are GROBID name-mangling artefacts, but Evans, T. R. (2024) is genuinely uncited.<br><br><strong>Impact:</strong> An unreferenced reference in the list; suggests a leftover from a template.</div></article><h3 class="panel-src">Editorial form / desk check <span class="cnt">25</span></h3><article class="card grey" id="card-ai-use-statement"><div class="card-head"><span class="badge grey">N/A</span><span class="card-id">ai-use-statement</span><span class="jump off">no anchor</span></div><h4>AI Use Statement</h4><div class="card-body">No AI-use statement appears; the manuscript is an RPP-era (2015) replication written before AI-use declarations were standard. [Not applicable]</div></article><article class="card yellow" id="card-analysis-plan"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">analysis-plan</span><span class="jump off">no anchor</span></div><h4>Analysis Plan</h4><div class="card-body">The preregistered additional-analysis ANOVA is described as 2 (condition) x 2 (block type: fixed vs random) but is computed on a 3-level test-block factor (F(2, 312)); report it as a 2 x 3 design or rerun and report the preregistered 2 x 2. The preregistered overall motivation MANOVA is not reported (only the four separate t-tests). The median-based learning index is described in the Analysis Plan but never reported in Results. [Before peer review]</div></article><article class="card yellow" id="card-analytic-codetransparency"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">analytic-codetransparency</span><span class="jump off">no anchor</span></div><h4>Analytic CodeTransparency</h4><div class="card-body">The SPSS syntax and output are shared and the RPP audit script (RPP_edcr7.R) is on OSF, but SPSS was not available to verify a live run. The audit script uses the opposite sign convention for the learning score (RB12Mean - FSMean) than the manuscript (FSMean - RB12Mean), flipping the sign of d. All statistics were independently recomputed in R and reproduce exactly. [Before peer review]</div></article><article class="card green" id="card-author-contributions-credit"><div class="card-head"><span class="badge green">MET</span><span class="card-id">author-contributions-credit</span><span class="jump off">no anchor</span></div><h4>Author Contributions (CRediT)</h4><div class="card-body">CRediT roles listed for both authors (Prenoveau and Kirkhart, Contribution Statement). [Met]</div></article><article class="card green" id="card-conflicts-of-interest"><div class="card-head"><span class="badge green">MET</span><span class="card-id">conflicts-of-interest</span><a href="#mark-conflicts-of-interest" class="jump" title="1 highlight(s)">1&times;</a></div><h4>Conflicts of Interest</h4><div class="card-body">&#x27;The authors declare no conflict of interest associated with the publication of this manuscript.&#x27; [Met]</div></article><article class="card yellow" id="card-data-repository-standards"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">data-repository-standards</span><span class="jump off">no anchor</span></div><h4>Data Repository Standards</h4><div class="card-body">The OSF project and its children are CC0 1.0 Universal (verified via the OSF API), which permits unrestricted reuse and automated processing, but the manuscript does not state a data/code license anywhere. Add a data/code availability statement naming the CC0 1.0 license and the OSF project. [Before peer review]</div></article><article class="card yellow" id="card-data-transparency"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">data-transparency</span><span class="jump off">no anchor</span></div><h4>Data Transparency</h4><div class="card-body">The per-participant aggregate SPSS dataset, syntax and output are on OSF (br2id, CC0 1.0) and every reported statistic reproduces. However, only per-participant aggregates (206 x 84) are shared - there is no trial-level raw data, so the raw -&gt; clean pipeline (correct-response-only selection, block averaging, error/omission handling) cannot be traced. State that the aggregates were produced by the shared SPSS syntax or share the trial-level data. [Before peer review]</div></article><article class="card green" id="card-effect-size-reporting"><div class="card-head"><span class="badge green">MET</span><span class="card-id">effect-size-reporting</span><span class="jump off">no anchor</span></div><h4>Effect Size Reporting</h4><div class="card-body">Cohen&#x27;s d with 95% CIs are reported for the central effect (replication d = 0.21, 95% CI [-.10, .52]; original d = 0.45, 95% CI [.02, .88]) and partial eta-squared for the ANOVA. The d is reported as -0.21 in the text and 0.21 in Table 3 (sign-convention difference, noted under code transparency). [Met]</div></article><article class="card green" id="card-ethical-approval"><div class="card-head"><span class="badge green">MET</span><span class="card-id">ethical-approval</span><span class="jump off">no anchor</span></div><h4>Ethical Approval</h4><div class="card-body">IRB approval at Loyola University Maryland, informed consent and APA ethical principles / Helsinki Declaration reported (Ethical Statement). [Met]</div></article><article class="card green" id="card-funding-transparency"><div class="card-head"><span class="badge green">MET</span><span class="card-id">funding-transparency</span><a href="#mark-funding-transparency" class="jump" title="6 highlight(s)">6&times;</a></div><h4>Funding Transparency</h4><div class="card-body">&#x27;This research was supported in part by a grant from the Center for Open Science.&#x27; [Met]</div></article><article class="card green" id="card-materials-transparency"><div class="card-head"><span class="badge green">MET</span><span class="card-id">materials-transparency</span><span class="jump off">no anchor</span></div><h4>Materials Transparency</h4><div class="card-body">All materials (word-search puzzles, SRT sequence, questionnaires, consent, protocol, debriefing) are on OSF (edcr7, CC0 1.0). [Met]</div></article><article class="card green" id="card-open-access-availability-preprint"><div class="card-head"><span class="badge green">MET</span><span class="card-id">open-access-availability-preprint</span><span class="jump off">no anchor</span></div><h4>Open Access Availability (Preprint)</h4><div class="card-body">Preprint live at https://doi.org/10.31234/osf.io/2wpqe_v1 (PsyArXiv, HTTP 200). [Met]</div></article><article class="card green" id="card-osf-repository-links"><div class="card-head"><span class="badge green">MET</span><span class="card-id">osf-repository-links</span><span class="jump off">no anchor</span></div><h4>OSF / Repository Links</h4><div class="card-body">osf.io/edcr7 (project, materials, data, analysis audit) and osf.io/br2id/overview (dataset) are public and live, CC0 1.0. [Met]</div></article><article class="card green" id="card-peer-review-transparency"><div class="card-head"><span class="badge green">MET</span><span class="card-id">peer-review-transparency</span><span class="jump off">no anchor</span></div><h4>Peer Review Transparency</h4><div class="card-body">The manuscript is unmasked (author names, affiliations and corresponding author on the title page), suitable for R2 open peer review. [Met]</div></article><article class="card green" id="card-plagiarism-check"><div class="card-head"><span class="badge green">MET</span><span class="card-id">plagiarism-check</span><span class="jump off">no anchor</span></div><h4>Plagiarism Check</h4><div class="card-body">Open-corpus PlagCheck (Europe PMC &amp; OpenAlex, 120 of 302 phrases): 0.2% overlap across 3 sources (green). [Met]</div></article><article class="card yellow" id="card-references"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">references</span><span class="jump off">no anchor</span></div><h4>References</h4><div class="card-body">All 12 references are well-formed with DOIs and all cited sources are listed; 0 retractions. Evans, T. R. (2024) is listed but never cited in the text - cite it or remove it. (The automated &#x27;orphan citation&#x27; flags are GROBID name-mangling artefacts.) [Before peer review]</div></article><article class="card green" id="card-retractions"><div class="card-head"><span class="badge green">MET</span><span class="card-id">retractions</span><span class="jump off">no anchor</span></div><h4>Retractions</h4><div class="card-body">ChetaMeck RetractionWatch screen: 0 retracted references. [Met]</div></article><article class="card grey" id="card-run-through-problematic-paper-screener"><div class="card-head"><span class="badge grey">NOT CHECKED</span><span class="card-id">run-through-problematic-paper-screener</span><span class="jump off">no anchor</span></div><h4>Run through Problematic Paper Screener</h4><div class="card-body">Not run automatically; remains an Editorial Board manual check if desired. [Not checked]</div></article><article class="card grey" id="card-screen-authors-on-pubpeer"><div class="card-head"><span class="badge grey">NOT CHECKED</span><span class="card-id">screen-authors-on-pubpeer</span><span class="jump off">no anchor</span></div><h4>Screen authors on Pubpeer</h4><div class="card-body">ChetaMeck screened cited references on PubPeer (0 flagged); manual PubPeer screening of the submitting authors was not performed. [Not checked]</div></article><article class="card yellow" id="card-social-impact-responsibility"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">social-impact-responsibility</span><span class="jump off">no anchor</span></div><h4>Social Impact &amp; Responsibility</h4><div class="card-body">Section 1.1 is a single short paragraph that notes potential societal benefits and risks of nonconscious goal priming (e.g. phishing) but reads as a general disclaimer. Expand it to engage concrete societal/policy relevance (e.g. implications of the null result for the use of goal priming in marketing, education, or phishing/security) and sample representation (young US undergraduates, 74.8% female, mean age 19.65 - currently only discussed in the Evaluation). [Before peer review]</div></article><article class="card yellow" id="card-statistical-reporting-issues"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">statistical-reporting-issues</span><a href="#mark-statistical-reporting-issues" class="jump" title="2 highlight(s)">2&times;</a></div><h4>Statistical Reporting Issues</h4><div class="card-body">p values are given to 3 decimals throughout; df are reported on all test statistics. Two boundary claims are imprecise: &#x27;all ts(156) &lt; 1.71&#x27; (R1Correct t = 1.7103) and &#x27;all ts(156) &lt; 1.25&#x27; (R2Mean t = 1.2501). The ANOVA reports uncorrected df (2, 312) although Mauchly&#x27;s W = .937, p = .006 is significant - report the Greenhouse-Geisser-corrected df (1.88, 293.39). The interaction p = .42 is given to only 2 decimals (p = .416). The descriptive M/SD quoted for the 4-SD criterion (M = -33.4, SD = 72.5) is for a 160-case pre-exclusion pool, not the 158 analysed (recomputed M = -27.7, SD = 51.8). [Before peer review]</div></article><article class="card green" id="card-study-protocol"><div class="card-head"><span class="badge green">MET</span><span class="card-id">study-protocol</span><span class="jump off">no anchor</span></div><h4>Study Protocol</h4><div class="card-body">Materials, procedure and analysis plan are described in detail (Sections 2.1-2.7), with the deviations from the proposed materials/procedures documented in Section 2.2 and materials shared on OSF. [Met]</div></article><article class="card yellow" id="card-study-registration"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">study-registration</span><span class="jump off">no anchor</span></div><h4>Study Registration</h4><div class="card-body">The study is part of the Reproducibility Project: Psychology and the OSF project (edcr7, Replication Recipe) is public, but the registration was archived 2015-07-13, after data collection (10/2013-04/2014). The methods document was uploaded 2014-10-08. Report the data-collection period and clarify the preregistration timing so readers can judge whether it preceded data collection. [Before peer review]</div></article><article class="card green" id="card-supplementary-materials"><div class="card-head"><span class="badge green">MET</span><span class="card-id">supplementary-materials</span><span class="jump off">no anchor</span></div><h4>Supplementary Materials</h4><div class="card-body">Original authors&#x27; reaction to the replication is shared on OSF; materials, data and code are on the project. [Met]</div></article><article class="card yellow" id="card-url-integrity"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">url-integrity</span><span class="jump off">no anchor</span></div><h4>URL Integrity</h4><div class="card-body">All checked URLs/DOIs return HTTP 200: osf.io/edcr7, osf.io/br2id/overview, the preprint doi, Brandt et al. (2014) and Gamble et al. (2014). The Eitam et al. (2008) doi returns 403 - a SAGE bot-block on a valid page (the article exists). [Before peer review]</div></article><h3 class="panel-src">Editorial summary <span class="cnt">3</span></h3><article class="card grey" id="card-automated-manuscript-screening-metacheck-chetameck-plagcheck-links"><div class="card-head"><span class="badge grey">INFO</span><span class="card-id">automated-manuscript-screening-metacheck-chetameck-plagcheck-links</span><span class="jump off">no anchor</span></div><h4>Automated manuscript screening (MetaCheck, ChetaMeck, PlagCheck, links)</h4><div class="card-body">MetaCheck (local R, GROBID XML): StatCheck flagged 3 &#x27;possible errors&#x27; in t/F tests, all of which are false positives - the prep = .92 value in the quoted original result was misread as a p value, F(1, 156) = 0.85 was read as p = .358 vs the reported .359, and F(2, 312) = 0.88 was read as p = .4158 vs the reported .42. 1 imprecise p value (&#x27;p &gt; .10&#x27; in the Gamble quotation). 13 non-significant p values flagged for appropriate interpretation (all appropriately interpreted as nulls).<br>ChetaMeck (filtered): funding and COI detected, data openly available, 1 preregistration found, 0 retractions, 0 miscitations, 0 PubPeer comments. Reference consistency: 10 cited, 2 not cited, 6 orphan citations - the &#x27;orphan&#x27; flags are GROBID name-mangling artefacts (e.g. splitting &#x27;Eitam et al.&#x27;s&#x27;), but Evans, T. R. (2024) is genuinely never cited.<br>PlagCheck (Europe PMC &amp; OpenAlex, 120 of 302 phrases searched): 0.2% text overlap across 3 sources, 0.2% from sources not in the reference list (green).<br>check_links.py: osf.io/edcr7 200, osf.io/br2id/overview 200, preprint doi 200, Brandt et al. (2014) doi 200, Gamble et al. (2014) doi 200. The Eitam et al. (2008) doi returns 403 (SAGE bot-block on a valid page).<br>Manual reference cross-check: all 12 references are well-formed with DOIs; the reference list is complete and every cited source is listed. Evans, T. R. (2024) is the only uncited entry.</div></article><article class="card grey" id="card-preregistration-vs-reported-study-osf-edcr7-replication-recipe-regcheck-app-direct-check"><div class="card-head"><span class="badge grey">INFO</span><span class="card-id">preregistration-vs-reported-study-osf-edcr7-replication-recipe-regcheck-app-direct-check</span><span class="jump off">no anchor</span></div><h4>Preregistration vs reported study (OSF edcr7, Replication Recipe; RegCheck.app + direct check)</h4><div class="card-body">The OSF project edcr7 (created 2013-09-13) contains the materials, dataset, analysis audit and a methods document (Intro_and_Methods, uploaded 2014-10-08). The registration nmrjg was archived 2015-07-13, i.e. after data collection (10/2013-04/2014), so it is a post-hoc registration on the public record; the replication was part of the Reproducibility Project: Psychology (Open Science Collaboration, 2015).<br>RegCheck.app (psychology dimension set, private; compared against the Intro_and_Methods methods doc): 9 dimensions, 8 potential deviations, 1 consistent (hypotheses), 0 unclear. Deviations include: follow-up email collection of age/gender; technical-problem exclusions and correct-response-only selection (not preregistered); oversampling 206 and selecting the first 79 usable per condition; one participant given more training blocks after a task restart; the median-based learning index and the three-level test-block analysis; and the missing overall motivation MANOVA.<br>The preregistration specified a 2 (condition) x 2 (block type: fixed vs random) ANOVA, but the reported ANOVA uses a 3-level test-block factor (df 2, 312). The preregistered overall motivation MANOVA is not reported (only separate t-tests).<br>The methods document was uploaded 2014-10-08, during/after the data-collection window (10/2013-04/2014), so the timestamped public record does not independently establish that the preregistration preceded data collection.<br>Direct verification against the data and the shared SPSS syntax confirms all reported statistics; no discrepancies were found beyond the 2 x 2 / 2 x 3 description and the missing MANOVA.</div></article><article class="card grey" id="card-reproai-computational-audit-independent-r-reimplementation-spss-not-available"><div class="card-head"><span class="badge grey">INFO</span><span class="card-id">reproai-computational-audit-independent-r-reimplementation-spss-not-available</span><span class="jump off">no anchor</span></div><h4>ReproAI computational audit (independent R reimplementation; SPSS not available)</h4><div class="card-body">Every reported statistic was recomputed in R 4.6.1 from the public per-participant aggregate dataset (osf.io/br2id, CC0 1.0) and reproduces exactly: primary SRT learning t(156) = 1.318, p = .189, |d| = 0.21; median learning t(156) = 1.843, p = .067; block accuracy R1Correct t = 1.710, R2Correct t = 1.240, FSCorrect t = 0.938; overall 139.96/150 (SD = 8.65, 93.3%); random-block RTs all |t| &lt;= 1.26; motivation Accurate 0.514, Quickly 0.229, Succeed 0.409, Intention-to-learn 1.354; explicit knowledge Order-describe 0.668, graphic-prediction 1.949.<br>Repeated-measures ANOVA reproduces: condition F(1, 156) = 0.85, p = .359, partial eta^2 = .005; block F(2, 312) = 20.14, p &lt; .001, partial eta^2 = .114; interaction F(2, 312) = 0.88, p = .416, partial eta^2 = .006; Mauchly&#x27;s W = .937, p = .006 (GG eps = .940). The df (2, 312) show a 3-level test-block factor, but the text and preregistration call it a 2 (condition) x 2 (block type) design (P2).<br>Post-hoc fixed vs random contrast F(1, 156) = 45.35, p &lt; .001, partial eta^2 = .23 - implicit learning occurred in both conditions.<br>Original vs replication effect sizes: original d = 0.45, 95% CI [.02, .88] (t(84) = 2.09, prep = .92); replication d = 0.21, 95% CI [-.10, .52] (Table 3).<br>Sample: 206 collected, 158 analysed (79 per condition); the 4-SD learning exclusions (-486.5, -472.9), the awareness exclusion and the technical exclusions all reproduce from the file&#x27;s Include1 flag.<br>The authors&#x27; SPSS could not be run (not available), so the .sps/.spv were not executed; all values were independently recomputed in R.</div></article>
+  </div>
+</div>
+<script>
+function toggleTheme() {
+  var d = document.documentElement;
+  d.setAttribute('data-theme', d.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+}
+// clicking a card scrolls to its first highlight (if any)
+document.querySelectorAll('.card .jump').forEach(function(a) {
+  a.addEventListener('click', function(e) {
+    e.preventDefault();
+    var fid = this.closest('.card').id.replace('card-','');
+    var m = document.querySelector('mark[data-find="'+fid+'"]');
+    if (m) { m.scrollIntoView({behavior:'smooth', block:'center'});
+               m.style.outline='2px solid '+getComputedStyle(document.documentElement).getPropertyValue('--accent');
+               setTimeout(function(){m.style.outline='';},1500); }
+  });
+});
+// clicking a highlight scrolls to its card
+document.querySelectorAll('mark[data-find]').forEach(function(m) {
+  m.style.cursor='pointer';
+  m.addEventListener('click', function() {
+    var c = document.getElementById('card-'+this.getAttribute('data-find'));
+    if (c) { c.scrollIntoView({behavior:'smooth', block:'center'}); c.style.outline='2px solid #009dd0'; setTimeout(function(){c.style.outline='';},1500); }
+  });
+});
+</script>
+</body></html>

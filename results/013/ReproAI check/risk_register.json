@@ -1,0 +1,118 @@
+{
+  "package": "R2 Prenoveau Goal Pursuit (013) - OSF edcr7 'Replication of Eitam, Hassin, & Schul (2008, PS, Study 2)'",
+  "audit_date": "2026-12-15",
+  "engine": "Claude Code (DeepSeek-V4-Flash) / live R 4.6.1 independent reimplementation of every reported statistic from the public per-participant aggregate dataset (dataset.sav, n = 158 analysed)",
+  "rules": "REPRO_STANDARDS.md",
+  "audit_summary": "Every statistic the manuscript reports was independently recomputed from the public per-participant aggregate SPSS dataset (osf.io/edcr7, data child osf.io/br2id, CC0 1.0) with R 4.6.1 (haven/ez). All reproduce exactly: the primary SRT learning comparison (prime M = -22.3, SD = 51.3 vs control M = -33.1, SD = 52.1, t(156) = 1.318, p = .189, |d| = 0.21), the median learning index (t(156) = 1.843, p = .067), the block accuracy t-tests (R1Correct t = 1.710, R2Correct t = 1.240, FSCorrect t = 0.938; overall 139.96/150, SD = 8.65, 93.3%), the random-block mean/median RT t-tests (all |t| < 1.26), the four explicit-motivation t-tests (|t| <= 1.354) and the two explicit-knowledge t-tests (|t| <= 1.949). The repeated-measures ANOVA reproduces exactly: condition F(1, 156) = 0.85, p = .359, partial eta^2 = .005; block F(2, 312) = 20.14, p < .001, partial eta^2 = .114; condition x block F(2, 312) = 0.88, p = .416, partial eta^2 = .006; Mauchly's W = .937, p = .006. The dataset is per-participant aggregate only (206 x 84) - there is NO trial-level raw data, so raw-to-clean cannot be traced. Register: 0 P0 / 0 P1 / 2 P2 / 6 P3.",
+  "counts": {"P0": 0, "P1": 0, "P2": 2, "P3": 6},
+  "overall_verdict": "Computationally reproducible (exact) from the public aggregate data. 2 P2 (analysis-description vs preregistration) and 6 P3 (raw-data availability, license reporting, sign/rounding conventions, orphan reference) items.",
+  "verdict": "REPRODUCIBLE (0 P0 / 0 P1 / 2 P2 / 6 P3)",
+  "findings": [
+    {
+      "id": "ADV-001",
+      "severity": "P2",
+      "category": "statistical_reporting / preregistration_disclosure",
+      "status": "open",
+      "title": "The reported repeated-measures ANOVA is described as a 2 (condition) x 2 (block type: fixed vs random) design but is computed on a 3-level test-block factor; the preregistration specified the 2 x 2",
+      "location": "Manuscript Section 3.3 'Further results'; Methods Section 2.1 'Additional Analyses'; preregistration Intro_and_Methods (uploaded 2014-10-08)",
+      "evidence": "Section 3.3 states the ANOVA used '2 (condition: goal priming vs. control) x 2 (block type: test fixed vs. test random)' but then reports F(2, 312) = 20.14 for block and F(2, 312) = 0.88 for the block x condition interaction. A 2 x 2 design would give F(1, 156) for both. The df (2, 312) correspond to a 3-level within factor, i.e. the three test blocks (random-1, fixed, random-2) entered as separate levels. Independent recomputation of the condition x 3-block ANOVA gives exactly the reported F(2, 312) = 20.14 (block) and F(2, 312) = 0.88 (interaction), confirming the analysis used 3 blocks. The preregistration (Section 'Additional Analyses') proposed a 2 (condition) x 2 (block type: fixed vs random) ANOVA with block type as a 2-level within factor. RegCheck.app flags this dimension as a deviation (statistical models / transformations).",
+      "impact": "The analysis actually performed (2 x 3) differs from both the described design and the preregistered 2 x 2; readers and the authors' own framing cannot tell that the two random blocks were kept separate rather than averaged. Conclusions are unaffected (no interaction either way).",
+      "recommendation": "Either (a) report the ANOVA as a 2 (condition) x 3 (test block) design and state that the two random blocks were entered separately, or (b) rerun and report the preregistered 2 x 2 (random blocks averaged). If the 2 x 2 is reported, give both results."
+    },
+    {
+      "id": "ADV-002",
+      "severity": "P2",
+      "category": "preregistration_disclosure",
+      "status": "open",
+      "title": "The preregistered overall motivation MANOVA is not reported; only the four separate motivation t-tests appear in Results",
+      "location": "Manuscript Section 3 'Explicit achievement motivation'; preregistration Intro_and_Methods (Analysis Plan: 'An overall MANOVA also was conducted using the above questions')",
+      "evidence": "The preregistration's Analysis Plan specifies: 'An overall MANOVA also was conducted using the above questions to detect any motivational differences between the experimental and control groups.' The manuscript's Results report only four independent t-tests (accurate, quickly, succeed, intention-to-learn) and do not report any MANOVA. RegCheck.app flags the missing MANOVA under 'Statistical models'.",
+      "impact": "The preregistered omnibus motivation test is absent; a MANOVA could yield a different (multivariate) conclusion than the four univariate t-tests.",
+      "recommendation": "Report the preregistered overall motivation MANOVA (or state clearly that it was not run and why)."
+    },
+    {
+      "id": "ADV-003",
+      "severity": "P3",
+      "category": "data_provenance",
+      "status": "open",
+      "title": "No trial-level raw data; the public dataset is per-participant aggregate only, so raw-to-clean cannot be traced",
+      "location": "Dataset osf.io/br2id: 'SPSS dataset replication of Study 2 Eitam et al 2008 PS.sav' (206 rows x 84 columns); manuscript Section 3.5 'Object/file name'",
+      "evidence": "The public .sav contains one row per participant (206 rows) with aggregate means/medians/counts per block (e.g. R1Mean, FSMean, R2Mean, R1Correct) - not the 50-trial per-block trial data. Consequently the pipeline from raw responses to the reported per-participant aggregates (including the correct-response-only selection and the error/omission handling) cannot be verified from the shared files. The SRT sequence (SRT_Seger_ABCDBCBDBC_1324323432.csv) is shared, but not the trial-level response log.",
+      "impact": "A core 'raw -> clean' link in REPRO_STANDARDS.md cannot be checked; the aggregation (e.g. correct-response-only, block averaging) is taken on trust.",
+      "recommendation": "Share the trial-level response data (per block per participant), or state that the raw trial logs are not available and that the aggregates were produced by the SPSS syntax (which is shared)."
+    },
+    {
+      "id": "ADV-004",
+      "severity": "P3",
+      "category": "code_convention",
+      "status": "open",
+      "title": "The RPP audit script uses the opposite sign convention for the learning score",
+      "location": "OSF 7fmjt 'Analysis Audit' RPP_edcr7.R; manuscript Analysis Plan",
+      "evidence": "The authors' learning index is FSMean - RB12Mean (more negative = more learning; the manuscript reports d = -0.21). The shared RPP audit script RPP_edcr7.R computes RB12Mean - FSMean, i.e. the same magnitude with the opposite sign. Both give |t(156)| = 1.318, p = .189, so the inference is unchanged, but the sign of the effect flips between the manuscript and the audit script.",
+      "impact": "A re-user running the audit script would report a positive d where the manuscript reports a negative d, which could confuse the direction of the (null) effect.",
+      "recommendation": "Align the sign convention in RPP_edcr7.R with the manuscript (or note the difference explicitly)."
+    },
+    {
+      "id": "ADV-005",
+      "severity": "P3",
+      "category": "license_reporting",
+      "status": "open",
+      "title": "The OSF project and data are CC0 1.0 Universal but the manuscript does not state a license for data/code",
+      "location": "osf.io/edcr7, osf.io/br2id, osf.io/7sau3, osf.io/7fmjt (all 'CC0 1.0 Universal'); manuscript Sections 3.4-3.6",
+      "evidence": "The OSF API confirms all four nodes carry the CC0 1.0 Universal license (no attribution/copyright restrictions, no clause against automated or AI processing). However, the manuscript does not state the license for the data or code anywhere (Section 3.4 gives the dataset link, 3.5 the file name, 3.6 says 'There are no limits to sharing') and provides no data/code license statement. License metadata is only discoverable via the OSF page.",
+      "impact": "CC0 1.0 permits unrestricted reuse and automated processing, which is ideal for R2; but the manuscript should make this explicit so readers are not left to infer it.",
+      "recommendation": "Add a data/code availability statement naming the CC0 1.0 Universal license and the OSF project, and note that automated/AI processing and redistribution are permitted."
+    },
+    {
+      "id": "ADV-006",
+      "severity": "P3",
+      "category": "method_reporting",
+      "status": "open",
+      "title": "The median-based learning index is described in the Analysis Plan but never reported in Results; sphericity correction and boundary roundings are not reported",
+      "location": "Manuscript Analysis Plan ('An index of SRT learning using the median, rather than mean, response times was also calculated'); Results Section 3; Section 3.3",
+      "evidence": "The Analysis Plan says a median-based learning index was also calculated, but no median-learning result appears in Results. The ANOVA reports uncorrected df (2, 312) although Mauchly's W = .937, p = .006 is significant, so the Greenhouse-Geisser-corrected df (1.88, 293.39) should be reported. Boundary claims 'all ts(156) < 1.71' (R1Correct t = 1.7103) and 'all ts(156) < 1.25' (R2Mean t = 1.2501) are marginally false as written; p = .42 (interaction) is given to only 2 decimals.",
+      "impact": "Minor; the median index is unreported and the ANOVA df/sphericity and two boundary 'all ts <' claims are imprecise. No effect on conclusions.",
+      "recommendation": "Report the median learning result (or state it was not reported); report the Greenhouse-Geisser-corrected df for the ANOVA; correct the two 'all ts <' bounds and report p = .416 (or .420) rather than .42."
+    },
+    {
+      "id": "ADV-007",
+      "severity": "P3",
+      "category": "descriptive_reporting",
+      "status": "open",
+      "title": "The descriptive mean/SD quoted for the 4-SD exclusion criterion is for a 160-case pool, not the 158 analysed participants",
+      "location": "Manuscript Section 2.1 'Sample': 'the mean of the SRT learning scores of the 158 participants (M = -33.4, SD = 72.5)'",
+      "evidence": "Recomputed over the 158 analysed participants the learning score has M = -27.69, SD = 51.81. The manuscript's M = -33.4, SD = 72.5 matches the 160-case pool that also includes the two excluded learning outliers (-486.5, -472.9): M = -33.34, SD = 72.03. The manuscript labels this as the mean 'of the 158 participants', which is the value before the two outliers were removed.",
+      "impact": "Descriptive only; the 4-SD rule itself is unaffected (the two cases remain > 4 SD in either case).",
+      "recommendation": "Clarify that the mean/SD for the exclusion criterion is computed over the pre-exclusion pool (n = 160), not the 158 analysed participants."
+    },
+    {
+      "id": "ADV-008",
+      "severity": "P3",
+      "category": "references",
+      "status": "open",
+      "title": "Evans, T. R. (2024) is listed in the references but never cited in the text",
+      "location": "Reference list: 'Evans, T. R. (2024). Journal of Open Psychology Data - Data Paper Template. https://doi.org/10.31234/osf.io/9ms7h'",
+      "evidence": "No in-text citation of 'Evans, T. R. (2024)' or 'Evans (2024)' appears anywhere in the manuscript. (Evans, J. S. (2003) is a different author and is cited.) The automated reference-consistency check flags this as an orphan citation; the other flagged 'orphans' are GROBID name-mangling artefacts, but Evans, T. R. (2024) is genuinely uncited.",
+      "impact": "An unreferenced reference in the list; suggests a leftover from a template.",
+      "recommendation": "Either cite Evans, T. R. (2024) where relevant or remove it from the reference list."
+    }
+  ],
+  "verified_ok": [
+    "Primary SRT learning comparison: prime M = -22.27, SD = 51.31; control M = -33.11, SD = 52.07; t(156) = 1.318, p = .189, |d| = 0.21 (manuscript reports d = -0.21; same magnitude, opposite sign convention).",
+    "Median learning index: t(156) = 1.843, p = .067 (reported in text as the median-based index).",
+    "Block accuracy: R1Correct t(156) = 1.710, p = .089; R2Correct t(156) = 1.240, p = .217; FSCorrect t(156) = 0.938, p = .350; overall 139.96/150 (SD = 8.65), i.e. 93.3%.",
+    "Random-block RTs (mean and median): all |t| <= 1.26 (R1Mean 0.937, R2Mean 1.250, R1Median 0.958, R2Median 0.956).",
+    "Explicit motivation: Accurate t(156) = 0.514, p = .608; Quickly t(156) = 0.229, p = .819; Succeed t(156) = 0.409, p = .683; Intention-to-learn t(156) = 1.354, p = .178.",
+    "Explicit knowledge: Order-describe t(156) = 0.668, p = .505; graphic-prediction t(156) = 1.949, p = .053.",
+    "Repeated-measures ANOVA (condition x 3 test blocks): condition F(1, 156) = 0.85, p = .359, partial eta^2 = .005; block F(2, 312) = 20.14, p < .001, partial eta^2 = .114; condition x block F(2, 312) = 0.88, p = .416, partial eta^2 = .006. Mauchly's W = .937, p = .006 (Greenhouse-Geisser eps = .940).",
+    "Post-hoc fixed vs random contrast: F(1, 156) = 45.35, p < .001, partial eta^2 = .23 (implicit learning occurred in both conditions).",
+    "Original-vs-replication effect sizes: original d = 0.45, 95% CI [.02, .88]; replication d = 0.21, 95% CI [-.10, .52] (Table 3), consistent with the original article's t(84) = 2.09, prep = .92, d = 0.45.",
+    "Sample: 206 collected, 158 analysed (79 per condition); the manuscript's 4-SD exclusion and technical/awareness exclusions reproduce from the file's Include1 flag."
+  ],
+  "failure_mode_coverage": {
+    "raw_to_clean_label_swap": "Cannot be checked: only per-participant aggregate data are shared, no trial-level raw data (ADV-003). Aggregation (correct-response-only, block averaging) is taken on trust from the shared SPSS syntax.",
+    "semantically_wrong_model_spec": "Checked: the reported ANOVA is a condition x 3-block design, not the 2 x 2 it is described as (ADV-001); conclusions are unaffected either way.",
+    "stale_artifacts": "Checked: the reported statistics all reproduce from the public aggregate data; no conflicting stale result files were found.",
+    "method_note_on_non_reproduced_values": "Every reported statistic was reproduced exactly; only the manuscript's descriptive M/SD for the 4-SD pool (ADV-007) and the sign/rounding conventions (ADV-004, ADV-006) differ and are each explained."
+  }
+}

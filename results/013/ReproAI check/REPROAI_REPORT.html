@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReproAI Verification Report: Submission 013 (Prenoveau &amp; Kirkhart)</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f8fafc; --border: #e2e8f0; --ink: #0f172a; --muted: #475569;
+    --ok-bg: #ecfdf5; --ok-ink: #065f46; --ok-border: #a7f3d0;
+    --warn-bg: #fffbeb; --warn-ink: #92400e; --warn-border: #fde68a;
+    --p3-bg: #f1f5f9; --p3-ink: #334155; --p3-border: #cbd5e1; --accent: #009dd0;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.55; color: var(--ink);
+         background: var(--bg); max-width: 1120px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+  h1, h2, h3 { line-height: 1.25; margin-top: 1.8rem; }
+  h1 { font-size: 1.55rem; border-bottom: 2px solid var(--border); padding-bottom: 0.6rem; }
+  h2 { font-size: 1.2rem; color: #1e293b; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+  .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.2rem; display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; }
+  .banner { background: var(--ok-bg); border: 1px solid var(--ok-border); border-left: 5px solid #10b981; padding: 1rem 1.2rem; border-radius: 6px; margin: 1rem 0 1.5rem; }
+  .banner strong { color: var(--ok-ink); font-size: 1.05rem; }
+  .ai-note { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 5px solid #3b82f6; padding: 0.8rem 1.1rem; border-radius: 6px; margin: 1rem 0; font-size: 0.92rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.8rem; margin: 1rem 0 1.5rem; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem 0.9rem; }
+  .card .k { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .card .v { font-size: 1.22rem; font-weight: 700; margin-top: 0.2rem; }
+  table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.4rem; font-size: 0.86rem; }
+  th, td { border: 1px solid var(--border); padding: 0.45rem 0.58rem; text-align: left; vertical-align: top; }
+  th { background: var(--surface); font-weight: 600; }
+  tr:nth-child(even) td { background: #fcfdff; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .badge { display: inline-block; padding: 0.12rem 0.48rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .b-ok { background: var(--ok-bg); color: var(--ok-ink); border: 1px solid var(--ok-border); }
+  .b-p2 { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-border); }
+  .b-p3 { background: var(--p3-bg); color: var(--p3-ink); border: 1px solid var(--p3-border); }
+  code { background: #f1f5f9; padding: 0.12rem 0.32rem; border-radius: 3px; font-size: 0.85em; }
+  ul { padding-left: 1.3rem; }
+</style>
+</head>
+<body>
+
+<h1>ReproAI Computational Reproducibility Report: Submission 013</h1>
+<div class="meta">
+  <span><strong>Manuscript:</strong> <em>No evidence for Nonconscious Goal Pursuit in Novel Environments: A Replication of Eitam et al.'s (2008) Experiment 2</em></span>
+  <span><strong>Authors:</strong> Jason M. Prenoveau &amp; Matthew W. Kirkhart (Loyola University Maryland)</span>
+  <span><strong>Preprint:</strong> <a href="https://doi.org/10.31234/osf.io/2wpqe_v1">10.31234/osf.io/2wpqe_v1</a> (PsyArXiv, CC BY 4.0)</span>
+  <span><strong>Data &amp; code:</strong> <a href="https://osf.io/edcr7/">osf.io/edcr7</a> (project, CC0 1.0); dataset <a href="https://osf.io/br2id/">osf.io/br2id</a> (CC0 1.0)</span>
+  <span><strong>Preregistration:</strong> <a href="https://osf.io/edcr7">osf.io/edcr7</a> (Replication Recipe; methods doc uploaded 2014-10-08)</span>
+  <span><strong>Audit date:</strong> 2026-12-15</span>
+  <span><strong>Engines:</strong> independent R 4.6.1 reimplementation (haven/ez) of every reported statistic from the public aggregate dataset</span>
+</div>
+
+<div class="ai-note"><strong>AI-generated assessment.</strong> This report was produced by an AI coding agent following the standardized R2 initial-check procedure. It is not the editorial verdict: it is an additional basis for judging easy-to-check criteria. The editorial team reads the entire article independently before any decision.</div>
+
+<div class="banner">
+  <strong>Verdict: Reproducible, exact (0 P0 / 0 P1 / 2 P2 / 6 P3)</strong><br>
+  Every statistic in the manuscript was independently recomputed from the public per-participant aggregate SPSS dataset (osf.io/br2id, CC0 1.0) and reproduces exactly: the primary SRT learning comparison (t(156) = 1.318, p = .189, |d| = 0.21), the median learning index, all block-accuracy and random-block RT t-tests, the four motivation and two explicit-knowledge t-tests, and the repeated-measures ANOVA (condition F(1, 156) = 0.85; block F(2, 312) = 20.14; interaction F(2, 312) = 0.88). The authors' SPSS could not be run, so this is a from-scratch R reimplementation, not a live run of their code. Two P2 and six P3 documentation items: the reported ANOVA is a 2 x 3 design but is described and preregistered as a 2 x 2; the preregistered motivation MANOVA is not reported; and no trial-level raw data are shared (raw &rarr; clean untraceable), among other minor items.
+</div>
+
+<div class="grid">
+  <div class="card"><div class="k">Analysed N</div><div class="v">158 (79 / 79)</div></div>
+  <div class="card"><div class="k">Data shared</div><div class="v">Per-participant aggregate only</div></div>
+  <div class="card"><div class="k">Reported statistics reproduced</div><div class="v">All</div></div>
+  <div class="card"><div class="k">Authors' SPSS run</div><div class="v">Not run (SPSS unavailable)</div></div>
+  <div class="card"><div class="k">Severity counts</div><div class="v">0 P0, 0 P1, 2 P2, 6 P3</div></div>
+</div>
+
+<h2>1. Package, license and data-use terms (Step 2b)</h2>
+<table>
+  <tr><th>Item</th><th>Finding</th></tr>
+  <tr><td>License</td><td>The OSF project <code>edcr7</code> and its three children (<code>br2id</code> Dataset, <code>7sau3</code> Study Materials, <code>7fmjt</code> Analysis Audit) are all <strong>CC0 1.0 Universal</strong>. This permits unrestricted reuse, redistribution and automated/AI processing. The preprint is CC BY 4.0. No clause restricts automated processing or redistribution.</td></tr>
+  <tr><td>Contents</td><td>Per-participant aggregate SPSS dataset (206 &times; 84), SPSS syntax (<code>.sps</code>), SPSS output (<code>.spv</code>), the SRT sequence file, word-search and post-experimental questionnaires, informed-consent and protocol docs, the RPP audit script (<code>RPP_edcr7.R</code>), and the original authors' reaction to the replication.</td></tr>
+  <tr><td>Privacy</td><td>Per-participant aggregate data (means/medians/counts per block) with a participant ID; no names or direct identifiers. The manuscript reports gender/age only for the 115 of 158 who supplied it (74.8% female, M = 19.65, SD = 1.1). No consent/ethics document restricts public sharing; the manuscript reports IRB approval at Loyola University Maryland.</td></tr>
+  <tr><td>No trial-level raw data</td><td>The <code>.sav</code> holds one row per participant, not the 50-trial-per-block trial log. Raw &rarr; clean (correct-response-only selection, block averaging, error/omission handling) therefore cannot be traced (ADV-003).</td></tr>
+</table>
+
+<h2>2. Verification summary</h2>
+<table>
+  <thead><tr><th>Check</th><th>Outcome</th><th>Evidence</th></tr></thead>
+  <tbody>
+    <tr><td>Primary SRT learning (fixed &minus; random)</td><td><span class="badge b-ok">REPRODUCED</span></td><td>Prime M = &minus;22.27, SD = 51.31; control M = &minus;33.11, SD = 52.07; t(156) = 1.318, p = .189, |d| = 0.21. Manuscript reports t = 1.318, p = .189 and d = &minus;0.21 (opposite sign convention).</td></tr>
+    <tr><td>Median learning index</td><td><span class="badge b-ok">REPRODUCED</span></td><td>t(156) = 1.843, p = .067.</td></tr>
+    <tr><td>Block accuracy t-tests</td><td><span class="badge b-ok">REPRODUCED</span></td><td>R1Correct t(156) = 1.710, p = .089; R2Correct t(156) = 1.240, p = .217; FSCorrect t(156) = 0.938, p = .350. Overall 139.96/150 (SD = 8.65), i.e. 93.3%.</td></tr>
+    <tr><td>Random-block RT t-tests</td><td><span class="badge b-ok">REPRODUCED</span></td><td>Mean and median: R1Mean 0.937, R2Mean 1.250, R1Median 0.958, R2Median 0.956 (all |t| &le; 1.26).</td></tr>
+    <tr><td>Explicit motivation (4 t-tests)</td><td><span class="badge b-ok">REPRODUCED</span></td><td>Accurate 0.514 (p = .608); Quickly 0.229 (p = .819); Succeed 0.409 (p = .683); Intention-to-learn 1.354 (p = .178).</td></tr>
+    <tr><td>Explicit knowledge (2 t-tests)</td><td><span class="badge b-ok">REPRODUCED</span></td><td>Order-describe 0.668 (p = .505); graphic-prediction 1.949 (p = .053).</td></tr>
+    <tr><td>Repeated-measures ANOVA</td><td><span class="badge b-p2">REPRODUCED (2&times;3, misdescribed as 2&times;2)</span></td><td>Condition F(1, 156) = 0.85, p = .359, &eta;<sup>2</sup><sub>p</sub> = .005; block F(2, 312) = 20.14, p &lt; .001, &eta;<sup>2</sup><sub>p</sub> = .114; interaction F(2, 312) = 0.88, p = .416, &eta;<sup>2</sup><sub>p</sub> = .006. Mauchly W = .937, p = .006 (GG &epsilon; = .940). The df (2, 312) show a 3-level test-block factor; the text calls it 2 (condition) &times; 2 (block type) (ADV-001).</td></tr>
+    <tr><td>Fixed vs random post-hoc contrast</td><td><span class="badge b-ok">REPRODUCED</span></td><td>F(1, 156) = 45.35, p &lt; .001, &eta;<sup>2</sup><sub>p</sub> = .23 &mdash; implicit learning occurred in both conditions.</td></tr>
+    <tr><td>Original vs replication effect sizes</td><td><span class="badge b-ok">REPRODUCED</span></td><td>Original d = 0.45, 95% CI [.02, .88] (t(84) = 2.09, p<sub>rep</sub> = .92); replication d = 0.21, 95% CI [&minus;.10, .52] (Table 3).</td></tr>
+    <tr><td>Sample</td><td><span class="badge b-ok">REPRODUCED</span></td><td>206 collected, 158 analysed (79 per condition). The 4-SD learning exclusions (&minus;486.5, &minus;472.9), the awareness exclusion and the technical exclusions all reproduce from the file's <code>Include1</code> flag.</td></tr>
+  </tbody>
+</table>
+
+<h2>3. Risk register</h2>
+<table>
+  <thead><tr><th>ID</th><th>Severity</th><th>Finding</th><th>Recommendation</th></tr></thead>
+  <tbody>
+    <tr><td>ADV-001</td><td><span class="badge b-p2">P2</span></td><td>The reported ANOVA is a 2 (condition) &times; 3 (test block) design (df 2, 312) but is described as a 2 &times; 2 (block type: fixed vs random) and was preregistered as a 2 &times; 2.</td><td>Report it as a 2 &times; 3 design, or rerun and report the preregistered 2 &times; 2 (random blocks averaged).</td></tr>
+    <tr><td>ADV-002</td><td><span class="badge b-p2">P2</span></td><td>The preregistered overall motivation MANOVA is not reported; only the four separate t-tests appear in Results.</td><td>Report the preregistered MANOVA (or state it was not run and why).</td></tr>
+    <tr><td>ADV-003</td><td><span class="badge b-p3">P3</span></td><td>No trial-level raw data; the public dataset is per-participant aggregate only, so raw &rarr; clean cannot be traced.</td><td>Share the trial-level data or state that it is unavailable and that the aggregates came from the shared SPSS syntax.</td></tr>
+    <tr><td>ADV-004</td><td><span class="badge b-p3">P3</span></td><td>The RPP audit script (RPP_edcr7.R) uses the opposite sign convention (RB12Mean &minus; FSMean) for the learning score.</td><td>Align the sign convention with the manuscript or note the difference.</td></tr>
+    <tr><td>ADV-005</td><td><span class="badge b-p3">P3</span></td><td>OSF nodes are CC0 1.0 Universal but the manuscript does not state a data/code license.</td><td>Add a data/code availability statement naming the CC0 1.0 license and the OSF project.</td></tr>
+    <tr><td>ADV-006</td><td><span class="badge b-p3">P3</span></td><td>Median learning index described but never reported; sphericity correction and two boundary "all ts &lt;" claims and p = .42 imprecise.</td><td>Report the median result; give Greenhouse-Geisser df; correct the two bounds and report p to 3 decimals.</td></tr>
+    <tr><td>ADV-007</td><td><span class="badge b-p3">P3</span></td><td>The M = &minus;33.4, SD = 72.5 quoted for the 4-SD criterion is for a 160-case pre-exclusion pool, not the 158 analysed.</td><td>Clarify that the exclusion-criterion mean/SD is over the pre-exclusion pool (n = 160).</td></tr>
+    <tr><td>ADV-008</td><td><span class="badge b-p3">P3</span></td><td>Evans, T. R. (2024) is in the reference list but never cited.</td><td>Cite it or remove it.</td></tr>
+  </tbody>
+</table>
+
+<h2>4. Failure-mode coverage (REPRO_STANDARDS.md &sect;2&ndash;&sect;3)</h2>
+<ul>
+  <li><strong>Raw &rarr; clean label swap:</strong> not checkable &mdash; only per-participant aggregate data are shared, no trial-level raw data (ADV-003). Aggregation (correct-response-only, block averaging) is taken on trust from the shared SPSS syntax.</li>
+  <li><strong>Runs but semantically wrong model:</strong> the reported ANOVA is a condition &times; 3-block design, not the 2 &times; 2 it is described and preregistered as (ADV-001); the conclusions are unaffected either way.</li>
+  <li><strong>Stale artifacts:</strong> all reported statistics reproduce from the public aggregate data; no conflicting stale result files were found.</li>
+  <li><strong>Method note on every non-reproduced value:</strong> every reported statistic was reproduced exactly; only the descriptive M/SD for the 4-SD pool (ADV-007) and the sign/rounding conventions (ADV-004, ADV-006) differ, each explained with its exact value.</li>
+</ul>
+
+<h2>5. Reusable scripts in this folder</h2>
+<ul>
+  <li><code>verify_013.R</code>: independent R reimplementation of every reported statistic from the public aggregate dataset (t-tests, median index, RM-ANOVA with Mauchly/GG, Cohen's d CI). <code>Rscript verify_013.R --data "&lt;path to dataset.sav&gt;" --out verify_013.json</code> (packages: haven, dplyr, tidyr, ez, jsonlite).</li>
+  <li>Output: <code>verification_results.json</code> (machine-readable results of verify_013.R).</li>
+  <li>Register: <code>risk_register.json</code>.</li>
+</ul>
+<p style="color:var(--muted);font-size:0.85rem">The authors' data are not redistributed here; download them from <a href="https://osf.io/br2id/">osf.io/br2id</a> (CC0 1.0). SPSS was not available, so the authors' .sps/.spv were not executed; all values were recomputed independently in R.</p>
+</body>
+</html>

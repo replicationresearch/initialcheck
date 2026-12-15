@@ -1,0 +1,307 @@
+{
+  "script": "verify_013.R",
+  "R": "R version 4.6.1 (2026-06-24 ucrt)",
+  "packages": ["2.5.5", "4.5.0"],
+  "analysed_n": 158,
+  "n_by_condition": {
+    "control": 79,
+    "prime": 79
+  },
+  "learning": [
+    {
+      "variable": "Learning",
+      "prime_M": -22.272,
+      "prime_SD": 51.313,
+      "control_M": -33.114,
+      "control_SD": 52.066,
+      "t": -1.3182,
+      "df": 156,
+      "p": 0.1894,
+      "d_pooled": 0.21,
+      "_row": "prime"
+    }
+  ],
+  "learning_rpp_sign": [
+    {
+      "variable": "RB12Mean",
+      "prime_M": 501.728,
+      "prime_SD": 104.34,
+      "control_M": 521.573,
+      "control_SD": 113.478,
+      "t": 1.1442,
+      "df": 156,
+      "p": 0.2543,
+      "d_pooled": -0.182,
+      "_row": "prime"
+    }
+  ],
+  "med_learning": [
+    {
+      "variable": "MedLearn",
+      "prime_M": -24.184,
+      "prime_SD": 45.869,
+      "control_M": -38.541,
+      "control_SD": 51.857,
+      "t": -1.8432,
+      "df": 156,
+      "p": 0.0672,
+      "d_pooled": 0.293,
+      "_row": "prime"
+    }
+  ],
+  "accuracy": [
+    {
+      "variable": "R1Correct",
+      "prime_M": 46.101,
+      "prime_SD": 3.161,
+      "control_M": 46.873,
+      "control_SD": 2.472,
+      "t": 1.7103,
+      "df": 156,
+      "p": 0.0892,
+      "d_pooled": -0.272,
+      "_row": "prime"
+    },
+    {
+      "variable": "R2Correct",
+      "prime_M": 45.544,
+      "prime_SD": 4.329,
+      "control_M": 46.241,
+      "control_SD": 2.482,
+      "t": 1.2401,
+      "df": 156,
+      "p": 0.2168,
+      "d_pooled": -0.197,
+      "_row": "prime1"
+    },
+    {
+      "variable": "FSCorrect",
+      "prime_M": 47.316,
+      "prime_SD": 4.485,
+      "control_M": 47.835,
+      "control_SD": 2.022,
+      "t": 0.9376,
+      "df": 156,
+      "p": 0.3499,
+      "d_pooled": -0.149,
+      "_row": "prime2"
+    }
+  ],
+  "overall_accuracy": {
+    "per_block_mean": 46.65,
+    "total_150": 139.96,
+    "total_150_SD": 8.65,
+    "pct": 93.3
+  },
+  "random_rt": [
+    {
+      "variable": "R1Mean",
+      "prime_M": 500.262,
+      "prime_SD": 109.873,
+      "control_M": 517.5,
+      "control_SD": 121.122,
+      "t": 0.9369,
+      "df": 156,
+      "p": 0.3503,
+      "d_pooled": -0.149,
+      "_row": "prime"
+    },
+    {
+      "variable": "R2Mean",
+      "prime_M": 503.194,
+      "prime_SD": 108.705,
+      "control_M": 525.647,
+      "control_SD": 116.913,
+      "t": 1.2501,
+      "df": 156,
+      "p": 0.2131,
+      "d_pooled": -0.199,
+      "_row": "prime1"
+    },
+    {
+      "variable": "R1Median",
+      "prime_M": 469.854,
+      "prime_SD": 89.241,
+      "control_M": 484.165,
+      "control_SD": 98.27,
+      "t": 0.9582,
+      "df": 156,
+      "p": 0.3395,
+      "d_pooled": -0.152,
+      "_row": "prime2"
+    },
+    {
+      "variable": "R2Median",
+      "prime_M": 473.462,
+      "prime_SD": 90.727,
+      "control_M": 487.601,
+      "control_SD": 95.085,
+      "t": 0.9562,
+      "df": 156,
+      "p": 0.3404,
+      "d_pooled": -0.152,
+      "_row": "prime3"
+    }
+  ],
+  "motivation": [
+    {
+      "variable": "Accurate",
+      "prime_M": 7.608,
+      "prime_SD": 1.325,
+      "control_M": 7.709,
+      "control_SD": 1.145,
+      "t": 0.514,
+      "df": 156,
+      "p": 0.608,
+      "d_pooled": -0.082,
+      "_row": "prime"
+    },
+    {
+      "variable": "Quickly",
+      "prime_M": 7.177,
+      "prime_SD": 1.375,
+      "control_M": 7.228,
+      "control_SD": 1.405,
+      "t": 0.2289,
+      "df": 156,
+      "p": 0.8192,
+      "d_pooled": -0.036,
+      "_row": "prime1"
+    },
+    {
+      "variable": "Succeed",
+      "prime_M": 7.291,
+      "prime_SD": 1.46,
+      "control_M": 7.38,
+      "control_SD": 1.254,
+      "t": 0.4092,
+      "df": 156,
+      "p": 0.6829,
+      "d_pooled": -0.065,
+      "_row": "prime2"
+    },
+    {
+      "variable": "HowImportantrule",
+      "prime_M": 5.544,
+      "prime_SD": 2.51,
+      "control_M": 4.987,
+      "control_SD": 2.658,
+      "t": -1.354,
+      "df": 156,
+      "p": 0.1777,
+      "d_pooled": 0.215,
+      "_row": "prime3"
+    }
+  ],
+  "explicit_knowledge": [
+    {
+      "variable": "Orderdescribe",
+      "prime_M": 1.937,
+      "prime_SD": 1.202,
+      "control_M": 2.063,
+      "control_SD": 1.18,
+      "t": 0.6678,
+      "df": 156,
+      "p": 0.5052,
+      "d_pooled": -0.106,
+      "_row": "prime"
+    },
+    {
+      "variable": "Gprobe",
+      "prime_M": 4.038,
+      "prime_SD": 1.87,
+      "control_M": 3.443,
+      "control_SD": 1.966,
+      "t": -1.9486,
+      "df": 156,
+      "p": 0.0531,
+      "d_pooled": 0.31,
+      "_row": "prime1"
+    }
+  ],
+  "anova_2x3": [
+    {
+      "Effect": "(Intercept)",
+      "DFn": 1,
+      "DFd": 156,
+      "SSn": 119649683.430669,
+      "SSd": 5756542.465548,
+      "F": 3242.458599,
+      "p": 2.744589e-106,
+      "pes": 0.9541,
+      "ges": 0.9492
+    },
+    {
+      "Effect": "cond",
+      "DFn": 1,
+      "DFd": 156,
+      "SSn": 31219.58933,
+      "SSd": 5756542.465548,
+      "F": 0.846038,
+      "p": 0.359096,
+      "pes": 0.0054,
+      "ges": 0.0049
+    },
+    {
+      "Effect": "block",
+      "DFn": 2,
+      "DFd": 312,
+      "SSn": 83204.141015,
+      "SSd": 644478.336164,
+      "F": 20.140081,
+      "p": 5.936895e-09,
+      "pes": 0.1143,
+      "ges": 0.0128
+    },
+    {
+      "Effect": "cond:block",
+      "DFn": 2,
+      "DFd": 312,
+      "SSn": 3632.250689,
+      "SSd": 644478.336164,
+      "F": 0.879209,
+      "p": 0.416137,
+      "pes": 0.0056,
+      "ges": 0.0006
+    }
+  ],
+  "anova_mauchly": [
+    {
+      "Effect": "block",
+      "W": 0.936552,
+      "p": 0.006219,
+      "p<.05": "*"
+    },
+    {
+      "Effect": "cond:block",
+      "W": 0.936552,
+      "p": 0.006219,
+      "p<.05": "*"
+    }
+  ],
+  "anova_sphericity_correction": [
+    {
+      "Effect": "block",
+      "GGe": 0.940338,
+      "p[GG]": 1.491633e-08,
+      "p[GG]<.05": "*",
+      "HFe": 0.951425,
+      "p[HF]": 1.256824e-08,
+      "p[HF]<.05": "*"
+    },
+    {
+      "Effect": "cond:block",
+      "GGe": 0.940338,
+      "p[GG]": 0.410549,
+      "p[GG]<.05": "",
+      "HFe": 0.951425,
+      "p[HF]": 0.411618,
+      "p[HF]<.05": ""
+    }
+  ],
+  "primary_d": {
+    "d_pooled": 0.21,
+    "se_d": 0.1595,
+    "ci95": [-0.103, 0.522]
+  }
+}

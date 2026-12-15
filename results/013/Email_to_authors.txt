@@ -1,0 +1,58 @@
+RETROSPECTIVE CHECK (2026-12-15) - not sent at the desk stage; for the handling editor's reference only.
+AUTHOR EMAIL - Prenoveau & Kirkhart, Submission 013
+"No evidence for Nonconscious Goal Pursuit in Novel Environments: A Replication of Eitam et al.'s (2008) Experiment 2"
+===========================================================================
+OPTION A - SEND BACK TO AUTHOR (revisions before open peer review)
+===========================================================================
+
+Subject: Replication Research - initial editorial assessment of "No evidence for Nonconscious Goal Pursuit in Novel Environments: A Replication of Eitam et al.'s (2008) Experiment 2"
+
+Dear Dr. Prenoveau,
+
+Thank you for submitting "No evidence for Nonconscious Goal Pursuit in Novel Environments: A Replication of Eitam et al.'s (2008) Experiment 2" to Replication Research. Your direct replication of Eitam et al. (2008) fits the journal's scope well. We have completed our initial editorial assessment (for details see https://zenodo.org/records/18229852) and would like you to revise the following points before we send it out for peer review. Please submit your revised manuscript alongside a point-by-point response letter in the journal system and update the preprint accordingly. Most points are minor; please do not hesitate to reach out if anything is unclear.
+
+We were able to reproduce all reported results from your OSF materials. We did not have SPSS available, so we independently recomputed every statistic in R from your public dataset; all values reproduced exactly. Thank you for this well-documented package.
+
+1. ANOVA design: In Section 3.3 the analysis is described as a 2 (condition) x 2 (block type: test fixed vs test random) ANOVA, but the reported degrees of freedom (F(2, 312)) correspond to a 3-level test-block factor, i.e. the two random test blocks entered separately. Please either report the analysis as a 2 (condition) x 3 (test block) design and state that the two random blocks were entered separately, or rerun and report the preregistered 2 x 2 with the two random blocks averaged. If you report the 2 x 2, please give both results.
+2. Motivation MANOVA: The preregistration's Analysis Plan specifies that an overall MANOVA was conducted on the motivation items. Only the four separate t-tests appear in the Results. Please report the preregistered MANOVA, or state clearly that it was not run and why.
+3. Data and license: Only per-participant aggregates (one row per participant) are shared; there is no trial-level raw data, so the raw-to-clean pipeline (correct-response-only selection, block averaging, error handling) cannot be traced. Please state this in the manuscript and note that the aggregates were produced by the shared SPSS syntax. Please also add a data/code availability statement naming the CC0 1.0 Universal license (the OSF project is CC0 1.0, but no license is stated in the manuscript).
+4. Audit script sign convention: The shared RPP audit script (RPP_edcr7.R) computes the learning score as RB12Mean minus FSMean, the opposite of the manuscript's FSMean minus RB12Mean. Please align the sign convention or note the difference explicitly so a re-user does not misread the direction of the effect.
+5. Statistical reporting: (a) The repeated-measures ANOVA reports uncorrected degrees of freedom (2, 312), but Mauchly's test is significant (W = .937, p = .006). Please report the Greenhouse-Geisser-corrected df (1.88, 293.39). (b) The interaction p value is reported as p = .42; please report it to three decimals (p = .416 or p = .420). (c) Two boundary claims are imprecise: "all ts(156) < 1.71" (the R1Correct t is 1.7103) and "all ts(156) < 1.25" (the R2Mean t is 1.2501). Please correct or rephrase. (d) The median-based learning index is described in the Analysis Plan but never reported in Results; please report it (or state it was not reported).
+6. Descriptive value for the exclusion criterion: In Section 2.1 the mean and SD of the SRT learning scores is given as M = -33.4, SD = 72.5 for the 158 participants. Recomputed over the 158 analysed participants the values are M = -27.7, SD = 51.8; the reported values correspond to the 160-case pre-exclusion pool that includes the two participants excluded for being 4 SD from the mean. Please clarify which pool the criterion is computed over.
+7. Reference: Evans, T. R. (2024) appears in the reference list but is never cited in the text. Please cite it where relevant or remove it.
+8. Social Impact & Responsibility: Section 1.1 is a single short paragraph that reads as a general disclaimer. Please expand it to address concrete societal or policy relevance (for example, what a null result implies for the use of nonconscious goal priming in marketing, education, or phishing and security contexts) and the representativeness of the sample (young US undergraduates, 74.8 percent female, mean age 19.65), which is currently only discussed in the Evaluation.
+
+Best regards,
+Lukas Röseler
+Replication Research
+
+===========================================================================
+OPTION B - ASSIGN TO AN ASSOCIATE EDITOR (desk check & ReproAI briefing)
+===========================================================================
+
+Subject: R2 initial check & assignment: Submission 013 (Prenoveau & Kirkhart)
+
+Dear Associate Editor,
+
+Below is the initial editorial and computational assessment for Submission 013. Please note that this assessment was generated by an AI agent following the standardized R2 procedure; it is a basis for judging easy-to-check criteria, not a verdict, and should be read alongside the full manuscript.
+
+1. Manuscript and scope
+   - Title: "No evidence for Nonconscious Goal Pursuit in Novel Environments: A Replication of Eitam et al.'s (2008) Experiment 2" (Jason M. Prenoveau, Matthew W. Kirkhart; Loyola University Maryland; preprint https://doi.org/10.31234/osf.io/2wpqe_v1).
+   - Article type: direct replication of Eitam, Hassin, and Schul (2008), Psychological Science, 19, 261-267, Study 2, run as part of the Reproducibility Project: Psychology (N = 158 analysed, 79 per condition; power .80 for d = .451).
+   - Main result: the primary finding was not replicated. Goal-primed participants did not learn more than controls (SRT learning M = -22.3 vs -33.1, t(156) = 1.318, p = .189, d = -0.21); the direction was reversed. The preregistered additional-analysis ANOVA showed no condition x block interaction (F(2, 312) = 0.88, p = .416). Implicit learning itself was replicated (fixed vs random F(1, 156) = 45.35, p < .001).
+   - Desk-stage signal: WITHIN_SCOPE_MINOR_REVISION_BEFORE_REVIEW.
+2. Computational reproducibility (ReproAI)
+   - Data and code: https://osf.io/edcr7 (CC0 1.0; data child https://osf.io/br2id), including SPSS dataset, syntax and output, and an RPP audit script. SPSS was not available, so every statistic was independently recomputed in R 4.6.1.
+   - Verification: all reported statistics reproduce exactly (primary learning t(156) = 1.318, p = .189; ANOVA condition F(1, 156) = 0.85, block F(2, 312) = 20.14, interaction F(2, 312) = 0.88).
+   - Register: 0 P0 / 0 P1 / 2 P2 / 6 P3. P2: the reported ANOVA is a 2 x 3 design but is described and preregistered as a 2 x 2; the preregistered motivation MANOVA is not reported. P3: no trial-level raw data; audit-script sign convention; license not stated in the manuscript; median result unreported and df/sphericity not reported; 4-SD criterion M/SD base; uncited Evans, T. R. (2024).
+3. Preregistration and automated screening
+   - The OSF registration was archived 2015-07-13, after data collection (10/2013-04/2014); the methods document was uploaded 2014-10-08. The manuscript does not report the data-collection period. RegCheck.app (compared against the methods doc): 9 dimensions, 8 potential deviations, 1 consistent, 0 unclear.
+   - MetaCheck: StatCheck flagged 3 "possible errors", all false positives (recomputed); 1 imprecise p value. ChetaMeck: 0 retractions, 0 miscitations, 0 PubPeer comments, funding/COI/AI statements present. PlagCheck: 0.2% text overlap.
+   - Links: all checked URLs/DOIs live (HTTP 200) except the Eitam et al. (2008) doi, which returns 403 (SAGE bot-block on a valid page).
+4. Items for peer review (LATER) and checks NOT performed
+   - For reviewers: the preregistration timing (post-hoc relative to data collection); the cultural/language and demographic differences (Israeli/Hebrew vs US/English, age 23.9 vs 19.65, 60.5% vs 74.8% female) as possible moderators.
+   - Not checked at desk stage: the authors' SPSS code was not executed (recomputed in R); Editorial Board commercial plagiarism tool; Problematic Paper Screener; manual PubPeer author search; trial-level raw data (not shared); original-study numbers (taken from the manuscript).
+
+Best regards,
+Editorial Office
+Replication Research

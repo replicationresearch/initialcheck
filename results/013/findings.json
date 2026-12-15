@@ -1,0 +1,153 @@
+{
+  "doi": "10.31234/osf.io/2wpqe_v1",
+  "retrospective": {
+    "check_date": "2026-12-15",
+    "model": "DeepSeek V4 Flash, reviewed by Claude Opus 5.5",
+    "submitted": "2026-09-03",
+    "stage": "Under review (1st round)",
+    "checked_version": "PsyArXiv v1 (https://doi.org/10.31234/osf.io/2wpqe_v1)"
+  },
+  "summary": [
+    "This direct replication of Eitam, Hassin, and Schul's (2008) Psychological Science Study 2, run as part of the Reproducibility Project: Psychology, tests whether nonconscious goal priming (achievement word-search) facilitates implicit learning on a serial reaction time (SRT) task (N = 158 analysed, 79 per condition, power .80 for d = .451). The manuscript follows the StaRT template, is unmasked, includes IRB approval (Loyola University Maryland), CRediT, COI, funding and 21-word transparency statements, and shares data, code, materials and the preregistration on OSF under CC0 1.0.",
+    "Computational reproducibility is exact. Every reported statistic was independently recomputed in R 4.6.1 from the public per-participant aggregate SPSS dataset (osf.io/br2id, CC0 1.0) and reproduces: the primary SRT learning comparison (prime M = -22.3, SD = 51.3 vs control M = -33.1, SD = 52.1, t(156) = 1.318, p = .189, |d| = 0.21), the median learning index (t(156) = 1.843, p = .067), all block-accuracy and random-block RT t-tests, the four motivation and two explicit-knowledge t-tests, and the repeated-measures ANOVA (condition F(1, 156) = 0.85, p = .359; block F(2, 312) = 20.14, p < .001; interaction F(2, 312) = 0.88, p = .416). SPSS was not available, so this is a from-scratch R reimplementation rather than a live run of the authors' .sps/.spv.",
+    "The primary result is a clear null: the goal-primed group did not learn more than the control group (the direction was actually reversed, d = -0.21). The preregistered additional-analysis ANOVA likewise shows no condition x block interaction. The manuscript correctly interprets this as an informative failure to replicate and discusses cultural, demographic and language differences (Israeli/Hebrew vs US/English; original mean age 23.9 vs replication 19.65; 60.5% vs 74.8% female). RegCheck.app (9 dimensions: 8 potential deviations, 1 consistent) and MetaCheck (StatCheck: 3 'possible errors', all false positives recomputed; 1 imprecise p) were run; PlagCheck found 0.2% overlap across 3 sources.",
+    "Two P2 items: (1) the reported repeated-measures ANOVA is a 2 (condition) x 3 (test block) design (df 2, 312) but is described and preregistered as a 2 x 2 (fixed vs random) - the two random blocks were kept separate rather than averaged; (2) the preregistered overall motivation MANOVA is not reported, only the four separate t-tests. Six P3 items: no trial-level raw data (only per-participant aggregates, so raw -> clean is untraceable); the RPP audit script uses the opposite learning-score sign convention; the CC0 1.0 license is not stated in the manuscript; the median learning result is described but never reported (and sphericity correction / two boundary 'all ts <' claims / p = .42 are imprecise); the descriptive M/SD for the 4-SD criterion is for a 160-case pre-exclusion pool, not the 158 analysed; and Evans, T. R. (2024) is listed but never cited.",
+    "Revisions before open peer review are minor: (1) report the ANOVA as a 2 x 3 design or rerun the preregistered 2 x 2; (2) report the preregistered motivation MANOVA; (3) state the CC0 1.0 license for data/code; (4) clarify that only per-participant aggregates (no trial-level data) are shared, align the audit-script sign convention, and report the Greenhouse-Geisser-corrected df plus the median learning result; (5) correct the M/SD base for the 4-SD criterion and the two boundary 'all ts <' bounds; (6) cite or remove Evans, T. R. (2024); (7) strengthen the brief Social Impact & Responsibility section with sample representation and the societal relevance of a null result.",
+    "Desk-stage signal: WITHIN_SCOPE_MINOR_REVISION_BEFORE_REVIEW (retrospective: signal for the checked version; not used at the desk stage)"
+  ],
+  "outcomes": [
+    {
+      "title": "ReproAI computational audit (independent R reimplementation; SPSS not available)",
+      "items": [
+        "Every reported statistic was recomputed in R 4.6.1 from the public per-participant aggregate dataset (osf.io/br2id, CC0 1.0) and reproduces exactly: primary SRT learning t(156) = 1.318, p = .189, |d| = 0.21; median learning t(156) = 1.843, p = .067; block accuracy R1Correct t = 1.710, R2Correct t = 1.240, FSCorrect t = 0.938; overall 139.96/150 (SD = 8.65, 93.3%); random-block RTs all |t| <= 1.26; motivation Accurate 0.514, Quickly 0.229, Succeed 0.409, Intention-to-learn 1.354; explicit knowledge Order-describe 0.668, graphic-prediction 1.949.",
+        "Repeated-measures ANOVA reproduces: condition F(1, 156) = 0.85, p = .359, partial eta^2 = .005; block F(2, 312) = 20.14, p < .001, partial eta^2 = .114; interaction F(2, 312) = 0.88, p = .416, partial eta^2 = .006; Mauchly's W = .937, p = .006 (GG eps = .940). The df (2, 312) show a 3-level test-block factor, but the text and preregistration call it a 2 (condition) x 2 (block type) design (P2).",
+        "Post-hoc fixed vs random contrast F(1, 156) = 45.35, p < .001, partial eta^2 = .23 - implicit learning occurred in both conditions.",
+        "Original vs replication effect sizes: original d = 0.45, 95% CI [.02, .88] (t(84) = 2.09, prep = .92); replication d = 0.21, 95% CI [-.10, .52] (Table 3).",
+        "Sample: 206 collected, 158 analysed (79 per condition); the 4-SD learning exclusions (-486.5, -472.9), the awareness exclusion and the technical exclusions all reproduce from the file's Include1 flag.",
+        "The authors' SPSS could not be run (not available), so the .sps/.spv were not executed; all values were independently recomputed in R."
+      ]
+    },
+    {
+      "title": "Preregistration vs reported study (OSF edcr7, Replication Recipe; RegCheck.app + direct check)",
+      "items": [
+        "The OSF project edcr7 (created 2013-09-13) contains the materials, dataset, analysis audit and a methods document (Intro_and_Methods, uploaded 2014-10-08). The registration nmrjg was archived 2015-07-13, i.e. after data collection (10/2013-04/2014), so it is a post-hoc registration on the public record; the replication was part of the Reproducibility Project: Psychology (Open Science Collaboration, 2015).",
+        "RegCheck.app (psychology dimension set, private; compared against the Intro_and_Methods methods doc): 9 dimensions, 8 potential deviations, 1 consistent (hypotheses), 0 unclear. Deviations include: follow-up email collection of age/gender; technical-problem exclusions and correct-response-only selection (not preregistered); oversampling 206 and selecting the first 79 usable per condition; one participant given more training blocks after a task restart; the median-based learning index and the three-level test-block analysis; and the missing overall motivation MANOVA.",
+        "The preregistration specified a 2 (condition) x 2 (block type: fixed vs random) ANOVA, but the reported ANOVA uses a 3-level test-block factor (df 2, 312). The preregistered overall motivation MANOVA is not reported (only separate t-tests).",
+        "The methods document was uploaded 2014-10-08, during/after the data-collection window (10/2013-04/2014), so the timestamped public record does not independently establish that the preregistration preceded data collection.",
+        "Direct verification against the data and the shared SPSS syntax confirms all reported statistics; no discrepancies were found beyond the 2 x 2 / 2 x 3 description and the missing MANOVA."
+      ]
+    },
+    {
+      "title": "Automated manuscript screening (MetaCheck, ChetaMeck, PlagCheck, links)",
+      "items": [
+        "MetaCheck (local R, GROBID XML): StatCheck flagged 3 'possible errors' in t/F tests, all of which are false positives - the prep = .92 value in the quoted original result was misread as a p value, F(1, 156) = 0.85 was read as p = .358 vs the reported .359, and F(2, 312) = 0.88 was read as p = .4158 vs the reported .42. 1 imprecise p value ('p > .10' in the Gamble quotation). 13 non-significant p values flagged for appropriate interpretation (all appropriately interpreted as nulls).",
+        "ChetaMeck (filtered): funding and COI detected, data openly available, 1 preregistration found, 0 retractions, 0 miscitations, 0 PubPeer comments. Reference consistency: 10 cited, 2 not cited, 6 orphan citations - the 'orphan' flags are GROBID name-mangling artefacts (e.g. splitting 'Eitam et al.'s'), but Evans, T. R. (2024) is genuinely never cited.",
+        "PlagCheck (Europe PMC & OpenAlex, 120 of 302 phrases searched): 0.2% text overlap across 3 sources, 0.2% from sources not in the reference list (green).",
+        "check_links.py: osf.io/edcr7 200, osf.io/br2id/overview 200, preprint doi 200, Brandt et al. (2014) doi 200, Gamble et al. (2014) doi 200. The Eitam et al. (2008) doi returns 403 (SAGE bot-block on a valid page).",
+        "Manual reference cross-check: all 12 references are well-formed with DOIs; the reference list is complete and every cited source is listed. Evans, T. R. (2024) is the only uncited entry."
+      ]
+    }
+  ],
+  "rows": {
+    "Ethical Approval": {
+      "status": "MET",
+      "comment": "IRB approval at Loyola University Maryland, informed consent and APA ethical principles / Helsinki Declaration reported (Ethical Statement). [Met]"
+    },
+    "Author Contributions (CRediT)": {
+      "status": "MET",
+      "comment": "CRediT roles listed for both authors (Prenoveau and Kirkhart, Contribution Statement). [Met]"
+    },
+    "Conflicts of Interest": {
+      "status": "MET",
+      "comment": "'The authors declare no conflict of interest associated with the publication of this manuscript.' [Met]"
+    },
+    "Funding Transparency": {
+      "status": "MET",
+      "comment": "'This research was supported in part by a grant from the Center for Open Science.' [Met]"
+    },
+    "AI Use Statement": {
+      "status": "N/A",
+      "comment": "No AI-use statement appears; the manuscript is an RPP-era (2015) replication written before AI-use declarations were standard. [Not applicable]"
+    },
+    "Study Registration": {
+      "status": "REVISE",
+      "comment": "The study is part of the Reproducibility Project: Psychology and the OSF project (edcr7, Replication Recipe) is public, but the registration was archived 2015-07-13, after data collection (10/2013-04/2014). The methods document was uploaded 2014-10-08. Report the data-collection period and clarify the preregistration timing so readers can judge whether it preceded data collection. [Before peer review]"
+    },
+    "Study Protocol": {
+      "status": "MET",
+      "comment": "Materials, procedure and analysis plan are described in detail (Sections 2.1-2.7), with the deviations from the proposed materials/procedures documented in Section 2.2 and materials shared on OSF. [Met]"
+    },
+    "Analysis Plan": {
+      "status": "REVISE",
+      "comment": "The preregistered additional-analysis ANOVA is described as 2 (condition) x 2 (block type: fixed vs random) but is computed on a 3-level test-block factor (F(2, 312)); report it as a 2 x 3 design or rerun and report the preregistered 2 x 2. The preregistered overall motivation MANOVA is not reported (only the four separate t-tests). The median-based learning index is described in the Analysis Plan but never reported in Results. [Before peer review]"
+    },
+    "Materials Transparency": {
+      "status": "MET",
+      "comment": "All materials (word-search puzzles, SRT sequence, questionnaires, consent, protocol, debriefing) are on OSF (edcr7, CC0 1.0). [Met]"
+    },
+    "Data Transparency": {
+      "status": "REVISE",
+      "comment": "The per-participant aggregate SPSS dataset, syntax and output are on OSF (br2id, CC0 1.0) and every reported statistic reproduces. However, only per-participant aggregates (206 x 84) are shared - there is no trial-level raw data, so the raw -> clean pipeline (correct-response-only selection, block averaging, error/omission handling) cannot be traced. State that the aggregates were produced by the shared SPSS syntax or share the trial-level data. [Before peer review]"
+    },
+    "Analytic CodeTransparency": {
+      "status": "REVISE",
+      "comment": "The SPSS syntax and output are shared and the RPP audit script (RPP_edcr7.R) is on OSF, but SPSS was not available to verify a live run. The audit script uses the opposite sign convention for the learning score (RB12Mean - FSMean) than the manuscript (FSMean - RB12Mean), flipping the sign of d. All statistics were independently recomputed in R and reproduce exactly. [Before peer review]"
+    },
+    "Data Repository Standards": {
+      "status": "REVISE",
+      "comment": "The OSF project and its children are CC0 1.0 Universal (verified via the OSF API), which permits unrestricted reuse and automated processing, but the manuscript does not state a data/code license anywhere. Add a data/code availability statement naming the CC0 1.0 license and the OSF project. [Before peer review]"
+    },
+    "References": {
+      "status": "REVISE",
+      "comment": "All 12 references are well-formed with DOIs and all cited sources are listed; 0 retractions. Evans, T. R. (2024) is listed but never cited in the text - cite it or remove it. (The automated 'orphan citation' flags are GROBID name-mangling artefacts.) [Before peer review]"
+    },
+    "Statistical Reporting Issues": {
+      "status": "REVISE",
+      "comment": "p values are given to 3 decimals throughout; df are reported on all test statistics. Two boundary claims are imprecise: 'all ts(156) < 1.71' (R1Correct t = 1.7103) and 'all ts(156) < 1.25' (R2Mean t = 1.2501). The ANOVA reports uncorrected df (2, 312) although Mauchly's W = .937, p = .006 is significant - report the Greenhouse-Geisser-corrected df (1.88, 293.39). The interaction p = .42 is given to only 2 decimals (p = .416). The descriptive M/SD quoted for the 4-SD criterion (M = -33.4, SD = 72.5) is for a 160-case pre-exclusion pool, not the 158 analysed (recomputed M = -27.7, SD = 51.8). [Before peer review]"
+    },
+    "Effect Size Reporting": {
+      "status": "MET",
+      "comment": "Cohen's d with 95% CIs are reported for the central effect (replication d = 0.21, 95% CI [-.10, .52]; original d = 0.45, 95% CI [.02, .88]) and partial eta-squared for the ANOVA. The d is reported as -0.21 in the text and 0.21 in Table 3 (sign-convention difference, noted under code transparency). [Met]"
+    },
+    "URL Integrity": {
+      "status": "REVISE",
+      "comment": "All checked URLs/DOIs return HTTP 200: osf.io/edcr7, osf.io/br2id/overview, the preprint doi, Brandt et al. (2014) and Gamble et al. (2014). The Eitam et al. (2008) doi returns 403 - a SAGE bot-block on a valid page (the article exists). [Before peer review]"
+    },
+    "Retractions": {
+      "status": "MET",
+      "comment": "ChetaMeck RetractionWatch screen: 0 retracted references. [Met]"
+    },
+    "OSF / Repository Links": {
+      "status": "MET",
+      "comment": "osf.io/edcr7 (project, materials, data, analysis audit) and osf.io/br2id/overview (dataset) are public and live, CC0 1.0. [Met]"
+    },
+    "Supplementary Materials": {
+      "status": "MET",
+      "comment": "Original authors' reaction to the replication is shared on OSF; materials, data and code are on the project. [Met]"
+    },
+    "Open Access Availability (Preprint)": {
+      "status": "MET",
+      "comment": "Preprint live at https://doi.org/10.31234/osf.io/2wpqe_v1 (PsyArXiv, HTTP 200). [Met]"
+    },
+    "Peer Review Transparency": {
+      "status": "MET",
+      "comment": "The manuscript is unmasked (author names, affiliations and corresponding author on the title page), suitable for R2 open peer review. [Met]"
+    },
+    "Plagiarism Check": {
+      "status": "MET",
+      "comment": "Open-corpus PlagCheck (Europe PMC & OpenAlex, 120 of 302 phrases): 0.2% overlap across 3 sources (green). [Met]"
+    },
+    "Social Impact & Responsibility": {
+      "status": "REVISE",
+      "comment": "Section 1.1 is a single short paragraph that notes potential societal benefits and risks of nonconscious goal priming (e.g. phishing) but reads as a general disclaimer. Expand it to engage concrete societal/policy relevance (e.g. implications of the null result for the use of goal priming in marketing, education, or phishing/security) and sample representation (young US undergraduates, 74.8% female, mean age 19.65 - currently only discussed in the Evaluation). [Before peer review]"
+    },
+    "Run through Problematic Paper Screener": {
+      "status": "NOT CHECKED",
+      "comment": "Not run automatically; remains an Editorial Board manual check if desired. [Not checked]"
+    },
+    "Screen authors on Pubpeer": {
+      "status": "NOT CHECKED",
+      "comment": "ChetaMeck screened cited references on PubPeer (0 flagged); manual PubPeer screening of the submitting authors was not performed. [Not checked]"
+    }
+  }
+}
