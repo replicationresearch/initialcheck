@@ -1,0 +1,1941 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xml:space="preserve" xmlns="http://www.tei-c.org/ns/1.0" 
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+xsi:schemaLocation="http://www.tei-c.org/ns/1.0 https://raw.githubusercontent.com/kermitt2/grobid/master/grobid-home/schemas/xsd/Grobid.xsd"
+ xmlns:xlink="http://www.w3.org/1999/xlink">
+	<teiHeader xml:lang="en">
+		<fileDesc>
+			<titleStmt>
+				<title level="a" type="main">Debunking decreases mistaken causal inferences: A direct replication of Irving et al. (2022)</title>
+				<funder>
+					<orgName type="full">University of Glasgow</orgName>
+				</funder>
+			</titleStmt>
+			<publicationStmt>
+				<publisher/>
+				<availability  status="unknown">
+					<licence/>
+				</availability>
+				<date type="published" when="2026-10-06">6 October 2026</date>
+			</publicationStmt>
+			<sourceDesc>
+				<biblStruct status="extracted">
+					<analytic>
+						<author>
+							<persName><forename type="first">Dhruv</forename><surname>Aggarwal</surname></persName>
+							<idno type="ORCID">0000-0002-1999-6878</idno>
+							<affiliation key="aff0">
+								<orgName type="department">School of Psychology and Neuroscience</orgName>
+								<orgName type="institution">University of Glasgow</orgName>
+							</affiliation>
+						</author>
+						<author>
+							<persName><forename type="first">Keyi</forename><surname>Zhang</surname></persName>
+							<affiliation key="aff0">
+								<orgName type="department">School of Psychology and Neuroscience</orgName>
+								<orgName type="institution">University of Glasgow</orgName>
+							</affiliation>
+						</author>
+						<author>
+							<persName><forename type="first">James</forename><forename type="middle">E</forename><surname>Bartlett</surname></persName>
+							<idno type="ORCID">0000-0002-4191-5245</idno>
+							<affiliation key="aff0">
+								<orgName type="department">School of Psychology and Neuroscience</orgName>
+								<orgName type="institution">University of Glasgow</orgName>
+							</affiliation>
+						</author>
+						<title level="a" type="main">Debunking decreases mistaken causal inferences: A direct replication of Irving et al. (2022)</title>
+					</analytic>
+					<monogr>
+						<imprint>
+							<date type="published" when="2026-10-06">6 October 2026</date>
+						</imprint>
+					</monogr>
+					<idno type="MD5">F3B42D6FEC4EA4EE7FD24E6856AF6699</idno>
+					<idno type="DOI">10.17879/replicationresearch-2026-10085</idno>
+				</biblStruct>
+			</sourceDesc>
+		</fileDesc>
+		<encodingDesc>
+			<appInfo>
+				<application version="0.9.0" ident="GROBID" when="2026-12-15T12:22+0000">
+					<desc>GROBID - A machine learning software for extracting information from scholarly documents</desc>
+					<label type="revision">0.9.0</label>
+					<label type="parameters">startPage=-1, endPage=-1, consolidateCitations=0, consolidateHeader=0, consolidateFunders=0, includeRawAffiliations=false, includeRawCitations=true, includeRawCopyrights=false, generateTeiIds=false, generateTeiCoordinates=[], flavor=null</label>
+					<ref target="https://github.com/kermitt2/grobid"/>
+				</application>
+			</appInfo>
+		</encodingDesc>
+		<profileDesc>
+			<textClass>
+				<keywords>
+					<term>Causal inferences</term>
+					<term>Debunking</term>
+					<term>Statistical misinformation</term>
+					<term>Reproducibility</term>
+					<term>Replication</term>
+				</keywords>
+			</textClass>
+			<abstract>
+<div xmlns="http://www.tei-c.org/ns/1.0"><p>We conducted a direct replication of <ref type="bibr" target="#b26">Irving et al. (2022)</ref> examining whether a debunking statement reduces mistaken causal inferences from correlational evidence. We randomly allocated participants to read a news article containing either a correction statement (n = 65) or no-correction (n = 64). Participants in the correction group made fewer causal inferences (δ = 0.65, 95% HDI [0.29, 1.00]) and more correlational inferences (δ = 0.72, 95% HDI [0.36, 1.08]) compared to the no-correction group. Our exploratory analyses also supported the robustness of their findings to alternative modelling choices. Our findings represent a successful direct replication of Irving et al.</p></div>
+			</abstract>
+		</profileDesc>
+	</teiHeader>
+	<text xml:lang="en">
+		<body>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Introduction</head><p>Misinformation affects the whole spectrum of society from everyday conversations, to the media, to publishing scientific research. Misinformation may be described as any false or incorrect information that is shared without the awareness that it is false <ref type="bibr" target="#b18">(Ecker et al., 2022;</ref><ref type="bibr" target="#b35">Lewandowsky et al., 2024)</ref>. In contrast, disinformation is where someone intentionally or willfully shares information they know to be false <ref type="bibr" target="#b25">(Hameleers, 2023;</ref><ref type="bibr" target="#b35">Lewandowsky et al., 2024)</ref>. Regardless of whether it gets debunked or not, information is classified as misinformation or disinformation based on the intent behind sharing it. Though unintentional, misinformation may lead to misinformed policy decisions and downstream changes in individual behavior and beliefs. For instance, <ref type="bibr" target="#b37">Loomba et al. (2021)</ref> found that exposure to misinformation led to lower vaccination intent among residents across the USA and the UK during the COVID-19 global health crisis.</p><p>Debunking can be an effective strategy to counter misinformation where corrective messages are included to caution viewers <ref type="bibr" target="#b12">(Chan et al., 2017)</ref>. While inherent attitudes and beliefs may be resilient <ref type="bibr" target="#b28">(Jang et al., 2019;</ref><ref type="bibr" target="#b52">Schmid, 2026)</ref>, debunking can reduce mistaken inferences <ref type="bibr" target="#b18">(Ecker et al., 2022;</ref><ref type="bibr" target="#b19">Fasce et al., 2026)</ref>. In the current study, we focus on misinformation around media articles reporting on Replication Research (R2), 2026, vol 2, <ref type="url" target="https://doi.org/10.17879/replicationresearch-2026-10085">10.17879/replicationresearch-2026-10085</ref> | 2 scientific research reports and whether that information can be debunked. We present a direct replication of <ref type="bibr" target="#b26">Irving et al. (2022)</ref> who found that debunking statistical misinformation through a caveat statement has a large effect on reducing the number of mistaken causal inferences. Given the importance of reducing the impact of misinformation, it is important to independently replicate and verify the robustness of their results to ensure a trustworthy foundation for future research.</p><p>Debunking statistical misinformation in the media is particularly important as lay readers may not have the quantitative skills to debunk information on their own. Journalists are an easy target to blame for introducing misinformation, but <ref type="bibr" target="#b53">Sumner et al. (2014)</ref> found 33% of university press releases exaggerated causal claims in research and 81% of articles using those press releases contained a similar exaggeration. In a follow-up, <ref type="bibr" target="#b6">Adams et al. (2019)</ref> manipulated press releases to include more cautious headlines and explicit caveat statements around concluding causality, which led to headlines that were better aligned with the evidence. Conversely, <ref type="bibr" target="#b26">Irving et al. (2022)</ref> focused on the readers of news articles to see whether debunking statements affected what participants would understand about the study. Participants completed a continuous influence paradigm where they read a fictitious news story one sentence at a time. The story reported a new study showing extended TV screen time causes cognitive decline in older adults. <ref type="bibr">Irving et al. manipulated</ref> one key sentence where participants were randomly allocated to read one of two versions. In the correction group, the story included a quote from the study's author warning they only demonstrated a correlational, not causal link. In the no-correction group, the story stated they could not reach the author for comment. Irving et al. found strong evidence that correcting statistical misinformation decreased the number of mistaken causal inferences (δ = 0.64 as a standardised mean difference) and increased the number of correlational inferences (δ = 1.27) compared to the no-correction group. Given the importance of developing impactful interventions to combat statistical misinformation, it is important to check the consistency of this finding.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Choice of Study for Replication</head><p>The ability to reproduce and replicate a study is critical to science, where reproducibility refers to taking the same data and applying the same analyses as an original study, and investigating whether someone can recreate the results (National Academies of Sciences, Engineering, and Medicine [NASEM], 2019). On the other hand, replicability involves collecting new data to address the same research question with the same research design as an original study <ref type="bibr" target="#b45">(Nosek &amp; Errington, 2017)</ref>. While reproducibility is a minimum standard for scientific research, interpreting replicability is more nuanced. Successfully reproducing a study can increase confidence in the finding and establish a more robust basis for future research <ref type="bibr" target="#b64">(Zwaan et al., 2018)</ref>. But if a study does not replicate, there are helpful and non-helpful sources of replication failure <ref type="bibr">(NASEM, 2019)</ref>. Helpful sources include previously unknown contextual moderators while unhelpful sources range from mistakes to fraud. Despite the importance of replication in science, they are still rarely published, representing an estimated 1% or less of articles <ref type="bibr" target="#b14">(Clarke et al., 2026;</ref><ref type="bibr" target="#b40">Makel et al., 2012)</ref>.</p><p>It is not feasible to replicate every published study, meaning there must be features or characteristics that influence why a given study is chosen to be the target of a direct replication. <ref type="bibr" target="#b20">Field et al. (2019)</ref> highlight three facets to select a study for replication when resources are scarce: statistical, theoretical, and methodological.</p><p>These include whether the study's results are based on weak statistical evidence, whether the study addressed a theoretically important topic or currently relevant research question, and elements of the study's method like the sample size. <ref type="formula">Isager et   al. (2023)</ref> </p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Research Question and Hypotheses</head><p>Our research question is: Do the findings of <ref type="bibr" target="#b26">Irving et al. (2022)</ref> replicate in a study independent from the original research team? There were two primary hypotheses which are the focus of our direct replication: H1. Participants in the correction group would make fewer causal inferences than those in the no-correction group, in response to the coded inference questions.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>H2.</head><p>Participants in the correction group would make more correlational inferences than those in the no-correction group, in response to the coded inference questions.</p><p>The original study found strong evidence in favour of both primary hypotheses, and for the purposes of our direct replication, we pose the same hypotheses.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Method Transparency and Openness</head><p>All materials, data, and analysis scripts are publicly available on our Open Science Framework (OSF) project: <ref type="url" target="https://osf.io/jpxbu">https://osf.io/jpxbu</ref>. We included a .qsf file to import our study materials into Qualtrics and a PDF version. We used the statistics software R (R Core Team, R version 4.6.1 [2026-06-24 ucrt]) for all analyses. This manuscript is available as a reproducible R Markdown document, and we provide a full report outlining our reproducibility checks of Irving et al. and outlining all our data processing and modelling steps. This study was not pre-registered as we collected the data as part of an MSc dissertation project and we missed the opportunity due to the short turnaround of projects. The lack of pre-registration is a limitation of our study as we cannot verify our sampling plan, but our reproducibility checks demonstrated our analyses precisely followed the original study. We report how we determined our sample size, all data exclusions (if any), all manipulations, and all measures in the study.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Sample Size Justification</head><p>In the original study by Irving et al., they reported an a priori power analysis to detect a smallest effect size of interest of d = 0.54 based on the meta-analysis by <ref type="bibr" target="#b12">Chan et al. (2017)</ref>. They aimed to collect 75 participants per group (N = 150, alpha = 5%, power = 95%), but their final sample size was 129, making their study sensitive to effects of d = 0.58 with 95% power. The smallest effect size reported by Irving et al. was δ = 0.64 as roughly equivalent to Cohen's d, and if we use that in an a priori power analysis, we would need 54 participants per group (N = 108) for 95% power.</p><p>As a replication study, we did not want to aim for fewer participants than the original study, so we recruited the same sample size of 129 to be sensitive to effects of d = 0.58 with 95% power.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Participants</head><p>With our target sample size of 129, we recruited participants online through Prolific between the 8th and 9th of June 2023. We paid participants £2.25 (prorated £9 per hour) for an estimated study time of 15 minutes. Our only sampling restriction was participants should be in the United Kingdom or the United States of America.</p><p>Given the online recruitment, we included a data quality question: "We want to ensure that all data we analyse is meaningful and accurately reflects engagement with the study content. In your honest opinion, should we use your data in our analyses of this study?" We removed one participant who answered "No, do not use my data" and recruited one additional participant to ensure the final sample size was 129 and consistent with our sampling plan. There were 65 participants in the correction group and 64 in the no-correction group.</p><p>Table <ref type="table" target="#tab_0">1</ref> shows the demographic breakdown of our sample compared to the original study by <ref type="bibr">Irving et al.</ref> Participants in our study were approximately five years younger on average and had more male participants, but the education profile and English as a first language was similar between the two studies. </p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Materials and Procedure</head><p>We After being redirected from Prolific, participants first read an information sheet explaining the purpose of the study. Participants then provided informed consent and completed demographic questions on age, country of origin, gender, highest education level, and whether English was their first language. Participants completed the 21-item Trust in Science and Scientists scale <ref type="bibr" target="#b44">(Nadelson et al., 2014)</ref>.</p><p>Participants responded on a 1-5 Likert scale ranging from strongly disagree to strongly agree. After reverse coding 12 items, we calculated the mean of the 21 items to create an overall scale score, where higher values indicate higher trust in science and scientists. We included a 22-item spirituality scale <ref type="bibr" target="#b16">(Delaney, 2005)</ref> to create doubt in the participants' perception of the study's aim. After reading the 10 passages, we provided participants with 10 free-text responses asking them what they understood about the study. We manually coded 5 of the 10 passages for mention of a causal or correlational relationship (we provide further details of the coding process below). Participants then completed 10 multiple-choice questions on facts about the passages, such as how old the participants in the news story were.</p><p>Participants completed a manipulation check question on whether they remember the results of the study being corrected or not, and a statistical understanding check for whether they can explain the difference between correlation and causation. Unlike the original study, we included a self-report response check for whether we should have included their data in the analysis and the opportunity to leave a free-text response on their experience completing the study. Finally, participants read a debrief sheet fully explaining the aims of the study and the key manipulation.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Coding</head><p>As participants provided free-text responses, we had to manually code the responses for whether participants made a causal inference or a correlational inference. Author 3 (JB) prepared the responses by isolating the participant ID and inference questions from all other variables. This meant there was a level of blinding as the condition was not present while coding the data. Author 2 (KZ) then independently coded all responses by following the coding scheme Irving et al.</p><p>shared with their pre-registration:</p><p>1. If a participant makes a correlational inference, they will receive a score of 0 on DV1 (causal inference) and a score of 1 on DV2 (correlational inference).</p><p>2. If a participant makes a causal inference, they will receive a score of 1 on DV1 (causal inference) and score 0 on DV2 (correlational inference).</p><p>3. If a participant gives an off-topic answer, they will receive a score of 0 on both DVs.</p><p>Like Irving et al., we coded responses using a harsh and lenient coding scheme. Under the harsh scheme, any ambiguous responses which did not directly comment on a causal or correlational relationship received 0. Under the lenient scheme, ambiguous responses for questions three and four received 0 for causal and 1 for correlational if the participant answered "No" or "None".</p><p>After Author 2 coded all responses, Author 3 randomly sampled the coding from 10 participants (50 individual codes). There was 94% agreement (47/50 codes), or a moderate Cohen's Kappa value of .64, where Author 3 provided the same code as Author 2, before any disagreements were resolved through discussion to provide a final spreadsheet of codes. For each participant, this meant there were four columns of data: five codes for causal inferences under the harsh and lenient scheme, and five codes for correlational inferences under the harsh and lenient scheme. Unless noted, our analyses focus on the harsh coding scheme to be conservative.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Replication Closeness Evaluation</head><p>Table 2 outlines replication classification criteria <ref type="bibr" target="#b31">(LeBel et al., 2018)</ref> and we consider all design facets to be the same as the original study apart from two. We recruited people using Prolific, whereas the original was a convenience and snowball sample using social media. We also paid participants, whereas the original did not.</p><p>Given the similarity in demographic variables (Table <ref type="table" target="#tab_0">1</ref>), we consider our study a very close direct replication under the replication taxonomy <ref type="bibr" target="#b31">(LeBel et al., 2018)</ref>.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Design and Data Analysis</head><p>Our study was a direct replication of Irving et al., meaning we collected the same variables and applied the same modelling techniques. To ensure we performed the analyses the same as the original study, we used the open data from Irving et al.</p><p>to check computational reproducibility. We could reproduce their primary outcomes precisely, meaning we were confident we were using the same modelling techniques to ensure a direct replication.</p><p>In the online reproducibility and replication report, we provide all primary and secondary analyses that Irving et al. reported. For brevity, we focus on the primary hypotheses in this manuscript, in addition to our own exploratory analyses to check the robustness of the findings to alternative modelling techniques. The primary analyses focus on one independent variable (Condition) where participants were randomly allocated to the correction group or no-correction group.</p><p>There were two dependent variables for two ways of coding participants' inferences:</p><p>1) sum of causal inferences and 2) sum of correlational inferences. We calculated the sum of causal/correlational inferences by adding up the coded responses, where the values could range from 0 to 5.</p><p>To address the primary hypotheses 1 and 2, we applied a Bayesian one-sided independent samples t-test with a medium (r = 0.707) half-Cauchy prior using the BayesFactor R package <ref type="bibr" target="#b43">(Morey &amp; Rouder, 2023)</ref>. The model and prior were the same as the original study. For hypothesis 1, the one-sided t-test expected only positive effects for the no-correction -correction comparison, meaning we expected participants in the correction group to produce fewer causal inferences compared to participants in the no-correction group. For hypothesis 2, the one-sided t-test expected only negative effects for the no-correction -correction comparison, meaning we expected participants in the correction group to produce more correlational inferences compared to participants in the no-correction group. For both of these analyses, the null hypothesis represents the opposite effect size space, such as negative effects for hypothesis 1, rather than a point-null of zero.</p><p>To quantify the effect size of these analyses and compare to those included by Irving et al., we report the mean difference, delta (δ), as the standardised mean difference <ref type="bibr" target="#b51">(Rouder et al., 2009)</ref>, and the probability of superiority as a common language effect size. For the mean difference and delta, we report the 95% Highest Density Interval (HDI) as the Bayesian version of an interval estimate provided by the BayesFactor R package <ref type="bibr" target="#b43">(Morey &amp; Rouder, 2023)</ref>. For the probability of superiority, we report the 95% confidence interval (CI) as the frequentist version of an interval estimate provided by the effectsize R package <ref type="bibr" target="#b9">(Ben-Shachar et al., 2020)</ref>.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Results</head></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Direct Replication</head><p>Causal Inferences. On average, those in the no-correction group (M = 2.06, SD = 1.15) made more mistaken causal inferences than those in the correction group (M = 1.28, SD = 1.13). Figure <ref type="figure" target="#fig_3">1</ref> shows the mean sum of causal inferences in the correction group compared to the no-correction group in our replication study compared to the original findings by Irving et al.</p><p>The Bayesian one-sided t-test showed the data were 308.69 times more likely under the directional hypothesis than the null hypothesis. On average, participants in the correction group provided 0.74, 95% HDI = [0.34, 1.13] fewer causal inferences than participants in the no-correction group, supporting H1. Expressed as a standardised effect size, this translates to δ = 0.65, 95% HDI = [0.29, 1.00] and probability of superiority of 0.69, 95% CI = [0.59, 0.77].</p><p>This means there is a 69% chance that someone selected at random from the correction group would make fewer mistaken causal inferences than someone selected at random from the no-correction group. Correlational Inferences. On average, those in the correction group (M = 0.75, SD = 1.02) made more correlational inferences than those in the no-correction group (M = 0.16, SD = 0.44). Figure <ref type="figure" target="#fig_4">2</ref> shows the mean sum of correlational inferences in the correction group compared to the no-correction group in our replication study compared to the original findings by Irving et al.</p><p>The Bayesian one-sided t-test showed the data were 1212.41 times more likely under the directional hypothesis than the null. On average, participants in the correction group provided 0.56, 95% HDI = [0.29, 0.84] more correlational inferences than participants in the no-correction group, supporting H2. Expressed as a standardised effect size, this translates to δ = 0.72, 95% HDI = [0.36, 1.08] and probability of superiority of 0.70, 95% CI = [0.61, 0.79]. This means there is a 70% chance that someone selected at random from the correction group would make more correlational inferences than someone selected at random from the no-correction group. Replication Evaluation. We used the statistical interpretation criteria from LeBel et al. (2019) to judge to what extent we replicated the findings from Irving et al. There are three criteria: (a) whether we detected a signal, (b) the consistency of the effect size, and (c) the precision of the effect size estimate compared to the original study.</p><p>For the sum of causal inferences, we consider the replication outcome to be signal detected, consistent with the original study. For the purposes of comparison, we focus on delta as a standardised effect size. Both our study (BF 10 = 308.69) and</p><p>Irving et al. (BF 10 = 279.35) detected a signal, where the Bayesian one-sided t-tests found strong evidence in favour of the alternative hypothesis compared to the null. The estimate for delta was almost identical between both studies (δ = 0.65, 95% HDI = [0.29, 1.00] compared to δ = 0.64, 95% HDI = [0.28, 0.99] in Irving et al., page 5).</p><p>The 95% HDIs were also similar between both studies, where the original effect size was within the replication 95% HDI, and the replication effect size was within the original 95% HDI. Figure <ref type="figure" target="#fig_5">3</ref> demonstrates this visually by comparing delta and its 95% HDI side by side, where the original and replication estimates overlap almost entirely. For the sum of correlational inferences, the replication outcome is signal detected, inconsistent with the original study with a smaller effect size.</p><p>Both our study (BF 10 = 1212.41) and Irving et al. (BF 10 = 1.36 × 10⁹) detected a signal, where the Bayesian one-sided t-tests found strong evidence in favour of the alternative hypothesis compared to the null. The estimate for delta was smaller in our replication (δ = 0.72, 95% HDI = [0.36, 1.08]) compared to Irving et al., page 5 (δ = 1.27, 95% HDI = [0.90, 1.66]), but in the same direction where those in the correction group reported more correlational inferences than those in the no-correction group. The 95% HDI in both studies had a similar range but the estimate in our replication shifted to a smaller magnitude closer to the sum of causal inferences estimates (see Figure <ref type="figure" target="#fig_5">3</ref>).</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Exploratory Analyses: Logistic Regression</head><p>Given the outcome distributions in Figures 1 and 2 that Irving et al. (2022) did not visualise, independent samples t-tests may not be the appropriate choice of analysis. The sum of causal and correlational inferences are on a bounded 0-5 scale, whereas the t-test assumes the outcome is normally distributed and theoretically boundless. Therefore, the analysis may not capture important features of the data generating process, particularly for the sum of correlational inferences where</p><p>responses were close to floor levels. We checked the robustness of the conclusions by fitting a mixed effects logistic regression model using brms <ref type="bibr" target="#b10">(Bürkner, 2017)</ref>. The online reproducibility and replication report provides full details of the modelling approach and setting informed priors consistent with the WAMBS checklist for Bayesian modelling <ref type="bibr" target="#b55">(Van de Schoot et al., 2021)</ref>, but we provide an overview below of our final models.</p><p>Instead of the sum of causal/correlation inferences, we modelled the outcome as binary using a Bernoulli distribution and logit link. For each inference question, the outcome was 1 if the participant made a causal/correlational inference and 0 if the participant did not make a causal/correlational inference. We included a categorical fixed effect for Condition to compare the correction and no-correction groups. We then included random slopes and intercepts for participant and question ID to take variation within participants and questions into account.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Causal Inferences.</head><p>We used the open data from <ref type="bibr">Irving et al.</ref> to fit our planned model with default priors and used the model estimates to set informed priors for our replication data. Note the following values are expressed on a log scale due to the logit link. For the intercept and slope priors, we used a normal distribution with a mean of -1.00 (SD = 0.65) for the intercept and a mean of -1.20 (SD = 0.40) for Condition slope. For the residual standard deviation prior, we used an exponential distribution with a rate parameter of 1. We fitted the model using four chains, each containing 3,000 post-warmup samples (12,000 total) which passed model fitting and convergence checks.</p><p>The no-correction group was set as the reference group and the mean estimate for the intercept was -0.51, 95% HDI = [-1.51, 0.50]. The correction group was set as the target group where the slope for Condition as a fixed effect was -1.16, 95% HDI = [-1.77, -0.55], suggesting lower log odds of making a mistaken causal inference in the correction group. To aid interpretation, we can convert the slope estimate from log odds to an odds ratio, where being in the correction group decreased the odds of making a mistaken causal inference 3.2, 95% HDI = [1.74, 5.85] times compared to the no-correction group. Expressed another way, the predicted probability of making a mistaken causal inference was lower in the correction group (.16, 95% HDI = [.06, .35]) compared to the no-correction group (.38, 95% HDI = [.18, .62]). Figure 4 compares the model predicted probabilities in our replication data using informed priors compared to the same model applied to the data from Irving et al. using default priors.</p><p>This shows the results were robust to the modelling approach as the correction group had lower odds of making a mistaken causal inference compared to the no-correction group, consistent with the sum of causal inferences being lower in the correction group compared to the no-correction group.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Correlational Inferences.</head><p>We fitted the same model to correlational inferences and the original data from Irving et al. to set informed priors. For the intercept and slope priors, we used a normal distribution with a mean of -3.40 (SD = 0.5) for the intercept and a mean of 1.9 (SD = 0.6) for Condition slope. With no-correction as the reference group, we expected higher log odds in the correction group as the target. For the residual standard deviation prior, we used an exponential distribution with a rate parameter of 1. The model with informed priors passed model fitting and convergence checks.</p><p>The mean estimate for the intercept was -4.46, 95% HDI = [-5.42, -3.55] and the slope for Condition as a fixed effect was 1.90, 95% HDI = [1.00, 2.80], suggesting higher log odds of making a correlational inference in the correction group compared to the no-correction group. Expressed as an odds ratio, being in the correction group increased the odds of making a correlational inference 6.71, 95% HDI = [2.72, 16.51]</p><p>times compared to the no-correction group. The probability of making a correlational inference was higher in the correction group (.07, 95% HDI = [.03, .16]) compared to the no-correction group (.01, 95% HDI = [0, .03]). This shows the results were robust to the modelling approach, as the correction group had higher odds of making a correlational inference compared to</p><p>Replication Research (R2), 2026, vol 2, <ref type="url" target="https://doi.org/10.17879/replicationresearch-2026-10085">10.17879/replicationresearch-2026-10085</ref> | 18 Debunking decreases mistaken causal inferences</p><p>the no-correction group, but we should be cautious in the interpretation. On the one hand, we can see clear advantages from using a logistic regression model compared to the analyses from Irving et al. There are few correlational inferences in the data with many zeros, so the estimates and lower bound of the HDI are close to zero predicted probability and respecting the bounded nature of the outcome. However, there is a lot of uncertainty in these estimates shown by the wide 95% HDI around the odds ratio and predicted probability estimates, potentially due to few correlational inferences in the data. </p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Discussion</head><p>In this direct replication of</p><p>Irving et al. (2022), we found that debunking statistical misinformation led to fewer causal inferences among readers of a news article. Using the replication success criteria of LeBel et al. (2019), we categorise causal inferences to be signal detected, consistent with the original study. The standardised effect size we observed (δ = 0.65, 95% HDI = [0.29, 1.00]) was almost identical to the estimate reported by Irving et al. (δ = 0.64, 95% HDI = [0.28, 0.99]). For the second outcome, we similarly found that debunking statistical information led to more correlational inferences, but we categorised the replication success criteria as signal detected, inconsistent with the original study with a smaller effect size. The standardised effect size we observed (δ = 0.72, 95% HDI = [0.36, 1.08]) was smaller than Irving et al. reported (δ = 1.27, 95% HDI = [0.90, 1.66]). We describe our findings as a successful direct replication where we confirmed both hypotheses H1 and H2, with the effect size for causal inferences being virtually identical and the effect size for correlational inferences being smaller. The open research practices of Irving et al. (2022) allowed us to assess all four dimensions of reproducible research (The Turing Way Community, 2025):</p><p>reproducible, replicable, robust, and generalisable. First, the study was computationally reproducible as we obtained identical results for the primary analyses by using open data from <ref type="bibr" target="#b26">Irving et al. (2022)</ref>. Second, the study was replicable as we were able to produce similar results in the primary analyses using their analysis approach on our newly collected data. Third, the original findings were robust, when we applied an alternative analysis technique and made qualitatively similar conclusions. Finally, the findings were generalisable, as we also made qualitatively similar conclusions using the alternative analysis technique on our newly collected data. In sum, we consider the findings of <ref type="bibr">Irving et al.</ref> to meet all the criteria for reproducible research.</p><p>Through this replication, we present evidence supporting the robustness and effectiveness of caveat statements as a debunking strategy for statistical misinformation. Misinformation is a growing phenomenon in today's digital world where information is consumed rapidly and continuously through mediums such as social media <ref type="bibr" target="#b63">(Xu et al., 2025)</ref>. This has further been exacerbated by the sharp increase in generative artificial intelligence content <ref type="bibr" target="#b46">(Park &amp; Nan, 2026)</ref>. Our successful replication of <ref type="bibr" target="#b26">Irving et al. (2022)</ref> supports the effectiveness of a debunking caveat statement in reducing misinformation across different topics <ref type="bibr" target="#b38">(Lorko et al., 2026)</ref>, consistent with the strategy of providing an alternative narrative in reducing the impact of misinformation <ref type="bibr" target="#b36">(Lewandowsky et al., 2012)</ref>. Debunking strategies such as caveat statements represent an effective tool to reduce misinformation, perhaps in conjunction with other strategies, such as combining media literacy interventions and fact-checkers <ref type="bibr" target="#b25">(Hameleers, 2023)</ref>.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Limitations and Future Research</head><p>While we consider our findings to represent a successful direct replication of our target study, there are limitations to consider around external validity <ref type="bibr" target="#b13">(Clarke et al., 2024)</ref>. In terms of sample diversity, our replication was similar to Irving et al.</p><p>(2022), where participants were predominantly educated to an undergraduate degree level or higher, and located in the United Kingdom or United States of America, where English was their first language. Future research could explore the generalisability of caveat statements as a debunking strategy across more diverse samples to identify potential moderators, such as through a big-team science approach <ref type="bibr" target="#b23">(Ghai et al., 2024</ref>; see <ref type="bibr" target="#b30">Klein et al., 2018)</ref>.</p><p>A second limitation relating to external validity is the low realism of the task and online data collection. Participants completed a continuous influence paradigm where they read a fictitious news article one sentence or passage at a time. We included a free-text box prior to the debrief to offer participants an opportunity to comment on their experience completing the study. One participant mentioned "There was a lot of memory recall which wasn't ideal, I'm glad I made plenty of notes." In the real world, it is unlikely someone is reading isolated sentences or making notes as they read a news article. To maintain overall data quality, we included an item for participants to self-report inattentive responding <ref type="bibr" target="#b42">(Meade &amp; Craig, 2012)</ref> and while there are few differences between in-person and online data collection, online participants do report more distractions <ref type="bibr" target="#b15">(Clifford &amp; Jerit, 2014)</ref>. Finally, much like the original study, our replication also lacked a true control condition, which in turn did not allow us to measure misinformation persistence.</p><p>Misinformation persistence here refers to the effect wherein individuals continue referring to misinformation even after correction <ref type="bibr" target="#b17">(Ecker &amp; Antonio, 2021;</ref><ref type="bibr" target="#b26">Irving et al., 2022)</ref>. As seen in the results, debunking through caveat statements does not fully eradicate misinformation, as participants in the correction group still made causal inferences. Measuring misinformation persistence would provide a better metric to evaluate the efficacy of debunking as a strategy to counter misinformation. Future research may expand the current design to include a control condition to establish baseline effects of viewing the stimuli, excluding any mention of evidence (misinformation) or correction.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Conclusion</head><p>Taken together, the results of our study demonstrated a successful direct replication, where debunking statistical misinformation reduced mistaken causal </p></div><figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_0"><figDesc>proposed a formal decision model to describe this process and calculate replication value as a product of value and uncertainty of the original claim. Value relates to the scientific or societal impact of the findings and uncertainty relates to quantitative indicators like the sample size or statistical evidence.<ref type="bibr" target="#b7">Alister et al. (2021)</ref> surveyed researchers on which study attributes would affect their confidence in whether a study would replicate. High statistical power, open materials, and study pre-registration were among the attributes that most increased researchers' confidence in replication, while low statistical power, the methods and data were not being available, and weak statistical evidence like a p-value close to .05 decreased researchers' confidence in replication.Using these three perspectives of replication value, we selected Irving et al. as our replication target to check the reproducibility and replicability of their finding that correcting misinformation reduced mistaken causal inferences. Through the frame of Field et al. (2019), theoretically we consider correcting statistical misinformation to be a contemporary research question worth addressing; statistically, Irving et al. found very strong evidence for their effect; and methodologically, they justified their sample size through a power analysis, pre-registered their study, and shared their materials and data. By replication value (Isager et al., 2023) we consider Irving et al. to have high value given the societal importance of reducing the impact of misinformation, while having low uncertainty due to their robust findings. Finally, in accordance with the findings of Alister et al. (2021), high statistical power, open materials, and study pre-registration signal high confidence in replication.</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_1"><figDesc>created the study using Qualtrics based on the original study's open materials. The open materials allowed us to precisely replicate the study where we used the same order and wording of instructions, materials, and measures. The only differences were using our own institution ethics forms and including two additional data quality items after all of the original study materials and measures but prior to the debrief. The only details not clearly documented by Irving et al. were the location of page breaks in the materials and measures. We had no contact with any of the original authors during the design of our study. The study received ethical approval from the University of Glasgow Medical, Veterinary, and Life Sciences ethics review committee (Ref: 200220281).</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_2"><figDesc>Like Irving et al., we did not process or analyse the participants' responses to this scale. The critical materials for the study featured a continuous influence paradigm where participants read 10 short passages. Participants read each passage individually and could advance -but not go back -by clicking an arrow to show the next passage. The passages described a fictitious news article of a new study reporting the causal link between the number of hours someone watches TV and increased cognitive decline in adults over 65. The passages included fictitious quotes from a health and lifestyle expert, a member of parliament, and a spokesperson from an online streaming service. The independent variable controls the ninth passage, where participants were randomly allocated to read one of two variations. Participants in the correction group read a passage which corrects the mistaken causal inference: "The lead author of the study, Professor Alastair McKay from Durham University, has since specified that the results have been misrepresented by Professor James Evans and that TV screen time has not yet been found to cause cognitive decline. He informs us that only a correlation has been found between the two and no causal link is stated in the study." In contrast, participants in the no-correction group read a passage which does not correct the mistaken causal inference: "The lead author of the study, Professor Alastair McKay from Durham University could not be reached for comment."</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_3"><head>Figure 1 .</head><label>1</label><figDesc>Figure 1. A violin-boxplot to compare the sum of causal inferences between the correction and no-correction groups. On the left we visualise the findings from our replication study and on the right, we visualise the original data from Irving et al. for comparison. The violin element shows the density of responses, the boxplot element shows the distribution properties, and we add a circle for the mean rather than the standard median.</figDesc><graphic coords="13,92.05,219.19,414.31,290.25" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_4"><head>Figure 2 .</head><label>2</label><figDesc>Figure 2. A violin-boxplot to compare the sum of correlational inferences between the correction and no-correction groups. On the left we visualise the findings from our replication study and on the right, we visualise the original data from Irving et al. for comparison. The violin element shows the density of responses, the boxplot element shows the distribution properties, and we add a circle for the mean rather than the standard median.</figDesc><graphic coords="14,92.05,263.14,414.31,290.25" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_5"><head>Figure 3 .</head><label>3</label><figDesc>Figure 3. Comparing delta and its 95% HDI in the original and replication data for the sum of causal and correlational inferences.</figDesc><graphic coords="15,92.05,351.03,414.31,290.25" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_6"><head>Figure 4 .</head><label>4</label><figDesc>Figure 4. Lower predicted probability of making a mistaken causal inference in the correction group compared to the no-correction group. Circles represent the mean estimate from the model, and the error bars are the 95% HDI around the estimates. The left panel shows the estimates from our replication study using informed priors and the right panel shows estimates from the same model applied to the original study by Irving et al. using default priors.</figDesc><graphic coords="18,92.05,175.25,414.31,290.25" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_7"><figDesc>Figure 5 compares the model-predicted probabilities in our replication data, using informed priors, compared to the same model applied to the data from Irving et al., using default priors.</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_8"><head>Figure 5 .</head><label>5</label><figDesc>Figure 5. Higher predicted probability of making a correlational inference in the correction group compared to the no-correction group. Circles represent the mean estimate from the model, and the error bars are the 95% HDI around the estimates. The left panel shows the estimates from our replication study using informed priors and the right panel shows estimates from the same model applied to the original study by Irving et al. using default priors.</figDesc><graphic coords="19,92.05,263.14,414.31,290.25" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_9"><figDesc>This means we are relatively confident in the overall quality of responses across the two samples, but the methods potentially have low realism. The next step in this line of research is for future studies to capture more real-life behaviour using realistic articles on a wider range of topics such as medicine and finance. Instead of relying solely on self-report data, the design could also use more direct measures such as eye-tracking to monitor how participants interact with the materials. For instance,<ref type="bibr" target="#b33">Lee et al. (2024)</ref> compared gaze time on mock Facebook posts about food crises between different types of corrective rebuttals.</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_10"><figDesc>inferences. Through the open science practices of Irving et al. (2022) sharing their data and materials, we could computationally reproduce their analyses, replicate their findings with new data, and show the robustness and generalisability of their conclusions to alternative analysis techniques. Collectively, Irving et al. (2022) and our findings support previous research and theory demonstrating the effectiveness of debunking techniques. Future research can address limitations around external validity to demonstrate whether the effectiveness of correcting statistical misinformation can generalise to more diverse samples and more realistic materials.</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" type="table" xml:id="tab_0"><head>Table 1 .</head><label>1</label><figDesc>Participant demographic characteristics in the current study compared to the original byIrving et   al.    </figDesc><table><row><cell>Demographic</cell><cell>Aggarwal et al.</cell><cell>Irving et al.</cell></row><row><cell>Characteristic</cell><cell></cell><cell></cell></row><row><cell>Gender</cell><cell>Male = 72 (55.81%), Female = 56</cell><cell>Male = 47 (36.4%), Female = 82 (63.6%)</cell></row><row><cell></cell><cell>(43.41%), other = 1 (0.78%)</cell><cell></cell></row><row><cell>Age</cell><cell>39.83 (12.31)</cell><cell>44.76 (16.70)</cell></row><row><cell>Education Level</cell><cell>Bachelor's degree = 60 (46.51%), MSc =</cell><cell>Bachelor's degree = 64 (49.6%), MSc =</cell></row><row><cell></cell><cell>22 (17.05%), PhD = 5 (3.88%), A-Levels</cell><cell>32 (24.8%), PhD = 6 (4.7%), A-Levels or</cell></row><row><cell></cell><cell>or less = 42 (32.56%)</cell><cell>less = 27 (20.9%)</cell></row><row><cell>English as first</cell><cell>English = 122 (94.57%), Not English = 6</cell><cell>English = 127 (98.4%), Not English = 2</cell></row><row><cell>language</cell><cell>(4.65%), NA = 1 (0.78%)</cell><cell>(1.6%)</cell></row></table></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" type="table" xml:id="tab_1"><head>Table 2 .</head><label>2</label><figDesc>Replication classification criteria<ref type="bibr" target="#b31">(LeBel et al., 2018)</ref> comparing design facets of our study compared to the original byIrving et al.    </figDesc><table><row><cell>Design Facet</cell><cell>Similarity</cell><cell>Reason</cell></row><row><cell>Effect / Hypothesis</cell><cell>Same</cell><cell></cell></row><row><cell>IV Construct</cell><cell>Same</cell><cell></cell></row><row><cell>DV Construct</cell><cell>Same</cell><cell></cell></row><row><cell>IV Operationalisation</cell><cell>Same</cell><cell></cell></row><row><cell>DV Operationalisation</cell><cell>Same</cell><cell></cell></row><row><cell>Population</cell><cell>Different</cell><cell>We recruited participants online using Prolific. The original</cell></row><row><cell></cell><cell></cell><cell>study recruited participants online through convenience and</cell></row><row><cell></cell><cell></cell><cell>snowball sampling by sharing on social media.</cell></row><row><cell>IV Stimuli</cell><cell>Same</cell><cell></cell></row><row><cell>DV Stimuli</cell><cell>Same</cell><cell></cell></row><row><cell>Procedural Details</cell><cell>Same</cell><cell></cell></row><row><cell>Physical Settings</cell><cell>Same</cell><cell></cell></row><row><cell>Contextual Variables</cell><cell>Different</cell><cell>We paid participants through Prolific. The original study did</cell></row><row><cell></cell><cell></cell><cell>not pay participants.</cell></row></table></figure>
+			<note xmlns="http://www.tei-c.org/ns/1.0" place="foot" xml:id="foot_0"><p>Replication Research (R2), 2026, vol 2, 10.17879/replicationresearch-2026-10085 | 9</p></note>
+			<note xmlns="http://www.tei-c.org/ns/1.0" place="foot" xml:id="foot_1"><p>Replication Research (R2), 2026, vol 2, 10.17879/replicationresearch-2026-10085 | 13</p></note>
+			<note xmlns="http://www.tei-c.org/ns/1.0" place="foot" xml:id="foot_2"><p>Replication Research (R2), 2026, vol 2, 10.17879/replicationresearch-2026-10085 | 14</p></note>
+			<note xmlns="http://www.tei-c.org/ns/1.0" place="foot" xml:id="foot_3"><p>Replication Research (R2), 2026, vol 2, 10.17879/replicationresearch-2026-10085 | 23</p></note>
+			<note xmlns="http://www.tei-c.org/ns/1.0" place="foot" xml:id="foot_4"><p>Replication Research (R2), 2026, vol 2, 10.17879/replicationresearch-2026-10085 | 28</p></note>
+		</body>
+		<back>
+
+			<div type="acknowledgement">
+<div><head>AI Use Statement</head><p>We used Microsoft Copilot GPT-5 for minor text creation. We generated the first draft of the 100-word abstract before manually editing the text. The authors made the following contributions. Dhruv Aggarwal: Validation, Investigation, Writing -Original Draft Preparation, Writing -Review &amp; Editing; <rs type="person">Keyi Zhang</rs>: Conceptualization, Investigation, Writing -Original Draft Preparation; <rs type="person">James E Bartlett</rs>: Conceptualization, Data curation, Formal analysis, Investigation, Writing -Original Draft Preparation, Writing -Review &amp; Editing, Supervision.</p></div>
+			</div>
+			<div type="funding">
+<div><head>Funding</head><p>There were no external funds supporting this project. We paid the participant fees via Prolific using supervisor funds, where dissertation supervisors at the <rs type="funder">University of Glasgow</rs> receive funding per student to support their projects.</p></div>
+			</div>
+			<listOrg type="funding">
+			</listOrg>
+
+			<div type="availability">
+<div xmlns="http://www.tei-c.org/ns/1.0"><p>: <ref type="url" target="https://osf.io/jpxbu/">https://osf.io/jpxbu/</ref>. Our direct replication data are available under a CC-BY-4.0 licence and the original data from Irving et al. are publicly available on the OSF (<ref type="url" target="https://osf.io/ps98w/overview">https://osf.io/ps98w/overview</ref>).</p><p>Open materials and analysis script: <ref type="url" target="https://osf.io/jpxbu/">https://osf.io/jpxbu/</ref> Pre-registration: This study was not pre-registered.</p></div>
+			</div>
+
+
+			<div type="conflict">
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Conflicts of Interest</head><p>We declare no conflict of interest associated with the publication of this manuscript.</p></div>
+			</div>
+
+			<div type="annex">
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Disclosures</head></div>			</div>
+			<div type="references">
+
+				<listBibl>
+
+<biblStruct status="extracted" xml:id="b0">
+	<monogr>
+		<author>
+			<persName><surname>Al</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Makowski</surname></persName>
+		</author>
+		<idno>bayestestR (Version 0.18.1</idno>
+		<title level="m">Core Team, 2026) and the R-packages BayesFactor (Version 0.9.12.4.8; Morey &amp; Rouder, 2023), bayesplot (Version 1.15.0; Gabry et</title>
+		<imprint>
+			<date type="published" when="2019">2019. 2019</date>
+		</imprint>
+	</monogr>
+	<note>brms (Version 2.23.0;</note>
+	<note type="raw_reference">R (Version 4.6.1; R Core Team, 2026) and the R-packages BayesFactor (Version 0.9.12.4.8; Morey &amp; Rouder, 2023), bayesplot (Version 1.15.0; Gabry et al., 2019), bayestestR (Version 0.18.1; Makowski et al., 2019), brms (Version 2.23.0;</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b1">
+	<monogr>
+		<title level="m" type="main">Wilke, 2020), dplyr (Version 1.2.1</title>
+		<author>
+			<persName><surname>Bürkner ; Wickham</surname></persName>
+		</author>
+		<author>
+			<persName><surname>François</surname></persName>
+		</author>
+		<idno>cowplot (Version 1.2.0</idno>
+		<imprint>
+			<date type="published" when="2017">2017. 2023</date>
+			<biblScope unit="page">effectsize</biblScope>
+		</imprint>
+	</monogr>
+	<note>Version 1.0.3; Ben-Shachar et al., 2020), emmeans (Version 2.0.4; Lenth, 2023 ggplot2 (Version 4.0.3; Wickham, 2016), janitor (Version 2.2.1;</note>
+	<note type="raw_reference">Bürkner, 2017), cowplot (Version 1.2.0; Wilke, 2020), dplyr (Version 1.2.1; Wickham, François, et al., 2023), effectsize (Version 1.0.3; Ben-Shachar et al., 2020), emmeans (Version 2.0.4; Lenth, 2023), ggplot2 (Version 4.0.3; Wickham, 2016), janitor (Version 2.2.1;</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b2">
+	<monogr>
+		<title/>
+		<author>
+			<persName><surname>Firke</surname></persName>
+		</author>
+		<imprint>
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+	<note>knitr (Version 1.51; Xie, 2015), papaja (Version 0.1.5.9001; Aust &amp; Barth, 2023), patchwork (Version 1.3.2; Pedersen, 2023), performance (Version 0.18.0; Lüdecke et al., 2021), psych (Version 3.2.9; Revelle, 2023), pwr (Version 1.3.0;</note>
+	<note type="raw_reference">Firke, 2023), knitr (Version 1.51; Xie, 2015), papaja (Version 0.1.5.9001; Aust &amp; Barth, 2023), patchwork (Version 1.3.2; Pedersen, 2023), performance (Version 0.18.0; Lüdecke et al., 2021), psych (Version 3.2.9; Revelle, 2023), pwr (Version 1.3.0;</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b3">
+	<monogr>
+		<author>
+			<persName><surname>Champely</surname></persName>
+		</author>
+		<title level="m">qualtRics</title>
+		<imprint>
+			<date type="published" when="2020">2020</date>
+		</imprint>
+	</monogr>
+	<note>Version 3.3.0; Ginn et al., 2022), readr (Version 2.2.0;</note>
+	<note type="raw_reference">Champely, 2020), qualtRics (Version 3.3.0; Ginn et al., 2022), readr (Version 2.2.0;</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b4">
+	<monogr>
+		<title/>
+		<author>
+			<persName><forename type="first">Hester</forename><surname>Wickham</surname></persName>
+		</author>
+		<imprint>
+			<date type="published" when="2023">2023</date>
+			<biblScope unit="page">tidybayes</biblScope>
+		</imprint>
+	</monogr>
+	<note>Version 3.0.7; Kay, 2023), tidyr (Version 1.3.2;</note>
+	<note type="raw_reference">Wickham, Hester, et al., 2023), tidybayes (Version 3.0.7; Kay, 2023), tidyr (Version 1.3.2;</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b5">
+	<monogr>
+		<title/>
+		<author>
+			<persName><forename type="first">Vaughan</forename><surname>Wickham</surname></persName>
+		</author>
+		<imprint>
+			<date type="published" when="2019">2023. 2019</date>
+		</imprint>
+	</monogr>
+	<note>and tidyverse (Version 2.0.0; Wickham et for all our analyses</note>
+	<note type="raw_reference">Wickham, Vaughan, et al., 2023), and tidyverse (Version 2.0.0; Wickham et al., 2019) for all our analyses.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b6">
+	<analytic>
+		<title level="a" type="main">Claims of causality in health news: A randomised trial</title>
+		<author>
+			<persName><forename type="first">R</forename><forename type="middle">C</forename><surname>Adams</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Challenger</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Bratton</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Boivin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Bott</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">G</forename><surname>Powell</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Williams</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><forename type="middle">D</forename><surname>Chambers</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">P</forename><surname>Sumner</surname></persName>
+		</author>
+		<idno type="DOI">10.1186/s12916-019-1324-7</idno>
+		<ptr target="https://doi.org/10.1186/s12916-019-1324-7" />
+	</analytic>
+	<monogr>
+		<title level="j">BMC Medicine</title>
+		<imprint>
+			<biblScope unit="volume">17</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page">91</biblScope>
+			<date type="published" when="2019">2019</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Adams, R. C., Challenger, A., Bratton, L., Boivin, J., Bott, L., Powell, G., Williams, A., Chambers, C. D., &amp; Sumner, P. (2019). Claims of causality in health news: A randomised trial. BMC Medicine, 17(1), Article 91. https://doi.org/10.1186/s12916-019-1324-7</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b7">
+	<analytic>
+		<title level="a" type="main">How do we choose our giants? Perceptions of replicability in psychological science</title>
+		<author>
+			<persName><forename type="first">M</forename><surname>Alister</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><surname>Vickers-Jones</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><forename type="middle">K</forename><surname>Sewell</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">T</forename><surname>Ballard</surname></persName>
+		</author>
+		<idno type="DOI">10.1177/25152459211018199</idno>
+		<ptr target="https://doi.org/10.1177/25152459211018199" />
+	</analytic>
+	<monogr>
+		<title level="m">Advances in Methods and Practices in Psychological Science</title>
+		<imprint>
+			<date type="published" when="2021">2021</date>
+			<biblScope unit="volume">4</biblScope>
+			<biblScope unit="page">25152459211018199</biblScope>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Alister, M., Vickers-Jones, R., Sewell, D. K., &amp; Ballard, T. (2021). How do we choose our giants? Perceptions of replicability in psychological science. Advances in Methods and Practices in Psychological Science, 4(2), Article 25152459211018199. https://doi.org/10.1177/25152459211018199</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b8">
+	<monogr>
+		<author>
+			<persName><forename type="first">F</forename><surname>Aust</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Barth</surname></persName>
+		</author>
+		<ptr target="https://github.com/crsh/papaja" />
+		<title level="m">papaja: Prepare reproducible APA journal articles with R Markdown</title>
+		<imprint>
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+	<note>Computer software</note>
+	<note type="raw_reference">Aust, F., &amp; Barth, M. (2023). papaja: Prepare reproducible APA journal articles with R Markdown [Computer software]. https://github.com/crsh/papaja</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b9">
+	<analytic>
+		<title level="a" type="main">effectsize: Estimation of effect size indices and standardized parameters</title>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">S</forename><surname>Ben-Shachar</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Lüdecke</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Makowski</surname></persName>
+		</author>
+		<idno type="DOI">10.21105/joss.02815</idno>
+		<ptr target="https://doi.org/10.21105/joss.02815" />
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Open Source Software</title>
+		<imprint>
+			<biblScope unit="volume">5</biblScope>
+			<biblScope unit="issue">56</biblScope>
+			<biblScope unit="page">2815</biblScope>
+			<date type="published" when="2020">2020</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Ben-Shachar, M. S., Lüdecke, D., &amp; Makowski, D. (2020). effectsize: Estimation of effect size indices and standardized parameters. Journal of Open Source Software, 5(56), Article 2815. https://doi.org/10.21105/joss.02815</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b10">
+	<analytic>
+		<title level="a" type="main">brms: An R package for Bayesian multilevel models using Stan</title>
+		<author>
+			<persName><forename type="first">P.-C</forename><surname>Bürkner</surname></persName>
+		</author>
+		<idno type="DOI">10.18637/jss.v080.i01</idno>
+		<ptr target="https://doi.org/10.18637/jss.v080.i01" />
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Statistical Software</title>
+		<imprint>
+			<biblScope unit="volume">80</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page" from="1" to="28" />
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Bürkner, P.-C. (2017). brms: An R package for Bayesian multilevel models using Stan. Journal of Statistical Software, 80(1), 1-28. https://doi.org/10.18637/jss.v080.i01</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b11">
+	<monogr>
+		<title level="m" type="main">pwr: Basic functions for power analysis</title>
+		<author>
+			<persName><forename type="first">S</forename><surname>Champely</surname></persName>
+		</author>
+		<ptr target="https://CRAN.R-project.org/package=pwr" />
+		<imprint>
+			<date type="published" when="2020">2020</date>
+		</imprint>
+	</monogr>
+	<note>Computer software</note>
+	<note type="raw_reference">Champely, S. (2020). pwr: Basic functions for power analysis [Computer software]. https://CRAN.R-project.org/package=pwr</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b12">
+	<analytic>
+		<title level="a" type="main">Debunking: A meta-analysis of the psychological efficacy of messages countering misinformation</title>
+		<author>
+			<persName><forename type="first">M.-P</forename><forename type="middle">S</forename><surname>Chan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><forename type="middle">R</forename><surname>Jones</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">K</forename><surname>Hall Jamieson</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Albarracín</surname></persName>
+		</author>
+		<idno type="DOI">10.1177/0956797617714579</idno>
+		<ptr target="https://doi.org/10.1177/0956797617714579" />
+	</analytic>
+	<monogr>
+		<title level="j">Psychological Science</title>
+		<imprint>
+			<biblScope unit="volume">28</biblScope>
+			<biblScope unit="issue">11</biblScope>
+			<biblScope unit="page" from="1531" to="1546" />
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Chan, M.-P. S., Jones, C. R., Hall Jamieson, K., &amp; Albarracín, D. (2017). Debunking: A meta-analysis of the psychological efficacy of messages countering misinformation. Psychological Science, 28(11), 1531-1546. https://doi.org/10.1177/0956797617714579</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b13">
+	<analytic>
+		<title level="a" type="main">Looking our limitations in the eye: A call for more thorough and honest reporting of study limitations</title>
+		<author>
+			<persName><forename type="first">B</forename><surname>Clarke</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><forename type="middle">J</forename><surname>Alley</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Ghai</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">K</forename><surname>Flake</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">M</forename><surname>Rohrer</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">P</forename><surname>Simmons</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><forename type="middle">R</forename><surname>Schiavone</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Vazire</surname></persName>
+		</author>
+		<idno type="DOI">10.1111/spc3.12979</idno>
+		<ptr target="https://doi.org/10.1111/spc3.12979" />
+	</analytic>
+	<monogr>
+		<title level="j">Social and Personality Psychology Compass</title>
+		<imprint>
+			<biblScope unit="volume">18</biblScope>
+			<biblScope unit="issue">7</biblScope>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+	<note>Article e12979</note>
+	<note type="raw_reference">Clarke, B., Alley, L. J., Ghai, S., Flake, J. K., Rohrer, J. M., Simmons, J. P., Schiavone, S. R., &amp; Vazire, S. (2024). Looking our limitations in the eye: A call for more thorough and honest reporting of study limitations. Social and Personality Psychology Compass, 18(7), Article e12979. https://doi.org/10.1111/spc3.12979</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b14">
+	<analytic>
+		<title level="a" type="main">The prevalence of direct replication articles in top-ranking psychology journals</title>
+		<author>
+			<persName><forename type="first">B</forename><surname>Clarke</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">P</forename><forename type="middle">Y</forename><surname>Lee</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><forename type="middle">R</forename><surname>Schiavone</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Rhemtulla</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Vazire</surname></persName>
+		</author>
+		<idno type="DOI">10.1037/amp0001385</idno>
+		<ptr target="https://doi.org/10.1037/amp0001385" />
+	</analytic>
+	<monogr>
+		<title level="j">American Psychologist</title>
+		<imprint>
+			<biblScope unit="volume">81</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="238" to="253" />
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Clarke, B., Lee, P. Y., Schiavone, S. R., Rhemtulla, M., &amp; Vazire, S. (2026). The prevalence of direct replication articles in top-ranking psychology journals. American Psychologist, 81(2), 238-253. https://doi.org/10.1037/amp0001385</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b15">
+	<analytic>
+		<title level="a" type="main">Is there a cost to convenience? An experimental comparison of data quality in laboratory and online studies</title>
+		<author>
+			<persName><forename type="first">S</forename><surname>Clifford</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Jerit</surname></persName>
+		</author>
+		<idno type="DOI">10.1017/xps.2014.5</idno>
+		<ptr target="https://doi.org/10.1017/xps.2014.5" />
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Experimental Political Science</title>
+		<imprint>
+			<biblScope unit="volume">1</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="120" to="131" />
+			<date type="published" when="2014">2014</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Clifford, S., &amp; Jerit, J. (2014). Is there a cost to convenience? An experimental comparison of data quality in laboratory and online studies. Journal of Experimental Political Science, 1(2), 120-131. https://doi.org/10.1017/xps.2014.5</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b16">
+	<analytic>
+		<title level="a" type="main">The Spirituality Scale: Development and psychometric testing of a holistic instrument to assess the human spiritual dimension</title>
+		<author>
+			<persName><forename type="first">C</forename><surname>Delaney</surname></persName>
+		</author>
+		<idno type="DOI">10.1177/0898010105276180</idno>
+		<ptr target="https://doi.org/10.1177/0898010105276180" />
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Holistic Nursing</title>
+		<imprint>
+			<biblScope unit="volume">23</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="145" to="167" />
+			<date type="published" when="2005">2005</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Delaney, C. (2005). The Spirituality Scale: Development and psychometric testing of a holistic instrument to assess the human spiritual dimension. Journal of Holistic Nursing, 23(2), 145-167. https://doi.org/10.1177/0898010105276180</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b17">
+	<analytic>
+		<title level="a" type="main">Can you believe it? An investigation into the impact of retraction source credibility on the continued influence effect</title>
+		<author>
+			<persName><forename type="first">U</forename><forename type="middle">K H</forename><surname>Ecker</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><forename type="middle">M</forename><surname>Antonio</surname></persName>
+		</author>
+		<idno type="DOI">10.3758/s13421-020-01129-y</idno>
+		<ptr target="https://doi.org/10.3758/s13421-020-01129-y" />
+	</analytic>
+	<monogr>
+		<title level="j">Memory &amp; Cognition</title>
+		<imprint>
+			<biblScope unit="volume">49</biblScope>
+			<biblScope unit="issue">4</biblScope>
+			<biblScope unit="page" from="631" to="644" />
+			<date type="published" when="2021">2021</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Ecker, U. K. H., &amp; Antonio, L. M. (2021). Can you believe it? An investigation into the impact of retraction source credibility on the continued influence effect. Memory &amp; Cognition, 49(4), 631-644. https://doi.org/10.3758/s13421-020-01129-y</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b18">
+	<analytic>
+		<title level="a" type="main">The psychological drivers of misinformation belief and its resistance to correction</title>
+		<author>
+			<persName><forename type="first">U</forename><forename type="middle">K H</forename><surname>Ecker</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Lewandowsky</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Cook</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">P</forename><surname>Schmid</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><forename type="middle">K</forename><surname>Fazio</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">N</forename><surname>Brashier</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">P</forename><surname>Kendeou</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">E</forename><forename type="middle">K</forename><surname>Vraga</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">A</forename><surname>Amazeen</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s44159-021-00006-y</idno>
+		<ptr target="https://doi.org/10.1038/s44159-021-00006-y" />
+	</analytic>
+	<monogr>
+		<title level="j">Nature Reviews Psychology</title>
+		<imprint>
+			<biblScope unit="volume">1</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page" from="13" to="29" />
+			<date type="published" when="2022">2022</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Ecker, U. K. H., Lewandowsky, S., Cook, J., Schmid, P., Fazio, L. K., Brashier, N., Kendeou, P., Vraga, E. K., &amp; Amazeen, M. A. (2022). The psychological drivers of misinformation belief and its resistance to correction. Nature Reviews Psychology, 1(1), 13-29. https://doi.org/10.1038/s44159-021-00006-y</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b19">
+	<analytic>
+		<title level="a" type="main">Effects of debunking interventions on endorsement of alternative medicine: A randomized controlled experiment in Peru</title>
+		<author>
+			<persName><forename type="first">A</forename><surname>Fasce</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Rosales-Trabuco</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">I</forename><surname>Barberia</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">E</forename><surname>Pinedo-Yzaguirre</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">M</forename><surname>Espinoza Nuñez</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">W</forename><forename type="middle">M</forename><surname>Ortiz-Treviños</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><forename type="middle">D</forename><surname>Pizarro-Moncada</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Reyes-Bossio</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><surname>Carbajal-León</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Rodríguez-Ferreiro</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41598-026-38260-w</idno>
+		<ptr target="https://doi.org/10.1038/s41598-026-38260-w" />
+	</analytic>
+	<monogr>
+		<title level="j">Scientific Reports</title>
+		<imprint>
+			<biblScope unit="volume">16</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page">4995</biblScope>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Fasce, A., Rosales-Trabuco, J., Barberia, I., Pinedo-Yzaguirre, E., Espinoza Nuñez, J. M., Ortiz-Treviños, W. M., Pizarro-Moncada, C. D., Reyes-Bossio, M., Carbajal-León, C., &amp; Rodríguez-Ferreiro, J. (2026). Effects of debunking interventions on endorsement of alternative medicine: A randomized controlled experiment in Peru. Scientific Reports, 16(1), 4995. https://doi.org/10.1038/s41598-026-38260-w</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b20">
+	<analytic>
+		<title/>
+		<author>
+			<persName><forename type="first">S</forename><forename type="middle">M</forename><surname>Field</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><surname>Hoekstra</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Bringmann</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Van Ravenzwaaij</surname></persName>
+		</author>
+		<idno type="DOI">10.1525/collabra.218</idno>
+		<ptr target="https://doi.org/10.1525/collabra.218" />
+	</analytic>
+	<monogr>
+		<title level="j">Psychology</title>
+		<imprint>
+			<biblScope unit="volume">5</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page">46</biblScope>
+			<date type="published" when="2019">2019</date>
+		</imprint>
+	</monogr>
+	<note>When and why to replicate: As easy as 1, 2, 3? Collabra</note>
+	<note type="raw_reference">Field, S. M., Hoekstra, R., Bringmann, L., &amp; van Ravenzwaaij, D. (2019). When and why to replicate: As easy as 1, 2, 3? Collabra: Psychology, 5(1), Article 46. https://doi.org/10.1525/collabra.218</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b21">
+	<monogr>
+		<title level="m" type="main">janitor: Simple tools for examining and cleaning dirty data</title>
+		<author>
+			<persName><forename type="first">S</forename><surname>Firke</surname></persName>
+		</author>
+		<ptr target="https://CRAN.R-project.org/package=janitor" />
+		<imprint>
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+	<note>Computer software</note>
+	<note type="raw_reference">Firke, S. (2023). janitor: Simple tools for examining and cleaning dirty data [Computer software]. https://CRAN.R-project.org/package=janitor</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b22">
+	<analytic>
+		<title level="a" type="main">Visualization in Bayesian workflow</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Gabry</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Simpson</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Vehtari</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Betancourt</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Gelman</surname></persName>
+		</author>
+		<idno type="DOI">10.1111/rssa.12378</idno>
+		<ptr target="https://doi.org/10.1111/rssa.12378" />
+	</analytic>
+	<monogr>
+		<title level="j">Journal of the Royal Statistical Society A (Statistics in Society)</title>
+		<imprint>
+			<biblScope unit="volume">182</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="389" to="402" />
+			<date type="published" when="2019">2019</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Gabry, J., Simpson, D., Vehtari, A., Betancourt, M., &amp; Gelman, A. (2019). Visualization in Bayesian workflow. Journal of the Royal Statistical Society A (Statistics in Society), 182(2), 389-402. https://doi.org/10.1111/rssa.12378</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b23">
+	<analytic>
+		<title level="a" type="main">Big-team science does not guarantee generalizability</title>
+		<author>
+			<persName><forename type="first">S</forename><surname>Ghai</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">P</forename><forename type="middle">S</forename><surname>Forscher</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">H</forename><surname>Chuan-Peng</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41562-024-01902-y</idno>
+		<ptr target="https://doi.org/10.1038/s41562-024-01902-y" />
+	</analytic>
+	<monogr>
+		<title level="j">Nature Human Behaviour</title>
+		<imprint>
+			<biblScope unit="volume">8</biblScope>
+			<biblScope unit="issue">6</biblScope>
+			<biblScope unit="page" from="1053" to="1056" />
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Ghai, S., Forscher, P. S., &amp; Chuan-Peng, H. (2024). Big-team science does not guarantee generalizability. Nature Human Behaviour, 8(6), 1053-1056. https://doi.org/10.1038/s41562-024-01902-y</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b24">
+	<monogr>
+		<title level="m" type="main">qualtRics: Download &apos;Qualtrics&apos; survey data</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Ginn</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>O'brien</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Silge</surname></persName>
+		</author>
+		<ptr target="https://CRAN.R-project.org/package=qualtRics" />
+		<imprint>
+			<date type="published" when="2022">2022</date>
+		</imprint>
+	</monogr>
+	<note>Computer software</note>
+	<note type="raw_reference">Ginn, J., O&apos;Brien, J., &amp; Silge, J. (2022). qualtRics: Download &apos;Qualtrics&apos; survey data [Computer software]. https://CRAN.R-project.org/package=qualtRics</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b25">
+	<analytic>
+		<title level="a" type="main">Disinformation as a context-bound phenomenon: Toward a conceptual clarification integrating actors, intentions and techniques of creation and dissemination</title>
+		<author>
+			<persName><forename type="first">M</forename><surname>Hameleers</surname></persName>
+		</author>
+		<idno type="DOI">10.1093/ct/qtac021</idno>
+		<ptr target="https://doi.org/10.1093/ct/qtac021" />
+	</analytic>
+	<monogr>
+		<title level="j">Communication Theory</title>
+		<imprint>
+			<biblScope unit="volume">33</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page" from="1" to="10" />
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Hameleers, M. (2023). Disinformation as a context-bound phenomenon: Toward a conceptual clarification integrating actors, intentions and techniques of creation and dissemination. Communication Theory, 33(1), 1-10. https://doi.org/10.1093/ct/qtac021</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b26">
+	<analytic>
+		<title level="a" type="main">Correcting statistical misinformation about scientific findings in the media: Causation versus correlation</title>
+		<author>
+			<persName><forename type="first">D</forename><surname>Irving</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><forename type="middle">W A</forename><surname>Clark</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Lewandowsky</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">P</forename><forename type="middle">J</forename><surname>Allen</surname></persName>
+		</author>
+		<idno type="DOI">10.1037/xap0000408</idno>
+		<ptr target="https://doi.org/10.1037/xap0000408" />
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Experimental Psychology: Applied</title>
+		<imprint>
+			<biblScope unit="volume">28</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page" from="1" to="9" />
+			<date type="published" when="2022">2022</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Irving, D., Clark, R. W. A., Lewandowsky, S., &amp; Allen, P. J. (2022). Correcting statistical misinformation about scientific findings in the media: Causation versus correlation. Journal of Experimental Psychology: Applied, 28(1), 1-9. https://doi.org/10.1037/xap0000408</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b27">
+	<analytic>
+		<title level="a" type="main">Deciding what to replicate: A decision model for replication study selection under resource and knowledge constraints</title>
+		<author>
+			<persName><forename type="first">P</forename><forename type="middle">M</forename><surname>Isager</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><forename type="middle">C M</forename><surname>Van Aert</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Š</forename><surname>Bahník</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">J</forename><surname>Brandt</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">K</forename><forename type="middle">A</forename><surname>Desoto</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><surname>Giner-Sorolla</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">I</forename><surname>Krueger</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Perugini</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">I</forename><surname>Ropovik</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">E</forename><surname>Van 't Veer</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Vranka</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Lakens</surname></persName>
+		</author>
+		<idno type="DOI">10.1037/met0000438</idno>
+		<ptr target="https://doi.org/10.1037/met0000438" />
+	</analytic>
+	<monogr>
+		<title level="j">Psychological Methods</title>
+		<imprint>
+			<biblScope unit="volume">28</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="438" to="451" />
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Isager, P. M., van Aert, R. C. M., Bahník, Š., Brandt, M. J., DeSoto, K. A., Giner-Sorolla, R., Krueger, J. I., Perugini, M., Ropovik, I., van &apos;t Veer, A. E., Vranka, M., &amp; Lakens, D. (2023). Deciding what to replicate: A decision model for replication study selection under resource and knowledge constraints. Psychological Methods, 28(2), 438-451. https://doi.org/10.1037/met0000438</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b28">
+	<analytic>
+		<title level="a" type="main">What debunking of misinformation does and doesn&apos;t</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Jang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">E.-J</forename><surname>Lee</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><forename type="middle">Y</forename><surname>Shin</surname></persName>
+		</author>
+		<idno type="DOI">10.1089/cyber.2018.0608</idno>
+		<ptr target="https://doi.org/10.1089/cyber.2018.0608" />
+	</analytic>
+	<monogr>
+		<title level="j">Cyberpsychology, Behavior, and Social Networking</title>
+		<imprint>
+			<biblScope unit="volume">22</biblScope>
+			<biblScope unit="issue">6</biblScope>
+			<biblScope unit="page" from="423" to="427" />
+			<date type="published" when="2019">2019</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Jang, J., Lee, E.-J., &amp; Shin, S. Y. (2019). What debunking of misinformation does and doesn&apos;t. Cyberpsychology, Behavior, and Social Networking, 22(6), 423-427. https://doi.org/10.1089/cyber.2018.0608</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b29">
+	<monogr>
+		<title level="m" type="main">tidybayes: Tidy data and geoms for Bayesian models</title>
+		<author>
+			<persName><forename type="first">M</forename><surname>Kay</surname></persName>
+		</author>
+		<idno type="DOI">10.5281/zenodo.1308151</idno>
+		<ptr target="https://doi.org/10.5281/zenodo.1308151" />
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+	<note>Computer software</note>
+	<note type="raw_reference">Kay, M. (2024). tidybayes: Tidy data and geoms for Bayesian models [Computer software]. https://doi.org/10.5281/zenodo.1308151</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b30">
+	<analytic>
+		<title level="a" type="main">Many Labs 2: Investigating variation in replicability across samples and settings</title>
+		<author>
+			<persName><forename type="first">R</forename><forename type="middle">A</forename><surname>Klein</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Vianello</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">F</forename><surname>Hasselman</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">B</forename><forename type="middle">G</forename><surname>Adams</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><forename type="middle">B</forename><surname>Adams</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Alper</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Aveyard</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">R</forename><surname>Axt</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">T</forename><surname>Babalola</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Š</forename><surname>Bahník</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><surname>Batra</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Berkics</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">J</forename><surname>Bernstein</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><forename type="middle">R</forename><surname>Berry</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">O</forename><surname>Bialobrzeska</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">E</forename><forename type="middle">D</forename><surname>Binan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">K</forename><surname>Bocian</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">J</forename><surname>Brandt</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><surname>Busching</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">B</forename><forename type="middle">A</forename><surname>Nosek</surname></persName>
+		</author>
+		<idno type="DOI">10.1177/2515245918810225</idno>
+		<ptr target="https://doi.org/10.1177/2515245918810225" />
+	</analytic>
+	<monogr>
+		<title level="j">Advances in Methods and Practices in Psychological Science</title>
+		<imprint>
+			<biblScope unit="volume">1</biblScope>
+			<biblScope unit="issue">4</biblScope>
+			<biblScope unit="page" from="443" to="490" />
+			<date type="published" when="2018">2018</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Klein, R. A., Vianello, M., Hasselman, F., Adams, B. G., Adams, R. B., Alper, S., Aveyard, M., Axt, J. R., Babalola, M. T., Bahník, Š., Batra, R., Berkics, M., Bernstein, M. J., Berry, D. R., Bialobrzeska, O., Binan, E. D., Bocian, K., Brandt, M. J., Busching, R., … Nosek, B. A. (2018). Many Labs 2: Investigating variation in replicability across samples and settings. Advances in Methods and Practices in Psychological Science, 1(4), 443-490. https://doi.org/10.1177/2515245918810225</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b31">
+	<analytic>
+		<title level="a" type="main">A unified framework to quantify the credibility of scientific findings</title>
+		<author>
+			<persName><forename type="first">E</forename><forename type="middle">P</forename><surname>Lebel</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><forename type="middle">J</forename><surname>Mccarthy</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">B</forename><forename type="middle">D</forename><surname>Earp</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Elson</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">W</forename><surname>Vanpaemel</surname></persName>
+		</author>
+		<idno type="DOI">10.1177/2515245918787489</idno>
+		<ptr target="https://doi.org/10.1177/2515245918787489" />
+	</analytic>
+	<monogr>
+		<title level="j">Advances in Methods and Practices in Psychological Science</title>
+		<imprint>
+			<biblScope unit="volume">1</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="389" to="402" />
+			<date type="published" when="2018">2018</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">LeBel, E. P., McCarthy, R. J., Earp, B. D., Elson, M., &amp; Vanpaemel, W. (2018). A unified framework to quantify the credibility of scientific findings. Advances in Methods and Practices in Psychological Science, 1(3), 389-402. https://doi.org/10.1177/2515245918787489</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b32">
+	<analytic>
+		<title level="a" type="main">A brief guide to evaluate replications</title>
+		<author>
+			<persName><forename type="first">E</forename><forename type="middle">P</forename><surname>Lebel</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">W</forename><surname>Vanpaemel</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">I</forename><surname>Cheung</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Campbell</surname></persName>
+		</author>
+		<idno type="DOI">10.15626/MP.2018.843</idno>
+		<ptr target="https://doi.org/10.15626/MP.2018.843" />
+	</analytic>
+	<monogr>
+		<title level="j">Meta-Psychology</title>
+		<imprint>
+			<biblScope unit="volume">3</biblScope>
+			<date type="published" when="2019">2019</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">LeBel, E. P., Vanpaemel, W., Cheung, I., &amp; Campbell, L. (2019). A brief guide to evaluate replications. Meta-Psychology, 3. https://doi.org/10.15626/MP.2018.843</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b33">
+	<analytic>
+		<title level="a" type="main">Misinformation or hard to tell? An eye-tracking study to investigate the effects of food crisis misinformation on social media engagement</title>
+		<author>
+			<persName><forename type="first">Y.-I</forename><surname>Lee</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Mu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y.-C</forename><surname>Hsu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">B</forename><forename type="middle">W</forename><surname>Wojdynski</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Binford</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/j.pubrev.2024.102483</idno>
+		<ptr target="https://doi.org/10.1016/j.pubrev.2024.102483" />
+	</analytic>
+	<monogr>
+		<title level="m">Article 102483</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+			<biblScope unit="volume">50</biblScope>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Lee, Y.-I., Mu, D., Hsu, Y.-C., Wojdynski, B. W., &amp; Binford, M. (2024). Misinformation or hard to tell? An eye-tracking study to investigate the effects of food crisis misinformation on social media engagement. Public Relations Review, 50(4), Article 102483. https://doi.org/10.1016/j.pubrev.2024.102483</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b34">
+	<monogr>
+		<title level="m" type="main">emmeans: Estimated marginal means, aka least-squares means</title>
+		<author>
+			<persName><forename type="first">R</forename><forename type="middle">V</forename><surname>Lenth</surname></persName>
+		</author>
+		<ptr target="https://CRAN.R-project.org/package=emmeans" />
+		<imprint>
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+	<note>Computer software</note>
+	<note type="raw_reference">Lenth, R. V. (2023). emmeans: Estimated marginal means, aka least-squares means [Computer software]. https://CRAN.R-project.org/package=emmeans</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b35">
+	<analytic>
+		<title level="a" type="main">Liars know they are lying: Differentiating disinformation from disagreement</title>
+		<author>
+			<persName><forename type="first">S</forename><surname>Lewandowsky</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">U</forename><forename type="middle">K H</forename><surname>Ecker</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Cook</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Van Der Linden</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Roozenbeek</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">N</forename><surname>Oreskes</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><forename type="middle">C</forename><surname>Mcintyre</surname></persName>
+		</author>
+		<idno type="DOI">10.1057/s41599-024-03503-6</idno>
+		<ptr target="https://doi.org/10.1057/s41599-024-03503-6" />
+	</analytic>
+	<monogr>
+		<title level="j">Humanities and Social Sciences Communications</title>
+		<imprint>
+			<biblScope unit="volume">11</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page">986</biblScope>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Lewandowsky, S., Ecker, U. K. H., Cook, J., van der Linden, S., Roozenbeek, J., Oreskes, N., &amp; McIntyre, L. C. (2024). Liars know they are lying: Differentiating disinformation from disagreement. Humanities and Social Sciences Communications, 11(1), Article 986. https://doi.org/10.1057/s41599-024-03503-6</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b36">
+	<analytic>
+		<title level="a" type="main">Misinformation and its correction: Continued influence and successful debiasing</title>
+		<author>
+			<persName><forename type="first">S</forename><surname>Lewandowsky</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">U</forename><forename type="middle">K H</forename><surname>Ecker</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><forename type="middle">M</forename><surname>Seifert</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">N</forename><surname>Schwarz</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Cook</surname></persName>
+		</author>
+		<idno type="DOI">10.1177/1529100612451018</idno>
+		<ptr target="https://doi.org/10.1177/1529100612451018" />
+	</analytic>
+	<monogr>
+		<title level="j">Psychological Science in the Public Interest</title>
+		<imprint>
+			<biblScope unit="volume">13</biblScope>
+			<biblScope unit="page" from="106" to="131" />
+			<date type="published" when="2012">2012</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Lewandowsky, S., Ecker, U. K. H., Seifert, C. M., Schwarz, N., &amp; Cook, J. (2012). Misinformation and its correction: Continued influence and successful debiasing. Psychological Science in the Public Interest, 13(3), 106-131. https://doi.org/10.1177/1529100612451018</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b37">
+	<analytic>
+		<title level="a" type="main">Measuring the impact of COVID-19 vaccine misinformation on vaccination intent in the UK and USA</title>
+		<author>
+			<persName><forename type="first">S</forename><surname>Loomba</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>De Figueiredo</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><forename type="middle">J</forename><surname>Piatek</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">K</forename><surname>De Graaf</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">H</forename><forename type="middle">J</forename><surname>Larson</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41562-021-01056-1</idno>
+		<ptr target="https://doi.org/10.1038/s41562-021-01056-1" />
+	</analytic>
+	<monogr>
+		<title level="j">Nature Human Behaviour</title>
+		<imprint>
+			<biblScope unit="volume">5</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="337" to="348" />
+			<date type="published" when="2021">2021</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Loomba, S., de Figueiredo, A., Piatek, S. J., de Graaf, K., &amp; Larson, H. J. (2021). Measuring the impact of COVID-19 vaccine misinformation on vaccination intent in the UK and USA. Nature Human Behaviour, 5(3), 337-348. https://doi.org/10.1038/s41562-021-01056-1</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b38">
+	<analytic>
+		<title level="a" type="main">Timing matters: The effects of prebunking versus debunking on trust in disinformation</title>
+		<author>
+			<persName><forename type="first">M</forename><surname>Lorko</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">V</forename><surname>Čavojová</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Šrol</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><surname>Priesol</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">P</forename><surname>Jalakšová</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">B</forename><surname>Tužilová</surname></persName>
+		</author>
+		<idno type="DOI">10.1177/01461672251411571</idno>
+		<ptr target="https://doi.org/10.1177/01461672251411571" />
+	</analytic>
+	<monogr>
+		<title level="j">Personality and Social Psychology Bulletin. Advance online publication</title>
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Lorko, M., Čavojová, V., Šrol, J., Priesol, R., Jalakšová, P., &amp; Tužilová, B. (2026). Timing matters: The effects of prebunking versus debunking on trust in disinformation. Personality and Social Psychology Bulletin. Advance online publication.. https://doi.org/10.1177/01461672251411571</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b39">
+	<analytic>
+		<title level="a" type="main">performance: An R package for assessment, comparison and testing of statistical models</title>
+		<author>
+			<persName><forename type="first">D</forename><surname>Lüdecke</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">S</forename><surname>Ben-Shachar</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">I</forename><surname>Patil</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">P</forename><surname>Waggoner</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Makowski</surname></persName>
+		</author>
+		<idno type="DOI">10.21105/joss.03139</idno>
+		<ptr target="https://doi.org/10.21105/joss.03139" />
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Open Source Software</title>
+		<imprint>
+			<biblScope unit="volume">6</biblScope>
+			<biblScope unit="issue">60</biblScope>
+			<biblScope unit="page">3139</biblScope>
+			<date type="published" when="2021">2021</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Lüdecke, D., Ben-Shachar, M. S., Patil, I., Waggoner, P., &amp; Makowski, D. (2021). performance: An R package for assessment, comparison and testing of statistical models. Journal of Open Source Software, 6(60), Article 3139. https://doi.org/10.21105/joss.03139</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b40">
+	<analytic>
+		<title level="a" type="main">Replications in psychology research: How often do they really occur?</title>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">C</forename><surname>Makel</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">A</forename><surname>Plucker</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">B</forename><surname>Hegarty</surname></persName>
+		</author>
+		<idno type="DOI">10.1177/1745691612460688</idno>
+		<ptr target="https://doi.org/10.1177/1745691612460688" />
+	</analytic>
+	<monogr>
+		<title level="j">Perspectives on Psychological Science</title>
+		<imprint>
+			<biblScope unit="volume">7</biblScope>
+			<biblScope unit="issue">6</biblScope>
+			<biblScope unit="page" from="537" to="542" />
+			<date type="published" when="2012">2012</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Makel, M. C., Plucker, J. A., &amp; Hegarty, B. (2012). Replications in psychology research: How often do they really occur? Perspectives on Psychological Science, 7(6), 537-542. https://doi.org/10.1177/1745691612460688</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b41">
+	<analytic>
+		<title level="a" type="main">bayestestR: Describing effects and their uncertainty, existence and significance within the Bayesian framework</title>
+		<author>
+			<persName><forename type="first">D</forename><surname>Makowski</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">S</forename><surname>Ben-Shachar</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Lüdecke</surname></persName>
+		</author>
+		<idno type="DOI">10.21105/joss.01541</idno>
+		<ptr target="https://doi.org/10.21105/joss.01541" />
+	</analytic>
+	<monogr>
+		<title level="m">Article 1541</title>
+		<imprint>
+			<date type="published" when="2019">2019</date>
+			<biblScope unit="volume">4</biblScope>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Makowski, D., Ben-Shachar, M. S., &amp; Lüdecke, D. (2019). bayestestR: Describing effects and their uncertainty, existence and significance within the Bayesian framework. Journal of Open Source Software, 4(40), Article 1541. https://doi.org/10.21105/joss.01541</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b42">
+	<analytic>
+		<title level="a" type="main">Identifying careless responses in survey data</title>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">W</forename><surname>Meade</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><forename type="middle">B</forename><surname>Craig</surname></persName>
+		</author>
+		<idno type="DOI">10.1037/a0028085</idno>
+		<ptr target="https://doi.org/10.1037/a0028085" />
+	</analytic>
+	<monogr>
+		<title level="j">Psychological Methods</title>
+		<imprint>
+			<biblScope unit="volume">17</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="437" to="455" />
+			<date type="published" when="2012">2012</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Meade, A. W., &amp; Craig, S. B. (2012). Identifying careless responses in survey data. Psychological Methods, 17(3), 437-455. https://doi.org/10.1037/a0028085</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b43">
+	<monogr>
+		<title level="m" type="main">BayesFactor: Computation of Bayes factors for common designs</title>
+		<author>
+			<persName><forename type="first">R</forename><forename type="middle">D</forename><surname>Morey</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">N</forename><surname>Rouder</surname></persName>
+		</author>
+		<ptr target="https://CRAN.R-project.org/package=BayesFactor" />
+		<imprint>
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+	<note>Computer software</note>
+	<note type="raw_reference">Morey, R. D., &amp; Rouder, J. N. (2023). BayesFactor: Computation of Bayes factors for common designs [Computer software]. https://CRAN.R-project.org/package=BayesFactor</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b44">
+	<analytic>
+		<title level="a" type="main">I just don&apos;t trust them: The development and validation of an assessment instrument to measure trust in science and scientists</title>
+		<author>
+			<persName><forename type="first">L</forename><surname>Nadelson</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><surname>Jorcyk</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Yang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Jarratt Smith</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Matson</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">K</forename><surname>Cornell</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">V</forename><surname>Husting</surname></persName>
+		</author>
+		<idno type="DOI">10.17226/25303</idno>
+		<ptr target="https://doi.org/10.17226/25303" />
+	</analytic>
+	<monogr>
+		<title level="m">National Academies of Sciences, Engineering, and Medicine</title>
+		<imprint>
+			<publisher>The National Academies Press</publisher>
+			<date type="published" when="2014">2014. 2019</date>
+			<biblScope unit="volume">114</biblScope>
+			<biblScope unit="page" from="76" to="86" />
+		</imprint>
+	</monogr>
+	<note>Reproducibility and replicability in science</note>
+	<note type="raw_reference">Nadelson, L., Jorcyk, C., Yang, D., Jarratt Smith, M., Matson, S., Cornell, K., &amp; Husting, V. (2014). I just don&apos;t trust them: The development and validation of an assessment instrument to measure trust in science and scientists. School Science and Mathematics, 114(2), 76-86. https://doi.org/10.1111/ssm.12051 National Academies of Sciences, Engineering, and Medicine. (2019). Reproducibility and replicability in science. The National Academies Press. https://doi.org/10.17226/25303</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b45">
+	<monogr>
+		<title level="m" type="main">Making sense of replications. eLife</title>
+		<author>
+			<persName><forename type="first">B</forename><forename type="middle">A</forename><surname>Nosek</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">T</forename><forename type="middle">M</forename><surname>Errington</surname></persName>
+		</author>
+		<idno type="DOI">10.7554/eLife.23383</idno>
+		<ptr target="https://doi.org/10.7554/eLife.23383" />
+		<imprint>
+			<date type="published" when="2017">2017</date>
+			<biblScope unit="page" from="6" to="e23383" />
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Nosek, B. A., &amp; Errington, T. M. (2017). Making sense of replications. eLife, 6, e23383. https://doi.org/10.7554/eLife.23383</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b46">
+	<monogr>
+		<title level="m" type="main">Generative AI and misinformation: A scoping review of the role of generative AI in the generation, detection, mitigation, and impact of misinformation</title>
+		<author>
+			<persName><forename type="first">S</forename><surname>Park</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">X</forename><surname>Nan</surname></persName>
+		</author>
+		<idno type="DOI">10.1007/s00146-025-02620-3</idno>
+		<ptr target="https://doi.org/10.1007/s00146-025-02620-3" />
+		<imprint>
+			<date type="published" when="2026">2026</date>
+			<publisher>AI &amp; Society</publisher>
+			<biblScope unit="volume">41</biblScope>
+			<biblScope unit="page" from="1501" to="1515" />
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Park, S., &amp; Nan, X. (2026). Generative AI and misinformation: A scoping review of the role of generative AI in the generation, detection, mitigation, and impact of misinformation. AI &amp; Society, 41(2), 1501-1515. https://doi.org/10.1007/s00146-025-02620-3</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b47">
+	<monogr>
+		<title level="m" type="main">patchwork: The composer of plots</title>
+		<author>
+			<persName><forename type="first">T</forename><forename type="middle">L</forename><surname>Pedersen</surname></persName>
+		</author>
+		<ptr target="https://CRAN.R-project.org/package=patchwork" />
+		<imprint>
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+	<note>Computer software</note>
+	<note type="raw_reference">Pedersen, T. L. (2023). patchwork: The composer of plots [Computer software]. https://CRAN.R-project.org/package=patchwork</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b48">
+	<monogr>
+		<title level="m" type="main">R: A language and environment for statistical computing</title>
+		<author>
+			<orgName type="collaboration">R Core Team.</orgName>
+		</author>
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+	<note>Computer software</note>
+	<note type="raw_reference">R Core Team. (2026). R: A language and environment for statistical computing [Computer software].</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b49">
+	<monogr>
+		<idno type="DOI">10.32614/R.manuals</idno>
+		<ptr target="https://doi.org/10.32614/R.manuals" />
+		<title level="m">R Foundation for Statistical Computing</title>
+		<imprint/>
+	</monogr>
+	<note type="raw_reference">R Foundation for Statistical Computing. https://doi.org/10.32614/R.manuals</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b50">
+	<monogr>
+		<title level="m" type="main">psych: Procedures for psychological, psychometric, and personality research</title>
+		<author>
+			<persName><forename type="first">W</forename><surname>Revelle</surname></persName>
+		</author>
+		<ptr target="https://CRAN.R-project.org/package=psych" />
+		<imprint>
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+	<note>Computer software</note>
+	<note type="raw_reference">Revelle, W. (2023). psych: Procedures for psychological, psychometric, and personality research [Computer software]. https://CRAN.R-project.org/package=psych</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b51">
+	<analytic>
+		<title level="a" type="main">Bayesian t tests for accepting and rejecting the null hypothesis</title>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">N</forename><surname>Rouder</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">P</forename><forename type="middle">L</forename><surname>Speckman</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Sun</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><forename type="middle">D</forename><surname>Morey</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">G</forename><surname>Iverson</surname></persName>
+		</author>
+		<idno type="DOI">10.3758/PBR.16.2.225</idno>
+		<ptr target="https://doi.org/10.3758/PBR.16.2.225" />
+	</analytic>
+	<monogr>
+		<title level="j">Psychonomic Bulletin &amp; Review</title>
+		<imprint>
+			<biblScope unit="volume">16</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="225" to="237" />
+			<date type="published" when="2009">2009</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Rouder, J. N., Speckman, P. L., Sun, D., Morey, R. D., &amp; Iverson, G. (2009). Bayesian t tests for accepting and rejecting the null hypothesis. Psychonomic Bulletin &amp; Review, 16(2), 225-237. https://doi.org/10.3758/PBR.16.2.225</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b52">
+	<monogr>
+		<title level="m" type="main">Debunking health misinformation with empathy. Current Opinion in Psychology</title>
+		<author>
+			<persName><forename type="first">P</forename><surname>Schmid</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/j.copsyc.2025.102213</idno>
+		<ptr target="https://doi.org/10.1016/j.copsyc.2025.102213" />
+		<imprint>
+			<date type="published" when="2026">2026</date>
+			<biblScope unit="page" from="67" to="102213" />
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Schmid, P. (2026). Debunking health misinformation with empathy. Current Opinion in Psychology, 67, Article 102213. https://doi.org/10.1016/j.copsyc.2025.102213</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b53">
+	<analytic>
+		<title level="a" type="main">The association between exaggeration in health related science news and academic press releases: Retrospective observational study</title>
+		<author>
+			<persName><forename type="first">P</forename><surname>Sumner</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Vivian-Griffiths</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Boivin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Williams</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><forename type="middle">A</forename><surname>Venetis</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Davies</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Ogden</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Whelan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">B</forename><surname>Hughes</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">B</forename><surname>Dalton</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">F</forename><surname>Boy</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><forename type="middle">D</forename><surname>Chambers</surname></persName>
+		</author>
+		<idno type="DOI">10.1136/bmj.g7015</idno>
+		<ptr target="https://doi.org/10.1136/bmj.g7015" />
+	</analytic>
+	<monogr>
+		<title level="j">BMJ</title>
+		<imprint>
+			<biblScope unit="page" from="349" to="7015" />
+			<date type="published" when="2014">2014</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Sumner, P., Vivian-Griffiths, S., Boivin, J., Williams, A., Venetis, C. A., Davies, A., Ogden, J., Whelan, L., Hughes, B., Dalton, B., Boy, F., &amp; Chambers, C. D. (2014). The association between exaggeration in health related science news and academic press releases: Retrospective observational study. BMJ, 349, g7015. https://doi.org/10.1136/bmj.g7015</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b54">
+	<monogr>
+		<title level="m" type="main">The Turing Way: A handbook for reproducible, ethical and collaborative research</title>
+		<idno type="DOI">10.5281/zenodo.15213042</idno>
+		<ptr target="https://doi.org/10.5281/zenodo.15213042" />
+		<imprint>
+			<date type="published" when="2025">2025</date>
+			<publisher>The Turing Way Community</publisher>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">The Turing Way Community. (2025). The Turing Way: A handbook for reproducible, ethical and collaborative research. Zenodo. https://doi.org/10.5281/zenodo.15213042</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b55">
+	<analytic>
+		<title level="a" type="main">Bayesian statistics and modelling</title>
+		<author>
+			<persName><forename type="first">R</forename><surname>Van De Schoot</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Depaoli</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><surname>King</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">B</forename><surname>Kramer</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">K</forename><surname>Märtens</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">G</forename><surname>Tadesse</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Vannucci</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Gelman</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Veen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Willemsen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><surname>Yau</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s43586-020-00001-2</idno>
+		<ptr target="https://doi.org/10.1038/s43586-020-00001-2" />
+	</analytic>
+	<monogr>
+		<title level="j">Nature Reviews Methods Primers</title>
+		<imprint>
+			<biblScope unit="volume">1</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<date type="published" when="2021">2021</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">van de Schoot, R., Depaoli, S., King, R., Kramer, B., Märtens, K., Tadesse, M. G., Vannucci, M., Gelman, A., Veen, D., Willemsen, J., &amp; Yau, C. (2021). Bayesian statistics and modelling. Nature Reviews Methods Primers, 1(1), Article 1. https://doi.org/10.1038/s43586-020-00001-2</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b56">
+	<monogr>
+		<title level="m" type="main">ggplot2: Elegant graphics for data analysis</title>
+		<author>
+			<persName><forename type="first">H</forename><surname>Wickham</surname></persName>
+		</author>
+		<idno type="DOI">10.1007/978-3-319-24277-4</idno>
+		<ptr target="https://doi.org/10.1007/978-3-319-24277-4" />
+		<imprint>
+			<date type="published" when="2016">2016</date>
+			<publisher>Springer</publisher>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Wickham, H. (2016). ggplot2: Elegant graphics for data analysis. Springer. https://doi.org/10.1007/978-3-319-24277-4</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b57">
+	<analytic>
+		<title level="a" type="main">Welcome to the tidyverse</title>
+		<author>
+			<persName><forename type="first">H</forename><surname>Wickham</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Averick</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Bryan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">W</forename><surname>Chang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><forename type="middle">D</forename><surname>Mcgowan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><surname>François</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">G</forename><surname>Grolemund</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Hayes</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Henry</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Hester</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Kuhn</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">T</forename><forename type="middle">L</forename><surname>Pedersen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">E</forename><surname>Miller</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><forename type="middle">M</forename><surname>Bache</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">K</forename><surname>Müller</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Ooms</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Robinson</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><forename type="middle">P</forename><surname>Seidel</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">V</forename><surname>Spinu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">H</forename><surname>Yutani</surname></persName>
+		</author>
+		<idno type="DOI">10.21105/joss.01686</idno>
+		<ptr target="https://doi.org/10.21105/joss.01686" />
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Open Source Software</title>
+		<imprint>
+			<biblScope unit="volume">4</biblScope>
+			<biblScope unit="issue">43</biblScope>
+			<biblScope unit="page">1686</biblScope>
+			<date type="published" when="2019">2019</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Wickham, H., Averick, M., Bryan, J., Chang, W., McGowan, L. D., François, R., Grolemund, G., Hayes, A., Henry, L., Hester, J., Kuhn, M., Pedersen, T. L., Miller, E., Bache, S. M., Müller, K., Ooms, J., Robinson, D., Seidel, D. P., Spinu, V., … Yutani, H. (2019). Welcome to the tidyverse. Journal of Open Source Software, 4(43), Article 1686. https://doi.org/10.21105/joss.01686</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b58">
+	<monogr>
+		<title level="m" type="main">dplyr: A grammar of data manipulation</title>
+		<author>
+			<persName><forename type="first">H</forename><surname>Wickham</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><surname>François</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Henry</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">K</forename><surname>Müller</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Vaughan</surname></persName>
+		</author>
+		<ptr target="https://CRAN.R-project.org/package=dplyr" />
+		<imprint>
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+	<note>Computer software</note>
+	<note type="raw_reference">Wickham, H., François, R., Henry, L., Müller, K., &amp; Vaughan, D. (2023). dplyr: A grammar of data manipulation [Computer software]. https://CRAN.R-project.org/package=dplyr</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b59">
+	<monogr>
+		<title level="m" type="main">readr: Read rectangular text data</title>
+		<author>
+			<persName><forename type="first">H</forename><surname>Wickham</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Hester</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Bryan</surname></persName>
+		</author>
+		<ptr target="https://CRAN.R-project.org/package=readr" />
+		<imprint>
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+	<note>Computer software</note>
+	<note type="raw_reference">Wickham, H., Hester, J., &amp; Bryan, J. (2023). readr: Read rectangular text data [Computer software]. https://CRAN.R-project.org/package=readr</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b60">
+	<monogr>
+		<author>
+			<persName><forename type="first">H</forename><surname>Wickham</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Vaughan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Girlich</surname></persName>
+		</author>
+		<ptr target="https://CRAN.R-project.org/package=tidyr" />
+		<title level="m">tidyr: Tidy messy data</title>
+		<imprint>
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+	<note>Computer software</note>
+	<note type="raw_reference">Wickham, H., Vaughan, D., &amp; Girlich, M. (2023). tidyr: Tidy messy data [Computer software]. https://CRAN.R-project.org/package=tidyr</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b61">
+	<monogr>
+		<title level="m" type="main">cowplot: Streamlined plot theme and plot annotations for &apos;ggplot2</title>
+		<author>
+			<persName><forename type="first">C</forename><forename type="middle">O</forename><surname>Wilke</surname></persName>
+		</author>
+		<ptr target="https://CRAN.R-project.org/package=cowplot" />
+		<imprint>
+			<date type="published" when="2020">2020</date>
+		</imprint>
+	</monogr>
+	<note>Computer software</note>
+	<note type="raw_reference">Wilke, C. O. (2020). cowplot: Streamlined plot theme and plot annotations for &apos;ggplot2&apos; [Computer software]. https://CRAN.R-project.org/package=cowplot</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b62">
+	<monogr>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Xie</surname></persName>
+		</author>
+		<ptr target="https://yihui.org/knitr/" />
+		<title level="m">Dynamic documents with R and knitr</title>
+		<imprint>
+			<publisher>Chapman &amp; Hall/CRC</publisher>
+			<date type="published" when="2015">2015</date>
+		</imprint>
+	</monogr>
+	<note>nd ed.</note>
+	<note type="raw_reference">Xie, Y. (2015). Dynamic documents with R and knitr (2nd ed.). Chapman &amp; Hall/CRC. https://yihui.org/knitr/</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b63">
+	<analytic>
+		<title level="a" type="main">Misinformation dissemination on social media: Key research themes and evolutionary paths between 2013 and 2023</title>
+		<author>
+			<persName><forename type="first">G</forename><surname>Xu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Qian</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Meng</surname></persName>
+		</author>
+		<idno type="DOI">10.1057/s41599-025-06067-1</idno>
+		<ptr target="https://doi.org/10.1057/s41599-025-06067-1" />
+	</analytic>
+	<monogr>
+		<title level="j">Humanities and Social Sciences Communications</title>
+		<imprint>
+			<biblScope unit="volume">12</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page">1775</biblScope>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Xu, G., Qian, M., &amp; Meng, L. (2025). Misinformation dissemination on social media: Key research themes and evolutionary paths between 2013 and 2023. Humanities and Social Sciences Communications, 12(1), Article 1775. https://doi.org/10.1057/s41599-025-06067-1</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b64">
+	<analytic>
+		<title level="a" type="main">Making replication mainstream</title>
+		<author>
+			<persName><forename type="first">R</forename><forename type="middle">A</forename><surname>Zwaan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Etz</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><forename type="middle">E</forename><surname>Lucas</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">B</forename><surname>Donnellan</surname></persName>
+		</author>
+		<idno type="DOI">10.1017/S0140525X17001972</idno>
+		<ptr target="https://doi.org/10.1017/S0140525X17001972" />
+	</analytic>
+	<monogr>
+		<title level="j">Behavioral and Brain Sciences</title>
+		<imprint>
+			<biblScope unit="volume">41</biblScope>
+			<date type="published" when="2018">2018</date>
+		</imprint>
+	</monogr>
+	<note>Article e120</note>
+	<note type="raw_reference">Zwaan, R. A., Etz, A., Lucas, R. E., &amp; Donnellan, M. B. (2018). Making replication mainstream. Behavioral and Brain Sciences, 41, Article e120. https://doi.org/10.1017/S0140525X17001972</note>
+</biblStruct>
+
+				</listBibl>
+			</div>
+		</back>
+	</text>
+</TEI>

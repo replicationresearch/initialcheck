@@ -1,0 +1,154 @@
+{
+  "doi": "10.17879/replicationresearch-2026-10085",
+  "summary": [
+    "This direct replication of Irving et al. (2022) tests whether a caveat statement correcting statistical misinformation reduces mistaken causal inferences from correlational evidence (N = 129 recruited on Prolific 8-9 June 2023; 65 correction / 64 no-correction). The manuscript is the published Replication Research article (vol 2, CC BY 4.0), is unmasked, and includes ethics approval (University of Glasgow MVLS, Ref 200220281), CRediT, COI, funding, AI-use and open-research statements, and shares all data, code and materials on OSF (jpxbu, CC BY 4.0).",
+    "Computational reproducibility is exact. Independent Python and R reimplementations from the shipped Aggarwal_clean.csv reproduce every primary result exactly: causal BF10 = 308.69, delta = 0.65, 95% HDI [0.29, 1.00], mean difference 0.74 [0.34, 1.13], probability of superiority 0.69 [0.59, 0.77]; correlational BF10 = 1212.41, delta = 0.72 [0.36, 1.08], mean difference 0.56 [0.29, 0.84], PS 0.70 [0.61, 0.79]. The original-study (Irving et al.) comparison values reproduce (causal BF10 = 279.34, delta 0.64 [0.29, 0.995]; correlational BF10 = 1.36e9, delta 1.27 [0.90, 1.66]). The exploratory brms logistic models with informed priors reproduce the reported fixed effects, odds ratios and per-group predicted probabilities (causal OR 3.2 [1.74, 5.85]; correlational OR 6.71 [2.72, 16.51]), and inter-rater agreement reproduces (47/50 = 94%, Cohen's Kappa 0.638). The raw-to-clean trace is consistent: the condition mapping from the raw Qualtrics randomiser and the DV totals as sums of Coding_final hold for all 129 retained participants, and exactly one participant (A722) was excluded for answering 'No, do not use my data', matching the manuscript.",
+    "The study is NOT preregistered. The authors state this explicitly (MSc dissertation turnaround, missed window) and list it as a limitation; RegCheck.app detected the ORIGINAL Irving et al. preregistration (OSF ps98w) referenced in the manuscript, but the comparison could not complete because the OSF file-download endpoint was unreachable at check time (transient connection error). This is not a defect of the replication, which is a clean, fully reproducible direct replication of a preregistered original. The replication is categorised as signal detected for both outcomes: causal inferences consistent with the original (delta 0.65 vs 0.64) and correlational inferences signal detected but with a smaller effect size (delta 0.72 vs 1.27).",
+    "Findings are minor and mostly documentation/provenance: (1) the reported brms version (2.23.0) does not match the version used to fit most shipped model objects (2.21.0; Irving model 2.20.4) - a version-provenance note, not a substantive error; (2) the shipped clean CSV uses 'No Correction' (space) while the code/manuscript use 'No-correction' (hyphen) - a cosmetic re-use hazard; (3) the single exclusion is reproducible but the number of 'no' data-quality responses and replacement timing are not reported; (4) no 95% CIs for the raw descriptive mean differences (Bayesian HDIs are reported for the central effects); (5) reference consistency flags 14 uncited (mostly the R-package software list) and 5 orphan (GROBID line-wrap) entries; (6) the original Irving DOI returns a publisher bot-block (403) and the OSF preregistration download endpoint was unreachable at check time. Social Impact & Responsibility is substantive (policy, medical research, inaccessible sources, and the no-control limitation).",
+    "Desk-stage signal: WITHIN_SCOPE_MINOR_REVISION_BEFORE_REVIEW (retrospective: signal for the checked version; not used at the desk stage)"
+  ],
+  "outcomes": [
+    {
+      "title": "ReproAI computational audit (independent Python and R reimplementations + live run)",
+      "items": [
+        "Primary causal one-sided Bayesian t-test: BF10 = 308.69, delta = 0.65, 95% HDI [0.29, 1.00], mean difference 0.74 [0.34, 1.13], probability of superiority 0.69 [0.59, 0.77] - reproduced exactly in both Python and R.",
+        "Primary correlational one-sided Bayesian t-test: BF10 = 1212.41, delta = 0.72 [0.36, 1.08], mean difference 0.56 [0.29, 0.84], PS 0.70 [0.61, 0.79] - reproduced exactly.",
+        "Original (Irving et al.) comparison from Irving_data.csv: causal BF10 = 279.34, delta 0.64 [0.29, 0.995]; correlational BF10 = 1.36e9, delta 1.27 [0.90, 1.66]; PS 0.69 / 0.82 - reproduced.",
+        "Exploratory brms logistic models (informed priors) loaded from the shipped .rds objects: causal intercept -0.505 [-1.508, 0.500], slope -1.162 [-1.766, -0.551], OR 3.2 [1.74, 5.85], prob no-correction .38 [.18, .62] vs correction .16 [.06, .35]; correlational intercept -4.463 [-5.422, -3.545], slope 1.904 [1.00, 2.804], OR 6.71 [2.72, 16.51], prob no-correction .01 [0, .03] vs correction .07 [.03, .16] - reproduced.",
+        "Inter-rater agreement: 47/50 = 94%, Cohen's Kappa 0.638 - reproduced exactly as the manuscript code computes it.",
+        "Descriptives and demographics reproduced: causal no-corr M = 2.06 (1.15) vs corr M = 1.28 (1.13); correlational corr M = 0.75 (1.02) vs no-corr M = 0.16 (0.44); N = 129 (65/64), age 39.83 (12.31), 72 m / 56 f / 1 other.",
+        "Raw-to-clean trace: condition mapped from FL_9_DO for all 129 retained participants; DV totals equal sums of Coding_final; exactly one participant (A722) excluded for answering 'No, do not use my data' (Quality_check = 2).",
+        "Frequentist cross-check (second language): causal Welch t(126.8) = -3.92, p = .0001, Cohen's d = 0.69; correlational Welch t(87.9) = 4.34, p < .001, d = 0.76.",
+        "Bounded-scale (SD >= mean) check: correlational no-correction M = 0.16, SD = 0.44 and correction M = 0.75, SD = 1.02 - SD > mean on a bounded 0-5 count is a floor/ceiling artefact, not an error; the manuscript does not misrepresent it."
+      ]
+    },
+    {
+      "title": "Preregistration status (not preregistered; RegCheck.app auto-detected the ORIGINAL Irving preregistration)",
+      "items": [
+        "The current replication is NOT preregistered. The manuscript states this explicitly in the Transparency and Openness section ('This study was not pre-registered as we collected the data as part of an MSc dissertation project and we missed the opportunity due to the short turnaround of projects') and lists it as a limitation.",
+        "RegCheck.app detected the ORIGINAL Irving et al. (2022) preregistration (OSF ps98w, 'Correcting Misinformation Preregistration.docx', registered 2019-06-20) that the manuscript references in its open-research statement.",
+        "The RegCheck comparison did not complete (status 'error') because the OSF file-download endpoint (Oracle Cloud Storage) was unreachable at check time (connection refused). The OSF API confirms the file exists (22,300 bytes). This is a transient network issue, not a defect of the replication, and it is not a required check because the replication is not itself preregistered.",
+        "Since the study is not preregistered, there is no preregistration-vs-reported-study deviation to assess; the authors instead document a full reproducibility report of Irving et al. and note that their analyses precisely followed the original study."
+      ]
+    },
+    {
+      "title": "Automated manuscript screening (MetaCheck, ChetaMeck, PlagCheck, links)",
+      "items": [
+        "MetaCheck (local R, GROBID XML): StatCheck found no detectable t- or F-tests in APA format (the study uses Bayesian one-sided tests and effect sizes); 0 p-values detected; repository check flags no pinned R environment.",
+        "ChetaMeck (filtered): funding and COI detected, data openly available, 4 URLs in the main text, 0 retractions, 0 miscitations, 0 PubPeer comments, no preregistration among the OSF links. Reference consistency: 65 references, 51 cited, 14 not cited (mostly the R-package software list from the 'R Packages' section), 5 orphan citations (GROBID line-wrap artefacts). Power analysis: 5 detected, completeness not fully verifiable.",
+        "PlagCheck (Europe PMC & OpenAlex, 120 of 329 phrases): 0.3% text overlap across 6 sources; 0.3% from sources not in the reference list (green).",
+        "check_links.py: the R2 DOI (10.17879/replicationresearch-2026-10085) resolves to 200; https://osf.io/jpxbu/ and https://osf.io/ps98w/overview resolve to 200. The Irving et al. APA DOI returns 403 (publisher bot-block, not a dead link).",
+        "Manual reference cross-check: 0 retractions; two Zenodo DOIs (tidybayes 10.5281/zenodo.1308151, Turing Way 10.5281/zenodo.15213042) are not matched in CrossRef; the NASEM/R Core Team/Buergkner/van de Schoot/Turing Way references show up as GROBID mangle artefacts."
+      ]
+    }
+  ],
+  "rows": {
+    "Ethical Approval": {
+      "status": "MET",
+      "comment": "Approved by the University of Glasgow Medical, Veterinary, and Life Sciences ethics review committee (Ref: 200220281); participants read an information sheet and provided informed consent (p. 7). [Met]"
+    },
+    "Author Contributions (CRediT)": {
+      "status": "MET",
+      "comment": "CRediT roles listed for all three authors (Aggarwal: Validation, Investigation, Writing - Original Draft, Writing - Review & Editing; Zhang: Conceptualization, Investigation, Writing - Original Draft; Bartlett: Conceptualization, Data curation, Formal analysis, Investigation, Writing - Original Draft, Writing - Review & Editing, Supervision) (p. 23). [Met]"
+    },
+    "Conflicts of Interest": {
+      "status": "MET",
+      "comment": "'We declare no conflict of interest associated with the publication of this manuscript' (p. 22). [Met]"
+    },
+    "Funding Transparency": {
+      "status": "MET",
+      "comment": "'There were no external funds supporting this project. We paid the participant fees via Prolific using supervisor funds' (p. 22). [Met]"
+    },
+    "AI Use Statement": {
+      "status": "MET",
+      "comment": "'We used Microsoft Copilot GPT-5 for minor text creation. We generated the first draft of the 100-word abstract before manually editing the text' (p. 22). [Met]"
+    },
+    "Study Registration": {
+      "status": "REVISE",
+      "comment": "This study was NOT preregistered (MSc dissertation turnaround; stated explicitly in the Transparency and Openness section and listed as a limitation). The authors address this honestly, provide a full reproducibility report of Irving et al., and state that their analyses precisely followed the original study. Since the replication is not preregistered, no preregistration-vs-reported deviation table is expected; the limitation is acceptable for a direct replication but should be acknowledged that the sampling plan cannot be independently verified. [Before peer review]"
+    },
+    "Study Protocol": {
+      "status": "MET",
+      "comment": "The procedure (continuous influence paradigm, 10 passages, random allocation to correction/no-correction key sentence), materials, measures and deviations from the original are described in detail (pp. 6-8); the .qsf file and PDF of materials are on OSF. [Met]"
+    },
+    "Analysis Plan": {
+      "status": "MET",
+      "comment": "The primary analysis (one-sided Bayesian independent-samples t-test with medium r = 0.707 half-Cauchy prior, same as the original) and the exploratory robustness models (brms logistic and normal with informed priors) are fully specified; the Bayesian null is explicitly the opposite effect-size space, not a point-null. [Met]"
+    },
+    "Materials Transparency": {
+      "status": "MET",
+      "comment": "All materials, data and analysis scripts are on OSF (jpxbu); a .qsf file to import the study into Qualtrics and a PDF version are included; the original Irving et al. data are publicly available (osf.io/ps98w). [Met]"
+    },
+    "Data Transparency": {
+      "status": "MET",
+      "comment": "Raw and cleaned data (Aggarwal_raw.csv, Aggarwal_clean.csv), the manual coding (Coding_final.csv), inter-rater coding (coding_agreement.csv), the original Irving data (Irving_data.csv) and codebooks are on OSF under CC BY 4.0. [Met]"
+    },
+    "Analytic CodeTransparency": {
+      "status": "REVISE",
+      "comment": "The analysis is fully reproducible (all results reproduced exactly), and the 'Reproducibility and Replication Report.Qmd' documents the data-processing and modelling steps. The reported software version does not fully match the model objects: the manuscript cites brms 2.23.0 but most shipped .rds models were fitted on brms 2.21.0 (and the Irving normal model on 2.20.4). Add a pinned environment (renv.lock) or state the actual per-model brms/rstan versions so a re-user can recreate the fits exactly. Also normalise the condition label spelling ('No Correction' in the CSV vs 'No-correction' in the Qmd/manuscript). [Before peer review]"
+    },
+    "Data Repository Standards": {
+      "status": "MET",
+      "comment": "OSF project jpxbu (CC BY 4.0) contains the data, code, codebooks and model objects; the data are de-identified (Prolific IDs A601-A730) with no direct identifiers; the raw data include a participant who declined data use and was excluded. [Met]"
+    },
+    "References": {
+      "status": "REVISE",
+      "comment": "All substantive references are cited and all citations are listed; 0 retractions, 0 miscitations, 0 PubPeer comments. The 'not cited' entries flagged by ChetaMeck are almost all the R-package software list (brms, cowplot, dplyr, effectsize, emmeans, ggplot2, janitor, knitr, papaja, patchwork, performance, psych, pwr, qualtRics, readr, tidybayes, tidyr, tidyverse) cited in the 'R Packages' section rather than the running text - confirm this is acceptable to the journal style. Two Zenodo DOIs (tidybayes 10.5281/zenodo.1308151; The Turing Way 10.5281/zenodo.15213042) are not matched in CrossRef and should be checked. [Before peer review]"
+    },
+    "Statistical Reporting Issues": {
+      "status": "REVISE",
+      "comment": "The Bayesian effect sizes are reported with 95% HDIs and the probability of superiority with a 95% CI, so the central effects do carry interval estimates; p-values are used only as Bayesian evidence (BF10), which is appropriate. The raw descriptive mean differences (M = 2.06 vs 1.28; M = 0.75 vs 0.16) are not reported with confidence intervals - add 95% CIs for these and for the frequentist Cohen's d cross-check if reported. The one-sided (directional) nature of the primary tests is clearly stated. [Before peer review]"
+    },
+    "Effect Size Reporting": {
+      "status": "MET",
+      "comment": "Effect sizes are reported as standardised mean differences (delta) with 95% HDIs and probability of superiority with 95% CIs for the central effects; the exploratory logistic models report odds ratios and per-group predicted probabilities with 95% HDIs. The replication-vs-original comparison is made explicit (causal delta 0.65 vs 0.64, consistent; correlational delta 0.72 vs 1.27, smaller). [Met]"
+    },
+    "URL Integrity": {
+      "status": "REVISE",
+      "comment": "The R2 DOI (10.17879/replicationresearch-2026-10085) resolves to 200; https://osf.io/jpxbu/ and https://osf.io/ps98w/overview resolve to 200. The original Irving et al. APA DOI returns 403 (publisher bot-block, not a dead link). The RegCheck.app comparison against the original Irving preregistration could not complete because the OSF file-download endpoint was unreachable at check time (transient connection error). [Before peer review]"
+    },
+    "Retractions": {
+      "status": "MET",
+      "comment": "ChetaMeck RetractionWatch screen: 0 retracted references. [Met]"
+    },
+    "OSF / Repository Links": {
+      "status": "MET",
+      "comment": "https://osf.io/jpxbu (data, code, materials) and https://osf.io/ps98w/overview (original Irving et al. data) are public and live. [Met]"
+    },
+    "Supplementary Materials": {
+      "status": "MET",
+      "comment": "All supplementary materials (raw data, cleaned data, codebooks, model objects, .qsf, PDF, reproducibility report) are on OSF. [Met]"
+    },
+    "Open Access Availability (Preprint)": {
+      "status": "MET",
+      "comment": "The article is published in Replication Research (vol 2) under CC BY 4.0 and is publicly available at https://doi.org/10.17879/replicationresearch-2026-10085 (HTTP 200). [Met]"
+    },
+    "Peer Review Transparency": {
+      "status": "MET",
+      "comment": "Manuscript is unmasked (author names and affiliations on p. 1), suitable for R2 open peer review. [Met]"
+    },
+    "Plagiarism Check": {
+      "status": "MET",
+      "comment": "Open-corpus PlagCheck (Europe PMC & OpenAlex, 120 phrases): 0.3% text overlap across 6 sources; 0.3% from sources not in the reference list (green). [Met]"
+    },
+    "Social Impact & Responsibility": {
+      "status": "MET",
+      "comment": "The section is substantive: it engages the real-world risk of mistaking correlation for causation, the consequences for public opinion, policy decision-making and medical research, and the greater salience for populations where the original scientific source is inaccessible. It also honestly notes that the study only compared debunking to a non-debunking condition and cannot speak to alternative techniques. [Met]"
+    },
+    "Run through Problematic Paper Screener": {
+      "status": "NOT CHECKED",
+      "comment": "Not run automatically; remains an Editorial Board manual check if desired. [Not checked]"
+    },
+    "Screen authors on Pubpeer": {
+      "status": "NOT CHECKED",
+      "comment": "ChetaMeck screened cited references on PubPeer (0 flagged); manual PubPeer screening of the submitting authors was not performed. [Not checked]"
+    }
+  },
+  "retrospective": {
+    "check_date": "2026-12-15",
+    "model": "DeepSeek V4 Flash, reviewed by Claude Opus 5.5",
+    "submitted": "2026-07-24",
+    "stage": "Published",
+    "checked_version": "published Replication Research article (https://doi.org/10.17879/replicationresearch-2026-10085), CC BY 4.0; preprint https://doi.org/10.31234/osf.io/am6rg_v1"
+  }
+}

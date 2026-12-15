@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReproAI Verification Report: Submission 012 (Aggarwal, Zhang &amp; Bartlett)</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f8fafc; --border: #e2e8f0; --ink: #0f172a; --muted: #475569;
+    --ok-bg: #ecfdf5; --ok-ink: #065f46; --ok-border: #a7f3d0;
+    --warn-bg: #fffbeb; --warn-ink: #92400e; --warn-border: #fde68a;
+    --p3-bg: #f1f5f9; --p3-ink: #334155; --p3-border: #cbd5e1; --accent: #009dd0;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.55; color: var(--ink);
+         background: var(--bg); max-width: 1120px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+  h1, h2, h3 { line-height: 1.25; margin-top: 1.8rem; }
+  h1 { font-size: 1.55rem; border-bottom: 2px solid var(--border); padding-bottom: 0.6rem; }
+  h2 { font-size: 1.2rem; color: #1e293b; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+  .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.2rem; display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; }
+  .banner { background: var(--ok-bg); border: 1px solid var(--ok-border); border-left: 5px solid #10b981; padding: 1rem 1.2rem; border-radius: 6px; margin: 1rem 0 1.5rem; }
+  .banner strong { color: var(--ok-ink); font-size: 1.05rem; }
+  .ai-note { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 5px solid #3b82f6; padding: 0.8rem 1.1rem; border-radius: 6px; margin: 1rem 0; font-size: 0.92rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.8rem; margin: 1rem 0 1.5rem; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem 0.9rem; }
+  .card .k { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .card .v { font-size: 1.22rem; font-weight: 700; margin-top: 0.2rem; }
+  table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.4rem; font-size: 0.86rem; }
+  th, td { border: 1px solid var(--border); padding: 0.45rem 0.58rem; text-align: left; vertical-align: top; }
+  th { background: var(--surface); font-weight: 600; }
+  tr:nth-child(even) td { background: #fcfdff; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .badge { display: inline-block; padding: 0.12rem 0.48rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .b-ok { background: var(--ok-bg); color: var(--ok-ink); border: 1px solid var(--ok-border); }
+  .b-p2 { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-border); }
+  .b-p3 { background: var(--p3-bg); color: var(--p3-ink); border: 1px solid var(--p3-border); }
+  code { background: #f1f5f9; padding: 0.12rem 0.32rem; border-radius: 3px; font-size: 0.85em; }
+  ul { padding-left: 1.3rem; }
+</style>
+</head>
+<body>
+
+<h1>ReproAI Computational Reproducibility Report: Submission 012</h1>
+<div class="meta">
+  <span><strong>Manuscript:</strong> <em>Debunking decreases mistaken causal inferences: A direct replication of Irving et al. (2022)</em></span>
+  <span><strong>Authors:</strong> Dhruv Aggarwal, Keyi Zhang &amp; James E. Bartlett (University of Glasgow)</span>
+  <span><strong>Published:</strong> <a href="https://doi.org/10.17879/replicationresearch-2026-10085">10.17879/replicationresearch-2026-10085</a> (Replication Research, vol 2)</span>
+  <span><strong>Data &amp; code:</strong> <a href="https://osf.io/jpxbu/">osf.io/jpxbu</a> (CC BY 4.0)</span>
+  <span><strong>Original study:</strong> Irving et al. (2022), <a href="https://osf.io/ps98w/overview">osf.io/ps98w</a></span>
+  <span><strong>Audit date:</strong> 2026-12-15</span>
+  <span><strong>Engines:</strong> live R 4.6.1 run of the authors' BayesFactor/brms analyses + independent Python 3.12 and R 4.6.1 reimplementations</span>
+</div>
+
+<div class="ai-note"><strong>AI-generated assessment.</strong> This report was produced by an AI coding agent following the standardized R2 initial-check procedure. It is not the editorial verdict: it is an additional basis for judging easy-to-check criteria. The editorial team reads the entire article independently before any decision.</div>
+
+<div class="banner">
+  <strong>Verdict: Reproducible, exact (0 P0 / 0 P1 / 1 P2 / 5 P3)</strong><br>
+  Independent Python and R reimplementations from the shipped <code>Aggarwal_clean.csv</code> reproduce <strong>every</strong> primary result exactly &mdash; the two Bayesian one-sided t-tests (BF10 = 308.69 and 1212.41), the standardised effect sizes (delta = 0.65 [0.29, 1.00] and 0.72 [0.36, 1.08]), the mean differences and HDIs, and the probability of superiority. The original-study (Irving et al.) comparison values and the exploratory brms logistic models (loaded from the shipped .rds objects) also reproduce. The raw-to-clean trace is consistent (one participant excluded for answering "No, do not use my data", matching the manuscript). The study is <strong>not preregistered</strong> (MSc dissertation turnaround), which the authors state explicitly. One P2 provenance note (reported brms version 2.23.0 vs 2.21.0 at fit) and five P3 documentation/consistency items.
+</div>
+
+<div class="grid">
+  <div class="card"><div class="k">Participants (N)</div><div class="v">129 (65 / 64)</div></div>
+  <div class="card"><div class="k">Primary effects reproduced</div><div class="v">2 / 2 exact</div></div>
+  <div class="card"><div class="k">brms models verified</div><div class="v">Exact (from .rds)</div></div>
+  <div class="card"><div class="k">Raw &rarr; clean</div><div class="v">Consistent</div></div>
+  <div class="card"><div class="k">Severity counts</div><div class="v">0 P0, 0 P1, 1 P2, 5 P3</div></div>
+</div>
+
+<h2>1. Package, license and data-use terms (Step 2b)</h2>
+<table>
+  <tr><th>Item</th><th>Finding</th></tr>
+  <tr><td>License</td><td>OSF project jpxbu: the published article is <strong>CC BY 4.0</strong>, and the data/code page states the replication data are available under a CC-BY-4.0 licence. No clause restricts automated/AI processing or redistribution.</td></tr>
+  <tr><td>Contents</td><td>Data/ (Aggarwal_clean.csv, Aggarwal_raw.csv, Coding_final.csv, coding_agreement.csv, Irving_data.csv, Aggarwal_clean_codebook.xlsx, Aggarwal_raw_codebook.xlsx, Replication_evaluation.xlsx), Models/ (BF_*.rds, Logistic_model1-4.rds, Model1/Model2.rds, Irving_*.rds), "Reproducibility and Replication Report.Qmd", "Aggarwal Manuscript.Rmd", reporting_functions.R. A .qsf file and a PDF version of the materials are referenced in the manuscript.</td></tr>
+  <tr><td>Privacy</td><td>Pseudonymous Prolific IDs (e.g. A601-A730) with age, gender, education, nationality, language and trust-in-science scores. No direct identifiers; consent and ethics approval (University of Glasgow MVLS, Ref 200220281) are reported in the manuscript.</td></tr>
+</table>
+
+<h2>2. Verification summary</h2>
+<table>
+  <thead><tr><th>Check</th><th>Outcome</th><th>Evidence</th></tr></thead>
+  <tbody>
+    <tr><td>Primary Bayesian t-tests (causal)</td><td><span class="badge b-ok">EXACT</span></td><td>BF10 = 308.69; delta = 0.65, 95% HDI [0.29, 1.00]; mean diff 0.74 [0.34, 1.13]; PS 0.69 [0.59, 0.77].</td></tr>
+    <tr><td>Primary Bayesian t-tests (correlational)</td><td><span class="badge b-ok">EXACT</span></td><td>BF10 = 1212.41; delta = 0.72 [0.36, 1.08]; mean diff 0.56 [0.29, 0.84]; PS 0.70 [0.61, 0.79].</td></tr>
+    <tr><td>Original (Irving et al.) comparison</td><td><span class="badge b-ok">REPRODUCED</span></td><td>Causal BF10 = 279.34, delta 0.64 [0.29, 0.995]; correlational BF10 = 1.36e9, delta 1.27 [0.90, 1.66]; PS 0.69 / 0.82 (from Irving_data.csv).</td></tr>
+    <tr><td>Exploratory brms logistic models (informed priors)</td><td><span class="badge b-ok">EXACT</span></td><td>Causal: intercept -0.505 [-1.508, 0.500], slope -1.162 [-1.766, -0.551], OR 3.2 [1.74, 5.85], prob no-correction .38 [.18, .62] vs correction .16 [.06, .35]. Correlational: intercept -4.463 [-5.422, -3.545], slope 1.904 [1.00, 2.804], OR 6.71 [2.72, 16.51], prob no-correction .01 [0, .03] vs correction .07 [.03, .16].</td></tr>
+    <tr><td>Inter-rater agreement</td><td><span class="badge b-ok">REPRODUCED</span></td><td>47/50 = 94%, Cohen's Kappa 0.638 (exactly as the manuscript code computes it).</td></tr>
+    <tr><td>Descriptives + demographics</td><td><span class="badge b-ok">REPRODUCED</span></td><td>Causal no-corr M = 2.06 (1.15) vs corr M = 1.28 (1.13); correlational corr M = 0.75 (1.02) vs no-corr M = 0.16 (0.44); N = 129, age 39.83 (12.31), 72 m / 56 f / 1 other.</td></tr>
+    <tr><td>Raw &rarr; clean trace (failure mode 1)</td><td><span class="badge b-ok">CONSISTENT</span></td><td>Condition mapped from FL_9_DO for all 129 retained participants; DV totals equal sums of Coding_final. A722 excluded (Quality_check = 2, "No, do not use my data"), matching the manuscript. Cosmetic: clean file uses "No Correction" (space), code/manuscript "No-correction" (hyphen) &mdash; ADV-002.</td></tr>
+    <tr><td>Bounded-scale (SD &ge; mean)</td><td><span class="badge b-ok">NOT AN ERROR</span></td><td>Correlational no-correction M = 0.16, SD = 0.44; correction M = 0.75, SD = 1.02. SD &gt; mean on a bounded 0-5 count is a floor/ceiling artefact; the manuscript does not misrepresent it.</td></tr>
+    <tr><td>Version provenance (failure mode 3)</td><td><span class="badge b-p2">VERSION DRIFT</span></td><td>Reported brms 2.23.0; shipped .rds objects were fitted on brms 2.21.0 (Logistic_model1-4, Irving models) and 2.20.4 (Irving_normal_model), only Model1/Model2 on 2.23.0 (ADV-001).</td></tr>
+    <tr><td>Frequentist cross-check (second language)</td><td><span class="badge b-ok">CONSISTENT</span></td><td>Causal Welch t(126.8) = -3.92, p = .0001, d = 0.69; correlational Welch t(87.9) = 4.34, p &lt; .001, d = 0.76.</td></tr>
+  </tbody>
+</table>
+
+<h2>3. Four failure modes (REPRO_STANDARDS.md &sect;2&ndash;&sect;3)</h2>
+<ul>
+  <li><strong>Raw &rarr; clean label mapping:</strong> re-derived the condition from the raw Qualtrics randomiser (<code>FL_9_DO</code>) and cross-checked it against the clean file's labels for every participant; recomputed the DV totals as sums of the manual coding and matched. The labels are correct. The only inconsistency is cosmetic: the clean file uses <code>"No Correction"</code> (space) while the Qmd code and manuscript use <code>"No-correction"</code>/<code>"no-correction"</code> (hyphen) &mdash; a re-user who joins on the hyphenated label would get NA (ADV-002).</li>
+  <li><strong>Semantically wrong model spec:</strong> the primary one-sided Bayesian t-tests reproduce exactly; the exploratory brms logistic models were loaded from the shipped <code>.rds</code> objects (not refit from scratch) and the extracted fixed effects, odds ratios and predicted probabilities match; an independent frequentist Welch t-test in a second language confirms the direction and magnitude.</li>
+  <li><strong>Stale artifacts:</strong> the same-day OSF download matches the reported values (no stale local copy). The one provenance note is the brms version drift (ADV-001): the models were fitted across at least three brms versions, most of them 2.21.0, not the single 2.23.0 cited.</li>
+  <li><strong>Method notes on non-reproduced values:</strong> every reported primary, exploratory and descriptive value reproduced exactly, so no non-reproduced value required a method note.</li>
+</ul>
+
+<h2>4. Risk register (findings)</h2>
+<table>
+  <thead><tr><th>ID</th><th>Sev</th><th>Category</th><th>Title</th></tr></thead>
+  <tbody>
+    <tr><td>ADV-001</td><td><span class="badge b-p2">P2</span></td><td>data_provenance</td><td>Reported brms version (2.23.0) does not match the version used to fit the shipped model objects (2.21.0; Irving model 2.20.4).</td></tr>
+    <tr><td>ADV-002</td><td><span class="badge b-p3">P3</span></td><td>provenance_labeling</td><td>Shipped clean CSV uses "No Correction" (space) while the analysis code/manuscript use "No-correction" (hyphen).</td></tr>
+    <tr><td>ADV-003</td><td><span class="badge b-p3">P3</span></td><td>method_reporting</td><td>The single exclusion is reproducible and matches the text; the number of "no" data-quality responses / replacement timing is not reported.</td></tr>
+    <tr><td>ADV-004</td><td><span class="badge b-p3">P3</span></td><td>statistical_reporting</td><td>No 95% CIs for the raw descriptive mean differences (Bayesian HDIs are reported for the central effects).</td></tr>
+    <tr><td>ADV-005</td><td><span class="badge b-p3">P3</span></td><td>documentation</td><td>Reference consistency: 14 uncited (mostly R-package software list) and 5 orphan (GROBID line-wrap) entries; two Zenodo DOIs not matched in CrossRef.</td></tr>
+    <tr><td>ADV-006</td><td><span class="badge b-p3">P3</span></td><td>url_integrity</td><td>Original Irving DOI returns publisher bot-block (403); OSF preregistration download endpoint unreachable at check time (RegCheck comparison incomplete).</td></tr>
+  </tbody>
+</table>
+
+<h2>5. Key caveats</h2>
+<ul>
+  <li><strong>Not preregistered.</strong> The study is a direct replication of Irving et al. (2022) but was not itself preregistered (MSc dissertation turnaround); the authors state this explicitly in the Transparency and Openness section and list it as a limitation. RegCheck.app detected the <em>original</em> Irving et al. preregistration (OSF ps98w) referenced in the manuscript but the comparison could not complete due to a transient network error downloading the .docx &mdash; this does not affect the replication's own results.</li>
+  <li><strong>Exploratory robustness.</strong> The manuscript's exploratory brms logistic and normal models (informed priors) reproduce; the authors present these as robustness checks rather than preregistered confirmatory tests.</li>
+  <li><strong>Directional one-sided tests.</strong> The primary tests are one-sided (directional), so the BF10 values are not directly comparable to a two-sided test; the authors state the null represents the opposite effect-size space, which is appropriate.</li>
+</ul>
+
+</body>
+</html>

@@ -1,0 +1,238 @@
+{
+  "script": "verify_012.R",
+  "package": "Aggarwal et al. (2026) R2 012 - OSF jpxbu",
+  "audit_date": "2026-12-15",
+  "engine": "live R 4.6.1 run + independent reimplementation",
+  "analysis_folder": "Analysis",
+  "descriptives": {
+    "total_causal_harsh": [
+      {
+        "condition": "Correction",
+        "n": 65,
+        "mean": 1.277,
+        "sd": 1.125
+      },
+      {
+        "condition": "No Correction",
+        "n": 64,
+        "mean": 2.062,
+        "sd": 1.153
+      }
+    ],
+    "total_correlational_harsh": [
+      {
+        "condition": "Correction",
+        "n": 65,
+        "mean": 0.754,
+        "sd": 1.016
+      },
+      {
+        "condition": "No Correction",
+        "n": 64,
+        "mean": 0.156,
+        "sd": 0.444
+      }
+    ],
+    "total_causal_lenient": [
+      {
+        "condition": "Correction",
+        "n": 65,
+        "mean": 1.277,
+        "sd": 1.125
+      },
+      {
+        "condition": "No Correction",
+        "n": 64,
+        "mean": 2.062,
+        "sd": 1.153
+      }
+    ],
+    "total_correlational_lenient": [
+      {
+        "condition": "Correction",
+        "n": 65,
+        "mean": 1.385,
+        "sd": 1.011
+      },
+      {
+        "condition": "No Correction",
+        "n": 64,
+        "mean": 0.438,
+        "sd": 0.614
+      }
+    ]
+  },
+  "sample": {
+    "n": 129,
+    "correction": 65,
+    "no_correction": 64,
+    "age_mean": 39.83,
+    "age_sd": 12.31,
+    "gender": {
+      "1": 72,
+      "2": 56,
+      "3": 1
+    },
+    "mean_TSS": "NA",
+    "mean_TSS_sd": "NA"
+  },
+  "primary": {
+    "causal_harsh": {
+      "BF10": 308.69,
+      "delta_median": 0.646,
+      "delta_HDI": [0.295, 1],
+      "mu_median": 1.669,
+      "mu_HDI": [1.471, 1.869]
+    },
+    "correlational_harsh": {
+      "BF10": 1212.41,
+      "delta_median": -0.716,
+      "delta_HDI": [-1.077, -0.363],
+      "mu_median": 0.455,
+      "mu_HDI": [0.318, 0.593]
+    },
+    "causal_PS": {
+      "p_superiority": 0.6871,
+      "CI": 0.95,
+      "CI_low": 0.5931,
+      "CI_high": 0.7698
+    },
+    "correlational_PS": {
+      "p_superiority": 0.7045,
+      "CI": 0.95,
+      "CI_low": 0.6117,
+      "CI_high": 0.785
+    }
+  },
+  "irving": {
+    "causal_descriptives": [
+      {
+        "Condition": "0",
+        "n": 66,
+        "mean": 1.5,
+        "sd": 1.18
+      },
+      {
+        "Condition": "1",
+        "n": 63,
+        "mean": 0.778,
+        "sd": 0.906
+      }
+    ],
+    "correl_descriptives": [
+      {
+        "Condition": "0",
+        "n": 66,
+        "mean": 0.182,
+        "sd": 0.426
+      },
+      {
+        "Condition": "1",
+        "n": 63,
+        "mean": 1.048,
+        "sd": 0.831
+      }
+    ],
+    "causal_bf": {
+      "BF10": 279.34,
+      "delta_median": 0.641,
+      "delta_HDI": [0.29, 0.995],
+      "mu_median": 1.139,
+      "mu_HDI": [0.955, 1.324]
+    },
+    "correl_bf": {
+      "BF10": 1362271449.29,
+      "delta_median": -1.277,
+      "delta_HDI": [-1.663, -0.894],
+      "mu_median": 0.614,
+      "mu_HDI": [0.5, 0.73]
+    },
+    "causal_PS": {
+      "p_superiority": 0.6858,
+      "CI": 0.95,
+      "CI_low": 0.5917,
+      "CI_high": 0.7686
+    },
+    "correl_PS": {
+      "p_superiority": 0.8246,
+      "CI": 0.95,
+      "CI_low": 0.746,
+      "CI_high": 0.8852
+    }
+  },
+  "brms": {
+    "causal_informed": {
+      "fixed": [
+        {
+          "Parameter": "b_Intercept",
+          "Mean": -0.505,
+          "CI_low": -1.508,
+          "CI_high": 0.5
+        },
+        {
+          "Parameter": "b_conditionCorrection",
+          "Mean": -1.162,
+          "CI_low": -1.766,
+          "CI_high": -0.551
+        }
+      ],
+      "OR": [3.2, 1.74, 5.85],
+      "predicted_prob": [
+        {
+          "condition": "No Correction",
+          "prob": 0.375,
+          "lo": 0.181,
+          "hi": 0.62
+        },
+        {
+          "condition": "Correction",
+          "prob": 0.158,
+          "lo": 0.061,
+          "hi": 0.353
+        }
+      ]
+    },
+    "correl_informed": {
+      "fixed": [
+        {
+          "Parameter": "b_Intercept",
+          "Mean": -4.463,
+          "CI_low": -5.422,
+          "CI_high": -3.545
+        },
+        {
+          "Parameter": "b_conditionCorrection",
+          "Mean": 1.904,
+          "CI_low": 1,
+          "CI_high": 2.804
+        }
+      ],
+      "OR": [6.71, 2.72, 16.51],
+      "predicted_prob": [
+        {
+          "condition": "No Correction",
+          "prob": 0.011,
+          "lo": 0.004,
+          "hi": 0.029
+        },
+        {
+          "condition": "Correction",
+          "prob": 0.072,
+          "lo": 0.032,
+          "hi": 0.164
+        }
+      ]
+    }
+  },
+  "coding_agreement": {
+    "n_sampled": 50,
+    "n_agree": 47,
+    "pct": 94,
+    "cohen_kappa": 0.638,
+    "note": "Kappa computed on the two 'agreement-with-final' indicator columns exactly as the manuscript code does (cohen.kappa(cbind(James_agreement, Keyi_agreement)))"
+  },
+  "frequentist_crosscheck": {
+    "causal_harsh": [-3.916, 126.8, 0.0001, 0.786, -0.69],
+    "correlational_harsh": [4.339, 87.91, 0, -0.598, 0.762]
+  }
+}

@@ -1,0 +1,61 @@
+RETROSPECTIVE CHECK (2026-12-15) - not sent at the desk stage; for the handling editor's reference only.
+AUTHOR EMAIL - Aggarwal, Zhang & Bartlett, Submission 012
+"Debunking decreases mistaken causal inferences: A direct replication of Irving et al. (2022)"
+===========================================================================
+OPTION A - SEND BACK TO AUTHOR (revisions before open peer review)
+===========================================================================
+
+Subject: Replication Research - initial editorial assessment of "Debunking decreases mistaken causal inferences: A direct replication of Irving et al. (2022)"
+
+Dear Dr. Aggarwal,
+
+Thank you for submitting "Debunking decreases mistaken causal inferences: A direct replication of Irving et al. (2022)" to Replication Research. Your direct replication of Irving et al. (2022) fits the journal's scope well. We have completed our initial editorial assessment (for details see https://zenodo.org/records/18229852) and would like you to revise the following points before we send it out for peer review. Please submit your revised manuscript alongside a point-by-point response letter in the journal system and update the preprint accordingly. I understand that this is quite a long list, please do not hesitate to reach out if anything is unclear.
+
+We were able to reproduce all reported results from your OSF materials: independent Python and R reimplementations from Aggarwal_clean.csv reproduce both primary Bayesian one-sided t-tests exactly (BF10 = 308.69 and 1212.41, delta = 0.65 [0.29, 1.00] and 0.72 [0.36, 1.08]), the mean differences and HDIs, the probability of superiority, the original Irving et al. comparison values, the exploratory brms logistic models, the inter-rater agreement (94%, Cohen's Kappa 0.638) and the demographics. The raw-to-clean trace is consistent, including the single exclusion. Thank you for this exemplary, fully reproducible package.
+
+1. Software version provenance: The R Packages section states brms (Version 2.23.0), but the shipped model objects were fitted across at least three brms versions: Logistic_model1-4.rds and Irving_Logistic_model1/2.rds report brms 2.21.0 (rstan 2.32.6), Irving_normal_model.rds reports 2.20.4 (rstan 2.32.3), and only Model1.rds and Model2.rds report 2.23.0 (rstan 2.32.7). Please either pin the environment actually used (for example with a renv.lock file or a sessionInfo per model) or state the actual per-model brms/rstan versions, and consider refitting the two 2.23.0 models on 2.21.0 (or vice versa) so all model objects share one version. This does not affect the numbers, which reproduce exactly.
+
+2. Condition label spelling: The shipped Aggarwal_clean.csv uses "No Correction" with a space, while the analysis code and manuscript use "No-correction" / "no-correction" with a hyphen. The results are unaffected, but a reader who follows the code and joins on the hyphenated label would get missing values. Please normalise the spelling across the clean CSV, the code and the manuscript, and regenerate the data and codebook from the same source.
+
+3. Statistical reporting: The central effects are reported with Bayesian 95% HDIs and the probability of superiority with a 95% CI, which is good. Please also add 95% confidence intervals for the raw descriptive mean differences (causal: M = 2.06 vs 1.28; correlational: M = 0.75 vs 0.16). If you report the frequentist cross-check, please include the intervals for the Cohen's d values (our values: causal d = 0.69, correlational d = 0.76).
+
+4. References: The reference-consistency screen flags the R-package software list (brms, cowplot, dplyr, effectsize, emmeans, ggplot2, janitor, knitr, papaja, patchwork, performance, psych, pwr, qualtRics, readr, tidybayes, tidyr, tidyverse) as "not cited" because they appear only in the R Packages section rather than the running text. Please confirm this software-citation style is acceptable (it is a standard R Markdown output), and check the two Zenodo DOIs that were not matched in CrossRef: tidybayes (10.5281/zenodo.1308151) and The Turing Way (10.5281/zenodo.15213042).
+
+5. URLs: The manuscript's own links are all live (the R2 DOI, https://osf.io/jpxbu and https://osf.io/ps98w/overview). The original Irving et al. APA DOI (https://doi.org/10.1037/xap0000408) returns a publisher bot-block rather than a dead link. If you wish to compare your design against the original Irving et al. preregistration (OSF ps98w, which we detected but could not download at check time), please re-run the comparison and confirm the download endpoint is reachable.
+
+6. Preregistration: We note that the study was not preregistered (MSc dissertation turnaround). Your explicit acknowledgment of this, and your full reproducibility report of Irving et al., are appreciated. For a direct replication this is acceptable; if you can state the sampling-plan uncertainty explicitly in the limitations (as you do), that is sufficient.
+
+Best regards,
+Lukas Röseler
+Replication Research
+
+===========================================================================
+OPTION B - ASSIGN TO AN ASSOCIATE EDITOR (desk check & ReproAI briefing)
+===========================================================================
+
+Subject: R2 initial check & assignment: Submission 012 (Aggarwal, Zhang & Bartlett)
+
+Dear Associate Editor,
+
+Below is the initial editorial and computational assessment for Submission 012. Please note that this assessment was generated by an AI agent following the standardized R2 procedure; it is a basis for judging easy-to-check criteria, not a verdict, and should be read alongside the full manuscript.
+
+1. Manuscript and scope
+   - Title: "Debunking decreases mistaken causal inferences: A direct replication of Irving et al. (2022)" (Dhruv Aggarwal, Keyi Zhang, James E. Bartlett; University of Glasgow; published in Replication Research vol 2, https://doi.org/10.17879/replicationresearch-2026-10085).
+   - Article type: direct replication of Irving et al. (2022), Journal of Experimental Psychology: Applied, 28(1), 1-9 (N = 129 vs original 129).
+   - Main result: debunking reduced mistaken causal inferences (BF10 = 308.69, delta = 0.65 [0.29, 1.00] vs original 0.64) and increased correlational inferences (BF10 = 1212.41, delta = 0.72 [0.36, 1.08] vs original 1.27, smaller effect size). Both outcomes signal detected.
+   - Desk-stage signal: WITHIN_SCOPE_MINOR_REVISION_BEFORE_REVIEW (retrospective).
+2. Computational reproducibility (ReproAI)
+   - Data and code: https://osf.io/jpxbu (CC BY 4.0): raw and cleaned data, manual coding, inter-rater coding, original Irving data, codebooks, model objects, and a reproducibility report.
+   - Verification: independent Python and R reimplementations from Aggarwal_clean.csv. Every primary result reproduces exactly (both BF10s, deltas, HDIs, mean differences, PS), the original Irving comparison values, the exploratory brms logistic models, inter-rater agreement (94%, Kappa 0.638) and demographics. Raw-to-clean trace consistent (A722 excluded for "No, do not use my data").
+   - Register: 0 P0 / 0 P1 / 1 P2 / 5 P3. P2: reported brms 2.23.0 does not match the version used to fit most model objects (2.21.0; Irving model 2.20.4). P3: cosmetic "No Correction" vs "No-correction" label spelling; no 95% CIs for raw mean differences; R-package reference style and two Zenodo DOIs; original DOI bot-block; RegCheck comparison against the original preregistration incomplete.
+3. Preregistration and automated screening
+   - The study is NOT preregistered (MSc dissertation turnaround), stated explicitly. RegCheck.app detected the original Irving et al. preregistration (OSF ps98w) but the comparison did not complete because the OSF file-download endpoint was unreachable at check time. This is not a required check for this submission.
+   - MetaCheck: no detectable t- or F-tests in APA format (Bayesian analyses); ChetaMeck: 0 retractions, 0 miscitations, 0 PubPeer comments, funding/COI/AI statements present; PlagCheck: 0.3% text overlap.
+   - Links: R2 DOI, OSF jpxbu and OSF ps98w all live (200); original Irving DOI returns publisher bot-block (403).
+4. Items for peer review (LATER) and checks NOT performed
+   - For reviewers: sampling-plan uncertainty from the lack of preregistration; one-sided (directional) primary tests; the "signal detected, inconsistent with the original" label for the correlational outcome (smaller effect size).
+   - Not checked at desk stage: Editorial Board commercial plagiarism tool (open-corpus PlagCheck was run), Problematic Paper Screener, manual PubPeer author search, and re-extraction of the original-study numbers from the Irving et al. publication.
+
+Best regards,
+Editorial Office
+Replication Research

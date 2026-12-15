@@ -1,0 +1,157 @@
+{
+  "script": "verify_012.py",
+  "data_folder": "Analysis",
+  "descriptives": {
+    "total_causal_harsh": {
+      "count": {
+        "Correction": 65,
+        "No Correction": 64
+      },
+      "mean": {
+        "Correction": 1.277,
+        "No Correction": 2.062
+      },
+      "std": {
+        "Correction": 1.125,
+        "No Correction": 1.153
+      }
+    },
+    "total_correlational_harsh": {
+      "count": {
+        "Correction": 65,
+        "No Correction": 64
+      },
+      "mean": {
+        "Correction": 0.754,
+        "No Correction": 0.156
+      },
+      "std": {
+        "Correction": 1.016,
+        "No Correction": 0.444
+      }
+    },
+    "total_causal_lenient": {
+      "count": {
+        "Correction": 65,
+        "No Correction": 64
+      },
+      "mean": {
+        "Correction": 1.277,
+        "No Correction": 2.062
+      },
+      "std": {
+        "Correction": 1.125,
+        "No Correction": 1.153
+      }
+    },
+    "total_correlational_lenient": {
+      "count": {
+        "Correction": 65,
+        "No Correction": 64
+      },
+      "mean": {
+        "Correction": 1.385,
+        "No Correction": 0.438
+      },
+      "std": {
+        "Correction": 1.011,
+        "No Correction": 0.614
+      }
+    }
+  },
+  "raw_to_clean_trace": {
+    "n_raw": 130,
+    "n_clean": 129,
+    "condition_mapping_ok": true,
+    "coded_participants": 130,
+    "coded_rows": 650,
+    "dv_totals_match_coding_final": {
+      "total_causal_harsh": true,
+      "total_correlational_harsh": true,
+      "total_causal_lenient": true,
+      "total_correlational_lenient": true
+    },
+    "excluded": {
+      "prolific_id": "A722",
+      "quality_check": "2",
+      "reason": "answered 'No, do not use my data' to the data-quality question"
+    },
+    "note": "condition mapped from FL_9_DO; totals recomputed as sums of Coding_final"
+  },
+  "frequentist": {
+    "causal_harsh": {
+      "welch_t": 3.916,
+      "welch_df": 126.8,
+      "p_two_sided": 0.0001,
+      "mean_diff_no_corr_minus_corr": 0.786,
+      "CI95_mean_diff": [
+        0.389,
+        1.183
+      ],
+      "cohen_d_pooled": 0.69,
+      "cohen_d_welch": 3.916
+    },
+    "correlational_harsh": {
+      "welch_t": -4.339,
+      "welch_df": 87.91,
+      "p_two_sided": 0.0,
+      "mean_diff_no_corr_minus_corr": -0.598,
+      "CI95_mean_diff": [
+        -0.871,
+        -0.324
+      ],
+      "cohen_d_pooled": -0.76,
+      "cohen_d_welch": -4.339
+    }
+  },
+  "bounded_scale_check": {
+    "total_causal_harsh": {
+      "mean": {
+        "Correction": 1.277,
+        "No Correction": 2.062
+      },
+      "sd": {
+        "Correction": 1.125,
+        "No Correction": 1.153
+      },
+      "sd_ge_mean_any_group": false,
+      "note": "SD >= mean on a bounded 0-5 count is a floor-ceiling artefact, not an error"
+    },
+    "total_correlational_harsh": {
+      "mean": {
+        "Correction": 0.754,
+        "No Correction": 0.156
+      },
+      "sd": {
+        "Correction": 1.016,
+        "No Correction": 0.444
+      },
+      "sd_ge_mean_any_group": true,
+      "note": "SD >= mean on a bounded 0-5 count is a floor-ceiling artefact, not an error"
+    }
+  },
+  "n_by_condition": {
+    "Correction": 65,
+    "No Correction": 64
+  },
+  "demographics": {
+    "age_mean": 39.83,
+    "age_sd": 12.31,
+    "gender": {
+      "Male": 72,
+      "Female": 56,
+      "Other": 1
+    },
+    "english_first": {
+      "English": 122,
+      "Not English": 6,
+      "NaN": 1
+    },
+    "education": {
+      "Bachelor's degree": 60,
+      "A-Levels or less": 42,
+      "MSc": 22,
+      "PhD": 5
+    }
+  }
+}

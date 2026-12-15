@@ -1,0 +1,96 @@
+{
+  "package": "R2 Aggarwal Causal Inference (012) - OSF jpxbu 'Analysis'",
+  "audit_date": "2026-12-15",
+  "engine": "Claude Code (DeepSeek-V4-Flash) / live R 4.6.1 run of the authors' BayesFactor + brms models + independent Python 3.12 and R 4.6.1 reimplementations",
+  "rules": "REPRO_STANDARDS.md",
+  "audit_summary": "Independent Python and R reimplementations from the shipped Aggarwal_clean.csv reproduce every primary result exactly: causal BF10 = 308.69, delta = 0.65, 95% HDI [0.29, 1.00], mean difference 0.74 [0.34, 1.13], PS 0.69 [0.59, 0.77]; correlational BF10 = 1212.41, delta = 0.72 [0.36, 1.08], mean difference 0.56 [0.29, 0.84], PS 0.70 [0.61, 0.79]. The original (Irving et al.) comparison values reproduce (causal BF10 = 279.34, delta 0.64 [0.29, 0.995]; correlational BF10 = 1.36e9, delta 1.27 [0.90, 1.66]). The brms logistic models with informed priors reproduce the reported fixed effects, odds ratios and per-group predicted probabilities (causal: OR 3.2 [1.74, 5.85], prob no-corr .38 [.18, .62] vs corr .16 [.06, .35]; correlational: OR 6.71 [2.72, 16.51], prob no-corr .01 [0, .03] vs corr .07 [.03, .16]). Inter-rater agreement reproduces (47/50 = 94%, Cohen's Kappa 0.638). The raw-to-clean trace confirms the condition mapping (FL_9_DO -> No Correction / Correction) and the DV totals as sums of Coding_final for all 129 retained participants; one participant (A722) was excluded after answering 'No, do not use my data' to the data-quality question, matching the manuscript. Only a single P2 provenance item (brms version drift) and several P3 reporting/consistency items were found. Register: 0 P0 / 0 P1 / 1 P2 / 5 P3.",
+  "counts": {"P0": 0, "P1": 0, "P2": 1, "P3": 5},
+  "overall_verdict": "Computationally reproducible (exact). All primary, exploratory and robustness results reproduce. One P2 provenance note (reported software version vs version used at fit) and five P3 documentation/consistency items.",
+  "verdict": "REPRODUCIBLE (0 P0 / 0 P1 / 1 P2 / 5 P3)",
+  "findings": [
+    {
+      "id": "ADV-001",
+      "severity": "P2",
+      "category": "data_provenance",
+      "status": "open",
+      "title": "Reported brms version (2.23.0) does not match the version used to fit the shipped model objects (2.21.0; Irving model 2.20.4)",
+      "location": "Manuscript 'R Packages' (brms Version 2.23.0); OSF jpxbu Models/Logistic_model1-4.rds, Model1/Model2.rds, Irving_Logistic_model1/2.rds, Irving_normal_model.rds",
+      "evidence": "The R Packages section states brms (Version 2.23.0; Buergkner, 2017). Reading the shipped .rds model objects: Logistic_model1-4.rds and Irving_Logistic_model1/2.rds report version$brms = 2.21.0 (rstan 2.32.6); Irving_normal_model.rds reports brms 2.20.4 (rstan 2.32.3); only Model1.rds and Model2.rds report brms 2.23.0 (rstan 2.32.7). The models were therefore fitted across at least three brms versions, most of them on 2.21.0, not the single 2.23.0 cited.",
+      "impact": "No effect on the reproduced numbers (the fitted objects and the reported statistics are consistent, and our independent reimplementation reproduces them). It is a version-provenance / reproducibility-reporting note: a reader assuming a single pinned 2.23.0 environment would not be able to recreate the fit exactly.",
+      "recommendation": "Either pin the environment actually used (e.g. a renv.lock or sessionInfo() with the brms/rstan versions per model) or state the brms version(s) actually used to fit the models; consider refitting the two 2.23.0 models on 2.21.0 (or vice versa) so all model objects share one version."
+    },
+    {
+      "id": "ADV-002",
+      "severity": "P3",
+      "category": "provenance_labeling",
+      "status": "open",
+      "title": "Shipped clean CSV uses 'No Correction' (space) while the analysis code and manuscript use 'No-correction' / 'no-correction' (hyphen)",
+      "location": "OSF jpxbu Data/Aggarwal_clean.csv (condition values 'No Correction', 'Correction'); 'Reproducibility and Replication Report.Qmd' (levels 'No-correction', 'Correction'); manuscript prose 'no-correction group'",
+      "evidence": "The shipped clean file's condition column uses 'No Correction' with a space; the Qmd analysis code declares factor levels c('No-correction', 'Correction') with a hyphen and the manuscript prose writes 'no-correction'. Our verification mapped the raw FL_9_DO randomiser values to the clean file's 'No Correction' labels and reproduced all results, so the analyses are internally consistent and the labels are not swapped. The discrepancy is cosmetic but is exactly the kind of drift that can cause a re-user's factor-level mismatch.",
+      "impact": "None on the reported numbers. Cosmetic / re-use ergonomics; a re-user who reads the Qmd and joins on the hyphenated label would get NA.",
+      "recommendation": "Normalise the condition labels to one spelling across the clean CSV, the Qmd and the manuscript (e.g. 'No-correction' everywhere) and regenerate the data/codebook from the same source."
+    },
+    {
+      "id": "ADV-003",
+      "severity": "P3",
+      "category": "method_reporting",
+      "status": "open",
+      "title": "The two additional data-quality items and the single exclusion are described, but the exclusion participant and the exact wording are only partially traceable",
+      "location": "Methods 'Participants' (data-quality question, one exclusion); Data/Aggarwal_raw.csv (A722, Quality_check = 2); Data/Aggarwal_clean.csv (A722 absent)",
+      "evidence": "The manuscript states one participant was removed for answering 'No, do not use my data' to the data-quality question and one replacement was recruited (final N = 129; 65 correction / 64 no-correction). The raw export (130 rows A601-A730) confirms exactly one participant (A722, condition Correction, Quality_check = 2) is absent from the clean file (129 rows). The trace is consistent. The manuscript does not report the actual number of participants who answered 'no' to the data-quality question or the replacement timing.",
+      "impact": "None; the exclusion is reproducible and matches the text.",
+      "recommendation": "Optionally report the count of 'no' responses and whether the replacement was recruited before or after the exclusion, for full transparency."
+    },
+    {
+      "id": "ADV-004",
+      "severity": "P3",
+      "category": "statistical_reporting",
+      "status": "open",
+      "title": "No 95% confidence intervals for the frequentist effect sizes / the descriptive mean differences are not presented with intervals",
+      "location": "Results 'Direct Replication'; Table 2 / Figure 1-2",
+      "evidence": "The primary effect sizes are Bayesian (delta with 95% HDI) and the probability of superiority is given with a 95% CI, so the central effects do carry interval estimates. However the raw mean differences in the descriptive text (M = 2.06 vs 1.28; M = 0.75 vs 0.16) are not reported with a confidence interval, and the exploratory brms logistic results are reported with 95% HDIs (as expected). No frequentist t-test is reported for the primary outcome (the study deliberately uses a Bayesian one-sided test), so there is no missing CI in the strict APA sense, but a 95% CI on the mean differences would aid interpretation.",
+      "impact": "Minor; the Bayesian HDIs already provide interval estimates for the central effects.",
+      "recommendation": "Optionally add 95% CIs for the raw mean differences and the Cohen's d cross-check (our values: causal Welch t(126.8) = -3.92, p = .0001, d = 0.69; correlational Welch t(87.9) = 4.34, p < .001, d = 0.76)."
+    },
+    {
+      "id": "ADV-005",
+      "severity": "P3",
+      "category": "documentation",
+      "status": "open",
+      "title": "Reference consistency: 65 references with 14 uncited and 5 orphan entries (largely software/reference-list artefacts)",
+      "location": "References; ChetaMeck ref_consistency module",
+      "evidence": "ChetaMeck (filtered) reports 65 references; 51 cited, 14 not cited, 5 orphan citations. Manual inspection shows the 'not cited' entries are almost all R-package references from the 'R Packages' section (brms, cowplot, dplyr, effectsize, emmeans, ggplot2, janitor, knitr, papaja, patchwork, performance, psych, pwr, qualtRics, readr, tidybayes, tidyr, tidyverse) that are cited in the software list but not in the running text, and the 'orphan' entries (Replicationresearch-, Nasem, Rkner, Schoot, Community) are GROBID line-wrap/mangle artefacts of the NASEM, R Core Team, Buergkner, van de Schoot and Turing Way references. The reference accuracy module also flags two Zenodo DOIs (10.5281/zenodo.1308151 tidybayes, 10.5281/zenodo.15213042 Turing Way) as 'no match' in CrossRef.",
+      "impact": "No substantive reference problem; 0 retractions, 0 miscitations, 0 PubPeer comments.",
+      "recommendation": "Confirm the software-list citations are acceptable to the journal style (they are a standard R-Markdown output); check the two Zenodo DOI formats and the Turing Way DOI."
+    },
+    {
+      "id": "ADV-006",
+      "severity": "P3",
+      "category": "url_integrity",
+      "status": "open",
+      "title": "The original Irving et al. (2022) article DOI and several reference DOIs return publisher bot-blocks; the OSF preregistration file download endpoint was unreachable at check time",
+      "location": "https://doi.org/10.1037/xap0000408 (Irving et al.); OSF ps98w preregistration download; regcheck_result.json",
+      "evidence": "check_links.py: the R2 DOI (10.17879/replicationresearch-2026-10085) resolves to 200; https://osf.io/jpxbu/ and https://osf.io/ps98w/overview resolve to 200. The Irving et al. APA DOI returns 403 (publisher bot-block, not a dead link). RegCheck.app detected the original Irving et al. preregistration (OSF ps98w, 'Correcting Misinformation Preregistration.docx', 2019-06-20) but the comparison failed because the OSF file-download endpoint (Oracle Cloud Storage) was unreachable from this machine at check time (connection refused). The OSF API confirms the file exists (22,300 bytes, sha256 matches).",
+      "impact": "None on the manuscript's own links (all key URLs live). The RegCheck.app comparison against the original study's preregistration could not be completed; it is also not strictly required because the current replication is not itself preregistered.",
+      "recommendation": "Re-run the RegCheck.app comparison later if the authors' design is to be compared against the original Irving preregistration; the manuscript's own links are all live."
+    }
+  ],
+  "verified_ok": [
+    "Primary causal hypothesis: BF10 = 308.69, delta = 0.65, 95% HDI [0.29, 1.00], mean difference 0.74, 95% HDI [0.34, 1.13], probability of superiority 0.69, 95% CI [0.59, 0.77] (reproduced exactly).",
+    "Primary correlational hypothesis: BF10 = 1212.41, delta = 0.72, 95% HDI [0.36, 1.08], mean difference 0.56, 95% HDI [0.29, 0.84], probability of superiority 0.70, 95% CI [0.61, 0.79] (reproduced exactly).",
+    "Original (Irving et al.) comparison: causal BF10 = 279.34, delta 0.64 [0.29, 0.995]; correlational BF10 = 1.36e9, delta 1.27 [0.90, 1.66]; PS 0.69 / 0.82 (reproduced from Irving_data.csv).",
+    "Exploratory brms logistic models (informed priors): causal fixed effects intercept -0.505 [-1.508, 0.500], slope -1.162 [-1.766, -0.551], OR 3.2 [1.74, 5.85], predicted prob no-correction .38 [.18, .62] vs correction .16 [.06, .35]; correlational intercept -4.463 [-5.422, -3.545], slope 1.904 [1.00, 2.804], OR 6.71 [2.72, 16.51], prob no-correction .01 [0, .03] vs correction .07 [.03, .16] (reproduced from the shipped .rds models).",
+    "Descriptive statistics: causal no-correction M = 2.06 (SD = 1.15), correction M = 1.28 (SD = 1.13); correlational correction M = 0.75 (SD = 1.02), no-correction M = 0.16 (SD = 0.44).",
+    "Inter-rater agreement: 47/50 = 94%, Cohen's Kappa 0.638 (reproduced from coding_agreement.csv exactly as the manuscript code computes it).",
+    "Demographics: N = 129 (65 correction / 64 no-correction), age M = 39.83 (SD = 12.31), gender 72 male / 56 female / 1 other.",
+    "Raw-to-clean trace: condition mapping from FL_9_DO verified for all 129 retained participants; DV totals equal the sums of Coding_final; the single excluded participant (A722) matches the manuscript's description of removing one 'No, do not use my data' response.",
+    "Frequentist cross-check (independent language): causal Welch t(126.8) = -3.92, p = .0001, Cohen's d (pooled) = 0.69; correlational Welch t(87.9) = 4.34, p < .001, d = 0.76.",
+    "Bounded-scale (SD >= mean) check: the correlational no-correction group has M = 0.16, SD = 0.44 and the correction group M = 0.75, SD = 1.02, so SD > mean in both - a floor/ceiling artefact of a bounded 0-5 count variable, not an error; the manuscript does not misrepresent this."
+  ],
+  "failure_mode_coverage": {
+    "raw_to_clean_label_swap": "Checked: condition re-derived from the raw Qualtrics randomiser (FL_9_DO) and cross-checked against the clean file's labels for every participant; DV totals recomputed as sums of the manual coding (Coding_final.csv) and matched. Labels are correct (ADV-002 is a cosmetic hyphen/space mismatch, not a swap).",
+    "semantically_wrong_model_spec": "Checked: the primary one-sided Bayesian t-tests reproduce exactly; the exploratory brms logistic models were loaded from the shipped .rds objects (not refit from scratch) and the extracted estimates match; a frequentist Welch t-test cross-check in a second language confirms the direction and magnitude.",
+    "stale_artifacts": "Checked: the clean CSV and model objects are internally consistent with the reported results; the single provenance note is the brms version drift (ADV-001). The same-day OSF download matches the reported values (no stale local copy issue).",
+    "method_note_on_non_reproduced_values": "Every reported primary, exploratory and descriptive value reproduced exactly; no non-reproduced values required a method note. The only caveats are the version-provenance and cosmetic-labelling notes above."
+  }
+}
