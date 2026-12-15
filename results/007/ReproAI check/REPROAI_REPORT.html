@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReproAI Verification Report: Submission 007 (Schimke, Annen &amp; Hochmuth)</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f8fafc; --border: #e2e8f0; --ink: #0f172a; --muted: #475569;
+    --ok-bg: #ecfdf5; --ok-ink: #065f46; --ok-border: #a7f3d0;
+    --warn-bg: #fffbeb; --warn-ink: #92400e; --warn-border: #fde68a;
+    --p3-bg: #f1f5f9; --p3-ink: #334155; --p3-border: #cbd5e1; --accent: #009dd0;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.55; color: var(--ink);
+         background: var(--bg); max-width: 1120px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+  h1, h2, h3 { line-height: 1.25; margin-top: 1.8rem; }
+  h1 { font-size: 1.55rem; border-bottom: 2px solid var(--border); padding-bottom: 0.6rem; }
+  h2 { font-size: 1.2rem; color: #1e293b; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+  .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.2rem; display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; }
+  .banner { background: var(--ok-bg); border: 1px solid var(--ok-border); border-left: 5px solid #10b981; padding: 1rem 1.2rem; border-radius: 6px; margin: 1rem 0 1.5rem; }
+  .banner strong { color: var(--ok-ink); font-size: 1.05rem; }
+  .ai-note { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 5px solid #3b82f6; padding: 0.8rem 1.1rem; border-radius: 6px; margin: 1rem 0; font-size: 0.92rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.8rem; margin: 1rem 0 1.5rem; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem 0.9rem; }
+  .card .k { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .card .v { font-size: 1.22rem; font-weight: 700; margin-top: 0.2rem; }
+  table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.4rem; font-size: 0.86rem; }
+  th, td { border: 1px solid var(--border); padding: 0.45rem 0.58rem; text-align: left; vertical-align: top; }
+  th { background: var(--surface); font-weight: 600; }
+  tr:nth-child(even) td { background: #fcfdff; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .badge { display: inline-block; padding: 0.12rem 0.48rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .b-ok { background: var(--ok-bg); color: var(--ok-ink); border: 1px solid var(--ok-border); }
+  .b-p2 { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-border); }
+  .b-p3 { background: var(--p3-bg); color: var(--p3-ink); border: 1px solid var(--p3-border); }
+  code { background: #f1f5f9; padding: 0.12rem 0.32rem; border-radius: 3px; font-size: 0.85em; }
+  ul { padding-left: 1.3rem; }
+</style>
+</head>
+<body>
+
+<h1>ReproAI Computational Reproducibility Report: Submission 007</h1>
+<div class="meta">
+  <span><strong>Manuscript:</strong> <em>Too Soon to Dismiss? A Reanalysis of Forster and Neugebauer (2024) Highlighting the Role of Effect Heterogeneity in Evaluating Factorial Surveys</em></span>
+  <span><strong>Authors:</strong> Benjamin Schimke (University of Wuppertal), Silvia Annen &amp; Melanie Hochmuth (University of Bamberg)</span>
+  <span><strong>Article:</strong> <a href="https://doi.org/10.17879/replicationresearch-2026-9580">10.17879/replicationresearch-2026-9580</a> (Replication Research, 2026, vol 2; Reproduction; Sociology)</span>
+  <span><strong>Data:</strong> <a href="https://osf.io/x2tcp">osf.io/x2tcp</a> (CC BY 4.0, original study)</span>
+  <span><strong>Code:</strong> <a href="https://osf.io/qac86">osf.io/qac86</a> (reanalysis.do, no license)</span>
+  <span><strong>Audit date:</strong> 2026-12-15</span>
+  <span><strong>Engines:</strong> live R 4.6.1 reimplementation of the authors' Stata reanalysis.do (Stata not available)</span>
+</div>
+
+<div class="ai-note"><strong>AI-generated assessment.</strong> This report was produced by an AI coding agent following the standardized R2 initial-check procedure. It is not the editorial verdict: it is an additional basis for judging easy-to-check criteria. The editorial team reads the entire article independently before any decision.</div>
+
+<div class="banner">
+  <strong>Verdict: Reproducible, exact (0 P0 / 0 P1 / 3 P2 / 3 P3)</strong><br>
+  The reanalysis is a secondary analysis of the original study's publicly available data (<code>validation_fe.dta</code>, <code>validation_fs.dta</code>, OSF x2tcp). Stata is not installed, so the authors' <code>reanalysis.do</code> was reimplemented from first principles in R 4.6.1 with a manual design matrix and cluster-robust / HC1 covariance estimators that match Stata exactly. <strong>Every reported statistic reproduces exactly</strong> to the printed precision: the Section 1 restricted-sample test (difference &minus;0.032, F(1, 479) = 0.48, p = 0.490; 59% reduction), all four Table 1 Wald tests and predicted probabilities, all eight Figure 1 dropout AMEs and the footnote-5 model fit (F(25, 3001) = 5.61), and all eight Figure 2 migration AMEs. Findings are documentation, licensing and reporting items.
+</div>
+
+<div class="grid">
+  <div class="card"><div class="k">Sections reproduced</div><div class="v">4 / 4</div></div>
+  <div class="card"><div class="k">Table 1 Wald tests</div><div class="v">4 / 4 exact</div></div>
+  <div class="card"><div class="k">Figure 1 &amp; 2 AMEs</div><div class="v">16 / 16 exact</div></div>
+  <div class="card"><div class="k">Severity counts</div><div class="v">0 P0, 0 P1, 3 P2, 3 P3</div></div>
+</div>
+
+<h2>1. Package, license and data-use terms (Step 2b)</h2>
+<table>
+  <tr><th>Item</th><th>Finding</th></tr>
+  <tr><td>Data license</td><td>OSF x2tcp (<code>replication_package_incl_data.zip</code>): <strong>CC BY 4.0</strong> (license id <code>563c1cf88c5e4a3877f9e96a</code>). No clause restricts automated/AI processing or redistribution.</td></tr>
+  <tr><td>Code license</td><td>OSF qac86 (<code>reanalysis.do</code>): <strong>no license set</strong>. Re-use of the reanalysis code is legally ambiguous until a license is added (ADV-003).</td></tr>
+  <tr><td>Contents</td><td>x2tcp: original replication package (code + data incl. <code>validation_fe.dta</code>, <code>validation_fs.dta</code>, <code>01_dataprep_significance.do</code>). qac86: <code>reanalysis.do</code> (reproduces all four sections; re-creates the pooled <code>validation_significance_test.dta</code> with the original prep code if missing).</td></tr>
+  <tr><td>Privacy</td><td>Secondary analysis of an already-public, de-identified employer dataset. No new privacy or re-identification risk; no human-subjects consent re-check required beyond the original study's terms.</td></tr>
+</table>
+
+<h2>2. Verification summary</h2>
+<table>
+  <thead><tr><th>Check</th><th>Outcome</th><th>Evidence</th></tr></thead>
+  <tbody>
+    <tr><td>Section 1: restricted-sample FE&ndash;FS test</td><td><span class="badge b-ok">EXACT</span></td><td>FE full = 0.028, FE restricted = &minus;0.018, FS = &minus;0.050; restricted diff = &minus;0.032, F(1, 479) = 0.48, p = 0.490; full diff = &minus;0.078, F(1, 3001) = 10.48, p = 0.001; reduction 59.2%.</td></tr>
+    <tr><td>Section 2: Table 1 (4 Wald tests)</td><td><span class="badge b-ok">EXACT</span></td><td>Abitur only 0.505(0.014)/0.646(0.031)/&minus;0.141/16.87/p&lt;0.001; Abitur+college 0.540(0.014)/0.632(0.030)/&minus;0.092/7.87/p=0.005; German 0.558(0.014)/0.673(0.030)/&minus;0.115/12.08/p&lt;0.001; Turkish 0.488(0.014)/0.603(0.031)/&minus;0.116/11.41/p&lt;0.001.</td></tr>
+    <tr><td>Section 3: Figure 1 dropout AMEs</td><td><span class="badge b-ok">EXACT</span></td><td>electronic FE=&minus;0.008(0.039)/FS=0.001(0.046) p=0.883; lab FE=0.011(0.050)/FS=&minus;0.120(0.052) p=0.061; admin FE=0.032(0.027)/FS=&minus;0.062(0.026) p=0.014; media FE=0.065(0.038)/FS=&minus;0.016(0.043) p=0.153.</td></tr>
+    <tr><td>Section 3: footnote-5 model fit</td><td><span class="badge b-ok">EXACT</span></td><td>F(25, 3001) = 5.61, p &lt; 0.001, R&sup2; = 0.022, adjR&sup2; = 0.019, N = 6842, G = 3002.</td></tr>
+    <tr><td>Section 4: Figure 2 migration AMEs</td><td><span class="badge b-ok">EXACT</span></td><td>electronic FE=&minus;0.166(0.039)/FS=&minus;0.075(0.034) p=0.083; lab FE=&minus;0.045(0.050)/FS=0.012(0.036) p=0.361; admin FE=&minus;0.037(0.027)/FS=0.013(0.018) p=0.144; media FE=&minus;0.055(0.038)/FS=0.005(0.025) p=0.191.</td></tr>
+  </tbody>
+</table>
+
+<h2>3. Failure-mode coverage (REPRO_STANDARDS.md &sect;2&ndash;&sect;3)</h2>
+<ul>
+  <li><strong>Raw &rarr; clean label swap:</strong> the reanalysis does not transform raw data (it consumes the original study's cleaned <code>validation_*.dta</code>). The factor coding was re-derived and matched Stata exactly (education base = 2; occupational field base = 1; experiment base = 0; FE dropout recoded 0&rarr;2 / 1&rarr;3). One design column (education level 1) is collinear because the FE has only education levels 2/3; it is dropped where aliased (R reports NA coefficients).</li>
+  <li><strong>Semantically wrong model spec:</strong> none. The pooled models include all covariates of the separate FE/FS models interacted with the experiment indicator, with FS-only covariates (SES, achievement) set to base in the FE observations so the point estimates equal the published FE/FS estimates and the Wald test targets their difference.</li>
+  <li><strong>Stale artifacts:</strong> the reanalysis depends on the original package's folder layout (<code>00_data</code>&hellip;<code>05_logs</code>) and re-creates the pooled dataset only if missing; no README or pinned Stata environment (ADV-004).</li>
+  <li><strong>Method note on every non-reproduced value:</strong> none. No value in the manuscript is contradicted; every reported statistic was reproduced exactly, so no rounding-level discrepancy exists.</li>
+</ul>
+
+<h2>4. Risk register</h2>
+<table>
+  <thead><tr><th>ID</th><th>Severity</th><th>Finding</th><th>Recommendation</th></tr></thead>
+  <tbody>
+    <tr><td>ADV-001</td><td><span class="badge b-p2">P2</span></td><td>Wald test statistics in Table 1 and the Figures 1&ndash;2 comparisons are reported without degrees of freedom (only "16.87 (p &lt; 0.001)" or a p-value in a figure note).</td><td>Report each as F(1, 3001) = &hellip; (or F(1, 479)) with the p-value.</td></tr>
+    <tr><td>ADV-002</td><td><span class="badge b-p2">P2</span></td><td>No numeric 95% CIs for the central effects (Table 1 predicted probabilities; Figures 1&ndash;2 AMEs; Section 1 difference).</td><td>Report the 95% CIs numerically for the four Table 1 differences, the field-specific AMEs and the Section 1 FE&ndash;FS difference.</td></tr>
+    <tr><td>ADV-003</td><td><span class="badge b-p2">P2</span></td><td>The reanalysis code (OSF qac86) has no license; the manuscript does not state the data (CC BY 4.0) or code license or any data-use/automated-processing terms.</td><td>Add a license to qac86 and state the data/code licenses and re-use terms in the Availability statement.</td></tr>
+    <tr><td>ADV-004</td><td><span class="badge b-p3">P3</span></td><td><code>reanalysis.do</code> assumes the original package's folder layout and needs Stata 17; tables/figures are written to <code>$tables</code>/<code>$figures</code>.</td><td>Add a README (folder layout, Stata version, dependencies) and create the output folders if absent.</td></tr>
+    <tr><td>ADV-005</td><td><span class="badge b-p3">P3</span></td><td>The reanalysis is not preregistered (stated); the original study was. RegCheck.app found no preregistration.</td><td>Transparently disclosed; optionally note the original study's preregistration and that this is exploratory.</td></tr>
+    <tr><td>ADV-006</td><td><span class="badge b-p3">P3</span></td><td>Some p-values given only as "p &lt; 0.001" or in figure notes; the Figure 2 model fit (F(22, 3001) = 6.22) is computed but not reported; the Section 1 test F/df are not in the text.</td><td>Report the Figure 2 model fit and the Section 1 test as F(1, 479) = 0.48.</td></tr>
+  </tbody>
+</table>
+
+<h2>5. Reusable scripts in this folder</h2>
+<ul>
+  <li><code>verify_007.R</code>: Section 1 (restricted-sample test) reimplementation. <code>Rscript verify_007.R &lt;data_dir&gt; &lt;out_dir&gt;</code></li>
+  <li><code>verify_234.R</code>: Section 2 (Table 1) reimplementation. <code>Rscript verify_234.R &lt;data_dir&gt; &lt;out_dir&gt;</code></li>
+  <li><code>verify_34.R</code>: Sections 3&ndash;4 (Figures 1&ndash;2) reimplementation. <code>Rscript verify_34.R &lt;data_dir&gt; &lt;out_dir&gt;</code></li>
+  <li>Outputs: <code>sec1.json</code>, <code>table1.json</code>, <code>fig12.json</code>, <code>verification_results.json</code>, <code>risk_register.json</code>.</li>
+</ul>
+<p style="color:var(--muted);font-size:0.85rem">All scripts take the data and output directories as CLI arguments and contain no hardcoded local machine paths. Download the original study's <code>validation_fe.dta</code> / <code>validation_fs.dta</code> from <a href="https://osf.io/x2tcp">osf.io/x2tcp</a> (CC BY 4.0); the authors' data are not redistributed here.</p>
+</body>
+</html>

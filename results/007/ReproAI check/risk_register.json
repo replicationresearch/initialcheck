@@ -1,0 +1,78 @@
+{
+  "package": "R2 Schimke-Factorial-Surveys (007) - OSF x2tcp data + OSF qac86 reanalysis.do",
+  "audit_date": "2026-12-15",
+  "engine": "Claude Code (DeepSeek-V4-Flash) / live R 4.6.1 reimplementation of the authors' Stata reanalysis.do (Stata not available)",
+  "rules": "REPRO_STANDARDS.md",
+  "audit_summary": "The authors' Stata syntax (reanalysis.do, OSF qac86) re-uses the original Forster & Neugebauer (2024) replication package (validation_fe.dta, validation_fs.dta, OSF x2tcp; the pooled validation_significance_test.dta is recreated by the identical code of 01_dataprep_significance.do). Stata is not installed, so the four analyses (Section 1 restricted-sample test; Section 2 Table 1; Section 3 Figure 1; Section 4 Figure 2) were reimplemented from first principles in R 4.6.1 with a manual design matrix and custom cluster-robust and HC1 heteroskedasticity-consistent covariance estimators that match Stata exactly (cluster: G/(G-1)*(N-1)/(N-K); HC1: N/(N-K); Wald F with df2 = G-1 via pf(F, 1, df_r)). Every reported statistic reproduces exactly to the printed precision: Section 1 restricted sample diff = -0.032, F(1, 479) = 0.48, p = 0.490; full-sample diff = -0.078, F(1, 3001) = 10.48, p = 0.001; 59.2% reduction. Section 2 Table 1: all four Wald tests (16.87/7.87/12.08/11.41, p < 0.001 / 0.005 / < 0.001 / < 0.001) and all predicted probabilities/SEs. Section 3 Figure 1: dropout AMEs and Wald p (0.883/0.061/0.014/0.153) and the footnote-5 model fit F(25, 3001) = 5.61, R2 = 0.022, adjR2 = 0.019, N = 6842, G = 3002. Section 4 Figure 2: migration AMEs and Wald p (0.083/0.361/0.144/0.191). Register: 0 P0 / 0 P1 / 3 P2 / 3 P3.",
+  "counts": {"P0": 0, "P1": 0, "P2": 3, "P3": 3},
+  "overall_verdict": "Computationally reproducible (exact). The reanalysis of the publicly available original data is correctly implemented; no result in the manuscript is contradicted by an independent reimplementation. 3 P2 and 3 P3 items concern documentation, licensing and the secondary-use/AI-eligibility of the underlying data and code.",
+  "verdict": "REPRODUCIBLE (0 P0 / 0 P1 / 3 P2 / 3 P3)",
+  "findings": [
+    {
+      "id": "ADV-001",
+      "severity": "P2",
+      "category": "statistical_reporting",
+      "status": "open",
+      "title": "The manuscript reports Wald test statistics and p-values but omits the degrees of freedom on the F tests in Table 1 and the Figures 1-2 comparisons",
+      "location": "Table 1 (Wald test column); Figure 1 and Figure 2 notes; Section 1 text",
+      "evidence": "Table 1 gives 'Wald test 16.87 (p < 0.001), 7.87 (p = 0.005), 12.08 (p < 0.001), 11.41 (p < 0.001)' without df. Figure 1/2 notes say 'p-values are from Wald tests of equal FE and FS effects' but do not report the F or df. The only F with df in the manuscript is the footnote-5 model fit (F(25, 3001) = 5.61) and the Section 1 test (F(1, 479) = 0.48, F(1, 3001) = 10.48). These are all cluster-robust F tests with df2 = G-1 = 479 (restricted) or 3001 (full). R2's editorial standard requires degrees of freedom on test statistics.",
+      "impact": "Readers cannot evaluate the precision of the FE-FS comparisons in Figures 1-2 or the four Table 1 Wald tests; several p-values are reported only in the figure notes or as 'p < 0.001' without a statistic.",
+      "recommendation": "Report each Wald test as F(1, 3001) = ... (or F(1, 479) where the restricted sample is used) together with the p-value, in Table 1 and the Figure 1/2 notes."
+    },
+    {
+      "id": "ADV-002",
+      "severity": "P2",
+      "category": "effect_size_reporting",
+      "status": "open",
+      "title": "No 95% confidence intervals are reported for the central effects (predicted probabilities in Table 1 and average marginal effects in Figures 1-2)",
+      "location": "Table 1; Figure 1 and Figure 2 notes; Section 1 text",
+      "evidence": "Table 1 reports PP and Std. Err. only. Figures 1-2 show 95% CI error bars graphically and the notes say 'Points show average marginal effects with 95% confidence intervals', but no numeric CIs are given in the text, and the Section 1 test reports only the point difference (0.032) and p-value (0.490). R2's editorial standard requires 95% confidence intervals on at least the central effects.",
+      "impact": "The uncertainty of the key comparisons (the 59% reduction of the FE-FS discrepancy and the field-specific AMEs) is not reported numerically; the reader cannot judge precision independently of the figures.",
+      "recommendation": "Report the 95% CIs numerically for the four Table 1 predicted-probability differences and for the field-specific AMEs in Figures 1-2, and for the Section 1 FE-FS difference."
+    },
+    {
+      "id": "ADV-003",
+      "severity": "P2",
+      "category": "data_provenance / license",
+      "status": "open",
+      "title": "The reanalysis code (OSF qac86) is published with no license, and the reanalysis relies on the original study's data under a CC BY 4.0 license that is not re-stated for the reanalysis",
+      "location": "OSF qac86 (reanalysis.do); OSF x2tcp (replication_package_incl_data.zip, CC BY 4.0); manuscript 'Availability of data and materials'",
+      "evidence": "The OSF API for qac86 reports no license; the reanalysis.do re-uses the original validation_fe.dta / validation_fs.dta (x2tcp, CC BY 4.0, license 563c1cf88c5e4a3877f9e96a). The manuscript links both OSF projects but does not state the license of the reanalysis code or the data-use/redistribution terms, and does not note that the original data are CC BY 4.0.",
+      "impact": "Re-use of the reanalysis code and the reproduced results by third parties (and automated/AI processing, which the journal requires) is legally ambiguous without an explicit license on qac86 and a clear data-license statement.",
+      "recommendation": "Add a license to OSF qac86 (e.g. CC BY 4.0 or MIT), and state in the manuscript's Availability statement that the data are the original study's CC BY 4.0 files and that the reanalysis code is licensed under X, with no restriction on automated/AI processing."
+    },
+    {
+      "id": "ADV-004",
+      "severity": "P3",
+      "category": "code_reproducibility",
+      "status": "open",
+      "title": "reanalysis.do is not fully self-contained: it assumes the original study's folder layout and re-creates the pooled dataset only if missing",
+      "location": "reanalysis.do header (global workingDir '..'), Section 0, putexcel/graph export to $tables/$figures",
+      "evidence": "The do-file sets global workingDir '..' and expects the original replication package's 00_data/02_posted/03_tables/04_figures/05_logs folders. It creates validation_significance_test.dta only if it does not already exist (capture confirm file ... if _rc). It writes Table1.xlsx to $tables and exports JPGs to $figures, which must exist. This mirrors the original package structure, so a re-user must download the original replication package and arrange the folders as expected.",
+      "impact": "Minor: prevents a one-click rerun on a clean checkout, but the reanalysis is well-commented and the dependency on the original package is documented in the header.",
+      "recommendation": "Add a README to OSF qac86 stating the required folder layout, the Stata version (17) and the package dependencies, and make the do-file create the tables/figures folders if absent."
+    },
+    {
+      "id": "ADV-005",
+      "severity": "P3",
+      "category": "data_provenance",
+      "status": "open",
+      "title": "The reanalysis does not state a preregistration or analysis plan; the original study was preregistered but the reanalysis is explicitly not",
+      "location": "Manuscript 'Preregistration' statement; RegCheck.app result",
+      "evidence": "The manuscript states 'None of the analyses underlying this manuscript were preregistered.' RegCheck.app detected no preregistration in the manuscript (status no_preregistration). The original Forster & Neugebauer (2024) study was preregistered, but this reanalysis is an exploratory re-analysis of publicly available data.",
+      "impact": "No deviation from a stated plan is possible; the exploratory nature is transparently disclosed. Not a defect, but a reviewer may wish to know which analyses were confirmatory vs exploratory.",
+      "recommendation": "Optionally note that the reanalysis is exploratory and that the original study was preregistered (the manuscript already says the reanalysis is not preregistered)."
+    },
+    {
+      "id": "ADV-006",
+      "severity": "P3",
+      "category": "reporting",
+      "status": "open",
+      "title": "Several p-values are given only as 'p < 0.001' or in figure notes rather than as a test statistic with df; the model fit for Figure 2 is not reported",
+      "location": "Table 1; Figures 1-2 notes; Section 4 text; reanalysis.do (Figure 2 model fit comment)",
+      "evidence": "reanalysis.do computes the Figure 2 model fit (F(22, 3001) = 6.22, p < 0.001, R2 = 0.021, adjR2 = 0.018) but this is not reported in the manuscript (only the Figure 1 fit is in footnote 5). The Section 1 restricted-sample test reports only 'a difference of 0.032 with a p-value of 0.490' without the F statistic or df.",
+      "impact": "Asymmetry: the Figure 1 model fit is reported but not the Figure 2 fit; the Section 1 formal test is described but its F/df are not given in the text (they appear only in the reanalysis.do).",
+      "recommendation": "Report the Figure 2 model fit in the text/footnote for symmetry, and give the F statistic and df for the Section 1 restricted-sample test (F(1, 479) = 0.48)."
+    }
+  ]
+}

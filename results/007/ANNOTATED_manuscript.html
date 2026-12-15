@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annotated manuscript - Too Soon to Dismiss? A Reanalysis of Forster and Neugebauer (2024) Highlighting the Role of Effect Heterogeneity in Evaluating Factorial Surveys</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<style>
+:root {
+  --bg:#ffffff; --panel:#f6f6f8; --panel2:#eaeaf0; --line:#dcdce4;
+  --text:#1a1a22; --muted:#6b6b7b; --accent:#009dd0; --link:#1a56db;
+  --green:#2e7d32; --yellow:#c9a227; --red:#c0392b; --orange:#e67e22;
+  --blue:#2980b9; --grey:#7f8c8d;
+}
+[data-theme="dark"] {
+  --bg:#1e1e2e; --panel:#27273a; --panel2:#31314a; --line:#3b3b58;
+  --text:#e6e6ee; --muted:#9a9ab5; --accent:#009dd0; --link:#7aa2f7;
+  --green:#2e7d32; --yellow:#c9a227; --red:#c0392b; --orange:#e67e22;
+  --blue:#2980b9; --grey:#7f8c8d;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Segoe UI',system-ui,sans-serif; margin:0; padding:0;
+       background:var(--bg); color:var(--text); line-height:1.5; }
+header { background:var(--panel); padding:18px 32px; border-bottom:1px solid var(--line);
+         display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.header-left { display:flex; align-items:center; gap:16px; }
+.header-left .logo { height:48px; width:auto; }
+header h1 { margin:0 0 4px; font-size:1.2rem; }
+header .sub { color:var(--muted); margin:0; font-size:.85rem; }
+.theme-toggle { background:var(--panel2); color:var(--text); border:1px solid var(--line);
+                width:38px; height:38px; padding:0; border-radius:8px; cursor:pointer; }
+.banner { background:var(--panel); border-left:4px solid var(--accent); margin:16px 32px;
+          padding:12px 16px; border-radius:6px; font-size:.9rem; }
+.layout { display:flex; gap:24px; align-items:flex-start; max-width:1500px;
+          margin:0 auto; padding:0 32px; }
+.content { flex:1 1 auto; min-width:0; max-width:820px; }
+.sidebar { flex:0 0 360px; position:sticky; top:16px; max-height:calc(100vh - 32px);
+           overflow-y:auto; padding-right:4px; }
+@media (max-width: 1100px) {
+  .layout { flex-direction:column; }
+  .sidebar { position:static; max-height:none; width:100%; overflow:visible; }
+}
+
+/* --- manuscript --- */
+.manuscript { font-family:Georgia,'Times New Roman',serif; font-size:1.05rem; }
+.manuscript p { margin:.85rem 0; text-align:justify; }
+.manuscript h3.sec { font-family:'Segoe UI',system-ui,sans-serif; font-size:1.05rem;
+       margin:1.6rem 0 .6rem; padding:.4rem .6rem; background:var(--panel);
+       border-left:4px solid var(--accent); border-radius:4px; }
+.manuscript .cite { color:var(--muted); font-size:.9em; }
+.manuscript .figure { margin:1.2rem 0; padding:.8rem; background:var(--panel);
+       border:1px solid var(--line); border-radius:6px; }
+.manuscript .figure .cap { font-family:'Segoe UI',system-ui,sans-serif;
+       font-size:.8rem; color:var(--muted); margin-bottom:.5rem; }
+.manuscript .figure table { width:100%; border-collapse:collapse; font-size:.85rem;
+       font-family:'Segoe UI',system-ui,sans-serif; }
+.manuscript .figure table td, .manuscript .figure table th { border:1px solid var(--line);
+       padding:3px 6px; vertical-align:top; }
+.manuscript .figdesc { font-size:.85rem; color:var(--muted); font-family:'Segoe UI',system-ui,sans-serif; }
+.manuscript .figimg { color:var(--muted); font-style:italic; padding:1rem 0; }
+.manuscript .note { font-size:.85rem; color:var(--muted); border-top:1px solid var(--line);
+       padding:.5rem 0; font-family:'Segoe UI',system-ui,sans-serif; }
+details.refs { margin-top:2rem; }
+details.refs summary { cursor:pointer; font-weight:600; color:var(--accent); }
+details.refs p { font-size:.9rem; }
+
+/* --- highlights --- */
+mark { padding:0 .1em; border-radius:2px; }
+mark.h-red { background:#ffcdd2; }
+mark.h-orange { background:#ffe0b2; }
+mark.h-yellow { background:#fff3cd; }
+mark.h-green { background:#c8e6c9; }
+mark.h-blue { background:#bbdefb; }
+mark.h-grey { background:#e0e0e0; }
+
+/* --- sidebar cards --- */
+.panel-src { font-size:.85rem; text-transform:uppercase; letter-spacing:.5px;
+       color:var(--muted); border-bottom:1px solid var(--line); padding-bottom:.3rem;
+       margin:1.2rem 0 .5rem; }
+.panel-src .cnt { background:var(--panel2); color:var(--muted); border-radius:10px;
+       padding:1px 8px; font-size:.75em; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:8px;
+       padding:10px 12px; margin:.6rem 0; border-left:4px solid var(--grey); }
+.card.red { border-left-color:var(--red); }
+.card.orange { border-left-color:var(--orange); }
+.card.yellow { border-left-color:var(--yellow); }
+.card.green { border-left-color:var(--green); }
+.card.blue { border-left-color:var(--blue); }
+.card.grey { border-left-color:var(--grey); }
+.card-head { display:flex; align-items:center; gap:8px; margin-bottom:4px; }
+.badge { font-size:.72rem; padding:2px 8px; border-radius:10px; color:#fff; font-weight:700; }
+.badge.red { background:var(--red); } .badge.orange { background:var(--orange); }
+.badge.yellow { background:var(--yellow); } .badge.green { background:var(--green); }
+.badge.blue { background:var(--blue); } .badge.grey { background:var(--grey); }
+.card-id { font-size:.75rem; color:var(--muted); }
+.card .jump { margin-left:auto; font-size:.8rem; color:var(--link); text-decoration:none; }
+.card .jump:hover { text-decoration:underline; }
+.card .jump.off { color:var(--muted); font-size:.72rem; font-style:italic; }
+.card h4 { margin:.1rem 0 .3rem; font-size:.95rem; }
+.card-body { font-size:.85rem; color:var(--text); }
+.card-body strong { color:var(--text); }
+.summary-bar { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:1rem; }
+.summary-bar .s { background:var(--panel); border:1px solid var(--line); border-radius:8px;
+       padding:6px 12px; font-size:.8rem; }
+.summary-bar .s b { display:block; font-size:1.1rem; color:var(--accent); }
+</style></head><body>
+<header>
+  <div class="header-left">
+    <img src="logo.png" alt="R2" class="logo" onerror="this.style.display='none'">
+    <div>
+      <h1>Annotated manuscript</h1>
+      <p class="sub">Too Soon to Dismiss? A Reanalysis of Forster and Neugebauer (2024) Highlighting the Role of Effect Heterogeneity in Evaluating Factorial Surveys (Submission 007, 2026-12-15)</p>
+    </div>
+  </div>
+  <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode">◐</button>
+</header>
+<div class="r2-ai-disclaimer" role="note" data-r2-ai-disclaimer="1" style="box-sizing:border-box;margin:12px auto;max-width:1100px;padding:10px 16px;background:#fff7e6;border:1px solid #f0c36d;border-left:6px solid #d98e04;border-radius:4px;color:#3d2c00;font:14px/1.45 -apple-system,Segoe UI,Calibri,Carlito,Arial,sans-serif;"><strong style="display:block;margin-bottom:2px;">&#9888; AI-generated assessment: not a final verdict</strong>This is AI-generated output based on R2's standardized initial-check procedure. It is not the final verdict on a submission; it provides an additional basis for judgments on easy-to-check criteria (e.g., whether an ethics statement exists). The editorial team does not adopt any of it without having read the entire article independently of this assessment.</div>
+<div class="r2-retrospective" role="note" data-r2-retrospective="1" style="box-sizing:border-box;margin:12px auto;max-width:1100px;padding:10px 16px;background:#eef4fb;border:1px solid #9cc0e6;border-left:6px solid #2f6fb3;border-radius:4px;color:#102a43;font:14px/1.45 -apple-system,Segoe UI,Calibri,Carlito,Arial,sans-serif;"><strong style="display:block;margin-bottom:2px;">&#8634; Retrospective check: not part of the desk assessment</strong>This check was run retrospectively on 2026-12-15 with the current pipeline and model setup (DeepSeek V4 Flash, reviewed by Claude Opus 5.5), following the current standardized procedure, after the submission had already passed the desk stage (submitted 2026-04-22; stage when checked: Published). It was not carried out at the desk assessment, was not sent to the authors at that stage, and did not inform the editorial decisions taken so far. Version checked: published Replication Research article (https://doi.org/10.17879/replicationresearch-2026-9580), CC BY 4.0; preprint SocArXiv v3 https://doi.org/10.31235/osf.io/zk2ar.</div>
+<div class="banner">Everything is read-only. Highlights are placed automatically
+from the findings; click a highlight or a card to jump between them.
+<b>9/34</b> findings have at least one highlight in the text.</div>
+<div class="layout">
+  <div class="content manuscript" id="manuscript">
+<h3 class="sec" id="sec-introduction">Introduction</h3><p>In their recent validation study, <span class="cite">Forster and Neugebauer (2024)</span> investigate whether results from factorial surveys (FS) can be transferred to real-world hiring decisions <span class="cite">(Pager and Quillian 2005</span>; see also <span class="cite">Petzold and Wolbring 2019)</span>. FS, also referred to as vignette experiments, have become increasingly common not only for studying attitudes and judgments but also for predicting real-world behaviour. Their central appeal in this context is that they allow researchers to experimentally manipulate multiple characteristics in a controlled survey setting while avoiding some of the costs and ethical concerns associated with field experiments. At the same time, their hypothetical nature raises questions about whether stated behavioural intentions correspond to actual decisions. To address these long-standing concerns about the external validity of hypothetical survey experiments, <span class="cite">Forster and Neugebauer (2024)</span> combine a correspondence field experiment (FE) with a highly parallelized FS using closely aligned application materials and the same population of employers. Their empirical application focuses on hiring decisions for apprenticeship positions in Germany and experimentally varies several applicant characteristics. The central validation analyses, however, focus on two substantively important applicant characteristics that differ in their social sensitivity: educational signals and ethnic origin. By choosing personnel selection as their research context, they situate their study within a field where both FE and FS are frequently applied (e.g., Di <span class="cite">Stasio and McDonald 2025;</span><span class="cite">Piopiunik et al. 2020;</span><span class="cite">Schimke 2023)</span>.</p><p>The two experiments were implemented sequentially with the same population of employers. Between February and November 2022, <span class="cite">Forster and Neugebauer (2024)</span> sent 3,002 fictitious applications to real apprenticeship vacancies across four occupational fields (electronics, laboratory, administration, and media) and recorded whether applicants received an invitation to the next stage of the hiring process. Eight weeks later, they invited the same employers to participate in an online FS. The employers were presented with nearly identical applicant profiles and asked to evaluate the likelihood that they would invite each applicant. The final binary invitation decision was used as the outcome to make the survey experiment comparable to the field experiment. In total, 480 employers completed the survey, resulting in 3,840 vignette evaluations.</p><p>The experimental designs manipulated several applicant characteristics, including ethnic background, educational attainment, and gender. 1 The central analyses of <span class="cite">Forster and Neugebauer (2024)</span> focus on two characteristics that differ in their social sensitivity: higher education non-completion as a relatively non-sensitive, meritocratic signal, and ethnic background as a socially sensitive characteristic. Specifically, they compared applicants holding an upper-secondary school qualification (&#x27;Abitur&#x27;) with applicants who additionally had briefly attended higher education before leaving without a degree. Ethnic background was experimentally manipulated through German and Turkish names. Forster and   1 Gender was also experimentally manipulated in the original study, and a gender-segregated apprenticeship market could in principle generate comparable effect heterogeneity. We do not pursue this dimension here, for two reasons. First, we do not wish to pre-empt further analyses of gender heterogeneity that <span class="cite">Forster and Neugebauer (2024)</span> may themselves conduct using their own data. Second, our reanalysis is deliberately oriented towards the two applicant characteristics (educational attainment and ethnic background) around which the original validation claim is built, rather than extending the substantive scope of the original study. <span class="cite">Neugebauer (2024)</span> expected effects concerning educational non-completion to be more readily replicated in the FS than effects concerning ethnic background, because the latter is more strongly affected by social desirability concerns. <span class="cite">Forster and Neugebauer (2024)</span> nevertheless find substantial discrepancies between the two experimental designs. In the FS, applicants with Abitur and some college experience receive significantly lower hiring evaluations than applicants with Abitur only, whereas the corresponding field-experiment estimate is positive but statistically insignificant. Conversely, applicants with Turkish names are invited significantly less often than applicants with German names in the FE, while no statistically significant ethnic-background effect emerges in the FS. The difference between the FE and FS estimates is statistically significant for both educational attainment and ethnic background. <span class="cite">Forster and Neugebauer (2024)</span> subject these findings to a series of robustness and sensitivity analyses. These include restricting the sample to the first vignette per respondent, respondents solely responsible for hiring, employers who perceived the applicant profiles as realistic, and vignettes matching the fixed characteristics of the field experiment. They also examine alternative operationalizations of the dependent variable and restrict the FE sample to employers who participated in both experiments to address potential sample-selection bias. None of these analyses leads to stronger alignment between the FE and FS estimates.</p><p>Based on these findings, <span class="cite">Forster and Neugebauer (2024: 901)</span> conclude that the behavioural intentions elicited in the factorial survey did not translate into actual hiring behaviour and that the FS was not suitable for predicting real-world hiring decisions. They therefore argue that researchers should exercise caution when using FSs to study hiring behaviour and call for a re-evaluation of conclusions drawn from hiring studies based on this method.</p><p>Pickett&#x27;s (2025) comment and a corresponding response to the critique it raised have since been published <span class="cite">(Forster and Neugebauer 2025)</span>. While Pickett&#x27;s discussion centres on (necessary) design differences between the FE and the FS, most of which are addressed in <span class="cite">Forster and Neugebauer&#x27;s (2025)</span> reply, the present reanalysis builds on additional analyses of the publicly available data (<span class="cite">https://osf.io/x2tcp/</span>). We re-examine whether the empirical evidence presented in the original study is sufficient to support such a broad methodological conclusion. Drawing on labour queue theory <span class="cite">(Thurow 1975</span>) and theories of statistical discrimination <span class="cite">(Aigner and Cain 1977;</span><span class="cite">Arrow 1973;</span><span class="cite">Phelps 1972)</span>, we pursue four objectives. First, we formally compare the FE and FS estimates in the sample restricted to employers who participated in both experiments. Second, we assess whether employers included in this restricted sample differ systematically from those excluded from it.<span class="cite">foot_0</span> Third, we examine theoretically motivated effect heterogeneity in the value of educational signals across occupational fields. Fourth, we extend this perspective to ethnic discrimination and discuss the implications of both reanalyses for the interpretation of the original validation study. Our objective is not to establish the equivalence of factorial surveys and field experiments, but rather to assess whether the available evidence justifies dismissing factorial surveys as a method for studying hiring behaviour.</p><h3 class="sec" id="sec-reinterpreting-the-robustness-checks-on-selection-bias">Reinterpreting the robustness checks on selection bias</h3><p>In their supplementary material, <span class="cite">Forster and Neugebauer (2024)</span> present a series of valuable sensitivity analyses to explore potential explanations for the divergent findings between their FE and FS. An important concern is potential sample selection bias: &quot;we restrict the sample of the FE to those respondents who also participated in the FS so that we look at exactly the same respondents in both experiments&quot; <span class="cite">(Forster and Neugebauer 2024: S23)</span>. In the full sample, the estimated effect of higher education dropout is positive but statistically insignificant in the FE (AME = 0.028), whereas it is significantly negative in the FS (AME = -0.050). When the FE is restricted to employers who also participated in the FS, the FE estimate becomes negative but remains statistically insignificant (AME = -0.018). The authors conclude that this closer correspondence between the FE and FS estimates is not sufficient to attribute the divergent results to sample selection: &quot;Therefore, this analysis does not change the conclusions we draw in the main text&quot; <span class="cite">(Forster and Neugebauer 2024: S23f.)</span>. However, unlike the main analyses (cf. Table <span class="cite">S7</span>), this robustness check omits a formal statistical test of the difference between the two experiments, leaving unclear why the observed divergence does not lead to a revision or at least a restriction of the study&#x27;s conclusions. Conducting this test yields <mark class="h-ADV-006" data-find="ADV-006">a difference of 0.032 with a p-value of 0.490</mark>, well above conventional thresholds of statistical significance. As expected given the substantial reduction in sample size (n = 480), this result does not provide evidence for a statistically detectable difference between the two experimental designs. At the same time, restricting the sample changes the size of the discrepancy between the FE and FS estimates considerably: in the full sample, the FE and FS estimates differ by 0.078 (0.028 -(-0.050)), whereas in the restricted sample this discrepancy shrinks to 0.032 (-0.018 -(-0.050)), which constitutes a reduction of 59% ((0.078 -0.032) / 0.078). We do not interpret this finding as evidence that the two designs are equivalent, nor does the substantially reduced sample size allow us to detect a statistically significant remaining difference. Rather, it suggests that the robustness analysis weakens the empirical basis for the original conclusion: more than half of the discrepancy between the FE and FS estimates documented in the main analyses is no longer present once the FE sample is restricted to the same respondents as the FS, indicating that sample selection may account for a substantial share of the observed divergence.</p><p>In light of these considerations, we conducted an additional analysis comparing the employers retained in the restricted FE sample with those excluded because they did not participate in the FS. While <span class="cite">Forster and Neugebauer (2024)</span> restrict the FE sample to employers who also participated in the FS, they do not examine whether the hiring responses of these employers differ from those of employers who participated only in the FE, but instead compare the full sample with the restricted one.</p><p>We therefore contrasted the predicted invitation probabilities (PP) for the two disjunct FE samples. The results reveal statistically significant differences across all four comparisons (see <mark class="h-ADV-001" data-find="ADV-001">Table </mark><mark class="h-ADV-001" data-find="ADV-001"><span class="cite">1</span></mark>). For applicants with an Abitur only, for example, the estimated invitation probability is 64.6% among employers included in the restricted sample, compared with 50.5% among employers excluded because they did not participate in the FS (Wald test: <mark class="h-ADV-006" data-find="ADV-006">p &lt; 0.001</mark>). For applicants with Abitur plus some college, the corresponding probabilities are 63.2% and 54.0%, respectively (p = 0.005). Similar differences emerge for applicants with German and Turkish names, for whom the estimated invitation probabilities differ by 11.5 and 11.6 percentage points, respectively (both p &lt; 0.001). Thus, the two groups of employers differ systematically in their overall hiring propensity.</p><p>However, these differences are more pronounced in the overall level of invitation probabilities than in the relative contrasts between applicant characteristics. In particular, the similar differences between applicants with German and Turkish names across the two samples suggest that sample selection does not substantially alter the estimated ethnic-background effect and only partially affects the dropout effect. 3 Taken together, these findings provide no clear evidence that the sample restriction changes the substantive conclusions of the original analyses, while indicating that the employers included in the FE-FS comparison differ systematically in their overall propensity to invite applicants. However, one possible explanation for these different levels of invitation probabilities is that the occupational composition of the two samples differs substantially. As reported in Table <span class="cite">2</span> of <span class="cite">Forster and Neugebauer (2024: 895)</span>, the distribution of employers across occupational fields differs between the FE and FS samples. Because our subsequent analyses indicate that treatment effects vary across occupational contexts, differences in sample composition may contribute to the observed differences between the restricted and 3 The relative contrasts between applicant profiles are distinct from the differences in overall invitation probabilities between the two FE subsamples. For educational attainment, the estimated contrast between applicants with an Abitur plus some college and those with an Abitur only is +3.5 percentage points in the omitted sample (54.0% -50.5%) and -1.4 percentage points in the selected sample (63.2% -64.6%), corresponding to a difference of 4.9 percentage points between the two sample-specific contrasts. For ethnic background, the contrast between Turkish-and German-named applicants is virtually identical across both samples at -7.0 percentage points (48.8% -55.8% and 60.3% -67.3%, respectively).</p><p>unrestricted FE estimates (especially on the applicant education). This provides additional motivation for examining theoretically meaningful sources of effect heterogeneity across occupational fields.</p><h3 class="sec" id="sec-additional-analyses-on-effect-heterogeneity-for-the-educational-signal">Additional analyses on effect heterogeneity for the educational signal</h3><p>The positional model of education emphasizes that the labour market value of educational credentials is not fixed but depends on an applicant&#x27;s relative position within the broader pool of competitors <span class="cite">(Thurow 1975)</span>. According to labour queue theory, employers rank applicants according to their expected trainability, using educational credentials as one of the primary sorting signals. Importantly, the informational value of these credentials is inherently context-dependent. A credential that provides a competitive advantage in one labour market may carry considerably less weight in another if many competing applicants possess similar or even stronger educational qualifications.</p><p>Within this framework, the signalling value of higher education dropout should not be expected to be constant across occupational labour markets. Where applicants with higher education entrance qualifications or tertiary experience are common, an unfinished degree may primarily signal educational failure or lesser (non-)cognitive skills relative to competing applicants <span class="cite">(Neugebauer, Heisig and Bol 2026)</span>. In contrast, in occupations where a higher education entrance qualification (&#x27;Abitur&#x27;) already represents a comparatively strong qualification, incomplete higher education may be less informative and therefore carry little or no penalty. Labour queue theory thus predicts systematic effect heterogeneity rather than a single average treatment effect across occupations.</p><p>Forster and Neugebauer (2024: 893f.) explicitly acknowledge the importance of constructing a comparable applicant pool between the field experiment and the factorial survey. To this end, they introduce additional hypothetical applicants with intermediate secondary school qualifications in the factorial survey. This design choice substantially improves comparability between both experimental settings. Nevertheless, factorial surveys independently vary all experimentally manipulated applicant characteristics, meaning that each educational category is presented with equal frequency by design <span class="cite">(Auspurg and Hinz 2015)</span>. Whether such a distribution adequately reflects the educational composition of actual applicant pools is, however, an empirical question.</p><p>To examine this issue, Table <span class="cite">2</span> reports official statistics on newly concluded apprenticeship contracts for the 21 occupations included in the original study, aggregated according to the four occupational fields analysed by <span class="cite">Forster and Neugebauer (2024)</span>. These data indicate substantial differences in the educational composition of apprentices across occupational fields. For example, only about 43% of newly recruited apprentices in electronic occupations hold a higher education entrance qualification (HEEQ), whereas the corresponding proportion is approximately two thirds in laboratory and media occupations. Although information on the actual applicant pools is unavailable, the educational composition of newly recruited apprentices provides a plausible proxy for differences in the qualifications of applicants across occupational labour markets. <span class="cite">4</span>Our objective is not to search for statistically significant subgroup differences. Rather, labour queue theory provides a clear theoretical expectation that the value of educational signals should vary across occupational contexts according to the educational composition of competing applicants. We therefore reanalyse the publicly available data to examine whether the estimated effect of higher education dropout differs systematically across the occupational fields considered in the original study.</p><p>Unfortunately, official statistics do not contain information on interrupted higher education prior to entering vocational education and training. Consequently, the prevalence of higher education dropouts in the actual applicant pools of the field experiment cannot be observed directly. More generally, the educational composition of the actual applicant pools across occupational fields is not available in the data. The educational composition of newly recruited apprentices therefore serves only as an approximate indicator of differences in the educational structure of the respective occupational labour markets. If the composition of applicants differs systematically from that of recruited apprentices, this proxy may imperfectly capture the competitive environment faced by employers. Our following analyses should therefore not be interpreted as a direct test of whether differences in applicant-pool composition account for the observed heterogeneity.</p><p>2023. This timing-based correspondence is plausible but not directly verified for every vacancy. The statistics therefore do not identify the educational composition of the actual applicant pools. Instead, they provide only an approximate description of the occupational contexts in which the employers recruited. Source: own calculations based on Kroll, Schmidt and Uhly (2025).</p><p>Nevertheless, available evidence suggests that this group represents only a minority of apprenticeship entrants. <span class="cite">Daniel, Neugebauer and Watermann (2019)</span> report that roughly 30% of Bachelor students leave higher education without obtaining a degree and that approximately 40% of these individuals subsequently enter vocational education and training. Given approximately 479,000 first-year students enrolled in German higher education institutions and around 480,000 newly concluded apprenticeship contracts in 2023 (Statistisches Bundesamt 2024), this corresponds to roughly 60,000 educational switchers, or about 12% of all newly recruited apprentices. This calculation should be interpreted only as an approximate benchmark rather than as an estimate of the applicant pool. Application behaviour, occupational preferences, and hiring probabilities are likely to differ between former higher education students and other applicants. Nevertheless, these figures suggest that applicants with interrupted higher education are unlikely to constitute a large share of competitors in most apprenticeship markets.</p><p>By contrast, the factorial survey deliberately assigns balanced proportions to the educational levels. Half of the vignettes describe applicants with interrupted higher education; this category is further divided by the applicant&#x27;s previous field of study (25% mathematics and 25% language). The remaining vignettes describe applicants with an intermediate qualification or with an Abitur only (25% each). Such a balanced design is essential for obtaining statistically efficient estimates of the causal effects of educational signals. At the same time, it implies that the distribution of educational credentials in the factorial survey may differ from that observed in actual labour markets. Furthermore, the intermediate degrees have been eliminated in the FE &quot;to avoid underpowering&quot; <span class="cite">(Forster and Neugebauer 2024: 894)</span> although this decision might directly affect the findings due to the &quot;number-of-levels effect&quot; pointed out by <span class="cite">Auspurg and Hinz (2015: 20)</span>, a point which has been raised in the first comment to the original study <span class="cite">(Pickett 2025)</span>.</p><p>Whether such differences materially affect estimated treatment effects is ultimately an empirical question. Labour queue theory provides a clear expectation that they might, because the informational value of educational credentials depends on the educational composition of competing applicants rather than on the credential of one applicant alone. We therefore examine whether the estimated effect of higher education dropout varies systematically across occupational fields that are most likely to differ substantially in the educational composition of newly recruited apprentices. The following linear probability approach was applied to analyse the data:</p><p>Ŷ i = β 1 X i + β 2 O i + β 3 (X i × O i ) + γ 1 E i + γ 2 (X i × E i ) + γ 3 (O i × E i ) + γ 4 (X i × O i × E i ) + θ′C i Ŷ i</p><p>denotes the predicted invitation probability for applicant i, X i the focal applicant characteristic (educational background in <mark class="h-statistical-reporting-issues" data-find="statistical-reporting-issues">Figure </mark><mark class="h-statistical-reporting-issues" data-find="statistical-reporting-issues"><span class="cite">1</span></mark> and migration background in Figure <span class="cite">2</span>), O i the occupational field, and E i the experimental design (FE vs. FS). C i represents the remaining covariates included in the respective model, namely applicant gender and survey wave as well as the respective non-focal applicant characteristic. The two-way interaction terms allow the effect of the focal applicant characteristic to vary across occupational fields and/or experimental designs. In particular, the three-way interaction X i × O i × E i captures whether the effect under consideration differs between the FE and FS across occupational fields. Standard errors are clustered at the employer level. 5 5 The model underlying the estimates in Figure <span class="cite">1</span> explains only a small share of the variance in the binary invitation outcome (F(25, 3001) = 5.61, <mark class="h-ADV-006" data-find="ADV-006">p &lt; 0.001</mark>, R² adj = 0.019). Low R² values are expected for this type of design: the model is intended to identify the average marginal effects of experimentally manipulated applicant characteristics, not to explain the overall variance in hiring decisions, which might be dominated by idiosyncratic factors unrelated to the experimental manipulation (e.g., an employer&#x27;s immediate staffing needs at the time of application). A low R² therefore does not indicate that the treatment-effect estimates reported here are unreliable. Therefore, we do not use model fit as evidence for or against the substantive treatment-effect estimates. Note: <mark class="h-ADV-002" data-find="ADV-002">Points show average marginal effects with 95% confidence intervals</mark>; <mark class="h-ADV-001" data-find="ADV-001">p-values are from Wald tests of equal FE and FS effects</mark> within each occupational field. Source: own calculations based on the publicly available data from Forster and Neugebauer (2024), <span class="cite">https://osf.io/x2tcp</span>. The syntax file to reproduce these results can be found here: <span class="cite">https://osf.io/qac86</span>.</p><p><mark class="h-ADV-001" data-find="ADV-001">Figure </mark><mark class="h-ADV-001" data-find="ADV-001"><span class="cite">1</span></mark> presents the estimated average marginal effects of higher education dropout relative to applicants holding only an Abitur, separately for the FE and the FS across the four occupational fields. Consistent with the theoretical expectation derived from labour queue theory, the estimated effects vary across occupational contexts rather than remaining constant. In electronic occupations, which exhibit the lowest proportion of apprentices with a higher education entrance qualification (Table <span class="cite">2</span>), the estimated effect of higher education dropout is essentially zero in both experimental designs. The formal comparison between the FE (AME = -0.008, Std. Err. = 0.039) and FS (AME = 0.001, Std. Err. = 0.046) estimates likewise indicates no statistically detectable difference (p = 0.883). By contrast, larger discrepancies emerge in laboratory (with FE AME = 0.011, Std. Err. = 0.050 and FS AME = -0.120, Std. Err. = 0.052) and administration occupations (with FE AME = 0.032, Std. Err. = 0.027 and FS AME = -0.062, Std. Err. = 0.026), where substantially higher shares of apprentices hold a higher education entrance qualification. In both fields, the factorial survey suggests a negative effect of higher education dropout, whereas the corresponding field experiment estimates remain close to zero. The formal comparisons yield p-values of 0.061 for laboratory occupations and 0.014 for administration occupations. Although only the latter reaches conventional levels of statistical significance, both results point in the direction predicted by labour queue theory. Media occupations do not follow the same pattern. Here, neither the estimated effects within the two experimental designs (with FE AME = 0.065, Std. Err. = 0.038 and FS AME = -0.016, Std. Err. = 0.043) nor the formal comparison between them indicate meaningful differences (p = 0.153).</p><p>Several explanations for these findings are conceivable. First, the occupational field &#x27;Media&#x27; (as well as &#x27;Laboratory&#x27;) comprises comparatively heterogeneous occupations with respect to educational requirements, as reflected in the substantial variation in the share of apprentices holding a higher education entrance qualification. A related consideration applies to the administration field, even though its aggregate educational composition (Table <span class="cite">2</span>) does not appear as heterogeneous as that of media occupations. Occupational classifications such as the German Classification of Occupations (Klassifikation der Berufe -KldB 2010) necessarily group together individual occupations that can differ considerably in their qualification requirements, since meaningful aggregation is not possible simply by truncating the underlying occupational codes <span class="cite">(Christoph, Matthes and Ebner 2020)</span>. Administrative and clerical occupations illustrate this well: some roles, for instance in banking-or insurance-related administration, typically require a higher education entrance qualification and may be comparatively difficult to fill, whereas other administrative roles are readily accessible to applicants with only an intermediate school-leaving certificate and correspondingly easier to fill. 6 If such heterogeneous sub-occupations are aggregated into a single occupational field, offsetting effects at the sub-occupation level could produce the comparatively small and statistically insignificant average FE estimate observed for administration, even though the underlying discrimination against higher education dropouts might be pronounced in some administrative sub-occupations. Disaggregating occupational fields into narrower occupational units, ideally combined with occupation-specific measures of recruitment difficulty, therefore represents an important avenue for future research.</p><p>Second, unobserved differences in labour market conditions or applicant characteristics may also contribute to the observed pattern. For instance, employers may be less able or willing to rely on selective hiring criteria when recruitment is difficult and suitable applicants are scarce. <span class="cite">Baert et al. (2015)</span>, for example, provide experimental evidence that ethnic hiring discrimination varies with labour market tightness: in occupations with difficult-to-fill vacancies, applicants with foreign-sounding names were invited to interviews at rates comparable to those of native applicants, whereas substantially stronger discrimination emerged in occupations with less tight labour markets. Although our data do not contain direct measures of vacancy pressure, recruitment difficulty, or the supply of potential apprentices, differences in labour market tightness across the occupational fields studied by <span class="cite">Forster and Neugebauer (2024)</span> could therefore contribute to the observed variation in FE estimates. In particular, the absence of statistically detectable effects in some occupational 6 For instance, on the one hand, 61% of new banking clerk apprentices in 2023 hold an HEEQ while 65% of new office management clerks in 2023 hold an intermediate degree or lower <span class="cite">(Kroll, Schmidt and Uhly 2025)</span>. On the other hand, those apprenticeship positions are also differently hard to fill, indicated by differing applicant-to-job ratios, with 63 applicants per 100 apprenticeships for banking clerks in 2023 and 100 applicants per 100 apprenticeships for office management clerks (Bundesagentur für Arbeit 2026).</p><p>fields should not be attributed exclusively to the relative composition of applicant pools or employers&#x27; occupationally specific expectations. Labour market tightness represents a complementary explanation that cannot be empirically disentangled from our labour-queue account with the available data. Future validation studies could address this issue by incorporating occupation-specific measures of vacancy pressure or recruitment difficulty.</p><p>Overall, these analyses are broadly consistent with the theoretical expectation that the labour market value of higher education dropout depends on the educational composition of the occupational labour market. Importantly, our objective is not to argue that labour queue theory fully explains the observed discrepancies between the field experiment and the factorial survey. Rather, the results demonstrate that a theoretically motivated source of effect heterogeneity qualifies the interpretation of the aggregate treatment effects reported by <span class="cite">Forster and Neugebauer (2024)</span>. Consequently, the evidence appears less consistent with a uniform difference between both experimental designs than suggested by the average effects alone, providing a more nuanced basis for evaluating the broader methodological conclusions of the original study. At the same time, the occupational subsamples underlying these comparisons are considerably smaller than the full analytical sample, so that, as with the sample-restriction test reported above, non-significant field-specific differences between the FE and FS should not be over-interpreted as evidence that the two designs converge within these occupations.</p><h3 class="sec" id="sec-additional-analyses-on-effect-heterogeneity-for-the-ethnic-background">Additional analyses on effect heterogeneity for the ethnic background</h3><p>In their validation study, <span class="cite">Forster and Neugebauer (2024)</span> also investigate the hiring value of a &#x27;sensitive&#x27; factor. They argue from an empirical perspective that discrimination in hiring based on ethnicity has been observed in various fields and also in the context they studied, although it is socially inappropriate and illegal to consider an applicant&#x27;s ethnic background when hiring employees <span class="cite">(Forster and Neugebauer 2024: 890)</span>. Therefore, the expectation is a more pronounced difference between the FE and FS estimates than with the non-sensitive educational signal and they indeed document a significant discrimination in the FE (-0.070) and basically the same hiring probability for applicants with German and Turkish names in the FS.</p><p>Although the focus of their validation study is on comparing the results between the two experiments, it is worth taking a theoretical look at the question of why employers discriminate on the basis of ethnic background. While <span class="cite">Becker (1971)</span> assumes that employers discriminate based on their preferences, proponents of statistical discrimination assume that employers have group-related productivity expectations and also modify these on the basis of their own experiences <span class="cite">(Aigner and Cain 1977;</span><span class="cite">Arrow 1973;</span><span class="cite">Phelps 1972)</span>. Ethnic discrimination in hiring can also occur due to prejudice arising from reduced contact between the employers and applicants from ethnic minorities <span class="cite">(Allport 1954;</span><span class="cite">Pettigrew 1998)</span>. There is empirical evidence suggesting different apprenticeship entry rates between Germans with and without migration background based on their occupational interests <span class="cite">(Beicht and Walden 2015)</span>. This might on average result in occupation-specific differences in employer experience with applicants and former trainees from ethnic minorities. A further, more context-specific explanation concerns labour market tightness, as discussed above <span class="cite">(Baert et al. 2015)</span>.</p><p>Against this theoretical background, we relax the implicit homogeneity assumption underlying <span class="cite">Forster and Neugebauer&#x27;s (2024)</span> analyses. Rather than assuming that ethnic-background effects are uniform across occupational fields, we consider the possibility that employers in the four fields under study differ in their exposure to applicants from different ethnic backgrounds and, consequently, in their stereotypical expectations about applicant productivity. Moreover, differences in the difficulty of recruiting suitable candidates may affect employers&#x27; scope for discriminatory selection in the first place. Note: <mark class="h-ADV-002" data-find="ADV-002">Points show average marginal effects with 95% confidence intervals</mark>; <mark class="h-ADV-001" data-find="ADV-001">p-values are from Wald tests of equal FE and FS effects</mark> within each occupational field. Source: own calculations based on the publicly available data from <span class="cite">Forster and Neugebauer (2024)</span>, <span class="cite">https://osf.io/x2tcp</span>. The syntax file to reproduce these results can be found here: <span class="cite">https://osf.io/qac86</span>.</p><p><mark class="h-ADV-006" data-find="ADV-006">Figure </mark><mark class="h-ADV-006" data-find="ADV-006"><span class="cite">2</span></mark> shows that the estimated ethnic-background effects vary across occupational fields. In the FE, all field-specific point estimates are negative, but only the estimate for electronic occupations is statistically distinguishable from zero. The FS displays a similar pattern, with a statistically detectable negative estimate only in electronic occupations. The Wald tests do not reject equality of the FE and FS estimates within any occupational field. Given the limited precision of the field-specific estimates, these results should be interpreted as an absence of statistically detectable differences rather than as evidence that the two designs are equivalent. They are nevertheless consistent with the possibility that occupational context matters for the structure of ethnic-background effects.</p><p>The pronounced discrimination effect in electronic occupations may reflect occupation-specific contextual factors that are not captured in the available data. Differences in labour market conditions, recruiter or firm level characteristics, or previous exposure to applicants with foreign backgrounds are possible explanations, but we cannot empirically distinguish between these mechanisms. Additional insights might be generated by future research. Overall, once effect heterogeneity across occupational fields is taken into account, the pattern of FS estimates closely resembles that of the FE. In both designs, the ethnic-background effect is concentrated in electronic occupations, and none of the field-specific differences between the FE and FS estimates is statistically significant, although the smaller field-specific subsamples do not allow us to conclude that the two designs yield equivalent estimates.</p><h3 class="sec" id="sec-discussion-and-concluding-remarks">Discussion and concluding remarks</h3><p>The results presented in this reanalysis qualify the broad interpretation that FSs cannot be used to study hiring behaviour. Our findings point to the need for a more differentiated assessment. While we acknowledge the limitations inherent in FS designs, particularly regarding ecological validity of applicant pools and the balance of experimental conditions, the present evidence does not warrant rejecting the method as such.</p><p>In fact, ecological validity could itself be manipulated experimentally within a factorial survey by adding a small number of deliberately strong or weak &#x27;anchor&#x27; vignettes to the block for each respondent. For example, two highly qualified applicant profiles as anchors alongside a set of orthogonally designed target vignettes, and separately, two weakly qualified profiles as anchors alongside the same target vignettes to manipulate the composition of the applicant pool that respondents perceive themselves to be evaluating against. Treating anchor strength as an additional experimental factor would make it possible to test whether the estimated causal effects of individual applicant attributes depend on the broader applicant-pool context in which they are evaluated.</p><p>Another limitation concerns the comparatively low response rate of the factorial survey (approximately 16%). Although <span class="cite">Forster and Neugebauer (2024)</span> examine observable predictors of survey participation, unobserved differences between responding and non-responding employers cannot be ruled out and may additionally contribute to the discrepancies between the FE and the FS as is also highlighted in this reanalysis.</p><p>Three further clarifications concern the scope of our conclusions. First, our reanalysis speaks specifically to the validation exercise conducted by <span class="cite">Forster and Neugebauer (2024)</span> in the context of the German apprenticeship labour market. We do not claim that our findings generalize to factorial surveys applied to other labour markets, applicant populations, or substantive domains without further validation. Second, our conclusions concern the interpretation of this particular validation study rather than the validity of hiring studies using factorial surveys more broadly. Many such studies are designed to estimate relative causal effects under experimentally controlled conditions rather than to predict absolute hiring probabilities. These are distinct research goals, and our findings should not be read as casting doubt on studies that aim to estimate relative causal effects. A third clarification follows from the additional analysis reported above: because employers who participated in both the FE and the FS differ systematically in their overall invitation propensity from those who participated in the FE only, part of the discrepancy between the two designs documented in the original study may reflect this compositional difference in the employer samples rather than a general shortcoming of factorial surveys as a method.</p><p>Even if these conditions are not embedded in the design construction, our analyses show that when context-specific heterogeneities are taken into account, FSs can capture structurally meaningful patterns that align with real-world hiring behaviour. In particular, we demonstrate that effect heterogeneities by occupational field reveal a more differentiated and theoretically plausible picture than average effects alone suggest. These findings highlight the importance of considering structural conditions when interpreting experimental data.</p><p>Ultimately, we do not recommend an uncritical endorsement of FSs, but caution against rejecting the method entirely based on average-level comparisons that may overlook underlying complexities. Future research should aim to improve the ecological validity of FS designs and incorporate context-sensitive modelling strategies that better reflect the diversity of real-life decision-making environments. Promising directions include (1) tracking the duration of higher education prior to dropout, as employers may value applicants who left after a longer period of study differently from those who left early <span class="cite">(Neugebauer et al. 2026)</span>, (2) examining how employers evaluate additional certificates obtained through further training measures <span class="cite">(Schimke 2023;</span><span class="cite">Schimke 2026)</span>, which may complement or substitute formal educational credentials <span class="cite">(Ehlert and Schimke 2026)</span>, and (3) collecting information on recruiters&#x27; own characteristics, including their migration background and prior contact with applicants from different ethnic backgrounds, which may shape stereotypical expectations and thus contribute to the occupational heterogeneity documented here <span class="cite">(Minssen et al. 2025)</span>. Additionally, the effect heterogeneity analyses followed here could be extended to gender. While we did not pursue this dimension in the present reanalysis, it may generate comparable heterogeneity given the pronounced gender segregation of many apprenticeship occupations in Germany <span class="cite">(Achatz 2018)</span>.</p><h3 class="sec" id="sec-social-impact-responsibility">Social impact &amp; responsibility</h3><p>This study revisits conclusions about the validity of factorial surveys in the context of hiring decisions, a domain with direct societal relevance, particularly regarding educational inequality and ethnic discrimination. Our reanalysis highlights that both educational signals and ethnic background effects are context-dependent and vary across occupational fields rather than reflecting uniform patterns. This has two important implications. First, findings on hiring discrimination, especially those related to ethnic origin, should not be interpreted as universally absent or present based on aggregate effects alone. Misinterpretations of such average results could either understate existing inequalities or overgeneralize discrimination patterns across contexts. Second, our results caution against drawing broad methodological conclusions (e.g., dismissing factorial surveys entirely) without accounting for effect heterogeneity and structural conditions.</p><p>At the same time, the study acknowledges limitations that are relevant for responsible interpretation. In particular, factorial surveys may rely on stylized and potentially unrepresentative applicant pools, which can affect ecological validity. Our own analyses demonstrate that such design features interact with real-world structures, such as occupational composition, and thereby shape estimated effects. Consequently, applying findings from factorial surveys to policy or practice requires careful consideration of context specificity.</p><p>Finally, because the study engages with sensitive attributes such as ethnic background, it is important to emphasize that observed differences should not be interpreted as reflecting inherent group characteristics but rather as outcomes of social processes, including employer perceptions and structural inequalities. By foregrounding heterogeneity and contextual variation, this study aims to contribute to a more nuanced and responsible understanding of hiring behaviour and methodological inference in inequality research.</p><div class="figure"><div class="cap">Figure 1 .</div><div class="figdesc"><mark class="h-statistical-reporting-issues" data-find="statistical-reporting-issues">Figure 1</mark>. Effect heterogeneities for the &#x27;dropout&#x27;-effect by experiment and occupational field.Note: <mark class="h-ADV-002" data-find="ADV-002">Points show average marginal effects with 95% confidence intervals</mark>; <mark class="h-ADV-001" data-find="ADV-001">p-values are from Wald tests of equal FE and FS effects</mark> within each occupational field. Source: own calculations based on the publicly available data from Forster and Neugebauer (2024), https://osf.io/x2tcp. The syntax file to reproduce these results can be found here: https://osf.io/qac86.</div></div><div class="figure"><div class="cap">Figure 2 .</div><div class="figdesc"><mark class="h-ADV-006" data-find="ADV-006">Figure 2</mark>. Effect heterogeneities for the &#x27;discrimination&#x27;-effect by experiment and occupational field.Note: Points show average marginal effects with 95% confidence intervals; p-values are from Wald tests of equal FE and FS effects within each occupational field. Source: own calculations based on the publicly available data from<span class="cite">Forster and Neugebauer (2024)</span>, https://osf.io/x2tcp. The syntax file to reproduce these results can be found here: https://osf.io/qac86.</div></div><div class="figure"><div class="cap">Table 1 .</div><table><tr><td></td><td colspan="2">Employers who</td><td colspan="2">Employers who</td><td>Δ o -b</td><td>Wald test</td></tr><tr><td></td><td colspan="2">participated only in</td><td colspan="2">participated in both</td><td></td><td></td></tr><tr><td></td><td>the FE (o)</td><td></td><td colspan="2">experiments (b)</td><td></td><td></td></tr><tr><td></td><td>PP</td><td>Std. Err.</td><td>PP</td><td>Std. Err.</td><td></td><td></td></tr><tr><td>Applicant education</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Abitur only</td><td>0.505</td><td>(0.014)</td><td>0.646</td><td>(0.031)</td><td>-0.141</td><td>16.87</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td>(<mark class="h-ADV-006" data-find="ADV-006">p &lt; 0.001</mark>)</td></tr><tr><td>Abitur + some college</td><td>0.540</td><td>(0.014)</td><td>0.632</td><td>(0.030)</td><td>-0.092</td><td>7.87</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td>(p = 0.005)</td></tr><tr><td>Applicant ethnic</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>background</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>German name</td><td>0.558</td><td>(0.014)</td><td>0.673</td><td>(0.030)</td><td>-0.115</td><td>12.08</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td>(p &lt; 0.001)</td></tr><tr><td>Turkish name</td><td>0.488</td><td>(0.014)</td><td>0.603</td><td>(0.031)</td><td>-0.116</td><td>11.41</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td>(p &lt; 0.001)</td></tr></table><div class="figdesc">Estimated invitation probabilities in the FE depending on the selected sample.</div></div><div class="figure"><div class="cap">Table 2 .</div><table><tr><td>Apprenticeship occupation / Occupational field</td><td>New</td><td>New</td><td>New</td></tr><tr><td></td><td>apprentices</td><td>apprentices</td><td>apprentices</td></tr><tr><td></td><td>(2023)</td><td>with HEEQ</td><td>with foreign</td></tr><tr><td></td><td></td><td>(2023)</td><td>origin (2023)</td></tr><tr><td>Electronics technician for automation technology</td><td>2,352</td><td>44%</td><td>6%</td></tr><tr><td>Microtechnologist</td><td>174</td><td>53%</td><td>9%</td></tr><tr><td>Electronics technician for information &amp; systems</td><td>186</td><td>60%</td><td>5%</td></tr><tr><td>technology</td><td></td><td></td><td></td></tr><tr><td>Aircraft electronics technician</td><td>120</td><td>40%</td><td>5%</td></tr><tr><td>IT systems electronics technician</td><td>1,383</td><td>37%</td><td>7%</td></tr><tr><td>Mechatronic and electronic occupations</td><td>4,215</td><td>43%</td><td>6%</td></tr><tr><td>Biology laboratory technician</td><td>489</td><td>79%</td><td>2%</td></tr><tr><td>Dairy laboratory technician</td><td>150</td><td>36%</td><td>2%</td></tr><tr><td>Chemical laboratory technician</td><td>1,650</td><td>68%</td><td>5%</td></tr><tr><td>Pharmaceutical technician</td><td>273</td><td>55%</td><td>7%</td></tr><tr><td>Physics laboratory technician</td><td>114</td><td>63%</td><td>5%</td></tr><tr><td>Materials tester</td><td>270</td><td>46%</td><td>6%</td></tr><tr><td>Laboratory occupations</td><td>2,946</td><td>65%</td><td>4%</td></tr><tr><td>Administrative assistant</td><td>6,780</td><td>52%</td><td>3%</td></tr><tr><td>Specialist for labour market services</td><td>705</td><td>52%</td><td>6%</td></tr><tr><td>Social insurance clerk</td><td>2,442</td><td>60%</td><td>4%</td></tr><tr><td>Management assistant in healthcare</td><td>2,241</td><td>60%</td><td>4%</td></tr><tr><td>Specialist for media and information services</td><td>570</td><td>70%</td><td>2%</td></tr><tr><td>Administration occupations</td><td>12,738</td><td>56%</td><td>3%</td></tr><tr><td>Management assistant for marketing communication</td><td>1,134</td><td>80%</td><td>4%</td></tr><tr><td>Management assistant for dialog marketing</td><td>774</td><td>35%</td><td>7%</td></tr><tr><td>Management assistant for audiovisual media</td><td>180</td><td>92%</td><td>2%</td></tr><tr><td>Digital &amp; print media specialist</td><td>2,169</td><td>64%</td><td>6%</td></tr><tr><td>Bookseller</td><td>504</td><td>78%</td><td>1%</td></tr><tr><td>Advertisement, marketing, and media occupations</td><td>4,761</td><td>66%</td><td>5%</td></tr></table><div class="figdesc">Additional information on the selected occupations of<span class="cite">Forster and Neugebauer (2024)</span>.</div></div><div class="note">In<span class="cite">Forster and Neugebauer&#x27;s (2024)</span> supplementary material only the comparison between restricted and full FE sample is provided.</div><div class="note">Replication Research (R2), 2026, vol 2, 10.17879/replicationresearch-2026-9580 | 4</div><div class="note">Replication Research (R2), 2026, vol 2, 10.17879/replicationresearch-2026-9580 | 5</div><div class="note">In the German apprenticeship market, recruitment typically begins around one year before the start of training, particularly for many company-based apprenticeship positions. We use 2023 apprenticeship-entry statistics as a contextual benchmark because the vacancies in the field experiment were advertised in 2022 and appear to have concerned training positions commencing in Replication Research (R2), 2026, vol 2, 10.17879/replicationresearch-2026-9580 | 6</div><div class="note">Replication Research (R2), 2026, vol 2, 10.17879/replicationresearch-2026-9580 | 9</div><div class="note">Replication Research (R2), 2026, vol 2, 10.17879/replicationresearch-2026-9580 | 12</div><div class="note">Replication Research (R2), 2026, vol 2, 10.17879/replicationresearch-2026-9580 | 13</div><div class="note">Replication Research (R2), 2026, vol 2, 10.17879/replicationresearch-2026-9580 | 15</div><details class="refs"><summary>References</summary><p>Funding<mark class="h-funding-transparency" data-find="funding-transparency">No funding was received.</mark></p><p>Preregistration<mark class="h-study-registration" data-find="study-registration">None of the analyses underlying this manuscript were preregistered</mark><mark class="h-ADV-005" data-find="ADV-005">.</mark></p><p>AI Use StatementOpenAI&#x27;s ChatGPT (GPT-5.5) was used during the preparation and review of this manuscript. The tool was used exclusively for language-related support, including translation between German and English and language editing to improve grammar, clarity, readability, and style. No AI tools were used for data analysis, statistical analyses, coding, interpretation of results, or generation of scientific conclusions. All AI-generated suggestions were critically reviewed, verified, and, where necessary, revised by the authors before incorporation into the manuscript. The authors take full responsibility for the accuracy, integrity, and final content of the manuscript. Replication Research (R2), 2026, vol 2, 10.17879/replicationresearch-2026-9580 | 16 Too Soon to Dismiss? Replication Research (R2), 2026, vol 2, 10.17879/replicationresearch-2026-9580 | 17 Too Soon to Dismiss?</p><p>
+				
+					R2
+				
+				
+					R2
+				
+			</p><p>Data: <span class="cite">https://osf.io/x2tcp</span> (provided by the original study) Open Code: <span class="cite">https://osf.io/qac86</span> </p><p>Availability of data and materialsAll analyses can be reproduced. The original dataset by <span class="cite">Forster and Neugebauer (2024)</span> can be found here: <span class="cite">https://osf.io/x2tcp</span>. The syntax for this reanalysis is available here: <span class="cite">https://osf.io/qac86</span>.</p><p>Competing interests<mark class="h-conflicts-of-interest" data-find="conflicts-of-interest">The authors declare that they have no competing interests.</mark></p><p>Author ContributionsBenjamin Schimke: Conceptualization, Formal analysis, Investigation, Methodology, Visualization, Validation, Writing -original draft, Writing -review &amp; editing.Silvia Annen: Writing -original draft, Writing -review &amp; editing.Melanie Hochmuth: Writing -original draft, Writing -review &amp; editing.<mark class="h-author-contributions-credit" data-find="author-contributions-credit">All authors read and approved the final manuscript</mark>.</p><p>Declarations</p><p>
+
+
+	
+		Berufliche Geschlechtersegregation
+		
+			JulianeAchatz
+		
+	
+	
+		Arbeitsmarktsoziologie: Probleme, Theorien, empirische Befunde
+		
+			MAbraham
+		
+		
+			THinz
+		
+		Wiesbaden
+		
+			Springer VS
+			2018
+			
+		
+	
+	rd ed
+	Achatz, Juliane. 2018. &quot;Berufliche Geschlechtersegregation.&quot; Pp. 389-436 in Arbeitsmarktsoziologie: Probleme, Theorien, empirische Befunde, edited by M. Abraham and T. Hinz. 3rd ed. Wiesbaden: Springer VS.
+
+
+
+	
+		Statistical Theories of Discrimination in Labor Markets
+		
+			DennisJAigner
+		
+		
+			GlenGCain
+		
+		10.2307/2522871
+	
+	
+		Industrial and Labor Relations Review
+		
+			30
+			2
+			
+			1977
+		
+	
+	Aigner, Dennis J., and Glen G. Cain. 1977. &quot;Statistical Theories of Discrimination in Labor Markets.&quot; Industrial and Labor Relations Review 30(2):175-187. doi:10.2307/2522871.
+
+
+
+	
+		The Nature of Prejudice
+		
+			GordonWAllport
+		
+		
+			1954
+			Addison-Wesley
+			Reading, MA
+		
+	
+	Allport, Gordon W. 1954. The Nature of Prejudice. Reading, MA: Addison-Wesley.
+
+
+
+	
+		The Theory of Discrimination
+		
+			KennethJArrow
+		
+		Orley Ashenfelter and Albert Rees
+		
+			1973
+			Princeton University Press
+			
+			Princeton, NJ
+		
+	
+	in Discrimination in Labor Markets
+	Arrow, Kenneth J. 1973. &quot;The Theory of Discrimination.&quot; Pp. 3-33 in Discrimination in Labor Markets, edited by Orley Ashenfelter and Albert Rees. Princeton, NJ: Princeton University Press.
+
+
+
+	
+		
+		
+			KatrinAuspurg
+		
+		
+			ThomasHinz
+		
+	
+	
+		Factorial Survey Experiments
+		
+			175
+			2015
+			Sage
+			Thousand Oaks
+		
+	
+	Auspurg, Katrin, and Thomas Hinz. 2015. Factorial Survey Experiments. Vol. 175. Thousand Oaks: Sage.
+
+
+
+	
+		Is There Less Discrimination in Occupations Where Recruitment Is Difficult?
+		
+			StijnBaert
+		
+		
+			BartCockx
+		
+		
+			NielsGheyle
+		
+		
+			CoraVandamme
+		
+		10.1177/0019793915570873
+	
+	
+		ILR Review
+		
+			68
+			3
+			
+			2015
+		
+	
+	Baert, Stijn, Bart Cockx, Niels Gheyle, and Cora Vandamme. 2015. &quot;Is There Less Discrimination in Occupations Where Recruitment Is Difficult?&quot; ILR Review 68(3):467-500. doi:10.1177/0019793915570873.
+
+
+
+	
+		The Economics of Discrimination. 2 nd ed
+		
+			GarySBecker
+		
+		
+			1971
+			University of Chicago Press
+			Chicago
+		
+	
+	Becker, Gary S. 1971. The Economics of Discrimination. 2 nd ed. Chicago: University of Chicago Press.
+
+
+
+	
+		Unterschiedliche Berufsinteressen als Einflussfaktor für die Einmündungschancen in betriebliche Ausbildung? Ein Vergleich zwischen männlichen und weiblichen Jugendlichen mit und ohne Migrationshintergrund
+		
+			UrsulaBeicht
+		
+		
+			GünterWalden
+		
+		10.1007/s12651-015-0193-6
+	
+	
+		Journal for Labour Market Research
+		
+			48
+			4
+			
+			2015
+		
+	
+	Beicht, Ursula, and Günter Walden. 2015. &quot;Unterschiedliche Berufsinteressen als Einflussfaktor für die Einmündungschancen in betriebliche Ausbildung? Ein Vergleich zwischen männlichen und weiblichen Jugendlichen mit und ohne Migrationshintergrund.&quot; Journal for Labour Market Research 48(4):325-46. doi:10.1007/s12651-015-0193-6.
+
+
+
+	
+		
+			ArbeitBundesagentur Für
+		
+		
+	
+	
+		Interaktive Statistiken: Ausbildungsmarkt -Bewerber und Berufsausbildungsstellen nach Zielberuf
+		Deutschland, alle Bewerbungsarten
+		
+			2026
+			17
+			2026
+		
+	
+	Bankkaufmann/-frau
+	Bundesagentur für Arbeit. 2026. &quot;Interaktive Statistiken: Ausbildungsmarkt - Bewerber und Berufsausbildungsstellen nach Zielberuf (Bankkaufmann/-frau, Deutschland, alle Bewerbungsarten).&quot; Nürnberg: Bundesagentur für Arbeit. Retrieved September 17, 2026 (https://statistik.arbeitsagentur.de/DE/Navigation/Statistiken/Interaktive-Sta tistiken/Ausbildungsmarkt/Ausbildungsmarkt-Nav.html).
+
+
+
+	
+		Occupation-Based Measures-An Overview and Discussion
+		
+			BernhardChristoph
+		
+		
+			BrittaMatthes
+		
+		
+			ChristianEbner
+		
+		10.1007/s11577-020-00673-4
+	
+	
+		Kölner Zeitschrift für Soziologie und Sozialpsychologie
+		
+			72
+			S1
+			
+			2020
+		
+	
+	Christoph, Bernhard, Britta Matthes, and Christian Ebner. 2020. &quot;Occupation-Based Measures-An Overview and Discussion.&quot; Kölner Zeitschrift für Soziologie und Sozialpsychologie 72(S1):41-78. doi:10.1007/s11577-020-00673-4.
+
+
+
+	
+		Studienabbruch und Einstellungschancen auf dem Ausbildungsmarkt. Ein faktorieller Survey mit Arbeitgeber/innen
+		
+			AnnabellDaniel
+		
+		
+			MartinNeugebauer
+		
+		
+			RainerWatermann
+		
+		10.1007/s11618-019-00905-0
+	
+	
+		Zeitschrift für Erziehungswissenschaft
+		
+			22
+			5
+			
+			2019
+		
+	
+	Daniel, Annabell, Martin Neugebauer, and Rainer Watermann. 2019. &quot;Studienabbruch und Einstellungschancen auf dem Ausbildungsmarkt. Ein faktorieller Survey mit Arbeitgeber/innen.&quot; Zeitschrift für Erziehungswissenschaft 22(5):1147-74. doi:10.1007/s11618-019-00905-0.
+
+
+
+	
+		Employers as Key Gatekeepers in School-to-Work Transitions: A Review of Experimental Research Using Factorial Surveys and Correspondence Tests
+		
+			DiStasio
+		
+		
+			PatrickValentina
+		
+		
+			Mcdonald
+		
+	
+	
+		Handbook of Education and Work
+		
+			HJMaarten
+		
+		
+			DieterWolbers
+		
+		
+			Verhaest
+		
+		Cheltenham, UK
+		
+			Edward Elgar Publishing
+			2025
+			
+		
+	
+	Di Stasio, Valentina, and Patrick McDonald. 2025. &quot;Employers as Key Gatekeepers in School-to-Work Transitions: A Review of Experimental Research Using Factorial Surveys and Correspondence Tests.&quot; Pp. 375-95 in Handbook of Education and Work, edited by Maarten H. J. Wolbers and Dieter Verhaest. Cheltenham, UK: Edward Elgar Publishing.
+
+
+
+	
+		The Hiring Value of Digital Micro-Credentials. Evidence from a Discrete Choice Experiment in Germany
+		
+			MartinEhlert
+		
+		
+			BenjaminSchimke
+		
+		10.31235/osf.io/8a7h6_v1
+	
+	
+		SocArXiv
+		
+			2026
+		
+	
+	Ehlert, Martin, and Benjamin Schimke. 2026. &quot;The Hiring Value of Digital Micro-Credentials. Evidence from a Discrete Choice Experiment in Germany.&quot; SocArXiv. doi:10.31235/osf.io/8a7h6_v1.
+
+
+
+	
+		Factorial Survey Experiments to Predict Real-World Behavior: A Cautionary Tale from Hiring Studies
+		
+			AndreaForster
+		
+		
+			MartinNeugebauer
+		
+		10.15195/v11.a32
+	
+	
+		Sociological Science
+		
+			11
+			
+			2024
+		
+	
+	Forster, Andrea, and Martin Neugebauer. 2024. &quot;Factorial Survey Experiments to Predict Real-World Behavior: A Cautionary Tale from Hiring Studies.&quot; Sociological Science 11:886-906. doi:10.15195/v11.a32.
+
+
+
+	
+		Validating Factorial Survey Experiments: Response to Comment
+		
+			AndreaForster
+		
+		
+			MartinNeugebauer
+		
+		10.15195/v12.a6
+	
+	
+		Sociological Science
+		
+			12
+			
+			2025
+		
+	
+	Forster, Andrea, and Martin Neugebauer. 2025. &quot;Validating Factorial Survey Experiments: Response to Comment.&quot; Sociological Science 12:106-14. doi:10.15195/v12.a6.
+
+
+
+	
+		Alle dualen Ausbildungsberufe (ggf. inkl. Vorgänger) mit ausgewählten Indikatoren zur dualen Berufsausbildung
+		
+			StephanKroll
+		
+		
+			RobynSchmidt
+		
+		
+			AlexandraUhly
+		
+		
+			2025. 2023
+			Deutschland; Bonn
+		
+		
+			Bundesinstitut für Berufsbildung (BIBB)
+		
+	
+	Kroll, Stephan, Robyn Schmidt, and Alexandra Uhly. 2025. Alle dualen Ausbildungsberufe (ggf. inkl. Vorgänger) mit ausgewählten Indikatoren zur dualen Berufsausbildung, Deutschland 2023. Bonn: Bundesinstitut für Berufsbildung (BIBB).
+
+
+
+	
+		Are Recruiters Driving Gender Segregation? Evidence from the German Apprenticeship Market
+		
+			LuisaMinssen
+		
+		
+			MarkLevels
+		
+		
+			HaraldPfeifer
+		
+		
+			CarolineWehner
+		
+		10.1177/23970022241300060
+	
+	
+		German Journal of Human Resource Management
+		
+			39
+			4
+			
+			2025
+		
+	
+	Minssen, Luisa, Mark Levels, Harald Pfeifer, and Caroline Wehner. 2025. &quot;Are Recruiters Driving Gender Segregation? Evidence from the German Apprenticeship Market.&quot; German Journal of Human Resource Management 39(4):336-66. doi:10.1177/23970022241300060.
+
+
+
+	
+		What Does Successful University Graduation Signal to Employers? A Factorial Survey Experiment on Sheepskin Effects
+		
+			Neugebauer
+		
+		
+			JanPMartin
+		
+		
+			ThijsHeisig
+		
+		
+			Bol
+		
+		10.1093/esr/jcaf028
+	
+	
+		European Sociological Review
+		
+			42
+			2
+			
+			2026
+		
+	
+	Neugebauer, Martin, Jan P. Heisig, and Thijs Bol. 2026. &quot;What Does Successful University Graduation Signal to Employers? A Factorial Survey Experiment on Sheepskin Effects.&quot; European Sociological Review 42(2):165-82. doi:10.1093/esr/jcaf028.
+
+
+
+	
+		Walking the Talk? What Employers Say Versus What They Do
+		
+			DevahPager
+		
+		
+			LincolnQuillian
+		
+		10.1177/000312240507000301
+	
+	
+		American Sociological Review
+		
+			70
+			3
+			
+			2005
+		
+	
+	Pager, Devah, and Lincoln Quillian. 2005. &quot;Walking the Talk? What Employers Say Versus What They Do.&quot; American Sociological Review 70(3):355-80. doi:10.1177/000312240507000301.
+
+
+
+	
+		Intergroup Contact Theory
+		
+			ThomasFPettigrew
+		
+		10.1146/annurev.psych.49.1.65
+	
+	
+		Annual Review of Psychology
+		
+			49
+			
+			1998
+		
+	
+	Pettigrew, Thomas F. 1998. &quot;Intergroup Contact Theory.&quot; Annual Review of Psychology 49:65-85. doi:10.1146/annurev.psych.49.1.65.
+
+
+
+	
+		What Can We Learn from Factorial Surveys about Human Behavior?
+		
+			KnutPetzold
+		
+		
+			TobiasWolbring
+		
+		10.1027/1614-2241/a000161
+	
+	
+		Methodology
+		
+			15
+			1
+			
+			2019
+		
+	
+	Petzold, Knut, and Tobias Wolbring. 2019. &quot;What Can We Learn from Factorial Surveys about Human Behavior?&quot; Methodology 15(1):19-30. doi:10.1027/1614-2241/a000161.
+
+
+
+	
+		The Statistical Theory of Racism and Sexism
+		
+			EdmundSPhelps
+		
+	
+	
+		American Economic Review
+		
+			62
+			4
+			
+			1972
+		
+	
+	Phelps, Edmund S. 1972. &quot;The Statistical Theory of Racism and Sexism.&quot; American Economic Review 62(4):659-61.
+
+
+
+	
+		Invalidating Factorial Survey Experiments Using Invalid Comparisons Is Bad Practice: Learning from Forster and Neugebauer (2024)
+		
+			JustinPickett
+		
+		10.15195/v12.a5
+	
+	
+		Sociological Science
+		
+			12
+			
+			2025
+		
+	
+	Pickett, Justin. 2025. &quot;Invalidating Factorial Survey Experiments Using Invalid Comparisons Is Bad Practice: Learning from Forster and Neugebauer (2024).&quot; Sociological Science 12:97-105. doi:10.15195/v12.a5.
+
+
+
+	
+		
+			MarcPiopiunik
+		
+		
+			GuidoSchwerdt
+		
+		
+			LisaSimon
+		
+		
+			LudgerWoessmann
+		
+		10.1016/j.euroecorev.2020.103374
+	
+	
+		Skills, Signals, and Employability: An Experimental Investigation
+		
+			2020
+			123
+			103374
+		
+	
+	Piopiunik, Marc, Guido Schwerdt, Lisa Simon, and Ludger Woessmann. 2020. &quot;Skills, Signals, and Employability: An Experimental Investigation.&quot; European Economic Review 123:103374. doi:10.1016/j.euroecorev.2020.103374.
+
+
+
+	
+		Nachweise für berufliche Qualifikationen oder doch nur ein Motivationssignal? Zur Wirkung non-formaler Weiterbildungszertifikate in der Personalauswahl
+		
+			BenjaminSchimke
+		
+		10.1007/s11577-023-00932-0
+	
+	
+		Kölner Zeitschrift für Soziologie und Sozialpsychologie
+		
+			75
+			4
+			
+			2023
+		
+	
+	Schimke, Benjamin. 2023. &quot;Nachweise für berufliche Qualifikationen oder doch nur ein Motivationssignal? Zur Wirkung non-formaler Weiterbildungszertifikate in der Personalauswahl.&quot; Kölner Zeitschrift für Soziologie und Sozialpsychologie 75(4):451-75. doi:10.1007/s11577-023-00932-0.
+
+
+
+	
+		Hiring Value of Skill Signals in Occupations with Different Automation Risks: Evidence from a Survey Experiment in Germany
+		
+			BenjaminSchimke
+		
+		10.1186/s12651-026-00433-5
+	
+	
+		Journal for Labour Market Research
+		
+			60
+			1
+			9
+			2026
+		
+	
+	Schimke, Benjamin. 2026. &quot;Hiring Value of Skill Signals in Occupations with Different Automation Risks: Evidence from a Survey Experiment in Germany.&quot; Journal for Labour Market Research 60(1):9. doi:10.1186/s12651-026-00433-5.
+
+
+
+	
+		
+			StatistischesBundesamt
+		
+		Berufsbildungsstatistik 2023: Statistischer Bericht
+		Wiesbaden
+		
+			Statistisches Bundesamt
+			2024
+		
+	
+	Statistisches Bundesamt. 2024. Berufsbildungsstatistik 2023: Statistischer Bericht. Wiesbaden: Statistisches Bundesamt.
+
+
+
+	
+		
+			LesterCThurow
+		
+		Generating Inequality: Mechanisms of Distribution in the U.S. Economy
+		New York
+		
+			Basic Books
+			1975
+		
+	
+	Thurow, Lester C. 1975. Generating Inequality: Mechanisms of Distribution in the U.S. Economy. New York: Basic Books.
+
+
+				</p></details>
+  </div>
+  <div class="sidebar" id="sidebar">
+    <div class="summary-bar">
+      <div class="s"><b>25</b>highlight(s)</div>
+      <div class="s"><b>34</b>finding(s)</div>
+      <div class="s"><b>9</b>anchored</div>
+    </div>
+<h3 class="panel-src">ReproAI reproducibility <span class="cnt">6</span></h3><article class="card yellow" id="card-adv-001"><div class="card-head"><span class="badge yellow">P2</span><span class="card-id">ADV-001</span><a href="#mark-adv-001" class="jump" title="7 highlight(s)">7&times;</a></div><h4>The manuscript reports Wald test statistics and p-values but omits the degrees of freedom on the F tests in Table 1 and the Figures 1-2 comparisons</h4><div class="card-body">Table 1 gives &#x27;Wald test 16.87 (p &lt; 0.001), 7.87 (p = 0.005), 12.08 (p &lt; 0.001), 11.41 (p &lt; 0.001)&#x27; without df. Figure 1/2 notes say &#x27;p-values are from Wald tests of equal FE and FS effects&#x27; but do not report the F or df. The only F with df in the manuscript is the footnote-5 model fit (F(25, 3001) = 5.61) and the Section 1 test (F(1, 479) = 0.48, F(1, 3001) = 10.48). These are all cluster-robust F tests with df2 = G-1 = 479 (restricted) or 3001 (full). R2&#x27;s editorial standard requires degrees of freedom on test statistics.<br><br><strong>Impact:</strong> Readers cannot evaluate the precision of the FE-FS comparisons in Figures 1-2 or the four Table 1 Wald tests; several p-values are reported only in the figure notes or as &#x27;p &lt; 0.001&#x27; without a statistic.</div></article><article class="card yellow" id="card-adv-002"><div class="card-head"><span class="badge yellow">P2</span><span class="card-id">ADV-002</span><a href="#mark-adv-002" class="jump" title="3 highlight(s)">3&times;</a></div><h4>No 95% confidence intervals are reported for the central effects (predicted probabilities in Table 1 and average marginal effects in Figures 1-2)</h4><div class="card-body">Table 1 reports PP and Std. Err. only. Figures 1-2 show 95% CI error bars graphically and the notes say &#x27;Points show average marginal effects with 95% confidence intervals&#x27;, but no numeric CIs are given in the text, and the Section 1 test reports only the point difference (0.032) and p-value (0.490). R2&#x27;s editorial standard requires 95% confidence intervals on at least the central effects.<br><br><strong>Impact:</strong> The uncertainty of the key comparisons (the 59% reduction of the FE-FS discrepancy and the field-specific AMEs) is not reported numerically; the reader cannot judge precision independently of the figures.</div></article><article class="card yellow" id="card-adv-003"><div class="card-head"><span class="badge yellow">P2</span><span class="card-id">ADV-003</span><span class="jump off">no anchor</span></div><h4>The reanalysis code (OSF qac86) is published with no license, and the reanalysis relies on the original study&#x27;s data under a CC BY 4.0 license that is not re-stated for the reanalysis</h4><div class="card-body">The OSF API for qac86 reports no license; the reanalysis.do re-uses the original validation_fe.dta / validation_fs.dta (x2tcp, CC BY 4.0, license 563c1cf88c5e4a3877f9e96a). The manuscript links both OSF projects but does not state the license of the reanalysis code or the data-use/redistribution terms, and does not note that the original data are CC BY 4.0.<br><br><strong>Impact:</strong> Re-use of the reanalysis code and the reproduced results by third parties (and automated/AI processing, which the journal requires) is legally ambiguous without an explicit license on qac86 and a clear data-license statement.</div></article><article class="card grey" id="card-adv-004"><div class="card-head"><span class="badge grey">P3</span><span class="card-id">ADV-004</span><span class="jump off">no anchor</span></div><h4>reanalysis.do is not fully self-contained: it assumes the original study&#x27;s folder layout and re-creates the pooled dataset only if missing</h4><div class="card-body">The do-file sets global workingDir &#x27;..&#x27; and expects the original replication package&#x27;s 00_data/02_posted/03_tables/04_figures/05_logs folders. It creates validation_significance_test.dta only if it does not already exist (capture confirm file ... if _rc). It writes Table1.xlsx to $tables and exports JPGs to $figures, which must exist. This mirrors the original package structure, so a re-user must download the original replication package and arrange the folders as expected.<br><br><strong>Impact:</strong> Minor: prevents a one-click rerun on a clean checkout, but the reanalysis is well-commented and the dependency on the original package is documented in the header.</div></article><article class="card grey" id="card-adv-005"><div class="card-head"><span class="badge grey">P3</span><span class="card-id">ADV-005</span><a href="#mark-adv-005" class="jump" title="1 highlight(s)">1&times;</a></div><h4>The reanalysis does not state a preregistration or analysis plan; the original study was preregistered but the reanalysis is explicitly not</h4><div class="card-body">The manuscript states &#x27;None of the analyses underlying this manuscript were preregistered.&#x27; RegCheck.app detected no preregistration in the manuscript (status no_preregistration). The original Forster &amp; Neugebauer (2024) study was preregistered, but this reanalysis is an exploratory re-analysis of publicly available data.<br><br><strong>Impact:</strong> No deviation from a stated plan is possible; the exploratory nature is transparently disclosed. Not a defect, but a reviewer may wish to know which analyses were confirmatory vs exploratory.</div></article><article class="card grey" id="card-adv-006"><div class="card-head"><span class="badge grey">P3</span><span class="card-id">ADV-006</span><a href="#mark-adv-006" class="jump" title="7 highlight(s)">7&times;</a></div><h4>Several p-values are given only as &#x27;p &lt; 0.001&#x27; or in figure notes rather than as a test statistic with df; the model fit for Figure 2 is not reported</h4><div class="card-body">reanalysis.do computes the Figure 2 model fit (F(22, 3001) = 6.22, p &lt; 0.001, R2 = 0.021, adjR2 = 0.018) but this is not reported in the manuscript (only the Figure 1 fit is in footnote 5). The Section 1 restricted-sample test reports only &#x27;a difference of 0.032 with a p-value of 0.490&#x27; without the F statistic or df.<br><br><strong>Impact:</strong> Asymmetry: the Figure 1 model fit is reported but not the Figure 2 fit; the Section 1 formal test is described but its F/df are not given in the text (they appear only in the reanalysis.do).</div></article><h3 class="panel-src">Editorial form / desk check <span class="cnt">25</span></h3><article class="card green" id="card-ai-use-statement"><div class="card-head"><span class="badge green">MET</span><span class="card-id">ai-use-statement</span><span class="jump off">no anchor</span></div><h4>AI Use Statement</h4><div class="card-body">AI Use Statement present: OpenAI&#x27;s ChatGPT (GPT-5.5) used only for language support (German-English translation and editing); no AI used for data analysis, statistics, coding or interpretation. [Met]</div></article><article class="card green" id="card-analysis-plan"><div class="card-head"><span class="badge green">MET</span><span class="card-id">analysis-plan</span><span class="jump off">no anchor</span></div><h4>Analysis Plan</h4><div class="card-body">Four objectives are stated (restricted-sample test; systematic differences between selected/excluded employers; effect heterogeneity for the educational signal; extension to ethnic background). The analysis plan is transparent; the reanalysis is exploratory and not preregistered. [Met]</div></article><article class="card yellow" id="card-analytic-codetransparency"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">analytic-codetransparency</span><span class="jump off">no anchor</span></div><h4>Analytic CodeTransparency</h4><div class="card-body">reanalysis.do (OSF qac86) reproduces all four sections exactly in an independent R reimplementation, and is well-commented. It assumes the original package&#x27;s folder layout (00_data...05_logs), requires Stata 17, and writes tables/figures to $tables/$figures; add a README (folder layout, Stata version, dependencies) and create the output folders if absent (ADV-004). The reanalysis code has no license (ADV-003). [Before peer review]</div></article><article class="card green" id="card-author-contributions-credit"><div class="card-head"><span class="badge green">MET</span><span class="card-id">author-contributions-credit</span><a href="#mark-author-contributions-credit" class="jump" title="1 highlight(s)">1&times;</a></div><h4>Author Contributions (CRediT)</h4><div class="card-body">CRediT roles listed for all three authors (Schimke: Conceptualization, Formal analysis, Investigation, Methodology, Visualization, Validation, Writing - original draft/review &amp; editing; Annen and Hochmuth: Writing - original draft/review &amp; editing), plus &#x27;All authors read and approved the final manuscript&#x27;. [Met]</div></article><article class="card green" id="card-conflicts-of-interest"><div class="card-head"><span class="badge green">MET</span><span class="card-id">conflicts-of-interest</span><a href="#mark-conflicts-of-interest" class="jump" title="1 highlight(s)">1&times;</a></div><h4>Conflicts of Interest</h4><div class="card-body">&#x27;The authors declare that they have no competing interests.&#x27; [Met]</div></article><article class="card yellow" id="card-data-repository-standards"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">data-repository-standards</span><span class="jump off">no anchor</span></div><h4>Data Repository Standards</h4><div class="card-body">The data (OSF x2tcp) are CC BY 4.0; the reanalysis code (OSF qac86) has no license. State both licenses and the data-use/automated-processing/redistribution terms in the Availability statement (ADV-003). [Before peer review]</div></article><article class="card green" id="card-data-transparency"><div class="card-head"><span class="badge green">MET</span><span class="card-id">data-transparency</span><span class="jump off">no anchor</span></div><h4>Data Transparency</h4><div class="card-body">The original dataset by Forster and Neugebauer (2024) is at https://osf.io/x2tcp (CC BY 4.0). The reanalysis produces no new raw data. [Met]</div></article><article class="card yellow" id="card-effect-size-reporting"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">effect-size-reporting</span><span class="jump off">no anchor</span></div><h4>Effect Size Reporting</h4><div class="card-body">Report the 95% confidence intervals numerically for the central effects: the four Table 1 predicted-probability differences, the field-specific average marginal effects in Figures 1-2 (currently shown only as CI error bars), and the Section 1 FE-FS difference. Model-fit effect sizes (R2adj) are reported for Figure 1 but not Figure 2. [Before peer review]</div></article><article class="card green" id="card-ethical-approval"><div class="card-head"><span class="badge green">MET</span><span class="card-id">ethical-approval</span><span class="jump off">no anchor</span></div><h4>Ethical Approval</h4><div class="card-body">Secondary analysis of an already-public, de-identified employer dataset from the original study (OSF x2tcp); no new data collection or human-subjects consent required. [Met]</div></article><article class="card green" id="card-funding-transparency"><div class="card-head"><span class="badge green">MET</span><span class="card-id">funding-transparency</span><a href="#mark-funding-transparency" class="jump" title="1 highlight(s)">1&times;</a></div><h4>Funding Transparency</h4><div class="card-body">&#x27;No funding was received.&#x27; [Met]</div></article><article class="card green" id="card-materials-transparency"><div class="card-head"><span class="badge green">MET</span><span class="card-id">materials-transparency</span><span class="jump off">no anchor</span></div><h4>Materials Transparency</h4><div class="card-body">All analyses use the original study&#x27;s publicly available data (OSF x2tcp) and the reanalysis syntax is public (OSF qac86). [Met]</div></article><article class="card green" id="card-open-access-availability-preprint"><div class="card-head"><span class="badge green">MET</span><span class="card-id">open-access-availability-preprint</span><span class="jump off">no anchor</span></div><h4>Open Access Availability (Preprint)</h4><div class="card-body">Published open access in Replication Research (vol 2, 2026) under CC BY 4.0 at https://doi.org/10.17879/replicationresearch-2026-9580. [Met]</div></article><article class="card green" id="card-osf-repository-links"><div class="card-head"><span class="badge green">MET</span><span class="card-id">osf-repository-links</span><span class="jump off">no anchor</span></div><h4>OSF / Repository Links</h4><div class="card-body">https://osf.io/x2tcp (data, CC BY 4.0) and https://osf.io/qac86 (reanalysis code) are public and live. [Met]</div></article><article class="card green" id="card-peer-review-transparency"><div class="card-head"><span class="badge green">MET</span><span class="card-id">peer-review-transparency</span><span class="jump off">no anchor</span></div><h4>Peer Review Transparency</h4><div class="card-body">The manuscript is unmasked (author names, affiliations and corresponding author on p. 1; no &#x27;masked for anonymous review&#x27; placeholders or separate cover page), suitable for R2&#x27;s open peer review. [Met]</div></article><article class="card green" id="card-plagiarism-check"><div class="card-head"><span class="badge green">MET</span><span class="card-id">plagiarism-check</span><span class="jump off">no anchor</span></div><h4>Plagiarism Check</h4><div class="card-body">Open-corpus PlagCheck (Europe PMC &amp; OpenAlex, 120 phrases): 0.6% text overlap across 3 sources (green). [Met]</div></article><article class="card green" id="card-references"><div class="card-head"><span class="badge green">MET</span><span class="card-id">references</span><span class="jump off">no anchor</span></div><h4>References</h4><div class="card-body">All 28 references are cited in the text and every in-text citation has a matching reference-list entry (manual cross-check; the ChetaMeck &#x27;5 orphan citations&#x27; are line-wrap artefacts). 0 retractions, 0 miscitations, 0 PubPeer comments; all DOI years match Crossref. [Met]</div></article><article class="card green" id="card-retractions"><div class="card-head"><span class="badge green">MET</span><span class="card-id">retractions</span><span class="jump off">no anchor</span></div><h4>Retractions</h4><div class="card-body">ChetaMeck RetractionWatch screen: 0 retracted references. [Met]</div></article><article class="card grey" id="card-run-through-problematic-paper-screener"><div class="card-head"><span class="badge grey">NOT CHECKED</span><span class="card-id">run-through-problematic-paper-screener</span><span class="jump off">no anchor</span></div><h4>Run through Problematic Paper Screener</h4><div class="card-body">Not run automatically; remains an Editorial Board manual check if desired. [Not checked]</div></article><article class="card grey" id="card-screen-authors-on-pubpeer"><div class="card-head"><span class="badge grey">NOT CHECKED</span><span class="card-id">screen-authors-on-pubpeer</span><span class="jump off">no anchor</span></div><h4>Screen authors on Pubpeer</h4><div class="card-body">ChetaMeck screened cited references on PubPeer (0 flagged); manual PubPeer screening of the submitting authors was not performed. [Not checked]</div></article><article class="card green" id="card-social-impact-responsibility"><div class="card-head"><span class="badge green">MET</span><span class="card-id">social-impact-responsibility</span><span class="jump off">no anchor</span></div><h4>Social Impact &amp; Responsibility</h4><div class="card-body">The section substantively engages societal relevance (educational inequality, ethnic discrimination, and the policy/practice implications of context-specific hiring effects) and sample representation (occupational composition, the ~16% FS response rate and the context-specificity caveat); it does not read as a generic conclusion. [Met]</div></article><article class="card yellow" id="card-statistical-reporting-issues"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">statistical-reporting-issues</span><a href="#mark-statistical-reporting-issues" class="jump" title="3 highlight(s)">3&times;</a></div><h4>Statistical Reporting Issues</h4><div class="card-body">Add the degrees of freedom (and the F statistic where only a p-value is given) to the Table 1 Wald tests (16.87, 7.87, 12.08, 11.41) and the Figure 1/2 FE-FS comparisons (report as F(1, 3001) = ...; F(1, 479) for the restricted sample). Report the Section 1 test as F(1, 479) = 0.48, and the Figure 2 model fit (F(22, 3001) = 6.22) for symmetry with Figure 1. Use APA no-leading-zero p-value style (p &lt; .001, p = .005) throughout. [Before peer review]</div></article><article class="card green" id="card-study-protocol"><div class="card-head"><span class="badge green">MET</span><span class="card-id">study-protocol</span><span class="jump off">no anchor</span></div><h4>Study Protocol</h4><div class="card-body">The reanalysis re-uses the original study&#x27;s design (FE 3,002 applications, Feb-Nov 2022; FS 480 employers, 3,840 vignettes; four occupational fields). The pooled linear-probability model with three-way interactions and cluster-robust SEs is described (the equation in Section 3), and the sample-restriction rationale is explained. [Met]</div></article><article class="card green" id="card-study-registration"><div class="card-head"><span class="badge green">MET</span><span class="card-id">study-registration</span><a href="#mark-study-registration" class="jump" title="1 highlight(s)">1&times;</a></div><h4>Study Registration</h4><div class="card-body">The reanalysis is transparently not preregistered (&#x27;None of the analyses underlying this manuscript were preregistered&#x27;). The original study (Forster &amp; Neugebauer 2024) was preregistered, but as a secondary reanalysis no separate registration is required. RegCheck.app found no preregistration (status no_preregistration). [Met]</div></article><article class="card green" id="card-supplementary-materials"><div class="card-head"><span class="badge green">MET</span><span class="card-id">supplementary-materials</span><span class="jump off">no anchor</span></div><h4>Supplementary Materials</h4><div class="card-body">The reanalysis relies on the original study&#x27;s replication package (OSF x2tcp) and the authors&#x27; reanalysis code (OSF qac86); both are public. No separate supplement is required for this Reproduction. [Met]</div></article><article class="card green" id="card-url-integrity"><div class="card-head"><span class="badge green">MET</span><span class="card-id">url-integrity</span><span class="jump off">no anchor</span></div><h4>URL Integrity</h4><div class="card-body">21 of 22 checked URLs/DOIs return HTTP 200 (published article DOI, OSF x2tcp and qac86, both Zenodo records, and all reference DOIs). 7 return publisher bot-blocks (403/406/429) on valid pages (Hogrefe, OUP, Annual Reviews, Sage, Sociological Science, JSTOR); the Bundesagentur-fur-Arbeit statistics URL is truncated in the reference but resolves. No broken links. [Met]</div></article><h3 class="panel-src">Editorial summary <span class="cnt">3</span></h3><article class="card grey" id="card-automated-manuscript-screening-metacheck-chetameck-plagcheck-links-regcheck-app"><div class="card-head"><span class="badge grey">INFO</span><span class="card-id">automated-manuscript-screening-metacheck-chetameck-plagcheck-links-regcheck-app</span><span class="jump off">no anchor</span></div><h4>Automated manuscript screening (MetaCheck, ChetaMeck, PlagCheck, links, RegCheck.app)</h4><div class="card-body">MetaCheck (remote server + GROBID XML): StatCheck no errors; no imprecise p-values; 2 non-significant p-values (p = 0.883 electronic, p = 0.153 media dropout) correctly framed (no &#x27;no effect&#x27;/&#x27;equivalent&#x27; claims); 1 F-test flagged without effect size (F(25, 3001) = 5.61) but R2adj = 0.019 is reported alongside; 0 R/Python, 6 Stata code files; no pinned environment; 22 stray OS files; 0 READMEs in 2 repositories; 27/28 data columns documented (1 not); 2/3 Psych-DS items present (9 files would need to move); reproducibility check found no R/Python to run.<br>ChetaMeck (filtered): funding and COI detected; data openly available; 13 OSF URLs, no preregistration (correct, reanalysis not preregistered); 28 references, 28 cited, 5 &#x27;orphan citation&#x27; flags that are line-wrap false positives (February/November 2022, Pickett&#x27;S, Kldb 2010, Arbeit 2026, Replicationresearch-2026); 0 miscitations, 0 retractions, 0 PubPeer comments; reference-accuracy check shows all DOI years match Crossref.<br>PlagCheck (Europe PMC &amp; OpenAlex, 120 of 374 phrases, seed 922937): 0.6% text overlap across 3 sources, 0.6% from sources not in the reference list (green).<br>RegCheck.app (psychology dimension set, private): no preregistration detected in the manuscript (status no_preregistration). The reanalysis is exploratory; the original Forster &amp; Neugebauer (2024) study was preregistered.<br>check_links.py: 21 of 22 checked URLs/DOIs return HTTP 200 (incl. the published article DOI, both OSF projects, both Zenodo records and all reference DOIs); 7 return publisher bot-blocks (403 Hogrefe/OUP/Annual Reviews/Sage, 406 Sociological Science, 429 JSTOR) on valid pages; the Bundesagentur-fur-Arbeit statistics URL is truncated in the reference (404 in ChetaMeck&#x27;s link check) but resolves via the reference list entry.</div></article><article class="card grey" id="card-manual-reference-cross-check-and-editorial-standards"><div class="card-head"><span class="badge grey">INFO</span><span class="card-id">manual-reference-cross-check-and-editorial-standards</span><span class="jump off">no anchor</span></div><h4>Manual reference cross-check and editorial standards</h4><div class="card-body">Reference consistency: all 28 reference-list entries are cited in the text and every in-text citation has a matching reference-list entry. The ChetaMeck &#x27;5 orphan citations&#x27; are line-wrap artefacts (e.g. &#x27;Pickett&#x27;S (2025)&#x27;, &#x27;Kldb (2010)&#x27;, &#x27;February, November (2022)&#x27;).<br>Open peer review unmasking: the manuscript is unmasked (author names, affiliations and corresponding author on p. 1; no &#x27;masked for anonymous review&#x27; placeholders or separate cover page), suitable for R2&#x27;s open peer review. MET.<br>APA statistical precision: three-decimal p-values are used throughout, but with leading zeros (p &lt; 0.001, p = 0.005) instead of APA style (p &lt; .001, p = .005); degrees of freedom are missing from the Table 1 Wald tests and the Figure 1/2 FE-FS comparisons (only the footnote-5 and Section 1 F tests give df); and no 95% confidence intervals are reported numerically for the central effects. REVISE.<br>Social Impact &amp; Responsibility: the section substantively engages educational inequality, ethnic discrimination, and the policy/practice implications of context-specific hiring effects, and discusses sample representation (the occupational composition and the low ~16% FS response rate); it does not read as a generic conclusion. MET.</div></article><article class="card grey" id="card-reproai-computational-audit-independent-r-4-6-1-reimplementation-of-the-authors-stata-reanalysis-do"><div class="card-head"><span class="badge grey">INFO</span><span class="card-id">reproai-computational-audit-independent-r-4-6-1-reimplementation-of-the-authors-stata-reanalysis-do</span><span class="jump off">no anchor</span></div><h4>ReproAI computational audit (independent R 4.6.1 reimplementation of the authors&#x27; Stata reanalysis.do)</h4><div class="card-body">Section 1 (restricted-sample test): FE full = 0.028, FE restricted = -0.018, FS = -0.050; restricted FE-FS diff = -0.032, F(1, 479) = 0.48, p = 0.490; full-sample diff = -0.078, F(1, 3001) = 10.48, p = 0.001; 59.2% reduction; n = 480 / 3002 employers. Exact.<br>Section 2 (Table 1): Abitur only 0.505(0.014)/0.646(0.031)/-0.141/16.87/p&lt;0.001; Abitur+college 0.540(0.014)/0.632(0.030)/-0.092/7.87/p=0.005; German 0.558(0.014)/0.673(0.030)/-0.115/12.08/p&lt;0.001; Turkish 0.488(0.014)/0.603(0.031)/-0.116/11.41/p&lt;0.001. Exact (including footnote-3 contrasts).<br>Section 3 (Figure 1): dropout AMEs - electronic FE=-0.008(0.039)/FS=0.001(0.046) p=0.883; laboratory FE=0.011(0.050)/FS=-0.120(0.052) p=0.061; administration FE=0.032(0.027)/FS=-0.062(0.026) p=0.014; media FE=0.065(0.038)/FS=-0.016(0.043) p=0.153. Model fit F(25, 3001) = 5.61, p &lt; 0.001, R2 = 0.022, adjR2 = 0.019, N = 6842, G = 3002. Exact.<br>Section 4 (Figure 2): migration AMEs - electronic FE=-0.166(0.039)/FS=-0.075(0.034) p=0.083; laboratory FE=-0.045(0.050)/FS=0.012(0.036) p=0.361; administration FE=-0.037(0.027)/FS=0.013(0.018) p=0.144; media FE=-0.055(0.038)/FS=0.005(0.025) p=0.191. Exact.<br>Stata-matching coding notes: factor base levels education=2, field=1, experiment=0; FE dropout recoded 0-&gt;2 (Abitur), 1-&gt;3 (Dropout); the design column for education level 1 is collinear (FE has only levels 2/3) and is dropped where aliased; cluster-robust SEs use the G/(G-1)*(N-1)/(N-K) correction and Wald F uses pf(F, 1, G-1).</div></article>
+  </div>
+</div>
+<script>
+function toggleTheme() {
+  var d = document.documentElement;
+  d.setAttribute('data-theme', d.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+}
+// clicking a card scrolls to its first highlight (if any)
+document.querySelectorAll('.card .jump').forEach(function(a) {
+  a.addEventListener('click', function(e) {
+    e.preventDefault();
+    var fid = this.closest('.card').id.replace('card-','');
+    var m = document.querySelector('mark[data-find="'+fid+'"]');
+    if (m) { m.scrollIntoView({behavior:'smooth', block:'center'});
+               m.style.outline='2px solid '+getComputedStyle(document.documentElement).getPropertyValue('--accent');
+               setTimeout(function(){m.style.outline='';},1500); }
+  });
+});
+// clicking a highlight scrolls to its card
+document.querySelectorAll('mark[data-find]').forEach(function(m) {
+  m.style.cursor='pointer';
+  m.addEventListener('click', function() {
+    var c = document.getElementById('card-'+this.getAttribute('data-find'));
+    if (c) { c.scrollIntoView({behavior:'smooth', block:'center'}); c.style.outline='2px solid #009dd0'; setTimeout(function(){c.style.outline='';},1500); }
+  });
+});
+</script>
+</body></html>

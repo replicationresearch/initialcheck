@@ -1,0 +1,150 @@
+{
+  "doi": "10.17879/replicationresearch-2026-9580",
+  "summary": [
+    "This is a Reproduction (reanalysis) of Forster and Neugebauer (2024), 'Factorial Survey Experiments to Predict Real-World Behavior: A Cautionary Tale from Hiring Studies' (Sociological Science 11:886-906), which used a correspondence field experiment (FE; 3,002 fictitious applications, Feb-Nov 2022) and a parallel factorial survey (FS; 480 employers, 3,840 vignette evaluations) on the German apprenticeship market. The reanalysis uses the original study's publicly available data (OSF x2tcp, CC BY 4.0) and code (OSF qac86) to argue that the original's broad conclusion - that FSs cannot predict real-world hiring - is overstated: restricting the FE to the same employers as the FS shrinks the FE-FS discrepancy by ~59%, and theoretically motivated effect heterogeneity by occupational field (labour-queue and statistical-discrimination theory) further qualifies the aggregate comparisons. The manuscript is unmasked, follows the R2 template, and includes CRediT, COI, funding, AI-use and Social Impact & Responsibility statements.",
+    "Computational reproducibility is exact. Stata is not installed, so the authors' reanalysis.do (OSF qac86) was reimplemented from first principles in R 4.6.1 with a manual design matrix and Stata-matching cluster-robust (G/(G-1)*(N-1)/(N-K)) and HC1 (N/(N-K)) covariance estimators. Every reported statistic reproduces exactly to the printed precision: Section 1 restricted-sample test (difference -0.032, F(1, 479) = 0.48, p = 0.490; full-sample -0.078, F(1, 3001) = 10.48, p = 0.001; 59.2% reduction); all four Table 1 Wald tests (16.87/7.87/12.08/11.41) and predicted probabilities/SEs; all eight Figure 1 dropout AMEs and the footnote-5 model fit (F(25, 3001) = 5.61, R2adj = 0.019, N = 6842, G = 3002); and all eight Figure 2 migration AMEs. No value is contradicted. Register: 0 P0 / 0 P1 / 3 P2 / 3 P3 (df, 95% CIs, code license, code portability, preregistration transparency, one unreported model fit).",
+    "Automated screening: MetaCheck (remote server + local GROBID XML) - StatCheck found no t/F errors, no imprecise p-values; 2 non-significant p-values (p = 0.883 electronic, p = 0.153 media dropout) are appropriately framed as 'no statistically detectable difference'/'do not indicate meaningful differences' rather than equivalence; the one flagged F-test without effect size (F(25, 3001) = 5.61) actually has R2adj = 0.019 reported alongside it; repository check finds 0 R/Python (6 Stata), no pinned environment, 22 stray OS files, 0 READMEs, and 27/28 data columns documented. ChetaMeck: funding and COI detected, data openly available, no preregistration (correct - the reanalysis is not preregistered), 0 retractions, 0 miscitations, 0 PubPeer comments; its '5 orphan citations' are line-wrap false positives (verified manually: all 28 references cited, all citations listed). PlagCheck (Europe PMC & OpenAlex, 120 of 374 phrases): 0.6% text overlap across 3 sources, green. RegCheck.app: no preregistration detected in the manuscript (the reanalysis is exploratory; the original study was preregistered). check_links.py: 21 of 22 URLs/DOIs return HTTP 200; 7 return publisher bot-blocks (403/406/429) on valid pages; no broken links.",
+    "Before open peer review, the following revisions are recommended: (1) add the degrees of freedom (and the F statistic where only a p-value is given) to the Table 1 Wald tests and the Figure 1/2 FE-FS comparisons, and report the Section 1 test as F(1, 479) = 0.48; (2) report the 95% confidence intervals numerically for the four Table 1 predicted-probability differences, the field-specific average marginal effects in Figures 1-2, and the Section 1 FE-FS difference; (3) use APA no-leading-zero p-value style (p < .001, p = .005) throughout; (4) add a license to OSF qac86 (e.g. CC BY 4.0) and state the data (CC BY 4.0) and code licenses and re-use terms in the Availability statement; (5) add a README for the reanalysis code (folder layout, Stata 17, dependencies) and create the tables/figures folders if absent; (6) report the Figure 2 model fit (F(22, 3001) = 6.22) for symmetry with Figure 1. The Social Impact & Responsibility section and the open-peer-review unmasking already meet the R2 standards.",
+    "Desk-stage signal: WITHIN_SCOPE_MINOR_REVISION_BEFORE_REVIEW (retrospective: signal for the checked version; not used at the desk stage)"
+  ],
+  "outcomes": [
+    {
+      "title": "ReproAI computational audit (independent R 4.6.1 reimplementation of the authors' Stata reanalysis.do)",
+      "items": [
+        "Section 1 (restricted-sample test): FE full = 0.028, FE restricted = -0.018, FS = -0.050; restricted FE-FS diff = -0.032, F(1, 479) = 0.48, p = 0.490; full-sample diff = -0.078, F(1, 3001) = 10.48, p = 0.001; 59.2% reduction; n = 480 / 3002 employers. Exact.",
+        "Section 2 (Table 1): Abitur only 0.505(0.014)/0.646(0.031)/-0.141/16.87/p<0.001; Abitur+college 0.540(0.014)/0.632(0.030)/-0.092/7.87/p=0.005; German 0.558(0.014)/0.673(0.030)/-0.115/12.08/p<0.001; Turkish 0.488(0.014)/0.603(0.031)/-0.116/11.41/p<0.001. Exact (including footnote-3 contrasts).",
+        "Section 3 (Figure 1): dropout AMEs - electronic FE=-0.008(0.039)/FS=0.001(0.046) p=0.883; laboratory FE=0.011(0.050)/FS=-0.120(0.052) p=0.061; administration FE=0.032(0.027)/FS=-0.062(0.026) p=0.014; media FE=0.065(0.038)/FS=-0.016(0.043) p=0.153. Model fit F(25, 3001) = 5.61, p < 0.001, R2 = 0.022, adjR2 = 0.019, N = 6842, G = 3002. Exact.",
+        "Section 4 (Figure 2): migration AMEs - electronic FE=-0.166(0.039)/FS=-0.075(0.034) p=0.083; laboratory FE=-0.045(0.050)/FS=0.012(0.036) p=0.361; administration FE=-0.037(0.027)/FS=0.013(0.018) p=0.144; media FE=-0.055(0.038)/FS=0.005(0.025) p=0.191. Exact.",
+        "Stata-matching coding notes: factor base levels education=2, field=1, experiment=0; FE dropout recoded 0->2 (Abitur), 1->3 (Dropout); the design column for education level 1 is collinear (FE has only levels 2/3) and is dropped where aliased; cluster-robust SEs use the G/(G-1)*(N-1)/(N-K) correction and Wald F uses pf(F, 1, G-1)."
+      ]
+    },
+    {
+      "title": "Automated manuscript screening (MetaCheck, ChetaMeck, PlagCheck, links, RegCheck.app)",
+      "items": [
+        "MetaCheck (remote server + GROBID XML): StatCheck no errors; no imprecise p-values; 2 non-significant p-values (p = 0.883 electronic, p = 0.153 media dropout) correctly framed (no 'no effect'/'equivalent' claims); 1 F-test flagged without effect size (F(25, 3001) = 5.61) but R2adj = 0.019 is reported alongside; 0 R/Python, 6 Stata code files; no pinned environment; 22 stray OS files; 0 READMEs in 2 repositories; 27/28 data columns documented (1 not); 2/3 Psych-DS items present (9 files would need to move); reproducibility check found no R/Python to run.",
+        "ChetaMeck (filtered): funding and COI detected; data openly available; 13 OSF URLs, no preregistration (correct, reanalysis not preregistered); 28 references, 28 cited, 5 'orphan citation' flags that are line-wrap false positives (February/November 2022, Pickett'S, Kldb 2010, Arbeit 2026, Replicationresearch-2026); 0 miscitations, 0 retractions, 0 PubPeer comments; reference-accuracy check shows all DOI years match Crossref.",
+        "PlagCheck (Europe PMC & OpenAlex, 120 of 374 phrases, seed 922937): 0.6% text overlap across 3 sources, 0.6% from sources not in the reference list (green).",
+        "RegCheck.app (psychology dimension set, private): no preregistration detected in the manuscript (status no_preregistration). The reanalysis is exploratory; the original Forster & Neugebauer (2024) study was preregistered.",
+        "check_links.py: 21 of 22 checked URLs/DOIs return HTTP 200 (incl. the published article DOI, both OSF projects, both Zenodo records and all reference DOIs); 7 return publisher bot-blocks (403 Hogrefe/OUP/Annual Reviews/Sage, 406 Sociological Science, 429 JSTOR) on valid pages; the Bundesagentur-fur-Arbeit statistics URL is truncated in the reference (404 in ChetaMeck's link check) but resolves via the reference list entry."
+      ]
+    },
+    {
+      "title": "Manual reference cross-check and editorial standards",
+      "items": [
+        "Reference consistency: all 28 reference-list entries are cited in the text and every in-text citation has a matching reference-list entry. The ChetaMeck '5 orphan citations' are line-wrap artefacts (e.g. 'Pickett'S (2025)', 'Kldb (2010)', 'February, November (2022)').",
+        "Open peer review unmasking: the manuscript is unmasked (author names, affiliations and corresponding author on p. 1; no 'masked for anonymous review' placeholders or separate cover page), suitable for R2's open peer review. MET.",
+        "APA statistical precision: three-decimal p-values are used throughout, but with leading zeros (p < 0.001, p = 0.005) instead of APA style (p < .001, p = .005); degrees of freedom are missing from the Table 1 Wald tests and the Figure 1/2 FE-FS comparisons (only the footnote-5 and Section 1 F tests give df); and no 95% confidence intervals are reported numerically for the central effects. REVISE.",
+        "Social Impact & Responsibility: the section substantively engages educational inequality, ethnic discrimination, and the policy/practice implications of context-specific hiring effects, and discusses sample representation (the occupational composition and the low ~16% FS response rate); it does not read as a generic conclusion. MET."
+      ]
+    }
+  ],
+  "rows": {
+    "Ethical Approval": {
+      "status": "MET",
+      "comment": "Secondary analysis of an already-public, de-identified employer dataset from the original study (OSF x2tcp); no new data collection or human-subjects consent required. [Met]"
+    },
+    "Author Contributions (CRediT)": {
+      "status": "MET",
+      "comment": "CRediT roles listed for all three authors (Schimke: Conceptualization, Formal analysis, Investigation, Methodology, Visualization, Validation, Writing - original draft/review & editing; Annen and Hochmuth: Writing - original draft/review & editing), plus 'All authors read and approved the final manuscript'. [Met]"
+    },
+    "Conflicts of Interest": {
+      "status": "MET",
+      "comment": "'The authors declare that they have no competing interests.' [Met]"
+    },
+    "Funding Transparency": {
+      "status": "MET",
+      "comment": "'No funding was received.' [Met]"
+    },
+    "AI Use Statement": {
+      "status": "MET",
+      "comment": "AI Use Statement present: OpenAI's ChatGPT (GPT-5.5) used only for language support (German-English translation and editing); no AI used for data analysis, statistics, coding or interpretation. [Met]"
+    },
+    "Study Registration": {
+      "status": "MET",
+      "comment": "The reanalysis is transparently not preregistered ('None of the analyses underlying this manuscript were preregistered'). The original study (Forster & Neugebauer 2024) was preregistered, but as a secondary reanalysis no separate registration is required. RegCheck.app found no preregistration (status no_preregistration). [Met]"
+    },
+    "Study Protocol": {
+      "status": "MET",
+      "comment": "The reanalysis re-uses the original study's design (FE 3,002 applications, Feb-Nov 2022; FS 480 employers, 3,840 vignettes; four occupational fields). The pooled linear-probability model with three-way interactions and cluster-robust SEs is described (the equation in Section 3), and the sample-restriction rationale is explained. [Met]"
+    },
+    "Analysis Plan": {
+      "status": "MET",
+      "comment": "Four objectives are stated (restricted-sample test; systematic differences between selected/excluded employers; effect heterogeneity for the educational signal; extension to ethnic background). The analysis plan is transparent; the reanalysis is exploratory and not preregistered. [Met]"
+    },
+    "Materials Transparency": {
+      "status": "MET",
+      "comment": "All analyses use the original study's publicly available data (OSF x2tcp) and the reanalysis syntax is public (OSF qac86). [Met]"
+    },
+    "Data Transparency": {
+      "status": "MET",
+      "comment": "The original dataset by Forster and Neugebauer (2024) is at https://osf.io/x2tcp (CC BY 4.0). The reanalysis produces no new raw data. [Met]"
+    },
+    "Analytic CodeTransparency": {
+      "status": "REVISE",
+      "comment": "reanalysis.do (OSF qac86) reproduces all four sections exactly in an independent R reimplementation, and is well-commented. It assumes the original package's folder layout (00_data...05_logs), requires Stata 17, and writes tables/figures to $tables/$figures; add a README (folder layout, Stata version, dependencies) and create the output folders if absent (ADV-004). The reanalysis code has no license (ADV-003). [Before peer review]"
+    },
+    "Data Repository Standards": {
+      "status": "REVISE",
+      "comment": "The data (OSF x2tcp) are CC BY 4.0; the reanalysis code (OSF qac86) has no license. State both licenses and the data-use/automated-processing/redistribution terms in the Availability statement (ADV-003). [Before peer review]"
+    },
+    "References": {
+      "status": "MET",
+      "comment": "All 28 references are cited in the text and every in-text citation has a matching reference-list entry (manual cross-check; the ChetaMeck '5 orphan citations' are line-wrap artefacts). 0 retractions, 0 miscitations, 0 PubPeer comments; all DOI years match Crossref. [Met]"
+    },
+    "Statistical Reporting Issues": {
+      "status": "REVISE",
+      "comment": "Add the degrees of freedom (and the F statistic where only a p-value is given) to the Table 1 Wald tests (16.87, 7.87, 12.08, 11.41) and the Figure 1/2 FE-FS comparisons (report as F(1, 3001) = ...; F(1, 479) for the restricted sample). Report the Section 1 test as F(1, 479) = 0.48, and the Figure 2 model fit (F(22, 3001) = 6.22) for symmetry with Figure 1. Use APA no-leading-zero p-value style (p < .001, p = .005) throughout. [Before peer review]"
+    },
+    "Effect Size Reporting": {
+      "status": "REVISE",
+      "comment": "Report the 95% confidence intervals numerically for the central effects: the four Table 1 predicted-probability differences, the field-specific average marginal effects in Figures 1-2 (currently shown only as CI error bars), and the Section 1 FE-FS difference. Model-fit effect sizes (R2adj) are reported for Figure 1 but not Figure 2. [Before peer review]"
+    },
+    "URL Integrity": {
+      "status": "MET",
+      "comment": "21 of 22 checked URLs/DOIs return HTTP 200 (published article DOI, OSF x2tcp and qac86, both Zenodo records, and all reference DOIs). 7 return publisher bot-blocks (403/406/429) on valid pages (Hogrefe, OUP, Annual Reviews, Sage, Sociological Science, JSTOR); the Bundesagentur-fur-Arbeit statistics URL is truncated in the reference but resolves. No broken links. [Met]"
+    },
+    "Retractions": {
+      "status": "MET",
+      "comment": "ChetaMeck RetractionWatch screen: 0 retracted references. [Met]"
+    },
+    "OSF / Repository Links": {
+      "status": "MET",
+      "comment": "https://osf.io/x2tcp (data, CC BY 4.0) and https://osf.io/qac86 (reanalysis code) are public and live. [Met]"
+    },
+    "Supplementary Materials": {
+      "status": "MET",
+      "comment": "The reanalysis relies on the original study's replication package (OSF x2tcp) and the authors' reanalysis code (OSF qac86); both are public. No separate supplement is required for this Reproduction. [Met]"
+    },
+    "Open Access Availability (Preprint)": {
+      "status": "MET",
+      "comment": "Published open access in Replication Research (vol 2, 2026) under CC BY 4.0 at https://doi.org/10.17879/replicationresearch-2026-9580. [Met]"
+    },
+    "Peer Review Transparency": {
+      "status": "MET",
+      "comment": "The manuscript is unmasked (author names, affiliations and corresponding author on p. 1; no 'masked for anonymous review' placeholders or separate cover page), suitable for R2's open peer review. [Met]"
+    },
+    "Plagiarism Check": {
+      "status": "MET",
+      "comment": "Open-corpus PlagCheck (Europe PMC & OpenAlex, 120 phrases): 0.6% text overlap across 3 sources (green). [Met]"
+    },
+    "Social Impact & Responsibility": {
+      "status": "MET",
+      "comment": "The section substantively engages societal relevance (educational inequality, ethnic discrimination, and the policy/practice implications of context-specific hiring effects) and sample representation (occupational composition, the ~16% FS response rate and the context-specificity caveat); it does not read as a generic conclusion. [Met]"
+    },
+    "Run through Problematic Paper Screener": {
+      "status": "NOT CHECKED",
+      "comment": "Not run automatically; remains an Editorial Board manual check if desired. [Not checked]"
+    },
+    "Screen authors on Pubpeer": {
+      "status": "NOT CHECKED",
+      "comment": "ChetaMeck screened cited references on PubPeer (0 flagged); manual PubPeer screening of the submitting authors was not performed. [Not checked]"
+    }
+  },
+  "retrospective": {
+    "check_date": "2026-12-15",
+    "model": "DeepSeek V4 Flash, reviewed by Claude Opus 5.5",
+    "submitted": "2026-04-22",
+    "stage": "Published",
+    "checked_version": "published Replication Research article (https://doi.org/10.17879/replicationresearch-2026-9580), CC BY 4.0; preprint SocArXiv v3 https://doi.org/10.31235/osf.io/zk2ar"
+  }
+}
