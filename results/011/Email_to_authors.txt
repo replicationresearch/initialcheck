@@ -1,0 +1,62 @@
+RETROSPECTIVE CHECK (2026-12-15) - not sent at the desk stage; for the handling editor's reference only.
+AUTHOR EMAIL — Indridason, Submission 011
+"Re-analyzing "I Hope to Hell Nothing Goes Back to The Way It Was Before": COVID-19, Marginalization, and Native Nations"
+===========================================================================
+OPTION A — SEND BACK TO AUTHOR (revisions before open peer review)
+===========================================================================
+
+Subject: Replication Research — initial editorial assessment of "Re-analyzing "I Hope to Hell Nothing Goes Back to The Way It Was Before": COVID-19, Marginalization, and Native Nations"
+
+Dear Indridi Indridason,
+
+Thank you for submitting "Re-analyzing "I Hope to Hell Nothing Goes Back to The Way It Was Before": COVID-19, Marginalization, and Native Nations" to Replication Research. Your computational re-analysis of Foxworth et al. (2022) fits the journal's scope well. We have completed our initial editorial assessment (for details see https://zenodo.org/records/18229852) and would like you to revise the following points before we send it out for peer review. Please submit your revised manuscript alongside a point-by-point response letter in the journal system and update the preprint accordingly. I understand that this is quite a long list, please do not hesitate to reach out if anything is unclear.
+
+1. Statistical reporting precision: Please report exact p-values with three decimal places (using p < .001 below .001), degrees of freedom (df) for the test statistics, and 95% confidence intervals for at least the central effects. The manuscript currently reports significance only via stars (one, two and three stars for p < 0.10, p < 0.05 and p < 0.01); no exact p-values, df, or 95% CIs appear anywhere. This applies in particular to the central Trump-support coefficients in Table 1.
+
+2. Add the funding and conflict-of-interest statements: The manuscript currently contains no funding statement and no conflict-of-interest statement. Please add both (including an explicit "no funding" / "no conflict of interest" where applicable).
+
+3. Revise the Social Impact & Responsibility section: The manuscript has no dedicated Social Impact & Responsibility section. The Conclusions engage policy relevance only implicitly. Please expand so it addresses concrete societal/policy implications (e.g., public-health response and COVID-19 outcomes for Native American communities) and sample representation/equity considerations (e.g., the 333 tribal observations, the exclusion of large tribes, and the representation of Native American communities in the data) rather than reading as a general conclusion.
+
+4. Correct the code-availability statement and cite the code repository: The footnote stating "The code is provided in the appendix" is inaccurate — no code appears in the Appendix (A–E contain tables and figures only). The Stata .do file is available on OSF (node u5t4n). Please cite the OSF repository (or archive the code with a DOI) and correct the statement in the text.
+
+5. Fix the analysis code so it is directly runnable: The shipped Stata .do file references undefined variables ('total' should be 'total_pop', and 'rawt' should be 'rawtribepop'), which prevents a one-click rerun. Please correct these so the code reproduces the reported results as shipped.
+
+6. Confirm and state the data-use terms: The Foxworth et al. (2022) data (Harvard Dataverse doi:10.7910/DVN/Y916NP) are made available "without information on how it can be used" and the Depositor directs users to communicate with the Contact(s) before use. Please confirm the permitted use and state the terms/license in the manuscript (or, if no license is available, note the contact requirement and cite the dataset DOI).
+
+7. Complete the disclosure statements: Please add a CRediT (author contributions) section, an AI-use declaration, and confirm the transparency statement items (sample-size determination, all data exclusions, all manipulations, and all measures) for the re-analysis.
+
+8. Reference and text cleanup: Add a reference (or link) for the online data appendix (https://www.firstnations.org/dataappendix/), which is cited in the text but not in the reference list. Consider noting the filename typo in the code ("Foxworth et al (2002)" vs. the correct 2022).
+
+Best regards,
+[Editor Name]
+Replication Research
+
+===========================================================================
+OPTION B — ASSIGN TO AN ASSOCIATE EDITOR (desk check & ReproAI briefing)
+===========================================================================
+
+Subject: R2 initial check & assignment: Submission 011 (Indridason)
+
+Dear Associate Editor,
+
+Below is the initial editorial and computational assessment for Submission 011.
+
+1. Manuscript and scope
+   - Title: "Re-analyzing "I Hope to Hell Nothing Goes Back to The Way It Was Before": COVID-19, Marginalization, and Native Nations" (Indridi H. Indridason; Preprint DOI: 10.31235/osf.io/zh56a_v1).
+   - Article type: Computational re-analysis of Foxworth et al. (2022).
+   - Desk-stage signal: WITHIN_SCOPE_MINOR_REVISION_BEFORE_REVIEW.
+2. Computational reproducibility (ReproAI)
+   - Data & code location / license: Harvard Dataverse doi:10.7910/DVN/Y916NP (no explicit license; terms of use require contacting the Depositor); code on OSF node u5t4n (no license).
+   - Verification mode: Independent R 4.6.1 and Python reimplementations from the published .tab data.
+   - Summary: The Table 1 Trump-support (2016) FGLS models reproduce exactly (all 8.890/0.686, N=333; unique 7.420/0.766, N=283; Pop.<20K 2.487/1.402, N=255; >0 cases 5.343/2.195, N=55). The negative-binomial model (col 1) reproduces b=0.048/SE=0.022 at the profile-ML dispersion (θ=0.1); free-dispersion ML diverges due to zero-inflation (254/333 zero counts, max 6,765). Risk register: 0 P0 / 0 P1 / 2 P2 / 4 P3. The shipped .do is not directly runnable (undefined 'total' and 'rawt').
+3. Preregistration & automated screening
+   - RegCheck.app comparison: no preregistration (re-analysis of existing data); no comparison possible.
+   - MetaCheck & ChetaMeck: no funding or COI statement; data openly available; 1 reference; 6 imprecise p-values (star-only significance); no t/F tests in APA format; causal claims flagged in the abstract; 1 URL; 0 retractions, 0 miscitations.
+   - PlagCheck text overlap: 0.0% across 0 open sources.
+4. Items for peer review (LATER) & checks NOT performed
+   - Substantive points for reviewers: the zero-case selection issue and the Heckman selection results (Appendix D); consider a zero-inflated negative-binomial robustness check.
+   - Explicitly NOT checked at desk stage: Editorial Board commercial plagiarism tool (open-corpus PlagCheck was run), Problematic Paper Screener, and manual PubPeer author search.
+
+Best regards,
+Editorial Office
+Replication Research

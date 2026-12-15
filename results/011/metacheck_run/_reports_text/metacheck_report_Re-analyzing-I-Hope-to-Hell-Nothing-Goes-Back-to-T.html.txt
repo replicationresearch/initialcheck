@@ -1,0 +1,411 @@
+
+MetaCheck Report
+MetaCheck Report
+Re-analyzing “I Hope to Hell Nothing Goes Back to The Way It Was Before”: COVID-19, Marginalization, and Native Nations
+⚠️ possible problems detected;
+🔍 something to check;
+✅️ no problems detected;
+ℹ️ informational only;
+⬜ not applicable;
+☠️ check failed
+Table of Contents
+Summary
+General Modules
+⚠️ Funding Check
+⚠️ COI Check
+ℹ️ List All URLs
+🔍 Open Practices Check
+⚠️ COI Check Overinclusive
+✅️ Funding Check (Overinclusive)
+Method Modules
+🔍 Randomization and Causal Claims
+Results Modules
+⚠️ Exact P-Values
+🔍 Non-Significant P Value Check
+⚠️ Marginal Significance
+ℹ️ List All P-Values
+Reference Modules
+⚠️ Reference Consistency
+ℹ️ Summarise References
+MetaCheck
+ version 0.4.1.8
+Report Created: 2026-12-15
+Metacheck
+ is a tool that screens scientific manuscripts and aims to identify potential issues for improvement. Our goal is to guide researchers towards best practices, especially with respect to practices that researchers easily forget, or might not have learned about yet. Metacheck is developed to help researchers correctly and completely report statistical results, will point to possibly relevant information about citations, and provides feedback about data and code sharing.
+Metacheck combines existing and new checks in a module-based tool. It is open source, and anyone can contribute modules. It mainly relies on text search or retrieving information from external sources through API’s or web-scraping, but the power modules can optionally use large language models. The use of LLM’s is always optional and opt-in. The development of Metacheck is guided by our 
+values statement
+.
+In light with our values, our modules are validated on sets of open-access papers. In each validated module, there will be a sentence explaining the prevalence of false positives (incorrect detection/classification) and false negatives (incorrect omission). For example, if a hypothetical module detects the inappropriate practice of “woozling”, the sentence might read:
+In a sample of 250 papers from the 
+Journal of X
+, there were 350 instances of woozling. This module correctly detected 340 of them, and incorrectly identified 7. Therefore 3% of true instances are missed, and 2% of detections are false positives.
+There is an inherent tradeoff between false positives and false negatives. Many of our modules are designed like “smoke detectors”, where they are more likely to detect a practice that needs attention, but also more likely to incorrectly flag something. Therefore, you need to check the output of each module, keeping the validated error rates in mind.
+Metacheck is under continuous development. It can be surprisingly difficult to automatically retrieve information from papers, and there is a large amount of edge-cases where our tool might not yet work accurately. By using our tool, and providing us with feedback about what we can’t get right yet, you will help to improve the tool for all other users. Issues can be submitted 
+on Github
+, and suggestions for improvement or feedback can be sent to 
+metacheck@scienceverse.org
+.
+Summary
+⚠️
+Funding Check
+No funding statement was detected.
+⚠️
+COI Check
+No conflict of interest statement was detected.
+ℹ️
+List All URLs
+🔍
+Open Practices Check
+Shared data detected.
+⚠️
+COI Check Overinclusive
+No conflict of interest statement was detected.
+⬜
+Ethics Approval Check
+No papers appeared to involve live data collection requiring an ethics approval statement.
+✅️
+Funding Check (Overinclusive)
+A funding statement was detected.
+⬜
+Power Analysis Check
+No power analyses were detected.
+⬜
+Preregistration Check
+No preregistration links were found.
+🔍
+Randomization and Causal Claims
+We identified no sentences describing randomization.
+No causal claims were observed in the title.
+Causal claims were detected in the abstract.
+⬜
+RegCheck Preregistration Comparison
+No preregistrations were found to compare with the paper.
+⬜
+StatCheck
+No detectable t- or F-tests. StatCheck currently only detects statistics written in APA format.
+⚠️
+Exact P-Values
+We found 6 imprecise 
+p
+ values out of 18 detected 
+p
+ values.
+🔍
+Non-Significant P Value Check
+We found 6 non-significant p values that should be checked for appropriate interpretation.
+⬜
+Effect Sizes in t-tests and F-tests
+No t-tests or F-tests were detected.
+⚠️
+Marginal Significance
+You described 1 effect with terms related to ‘marginally significant’.
+ℹ️
+List All P-Values
+We found 18 p-values
+⬜
+Repository Check
+We found no links to repositories on the Open Science Framework, Github, ResearchBox, DSpace, Zenodo, Dataverse, Figshare, Dryad, ReShare, 4TU.ResearchData, Mendeley Data, DataONE, or LDbase.
+⬜
+Code Check
+We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB, and 0 JASP code files.
+⬜
+Codebook Check
+We found no extracted data columns to check against a codebook.
+⬜
+Data Check
+We found no files to analyse.
+⬜
+Psych-DS Check
+We found no repository files to check for Psych-DS compliance.
+⬜
+Reproducibility Check
+We found no R or Python code files to assess for reproducibility.
+⚠️
+Reference Consistency
+There are cross-references that are not in the bibliography and/or bibliography entries not cross-referenced in the text
+ℹ️
+Summarise References
+Summary information provided for 1 reference
+⬜
+Miscitation
+We detected no miscited papers
+⬜
+Reference Accuracy
+The references were not looked up at Crossref, so their accuracy was not checked.
+⬜
+Replication Check
+We found no references with DOIs
+⬜
+RetractionWatch
+We found no references with DOIs
+⬜
+PubPeer Comments
+We found no references with DOIs
+General Modules
+⚠️ Funding Check
+No funding statement was detected.
+No funding statement was detected. Consider adding one.
+How It Works
+Identify and extract funding statements.
+The Funding Check module uses regular expressions to check sentences for words related to funding statements. It will return the sentences in which the funding statement was found.
+The function incorporates code from 
+rtransparent
+, which is no longer maintained. For their validation, see 
+the paper
+.
+This module was developed by Daniel Lakens
+Read more in the 
+metacheck manual
+.
+⚠️ COI Check
+No conflict of interest statement was detected.
+No conflict of interest statement was detected. Consider adding one.
+How It Works
+Identify and extract Conflicts of Interest (COI) statements.
+The COI Check module uses regular expressions to check sentences for words related to conflict of interest statements. It will return the sentences in which the conflict of interest statement was found.
+The function incorporates code from 
+rtransparent
+, which is no longer maintained. For their validation, see 
+the paper
+.
+This module was developed by Daniel Lakens
+Read more in the 
+metacheck manual
+.
+ℹ️ List All URLs
+…
+How It Works
+List all the URLs in the main text.
+Checks for valid URLs using a regular expression.
+This module was developed by Daniel Lakens
+🔍 Open Practices Check
+Shared data detected.
+View detailed feedback
+Data was openly shared for this article, based on the following text:
+Foxworth et al. (2022) propose a solution in an online appendix (https://www. firstnations.org/dataappendix/) but Appendix E shows it is not compelling.
+We did not detect open sharing of code, which could be because there is no code related to this article, or the repository is not recognized by our code. If there is code, please consider sharing it in a repository.
+How It Works
+This module searches for open data, code, materials, and registration statements.
+It is much faster than the previous ODDPub version of this module, and has a lower false negative rate, but also a higher false positive rate.
+This module was developed by Lisa DeBruine
+Read more in the 
+metacheck manual
+.
+⚠️ COI Check Overinclusive
+No conflict of interest statement was detected.
+No conflict of interest statement was detected. Consider adding one.
+How It Works
+Identify and extract Conflicts of Interest (COI) statements.
+The COI Check module uses regular expressions to check sentences for words related to conflict of interest statements. It will return the sentences in which the conflict of interest statement was found.
+The function is based on code from 
+rtransparent
+, which is no longer maintained. For their validation, see 
+the paper
+.
+This version is over-inclusive, so will have more false positives, but is less likely to miss something.
+This module was developed by Daniel Lakens
+✅️ Funding Check (Overinclusive)
+A funding statement was detected.
+View detailed feedback
+The following funding statement was detected:
+How It Works
+Identify and extract funding statements.
+The Funding Check module uses regular expressions to check sentences for words related to funding statements. It will return the sentences in which the funding statement was found.
+The function is based on code from 
+rtransparent
+, which is no longer maintained. For their validation, see 
+the paper
+.
+This version is over-inclusive, so will have more false positives, but is less likely to miss something.
+This module was developed by Daniel Lakens and Lisa DeBruine
+Method Modules
+🔍 Randomization and Causal Claims
+We identified no sentences describing randomization.
+No causal claims were observed in the title.
+Causal claims were detected in the abstract.
+View detailed feedback
+Journal Article Reporting Standards require details about randomization procedures, or how possible bias due to non-randomization is mitigated. This information is often not reported. Furthermore, researchers sometimes make causal claims that are not warranted, for example because there was no random assignment to conditions. This module checks how (non)randomization is reported, and checks for causal claims in the title and abstract. Researchers are asked to double check whether this information is reported completely and correctly.
+Randomization
+Metacheck’s text matching algorithm did not identify sentences describing randomization. If random assignment was present, please clearly report this (e.g., participants were randomly assigned to…). If this was a non-randomized study, the journal article reporting standards (JARS) ask that you describe the following:
+Procedures employed to help minimize potential bias due to nonrandomization (e.g., matching, propensity score matching).
+Causal Claims
+No causal claims were observed in the title.
+Causal claims were detected in the abstract.
+As no random assignment to conditions was detected in the text, carefully check if the sentences below are warranted, given the study design. If random assignment was present, please clearly report this.
+Learn More
+For advice on how to make causal claims, and when not to, see:
+Antonakis J, Bendahan S, Jacquart P, Lalive R (2010). “On making causal claims: A review and recommendations.” 
+The Leadership Quarterly
+, 
+21
+(6), 1086–1120. 
+doi:10.1016/j.leaqua.2010.10.010
+.
+Grosz M, Rohrer J, Thoemmes F (2020). “The Taboo Against Explicit Causal Inference in Nonexperimental Psychology.” 
+Perspectives on Psychological Science
+, 
+15
+(5), 1243–1255. 
+doi:10.1177/1745691620921521
+.
+For the APA journal articles reporting standards, see 
+https://apastyle.apa.org/jars
+How It Works
+Aims to identify the presence of random assignment, and lists sentences that make causal claims in title or abstract.
+The Randomization and Causal Claims Check first uses regular expressions to check whether the manuscript contains a statement about randomization to conditions. Subsequently, it sends the title and abstract to a 
+machine learning classifier developed by Rasoul Norouzi
+ that runs on 
+HuggingFace
+. Causal statements are identified. Researchers are recommended to double check if causal statements are warranted, especially if no sentences describing randomization were detected.
+The regular expressions can miss statements about randomization, or incorrectly assume there is a sentence describing randomization. The module can’t evaluate if the causal statements that are identified are warranted or not, and it only reminds users to double-check.
+If you want to improve the detection of sentences describing randomization, or otherwise improve the module, reach out to the Metacheck development team.
+This module was developed by Daniel Lakens
+Results Modules
+⚠️ Exact P-Values
+We found 6 imprecise 
+p
+ values out of 18 detected 
+p
+ values.
+View detailed feedback
+Reporting 
+p
+ values imprecisely (e.g., 
+p
+ < .05) reduces transparency, reproducibility, and re-use (e.g., in 
+p
+ value meta-analyses). Best practice is to report exact p-values with three decimal places (e.g., 
+p
+ = .032) unless 
+p
+ values are smaller than 0.001, in which case you can use 
+p
+ < .001.
+Learn More
+The APA manual states: Report exact 
+p
+ values (e.g., 
+p
+ = .031) to two or three decimal places. However, report 
+p
+ values less than .001 as 
+p
+ < .001. However, 2 decimals is too imprecise for many use-cases (e.g., a 
+p
+ value meta-analysis), so report 
+p
+ values with three digits.
+American Psychological Association (2020). 
+Publication manual of the American Psychological Association
+, 7 edition. American Psychological Association.
+How It Works
+List any p-values reported with insufficient precision (e.g., p < .05 or p = n.s.) or reported as exactly zero (e.g., p = .000).
+This module uses regular expressions to identify p-values. It will flag any values reported as p > ? or p < numbers greater than .001. It will also flag p-values reported as exactly zero (e.g., p = .000, p = 0.00), which are mathematically impossible — p-values are never exactly zero and should instead be reported as p < .001.
+We try to exclude figure and table notes like “* p < .05”, but may not succeed at excluding all false positives.
+This module only checks p-values reported in the running text of the manuscript. It cannot (yet) process p-values reported only in tables (as opposed to a table’s footnote text, which the module does see and tries to exclude — see above).
+This module was developed by Lisa DeBruine and Daniel Lakens
+Read more in the 
+metacheck manual
+.
+Validation: In a sample of 225 papers containing 405 instances of non-exact p-values, the module correctly detected 269 cases (true positives) and incorrectly identified 78 (false positives). It missed 136 instances of imprecisely reported p-values (false negatives) and correctly identified 4557 cases of precisely reported p-values (true negative). Additionally, 78% of positive detections were correct (positive predictive value).
+🔍 Non-Significant P Value Check
+We found 6 non-significant p values that should be checked for appropriate interpretation.
+View detailed feedback
+Meta-scientific research has shown nonsignificant p values are commonly misinterpreted. It is incorrect to infer that there is ‘no effect’, ‘no difference’, or that groups are ‘the same’ after p > 0.05.
+It is possible that there is a true non-zero effect, but that the study did not detect it. Make sure your inference acknowledges that it is possible that there is a non-zero effect. It is correct to include the effect is ‘not significantly’ different, although this just restates that p > 0.05.
+Metacheck does not yet analyze automatically whether sentences which include non-significant p-values are correct, but we recommend manually checking the sentences below for possible misinterpreted non-significant p values.
+Learn More
+For metascientific articles demonstrating the rate of misinterpretations of non-significant results is high, see:
+Aczel B, Palfi B, Szollosi A, Kovacs M, Szaszi B, Szecsi P, Zrubka M, Gronau Q, van den Bergh D, Wagenmakers E (2018). “Quantifying Support for the Null Hypothesis in Psychology: An Empirical Investigation.” 
+Advances in Methods and Practices in Psychological Science
+, 
+1
+(3), 357–366. 
+doi:10.1177/2515245918773742
+.
+Murphy S, Merz R, Reimann L, Fernández A (2025). “Nonsignificance misinterpreted as an effect’s absence in psychology: Prevalence and temporal analyses.” 
+Royal Society Open Science
+, 
+12
+(3), 242167. 
+doi:10.1098/rsos.242167
+.
+For educational material on preventing the misinterpretation of p values, see 
+Improving Your Statistical Inferences
+.
+How It Works
+This module checks for imprecisely reported p values. If p > .05 is detected, it warns for misinterpretations.
+The nonsignificant p-value check searches for regular expressions that match a predefined pattern. The module identifies all p-values in a manuscript and selects those that are not reported to be smaller than or equal to 0.05. It returns all sentences containing non-significant p-values.
+In the future, the Metacheck team aims to incorporate a machine learning classifier to only return sentences likely to contain misinterpretations. If you want to help to improve the module, reach out to the Metacheck development team.
+This module only checks p-values reported in the running text of the manuscript. It cannot (yet) process p-values reported only in tables.
+This module was developed by Daniel Lakens
+Read more in the 
+metacheck manual
+.
+Validation: In a sample of 194 papers with 1602 instances of non-significant p-values, this module correctly detected 1486 of them, and incorrectly identified 153. Additionally, 91% of detections were true instances (positive predictive value). That is, when this module flags non-significant p-values in a paper, it correctly identifies an issue 91% of the time.
+⚠️ Marginal Significance
+You described 1 effect with terms related to ‘marginally significant’.
+View detailed feedback
+You described effects with terms related to ‘marginally significant’. If 
+p
+ values above 0.05 are interpreted as an effect, you inflate the alpha level, and increase the Type 1 error rate. If a 
+p
+ value is higher than the prespecified alpha level, it should be interpreted as a non-significant result.
+Learn More
+For metascientific articles demonstrating the rate at which non-significant p-values are interpreted as marginally significant, see:
+Olsson-Collentine A, van Assen MALM, Hartgerink CHJ (2019). “The Prevalence of Marginally Significant Results in Psychology Over Time.” 
+Psychological Science
+, 
+30
+, 576–586. 
+doi:10.1177/0956797619830326
+.
+For the list of terms used to identifify marginally significant results, see this 
+blog post by Matthew Hankins
+.
+How It Works
+List all sentences that describe an effect as ‘marginally significant’.
+The marginal module searches for regular expressions that match a predefined pattern. The list of terms is a subset of those listed in a 
+blog post by Matthew Hankins
+. The module returns all sentences that match terms describing ‘marginally significant’ results.
+Some of the terms identified might not be problematic in some contexts, and there are ways to describe ‘marginal significance’ that are not detected by the module.
+This module was developed by Daniel Lakens
+Read more in the 
+metacheck manual
+.
+Validation: In a sample of 51 papers with 87 statements, this module correctly identified 38 statements (true positives) and incorrectly flagged 22 statements (false positives). It failed to detect 27 statements. Thus, among all statements flagged by the module, 63% were genuine cases (positive predictive value). However, the module missed 42% of all true statements (false negative rate).
+ℹ️ List All P-Values
+We found 18 p-values
+View detailed feedback
+This will catch most comparators like =<>~≈≠≤≥≪≫ and most versions of scientific notation like 5.0 x 10^-2 or 5.0e-2. If you find any formats that are not correctly handled by this function, please contact debruine@gmail.com.
+How It Works
+List all p-values in the text, returning the matched text (e.g., ‘p = 0.04’) and document location in a table.
+Note that this will not catch p-values reported like “the p-value is 0.03” because that results in a ton of false positives when papers discuss p-value thresholds. If you need to detect text like that, use 
+text_search()
+ function and a custom pattern like “\bp(-| )?values?\s+.{1,20}\s+[0-9\.]+”
+This will catch most comparators like =<>~≈≠≤≥≪≫ and most versions of scientific notation like 5.0 x 10^-2 or 5.0e-2. If you find any formats that are not correctly handled by this function, please contact the author.
+This module only checks p-values reported in the running text of the manuscript. It cannot (yet) process p-values reported only in tables.
+This module was developed by Lisa DeBruine
+Reference Modules
+⚠️ Reference Consistency
+There are cross-references that are not in the bibliography and/or bibliography entries not cross-referenced in the text
+View detailed feedback
+This module relies on Grobid correctly parsing the references. There are likely to be some false positives.
+How It Works
+Check if all references are cited and all citations are referenced
+This module is currently under development and should not be relied on until we have increased the accuracy of the reference labeling while importing papers. It has a high false-positive rate because grobid (the PDF-importing tool) tends to miss some references and falsely identify some text as citations.
+This module was developed by Lisa DeBruine
+Read more in the 
+metacheck manual
+.
+ℹ️ Summarise References
+Summary information provided for 1 reference
+View detailed feedback
+See the specific reports above for details.
+How It Works
+Summarise information about each reference in a paper.
+This module summarises previously-run reference section modules: ref_accuracy, ref_pubpeer, ref_replication, and ref_retraction.
+This module was developed by Lisa DeBruine
+Read more in the 
+metacheck manual
+.

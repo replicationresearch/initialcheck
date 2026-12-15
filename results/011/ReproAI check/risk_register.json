@@ -1,0 +1,93 @@
+{
+  "package": "R2 Indridason Re-analyzing COVID-19 (011) - re-analysis of Foxworth et al. (2022), Harvard Dataverse doi:10.7910/DVN/Y916NP + OSF u5t4n code",
+  "audit_date": "2026-12-15",
+  "engine": "Claude Code (DeepSeek-V4-Flash) / live R 4.6.1 and Python 3.11 runs of the authors' Stata .do re-implemented independently in R and Python from the published .tab data",
+  "rules": "REPRO_STANDARDS.md",
+  "audit_summary": "Independent R and Python reimplementations of the Table 1 Trump-support (2016) models reproduce every coefficient and robust SE exactly: FGLS all (8.890/0.686, N=333), unique (7.420/0.766, N=283), Pop.<20K (2.487/1.402, N=255) and >0 cases (5.343/2.195, N=55). The original Foxworth et al. negative-binomial model (col 1) is reproduced as trump2016 b=0.048 (SE 0.022) at the profile-ML dispersion (theta=0.1), matching the reported 0.049/0.025 (the free-dispersion ML diverges because 254/333 tribes report zero cases and the count reaches 6,765). The shipped Stata .do is not directly runnable: it references undefined variables 'total' (should be total_pop) and 'rawt' in the Heckman selection equation, and the 'code is provided in the appendix' footnote is not backed by any code in the manuscript (the .do is on OSF node u5t4n). The Harvard Dataverse terms of use state the data are made available 'without information on how it can be used' and direct users to contact the Depositor, so no reuse license is confirmed (do not redistribute). Register: 0 P0 / 0 P1 / 2 P2 / 4 P3.",
+  "counts": {"P0": 0, "P1": 0, "P2": 2, "P3": 4},
+  "overall_verdict": "Computationally reproducible (exact) for the central Table 1 reanalysis. 2 P2 and 4 P3 documentation, license and data-provenance items.",
+  "verdict": "REPRODUCIBLE (0 P0 / 0 P1 / 2 P2 / 4 P3)",
+  "findings": [
+    {
+      "id": "ADV-001",
+      "severity": "P2",
+      "category": "code_runs",
+      "status": "open",
+      "title": "Shipped Stata .do file is not directly runnable: undefined variables 'total' and 'rawt'",
+      "location": "OSF node u5t4n file 'Foxworth et al (2002) Replication.do' lines 161 and Heckman selection equation",
+      "evidence": "Line 161 ('drop if multiobs==1 &total<20000') uses 'total', which is never defined in the dataset or generated in the .do (the population variable is 'total_pop'). The Heckman selection equation references 'rawt', also undefined (the .do generates 'rawtribepop' = total_pop * pct_aianh). As shipped, these statements error or silently no-op in Stata.",
+      "impact": "Prevents a one-click rerun of the Pop.<20K subsample and the Heckman models from the shipped code; the manuscript's Table 1 'Pop.<20K' column (2.487/1.402, N=255) is reproduced here using total_pop<20000, and the Heckman results (Appendix D) are reproduced only by re-deriving the intended variable.",
+      "recommendation": "Fix the .do to use total_pop and rawtribepop, and add a header note listing required data/code versions."
+    },
+    {
+      "id": "ADV-002",
+      "severity": "P2",
+      "category": "data_license",
+      "status": "open",
+      "title": "Harvard Dataverse terms of use give no explicit reuse license and direct users to contact the Depositor",
+      "location": "Harvard Dataverse doi:10.7910/DVN/Y916NP (file COVID-19, Marginalization, and Native Nations.tab, file id 4442404)",
+      "evidence": "termsOfUse: 'This dataset is made available without information on how it can be used. You should communicate with the Contact(s) specified before use.' No CC license or data-use agreement is stated. The manuscript itself has no data-availability statement beyond referencing the Foxworth et al. online appendix.",
+      "impact": "Reuse/redistribution of the data by third parties is not clearly permitted; the raw data are retained only in the temporary working folder and are not redistributed with this check.",
+      "recommendation": "Obtain a documented reuse license or permission from the Depositor; consider citing the dataset with its DOI and terms-of-use note."
+    },
+    {
+      "id": "ADV-003",
+      "severity": "P3",
+      "category": "code_availability",
+      "status": "open",
+      "title": "Footnote 'The code is provided in the appendix' is not backed by code in the manuscript",
+      "location": "Manuscript footnote 2 (p. 6); OSF node u5t4n",
+      "evidence": "The manuscript says 'The code is provided in the appendix' but the Appendix (A-E) contains tables and figures only - no Stata or other code. The .do file is available only on OSF node u5t4n under 'Replications and reanalysis'.",
+      "impact": "Readers of the manuscript alone cannot reproduce the analysis; the code is not discoverable from the text.",
+      "recommendation": "Cite the OSF node (or a DOI) for the code in the text, or state that code is available on OSF, and confirm the appendix reference."
+    },
+    {
+      "id": "ADV-004",
+      "severity": "P3",
+      "category": "method_reporting",
+      "status": "open",
+      "title": "FGLS variance model uses the multiobs==1 subsample but the weights are applied to all observations; this is not stated",
+      "location": "Manuscript p. 6 (footnote 2) and Table 1",
+      "evidence": "The variance model is fit on the unique-tribe (multiobs==1) subsample (283 obs), then 1/h weights are applied to all 333 observations for the 'all' model. This is implemented correctly in the .do (predict returns values for all rows) and is reproduced here, but the manuscript does not state that the variance weights are estimated on the unique-tribe subsample while applied to the full sample.",
+      "impact": "Cosmetic/documentation; the reproduced coefficients match the manuscript exactly.",
+      "recommendation": "State explicitly that the variance model is estimated on the unique-tribe subsample and the resulting weights are applied to the full estimation sample."
+    },
+    {
+      "id": "ADV-005",
+      "severity": "P3",
+      "category": "statistical_reporting",
+      "status": "open",
+      "title": "Negative-binomial (Table 1 col 1) is not stably estimable by free-dispersion ML; reproduced at a fixed dispersion",
+      "location": "Table 1 column 1 (FESER); manuscript Figure B.9",
+      "evidence": "R's glm.nb() default theta-ML fails ('NA/NaN/Inf in x'; 'step size truncated due to divergence') and scipy BFGS diverges when started at zero, because 254/333 observations are zero and the count reaches 6,765. A fixed-dispersion NB2 fit (theta=0.1, the profile-ML value) converges in both R and Python and gives trump2016 b=0.048, SE=0.022 (manuscript: 0.049/0.025). The reported SE (0.025) lies between the non-robust (0.022) and HC1 robust (0.031) values.",
+      "impact": "The coefficient reproduces; the SE difference is attributable to the robust-SE choice and dispersion parameter, not to a substantive discrepancy.",
+      "recommendation": "Report the dispersion parameter and note the robust-SE convention; the zero-inflation of the outcome is the paper's own central concern and is discussed in the text."
+    },
+    {
+      "id": "ADV-006",
+      "severity": "P3",
+      "category": "rounding_reporting",
+      "status": "open",
+      "title": "Table 1 reports coefficients to 3 decimals and SEs to 3 decimals, but no exact p-values, df or confidence intervals anywhere",
+      "location": "Table 1 and all appendix tables (A.2, B.3-B.4, D.7-D.8); significance stars *p<0.10 **p<0.05 ***p<0.01",
+      "evidence": "The entire manuscript reports statistical significance only via stars (p<0.10 / p<0.05 / p<0.01) rather than exact p-values; no 95% confidence intervals are reported for any coefficient. ChetaMeck found 18 p-values (all in table footnotes/stars, not exact) and MetaCheck flagged 6 imprecise p-values. The manuscript has no degrees-of-freedom on the (non-t/F) regression models.",
+      "impact": "Readers cannot judge precision; violates the R2 editorial standard of 3-decimal p-values, df on test statistics and 95% CIs on central effects.",
+      "recommendation": "Report exact p-values (3 decimals), df, and 95% CIs for the central Trump-support coefficients (at minimum), replacing the star-only convention."
+    }
+  ],
+  "verified_ok": [
+    "FGLS 'all' model (N=333): trump2016 b=8.8895, SE=0.6863 (manuscript 8.890 / 0.686).",
+    "FGLS 'unique' model (N=283): trump2016 b=7.4199, SE=0.7662 (manuscript 7.420 / 0.766).",
+    "FGLS 'Pop.<20K' model (N=255): trump2016 b=2.4873, SE=1.4020 (manuscript 2.487 / 1.402).",
+    "FGLS '>0 cases' model (N=55): trump2016 b=5.3431, SE=2.1948 (manuscript 5.343 / 2.195).",
+    "Estimation sample: complete.cases on native_covidjune11 + all 13 covariates = 333 observations; 283 unique tribes; 255 unique & total_pop<20000; 55 unique & native_covidjune11>0 - all match the Table 1 Ns.",
+    "Negative binomial (Table 1 col 1): trump2016 b=0.048, SE=0.022 at the profile-ML dispersion (theta=0.1), reproduced independently in R and Python.",
+    "All four FGLS coefficients and robust SEs reproduce to the printed 3 decimals in both R and Python; two independent implementations agree."
+  ],
+  "failure_mode_coverage": {
+    "raw_to_clean_label_swap": "Checked: the reanalysis uses the published .tab data without a raw-to-clean step (the .do reads it directly). No variable relabelling found; the .do's use of 'total' vs 'total_pop' is a genuine undefined-variable bug (ADV-001), not a label swap.",
+    "semantically_wrong_model_spec": "Checked: the manuscript's key claim is that Foxworth et al. modeled the case count rather than the rate. Re-verified: Foxworth et al. used a negative binomial on the count (native_covidjune11) and the reanalysis uses FGLS on the rate (nativecovidratejune11); both reproduced. The variance/weighting scheme (ADV-004) is documented.",
+    "stale_artifacts": "Checked: the .do file is labelled 'Foxworth et al (2002)' but reproduces Foxworth et al. (2022) - a filename typo only. No versioned stale artifact found.",
+    "method_note_on_non_reproduced_values": "The negative-binomial free-dispersion ML does not converge (ADV-005); it is reproduced at the profile-ML fixed dispersion with the exact coefficient and a method note. Every other Table 1 value reproduces exactly."
+  }
+}

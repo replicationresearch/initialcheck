@@ -1,0 +1,144 @@
+{
+  "doi": "10.31235/osf.io/zh56a_v1",
+  "summary": [
+    "This is a computational re-analysis (not a new study) of Foxworth et al. (2022), 'I hope to hell nothing goes back to the way it was before': COVID-19, marginalization, and native nations (Perspectives on Politics 20(2), 439-456), using the authors' published data (Harvard Dataverse doi:10.7910/DVN/Y916NP). The author (Indridi H. Indridason, UC Riverside) argues that Foxworth et al. modelled the count of COVID-19 cases rather than the rate, which is problematic given the enormous variation in tribal population (5 to 166,395 individuals), and re-estimates the partisanship effect on the cases-per-100k rate using feasible generalized least squares (FGLS). The preprint is unmasked, single-authored, CC BY 4.0, and reports 35 pages with 1 reference. No new data collection, so ethics approval is not applicable.",
+    "Computational reproducibility is exact for the central results. Independent R 4.6.1 and Python reimplementations of the Table 1 Trump-support (2016) models reproduce every coefficient and robust SE from the published data: FGLS all (8.890/0.686, N=333), unique (7.420/0.766, N=283), Pop.<20K (2.487/1.402, N=255) and >0 cases (5.343/2.195, N=55). The original Foxworth et al. negative-binomial model (Table 1 col 1) is reproduced as trump2016 b=0.048, SE=0.022 at the profile-ML dispersion (theta=0.1), matching the reported 0.049/0.025 (the free-dispersion ML diverges because 254/333 tribes report zero cases and the count reaches 6,765). The estimation-sample Ns (333 / 283 / 255 / 55) all match. Two P2 and four P3 items: the shipped Stata .do is not directly runnable (undefined variables 'total' and 'rawt'); the Harvard Dataverse terms of use give no explicit reuse license; the 'code is provided in the appendix' footnote is not backed by code in the manuscript; the NB requires a fixed dispersion; and no exact p-values/df/95% CIs are reported.",
+    "Automated screening: MetaCheck and ChetaMeck found no funding statement and no conflict-of-interest statement; data are openly available; no preregistration (this is a re-analysis of existing data, so RegCheck.app reports no_preregistration); 1 reference (Foxworth et al. 2022), cited once, with 1 false-positive orphan citation (a GROBID line-wrap artefact of 'Trump's (2016)'); 18 p-values detected, all reported only as significance stars (*p<0.10, **p<0.05, ***p<0.01) with no exact p-values, and 6 imprecise p-values flagged; no t/F tests in APA format (regressions), no power analysis; causal claims flagged in the abstract; 1 URL in the text (https://www.firstnations.org/dataappendix/), which resolves HTTP 200. Open-corpus PlagCheck: 0.0% text overlap. No retractions or PubPeer comments (the single reference has no DOI).",
+    "Revisions before open peer review are recommended: (1) report exact p-values (3 decimals), df, and 95% confidence intervals for the central coefficients, replacing the star-only convention; (2) add funding and conflict-of-interest statements (none present); (3) add a Social Impact & Responsibility section (currently absent; the Conclusions engage policy relevance only implicitly and do not address sample representation); (4) correct the 'code is provided in the appendix' statement and cite the OSF code repository (node u5t4n) or archive the .do with a DOI; (5) fix the .do's undefined variables ('total', 'rawt') so it is directly runnable; (6) clarify the data-use terms with the Harvard Dataverse Depositor and state them in the manuscript; (7) confirm/state the FGLS variance-weighting scheme (estimated on the unique-tribe subsample, applied to the full sample); (8) add a reference for the online data appendix and, given the single reference, confirm the manuscript is complete.",
+    "Desk-stage signal: WITHIN_SCOPE_MINOR_REVISION_BEFORE_REVIEW (retrospective: signal for the checked version; not used at the desk stage)"
+  ],
+  "outcomes": [
+    {
+      "title": "ReproAI computational re-analysis (independent R and Python reimplementations)",
+      "items": [
+        "Table 1 Trump-support (2016) FGLS models reproduced exactly from the published data (Harvard Dataverse doi:10.7910/DVN/Y916NP): all (8.890/0.686, N=333), unique (7.420/0.766, N=283), Pop.<20K (2.487/1.402, N=255) and >0 cases (5.343/2.195, N=55).",
+        "Estimation-sample construction confirmed: complete.cases on native_covidjune11 + 13 covariates = 333 observations; 283 unique tribes; 255 unique & total_pop<20000; 55 unique & native_covidjune11>0 - all match the Table 1 Ns.",
+        "The original Foxworth et al. negative-binomial model (Table 1 col 1, FESER) is reproduced as trump2016 b=0.048, SE=0.022 (R) and b=0.0480, SE=0.0222 (Python) at the profile-ML dispersion (theta=0.1); the reported 0.049/0.025 matches. Free-dispersion ML diverges (254/333 zero counts, max 6,765), so a fixed-dispersion fit is documented.",
+        "Shipped Stata .do is not directly runnable: it references undefined 'total' (should be total_pop) and 'rawt' (should be rawtribepop) (ADV-001). The 'code is provided in the appendix' footnote is not backed by code in the manuscript (ADV-003); the .do is on OSF node u5t4n.",
+        "Harvard Dataverse terms of use give no explicit reuse license ('without information on how it can be used... communicate with the Contact(s)'); raw data retained only in the temporary folder and not redistributed (ADV-002)."
+      ]
+    },
+    {
+      "title": "Preregistration & automated screening (MetaCheck, ChetaMeck, RegCheck.app, PlagCheck)",
+      "items": [
+        "RegCheck.app (psychology dimension set, private): status no_preregistration - this is a re-analysis of existing data, so no preregistration is expected or found.",
+        "MetaCheck & ChetaMeck: NO funding statement and NO conflict-of-interest statement; data openly available; 1 reference (Foxworth et al. 2022), 1 cited / 0 not cited / 1 orphan (false positive - a GROBID line-wrap artefact of 'Trump's (2016)'); 18 p-values, 6 imprecise (all reported as significance stars); no t/F tests in APA format; no power analysis; causal claims flagged in the abstract; 1 URL in the text.",
+        "PlagCheck (Europe PMC & OpenAlex): 0.0% text overlap across 0 sources (green).",
+        "URL integrity: https://www.firstnations.org/dataappendix/ (200 OK), https://doi.org/10.7910/DVN/Y916NP (202 citation redirect, resolves to the Dataverse dataset), https://doi.org/10.31235/osf.io/zh56a_v1 (200 OK), https://osf.io/u5t4n/ (200 OK)."
+      ]
+    }
+  ],
+  "rows": {
+    "Ethical Approval": {
+      "status": "N/A",
+      "comment": "No new data collection - this is a re-analysis of published, aggregate tribal-level data (Harvard Dataverse doi:10.7910/DVN/Y916NP). No ethics approval statement is required or present. [Not applicable]"
+    },
+    "Author Contributions (CRediT)": {
+      "status": "REVISE",
+      "comment": "Single-authored manuscript; no CRediT roles section is present. Add a CRediT statement for the author. [Before peer review]"
+    },
+    "Conflicts of Interest": {
+      "status": "REVISE",
+      "comment": "No conflict-of-interest statement detected (MetaCheck / ChetaMeck). Add one. [Before peer review]"
+    },
+    "Funding Transparency": {
+      "status": "REVISE",
+      "comment": "No funding statement detected (MetaCheck / ChetaMeck). Add a funding disclosure (even if 'none'). [Before peer review]"
+    },
+    "AI Use Statement": {
+      "status": "REVISE",
+      "comment": "No AI-use statement present. Add a declaration of AI use in the preparation of the manuscript. [Before peer review]"
+    },
+    "Study Registration": {
+      "status": "MET",
+      "comment": "Not applicable: this is a re-analysis of existing published data, not a new study; no preregistration is expected (RegCheck.app: no_preregistration). The original study (Foxworth et al. 2022) was not preregistered. [Met]"
+    },
+    "Study Protocol": {
+      "status": "MET",
+      "comment": "The re-analysis is described in the body (method section, Table 1, and appendices A-E); the FGLS approach and variance model are explained in footnote 2. [Met]"
+    },
+    "Analysis Plan": {
+      "status": "REVISE",
+      "comment": "The re-analysis is transparent about its models (FGLS + negative-binomial baseline + Heckman selection in Appendix D), but no exact p-values, df or 95% CIs are reported anywhere - significance is shown only via stars. Report exact 3-decimal p-values, df, and 95% CIs for the central coefficients. [Before peer review]"
+    },
+    "Materials Transparency": {
+      "status": "REVISE",
+      "comment": "The manuscript references the Foxworth et al. online data appendix (https://www.firstnations.org/dataappendix/, HTTP 200) and the analysis is reproducible from the published Harvard Dataverse data. The footnote 'The code is provided in the appendix' is not backed by code in the manuscript; the Stata .do is on OSF node u5t4n and should be cited with a persistent identifier. [Before peer review]"
+    },
+    "Data Transparency": {
+      "status": "MET",
+      "comment": "Data are the published Foxworth et al. (2022) replication dataset, openly available at Harvard Dataverse doi:10.7910/DVN/Y916NP; the re-analysis reproduces exactly from it. [Met]"
+    },
+    "Analytic CodeTransparency": {
+      "status": "REVISE",
+      "comment": "The Stata .do (OSF node u5t4n) is not directly runnable as shipped: it references undefined 'total' (should be total_pop) and 'rawt' (should be rawtribepop). The analysis is reproduced here independently, but the authors should fix the .do and cite it with a DOI. [Before peer review]"
+    },
+    "Data Repository Standards": {
+      "status": "REVISE",
+      "comment": "The Harvard Dataverse terms of use state the dataset is made available 'without information on how it can be used' and direct users to communicate with the Depositor; no CC license or data-use agreement is confirmed. The author should confirm/state the permitted use and cite the dataset with its DOI and terms-of-use note. [Before peer review]"
+    },
+    "References": {
+      "status": "REVISE",
+      "comment": "The manuscript cites only Foxworth et al. (2022); the reference is correct and no retractions/miscitations were found (0 retractions, 0 miscitations). Add a reference (or link) for the online data appendix and any software (Stata). [Before peer review]"
+    },
+    "Statistical Reporting Issues": {
+      "status": "REVISE",
+      "comment": "No exact p-values, df or 95% CIs are reported anywhere; significance is shown only via stars (*p<0.10, **p<0.05, ***p<0.01). MetaCheck flagged 6 imprecise p-values and no t/F tests in APA format. Report exact 3-decimal p-values, df on test statistics, and 95% CIs on the central coefficients. [Before peer review]"
+    },
+    "Effect Size Reporting": {
+      "status": "REVISE",
+      "comment": "The re-analysis reports regression coefficients and standard errors but no standardized effect sizes or 95% CIs for the central Trump-support effects. Report 95% CIs (and consider standardized/effect-size measures) for the headline coefficients, and state the magnitude of the Trump-support effect relative to the original. [Before peer review]"
+    },
+    "URL Integrity": {
+      "status": "MET",
+      "comment": "All checked URLs resolve: https://www.firstnations.org/dataappendix/ (200), https://doi.org/10.7910/DVN/Y916NP (202 citation redirect to the Dataverse dataset), https://doi.org/10.31235/osf.io/zh56a_v1 (200), https://osf.io/u5t4n/ (200). [Met]"
+    },
+    "Retractions": {
+      "status": "MET",
+      "comment": "ChetaMeck RetractionWatch screen: 0 retracted references (the single reference has no DOI, so the check is limited). [Met]"
+    },
+    "OSF / Repository Links": {
+      "status": "MET",
+      "comment": "Preprint at https://doi.org/10.31235/osf.io/zh56a_v1 (200); data at Harvard Dataverse doi:10.7910/DVN/Y916NP; code at https://osf.io/u5t4n/ (200). All live. [Met]"
+    },
+    "Supplementary Materials": {
+      "status": "MET",
+      "comment": "Appendices A-E (Republican-governor models, population-sensitivity, Heckman selection, and state-differential models) are included in the manuscript; no separate supplementary file. [Met]"
+    },
+    "Open Access Availability (Preprint)": {
+      "status": "MET",
+      "comment": "Preprint live at https://doi.org/10.31235/osf.io/zh56a_v1 (SocArXiv, CC BY 4.0, v1). [Met]"
+    },
+    "Peer Review Transparency": {
+      "status": "MET",
+      "comment": "Manuscript is unmasked - author name, affiliation and contact are on p. 1 - suitable for R2's open peer review. No '(masked for anonymous review)' placeholders found. [Met]"
+    },
+    "Plagiarism Check": {
+      "status": "MET",
+      "comment": "Open-corpus PlagCheck (Europe PMC & OpenAlex): 0.0% text overlap across 0 sources (green). [Met]"
+    },
+    "Social Impact & Responsibility": {
+      "status": "REVISE",
+      "comment": "No dedicated Social Impact & Responsibility section. The Conclusions engage policy relevance only implicitly (devising policies to combat the spread of a deadly disease) and do not address sample representation (e.g., the 333 tribal observations, the exclusion of large tribes, or the representation of Native American communities in the data). Add a substantive section on societal/policy relevance and sample representation. [Before peer review]"
+    },
+    "Manuscript Text Quality": {
+      "status": "REVISE",
+      "comment": "The manuscript is clear and the methodological argument is well made. The 'code is provided in the appendix' statement (footnote 2) is inaccurate (no code in the appendix); the reference list is minimal (1 entry); the single 'orphan citation' flagged ('Trump's (2016)') is a GROBID line-wrap artefact, not a real issue. [Before peer review]"
+    },
+    "Run through Problematic Paper Screener": {
+      "status": "NOT CHECKED",
+      "comment": "Not run automatically; remains an Editorial Board manual check if desired. [Not checked]"
+    },
+    "Screen authors on Pubpeer": {
+      "status": "NOT CHECKED",
+      "comment": "ChetaMeck screened the cited reference on PubPeer (0 flagged; the single reference has no DOI, so the check is limited); manual PubPeer screening of the submitting author was not performed. [Not checked]"
+    }
+  },
+  "retrospective": {
+    "check_date": "2026-12-15",
+    "model": "DeepSeek V4 Flash, reviewed by Claude Opus 5.5",
+    "submitted": "2026-06-04",
+    "stage": "Under review (2nd round)",
+    "checked_version": "SocArXiv v1, 2026-06-02 (https://doi.org/10.31235/osf.io/zh56a_v1), CC BY 4.0; latest public version"
+  }
+}

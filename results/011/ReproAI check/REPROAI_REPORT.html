@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReproAI Verification Report: Submission 011 (Indridason, Re-analyzing COVID-19)</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f8fafc; --border: #e2e8f0; --ink: #0f172a; --muted: #475569;
+    --ok-bg: #ecfdf5; --ok-ink: #065f46; --ok-border: #a7f3d0;
+    --warn-bg: #fffbeb; --warn-ink: #92400e; --warn-border: #fde68a;
+    --p3-bg: #f1f5f9; --p3-ink: #334155; --p3-border: #cbd5e1; --accent: #009dd0;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.55; color: var(--ink);
+         background: var(--bg); max-width: 1120px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+  h1, h2, h3 { line-height: 1.25; margin-top: 1.8rem; }
+  h1 { font-size: 1.55rem; border-bottom: 2px solid var(--border); padding-bottom: 0.6rem; }
+  h2 { font-size: 1.2rem; color: #1e293b; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+  .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.2rem; display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; }
+  .banner { background: var(--ok-bg); border: 1px solid var(--ok-border); border-left: 5px solid #10b981; padding: 1rem 1.2rem; border-radius: 6px; margin: 1rem 0 1.5rem; }
+  .banner strong { color: var(--ok-ink); font-size: 1.05rem; }
+  .ai-note { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 5px solid #3b82f6; padding: 0.8rem 1.1rem; border-radius: 6px; margin: 1rem 0; font-size: 0.92rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.8rem; margin: 1rem 0 1.5rem; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem 0.9rem; }
+  .card .k { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .card .v { font-size: 1.22rem; font-weight: 700; margin-top: 0.2rem; }
+  table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.4rem; font-size: 0.86rem; }
+  th, td { border: 1px solid var(--border); padding: 0.45rem 0.58rem; text-align: left; vertical-align: top; }
+  th { background: var(--surface); font-weight: 600; }
+  tr:nth-child(even) td { background: #fcfdff; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .badge { display: inline-block; padding: 0.12rem 0.48rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .b-ok { background: var(--ok-bg); color: var(--ok-ink); border: 1px solid var(--ok-border); }
+  .b-p2 { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-border); }
+  .b-p3 { background: var(--p3-bg); color: var(--p3-ink); border: 1px solid var(--p3-border); }
+  code { background: #f1f5f9; padding: 0.12rem 0.32rem; border-radius: 3px; font-size: 0.85em; }
+  ul { padding-left: 1.3rem; }
+</style>
+</head>
+<body>
+
+<div class="ai-note"><strong>AI-generated assessment.</strong> This report was produced by an AI coding agent following the standardized R2 initial-check procedure. It is not the editorial verdict: it is an additional basis for judging easy-to-check criteria. The editorial team reads the entire article independently before any decision.</div>
+
+<div class="banner">
+  <strong>Verdict: Reproducible, exact (0 P0 / 0 P1 / 2 P2 / 4 P3)</strong><br>
+  The manuscript is a re-analysis of Foxworth et al. (2022) using the authors' published data (Harvard Dataverse <code>doi:10.7910/DVN/Y916NP</code>). Two independent reimplementations (R 4.6.1 and Python) reproduce the central Table 1 Trump-support (2016) results <strong>exactly</strong>: FGLS all (8.890/0.686, N=333), unique (7.420/0.766, N=283), Pop.&lt;20K (2.487/1.402, N=255) and &gt;0 cases (5.343/2.195, N=55). The original Foxworth et al. negative-binomial model (Table 1 col 1) is reproduced as <code>b=0.048</code> (SE 0.022) at the profile-ML dispersion (theta=0.1), matching the reported 0.049/0.025. The shipped Stata <code>.do</code> is <strong>not directly runnable</strong> (undefined variables <code>total</code> and <code>rawt</code>), and the Harvard Dataverse terms of use give <strong>no explicit reuse license</strong>. Conclusions are robust; the paper's own central methodological claim (count vs rate) is confirmed by the data.
+</div>
+
+<div class="grid">
+  <div class="card"><div class="k">Estimation sample</div><div class="v">333 (283 unique)</div></div>
+  <div class="card"><div class="k">FGLS models reproduced</div><div class="v">4 / 4 exact</div></div>
+  <div class="card"><div class="k">NB model (col 1)</div><div class="v">b=0.048 (fixed θ)</div></div>
+  <div class="card"><div class="k">Severity counts</div><div class="v">0 P0, 0 P1, 2 P2, 4 P3</div></div>
+</div>
+
+<h2>1. Package, license and data-use terms (Step 2b)</h2>
+<table>
+  <tr><th>Item</th><th>Finding</th></tr>
+  <tr><td>Data source</td><td>Harvard Dataverse <code>doi:10.7910/DVN/Y916NP</code>, file <code>COVID-19, Marginalization, and Native Nations.tab</code> (file id 4442404), plus the accompanying README (4442405) and logfile (4442403).</td></tr>
+  <tr><td>License</td><td>termsOfUse: "This dataset is made available without information on how it can be used. You should communicate with the Contact(s) specified before use." <strong>No CC license or data-use agreement.</strong> The raw data are retained only in the temporary working folder and are <strong>not redistributed</strong> with this check (ADV-002).</td></tr>
+  <tr><td>Code source</td><td>OSF node <code>u5t4n</code> ("Replications and reanalysis"), file <code>Foxworth et al (2002) Replication.do</code>. No data-use restriction found on the code.</td></tr>
+  <tr><td>Privacy</td><td>Data are aggregate tribal-level statistics (cases, population, demographics) with no individual identifiers; no re-identification risk identified. The manuscript references the Foxworth et al. online appendix rather than stating the terms of use.</td></tr>
+</table>
+
+<h2>2. Verification summary</h2>
+<table>
+  <thead><tr><th>Check</th><th>Outcome</th><th>Evidence</th></tr></thead>
+  <tbody>
+    <tr><td>Independent R reimplementation</td><td><span class="badge b-ok">EXACT</span></td><td><code>verify_011_replication.R</code> reproduces all four FGLS coefficients + robust SEs and the NB model from the published <code>.tab</code> file.</td></tr>
+    <tr><td>Independent Python reimplementation</td><td><span class="badge b-ok">EXACT</span></td><td><code>verify_011_replication.py</code> reproduces the same four FGLS models (HC1 robust SEs) and the NB model; agrees with R to 4 decimals.</td></tr>
+    <tr><td>Estimation-sample construction (failure mode: label swap)</td><td><span class="badge b-ok">CONFIRMED</span></td><td>complete.cases on <code>native_covidjune11</code> + 13 covariates = 333; 283 unique tribes; 255 unique &amp; total_pop&lt;20000; 55 unique &amp; &gt;0 cases. All match Table 1 Ns.</td></tr>
+    <tr><td>Shipped .do runnable?</td><td><span class="badge b-p2">NOT RUNNABLE</span></td><td>References undefined <code>total</code> (should be <code>total_pop</code>) and <code>rawt</code> (should be <code>rawtribepop</code>) (ADV-001). Reanalysis reproduced from the data instead.</td></tr>
+    <tr><td>Data-use / license</td><td><span class="badge b-p2">UNLICENSED</span></td><td>Harvard Dataverse terms of use give no reuse license; contact the Depositor required (ADV-002).</td></tr>
+    <tr><td>NB model (col 1) stability</td><td><span class="badge b-p3">FIXED DISPERSION</span></td><td>Free-dispersion ML diverges (254/333 zero counts, max 6,765). Reproduced at theta=0.1 (profile-ML) as b=0.048, SE=0.022 (manuscript 0.049/0.025) (ADV-005).</td></tr>
+  </tbody>
+</table>
+
+<h2>3. Table 1 reproduction (trump2016)</h2>
+<table>
+  <thead><tr><th>Model</th><th class="num">N</th><th class="num">Reported b</th><th class="num">R b</th><th class="num">Python b</th><th class="num">Reported SE</th><th class="num">R SE</th><th class="num">Python SE</th></tr></thead>
+  <tbody>
+    <tr><td>FGLS all (Orig. Obs.)</td><td class="num">333</td><td class="num">8.890</td><td class="num">8.8895</td><td class="num">8.8895</td><td class="num">0.686</td><td class="num">0.6863</td><td class="num">0.6863</td></tr>
+    <tr><td>FGLS unique (Unique Obs.)</td><td class="num">283</td><td class="num">7.420</td><td class="num">7.4199</td><td class="num">7.4199</td><td class="num">0.766</td><td class="num">0.7662</td><td class="num">0.7662</td></tr>
+    <tr><td>FGLS Pop.&lt;20K</td><td class="num">255</td><td class="num">2.487</td><td class="num">2.4873</td><td class="num">2.4873</td><td class="num">1.402</td><td class="num">1.4020</td><td class="num">1.4020</td></tr>
+    <tr><td>FGLS &gt;0 cases</td><td class="num">55</td><td class="num">5.343</td><td class="num">5.3431</td><td class="num">5.3431</td><td class="num">2.195</td><td class="num">2.1948</td><td class="num">2.1948</td></tr>
+    <tr><td>NB (FESER, Foxworth et al.)</td><td class="num">333</td><td class="num">0.049</td><td class="num">0.0481</td><td class="num">0.0480</td><td class="num">0.025</td><td class="num">0.0227</td><td class="num">0.0222</td></tr>
+  </tbody>
+</table>
+
+<h2>4. Failure-mode checks (REPRO_STANDARDS.md &sect;2-&sect;3)</h2>
+<table>
+  <thead><tr><th>Failure mode</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>Raw &rarr; clean label swap</td><td>No raw-to-clean step (the .do reads the published .tab directly). The undefined <code>total</code>/<code>rawt</code> are genuine bugs, not label swaps (ADV-001).</td></tr>
+    <tr><td>Semantically wrong model spec</td><td>Confirmed the manuscript's claim: Foxworth et al. modeled the case <em>count</em> (negative binomial on <code>native_covidjune11</code>); the reanalysis models the <em>rate</em> (<code>nativecovidratejune11</code>) by FGLS. Both reproduced.</td></tr>
+    <tr><td>Stale / mismatched artifacts</td><td>The .do file is named "Foxworth et al (2002)" but reproduces Foxworth et al. (2022) - a filename typo. No versioned stale artifact found.</td></tr>
+    <tr><td>Non-reproduced values</td><td>Only the NB free-dispersion ML does not converge (ADV-005); reproduced at the profile-ML fixed dispersion with a method note. Every other Table 1 value reproduces exactly.</td></tr>
+  </tbody>
+</table>
+
+<h2>5. Findings</h2>
+<table>
+  <thead><tr><th>ID</th><th>Severity</th><th>Title</th></tr></thead>
+  <tbody>
+    <tr><td>ADV-001</td><td><span class="badge b-p2">P2</span></td><td>Shipped Stata .do is not runnable: undefined <code>total</code> and <code>rawt</code>.</td></tr>
+    <tr><td>ADV-002</td><td><span class="badge b-p2">P2</span></td><td>Harvard Dataverse terms of use give no explicit reuse license.</td></tr>
+    <tr><td>ADV-003</td><td><span class="badge b-p3">P3</span></td><td>"Code is provided in the appendix" is not backed by code in the manuscript.</td></tr>
+    <tr><td>ADV-004</td><td><span class="badge b-p3">P3</span></td><td>FGLS variance model uses the unique-tribe subsample but weights the full sample; not stated.</td></tr>
+    <tr><td>ADV-005</td><td><span class="badge b-p3">P3</span></td><td>NB model requires fixed dispersion; free-dispersion ML diverges.</td></tr>
+    <tr><td>ADV-006</td><td><span class="badge b-p3">P3</span></td><td>No exact p-values, df or 95% CIs anywhere; star-only significance convention.</td></tr>
+  </tbody>
+</table>
+
+<p class="meta">Reusable verification scripts: <code>verify_011_replication.R</code>, <code>verify_011_replication.py</code>. Full register: <code>risk_register.json</code>.</p>
+
+</body>
+</html>

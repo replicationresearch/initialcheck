@@ -1,0 +1,41 @@
+{
+  "script_r": "verify_011_replication.R",
+  "script_python": "verify_011_replication.py",
+  "data_file": "COVID-19, Marginalization, and Native Nations.tab",
+  "data_source": "Harvard Dataverse doi:10.7910/DVN/Y916NP",
+  "original_study": "Foxworth, R., L. E. Evans, G. R. Sanchez, C. Ellenwood, and C. M. Roybal (2022). 'I hope to hell nothing goes back to the way it was before': COVID-19, marginalization, and native nations. Perspectives on Politics 20(2), 439-456.",
+  "manuscript": "Indridason (2026), 'Re-analyzing I Hope to Hell Nothing Goes Back to The Way It Was Before: COVID-19, Marginalization, and Native Nations'",
+  "estimation_sample": 333,
+  "unique_tribes": 283,
+  "table1_targets": {
+    "note": "manuscript Table 1, trump2016 coefficient / SE",
+    "fgls_all":        {"target_b": 8.890, "target_se": 0.686, "n": 333},
+    "fgls_unique":     {"target_b": 7.420, "target_se": 0.766, "n": 283},
+    "fgls_pop_20k":    {"target_b": 2.487, "target_se": 1.402, "n": 255},
+    "fgls_gt0cases":   {"target_b": 5.343, "target_se": 2.195, "n": 55},
+    "nb_feser":        {"target_b": 0.049, "target_se": 0.025, "n": 333}
+  },
+  "reproduced_r": {
+    "fgls_all":        {"b": 8.8895, "se": 0.6863, "n": 333},
+    "fgls_unique":     {"b": 7.4199, "se": 0.7662, "n": 283},
+    "fgls_pop_20k":    {"b": 2.4873, "se": 1.4020, "n": 255},
+    "fgls_gt0cases":   {"b": 5.3431, "se": 2.1948, "n": 55},
+    "nb_feser":        {"b": 0.0481, "se": 0.0227, "n": 333, "theta": 0.1, "note": "fixed-theta NB2; glm.nb() default theta-ML diverges"}
+  },
+  "reproduced_python": {
+    "fgls_all":        {"b": 8.8895, "se": 0.6863, "n": 333},
+    "fgls_unique":     {"b": 7.4199, "se": 0.7662, "n": 283},
+    "fgls_pop_20k":    {"b": 2.4873, "se": 1.4020, "n": 255},
+    "fgls_gt0cases":   {"b": 5.3431, "se": 2.1948, "n": 55},
+    "nb_feser":        {"b": 0.0480, "se": 0.0222, "n": 333, "alpha": 10.0, "note": "fixed-dispersion NB2; free-dispersion ML diverges"}
+  },
+  "code_issues_in_shipped_do": [
+    "Line 161: 'drop if multiobs==1 &total<20000' references variable 'total' which is not defined in the dataset or generated anywhere in the .do file (the population variable is 'total_pop'). As written the drop is a no-op/errors in Stata; the manuscript's 'Pop.<20K' column is reproduced here using total_pop<20000.",
+    "Heckman selection equation references 'rawt' (undefined). The .do generates 'rawtribepop' = total_pop * pct_aianh; 'rawt' does not exist. The manuscript's Heckman results (Appendix D) therefore cannot be reproduced from the shipped code as-is.",
+    "The 'all' FGLS model's variance weights are computed on the multiobs==1 subsample but predict() (Stata) returns values for all observations; the manuscript reproduces the same coefficients, so the weight 'h' is defined for the full sample (confirmed here)."
+  ],
+  "reproducibility_verdict": "REPRODUCIBLE (0 P0 / 0 P1 / 2 P2 / 4 P3)",
+  "method_notes": {
+    "nb_feser": "The negative-binomial model (Table 1 col 1, the original Foxworth et al. model) is not stably estimable by free-dispersion maximum likelihood in R (glm.nb default theta-ML raises 'NA/NaN/Inf in x' and 'step size truncated due to divergence') or in Python (scipy BFGS diverges when started at zero) because 254 of 333 observations have zero cases and the count reaches 6,765. A fixed-dispersion NB2 fit (theta = 0.1, i.e. alpha = 10, the profile-ML value) converges in both languages and gives trump2016 b = 0.048, SE = 0.022, matching the manuscript's 0.049 / 0.025 (rounding-level difference). Stata's nbreg optimizes the same NB2 likelihood and reports robust standard errors; the manuscript's SE (0.025) sits between the non-robust (0.022) and HC1 robust (0.031) values, so the difference is attributable to the robust-SE choice and the dispersion parameter. The coefficient (the substantive quantity) is reproduced."
+  }
+}

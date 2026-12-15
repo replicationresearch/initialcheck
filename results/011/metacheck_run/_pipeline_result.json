@@ -1,0 +1,99 @@
+{
+  "status": "done",
+  "steps": [
+    {
+      "name": "pdf",
+      "status": "done",
+      "message": "Input was already a PDF."
+    },
+    {
+      "name": "grobid",
+      "status": "running",
+      "message": "Converting PDF to XML via https://grobid.hti.ieis.tue.nl..."
+    },
+    {
+      "name": "grobid",
+      "status": "done",
+      "message": "Produced manuscript.xml."
+    },
+    {
+      "name": "metacheck",
+      "status": "running",
+      "message": "Running Plagiarism Check..."
+    },
+    {
+      "name": "metacheck",
+      "status": "done",
+      "message": "Plagiarism Check: report generated (html)."
+    }
+  ],
+  "error": null,
+  "xml_path": "<local path removed> Initial Check\\Submissions\\011 Indridason Re-analyzing COVID-19\\Initial Check Outputs\\metacheck_run\\manuscript.xml",
+  "report_path": "<local path removed> Initial Check\\Submissions\\011 Indridason Re-analyzing COVID-19\\Initial Check Outputs\\metacheck_run\\plagiarism_report_Re-analyzing--I-Hope-to-Hell-Nothing-Goes-Back-to.html",
+  "report_format": "html",
+  "report_json": {
+    "status": "done",
+    "format": "html",
+    "engine": "plagiarism",
+    "report_file": "plagiarism_report_Re-analyzing--I-Hope-to-Hell-Nothing-Goes-Back-to.html",
+    "paper_id": "manuscript",
+    "title": "Re-analyzing \"I Hope to Hell Nothing Goes Back to The Way It Was Before\": COVID-19, Marginalization, and Native Nations",
+    "modules": [
+      "plagiarism"
+    ],
+    "phrases": {
+      "total": 354,
+      "searched": 120,
+      "seed": 307964,
+      "cumulative": 119,
+      "runs": 1
+    },
+    "summary": [
+      {
+        "module": "plagiarism",
+        "traffic_light": "green",
+        "summary_text": "Text overlap 0.0% across 0 source(s); 0.0% from sources not in the reference list."
+      }
+    ]
+  },
+  "pdf_path": "<local path removed> Initial Check\\Submissions\\011 Indridason Re-analyzing COVID-19\\Initial Check Outputs\\metacheck_run\\manuscript.pdf",
+  "outdir": "<local path removed> Initial Check\\Submissions\\011 Indridason Re-analyzing COVID-19\\Initial Check Outputs\\metacheck_run",
+  "engine": "plagiarism",
+  "engines": [
+    "plagiarism"
+  ],
+  "reports": [
+    {
+      "engine": "plagiarism",
+      "status": "done",
+      "report_json": {
+        "status": "done",
+        "format": "html",
+        "engine": "plagiarism",
+        "report_file": "plagiarism_report_Re-analyzing--I-Hope-to-Hell-Nothing-Goes-Back-to.html",
+        "paper_id": "manuscript",
+        "title": "Re-analyzing \"I Hope to Hell Nothing Goes Back to The Way It Was Before\": COVID-19, Marginalization, and Native Nations",
+        "modules": [
+          "plagiarism"
+        ],
+        "phrases": {
+          "total": 354,
+          "searched": 120,
+          "seed": 307964,
+          "cumulative": 119,
+          "runs": 1
+        },
+        "summary": [
+          {
+            "module": "plagiarism",
+            "traffic_light": "green",
+            "summary_text": "Text overlap 0.0% across 0 source(s); 0.0% from sources not in the reference list."
+          }
+        ]
+      },
+      "report_file": "plagiarism_report_Re-analyzing--I-Hope-to-Hell-Nothing-Goes-Back-to.html",
+      "report_path": "<local path removed> Initial Check\\Submissions\\011 Indridason Re-analyzing COVID-19\\Initial Check Outputs\\metacheck_run\\plagiarism_report_Re-analyzing--I-Hope-to-Hell-Nothing-Goes-Back-to.html",
+      "report_format": "html"
+    }
+  ]
+}
