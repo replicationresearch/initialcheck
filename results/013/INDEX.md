@@ -23,4 +23,4 @@
 - [metacheck_run/](metacheck_run/): MetaCheck, ChetaMeck, and PlagCheck reports plus GROBID XML.
 - [regcheck/](regcheck/): RegCheck.app preregistration comparison (report and JSON).
 
-The authors' cover letter is confidential and is not part of this package. The manuscript is an RPP-era replication; no separate cover letter was provided.
+No confidential material (cover letter, reviewer suggestions, editorial correspondence) was used for this retrospective check; it relies only on public sources.

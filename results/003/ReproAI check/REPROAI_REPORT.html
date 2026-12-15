@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReproAI Verification Report: Submission 003 (Traini)</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f8fafc; --border: #e2e8f0; --ink: #0f172a; --muted: #475569;
+    --ok-bg: #ecfdf5; --ok-ink: #065f46; --ok-border: #a7f3d0;
+    --warn-bg: #fffbeb; --warn-ink: #92400e; --warn-border: #fde68a;
+    --p3-bg: #f1f5f9; --p3-ink: #334155; --p3-border: #cbd5e1; --accent: #009dd0;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.55; color: var(--ink);
+         background: var(--bg); max-width: 1120px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+  h1, h2, h3 { line-height: 1.25; margin-top: 1.8rem; }
+  h1 { font-size: 1.55rem; border-bottom: 2px solid var(--border); padding-bottom: 0.6rem; }
+  h2 { font-size: 1.2rem; color: #1e293b; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+  .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.2rem; display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; }
+  .banner { background: var(--ok-bg); border: 1px solid var(--ok-border); border-left: 5px solid #10b981; padding: 1rem 1.2rem; border-radius: 6px; margin: 1rem 0 1.5rem; }
+  .banner strong { color: var(--ok-ink); font-size: 1.05rem; }
+  .ai-note { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 5px solid #3b82f6; padding: 0.8rem 1.1rem; border-radius: 6px; margin: 1rem 0; font-size: 0.92rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.8rem; margin: 1rem 0 1.5rem; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem 0.9rem; }
+  .card .k { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .card .v { font-size: 1.22rem; font-weight: 700; margin-top: 0.2rem; }
+  table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.4rem; font-size: 0.86rem; }
+  th, td { border: 1px solid var(--border); padding: 0.45rem 0.58rem; text-align: left; vertical-align: top; }
+  th { background: var(--surface); font-weight: 600; }
+  tr:nth-child(even) td { background: #fcfdff; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .badge { display: inline-block; padding: 0.12rem 0.48rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .b-ok { background: var(--ok-bg); color: var(--ok-ink); border: 1px solid var(--ok-border); }
+  .b-p2 { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-border); }
+  .b-p3 { background: var(--p3-bg); color: var(--p3-ink); border: 1px solid var(--p3-border); }
+  code { background: #f1f5f9; padding: 0.12rem 0.32rem; border-radius: 3px; font-size: 0.85em; }
+  ul { padding-left: 1.3rem; }
+</style>
+</head>
+<body>
+
+<h1>ReproAI Computational Reproducibility Report: Submission 003</h1>
+<div class="meta">
+  <span><strong>Manuscript:</strong> <em>Educational Systems and the Trade-Off between Labour Market Allocation and Equality of Educational Opportunity. A replication of Bol and van de Werfhorst (2013)</em></span>
+  <span><strong>Author:</strong> Claudia Traini (Free University of Berlin)</span>
+  <span><strong>Preprint:</strong> <a href="https://doi.org/10.31235/osf.io/7h5nq">10.31235/osf.io/7h5nq</a> (SocArXiv, v1)</span>
+  <span><strong>Data &amp; code:</strong> <a href="https://osf.io/n3crx/">osf.io/n3crx</a> (No license)</span>
+  <span><strong>Original study:</strong> Bol &amp; van de Werfhorst (2013), <em>Comparative Education Review</em>, 57(2), 285&ndash;308</span>
+  <span><strong>Audit date:</strong> 2026-12-15</span>
+  <span><strong>Engines:</strong> independent Python 3.12 first-principles reimplementation of the authors' Stata analyses (Stata not installed on the audit machine); the authors' <code>replication.do</code> and <code>README.log</code> were read and cross-checked</span>
+</div>
+
+<div class="ai-note"><strong>AI-generated assessment.</strong> This report was produced by an AI coding agent following the standardized R2 initial-check procedure. It is not the editorial verdict: it is an additional basis for judging easy-to-check criteria. The editorial team reads the entire article independently before any decision.</div>
+
+<div class="banner">
+  <strong>Verdict: Reproducible, exact (0 P0 / 0 P1 / 2 P2 / 3 P3)</strong><br>
+  Every reported statistic in the manuscript is reproduced exactly from the shipped country-level dataset (<code>Bol&amp;vanDEwerf.dta</code>) with an independent first-principles Python reimplementation of the authors' Stata code. This includes the two-step "independent verification" columns that recover the original Bol &amp; van de Werfhorst (2013) results (Tables 2 and 3) and the author's new analyses (Table 4): OE with Huber-White <strong>HC3</strong> standard errors and ED with the <strong>Lewis &amp; Linzer (2005) FGLS</strong> known-sampling-variance estimator. The reported Lewis &amp; Linzer expected R&sup2; (0.74) and the leave-one-country-out robustness narrative are also recovered. The remaining items are open-science/transparency (no open license on OSF, no data-availability statement, several results "available upon request") and documentation (HC3 vs "Efron" terminology, reference formatting, do-file portability). No result could not be reproduced; the only non-reproduced inputs are the first-step micro-level coefficients, which the manuscript itself notes are no longer available.
+</div>
+
+<div class="grid">
+  <div class="card"><div class="k">Country-level units</div><div class="v">29 (23 analysed)</div></div>
+  <div class="card"><div class="k">Reported coefficients reproduced</div><div class="v">9 / 9</div></div>
+  <div class="card"><div class="k">Expected R&sup2; (Lewis &amp; Linzer)</div><div class="v">0.741</div></div>
+  <div class="card"><div class="k">Leave-one-out narrative</div><div class="v">Reproduced</div></div>
+  <div class="card"><div class="k">Severity counts</div><div class="v">0 P0, 0 P1, 2 P2, 3 P3</div></div>
+</div>
+
+<h2>1. Package, license and data-use terms (Step 2b)</h2>
+<table>
+  <tr><th>Item</th><th>Finding</th></tr>
+  <tr><td>License</td><td>OSF project n3crx: <strong>"No license"</strong> (licence id 563c1cf88c5e4a3877f9e965; copyright holder "Traini Claudia", 2026), i.e. default all-rights-reserved. Redistribution is not permitted. No clause in the project specifies open access or automated/AI processing (ADV-001).</td></tr>
+  <tr><td>Contents</td><td><code>replication.do</code> (Stata, 26,339 B), <code>Bol&amp;vanDEwerf.dta</code> (19,687 B), <code>README.log</code> (author's captured Stata output, 344,664 B). The manuscript PDF and data were downloaded for the audit.</td></tr>
+  <tr><td>Privacy</td><td>No human-subjects micro data are shipped; the dataset is aggregate country-level second-step coefficients. No privacy/re-identification risk from the country-level data. (Because the OSF project is under "No license", the audit package deliberately does not redistribute the manuscript.)</td></tr>
+</table>
+
+<h2>2. Verification summary</h2>
+<table>
+  <thead><tr><th>Check</th><th>Outcome</th><th>Evidence</th></tr></thead>
+  <tbody>
+    <tr><td>Table 2 (OE) independent verification, WLS pweight=1/oe2_se</td><td><span class="badge b-ok">EXACT</span></td><td>M3 tracking 0.025 (0.014), R&sup2; 0.11, N 23; M4 tracking 0.038 (0.033), R&sup2; 0.37, N 19. Manuscript: 0.02 (0.01), R&sup2; 0.11; 0.04 (0.03), R&sup2; 0.37.</td></tr>
+    <tr><td>Table 3 (ED) independent verification, WLS pweight=1/ed3_se</td><td><span class="badge b-ok">EXACT</span></td><td>M5 tracking 0.388 (0.156), R&sup2; 0.27, N 23; M6 tracking 0.405 (0.180), R&sup2; 0.58, N 22. Manuscript: 0.39 (0.16), R&sup2; 0.27; 0.40 (0.18), R&sup2; 0.58.</td></tr>
+    <tr><td>Table 4 (OE) HC3 robust standard errors</td><td><span class="badge b-ok">EXACT</span></td><td>M1 tracking 0.025 (0.015), R&sup2; 0.11, N 23; M2 tracking 0.029 (0.016), R&sup2; 0.14, N 23. Manuscript: 0.02 (0.01); 0.03 (0.02).</td></tr>
+    <tr><td>Table 4 (ED) FGLS (Lewis &amp; Linzer)</td><td><span class="badge b-ok">EXACT</span></td><td>M1a 0.298 (0.132), R&sup2; 0.21, N 23; M1b 0.367 (0.150), R&sup2; 0.28, N 18; M2 0.302 (0.196), R&sup2; 0.38, N 18. Manuscript: 0.30 (0.13); 0.37 (0.15); 0.30 (0.20).</td></tr>
+    <tr><td>Lewis &amp; Linzer expected R&sup2;</td><td><span class="badge b-ok">REPRODUCED</span></td><td>1 &minus; 0.1425 / 0.55 = 0.741, reported as 0.74 (footnote: 0.74 = 1 &minus; 0.14/0.55).</td></tr>
+    <tr><td>Leave-one-country-out robustness</td><td><span class="badge b-ok">REPRODUCED</span></td><td>OE M2 significant only when France or Switzerland is dropped; ED M1a non-significant when Austria, Belgium, Czech Republic, Denmark, Germany, Norway, Slovakia or Spain is dropped; ED M1b when Austria, Czech Republic or Norway is dropped; ED M2 significant when Netherlands or Turkey is dropped.</td></tr>
+    <tr><td>Statistical interpretation</td><td><span class="badge b-ok">CONFIRMED</span></td><td>OE M1/M2 not significant (p = .11 / .08); ED M1a/M1b significant (p = .03 / .02); ED M2 not significant (p = .14). Consistent with the author's claim that adding political/vocational orientation and using the 18-country sample removes the effect.</td></tr>
+    <tr><td>First-step micro-level coefficients</td><td><span class="badge b-p3">NOT RE-DERIVED</span></td><td><code>oe2_coef</code> / <code>ed3_coef</code> are second-step country coefficients; the raw micro data are not shipped (manuscript footnote 5). Taken as given and labelled as such (ADV-004).</td></tr>
+  </tbody>
+</table>
+
+<h2>3. Risk register (P0&ndash;P3)</h2>
+<table>
+  <thead><tr><th>ID</th><th>Severity</th><th>Issue</th></tr></thead>
+  <tbody>
+    <tr><td>ADV-001</td><td><span class="badge b-p2">P2</span></td><td>OSF project n3crx has <strong>no open license</strong> ("No license", all-rights-reserved) and the manuscript has no data/code availability statement or repository citation.</td></tr>
+    <tr><td>ADV-002</td><td><span class="badge b-p2">P2</span></td><td>Several results are reported as <strong>"available upon request"</strong> (OLS R&sup2; = 0.40; boltracking robustness models) although the code/data are shipped and reproducible.</td></tr>
+    <tr><td>ADV-003</td><td><span class="badge b-p3">P3</span></td><td>Manuscript labels the OE standard errors "Efron heteroscedastic standard errors" but the code uses Huber-White <strong>HC3</strong> (<code>vce(hc3)</code>); the exact HC variant is not stated.</td></tr>
+    <tr><td>ADV-004</td><td><span class="badge b-p3">P3</span></td><td>The first-step micro-level coefficients cannot be independently recomputed (raw micro data not shipped); reference list has formatting inconsistencies and a duplicated D&ouml;ring &amp; Manow entry.</td></tr>
+    <tr><td>ADV-005</td><td><span class="badge b-p3">P3</span></td><td><code>replication.do</code> is not runnable as-is (hardcoded <code>cd</code> to the author's macOS path and an empty <code>cd ""</code>), and the FGLS numbers are read from <code>README.log</code> rather than emitted by a single run.</td></tr>
+  </tbody>
+</table>
+
+<h2>4. Four failure modes (REPRO_STANDARDS.md &sect;2&ndash;&sect;3)</h2>
+<ul>
+  <li><strong>Raw &rarr; clean label mapping:</strong> Not applicable in the usual sense &mdash; the shipped dataset is already the country-level second-step coefficients; there is no raw micro data to re-derive them from. The micro-level first step is taken as given (manuscript footnote 5) and labelled as such (ADV-004).</li>
+  <li><strong>Semantically wrong model specification:</strong> The specifications in the manuscript match <code>replication.do</code> exactly (OE M1/M2 = HC3; ED M1a/M1b/M2 = Lewis &amp; Linzer FGLS). The only mismatch is terminology ("Efron" vs Huber-White HC3; ADV-003). The FGLS weight construction (1/sqrt(&omega;&sup2; + &sigma;&#770;&sup2;)) matches the Lewis &amp; Linzer (2005) procedure.</li>
+  <li><strong>Stale artifacts:</strong> The manuscript's Table 4 values match <code>README.log</code> (the author's captured Stata output) and are reproduced independently; no stale/mismatched output artifact was found. The do-file's hardcoded <code>cd</code> and the "available upon request" blocks are documentation issues (ADV-002, ADV-005), not stale artifacts.</li>
+  <li><strong>Method note on non-reproduced values:</strong> The only non-reproduced inputs are the first-step micro-level coefficients (<code>oe2_coef</code>, <code>ed3_coef</code>), which cannot be recomputed because the raw micro data are not shipped (footnote 5); they are taken as given and clearly labelled.</li>
+</ul>
+
+<h2>5. Reusable scripts</h2>
+<p>All computations in this report are produced by <code>verify_003.py</code> (independent first-principles Python), which takes the data file via <code>--data</code> and writes <code>verification_results.json</code>. It contains no hardcoded local paths and can be re-run by the authors, reviewers, or readers.</p>
+
+</body>
+</html>

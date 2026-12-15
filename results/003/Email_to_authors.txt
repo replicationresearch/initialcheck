@@ -1,0 +1,65 @@
+RETROSPECTIVE CHECK (2026-12-15) - not sent at the desk stage; for the handling editor's reference only.
+AUTHOR EMAIL - Traini, Submission 003
+"Educational Systems and the Trade-Off between Labour Market Allocation and Equality of Educational Opportunity. A replication of Bol and van de Werfhorst (2013)"
+===========================================================================
+OPTION A - SEND BACK TO AUTHOR (revisions before open peer review)
+===========================================================================
+
+Subject: Replication Research - initial editorial assessment of "Educational Systems and the Trade-Off between Labour Market Allocation and Equality of Educational Opportunity"
+
+Dear Dr. Traini,
+
+Thank you for submitting "Educational Systems and the Trade-Off between Labour Market Allocation and Equality of Educational Opportunity. A replication of Bol and van de Werfhorst (2013)" to Replication Research. Your computational reproduction and replication of Bol and van de Werfhorst (2013) fits the journal's scope well. We have completed our initial editorial assessment (for details see https://zenodo.org/records/18229852) and would like you to revise the following points before we send it out for peer review. Please submit your revised manuscript alongside a point-by-point response letter in the journal system and update the preprint accordingly. I understand that this is quite a long list, please do not hesitate to reach out if anything is unclear.
+
+We were able to reproduce all reported results from your OSF materials. An independent first-principles reimplementation of your Stata code recovered every coefficient in Tables 2, 3 and 4 exactly, including the Lewis and Linzer expected R-squared of 0.74 and your leave-one-country-out robustness findings. Thank you for this well-documented package.
+
+1. Transparency statements. Please add the following to the manuscript: (a) a funding statement (for example, "no external funding was used" or the relevant grant); (b) a conflict-of-interest declaration (even "the author declares no conflict of interest"); (c) a one-line ethics note (no approval is required for a secondary analysis of published aggregate country-level data); (d) an AI-use statement if any AI tool was used; and (e) the 21-word transparency statement (sample-size determination, all data exclusions, all manipulations, and all measures).
+
+2. Data and code availability. The manuscript does not cite your OSF repository (https://osf.io/n3crx). Please add a Data and Code Availability statement citing the repository, provide a persistent version (for example a Zenodo DOI), and place it under an open licence - it is currently "No license", which blocks redistribution and reuse. In addition, please replace the results reported as "available upon request" (the OLS R-squared of 0.40 on page 9 and the boltracking robustness models on page 10) with the actual values, since the code and data are deposited and the models are reproducible.
+
+3. Statistical reporting precision. Please bring the statistics to APA/R2 standard: (a) report 3-decimal p-values - the tables currently use only asterisks (p < .05, p < .01, p < .001); (b) report the degrees of freedom and t statistics for all coefficients, which are not given; (c) add 95% confidence intervals for the ED models (the OE intervals are given in the text but not in Table 4); (d) the 95% confidence interval for OE M2 is incorrect: you report beta = 0.03, 95% CI [-0.04, 0.062], but with beta = 0.029, SE = 0.016, df = 18 the correct interval is [-0.004, 0.062] (the upper bound is right, the lower bound should be about -0.004, not -0.04); and (e) add a formal comparison against the original effect size (for example a small-telescopes or equivalence test) rather than only a narrative comparison.
+
+4. Social Impact and Responsibility. The manuscript has no such section. Please add one that addresses concrete policy and societal relevance (for example the implications of tracking and vocational specificity for educational inequality and labour-market allocation, and the validity of the tracking index for comparative research) and the representativeness of the sample and design (23/22 countries, the restricted 18-country ED sample, and the exclusion of non-European countries from the political-orientation measure).
+
+5. References and links. (a) Fix the APA formatting inconsistencies in the reference list and the duplicated Doering and Manow (2018) entry; add journal/volume/page information where missing (Heisig and Matthewes 2021, Furuta 2020, Long and Ervin 2000) and a DOI for Bol and van de Werfhorst (2013). (b) The link in footnote 10, http://www.thijsbol.com/documents/bw-educsysdata-v4.xlsx, currently returns a 404; please update or remove it. (c) The bare preprint DOI 10.31235/osf.io/7h5nq returns a 404; please cite the versioned 10.31235/osf.io/7h5nq_v1.
+
+6. Code portability. replication.do contains a hardcoded path (cd "/Users/claudiatraini/...") and an empty cd "". Please make it runnable with a relative or parameterised working directory, and document the Stata version and the run order. It would also help to state explicitly that the OE standard errors are Huber-White HC3 (the code uses vce(hc3)), since the manuscript calls them "Efron heteroscedastic standard errors".
+
+7. Open peer review. Replication Research conducts open peer review rather than anonymous review. Your manuscript is already unmasked (your name and affiliation are on page 1), which is good; please just add the transparency statements above.
+
+Best regards,
+Lukas Roeseler
+Replication Research
+
+===========================================================================
+OPTION B - ASSIGN TO AN ASSOCIATE EDITOR (desk check & ReproAI briefing)
+===========================================================================
+
+Subject: R2 initial check & assignment: Submission 003 (Traini)
+
+Dear Associate Editor,
+
+Below is the initial editorial and computational assessment for Submission 003. Please note that this assessment was generated by an AI agent following the standardized R2 procedure; it is a basis for judging easy-to-check criteria, not a verdict, and should be read alongside the full manuscript.
+
+1. Manuscript and scope
+   - Title: "Educational Systems and the Trade-Off between Labour Market Allocation and Equality of Educational Opportunity. A replication of Bol and van de Werfhorst (2013)" (Claudia Traini, Free University of Berlin; preprint https://doi.org/10.31235/osf.io/7h5nq_v1).
+   - Article type: computational reproduction and replication of Bol and van de Werfhorst (2013), Comparative Education Review, 57(2), 285-308 (29 countries; N = 23/22 analysed).
+   - Main result: with corrections for omitted-variable bias (political orientation of policy makers) and for the estimated dependent variable (OLS/HC3 for OE, Lewis and Linzer FGLS for ED), the index of tracking is no longer significantly associated with OE or ED, so the replication does not support the labour-market-allocation / equality-of-opportunity trade-off. OE M1/M2 not significant (p = .11 / .08); ED M1a/M1b significant (p = .03 / .02), ED M2 not significant (p = .14).
+   - Desk-stage signal: WITHIN_SCOPE_MINOR_REVISION_BEFORE_REVIEW.
+2. Computational reproducibility (ReproAI)
+   - Data and code: https://osf.io/n3crx (No license): replication.do (Stata), Bol&vanDEwerf.dta, README.log.
+   - Verification: independent first-principles Python reimplementation of the authors' Stata code (Stata not installed on the audit machine). Every reported statistic reproduces exactly, including the Tables 2/3 "independent verification" columns, the Table 4 new analyses, the Lewis and Linzer expected R-squared (0.741), and the leave-one-country-out robustness narrative.
+   - Register: 0 P0 / 0 P1 / 2 P2 / 3 P3. P2: OSF "No license" and no data-availability statement; results reported as "available upon request". P3: "Efron" vs Huber-White HC3 terminology; reference formatting and unavailable first-step micro data; do-file not runnable as-is.
+   - Only non-reproduced inputs: the first-step micro-level OE/ED coefficients (raw micro data not shipped, footnote 5).
+3. Preregistration and automated screening
+   - No preregistration detected (acceptable for a replication; RegCheck.app not run).
+   - MetaCheck: no t/F-test errors; ChetaMeck: no funding or COI statement, 0 retractions, 0 PubPeer comments; reference list complete but with APA formatting issues and a duplicated Doering and Manow entry.
+   - PlagCheck: open-corpus result (pending final report).
+   - Links: preprint live at 10.31235/osf.io/7h5nq_v1; the thijsbol.com URL in footnote 10 returns a 404; SAGE DOIs return bot-blocking 403.
+4. Items for peer review (LATER) and checks NOT performed
+   - For reviewers: micro-level omitted-variable bias (footnote 5, data no longer available); whether the M2 null is due to the 18-country sample rather than the added controls; the temporal gap and measurement of the 1900-1935 political-orientation indicator applied to 2008 outcomes; the breadth of the "tracking index failed its predictive validity" claim.
+   - Not checked at desk stage: Editorial Board commercial plagiarism tool (open-corpus PlagCheck was run), Problematic Paper Screener, manual PubPeer author search, the first-step micro-level models, and the construction of the tracking index / ParlGov aggregation from source.
+
+Best regards,
+Editorial Office
+Replication Research

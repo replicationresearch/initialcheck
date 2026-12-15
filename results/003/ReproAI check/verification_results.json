@@ -1,0 +1,987 @@
+{
+  "script": "verify_003.py",
+  "data_folder": "Bol_vanDEwerf.dta",
+  "n_rows": 29,
+  "n_columns": 25,
+  "table2_3_original_verification": {
+    "Table2_OE_M3": {
+      "model": "OE M3 (reduced)",
+      "tracking_b": 0.025,
+      "tracking_se": 0.014,
+      "R2": 0.11,
+      "N": 23
+    },
+    "Table2_OE_M4": {
+      "model": "OE M4 (full)",
+      "tracking_b": 0.038,
+      "tracking_se": 0.033,
+      "R2": 0.37,
+      "N": 19
+    },
+    "Table3_ED_M5": {
+      "model": "ED M5 (reduced)",
+      "tracking_b": 0.388,
+      "tracking_se": 0.156,
+      "R2": 0.27,
+      "N": 23
+    },
+    "Table3_ED_M6": {
+      "model": "ED M6 (full)",
+      "tracking_b": 0.405,
+      "tracking_se": 0.18,
+      "R2": 0.58,
+      "N": 22
+    }
+  },
+  "table4_OE_HC3": {
+    "Table4_OE_M1": {
+      "model": "OE M1 (tracking, HC3)",
+      "tracking_b": 0.025,
+      "tracking_se": 0.015,
+      "R2": 0.11,
+      "N": 23
+    },
+    "Table4_OE_M2": {
+      "model": "OE M2 (+voc spec pol, HC3)",
+      "tracking_b": 0.029,
+      "tracking_se": 0.016,
+      "R2": 0.14,
+      "N": 23
+    }
+  },
+  "table4_ED_FGLS": {
+    "Table4_ED_M1a": {
+      "model": "ED M1a (tracking, all, FGLS)",
+      "tracking_b": 0.298,
+      "tracking_se": 0.132,
+      "R2": 0.21,
+      "N": 23
+    },
+    "Table4_ED_M1b": {
+      "model": "ED M1b (tracking, restricted, FGLS)",
+      "tracking_b": 0.367,
+      "tracking_se": 0.15,
+      "R2": 0.28,
+      "N": 18
+    },
+    "Table4_ED_M2": {
+      "model": "ED M2 (full, restricted, FGLS)",
+      "tracking_b": 0.302,
+      "tracking_se": 0.196,
+      "R2": 0.38,
+      "N": 18
+    }
+  },
+  "lewis_linzer_expected_R2": {
+    "mean_sampling_variance": 0.1425,
+    "cross_country_variance_dv": 0.55,
+    "expected_R2": 0.741,
+    "manuscript": "0.14 / 0.55 -> 0.74 (0.74 = 1 - 0.14/0.55)"
+  },
+  "loo": {
+    "OE_M1": {
+      "base": {
+        "model": "base",
+        "tracking_b": 0.025,
+        "tracking_se": 0.015,
+        "R2": 0.11,
+        "N": 23
+      },
+      "by_country": {
+        "Austria": {
+          "tracking_b": 0.0216,
+          "tracking_se": 0.0157,
+          "p": 0.1835,
+          "sig": false
+        },
+        "Belgium": {
+          "tracking_b": 0.0258,
+          "tracking_se": 0.0151,
+          "p": 0.1038,
+          "sig": false
+        },
+        "Canada": {
+          "tracking_b": 0.0248,
+          "tracking_se": 0.0146,
+          "p": 0.1052,
+          "sig": false
+        },
+        "Chile": {
+          "tracking_b": 0.0248,
+          "tracking_se": 0.0146,
+          "p": 0.1052,
+          "sig": false
+        },
+        "CzechRepublic": {
+          "tracking_b": 0.0287,
+          "tracking_se": 0.0157,
+          "p": 0.0825,
+          "sig": false
+        },
+        "Denmark": {
+          "tracking_b": 0.0215,
+          "tracking_se": 0.0158,
+          "p": 0.1887,
+          "sig": false
+        },
+        "Finland": {
+          "tracking_b": 0.0227,
+          "tracking_se": 0.016,
+          "p": 0.1716,
+          "sig": false
+        },
+        "France": {
+          "tracking_b": 0.0299,
+          "tracking_se": 0.0136,
+          "p": 0.0407,
+          "sig": true
+        },
+        "Germany": {
+          "tracking_b": 0.0302,
+          "tracking_se": 0.0152,
+          "p": 0.0603,
+          "sig": false
+        },
+        "Greece": {
+          "tracking_b": 0.0217,
+          "tracking_se": 0.0152,
+          "p": 0.1674,
+          "sig": false
+        },
+        "Hungary": {
+          "tracking_b": 0.0226,
+          "tracking_se": 0.0151,
+          "p": 0.1493,
+          "sig": false
+        },
+        "Iceland": {
+          "tracking_b": 0.0248,
+          "tracking_se": 0.0146,
+          "p": 0.1052,
+          "sig": false
+        },
+        "Ireland": {
+          "tracking_b": 0.0242,
+          "tracking_se": 0.0149,
+          "p": 0.1214,
+          "sig": false
+        },
+        "Israel": {
+          "tracking_b": 0.0245,
+          "tracking_se": 0.0149,
+          "p": 0.1151,
+          "sig": false
+        },
+        "Italy": {
+          "tracking_b": 0.0251,
+          "tracking_se": 0.0144,
+          "p": 0.0962,
+          "sig": false
+        },
+        "Japan": {
+          "tracking_b": 0.0248,
+          "tracking_se": 0.0146,
+          "p": 0.1052,
+          "sig": false
+        },
+        "Korea": {
+          "tracking_b": 0.0248,
+          "tracking_se": 0.0146,
+          "p": 0.1052,
+          "sig": false
+        },
+        "Luxembourg": {
+          "tracking_b": 0.0213,
+          "tracking_se": 0.0139,
+          "p": 0.1422,
+          "sig": false
+        },
+        "Netherlands": {
+          "tracking_b": 0.0267,
+          "tracking_se": 0.015,
+          "p": 0.0907,
+          "sig": false
+        },
+        "Norway": {
+          "tracking_b": 0.0275,
+          "tracking_se": 0.0159,
+          "p": 0.0991,
+          "sig": false
+        },
+        "Poland": {
+          "tracking_b": 0.0255,
+          "tracking_se": 0.0146,
+          "p": 0.0962,
+          "sig": false
+        },
+        "Slovakia": {
+          "tracking_b": 0.0271,
+          "tracking_se": 0.0151,
+          "p": 0.088,
+          "sig": false
+        },
+        "Slovenia": {
+          "tracking_b": 0.026,
+          "tracking_se": 0.0149,
+          "p": 0.0964,
+          "sig": false
+        },
+        "Spain": {
+          "tracking_b": 0.0291,
+          "tracking_se": 0.0146,
+          "p": 0.0598,
+          "sig": false
+        },
+        "Sweden": {
+          "tracking_b": 0.0212,
+          "tracking_se": 0.016,
+          "p": 0.199,
+          "sig": false
+        },
+        "Switzerland": {
+          "tracking_b": 0.0248,
+          "tracking_se": 0.0148,
+          "p": 0.1082,
+          "sig": false
+        },
+        "Turkey": {
+          "tracking_b": 0.0242,
+          "tracking_se": 0.0151,
+          "p": 0.1251,
+          "sig": false
+        },
+        "UnitedKingdom": {
+          "tracking_b": 0.0184,
+          "tracking_se": 0.0148,
+          "p": 0.2267,
+          "sig": false
+        },
+        "UnitedStates": {
+          "tracking_b": 0.0248,
+          "tracking_se": 0.0146,
+          "p": 0.1052,
+          "sig": false
+        }
+      }
+    },
+    "OE_M2": {
+      "base": {
+        "model": "base",
+        "tracking_b": 0.029,
+        "tracking_se": 0.016,
+        "R2": 0.14,
+        "N": 23
+      },
+      "by_country": {
+        "Austria": {
+          "tracking_b": 0.027,
+          "tracking_se": 0.0158,
+          "p": 0.107,
+          "sig": false
+        },
+        "Belgium": {
+          "tracking_b": 0.0312,
+          "tracking_se": 0.0159,
+          "p": 0.0668,
+          "sig": false
+        },
+        "Canada": {
+          "tracking_b": 0.0292,
+          "tracking_se": 0.0156,
+          "p": 0.0773,
+          "sig": false
+        },
+        "Chile": {
+          "tracking_b": 0.0292,
+          "tracking_se": 0.0156,
+          "p": 0.0773,
+          "sig": false
+        },
+        "CzechRepublic": {
+          "tracking_b": 0.0314,
+          "tracking_se": 0.0167,
+          "p": 0.0775,
+          "sig": false
+        },
+        "Denmark": {
+          "tracking_b": 0.0254,
+          "tracking_se": 0.019,
+          "p": 0.1995,
+          "sig": false
+        },
+        "Finland": {
+          "tracking_b": 0.0266,
+          "tracking_se": 0.0176,
+          "p": 0.1502,
+          "sig": false
+        },
+        "France": {
+          "tracking_b": 0.0337,
+          "tracking_se": 0.0147,
+          "p": 0.0352,
+          "sig": true
+        },
+        "Germany": {
+          "tracking_b": 0.0342,
+          "tracking_se": 0.0164,
+          "p": 0.0528,
+          "sig": false
+        },
+        "Greece": {
+          "tracking_b": 0.0279,
+          "tracking_se": 0.0158,
+          "p": 0.096,
+          "sig": false
+        },
+        "Hungary": {
+          "tracking_b": 0.0238,
+          "tracking_se": 0.0169,
+          "p": 0.1776,
+          "sig": false
+        },
+        "Iceland": {
+          "tracking_b": 0.0292,
+          "tracking_se": 0.0156,
+          "p": 0.0773,
+          "sig": false
+        },
+        "Ireland": {
+          "tracking_b": 0.0296,
+          "tracking_se": 0.0154,
+          "p": 0.0719,
+          "sig": false
+        },
+        "Israel": {
+          "tracking_b": 0.0298,
+          "tracking_se": 0.0157,
+          "p": 0.0756,
+          "sig": false
+        },
+        "Italy": {
+          "tracking_b": 0.0271,
+          "tracking_se": 0.0155,
+          "p": 0.0993,
+          "sig": false
+        },
+        "Japan": {
+          "tracking_b": 0.0292,
+          "tracking_se": 0.0156,
+          "p": 0.0773,
+          "sig": false
+        },
+        "Korea": {
+          "tracking_b": 0.0292,
+          "tracking_se": 0.0156,
+          "p": 0.0773,
+          "sig": false
+        },
+        "Luxembourg": {
+          "tracking_b": 0.0269,
+          "tracking_se": 0.0155,
+          "p": 0.0997,
+          "sig": false
+        },
+        "Netherlands": {
+          "tracking_b": 0.0314,
+          "tracking_se": 0.0164,
+          "p": 0.0722,
+          "sig": false
+        },
+        "Norway": {
+          "tracking_b": 0.0335,
+          "tracking_se": 0.0169,
+          "p": 0.0639,
+          "sig": false
+        },
+        "Poland": {
+          "tracking_b": 0.0295,
+          "tracking_se": 0.0157,
+          "p": 0.0777,
+          "sig": false
+        },
+        "Slovakia": {
+          "tracking_b": 0.0301,
+          "tracking_se": 0.0162,
+          "p": 0.0807,
+          "sig": false
+        },
+        "Slovenia": {
+          "tracking_b": 0.0317,
+          "tracking_se": 0.016,
+          "p": 0.0632,
+          "sig": false
+        },
+        "Spain": {
+          "tracking_b": 0.0313,
+          "tracking_se": 0.0156,
+          "p": 0.0615,
+          "sig": false
+        },
+        "Sweden": {
+          "tracking_b": 0.0238,
+          "tracking_se": 0.0175,
+          "p": 0.1909,
+          "sig": false
+        },
+        "Switzerland": {
+          "tracking_b": 0.0324,
+          "tracking_se": 0.0151,
+          "p": 0.0462,
+          "sig": true
+        },
+        "Turkey": {
+          "tracking_b": 0.0292,
+          "tracking_se": 0.0174,
+          "p": 0.1119,
+          "sig": false
+        },
+        "UnitedKingdom": {
+          "tracking_b": 0.0224,
+          "tracking_se": 0.0162,
+          "p": 0.1866,
+          "sig": false
+        },
+        "UnitedStates": {
+          "tracking_b": 0.0292,
+          "tracking_se": 0.0156,
+          "p": 0.0773,
+          "sig": false
+        }
+      }
+    },
+    "ED_M1a": {
+      "by_country": {
+        "Austria": {
+          "tracking_b": 0.2306,
+          "tracking_se": 0.1351,
+          "p": 0.1033,
+          "sig": false
+        },
+        "Belgium": {
+          "tracking_b": 0.2662,
+          "tracking_se": 0.1362,
+          "p": 0.0648,
+          "sig": false
+        },
+        "Canada": {
+          "tracking_b": 0.3334,
+          "tracking_se": 0.1367,
+          "p": 0.0242,
+          "sig": true
+        },
+        "Chile": {
+          "tracking_b": 0.2964,
+          "tracking_se": 0.1331,
+          "p": 0.0376,
+          "sig": true
+        },
+        "CzechRepublic": {
+          "tracking_b": 0.2847,
+          "tracking_se": 0.1483,
+          "p": 0.0694,
+          "sig": false
+        },
+        "Denmark": {
+          "tracking_b": 0.2684,
+          "tracking_se": 0.1336,
+          "p": 0.0583,
+          "sig": false
+        },
+        "Finland": {
+          "tracking_b": 0.305,
+          "tracking_se": 0.1376,
+          "p": 0.0384,
+          "sig": true
+        },
+        "France": {
+          "tracking_b": 0.282,
+          "tracking_se": 0.1322,
+          "p": 0.0455,
+          "sig": true
+        },
+        "Germany": {
+          "tracking_b": 0.3086,
+          "tracking_se": 0.156,
+          "p": 0.0618,
+          "sig": false
+        },
+        "Greece": {
+          "tracking_b": 0.2983,
+          "tracking_se": 0.1322,
+          "p": 0.0349,
+          "sig": true
+        },
+        "Hungary": {
+          "tracking_b": 0.2983,
+          "tracking_se": 0.1322,
+          "p": 0.0349,
+          "sig": true
+        },
+        "Iceland": {
+          "tracking_b": 0.2983,
+          "tracking_se": 0.1322,
+          "p": 0.0349,
+          "sig": true
+        },
+        "Ireland": {
+          "tracking_b": 0.2969,
+          "tracking_se": 0.1323,
+          "p": 0.0362,
+          "sig": true
+        },
+        "Israel": {
+          "tracking_b": 0.2983,
+          "tracking_se": 0.1322,
+          "p": 0.0349,
+          "sig": true
+        },
+        "Italy": {
+          "tracking_b": 0.2983,
+          "tracking_se": 0.1322,
+          "p": 0.0349,
+          "sig": true
+        },
+        "Japan": {
+          "tracking_b": 0.2946,
+          "tracking_se": 0.1331,
+          "p": 0.0387,
+          "sig": true
+        },
+        "Korea": {
+          "tracking_b": 0.2968,
+          "tracking_se": 0.1333,
+          "p": 0.0376,
+          "sig": true
+        },
+        "Luxembourg": {
+          "tracking_b": 0.2983,
+          "tracking_se": 0.1322,
+          "p": 0.0349,
+          "sig": true
+        },
+        "Netherlands": {
+          "tracking_b": 0.3684,
+          "tracking_se": 0.1144,
+          "p": 0.0043,
+          "sig": true
+        },
+        "Norway": {
+          "tracking_b": 0.2486,
+          "tracking_se": 0.1282,
+          "p": 0.0668,
+          "sig": false
+        },
+        "Poland": {
+          "tracking_b": 0.2991,
+          "tracking_se": 0.1329,
+          "p": 0.0358,
+          "sig": true
+        },
+        "Slovakia": {
+          "tracking_b": 0.2834,
+          "tracking_se": 0.138,
+          "p": 0.0533,
+          "sig": false
+        },
+        "Slovenia": {
+          "tracking_b": 0.3001,
+          "tracking_se": 0.1357,
+          "p": 0.0388,
+          "sig": true
+        },
+        "Spain": {
+          "tracking_b": 0.2819,
+          "tracking_se": 0.1357,
+          "p": 0.0509,
+          "sig": false
+        },
+        "Sweden": {
+          "tracking_b": 0.324,
+          "tracking_se": 0.1369,
+          "p": 0.0281,
+          "sig": true
+        },
+        "Switzerland": {
+          "tracking_b": 0.2979,
+          "tracking_se": 0.1322,
+          "p": 0.0356,
+          "sig": true
+        },
+        "Turkey": {
+          "tracking_b": 0.3204,
+          "tracking_se": 0.1379,
+          "p": 0.0308,
+          "sig": true
+        },
+        "UnitedKingdom": {
+          "tracking_b": 0.3463,
+          "tracking_se": 0.1308,
+          "p": 0.0154,
+          "sig": true
+        },
+        "UnitedStates": {
+          "tracking_b": 0.3249,
+          "tracking_se": 0.1411,
+          "p": 0.0322,
+          "sig": true
+        }
+      }
+    },
+    "ED_M1b": {
+      "by_country": {
+        "Austria": {
+          "tracking_b": 0.2945,
+          "tracking_se": 0.156,
+          "p": 0.0785,
+          "sig": false
+        },
+        "Belgium": {
+          "tracking_b": 0.3328,
+          "tracking_se": 0.1547,
+          "p": 0.0481,
+          "sig": true
+        },
+        "Canada": {
+          "tracking_b": 0.3674,
+          "tracking_se": 0.1501,
+          "p": 0.0263,
+          "sig": true
+        },
+        "Chile": {
+          "tracking_b": 0.3674,
+          "tracking_se": 0.1501,
+          "p": 0.0263,
+          "sig": true
+        },
+        "CzechRepublic": {
+          "tracking_b": 0.3543,
+          "tracking_se": 0.1691,
+          "p": 0.0535,
+          "sig": false
+        },
+        "Denmark": {
+          "tracking_b": 0.335,
+          "tracking_se": 0.157,
+          "p": 0.0498,
+          "sig": true
+        },
+        "Finland": {
+          "tracking_b": 0.387,
+          "tracking_se": 0.1599,
+          "p": 0.0287,
+          "sig": true
+        },
+        "France": {
+          "tracking_b": 0.3465,
+          "tracking_se": 0.1522,
+          "p": 0.0379,
+          "sig": true
+        },
+        "Germany": {
+          "tracking_b": 0.3828,
+          "tracking_se": 0.1769,
+          "p": 0.047,
+          "sig": true
+        },
+        "Greece": {
+          "tracking_b": 0.3674,
+          "tracking_se": 0.1501,
+          "p": 0.0263,
+          "sig": true
+        },
+        "Hungary": {
+          "tracking_b": 0.3674,
+          "tracking_se": 0.1501,
+          "p": 0.0263,
+          "sig": true
+        },
+        "Iceland": {
+          "tracking_b": 0.3674,
+          "tracking_se": 0.1501,
+          "p": 0.0263,
+          "sig": true
+        },
+        "Ireland": {
+          "tracking_b": 0.3662,
+          "tracking_se": 0.1512,
+          "p": 0.0286,
+          "sig": true
+        },
+        "Israel": {
+          "tracking_b": 0.3674,
+          "tracking_se": 0.1501,
+          "p": 0.0263,
+          "sig": true
+        },
+        "Italy": {
+          "tracking_b": 0.3674,
+          "tracking_se": 0.1501,
+          "p": 0.0263,
+          "sig": true
+        },
+        "Japan": {
+          "tracking_b": 0.3674,
+          "tracking_se": 0.1501,
+          "p": 0.0263,
+          "sig": true
+        },
+        "Korea": {
+          "tracking_b": 0.3674,
+          "tracking_se": 0.1501,
+          "p": 0.0263,
+          "sig": true
+        },
+        "Luxembourg": {
+          "tracking_b": 0.3674,
+          "tracking_se": 0.1501,
+          "p": 0.0263,
+          "sig": true
+        },
+        "Netherlands": {
+          "tracking_b": 0.4365,
+          "tracking_se": 0.1325,
+          "p": 0.0049,
+          "sig": true
+        },
+        "Norway": {
+          "tracking_b": 0.3097,
+          "tracking_se": 0.1508,
+          "p": 0.0579,
+          "sig": false
+        },
+        "Poland": {
+          "tracking_b": 0.3718,
+          "tracking_se": 0.1516,
+          "p": 0.0269,
+          "sig": true
+        },
+        "Slovakia": {
+          "tracking_b": 0.3512,
+          "tracking_se": 0.1564,
+          "p": 0.0402,
+          "sig": true
+        },
+        "Slovenia": {
+          "tracking_b": 0.3681,
+          "tracking_se": 0.1535,
+          "p": 0.0299,
+          "sig": true
+        },
+        "Spain": {
+          "tracking_b": 0.3537,
+          "tracking_se": 0.1596,
+          "p": 0.0426,
+          "sig": true
+        },
+        "Sweden": {
+          "tracking_b": 0.4155,
+          "tracking_se": 0.1548,
+          "p": 0.017,
+          "sig": true
+        },
+        "Switzerland": {
+          "tracking_b": 0.3669,
+          "tracking_se": 0.1508,
+          "p": 0.028,
+          "sig": true
+        },
+        "Turkey": {
+          "tracking_b": 0.3897,
+          "tracking_se": 0.156,
+          "p": 0.0246,
+          "sig": true
+        },
+        "UnitedKingdom": {
+          "tracking_b": 0.4476,
+          "tracking_se": 0.1371,
+          "p": 0.0052,
+          "sig": true
+        },
+        "UnitedStates": {
+          "tracking_b": 0.3674,
+          "tracking_se": 0.1501,
+          "p": 0.0263,
+          "sig": true
+        }
+      }
+    },
+    "ED_M2": {
+      "by_country": {
+        "Austria": {
+          "tracking_b": 0.2857,
+          "tracking_se": 0.1931,
+          "p": 0.1648,
+          "sig": false
+        },
+        "Belgium": {
+          "tracking_b": 0.2698,
+          "tracking_se": 0.1991,
+          "p": 0.2003,
+          "sig": false
+        },
+        "Canada": {
+          "tracking_b": 0.3016,
+          "tracking_se": 0.1964,
+          "p": 0.1486,
+          "sig": false
+        },
+        "Chile": {
+          "tracking_b": 0.3016,
+          "tracking_se": 0.1964,
+          "p": 0.1486,
+          "sig": false
+        },
+        "CzechRepublic": {
+          "tracking_b": 0.2998,
+          "tracking_se": 0.2045,
+          "p": 0.1683,
+          "sig": false
+        },
+        "Denmark": {
+          "tracking_b": 0.2622,
+          "tracking_se": 0.241,
+          "p": 0.2979,
+          "sig": false
+        },
+        "Finland": {
+          "tracking_b": 0.3177,
+          "tracking_se": 0.2143,
+          "p": 0.1641,
+          "sig": false
+        },
+        "France": {
+          "tracking_b": 0.2934,
+          "tracking_se": 0.2,
+          "p": 0.1682,
+          "sig": false
+        },
+        "Germany": {
+          "tracking_b": 0.2144,
+          "tracking_se": 0.2875,
+          "p": 0.4701,
+          "sig": false
+        },
+        "Greece": {
+          "tracking_b": 0.3016,
+          "tracking_se": 0.1964,
+          "p": 0.1486,
+          "sig": false
+        },
+        "Hungary": {
+          "tracking_b": 0.3016,
+          "tracking_se": 0.1964,
+          "p": 0.1486,
+          "sig": false
+        },
+        "Iceland": {
+          "tracking_b": 0.3016,
+          "tracking_se": 0.1964,
+          "p": 0.1486,
+          "sig": false
+        },
+        "Ireland": {
+          "tracking_b": 0.2899,
+          "tracking_se": 0.2064,
+          "p": 0.1855,
+          "sig": false
+        },
+        "Israel": {
+          "tracking_b": 0.3016,
+          "tracking_se": 0.1964,
+          "p": 0.1486,
+          "sig": false
+        },
+        "Italy": {
+          "tracking_b": 0.3016,
+          "tracking_se": 0.1964,
+          "p": 0.1486,
+          "sig": false
+        },
+        "Japan": {
+          "tracking_b": 0.3016,
+          "tracking_se": 0.1964,
+          "p": 0.1486,
+          "sig": false
+        },
+        "Korea": {
+          "tracking_b": 0.3016,
+          "tracking_se": 0.1964,
+          "p": 0.1486,
+          "sig": false
+        },
+        "Luxembourg": {
+          "tracking_b": 0.3016,
+          "tracking_se": 0.1964,
+          "p": 0.1486,
+          "sig": false
+        },
+        "Netherlands": {
+          "tracking_b": 0.3929,
+          "tracking_se": 0.159,
+          "p": 0.0294,
+          "sig": true
+        },
+        "Norway": {
+          "tracking_b": 0.1517,
+          "tracking_se": 0.1821,
+          "p": 0.4211,
+          "sig": false
+        },
+        "Poland": {
+          "tracking_b": 0.2979,
+          "tracking_se": 0.1967,
+          "p": 0.1558,
+          "sig": false
+        },
+        "Slovakia": {
+          "tracking_b": 0.2972,
+          "tracking_se": 0.1996,
+          "p": 0.1623,
+          "sig": false
+        },
+        "Slovenia": {
+          "tracking_b": 0.3109,
+          "tracking_se": 0.205,
+          "p": 0.1553,
+          "sig": false
+        },
+        "Spain": {
+          "tracking_b": 0.3006,
+          "tracking_se": 0.2003,
+          "p": 0.1593,
+          "sig": false
+        },
+        "Sweden": {
+          "tracking_b": 0.3433,
+          "tracking_se": 0.2137,
+          "p": 0.1341,
+          "sig": false
+        },
+        "Switzerland": {
+          "tracking_b": 0.3281,
+          "tracking_se": 0.2001,
+          "p": 0.127,
+          "sig": false
+        },
+        "Turkey": {
+          "tracking_b": 0.4514,
+          "tracking_se": 0.1979,
+          "p": 0.0417,
+          "sig": true
+        },
+        "UnitedKingdom": {
+          "tracking_b": 0.3719,
+          "tracking_se": 0.1836,
+          "p": 0.0657,
+          "sig": false
+        },
+        "UnitedStates": {
+          "tracking_b": 0.3016,
+          "tracking_se": 0.1964,
+          "p": 0.1486,
+          "sig": false
+        }
+      }
+    }
+  }
+}

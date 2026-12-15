@@ -1,0 +1,82 @@
+{
+  "package": "R2 Traini replication of Bol & van de Werfhorst (2013) (003) - OSF n3crx",
+  "audit_date": "2026-12-15",
+  "engine": "Claude Code (DeepSeek-V4-Flash) / independent Python 3.12 reimplementation of the authors' Stata analyses (Stata not installed on the audit machine)",
+  "rules": "REPRO_STANDARDS.md",
+  "audit_summary": "Every reported statistic in the manuscript is reproduced exactly from the shipped country-level dataset (Bol&vanDEwerf.dta) with an independent first-principles Python reimplementation of the authors' Stata code (replication.do). The two-step 'independent verification' columns of Table 2 (OE, WLS pweight=1/oe2_se) and Table 3 (ED, WLS pweight=1/ed3_se) reproduce the original Bol & van de Werfhorst results (tracking 0.02/0.04 [OE], 0.39/0.40 [ED]; R2 0.11/0.37 and 0.27/0.58; N 23/19 and 23/22). The new analyses of Table 4 reproduce exactly: OE with Huber-White HC3 (M1 0.025/0.015, M2 0.029/0.016) and ED with Lewis & Linzer (2005) FGLS known-sampling-variance weights (M1a 0.298/0.132, M1b 0.367/0.150, M2 0.302/0.196). The Lewis & Linzer expected R2 (0.74) is reproduced (0.741 = 1 - 0.1425/0.55). The leave-one-country-out robustness claims are also reproduced: OE M2 becomes significant only when France or Switzerland is excluded; ED M1a loses significance when Austria, Belgium, Czech Republic, Denmark, Germany, Norway, Slovakia or Spain is excluded; ED M1b when Austria, Czech Republic or Norway is excluded; ED M2 becomes significant when the Netherlands or Turkey is excluded. The micro-level first step (the country-level OE and ED coefficients) cannot be independently recomputed because the raw micro data are not shipped (manuscript footnote 5). Register: 0 P0 / 0 P1 / 2 P2 / 3 P3.",
+  "counts": {"P0": 0, "P1": 0, "P2": 2, "P3": 3},
+  "overall_verdict": "Computationally reproducible (exact). All reported models and robustness checks are recovered from the shipped data and code. Remaining items are open-science/transparency (no open license on OSF, no data-availability statement, several results 'available upon request') and documentation (HC3 vs 'Efron' terminology, reference formatting, do-file hardcoded paths).",
+  "verdict": "REPRODUCIBLE (0 P0 / 0 P1 / 2 P2 / 3 P3)",
+  "findings": [
+    {
+      "id": "ADV-001",
+      "severity": "P2",
+      "category": "data_license / availability",
+      "status": "open",
+      "title": "OSF project has no open license ('No license') and the manuscript has no data/code availability statement or repository citation",
+      "location": "OSF n3crx (license 'No license', copyright holders 'Traini Claudia', 2026); manuscript (no Data/Code Availability section; the only data source cited is the original article in Table 2/3 footnotes and http://www.thijsbol.com/documents/bw-educsysdata-v4.xlsx in footnote 10)",
+      "evidence": "The OSF project licence id is 563c1cf88c5e4a3877f9e965 ('No license'), i.e. default all-rights-reserved; redistribution is not permitted. The manuscript nowhere states where the data and code are or under what terms; the boltracking data are given only as a thijsbol.com URL. For an R2 replication submission the repository should be under an open licence (e.g. CC BY 4.0) and cited in the manuscript.",
+      "impact": "No effect on the reported numbers (data and code are downloadable and the verification succeeded), but it blocks redistribution/reuse and is a gap for R2's open-science requirements.",
+      "recommendation": "Place the repository under an open licence (e.g. CC BY 4.0) and add a Data and Code Availability statement citing the OSF DOI; provide a persistent DOI (e.g. OSF/Zenodo) for the version analysed."
+    },
+    {
+      "id": "ADV-002",
+      "severity": "P2",
+      "category": "transparency / 'available upon request'",
+      "status": "open",
+      "title": "Several results are reported as 'available upon request' although the code and data are shipped",
+      "location": "Manuscript p. 9 ('R2 ... is 0.40 (model available upon request)') and p. 10 ('All these additional models (available upon request) report consistent results'); replication.do (boltracking blocks)",
+      "evidence": "The manuscript reports the OLS R2 = 0.40 for the full ED model and the boltracking robustness models as 'available upon request'. All of these are reproducible from the shipped Bol&vanDEwerf.dta and replication.do (the boltracking FGLS block and the commented 'as in the paper' blocks). Nothing should need to be 'upon request' when the code/data are deposited.",
+      "impact": "Transparency/reporting; the underlying numbers are in fact computable from the package, so no computational gap.",
+      "recommendation": "Report the values and add the corresponding model rows to Table 4 (or an appendix) instead of 'available upon request', and cite the repository."
+    },
+    {
+      "id": "ADV-003",
+      "severity": "P3",
+      "category": "method_reporting / terminology",
+      "status": "open",
+      "title": "Manuscript calls the OE standard errors 'Efron heteroscedastic standard errors' but the code implements Huber-White HC3 (vce(hc3))",
+      "location": "Manuscript Table 1 and p. 8 ('Efron heteroscedastic standard errors', citing Long & Ervin 2000); replication.do 'new analyses' (reg oe2_coef ... , vce(hc3))",
+      "evidence": "The OE Table 4 models use Stata's vce(hc3) (Huber-White HC3, the jackknife-based estimator). The manuscript labels these 'Efron' standard errors and cites Long & Ervin (2000), which compares HC0-HC3. The exact HC variant used (HC3) is not stated. My reimplementation with HC3 reproduces the reported SEs exactly (0.0146/0.0156); HC0 gives 0.0140/0.0149.",
+      "impact": "Documentation only; the correct HC3 SEs reproduce the reported values, but a reader cannot tell which variant was used.",
+      "recommendation": "State explicitly that HC3 (Huber-White) standard errors were used (or keep 'heteroscedasticity-consistent' and name HC3), and note this matches the 'new analyses' of the code."
+    },
+    {
+      "id": "ADV-004",
+      "severity": "P3",
+      "category": "data_provenance / reference",
+      "status": "open",
+      "title": "The first-step (micro-level) coefficients cannot be independently recomputed; reference list has formatting inconsistencies and a duplicated entry",
+      "location": "Manuscript footnote 5 (micro-level data 'not available anymore'); References (Doring & Manow listed twice; inconsistent APA formatting in Freese & Peterson 2017, van de Werfhorst 2019, Long & Ervin 2000)",
+      "evidence": "The country-level dependent variables oe2_coef and ed3_coef are the second-step coefficients from individual-level regressions; the raw micro data are not shipped, so these inputs are taken as given (the manuscript's own footnote 5 acknowledges this). The references section lists Doring & Manow twice (the prose citation and the Dataverse citation as separate entries), and several entries are not in consistent APA 7 format (e.g. 'Freese, A. J., & Peterson, A. David. (2017)', 'van de Werfhorst, H.G.2019', 'Long, J. S., & Ervin, L. H. (2000)').",
+      "impact": "The second-step numbers are verified; the first-step inputs are not, and are labelled as such. Reference formatting is cosmetic but below R2/APA standard.",
+      "recommendation": "State clearly that the micro-level coefficients are taken from Bol & van de Werfhorst (2013) / the shipped country file and cannot be re-derived from raw micro data; merge and reformat the Doring & Manow entries; bring all references to consistent APA 7."
+    },
+    {
+      "id": "ADV-005",
+      "severity": "P3",
+      "category": "code_runs / portability",
+      "status": "open",
+      "title": "replication.do is not runnable as-is (hardcoded working directory and a cd '' placeholder) and the reported FGLS numbers are not all emitted by the script",
+      "location": "replication.do (cd \"/Users/claudiatraini/Documents/...\" and cd \"\"; the FGLS blocks run 'quietly' and only the leave-one-out loops write to repl_*.log)",
+      "evidence": "The do-file begins with `cd \"\"` (empty) and several blocks hardcode the author's macOS path. The FGLS 'new analyses' models are estimated with `reg ... [pweight=weight]` inside `eststo m1`/`esttab` and the leave-one-out loops write to repl_ED_new.log; the README.log is the author's captured output. A fresh user must set the working directory and install Stata (not shipped). The README.log is the authoritative source of the reported numbers.",
+      "impact": "Minor; prevents a one-click rerun but does not affect reproducibility of the numbers (reproduced independently here).",
+      "recommendation": "Replace the hardcoded `cd` with a relative/parameterised path or use `sysdir`/`cd` relative to the do-file; document the Stata version and the run order; note that the reported values are also in README.log."
+    }
+  ],
+  "verified_ok": [
+    "Table 2 (OE) 'independent verification': WLS pweight=1/oe2_se. M3 tracking 0.025 (0.014), R2 0.11, N 23; M4 tracking 0.038 (0.033), R2 0.37, N 19. Reproduces the manuscript values (0.02/0.04, 0.11/0.37).",
+    "Table 3 (ED) 'independent verification': WLS pweight=1/ed3_se. M5 tracking 0.388 (0.156), R2 0.27, N 23; M6 tracking 0.405 (0.180), R2 0.58, N 22. Reproduces the manuscript values (0.39/0.40, 0.27/0.58).",
+    "Table 4 (OE, HC3): M1 tracking 0.025 (0.015), R2 0.11, N 23; M2 tracking 0.029 (0.016), R2 0.14, N 23. Reproduces the manuscript values (0.02/0.03).",
+    "Table 4 (ED, FGLS): M1a 0.298 (0.132), R2 0.21, N 23; M1b 0.367 (0.150), R2 0.28, N 18; M2 0.302 (0.196), R2 0.38, N 18. Reproduces the manuscript values (0.30/0.37/0.30).",
+    "Lewis & Linzer expected R2 = 0.741 (1 - 0.1425/0.55), reported as 0.74.",
+    "Leave-one-out robustness (Table 4 models): OE M2 becomes significant only when France or Switzerland is dropped; ED M1a loses significance when Austria, Belgium, Czech Republic, Denmark, Germany, Norway, Slovakia or Spain is dropped; ED M1b when Austria, Czech Republic or Norway is dropped; ED M2 becomes significant when the Netherlands or Turkey is dropped. Matches the manuscript's robustness narrative.",
+    "The statistical interpretation is confirmed: OE M1/M2 not significant (p = .11 / .08); ED M1a/M1b significant (p = .03 / .02), ED M2 not significant (p = .14), consistent with the author's claim that adding political/vocational orientation and using the 18-country sample removes the effect."
+  ],
+  "failure_mode_coverage": {
+    "raw_to_clean_label_swap": "Not applicable in the usual sense: the shipped dataset is already the country-level second-step coefficients (oe2_coef, ed3_coef); there is no raw micro data to re-derive them from. The micro-level first step is taken as given (manuscript footnote 5) and is labelled as such (ADV-004).",
+    "semantically_wrong_model_spec": "Checked: the model specifications in the manuscript match replication.do exactly (OE M1/M2 = HC3; ED M1a/M1b/M2 = Lewis & Linzer FGLS with known sampling variance). The only mismatch is terminology ('Efron' vs Huber-White HC3; ADV-003). The FGLS weight construction (1/sqrt(omega_sq + sigma_hat_sq)) matches the Lewis & Linzer (2005) procedure in the code.",
+    "stale_artifacts": "Checked: the manuscript's Table 4 values match the README.log (the author's captured Stata output) and are reproduced independently; no stale/mismatched output artifact was found. The do-file's hardcoded `cd` and the 'available upon request' blocks are documentation issues (ADV-002, ADV-005), not stale artifacts.",
+    "method_note_on_non_reproduced_values": "The only non-reproduced inputs are the first-step micro-level coefficients (oe2_coef, ed3_coef), which cannot be recomputed because the raw micro data are not shipped (footnote 5); they are taken as given and clearly labelled."
+  }
+}

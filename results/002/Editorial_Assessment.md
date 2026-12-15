@@ -13,7 +13,7 @@
 
 > **Retrospective check.** Run on 2026-12-15 with the current pipeline and model setup (DeepSeek V4 Flash, reviewed by Claude Opus 5.5) following the current standardized procedure, after the submission had passed the desk stage (submitted 2026-02-03; stage when checked: Copy-Editing). It was not part of the desk assessment, was not sent to the authors at that stage and did not inform the editorial decisions so far. Version checked: PsyArXiv v5 (https://doi.org/10.31234/osf.io/ab7de_v5).
 
-Badges requested by the authors: Open Data, Open Code. (The cover letter and any editor correspondence are confidential and are not part of this package; only the public preprint DOI was taken from it. The repository's public `communication/` folder was excluded from this package.)
+Badges requested by the authors: Open Data, Open Code. (Badges as stated in the author's own public GitHub repository, whose `communication/` folder contains the submission and response letters posted by the author; that folder was not copied into this package. No confidential editorial material was used.)
 
 ---
 

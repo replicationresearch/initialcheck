@@ -23,4 +23,4 @@
 - [metacheck_run/](metacheck_run/): MetaCheck, ChetaMeck, and PlagCheck reports plus GROBID XML.
 - [regcheck/](regcheck/): RegCheck.app preregistration comparison (report and JSON; not applicable since the analyses were not preregistered).
 
-The author's cover letter and any editor correspondence are confidential and are not part of this package; only the public preprint DOI was taken from it. The repository's public `communication/` folder was excluded from this package.
+No confidential material (cover letter, reviewer suggestions, editorial correspondence) was used for this retrospective check; it relies only on public sources. The author's public GitHub repository contains a `communication/` folder with letters posted by the author; it was not copied into this package.
