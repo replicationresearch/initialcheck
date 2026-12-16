@@ -1,0 +1,15 @@
+=== URL check ===
+  https://osf.io/5ckgz/
+    -> 200 https://osf.io/5ckgz/   [OK]
+  https://www.socialscienceregistry.org/trials/73/history/38544
+    -> 200 https://www.socialscienceregistry.org/trials/73/history/38544   [OK]
+  https://www.socialscienceregistry.org/trials/73
+    -> 200 https://www.socialscienceregistry.org/trials/73   [OK]
+  https://doi.org/10.7910/DVN/QLRMBX
+    -> 202 https://dataverse.harvard.edu/citation?persistentId=doi:10.7910/DVN/QLRMBX   [CHECK]
+  https://osf.io/preprints/socarxiv/7qgtj_v2
+    -> 200 https://osf.io/preprints/socarxiv/7qgtj_v2   [OK]
+  https://doi.org/10.1038/s41586-026-10251-x
+    -> 200 https://www.nature.com/articles/s41586-026-10251-x   [OK]
+  https://zenodo.org/records/18229852
+    -> 200 https://zenodo.org/records/18229852   [OK]

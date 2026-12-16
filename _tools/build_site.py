@@ -930,6 +930,13 @@ def render_submission(sid, path, base, out_dir, root_rel="../", versions=None, c
     content = "".join(s["html"] for s in sections)
 
     version_bar = render_version_bar(versions or [], cur_ver, root_rel)
+    if (path / "manuscript.pdf").exists():
+        manuscript_btn = '<a class="btn ghost" href="manuscript.pdf" target="_blank">Manuscript</a>'
+    elif doi:
+        manuscript_btn = (f'<a class="btn ghost" href="https://doi.org/{html.escape(doi)}" target="_blank" '
+                          f'rel="noopener" title="Full text not redistributed here (licence)">Manuscript (DOI)</a>')
+    else:
+        manuscript_btn = ""
 
     page = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -951,7 +958,7 @@ def render_submission(sid, path, base, out_dir, root_rel="../", versions=None, c
 {version_bar}
 <div class="r2-actions">
   <a class="btn" href="findings.json" download>JSON</a>
-  <a class="btn ghost" href="manuscript.pdf" target="_blank">Manuscript</a>
+  {manuscript_btn}
 </div>
 <div class="layout">
 {toc_html}
