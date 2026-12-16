@@ -1,0 +1,1274 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annotated manuscript - Reproduction and Replication of an Adversarial Stylometry Experiment</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<style>
+:root {
+  --bg:#ffffff; --panel:#f6f6f8; --panel2:#eaeaf0; --line:#dcdce4;
+  --text:#1a1a22; --muted:#6b6b7b; --accent:#009dd0; --link:#1a56db;
+  --green:#2e7d32; --yellow:#c9a227; --red:#c0392b; --orange:#e67e22;
+  --blue:#2980b9; --grey:#7f8c8d;
+}
+[data-theme="dark"] {
+  --bg:#1e1e2e; --panel:#27273a; --panel2:#31314a; --line:#3b3b58;
+  --text:#e6e6ee; --muted:#9a9ab5; --accent:#009dd0; --link:#7aa2f7;
+  --green:#2e7d32; --yellow:#c9a227; --red:#c0392b; --orange:#e67e22;
+  --blue:#2980b9; --grey:#7f8c8d;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Segoe UI',system-ui,sans-serif; margin:0; padding:0;
+       background:var(--bg); color:var(--text); line-height:1.5; }
+header { background:var(--panel); padding:18px 32px; border-bottom:1px solid var(--line);
+         display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.header-left { display:flex; align-items:center; gap:16px; }
+.header-left .logo { height:48px; width:auto; }
+header h1 { margin:0 0 4px; font-size:1.2rem; }
+header .sub { color:var(--muted); margin:0; font-size:.85rem; }
+.theme-toggle { background:var(--panel2); color:var(--text); border:1px solid var(--line);
+                width:38px; height:38px; padding:0; border-radius:8px; cursor:pointer; }
+.banner { background:var(--panel); border-left:4px solid var(--accent); margin:16px 32px;
+          padding:12px 16px; border-radius:6px; font-size:.9rem; }
+.layout { display:flex; gap:24px; align-items:flex-start; max-width:1500px;
+          margin:0 auto; padding:0 32px; }
+.content { flex:1 1 auto; min-width:0; max-width:820px; }
+.sidebar { flex:0 0 360px; position:sticky; top:16px; max-height:calc(100vh - 32px);
+           overflow-y:auto; padding-right:4px; }
+@media (max-width: 1100px) {
+  .layout { flex-direction:column; }
+  .sidebar { position:static; max-height:none; width:100%; overflow:visible; }
+}
+
+/* --- manuscript --- */
+.manuscript { font-family:Georgia,'Times New Roman',serif; font-size:1.05rem; }
+.manuscript p { margin:.85rem 0; text-align:justify; }
+.manuscript h3.sec { font-family:'Segoe UI',system-ui,sans-serif; font-size:1.05rem;
+       margin:1.6rem 0 .6rem; padding:.4rem .6rem; background:var(--panel);
+       border-left:4px solid var(--accent); border-radius:4px; }
+.manuscript .cite { color:var(--muted); font-size:.9em; }
+.manuscript .figure { margin:1.2rem 0; padding:.8rem; background:var(--panel);
+       border:1px solid var(--line); border-radius:6px; }
+.manuscript .figure .cap { font-family:'Segoe UI',system-ui,sans-serif;
+       font-size:.8rem; color:var(--muted); margin-bottom:.5rem; }
+.manuscript .figure table { width:100%; border-collapse:collapse; font-size:.85rem;
+       font-family:'Segoe UI',system-ui,sans-serif; }
+.manuscript .figure table td, .manuscript .figure table th { border:1px solid var(--line);
+       padding:3px 6px; vertical-align:top; }
+.manuscript .figdesc { font-size:.85rem; color:var(--muted); font-family:'Segoe UI',system-ui,sans-serif; }
+.manuscript .figimg { color:var(--muted); font-style:italic; padding:1rem 0; }
+.manuscript .note { font-size:.85rem; color:var(--muted); border-top:1px solid var(--line);
+       padding:.5rem 0; font-family:'Segoe UI',system-ui,sans-serif; }
+details.refs { margin-top:2rem; }
+details.refs summary { cursor:pointer; font-weight:600; color:var(--accent); }
+details.refs p { font-size:.9rem; }
+
+/* --- highlights --- */
+mark { padding:0 .1em; border-radius:2px; }
+mark.h-red { background:#ffcdd2; }
+mark.h-orange { background:#ffe0b2; }
+mark.h-yellow { background:#fff3cd; }
+mark.h-green { background:#c8e6c9; }
+mark.h-blue { background:#bbdefb; }
+mark.h-grey { background:#e0e0e0; }
+
+/* --- sidebar cards --- */
+.panel-src { font-size:.85rem; text-transform:uppercase; letter-spacing:.5px;
+       color:var(--muted); border-bottom:1px solid var(--line); padding-bottom:.3rem;
+       margin:1.2rem 0 .5rem; }
+.panel-src .cnt { background:var(--panel2); color:var(--muted); border-radius:10px;
+       padding:1px 8px; font-size:.75em; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:8px;
+       padding:10px 12px; margin:.6rem 0; border-left:4px solid var(--grey); }
+.card.red { border-left-color:var(--red); }
+.card.orange { border-left-color:var(--orange); }
+.card.yellow { border-left-color:var(--yellow); }
+.card.green { border-left-color:var(--green); }
+.card.blue { border-left-color:var(--blue); }
+.card.grey { border-left-color:var(--grey); }
+.card-head { display:flex; align-items:center; gap:8px; margin-bottom:4px; }
+.badge { font-size:.72rem; padding:2px 8px; border-radius:10px; color:#fff; font-weight:700; }
+.badge.red { background:var(--red); } .badge.orange { background:var(--orange); }
+.badge.yellow { background:var(--yellow); } .badge.green { background:var(--green); }
+.badge.blue { background:var(--blue); } .badge.grey { background:var(--grey); }
+.card-id { font-size:.75rem; color:var(--muted); }
+.card .jump { margin-left:auto; font-size:.8rem; color:var(--link); text-decoration:none; }
+.card .jump:hover { text-decoration:underline; }
+.card .jump.off { color:var(--muted); font-size:.72rem; font-style:italic; }
+.card h4 { margin:.1rem 0 .3rem; font-size:.95rem; }
+.card-body { font-size:.85rem; color:var(--text); }
+.card-body strong { color:var(--text); }
+.summary-bar { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:1rem; }
+.summary-bar .s { background:var(--panel); border:1px solid var(--line); border-radius:8px;
+       padding:6px 12px; font-size:.8rem; }
+.summary-bar .s b { display:block; font-size:1.1rem; color:var(--accent); }
+</style></head><body>
+<header>
+  <div class="header-left">
+    <img src="logo.png" alt="R2" class="logo" onerror="this.style.display='none'">
+    <div>
+      <h1>Annotated manuscript</h1>
+      <p class="sub">Reproduction and Replication of an Adversarial Stylometry Experiment (Submission 004, 2026-12-15)</p>
+    </div>
+  </div>
+  <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode">◐</button>
+</header>
+<div class="r2-ai-disclaimer" role="note" data-r2-ai-disclaimer="1" style="box-sizing:border-box;margin:12px auto;max-width:1100px;padding:10px 16px;background:#fff7e6;border:1px solid #f0c36d;border-left:6px solid #d98e04;border-radius:4px;color:#3d2c00;font:14px/1.45 -apple-system,Segoe UI,Calibri,Carlito,Arial,sans-serif;"><strong style="display:block;margin-bottom:2px;">&#9888; AI-generated assessment: not a final verdict</strong>This is AI-generated output based on R2's standardized initial-check procedure. It is not the final verdict on a submission; it provides an additional basis for judgments on easy-to-check criteria (e.g., whether an ethics statement exists). The editorial team does not adopt any of it without having read the entire article independently of this assessment.</div>
+<div class="r2-retrospective" role="note" data-r2-retrospective="1" style="box-sizing:border-box;margin:12px auto;max-width:1100px;padding:10px 16px;background:#eef4fb;border:1px solid #9cc0e6;border-left:6px solid #2f6fb3;border-radius:4px;color:#102a43;font:14px/1.45 -apple-system,Segoe UI,Calibri,Carlito,Arial,sans-serif;"><strong style="display:block;margin-bottom:2px;">&#8634; Retrospective check: not part of the desk assessment</strong>This check was run retrospectively on 2026-12-15 with the current pipeline and model setup (DeepSeek V4 Flash, reviewed by Claude Opus 5.5), following the current standardized procedure, after the submission had already passed the desk stage (submitted 2026-03-04; stage when checked: Published (2026-08-14)). It was not carried out at the desk assessment, was not sent to the authors at that stage, and did not inform the editorial decisions taken so far. Version checked: published Replication Research article (https://doi.org/10.17879/replicationresearch-2026-9414), CC BY 4.0; preprint arXiv 2208.07395v2.</div>
+<div class="banner">Everything is read-only. Highlights are placed automatically
+from the findings; click a highlight or a card to jump between them.
+<b>4/37</b> findings have at least one highlight in the text.</div>
+<div class="layout">
+  <div class="content manuscript" id="manuscript">
+<h3 class="sec" id="sec-introduction">Introduction</h3><p>Commercial and government entities are known to monitor the online activities of individuals through techniques such as Internet Protocol (IP) traffic analysis and behavioral fingerprinting, posing well-documented threats to user privacy. Anonymous communication provides a counterweight to these threats by enabling individuals to communicate online without disclosing their identity. Through techniques such as encryption and anonymous routing, individuals can shield their online activities from being monitored and tracked. Nevertheless, maintaining anonymity remains a challenge, even with a secure channel. This is because the analysis of an individual&#x27;s writing style typically yields useful clues about their identity.</p><p>Authorship attribution techniques allow an adversary to guess the author of an anonymous text by comparing the writing style in the unsigned text with the style found in writing samples from likely authors. Past research shows that authorship attribution techniques tend to identify the author of an unsigned text at a rate far better than chance <span class="cite">(Juola, 2008;</span><span class="cite">Koppel et al., 2009;</span><span class="cite">Stamatatos, 2009)</span>. To achieve this rate of success, only a modest amount of pre-existing writing needs to be collected from candidate authors <span class="cite">(Rao and Rohatgi, 2000;</span><span class="cite">Eder, 2015)</span>. For example, previous research reports that standard authorship attribution methods achieve over 90% accuracy given a set of 50 candidate authors <span class="cite">(Abbasi and Chen, 2008)</span> and 20% accuracy given 100,000 candidates <span class="cite">(Narayanan et al., 2012)</span>. The models used in the studies are familiar (e.g., support vector machines and naïve Bayes classifiers) and use a few hundred linguistic features extracted from a few thousand words of pre-existing writing. For individuals who wish to remain anonymous while sharing even modest amounts of prose, standard authorship attribution methods present a serious obstacle. Authorship attribution&#x27;s threat to user privacy has arguably increased in recent years because collecting pre-existing writing samples has become easier: in an era of text-based social media, writing samples are frequently available online. In a survey conducted by the Pew Research Center, 38% of 792 American adults reported that &quot;things <span class="cite">[they]</span> have written using [their] name[s]&quot; were available online <span class="cite">(Rainie et al., 2013)</span>. It is therefore a matter of some urgency to develop and refine techniques to defeat or frustrate stylometric fingerprinting.</p><p>The defense against authorship fingerprinting, termed adversarial stylometry, aims to prevent involuntary deanonymization by &quot;apply <span class="cite">[ing]</span> deception to writing style to affect the outcome of stylometric analysis&quot; <span class="cite">(Brennan et al., 2012)</span>. Past research on adversarial stylometry has focused on manual interventions, wagering that a motivated individual may be able to alter their prose style in a new document to such a degree that standard authorship attribution methods will struggle to associate the document with the individual&#x27;s previous writing. Manual interventions to obscure one&#x27;s style deserve attention even if they ultimately prove less effective than machine-supported style obfuscation methods, since they can be used when no trusted computational resources are available. Such a setting is easy to imagine in the case of whistleblowing. For example, an employee at a financial firm who seeks to expose wrongdoing while maintaining anonymity may lack immediate access to an unmonitored computer.</p><h3 class="sec" id="sec-contribution">Contribution</h3><p>In this paper, we report on a reproduction and, separately, a replication of the experiment described in <span class="cite">Brennan et al. (2012)</span>. First, we carefully reproduce the experiment using the materials and methods described in the original paper. We perform this reproduction in order to double-check the original findings. We are motivated here by the recommendation, found in numerous academic communities, that reproduction of previous studies be regarded as an essential practice <span class="cite">(Stodden et al., 2014)</span>. Second, we replicate the experiment using a new population of writers. In our replication, we correct oversights in the original design, chief among them the absence of a control group. The contributions of this work are as follows:</p><p>• We confirm the usefulness of two manual adversarial strategies. Given ten candidate authors, imitation reduces the accuracy of a standard authorship attribution model to 22% and obfuscation to 14%, against a control-group baseline of 37%.</p><p>• Our study confirms that an automatic intervention, round-trip machine translation, appears to be useful in obscuring one&#x27;s writing style, though less effective than the two manual interventions.</p><p>• We contribute a new corpus, assembled to perform the replication, that can be used in adversarial stylometry research: the Riddell-Juola corpus.</p><h3 class="sec" id="sec-related-works">Related Works</h3><p>Following <span class="cite">Brennan et al. (2012)</span>, we refer to techniques that aim to frustrate authorship attribution as adversarial stylometry. The goal of adversarial stylometry is to hide distinguishing elements of one&#x27;s writing style while still communicating successfully. Ideally, the use of style obfuscation techniques should not leave conspicuous traces <span class="cite">(Potthast et al., 2016)</span>.</p><p>In their seminal study, <span class="cite">Brennan et al. (2012)</span> examine three strategies for obscuring an author&#x27;s writing style. Two of these strategies are manual: obfuscation, in which an author simply writes differently than they ordinarily would; and imitation, in which an author emulates the idiosyncratic style of a different author. The third, automated strategy is known as round-trip translation (or &quot;back translation&quot;). This strategy takes advantage of machine translation software and translates the original prose to one or more intermediate languages before returning to the original language. The effectiveness of these three strategies was evaluated using a corpus derived from a field experiment (the Extended Brennan-Greenstadt corpus, described below). <span class="cite">Brennan et al. (2012)</span> reported that the two manual interventions caused the performance of their most effective authorship attribution model to approach or fall below chance level. Although round-trip translation was less effective, it still meaningfully hindered authorship attribution.</p><p>Since the publication of the study, numerous automatic approaches have been proposed. Round-trip translation, in particular, has been widely tested with various intermediate languages <span class="cite">(Brennan et al., 2012;</span><span class="cite">Mack et al., 2015;</span><span class="cite">Day et al., 2016)</span>. In general, round-trip translation modifies an author&#x27;s writing style to some degree and only slightly distorts the semantic content of the prose. Although studies show that translation software, intermediate languages, and round-trip iteration count can be guessed <span class="cite">(Caliskan and Greenstadt, 2012;</span><span class="cite">Day et al., 2016)</span>, this knowledge poses no immediate threat to author identity. Notably, most studies using machine translation, including that of <span class="cite">Brennan et al. (2012)</span>, use statistical machine translation. More recent research using neural machine translation demonstrates that round-trip translation can effectively alter style in a way that makes guessing demographic characteristics of writers more difficult <span class="cite">(Xu et al., 2019;</span><span class="cite">Adelani et al., 2021)</span>.</p><p>Instead of using generic machine translation, attempts have been made to obscure an author&#x27;s style by &quot;transferring&quot; a foreign source style to the document. For instance, <span class="cite">Emmery et al. (2018)</span> employed an LSTM-based encoder-decoder translation model trained on verse pairs from distinct English versions of the Bible, including both the Old and New Testaments <span class="cite">(Carlson et al., 2018)</span>. This model allows the translation of verses into specific styles derived from other Bible versions. This approach managed to generate verses that deceived a strong adversary into performing below chance levels while preserving the semantic content of the original. When high-quality parallel data is not available, which is often the case, researchers have employed training methods that do not depend on aligned corpora. These methods include autoencoders <span class="cite">(Bakhteev and Khazov, 2017;</span><span class="cite">Bo et al., 2021)</span>, generative adversarial networks <span class="cite">(Shetty et al., 2018)</span>, and variational autoencoders <span class="cite">(Weggenmann et al., 2022)</span>, possibly combined with multiple ad hoc decoders <span class="cite">(Shetty et al., 2018)</span> and disentangled representations <span class="cite">(Emmery et al., 2018)</span>.</p><p>However, software maintenance has emerged as a significant hurdle to the widespread adoption of these automatic techniques. For example, Anonymouth <span class="cite">(McDonald et al., 2012)</span> is software that can analyze a user&#x27;s writing and then offer words that should be used at a higher or lower rate in order to frustrate authorship attribution. Despite Anonymouth being open-source and available for download, its lack of maintenance renders it virtually unusable on contemporary operating systems. At present, no actively maintained automatic or computer-assisted writing obfuscation tools appear to be accessible to non-technical users.</p><p>Manual circumvention, by contrast, attempts to inject unpredictable variation into an individual&#x27;s writing style by prompting the author to consciously make an attempt to disguise their writing, either via writing differently or by mimicking a pre-existing style. Despite the impressive performance reported by <span class="cite">Brennan et al. (2012)</span>, manual approaches remain less studied than their automated counterparts. In addition to their independence from computational resources, another merit of manual approaches is that an individual author&#x27;s tendency to write prose with author-identifying stylistic fingerprints appears to be variable, suggesting that there is considerable &quot;room&quot; for an intervention to work. Changes in topic can alter author-identifying fingerprints <span class="cite">(Sapkota et al., 2014;</span><span class="cite">Altakrori et al., 2021)</span>, as can changes in document genre <span class="cite">(Kestemont et al., 2012;</span><span class="cite">Overdorf and Greenstadt, 2016)</span>. Even the way a writer inputs a text into the computer can make a difference, e.g., via a browser&#x27;s text box or via a word processor running locally <span class="cite">(Wang et al., 2021)</span>. Notably, when <span class="cite">Almishari et al. (2014)</span> asked individuals from Amazon Mechanical Turk (MTurk) to rewrite a given text, they found the user-generated adversarial samples to be better than round-trip samples in terms of semantic preservation and circumventing fingerprinting. In short, untrained writers seem to have the capacity to modify texts in ways that are relevant to authorship attribution.</p><h3 class="sec" id="sec-research-question">Research Question</h3><p>We investigate how well standard authorship attribution models perform when a defensive strategy is used. In this paper, we reproduce the study of <span class="cite">Brennan et al. (2012)</span> using the original corpus (the Extended Brennan-Greenstadt corpus). The reproduction is described in the next section. We also replicate the experiment using a new corpus, the Riddell-Juola corpus. The replication is described in the section that follows it. We measure the effectiveness of an intervention by calculating how much it reduces the performance of a standard authorship attribution classifier. This reduction is measured relative to an estimate of how well the same classifier would have performed had the defensive technique not been used.</p><h3 class="sec" id="sec-reproduction">Reproduction</h3><p>In this section, we report on a reproduction of the study conducted by <span class="cite">Brennan et al. (2012)</span> using its methods and corpus, the Extended Brennan-Greenstadt corpus.</p><h3 class="sec" id="sec-extended-brennan-greenstadt-corpus">Extended Brennan-Greenstadt Corpus</h3><p>The Extended Brennan-Greenstadt corpus (EBG) contains writing from 45 individuals recruited on MTurk no later than 2012. Two distinct types of writing were collected from participants: pre-existing samples and responses to writing prompts.</p><p>For the pre-existing samples, each participant uploaded at least 6,500 words of formal writing. The participants were instructed not to upload writing containing extensive &quot;dialog/quotations&quot; or samples &quot;less than 500 words, laboratory and other overly scientific reports, Q&amp;A-style samples such as exams, [or] anything written in another person&#x27;s style&quot; <span class="cite">(Brennan et al., 2012)</span>.</p><p>After uploading writing samples, each participant was asked to write two short essays responding to two different writing prompts. Accompanying each prompt were instructions on how to modify one&#x27;s writing style in order to frustrate someone trying to identify the essay&#x27;s author on the basis of their writing style. The first prompt asked the participant to write ca. 500 words describing their neighborhood to someone who has never been there. The prompt is prefaced with the instruction that the participant should try to hide their identity by changing their style of writing. No suggestions are given to the participant regarding how they should go about the change. This strategy is labeled the obfuscation strategy.</p><p>For the second prompt, participants were asked to describe a day in their life using third-person narration. To conceal their writing style, they were instructed to imitate the distinctive writing style of the novelist Cormac McCarthy. This is labeled the imitation strategy. Participants were given a 2,500-word excerpt of McCarthy&#x27;s writing from The Road and told to read the excerpt before composing their response. <mark class="h-ADV-001" data-find="ADV-001">Table </mark><mark class="h-ADV-001" data-find="ADV-001"><span class="cite">1</span></mark> summarizes the Extended Brennan-Greenstadt corpus. Additional details can be found in <span class="cite">Brennan et al. (2012)</span>. Method <span class="cite">Brennan et al. (2012)</span> examine how authorship attribution classifier accuracy declines when a user attempts to conceal their writing style by using a defensive technique. Three different authorship attribution defenses are considered. For each defense, <span class="cite">Brennan et al. (2012)</span> examine how the size of the candidate pool affects classifier accuracy by sampling 1,000 sets of candidate authors from the pool of 45 authors. They consider sets of size 5, 10, 15, 20, 25, 30, 35, and 40, each drawn randomly from the candidate pool without replacement. For each set, authorship attribution models are trained using the candidates&#x27; pre-existing writing samples as training data. The models are then asked to predict the author of essays composed in response to the prompts. In other words, the elicited essays form the test sets. The performance of the classifier on the test set is compared with a baseline: classifier accuracy on the pre-existing writing samples, where performance is measured using 10-fold cross-validation. Our reproduction followed the exact same setup.</p><p>The effectiveness of the round-trip translation strategy was evaluated briefly in <span class="cite">Brennan et al. (2012)</span> with a completely different corpus (the Brennan-Greenstadt corpus). The translated texts and implementation details cannot be recovered. Therefore, we did not examine the round-trip translation strategy in the reproduction study; we revisit this strategy in the replication study below. We also take the liberty of reporting results obtained using two additional authorship attribution models, one using a simpler feature set and another using a pretrained transformer language model. Writeprints-static and Support Vector Machine Classifier <span class="cite">Brennan et al. (2012)</span> measured the effectiveness of authorship attribution using three models. A support vector machine (SVM) model with a polynomial kernel using the &quot;Writeprints-static&quot; feature set proved by far the most successful. This was not unexpected: the other models considered were unorthodox and have seen limited use by other researchers. Because the SVM model has been widely used and because it proved most successful in the study, we use this model in the reproduction study.</p><p>Writeprints-static feature set. The Writeprints-static feature set is a simplified version of the &quot;Writeprints&quot; feature set proposed by <span class="cite">Abbasi and Chen (2008)</span>. The feature set includes 557 fixed (&quot;static&quot;) lexical and syntactic features; among these are frequent character bi-and trigrams, part-of-speech tags, and 403 function words.</p><p>We carefully re-implemented the Writeprints-static feature set in Python by consulting Jstylo&#x27;s GitHub repository <span class="cite">(McDonald et al., 2012)</span>. 1 Our re-implementation uses 552 features. Features in the original study were recovered precisely with minor exceptions. Where a feature could not be recovered exactly, a close substitute was used. <span class="cite">2</span>Polynomial SVM. <span class="cite">Brennan et al. (2012)</span> report using an SVM model with a polynomial kernel but do not indicate the parameters they used. To find suitable parameters, we performed a grid search on the training examples of the Extended Brennan-Greenstadt corpus (10-fold cross-validation). The range of parameters searched follows the suggestions of the LIBSVM authors <span class="cite">(Chang and Lin, 2011)</span>.</p><p>We chose an SVM model using a polynomial kernel with the following parameters: degree (d) equal to 3, regularization (&quot;C&quot;) equal to 0.01, γ equal to 0.001, and constant bias r equal to 100. Many sets of parameters performed roughly as well as these. The chosen polynomial SVM has an average accuracy of 82.1% in attributing authorship given 40 candidates (the largest candidate-pool size in our settings; 10-fold cross-validation)-virtually identical to the accuracy reported in the original study.</p><p>Most of the Writeprints-static features are counts (e.g., of POS tags or function words). Because documents differ in length, we normalize each document&#x27;s feature vector by the sum of its elements. Each feature is then standardized by dividing by the standard deviation after mean-centering.</p><h3 class="sec" id="sec-koppel-512-with-logistic-regression">Koppel-512 with Logistic Regression</h3><p>The &quot;Koppel-512&quot; function word list contains 512 function words adopted from the widely-cited authorship attribution experiment described in <span class="cite">Koppel et al. (2009)</span>. Function words are typically free of obvious meaning (e.g., &quot;the,&quot; &quot;and,&quot; &quot;or,&quot; and &quot;this&quot;) and have been used extensively in authorship attribution research <span class="cite">(Kestemont, 2014)</span>. We use standard multi-class logistic regression with quadratic regularization (λ = 1.0). Function word frequencies are normalized and standardized using the same preprocessing as for the Writeprints-static features. The classifier performance is roughly similar to that of the Writeprints-static-based SVM model.</p><p>We include this model chiefly because we anticipate that future researchers interested in reproducing our results will have no difficulty extracting features from the texts in a way that matches our implementation. In particular, extracting features using the Koppel-512 feature set should be considerably easier than extracting features using the Writeprints-static feature set.</p><h3 class="sec" id="sec-roberta">RoBERTa</h3><p>We further adopt a RoBERTa model <span class="cite">(Liu et al., 2019)</span> pretrained with five large corpora (the Book Corpus, English Wikipedia, Common Crawl-News, OpenWebText, and Stories corpora). The model (&quot;roberta-base&quot;) is provided by <span class="cite">Wolf et al. (2020)</span>. We adapt the model for classification by continuing to train using our data, updating only the parameters in a final layer for classification. We use a low learning rate (3e-5), and all samples are padded or truncated to 512 tokens, as the model requires. During training, we hold out the first training example from each of the candidates to create a validation set. The model is trained until validation loss fails to improve for 50 epochs. In general, this occurs after no more than 200 epochs. We use parameters associated with the lowest validation loss.</p><p>Note that we use this model slightly differently than we do the other models. First, with RoBERTa, we refrain from running cross-validation on the training data because cross-validation is not a standard practice when using deep learning models. Second, to reduce computational cost, we consider only ten (instead of 1,000) runs at each candidate size.</p><h3 class="sec" id="sec-results">Results</h3><p>The results of the reproduction study are summarized in Figure <span class="cite">1</span>, whose three panels correspond to Figures <span class="cite">6</span><span class="cite">7</span><span class="cite">8</span>in <span class="cite">Brennan et al. (2012)</span>. For comparison with the original, we show the accuracy statistics reported in the original paper side-by-side with our results. <span class="cite">3</span>The left panel of Figure <span class="cite">1</span> shows classifier accuracy on the training data measured using 10-fold cross-validation. The middle and right panels show the accuracy of the authorship attribution classifier when the subject uses the indicated defensive strategy. As we saw in the original paper, classifier performance drops dramatically when either defensive strategy is used, and the imitation strategy is more successful than the obfuscation strategy at confusing the Writeprints-static-based SVM classifier.</p><h3 class="sec" id="sec-replication">Replication</h3><p>To further increase confidence in the original result, we replicate the study in <span class="cite">Brennan et al. (2012)</span>, re-running the experiment with new participants. <span class="cite">4</span> We label the new corpus of writing samples, analogous to the Extended Brennan-Greenstadt corpus, the Riddell-Juola corpus. In our replication, we correct two conspicuous flaws in the original experiment design: the lack of a control group and the non-random assignment of writing prompts. We resolve the first flaw by introducing a control condition and the second by using a single writing prompt, so each participant produced one essay rather than two. In addition to the formal replication, we informally explore the round-trip translation defense discussed in the original study.</p><h3 class="sec" id="sec-riddell-juola-corpus">Riddell-Juola Corpus</h3><p>The Riddell-Juola Corpus (RJ) was gathered using essentially the same procedure as that used to compile the Extended Brennan-Greenstadt corpus <span class="cite">(Brennan et al., 2012)</span>. The obfuscation and imitation strategy instructions from the original study were reused, as was the describe-your-neighborhood writing prompt. 5 5 Instructions and prompts used in the original study are archived at: <span class="cite">https://web.archive.org/web/20220819095210/https://psal.cs.drexel.edu/tissec/CorpusParticipation.  txt</span> (Internet Archive snapshot, 19 August 2022).</p><p>As in the original study, participants were recruited on MTurk. About 6,500 words of pre-existing formal writing were solicited with the same instructions used in the original study. These writing samples comprise the training data for the authorship attribution classifier.</p><p>For the ca. 500-word essay, participants were instructed to respond to the describe-your-neighborhood writing prompt. The beginning of each prompt reads: &quot;You are asked as part of a college application to describe your neighborhood to someone who has never been there before.&quot;</p><p>In contrast to the original study, participants were randomly assigned to receive no additional instruction (control), the obfuscation strategy instruction, or the imitation strategy instruction. Each participant only submitted a single 500-word essay in response to the describe-your-neighborhood prompt. This design eliminates concerns about order effects and the relative ease (or difficulty) of &quot;executing&quot; specific strategies with particular prompts. 6  As in the original study, the authorship attribution model must predict the authorship of these ca. 500-word essays.</p><h3 class="sec" id="sec-round-trip-translation">Round-trip Translation</h3><p>In the replication study, we leverage the essays composed in the control condition to evaluate how well round-trip translation conceals participants&#x27; writing style. We use the Google Translate API to translate between languages. 7  We use the intermediate language choices from <span class="cite">Brennan et al. (2012)</span>: the two single-step translations are English-German-English and English-Japanese-English; and the two-step translation is English-German-Japanese-English. Note that, when the original study was performed, Google was using statistical machine translation. The current system, introduced in 2016, uses neural machine translation.</p><h3 class="sec" id="sec-demographic-characteristics">Demographic Characteristics</h3><p>Responses were collected between March 29th and June 1st, 2019. Respondents completed a demographic questionnaire, reporting their gender and age bracket (Table <span class="cite">2</span>). We excluded responses that were not in English or that appeared inauthentic. The pre-existing writing samples were further processed in order to remove personally identifying information. Lengthy quotations, headings, tables, and figures were also removed. See <mark class="h-ADV-001" data-find="ADV-001">Table </mark><mark class="h-ADV-001" data-find="ADV-001"><span class="cite">1</span></mark> for statistics describing the corpus. Participants provided informed consent by agreeing to participate after reading the study description on MTurk, which stated the purpose of the research and the nature of the tasks. Participants were paid $7 for completing the study and were eligible for a $3 bonus for careful responses. 7 The API is wrapped in the Python package &quot;translators&quot; (v.4.9.5). 6 A disadvantage of this new design is that each participant contributes only one essay. In retrospect, we realize there is a more cost-effective design available: ask respondents to write more than one essay but randomly assign the writing prompt as well as the defensive strategy. </p><h3 class="sec" id="sec-method">Method</h3><p>In the replication, we adopted the same feature set, model, and setup as used in the reproduction.</p><h3 class="sec" id="sec-results">Results</h3><p>The replication study generally confirms the effectiveness of the circumvention techniques reported in the original paper. The results of the replication experiment using the new Riddell-Juola corpus are summarized in Figure <span class="cite">2</span>.</p><p>The upper-left panel of Figure <span class="cite">2</span> shows the accuracy of 10-fold cross-validation on the training data. Model performance slowly decreases as candidate count increases. However, with cross-validation, authorship attribution models can leverage topical information in documents in making predictions. (Submitted pre-existing writing samples often concern similar subjects.) Hence, the accuracy measured using the control group (bottom-left panel) is a more appropriate baseline. Recall that participants in the control group responded to a fixed topic, and no suggestion was made that they should modify their style. Because every participant in the control group writes on the same topic, the risk that topics overlap with those in pre-existing writing samples is negligible.</p><p>The upper-middle and upper-right panels indicate the performance of the models when the corresponding strategy is used. Due to random assignment in the Riddell-Juola corpus, the number of writers using each strategy varies. When an authorship attribution circumvention strategy is used, classifier accuracy suffers relative to the control group.</p><p>To test whether each circumvention strategy reduces classifier accuracy beyond the baseline reduction observed in the control group, we compared accuracy in each treatment condition against the control using one-sided Mann-Whitney U tests at every shared candidate-pool size, with p-values Bonferroni-corrected across the five strategies (each p multiplied by five and compared with the conventional 0.05 threshold; p adj = 0.01). We also confirmed that control-group accuracy exceeds the chance rate 1/k at every candidate-pool size (one-sided Wilcoxon signed-rank tests, all p &lt; .001).</p><p><mark class="h-ADV-002" data-find="ADV-002">Table </mark><mark class="h-ADV-002" data-find="ADV-002"><span class="cite">3</span></mark> reports the results. All 38 pairwise comparisons (19 per model) are significant at p adj &lt; .001; for the SVM, effect sizes (Cohen&#x27;s d) range from 0.51 to 6.89. Obfuscation produces the largest accuracy reductions. At 20 candidates, obfuscation drives SVM accuracy to 4.3%, below the 5.0% chance rate. The control never approaches chance at any candidate-pool size. In contrast to the results obtained using the EBG corpus, the obfuscation strategy appears to be more effective than the imitation strategy.</p><p>The results concerning the round-trip translation strategies are shown in the bottom-middle and bottom-right panels of Figure <span class="cite">2</span>. We omit plotting German as the intermediate language because the strategy performs as well as the strategy using two intermediate languages. The round-trip through Japanese performs best among the round-trip translation strategies. The accuracy reduction achieved by the round-trip translation strategy is roughly the same as that achieved by the imitation strategy.  <span class="cite">1</span>.</p><h3 class="sec" id="sec-examination-of-translated-samples">Examination of Translated Samples</h3><p>We examined the translated samples to make sure that their meaning remained consistent with the originals. In general, the meaning of sentences was preserved; poor translations were often attributable to unconventional language use and misspellings in the original prose, and drastic changes in meaning were rare. (See Table <span class="cite">4</span> for examples of typical and infelicitous translations.) When using one intermediate language, semantics tend to be more faithfully preserved. Perfect reproduction of the original text is occasionally observed, especially for short sentences (e.g., Sample 5 in Table <span class="cite">4</span>). We found that using Japanese as the intermediate language tended to produce fewer perfect round-trip translations, something desirable in the present context.</p><p>Misspellings hurt the performance of the round-trip translation defense: they may be copied verbatim into the translated samples (Table <span class="cite">4</span>, Sample 11), which could reveal an individual&#x27;s identity if they tend to misspell particular words. Misspellings also appear to contribute to semantic loss in translation (Sample 10) and lead to other mistranslations (Samples 12 and 13).</p><p>In short, this strategy appears to work well when original sentences are relatively simple and grammatical. </p><h3 class="sec" id="sec-discussion">Discussion</h3><p>Overall, we consider this a successful replication of the primary claim: both manual strategies substantially reduced authorship attribution accuracy in our independent sample, consistent with the original finding. The control group, where participants wrote on the same prompt without any instruction to modify their style, provides the appropriate baseline for measuring the effectiveness of the circumvention strategies: it absorbs differences between training and test conditions that are unrelated to the circumvention strategies. Measured against this baseline, every treatment significantly reduces classifier accuracy (all padj &lt; .001; <mark class="h-ADV-002" data-find="ADV-002">Table </mark><mark class="h-ADV-002" data-find="ADV-002"><span class="cite">3</span></mark>), with SVM effect sizes ranging from d = 0.51 to d = 6.89. The original study, lacking a control, could only measure treatment accuracy against a cross-validation baseline that confounds classifier performance with topical overlap between training documents-which is why the effects reported there appear larger than those observed here. One discrepancy is that the relative performance of the two strategies is reversed; obfuscation outperforms imitation in our data, contrary to the original study.</p><p>We speculate that this may be due to one or both of the following factors. First, the manual intervention writing samples vary greatly in quality due to the diversity of participants on MTurk. Individuals may simply vary in their ability to use the defense effectively. Second, the prompts used for eliciting writing samples using the imitation defense are different. It may be easier in some sense to use the defense when writing about one&#x27;s day from a third-person perspective than when writing about one&#x27;s neighborhood.</p><p>Further study of the round-trip translation strategy-or style transformation using contemporary large language models <span class="cite">(Fisher et al., 2024)</span>, such as prompted paraphrasing with instruction-tuned models (Chung et al., 2024)-is warranted for three reasons. First, the technique merits attention because it requires no human intervention. This means it can be used in settings where the writer is unavailable or lacks time to perform a manual defense. Second, existing flaws such as mishandling of misspellings seem correctable given advances in language modeling <span class="cite">(Karpukhin et al., 2019)</span>. Third, because the defense is automatic, it may be combined with a manual intervention-delivering, potentially, an incrementally more potent defense.</p><p>If it proves effective, the round-trip translation must be usable offline. Relying on an online API, as we do here, would be an unacceptable risk for a whistleblower attempting to conceal their identity from a government or multinational firm that closely monitors IP traffic.</p><h3 class="sec" id="sec-conclusion">Conclusion</h3><p>This study investigated the effectiveness of three adversarial stylometry strategies: obfuscation, imitation, and round-trip translation. We estimated how much each strategy reduces the performance of a standard authorship attribution model. This study generally confirms the findings of <span class="cite">Brennan et al. (2012)</span>: asking an individual to try to conceal their writing style yields prose that is more difficult for an authorship attribution model to link with the writer&#x27;s preexisting writing. For example, in the setting where a classifier must predict the author of a text given ten candidates, performing either manual strategy reduces classifier accuracy from about 37% to 22% or lower. This is a meaningful reduction. If these results generalize, an adversary using standard techniques to identify an individual who has used one of the manual defenses will learn less about the likely author of an unsigned text than they otherwise would. An adversary committed to acting based on the classifier&#x27;s prediction will have a higher risk of incorrectly identifying a writer who is not the author of the unsigned text.</p><div class="figure"><div class="cap">Figure 1 .</div><div class="figdesc">Figure 1. Reproduction of the adversarial stylometry experiment in Brennan et al. (2012). The left panel shows the accuracy of a 10-fold cross-validation using the training data. The middle and right panels indicate the accuracy of the classifier when the indicated authorship attribution circumvention strategy is used. Writeprints-static features are classified with a polynomial-kernel SVM and Koppel-512 function words with logistic regression; the &quot;Brennan et al. (2012)&quot; bars reproduce the accuracies reported in the original study, recovered from its Figures 6-8. Each bar indicates the mean accuracy; error bars show 95% confidence intervals. 10-fold cross-validation is not performed with the RoBERTa model.</div></div><div class="figure"><div class="cap">Figure 2 .</div><div class="figdesc">Figure 2. Replication of the adversarial stylometry experiment in Brennan et al. (2012) using the Riddell-Juola corpus. The top panels show classifier accuracy on the training data measured using 10-fold cross-validation, the obfuscation strategy, and the imitation strategy. The bottom-left panel shows classifier accuracy on writing from the control group. The bottom-middle and bottom-right panels show the accuracy of two round-trip translation strategies. Writeprints-static features are classified with a polynomial-kernel SVM and Koppel-512 function words with logistic regression. Bars indicate mean accuracy; error bars show 95% confidence intervals. Candidate sets are sampled 1,000 times without replacement at each candidate-pool size; the RoBERTa model uses ten runs per size and is not cross-validated. Panels extend only to the candidate-pool sizes permitted by the number of participants in each condition; per-condition counts are given in Table1.</div></div><div class="figure"><div class="cap">Table 1 .</div><table><tr><td>Corpus</td><td>Task</td><td>Authors</td><td>Avg. Training Length</td><td>Avg. Testing Length</td></tr><tr><td>EBG</td><td>Obfuscation</td><td>45</td><td>8,727</td><td>564</td></tr><tr><td></td><td>Imitation</td><td>45</td><td>8,727</td><td>574</td></tr><tr><td>RJ</td><td>Control</td><td>21</td><td>7,064</td><td>582</td></tr><tr><td></td><td>Obfuscation</td><td>27</td><td>7,829</td><td>570</td></tr><tr><td></td><td>Imitation</td><td>17</td><td>7,752</td><td>583</td></tr></table><div class="figdesc">Summary of corpora used in the reproduction and replication experiments. Text lengths are reported in words.</div></div><div class="figure"><div class="cap">Table 2 .</div><table><tr><td>Demographics</td><td>Attribute</td><td>Obfuscation</td><td>Imitation</td><td>Control</td></tr><tr><td>Gender</td><td>Woman</td><td>13</td><td>10</td><td>10</td></tr><tr><td></td><td>Man</td><td>14</td><td>7</td><td>11</td></tr><tr><td>Age</td><td>18-34</td><td>18</td><td>12</td><td>16</td></tr><tr><td></td><td>35-49</td><td>7</td><td>5</td><td>2</td></tr><tr><td></td><td>50-64</td><td>2</td><td>0</td><td>3</td></tr></table><div class="figdesc">Demographic characteristics of participants contributing writing samples and essays to the Riddell-Juola corpus. Participants were assigned an authorship attribution circumvention strategy (or to the control group) uniformly at random.</div></div><div class="figure"><div class="cap">Table 3 .</div><table><tr><td>Strategy</td><td>Candidates</td><td>Control</td><td>Treatment</td><td>Δ (pp)</td><td>Cohen&#x27;s d</td></tr><tr><td>Obfuscation</td><td>5</td><td>48.9%</td><td>29.4%</td><td>+19.5</td><td>1.12</td></tr><tr><td></td><td>10</td><td>36.6%</td><td>14.0%</td><td>+22.6</td><td>2.20</td></tr><tr><td></td><td>15</td><td>32.3%</td><td>7.4%</td><td>+24.9</td><td>3.74</td></tr><tr><td></td><td>20</td><td>30.2%</td><td>4.3%</td><td>+25.9</td><td>6.89</td></tr><tr><td>Imitation</td><td>5</td><td>48.9%</td><td>34.5%</td><td>+14.5</td><td>0.78</td></tr><tr><td></td><td>10</td><td>36.6%</td><td>21.5%</td><td>+15.1</td><td>1.34</td></tr><tr><td></td><td>15</td><td>32.3%</td><td>19.4%</td><td>+12.9</td><td>1.92</td></tr><tr><td>RT Japanese</td><td>5</td><td>48.9%</td><td>34.8%</td><td>+14.1</td><td>0.73</td></tr><tr><td></td><td>10</td><td>36.6%</td><td>23.6%</td><td>+13.0</td><td>1.18</td></tr><tr><td></td><td>15</td><td>32.3%</td><td>20.8%</td><td>+11.5</td><td>1.56</td></tr><tr><td></td><td>20</td><td>30.2%</td><td>19.6%</td><td>+10.6</td><td>3.86</td></tr><tr><td>RT German</td><td>5</td><td>48.9%</td><td>38.9%</td><td>+10.0</td><td>0.54</td></tr><tr><td></td><td>10</td><td>36.6%</td><td>26.5%</td><td>+10.1</td><td>0.96</td></tr><tr><td></td><td>15</td><td>32.3%</td><td>23.6%</td><td>+8.6</td><td>1.27</td></tr><tr><td></td><td>20</td><td>30.2%</td><td>22.6%</td><td>+7.6</td><td>2.38</td></tr><tr><td>RT German-Japanese</td><td>5</td><td>48.9%</td><td>39.7%</td><td>+9.2</td><td>0.51</td></tr><tr><td></td><td>10</td><td>36.6%</td><td>28.9%</td><td>+7.7</td><td>0.71</td></tr><tr><td></td><td>15</td><td>32.3%</td><td>25.1%</td><td>+7.1</td><td>1.03</td></tr><tr><td></td><td>20</td><td>30.2%</td><td>23.6%</td><td>+6.6</td><td>2.53</td></tr></table><div class="figdesc">Treatment vs. control accuracy in the Riddell-Juola corpus (SVM, Writeprints-static). Δ is the accuracy reduction (control -treatment) in percentage points (pp); Cohen&#x27;s d is the standardized effect size. p-values are from one-sided Mann-Whitney U tests, Bonferroni-corrected across the five strategies. All comparisons are significant at padj &lt; .001. The logistic regression results are qualitatively identical (all d &gt; 0.5). The exploratory RoBERTa results (10 runs per cell) are not subjected to formal testing but show the same ordering: control accuracy equals or exceeds every treatment at all matched candidate-pool sizes.</div></div><div class="figure"><div class="cap">Table 4 .</div><table><tr><td>Observation</td><td></td><td>No.</td><td>Original</td><td>Route</td><td colspan="2">Translation</td></tr><tr><td>Synonym</td><td></td><td>1</td><td>It&#x27;s set upon a hill,</td><td>EN-DE-EN</td><td colspan="2">It is on a hill, surrounded by</td></tr><tr><td>substitution</td><td></td><td></td><td>surrounded by buildings with</td><td></td><td colspan="2">buildings</td><td>with</td><td>historical</td></tr><tr><td></td><td></td><td></td><td>historical meaning.</td><td></td><td colspan="2">importance.</td></tr><tr><td>Paraphrasing</td><td></td><td>2</td><td>We were just young kids</td><td>EN-JA-EN</td><td colspan="2">We were young children</td></tr><tr><td></td><td></td><td></td><td>without a care in the world.</td><td></td><td colspan="2">without worrying about the</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>world.</td></tr><tr><td></td><td></td><td>3</td><td>Since I live in a large city, my</td><td>EN-DE-JA-EN</td><td colspan="2">I live in a big city, so my</td></tr><tr><td></td><td></td><td></td><td>neighborhood is extremely</td><td></td><td colspan="2">neighborhood is very diverse.</td></tr><tr><td></td><td></td><td></td><td>diverse.</td><td></td><td></td></tr><tr><td>Simplification</td><td></td><td>4</td><td>However, nowadays, a lot of</td><td>EN-JA-EN</td><td colspan="2">But today, many people use</td></tr><tr><td></td><td></td><td></td><td>people just use apps just as</td><td></td><td>apps</td><td>like</td><td>Grubhub</td><td>and</td></tr><tr><td></td><td></td><td></td><td>GrubHub and DoorDash to</td><td></td><td colspan="2">Doordash to deliver food.</td></tr><tr><td></td><td></td><td></td><td>get their food delivered to</td><td></td><td></td></tr><tr><td></td><td></td><td></td><td>them.</td><td></td><td></td></tr><tr><td>&quot;Perfect&quot;</td><td>back</td><td>5</td><td>It is a really perfect place to</td><td>EN-JA-EN</td><td colspan="2">It is a really perfect place to live.</td></tr><tr><td>translation</td><td></td><td></td><td>live.</td><td></td><td></td></tr><tr><td colspan="2">Some semantic loss</td><td>6</td><td>There are countless cafés</td><td>EN-DE-EN</td><td colspan="2">There are countless cafés in</td></tr><tr><td></td><td></td><td></td><td>that were home to many</td><td></td><td colspan="2">which many hours of caffeine</td></tr><tr><td></td><td></td><td></td><td>hours of caffeine fueled</td><td></td><td colspan="2">were founded.</td></tr><tr><td></td><td></td><td></td><td>cramming.</td><td></td><td></td></tr><tr><td></td><td></td><td>7</td><td>The lawns are kept in decent</td><td>EN-JA-EN</td><td colspan="2">The lawn is kept in a decent</td></tr><tr><td></td><td></td><td></td><td>condition. Nobody has leaves</td><td></td><td colspan="2">state. Nobody has piled up since</td></tr><tr><td></td><td></td><td></td><td>piled up from fall time.</td><td></td><td colspan="2">the fall time.</td></tr><tr><td>Unacceptable</td><td></td><td>8</td><td>She was from a town in</td><td>EN-DE-JA-EN</td><td colspan="2">She came from her house 5</td></tr><tr><td>semantic loss</td><td></td><td></td><td>which the grocery store was</td><td></td><td colspan="2">minutes from her house...</td></tr><tr><td></td><td></td><td></td><td>a 5 minute walk from her</td><td></td><td></td></tr><tr><td></td><td></td><td></td><td>house...</td><td></td><td></td></tr><tr><td></td><td></td><td>9</td><td>...but I ended up getting</td><td>EN-JA-EN</td><td colspan="2">...but I approached me from</td></tr><tr><td></td><td></td><td></td><td>close to someone who lives</td><td></td><td colspan="2">another man who lived on my</td></tr><tr><td></td><td></td><td></td><td>two houses down from me</td><td></td><td>street.</td></tr><tr><td></td><td></td><td></td><td>and another guy that lives on</td><td></td><td></td></tr><tr><td></td><td></td><td></td><td>my street.</td><td></td><td></td></tr><tr><td></td><td></td><td>10</td><td>...i am a drywall and T-bar</td><td>EN-DE-EN</td><td colspan="2">...I am a drywall and T-bar</td></tr><tr><td></td><td></td><td></td><td>installator...</td><td></td><td colspan="2">information...</td></tr><tr><td colspan="2">Misspelling copying</td><td>11</td><td>The people don&#x27;t feel as</td><td>EN-DE-EN</td><td colspan="2">People don&#x27;t feel as optomistic</td></tr><tr><td></td><td></td><td></td><td>optomistic as they used to...</td><td></td><td colspan="2">as before...</td></tr><tr><td>Downstream</td><td></td><td>12</td><td>The streets are wide and the</td><td>EN-DE-EN</td><td colspan="2">The streets are wide and the</td></tr><tr><td>mistranslation</td><td></td><td></td><td>kids usually play footbal...</td><td></td><td colspan="2">children usually play foot bales...</td></tr><tr><td></td><td></td><td>13</td><td>The streets are wide and the</td><td>EN-DE-JA-EN</td><td colspan="2">The street is large, and the</td></tr><tr><td></td><td></td><td></td><td>kids usually play footbal...</td><td></td><td colspan="2">children usually play the BA on</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td colspan="2">the feet...</td></tr></table><div class="figdesc">Observations from the translation samples. Obvious changes are marked in italic.</div></div><div class="note">These differences come in two groups. First, the most frequent character bigram and trigram lists could not be recovered. We used the most frequent character bigrams and trigrams in the Brown corpus. Second,<span class="cite">Brennan et al. (2012)</span> used a part-of-speech tagset consisting of 22 tags, which we cannot locate. We used the widely-used &quot;universal&quot; POS tagset V2, which consists of 17 tags. The Python package &quot;writeprints-static&quot; built for extracting the feature set is released on PyPI https://pypi.org/project/writeprints-static 1 See https://github.com/psal/jstylo.</div><div class="note">We recovered the accuracy statistics directly from their figures using WebPlotDigitizer<span class="cite">(Rohatgi, 2021)</span>.</div><div class="note">Our experiment was approved by the Institutional Review Board of Indiana University (No. 1806940835).</div><details class="refs"><summary>References</summary><p>FundingThis material is based upon work supported by the National Science Foundation under Grant No. 1814425. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the National Science Foundation.</p><p>
+				
+					1814425
+				
+			</p><p>Data, Materials, and Code AvailabilityA frozen reproducibility bundle (code, scripts, replication data, and study materials) is archived on Zenodo: <span class="cite">https://doi.org/10.5281/zenodo.21908139</span>. The archive contains rr_bundle.zip and records exact code/data commits in FROZEN_COMMITS.txt. Replication participant metadata are provided in metadata.csv within the archive. The MTurk study materials (prompt text and survey instrument) are included in the same archive.We do not redistribute EBG in our Zenodo archive as it is a third-party dataset distributed by the original authors. EBG is available from the Anonymouth repository at <span class="cite">https://github.com/psal/anonymouth/tree/master/jsan_resources/corpora/amt</span>. Our code expects EBG to be placed under resource/Drexel-AMT-Corpus/ (see the Zenodo README for details).Licenses: Code in the Zenodo archive is released under the ISC license (see LICENSE). The Riddell-Juola corpus and associated metadata and study materials are released under CC0 1.0 (see DATA_LICENSE).</p><p>Declaration of AI useClaude Opus 4.6 was used to proofread sections after the Conclusion (Social Impact &amp; Responsibility, Transparency Statement, etc.); all analyses, claims, and final text were reviewed and verified by the authors.</p><p>Author ContributionsHaining Wang: Data Curation; Investigation; Software; Formal analysis; Visualization; Writing -Original Draft; Writing -Review &amp; Editing.</p><p>Patrick Juola: Funding Acquisition; Writing -Review &amp; Editing.</p><p>Allen Riddell: Conceptualization; Data Curation; Funding Acquisition; Methodology; Project Administration; Resources; Validation; Supervision; Writing -Original Draft; Writing -Review &amp; Editing.</p><p>Transparency StatementWe report how we determined our sample size, all data exclusions (if any), all manipulations, and all measures in the study.</p><p>Sample size and inclusion/exclusion:For the reproduction, we analyzed the full Extended Brennan-Greenstadt (EBG) corpus (45 authors). For the replication, we recruited MTurk participants between March 29 and June 1, 2019 and analyzed all submissions meeting inclusion criteria; non-English, non-responsive, and likely inauthentic responses were excluded. The released corpus additionally contains data from 18 participants assigned to an exploratory Special English condition; this condition was outside the scope of the present replication and did not contribute to any reported analysis or result. One participant assigned to the imitation condition was excluded because their pre-existing writing samples were unusable, leaving 65 participants in the reported analyses. Pre-existing writing samples were processed to remove personally identifying information. Participant-level metadata (self-reported gender, age bracket, task duration, collection date, and exclusion notes) are provided in metadata.csv.</p><p>Manipulations and measures:In the replication, participants were randomly assigned to the control condition or to one of two manual defense instructions (obfuscation or imitation). We additionally evaluated round-trip translation on control essays using the Google Translate API. The primary outcome is authorship attribution accuracy under the evaluation protocol described in the manuscript.</p><p>Connection to the original work:The authors have no overlapping authorship with the original study and no formal collaboration with the original authors on this manuscript.File-drawer statement: The authors report all reproduction and replication studies and analyses carried out for this manuscript.</p><p>Author ContactHaining Wang (hw56@iu.edu), Patrick Juola (juola@mathcs.duq.edu), Allen Riddell (riddella@iu.edu).</p><p>Declarations</p><p>Potential Conflicts of Interest<mark class="h-conflicts-of-interest" data-find="conflicts-of-interest">The authors declare no competing interests.</mark></p><p>Preregistration<mark class="h-study-registration" data-find="study-registration">None of the reported studies were preregistered</mark>.</p><p>
+
+
+	
+		Writeprints: A stylometric approach to identity-level identification and similarity detection in cyberspace
+		
+			AhmedAbbasi
+		
+		
+			HsinchunChen
+		
+		10.1145/1344411.1344413
+	
+	
+		ACM Transactions on Information Systems (TOIS)
+		
+			26
+			2
+			
+			2008
+		
+	
+	Ahmed Abbasi and Hsinchun Chen. 2008. Writeprints: A stylometric approach to identity-level identification and similarity detection in cyberspace. ACM Transactions on Information Systems (TOIS), 26(2):1-29.
+
+
+
+	
+		Preventing author profiling through zero-shot multilingual back-translation
+		
+			DavidAdelani
+		
+		
+			MiaoranZhang
+		
+		
+			XiaoyuShen
+		
+		
+			AliDavody
+		
+		
+			ThomasKleinbauer
+		
+		
+			DietrichKlakow
+		
+		10.18653/v1/2021.emnlp-main.684
+	
+	
+		Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing
+		the 2021 Conference on Empirical Methods in Natural Language Processing
+		
+			2021
+			
+		
+	
+	David Adelani, Miaoran Zhang, Xiaoyu Shen, Ali Davody, Thomas Kleinbauer, and Dietrich Klakow. 2021. Preventing author profiling through zero-shot multilingual back-translation. In Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing, pages 8687-8695.
+
+
+
+	
+		Fighting authorship linkability with crowdsourcing
+		
+			MishariAlmishari
+		
+		
+			EkinOguz
+		
+		
+			GeneTsudik
+		
+		10.1145/2660460.2660486
+	
+	
+		Proceedings of the Second ACM Conference on Online Social Networks, COSN &#x27;14
+		the Second ACM Conference on Online Social Networks, COSN &#x27;14New York, NY, USA
+		
+			Association for Computing Machinery
+			2014
+			
+		
+	
+	Mishari Almishari, Ekin Oguz, and Gene Tsudik. 2014. Fighting authorship linkability with crowdsourcing. In Proceedings of the Second ACM Conference on Online Social Networks, COSN &#x27;14, pages 69-82, New York, NY, USA. Association for Computing Machinery.
+
+
+
+	
+		The topic confusion task: A novel evaluation scenario for authorship attribution
+		
+			MalikAltakrori
+		
+		
+			JackieChi
+		
+		
+			KitCheung
+		
+		
+			BenjaminC MFung
+		
+		10.18653/v1/2021.findings-emnlp.359
+	
+	
+		Findings of the Association for Computational Linguistics: EMNLP 2021
+		Punta Cana
+		
+			Dominican Republic. Association for Computational Linguistics
+			2021
+			
+		
+	
+	Malik Altakrori, Jackie Chi Kit Cheung, and Benjamin C. M. Fung. 2021. The topic confusion task: A novel evaluation scenario for authorship attribution. In Findings of the Association for Computational Linguistics: EMNLP 2021, pages 4242-4256, Punta Cana, Dominican Republic. Association for Computational Linguistics.
+
+
+
+	
+		Author masking using sequence-to-sequence models
+		
+			OlegBakhteev
+		
+		
+			AndreyKhazov
+		
+	
+	
+		Working Notes of the Conference and Labs of the Evaluation Forum
+		
+			2017
+		
+	
+	Oleg Bakhteev and Andrey Khazov. 2017. Author masking using sequence-to-sequence models. In Working Notes of the Conference and Labs of the Evaluation Forum.
+
+
+
+	
+		ER-AE: Differentially private text generation for authorship anonymization
+		
+			HaohanBo
+		
+		
+			HHSteven
+		
+		
+			Ding
+		
+		
+			CMBenjamin
+		
+		
+			FarkhundFung
+		
+		
+			Iqbal
+		
+		10.18653/v1/2021.naacl-main.314
+	
+	
+		Proceedings of the 2021 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies
+		the 2021 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies
+		
+			Online. Association for Computational Linguistics
+			2021
+			
+		
+	
+	Haohan Bo, Steven H. H. Ding, Benjamin C. M. Fung, and Farkhund Iqbal. 2021. ER-AE: Differentially private text generation for authorship anonymization. In Proceedings of the 2021 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, pages 3997-4007, Online. Association for Computational Linguistics.
+
+
+
+	
+		Adversarial stylometry: Circumventing authorship recognition to preserve privacy and anonymity
+		
+			MichaelBrennan
+		
+		
+			SadiaAfroz
+		
+		
+			RachelGreenstadt
+		
+		10.1145/2382448.2382450
+	
+	
+		ACM Transactions on Information and System Security (TISSEC)
+		
+			15
+			3
+			
+			2012
+		
+	
+	Michael Brennan, Sadia Afroz, and Rachel Greenstadt. 2012. Adversarial stylometry: Circumventing authorship recognition to preserve privacy and anonymity. ACM Transactions on Information and System Security (TISSEC), 15(3):1-22.
+
+
+
+	
+		Translate once, translate twice, translate thrice and attribute: Identifying authors and machine translation tools in translated text
+		
+			AylinCaliskan
+		
+		
+			RachelGreenstadt
+		
+		10.1109/ICSC.2012.46
+	
+	
+		2012 IEEE Sixth International Conference on Semantic Computing
+		
+			IEEE
+			2012
+			
+		
+	
+	Aylin Caliskan and Rachel Greenstadt. 2012. Translate once, translate twice, translate thrice and attribute: Identifying authors and machine translation tools in translated text. In 2012 IEEE Sixth International Conference on Semantic Computing, pages 121-125. IEEE.
+
+
+
+	
+		Evaluating prose style transfer with the Bible
+		
+			KeithCarlson
+		
+		
+			AllenRiddell
+		
+		
+			DanielRockmore
+		
+		10.1098/rsos.171920
+	
+	
+		Royal Society Open Science
+		
+			5
+			10
+			171920
+			2018
+		
+	
+	Keith Carlson, Allen Riddell, and Daniel Rockmore. 2018. Evaluating prose style transfer with the Bible. Royal Society Open Science, 5(10):171920.
+
+
+
+	
+		LIBSVM: A library for support vector machines
+		
+			Chih-ChungChang
+		
+		
+			Chih-JenLin
+		
+		10.1145/1961189.1961199
+		
+	
+	
+		ACM Transactions on Intelligent Systems and Technology
+		
+			2
+			
+			2011
+		
+	
+	Chih-Chung Chang and Chih-Jen Lin. 2011. LIBSVM: A library for support vector machines. ACM Transactions on Intelligent Systems and Technology, 2:27:1-27:27. Software available at http://www.csie.ntu.edu.tw/~cjlin/libsvm.
+
+
+
+	
+		Scaling instruction-finetuned language models
+		
+			ChungHyung Won
+		
+		
+			LeHou
+		
+		
+			ShayneLongpre
+		
+		
+			BarretZoph
+		
+		
+			YiTai
+		
+		
+			WilliamFedus
+		
+		
+			YunxuanLi
+		
+		
+			XuezhiWang
+		
+		
+			MostafaDehghani
+		
+		
+			SiddharthaBrahma
+		
+		
+			AlbertWebson
+		
+		
+			ShaneShixiang
+		
+		
+			ZhuyunGu
+		
+		
+			MiracDai
+		
+		
+			XinyunSuzgun
+		
+		
+			AakankshaChen
+		
+		
+			AlexChowdhery
+		
+		
+			MarieCastro-Ros
+		
+		
+			KevinPellat
+		
+		
+			DashaRobinson
+		
+		
+			SharanValter
+		
+		
+			GauravNarang
+		
+		
+			AdamsMishra
+		
+		
+			VincentYu
+		
+		
+			YanpingZhao
+		
+		
+			AndrewHuang
+		
+		
+			HongkunDai
+		
+		
+			SlavYu
+		
+		
+			EdHPetrov
+		
+		
+			JeffChi
+		
+		
+			JacobDean
+		
+		
+			AdamDevlin
+		
+		
+			DennyRoberts
+		
+		
+			QuocVZhou
+		
+		
+			JasonLe
+		
+		
+			Wei
+		
+	
+	
+		J. Mach. Learn. Res
+		
+			1
+			25
+			2024
+		
+	
+	Hyung Won Chung, Le Hou, Shayne Longpre, Barret Zoph, Yi Tai, William Fedus, Yunxuan Li, Xuezhi Wang, Mostafa Dehghani, Siddhartha Brahma, Albert Webson, Shixiang Shane Gu, Zhuyun Dai, Mirac Suzgun, Xinyun Chen, Aakanksha Chowdhery, Alex Castro-Ros, Marie Pellat, Kevin Robinson, Dasha Valter, Sharan Narang, Gaurav Mishra, Adams Yu, Vincent Zhao, Yanping Huang, Andrew Dai, Hongkun Yu, Slav Petrov, Ed H. Chi, Jeff Dean, Jacob Devlin, Adam Roberts, Denny Zhou, Quoc V. Le, and Jason Wei. 2024. Scaling instruction-finetuned language models. J. Mach. Learn. Res., 25(1).
+
+
+
+	
+		Towards the development of a cyber analysis &amp; advisement tool (CAAT) for mitigating de-anonymization attacks
+		
+			SiobahnDay
+		
+		
+			HenryWilliams
+		
+		
+			JosephShelton
+		
+		
+			GerryDozier
+		
+	
+	
+		The Modern Artificial Intelligence and Cognitive Science Conference
+		
+			2016
+		
+	
+	Siobahn Day, Henry Williams, Joseph Shelton, and Gerry Dozier. 2016. Towards the development of a cyber analysis &amp; advisement tool (CAAT) for mitigating de-anonymization attacks. In The Modern Artificial Intelligence and Cognitive Science Conference.
+
+
+
+	
+		Does size matter? Authorship attribution, small samples, big problem. Digital Scholarship in the Humanities
+		
+			MaciejEder
+		
+		10.1093/llc/fqt066
+		
+			2015
+			30
+			
+		
+	
+	Maciej Eder. 2015. Does size matter? Authorship attribution, small samples, big problem. Digital Scholarship in the Humanities, 30(2):167-182.
+
+
+
+	
+		Style obfuscation by invariance
+		
+			ChrisEmmery
+		
+		
+			EnriqueManjavacasArevalo
+		
+		
+			GrzegorzChrupała
+		
+	
+	
+		Proceedings of the 27th International Conference on Computational Linguistics
+		the 27th International Conference on Computational LinguisticsSanta Fe, New Mexico, USA
+		
+			Association for Computational Linguistics
+			2018
+			
+		
+	
+	Chris Emmery, Enrique Manjavacas Arevalo, and Grzegorz Chrupała. 2018. Style obfuscation by invariance. In Proceedings of the 27th International Conference on Computational Linguistics, pages 984-996, Santa Fe, New Mexico, USA. Association for Computational Linguistics.
+
+
+
+	
+		StyleRemix: Interpretable authorship obfuscation via distillation and perturbation of style elements
+		
+			JillianFisher
+		
+		
+			SkylerHallinan
+		
+		
+			XimingLu
+		
+		
+			ZaidMitchell L Gordon
+		
+		
+			YejinHarchaoui
+		
+		
+			Choi
+		
+		10.18653/v1/2024.emnlp-main.241
+	
+	
+		Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing
+		the 2024 Conference on Empirical Methods in Natural Language ProcessingMiami, Florida, USA
+		
+			Association for Computational Linguistics
+			2024
+			
+		
+	
+	Jillian Fisher, Skyler Hallinan, Ximing Lu, Mitchell L Gordon, Zaid Harchaoui, and Yejin Choi. 2024. StyleRemix: Interpretable authorship obfuscation via distillation and perturbation of style elements. In Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing, pages 4172-4206, Miami, Florida, USA. Association for Computational Linguistics.
+
+
+
+	
+		Authorship attribution
+		
+			PatrickJuola
+		
+		10.1561/1500000005
+	
+	
+		Foundations and Trends in Information Retrieval
+		
+			1
+			3
+			
+			2008
+		
+	
+	Patrick Juola. 2008. Authorship attribution. Foundations and Trends in Information Retrieval, 1(3):233-334.
+
+
+
+	
+		Training on synthetic noise improves robustness to natural noise in machine translation
+		
+			VladimirKarpukhin
+		
+		
+			OmerLevy
+		
+		
+			JacobEisenstein
+		
+		
+			MarjanGhazvininejad
+		
+		10.18653/v1/D19-5506
+	
+	
+		Proceedings of the 5th Workshop on Noisy User-generated Text (W-NUT 2019)
+		the 5th Workshop on Noisy User-generated Text (W-NUT 2019)Hong Kong, China
+		
+			Association for Computational Linguistics
+			2019
+			
+		
+	
+	Vladimir Karpukhin, Omer Levy, Jacob Eisenstein, and Marjan Ghazvininejad. 2019. Training on synthetic noise improves robustness to natural noise in machine translation. In Proceedings of the 5th Workshop on Noisy User-generated Text (W-NUT 2019), pages 42-47, Hong Kong, China. Association for Computational Linguistics.
+
+
+
+	
+		Function words in authorship attribution. From black magic to theory?
+		
+			MikeKestemont
+		
+		10.3115/v1/W14-0908
+	
+	
+		Proceedings of the 3rd Workshop on Computational Linguistics for Literature (CLFL)
+		the 3rd Workshop on Computational Linguistics for Literature (CLFL)Gothenburg, Sweden
+		
+			Association for Computational Linguistics
+			2014
+			
+		
+	
+	Mike Kestemont. 2014. Function words in authorship attribution. From black magic to theory? In Proceedings of the 3rd Workshop on Computational Linguistics for Literature (CLFL), pages 59-66, Gothenburg, Sweden. Association for Computational Linguistics.
+
+
+
+	
+		Cross-genre authorship verification using unmasking
+		
+			MikeKestemont
+		
+		
+			KimLuyckx
+		
+		
+			WalterDaelemans
+		
+		
+			ThomasCrombez
+		
+		10.1080/0013838X.2012.668793
+	
+	
+		English Studies
+		
+			93
+			3
+			
+			2012
+		
+	
+	Mike Kestemont, Kim Luyckx, Walter Daelemans, and Thomas Crombez. 2012. Cross-genre authorship verification using unmasking. English Studies, 93(3):340-356.
+
+
+
+	
+		Computational methods in authorship attribution
+		
+			MosheKoppel
+		
+		
+			JonathanSchler
+		
+		
+			ShlomoArgamon
+		
+		10.1002/asi.20961
+	
+	
+		Journal of the American Society for Information Science and Technology
+		
+			60
+			1
+			
+			2009
+		
+	
+	Moshe Koppel, Jonathan Schler, and Shlomo Argamon. 2009. Computational methods in authorship attribution. Journal of the American Society for Information Science and Technology, 60(1):9-26.
+
+
+
+	
+		
+			YinhanLiu
+		
+		
+			MyleOtt
+		
+		
+			NamanGoyal
+		
+		
+			JingfeiDu
+		
+		
+			MandarJoshi
+		
+		
+			DanqiChen
+		
+		
+			OmerLevy
+		
+		
+			MikeLewis
+		
+		
+			LukeZettlemoyer
+		
+		
+			VeselinStoyanov
+		
+		10.48550/arXiv.1907.11692
+		arXiv:1907.11692
+		RoBERTa: A robustly optimized BERT pretraining approach
+		
+			2019
+		
+	
+	arXiv preprint
+	Yinhan Liu, Myle Ott, Naman Goyal, Jingfei Du, Mandar Joshi, Danqi Chen, Omer Levy, Mike Lewis, Luke Zettlemoyer, and Veselin Stoyanov. 2019. RoBERTa: A robustly optimized BERT pretraining approach. arXiv preprint arXiv:1907.11692.
+
+
+
+	
+		The best way to a strong defense is a strong offense: Mitigating deanonymization attacks via iterative language translation
+		
+			NathanMack
+		
+		
+			JasmineBowers
+		
+		
+			HenryWilliams
+		
+		
+			GerryDozier
+		
+		
+			JosephShelton
+		
+		10.7763/IJMLC.2015.V5.543
+	
+	
+		International Journal of Machine Learning and Computing
+		
+			5
+			5
+			409
+			2015
+		
+	
+	Nathan Mack, Jasmine Bowers, Henry Williams, Gerry Dozier, and Joseph Shelton. 2015. The best way to a strong defense is a strong offense: Mitigating deanonymization attacks via iterative language translation. International Journal of Machine Learning and Computing, 5(5):409.
+
+
+
+	
+		Use fewer instances of the letter &quot;i&quot;: Toward writing style anonymization
+		
+			WEAndrew
+		
+		
+			SadiaMcdonald
+		
+		
+			Afroz
+		
+		10.1007/978-3-642-31680-7_16
+	
+	
+		Privacy Enhancing Technologies
+		Berlin, Heidelberg; Berlin Heidelberg
+		
+			Springer
+			2012
+			
+		
+	
+	Aylin Caliskan, Ariel Stolerman, and Rachel Greenstadt
+	Andrew W. E. McDonald, Sadia Afroz, Aylin Caliskan, Ariel Stolerman, and Rachel Greenstadt. 2012. Use fewer instances of the letter &quot;i&quot;: Toward writing style anonymization. In Privacy Enhancing Technologies, pages 299-318, Berlin, Heidelberg. Springer Berlin Heidelberg.
+
+
+
+	
+		On the feasibility of internet-scale author identification
+		
+			ArvindNarayanan
+		
+		
+			HristoPaskov
+		
+		
+			NeilZhenqiangGong
+		
+		
+			JohnBethencourt
+		
+		
+			EmilStefanov
+		
+		10.1515/popets-2016-0021
+	
+	
+		Rebekah Overdorf and Rachel Greenstadt. 2016. Blogs, Twitter feeds, and Reddit comments: Cross-domain authorship attribution. Proceedings on Privacy Enhancing Technologies
+		
+			IEEE
+			2012
+			3
+			
+		
+	
+	Eui Chul Richard Shin, and Dawn Song 2012 IEEE Symposium on Security and Privacy
+	Arvind Narayanan, Hristo Paskov, Neil Zhenqiang Gong, John Bethencourt, Emil Stefanov, Eui Chul Richard Shin, and Dawn Song. 2012. On the feasibility of internet-scale author identification. In 2012 IEEE Symposium on Security and Privacy, pages 300-314. IEEE. Rebekah Overdorf and Rachel Greenstadt. 2016. Blogs, Twitter feeds, and Reddit comments: Cross-domain authorship attribution. Proceedings on Privacy Enhancing Technologies, 3:155-171.
+
+
+
+	
+		Author obfuscation: Attacking the state of the art in authorship verification
+		
+			MartinPotthast
+		
+		
+			MatthiasHagen
+		
+		
+			BennoStein
+		
+	
+	
+		Working Notes of the Conference and Labs of the Evaluation Forum
+		
+			2016
+			
+		
+	
+	Martin Potthast, Matthias Hagen, and Benno Stein. 2016. Author obfuscation: Attacking the state of the art in authorship verification. In Working Notes of the Conference and Labs of the Evaluation Forum, pages 716-749.
+
+
+
+	
+		Anonymity, privacy, and security online
+		
+			LeeRainie
+		
+		
+			SaraKiesler
+		
+		
+			RuoguKang
+		
+		
+			MaryMadden
+		
+		
+			MaeveDuggan
+		
+		
+			StephanieBrown
+		
+		
+			LauraDabbish
+		
+		
+			2013
+			Pew Research Center
+		
+	
+	Technical report
+	Lee Rainie, Sara Kiesler, Ruogu Kang, Mary Madden, Maeve Duggan, Stephanie Brown, and Laura Dabbish. 2013. Anonymity, privacy, and security online. Technical report, Pew Research Center.
+
+
+
+	
+		Can pseudonymity really guarantee privacy?
+		
+			RJosyula
+		
+		
+			PankajRao
+		
+		
+			Rohatgi
+		
+		10.5555/1251306.1251313
+	
+	
+		Proceedings of the 9th Conference on USENIX Security Symposium
+		the 9th Conference on USENIX Security Symposium
+		
+			USA. USENIX Association
+			2000
+			9
+		
+	
+	SSYM&#x27;00
+	Josyula R. Rao and Pankaj Rohatgi. 2000. Can pseudonymity really guarantee privacy? In Proceedings of the 9th Conference on USENIX Security Symposium -Volume 9, SSYM&#x27;00, page 7, USA. USENIX Association.
+
+
+
+	
+		Webplotdigitizer: Version 4
+		
+			AnkitRohatgi
+		
+		
+			2021. September 1, 2021
+		
+	
+	Ankit Rohatgi. 2021. Webplotdigitizer: Version 4.5. Accessed: September 1, 2021.
+
+
+
+	
+		Cross-topic authorship attribution: Will out-of-topic data help?
+		
+			UpendraSapkota
+		
+		
+			ThamarSolorio
+		
+		
+			ManuelMontes
+		
+		
+			StevenBethard
+		
+		
+			PaoloRosso
+		
+	
+	
+		Proceedings of COLING 2014, the 25th International Conference on Computational Linguistics: Technical Papers
+		COLING 2014, the 25th International Conference on Computational Linguistics: Technical PapersDublin, Ireland
+		
+			Dublin City University and Association for Computational Linguistics
+			2014
+			
+		
+	
+	Upendra Sapkota, Thamar Solorio, Manuel Montes, Steven Bethard, and Paolo Rosso. 2014. Cross-topic authorship attribution: Will out-of-topic data help? In Proceedings of COLING 2014, the 25th International Conference on Computational Linguistics: Technical Papers, pages 1228-1237, Dublin, Ireland. Dublin City University and Association for Computational Linguistics.
+
+
+
+	
+		A4NT: Author attribute anonymity by adversarial training of neural machine translation
+		
+			RakshithShetty
+		
+		
+			BerntSchiele
+		
+		
+			MarioFritz
+		
+	
+	
+		27th USENIX Security Symposium (USENIX Security 18)
+		
+			2018
+			
+		
+	
+	Rakshith Shetty, Bernt Schiele, and Mario Fritz. 2018. A4NT: Author attribute anonymity by adversarial training of neural machine translation. In 27th USENIX Security Symposium (USENIX Security 18), pages 1633-1650.
+
+
+
+	
+		A survey of modern authorship attribution methods
+		
+			EfstathiosStamatatos
+		
+		10.1002/asi.21001
+	
+	
+		Journal of the American Society for Information Science and Technology
+		
+			60
+			3
+			
+			2009
+		
+	
+	Efstathios Stamatatos. 2009. A survey of modern authorship attribution methods. Journal of the American Society for Information Science and Technology, 60(3):538-556.
+
+
+
+	
+		
+			VictoriaStodden
+		
+		
+			FriedrichLeisch
+		
+		
+			RogerDPeng
+		
+		10.1201/b16868
+		Implementing reproducible research
+		
+			CRC Press
+			2014
+		
+	
+	Victoria Stodden, Friedrich Leisch, and Roger D. Peng. 2014. Implementing reproducible research. CRC Press.
+
+
+
+	
+		Mode effects&#x27; challenge to authorship attribution
+		
+			HainingWang
+		
+		
+			AllenRiddell
+		
+		
+			PatrickJuola
+		
+		10.18653/v1/2021.eacl-main.97
+	
+	
+		Proceedings of the 16th Conference of the European Chapter
+		the 16th Conference of the European Chapter
+		
+			Online. Association for Computational Linguistics
+			2021
+			
+		
+	
+	Haining Wang, Allen Riddell, and Patrick Juola. 2021. Mode effects&#x27; challenge to authorship attribution. In Proceedings of the 16th Conference of the European Chapter of the Association for Computational Linguistics: Main Volume, pages 1146-1155, Online. Association for Computational Linguistics.
+
+
+
+	
+		DP-VAE: Human-readable text anonymization for online reviews with differentially private variational autoencoders
+		
+			BenjaminWeggenmann
+		
+		
+			ValentinRublack
+		
+		
+			MichaelAndrejczuk
+		
+		
+			JustusMattern
+		
+		
+			FlorianKerschbaum
+		
+		10.1145/3485447.3512232
+	
+	
+		Proceedings of the ACM Web Conference 2022, WWW &#x27;22
+		the ACM Web Conference 2022, WWW &#x27;22New York, NY, USA
+		
+			Association for Computing Machinery
+			2022
+			
+		
+	
+	Benjamin Weggenmann, Valentin Rublack, Michael Andrejczuk, Justus Mattern, and Florian Kerschbaum. 2022. DP-VAE: Human-readable text anonymization for online reviews with differentially private variational autoencoders. In Proceedings of the ACM Web Conference 2022, WWW &#x27;22, pages 721-731, New York, NY, USA. Association for Computing Machinery.
+
+
+
+	
+		Transformers: State-of-the-art natural language processing
+		
+			ThomasWolf
+		
+		
+			LysandreDebut
+		
+		
+			VictorSanh
+		
+		
+			JulienChaumond
+		
+		
+			ClementDelangue
+		
+		
+			AnthonyMoi
+		
+		
+			PierricCistac
+		
+		
+			TimRault
+		
+		
+			RemiLouf
+		
+		
+			MorganFuntowicz
+		
+		
+			JoeDavison
+		
+		
+			SamShleifer
+		
+		
+			ClaraPatrick Von Platen
+		
+		
+			YacineMa
+		
+		
+			JulienJernite
+		
+		
+			CanwenPlu
+		
+		
+			TevenXu
+		
+		
+			SylvainLe Scao
+		
+		
+			MariamaGugger
+		
+		
+			QuentinDrame
+		
+		
+			AlexanderLhoest
+		
+		
+			Rush
+		
+		10.18653/v1/2020.emnlp-demos.6
+	
+	
+		Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing: System Demonstrations
+		the 2020 Conference on Empirical Methods in Natural Language Processing: System Demonstrations
+		
+			Online. Association for Computational Linguistics
+			2020
+			
+		
+	
+	Thomas Wolf, Lysandre Debut, Victor Sanh, Julien Chaumond, Clement Delangue, Anthony Moi, Pierric Cistac, Tim Rault, Remi Louf, Morgan Funtowicz, Joe Davison, Sam Shleifer, Patrick von Platen, Clara Ma, Yacine Jernite, Julien Plu, Canwen Xu, Teven Le Scao, Sylvain Gugger, Mariama Drame, Quentin Lhoest, and Alexander Rush. 2020. Transformers: State-of-the-art natural language processing. In Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing: System Demonstrations, pages 38-45, Online. Association for Computational Linguistics.
+
+
+
+	
+		Privacy-aware text rewriting
+		
+			QiongkaiXu
+		
+		
+			LizhenQu
+		
+		
+			ChenchenXu
+		
+		
+			RanCui
+		
+		10.18653/v1/W19-8633
+	
+	
+		Proceedings of the 12th International Conference on Natural Language Generation
+		the 12th International Conference on Natural Language Generation
+		
+			2019
+			
+		
+		
+			_______________________________
+		
+	
+	Qiongkai Xu, Lizhen Qu, Chenchen Xu, and Ran Cui. 2019. Privacy-aware text rewriting. In Proceedings of the 12th International Conference on Natural Language Generation, pages 247-257. _______________________________
+
+
+				</p></details>
+  </div>
+  <div class="sidebar" id="sidebar">
+    <div class="summary-bar">
+      <div class="s"><b>10</b>highlight(s)</div>
+      <div class="s"><b>37</b>finding(s)</div>
+      <div class="s"><b>4</b>anchored</div>
+    </div>
+<h3 class="panel-src">ReproAI reproducibility <span class="cnt">8</span></h3><article class="card yellow" id="card-adv-001"><div class="card-head"><span class="badge yellow">P2</span><span class="card-id">ADV-001</span><a href="#mark-adv-001" class="jump" title="4 highlight(s)">4&times;</a></div><h4>EBG reproduction is numerically close but not exact (80.25% vs 82.1% @40 candidates)</h4><div class="card-body">verify_004.py / train.py -c ebg -t cross_validation -m svm; fresh=80.25% (sklearn 1.0.2 and 1.3.2 identical); archived=82.07%. Not explained by sklearn version or by sorted-vs-set sampling (both ~80.3%). The anonymouth EBG corpus gives 699 genuine training samples, 7,642 words/author; Table 1 reports 8,727 words/author.<br><br><strong>Fix:</strong> Confirm the exact EBG corpus version/commit the authors used and state it; if the archive&#x27;s stated 8,727 words/author cannot be reproduced from the public corpus, note the source discrepancy in the Data/Materials section. This does not change the qualitative conclusion (high SVM accuracy, decline under attacks).</div></article><article class="card yellow" id="card-adv-002"><div class="card-head"><span class="badge yellow">P2</span><span class="card-id">ADV-002</span><a href="#mark-adv-002" class="jump" title="4 highlight(s)">4&times;</a></div><h4>The Table 3 inferential statistics (Mann-Whitney U, Wilcoxon signed-rank, Cohen&#x27;s d) are not in the shipped code bundle</h4><div class="card-body">bundle contains train.py/train_roberta.py/utilities.py and results/*.json (accuracy distributions only); no script computes the Table 3 tests or effect sizes.<br><br><strong>Fix:</strong> Add a small script (e.g. table3_tests.py) that recomputes the Mann-Whitney U / Wilcoxon / Cohen&#x27;s d from the accuracy distributions, so the Table 3 statistics are fully reproducible.</div></article><article class="card yellow" id="card-adv-003"><div class="card-head"><span class="badge yellow">P2</span><span class="card-id">ADV-003</span><span class="jump off">no anchor</span></div><h4>References use a non-APA (ACM/humanities) style; R2 requires APA 7th edition</h4><div class="card-body">Reference list (e.g. &#x27;Ahmed Abbasi and Hsinchun Chen. 2008. Writeprints: ...&#x27;). ChetaMeck reference-accuracy flagged most entries as author/title mismatch with CrossRef - a parser limitation that follows from the non-APA format.<br><br><strong>Fix:</strong> Convert the reference list to APA 7th edition (author initials, ampersand before the last author, italicised title, DOI as https://doi.org/...).</div></article><article class="card grey" id="card-adv-004"><div class="card-head"><span class="badge grey">P3</span><span class="card-id">ADV-004</span><span class="jump off">no anchor</span></div><h4>SVM gamma parameter differs between manuscript (0.001) and code (0.0001)</h4><div class="card-body">published text: &#x27;gamma equal to 0.001&#x27;; train.py: SVC(C=0.01, coef0=100, degree=3, gamma=0.0001, kernel=&#x27;poly&#x27;). Both values yield the same accuracy (~80-81% @40), so no result changes.<br><br><strong>Fix:</strong> Align the reported gamma with the code (or vice versa) and note that the grid search found many near-equivalent parameter sets.</div></article><article class="card grey" id="card-adv-005"><div class="card-head"><span class="badge grey">P3</span><span class="card-id">ADV-005</span><span class="jump off">no anchor</span></div><h4>The pinned requirements (pydantic 1.8.2) conflict with spacy 3.0.8&#x27;s pydantic&lt;1.9 requirement</h4><div class="card-body">bundle requirements.txt: pydantic==1.8.2; spacy 3.0.8 metadata requires pydantic&lt;1.9. Fresh install of the pinned set errors on murmurhash/cymem build (needs MSVC); the working environment used pydantic 1.10.11.<br><br><strong>Fix:</strong> Update requirements.txt to a consistent, installable set (e.g. pydantic&gt;=1.10) and provide a validated environment (conda-lock / renv-equivalent) or Docker image.</div></article><article class="card grey" id="card-adv-006"><div class="card-head"><span class="badge grey">P3</span><span class="card-id">ADV-006</span><span class="jump off">no anchor</span></div><h4>No 95% confidence intervals on the central effects (Table 3 Cohen&#x27;s d, accuracy reductions)</h4><div class="card-body">Table 3 columns: Strategy / Candidates / Control / Treatment / Delta (pp) / Cohen&#x27;s d. No CI columns.<br><br><strong>Fix:</strong> Add 95% CIs (e.g. bootstrap or analytic) for the Cohen&#x27;s d values and accuracy reductions.</div></article><article class="card grey" id="card-adv-007"><div class="card-head"><span class="badge grey">P3</span><span class="card-id">ADV-007</span><span class="jump off">no anchor</span></div><h4>Social Impact &amp; Responsibility section does not address sample representation</h4><div class="card-body">Social Impact &amp; Responsibility section; sample is MTurk-recruited (EBG 2012, RJ 2019), English-language writing.<br><br><strong>Fix:</strong> Add a brief note on the sample (MTurk, English, self-selected) and its implications for generalising the defense results to, e.g., non-English or high-risk users.</div></article><article class="card grey" id="card-adv-008"><div class="card-head"><span class="badge grey">P3</span><span class="card-id">ADV-008</span><span class="jump off">no anchor</span></div><h4>One reference shows a year mismatch against its CrossRef record (DOI 10.1515/popets-2016-0021)</h4><div class="card-body">ChetaMeck reference-accuracy module: DOI 10.1515/popets-2016-0021, reference year 2012, CrossRef year 2016. Most other entries are author/title mismatches that follow from the non-APA format (see ADV-003).<br><br><strong>Fix:</strong> Verify and correct the year/volume of that reference; re-check all references once converted to APA.</div></article><h3 class="panel-src">Editorial form / desk check <span class="cnt">26</span></h3><article class="card green" id="card-ai-use-statement"><div class="card-head"><span class="badge green">MET</span><span class="card-id">ai-use-statement</span><span class="jump off">no anchor</span></div><h4>AI Use Statement</h4><div class="card-body">&#x27;Claude Opus 4.6 was used to proofread sections after the Conclusion ... all analyses, claims, and final text were reviewed and verified by the authors.&#x27; [Met]</div></article><article class="card green" id="card-analysis-plan"><div class="card-head"><span class="badge green">MET</span><span class="card-id">analysis-plan</span><span class="jump off">no anchor</span></div><h4>Analysis Plan</h4><div class="card-body">The analysis plan is reported (SVM/writeprints-static, logistic-regression/Koppel-512, exploratory RoBERTa); the exploratory Special-English condition and the RoBERTa &#x27;not formally tested&#x27; status are labelled. [Met]</div></article><article class="card yellow" id="card-analytic-codetransparency"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">analytic-codetransparency</span><span class="jump off">no anchor</span></div><h4>Analytic CodeTransparency</h4><div class="card-body">The shipped train.py reproduces the RJ (replication) results within Monte Carlo noise, robust to the scikit-learn version. However, the Table 3 inferential statistics (Mann-Whitney U, Wilcoxon signed-rank, Cohen&#x27;s d) are not computed by any script in the bundle (only the accuracy distributions, their input, are archived). Also note the reported gamma (0.001) differs from the code&#x27;s gamma (0.0001) - add a script for the Table 3 tests and align the parameter. [Before peer review]</div></article><article class="card green" id="card-author-contributions-credit"><div class="card-head"><span class="badge green">MET</span><span class="card-id">author-contributions-credit</span><span class="jump off">no anchor</span></div><h4>Author Contributions (CRediT)</h4><div class="card-body">CRediT roles listed for all three authors (Wang: Data Curation, Investigation, Software, Formal analysis, Visualization, Writing; Juola: Funding Acquisition, Writing-Review; Riddell: Conceptualization, Data Curation, Funding Acquisition, Methodology, Project Administration, Resources, Validation, Supervision, Writing). [Met]</div></article><article class="card green" id="card-conflicts-of-interest"><div class="card-head"><span class="badge green">MET</span><span class="card-id">conflicts-of-interest</span><a href="#mark-conflicts-of-interest" class="jump" title="1 highlight(s)">1&times;</a></div><h4>Conflicts of Interest</h4><div class="card-body">&#x27;The authors declare no competing interests.&#x27; [Met]</div></article><article class="card yellow" id="card-data-repository-standards"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">data-repository-standards</span><span class="jump off">no anchor</span></div><h4>Data Repository Standards</h4><div class="card-body">The Zenodo bundle is frozen with exact code/data commits (FROZEN_COMMITS.txt) and clear licenses (ISC/CC0), which is good. The EBG third-party data is correctly not redistributed. Please state the exact EBG corpus version/commit you analysed: the public Anonymouth corpus yields ~7,642 words/author training, whereas Table 1 reports 8,727 - this discrepancy is the likely source of the 1.8 pp reproduction gap (80.25% vs 82.1% @40). [Before peer review]</div></article><article class="card green" id="card-data-transparency"><div class="card-head"><span class="badge green">MET</span><span class="card-id">data-transparency</span><span class="jump off">no anchor</span></div><h4>Data Transparency</h4><div class="card-body">RJ corpus, metadata.csv and study materials are on Zenodo (10.5281/zenodo.21908139, CC0). EBG is third-party and not redistributed, correctly. Participant metadata (gender, age bracket, task duration, collection date, exclusion notes) is shared; pre-existing writing samples were processed to remove PII. [Met]</div></article><article class="card yellow" id="card-effect-size-reporting"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">effect-size-reporting</span><span class="jump off">no anchor</span></div><h4>Effect Size Reporting</h4><div class="card-body">Cohen&#x27;s d is reported for all pairwise comparisons (0.51-6.89 for the SVM), but no 95% confidence intervals are given for the effect sizes or the accuracy reductions. Add CIs. [Before peer review]</div></article><article class="card green" id="card-ethical-approval"><div class="card-head"><span class="badge green">MET</span><span class="card-id">ethical-approval</span><span class="jump off">no anchor</span></div><h4>Ethical Approval</h4><div class="card-body">Approved by the Institutional Review Board of Indiana University (No. 1806940835), stated in a footnote (p. 7). Participants consented by agreeing to participate after reading the MTurk study description and were paid $7 (+ $3 bonus). [Met]</div></article><article class="card green" id="card-funding-transparency"><div class="card-head"><span class="badge green">MET</span><span class="card-id">funding-transparency</span><span class="jump off">no anchor</span></div><h4>Funding Transparency</h4><div class="card-body">National Science Foundation Grant No. 1814425; standard NSF disclaimer. [Met]</div></article><article class="card yellow" id="card-manuscript-text-quality"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">manuscript-text-quality</span><span class="jump off">no anchor</span></div><h4>Manuscript Text Quality</h4><div class="card-body">The manuscript is clearly written and well-structured. Main text-quality item: the reference list uses a non-APA style (see References). Minor: the reported gamma (0.001) differs from the code (0.0001), and the arXiv preprint version differs materially from the published version (added Table 3, new references). [Before peer review]</div></article><article class="card green" id="card-materials-transparency"><div class="card-head"><span class="badge green">MET</span><span class="card-id">materials-transparency</span><span class="jump off">no anchor</span></div><h4>Materials Transparency</h4><div class="card-body">MTurk study materials (prompt text and survey instrument) are in the Zenodo archive; the writeprints-static and EBG sources are cited. [Met]</div></article><article class="card green" id="card-open-access-availability-preprint"><div class="card-head"><span class="badge green">MET</span><span class="card-id">open-access-availability-preprint</span><span class="jump off">no anchor</span></div><h4>Open Access Availability (Preprint)</h4><div class="card-body">Preprint live at arXiv 2208.07395v2 (CC BY-NC-SA 4.0); the published article is CC BY 4.0. [Met]</div></article><article class="card green" id="card-osf-repository-links"><div class="card-head"><span class="badge green">MET</span><span class="card-id">osf-repository-links</span><span class="jump off">no anchor</span></div><h4>OSF / Repository Links</h4><div class="card-body">Zenodo 10.5281/zenodo.21908139 (data, code, materials) is public and live; the numerical-reproduction certificate (21807707) and open review report (21807854) are also live. [Met]</div></article><article class="card green" id="card-peer-review-transparency"><div class="card-head"><span class="badge green">MET</span><span class="card-id">peer-review-transparency</span><span class="jump off">no anchor</span></div><h4>Peer Review Transparency</h4><div class="card-body">Manuscript is unmasked (author names, affiliations and corresponding author on p. 1), suitable for R2 open peer review; the open review report is published on Zenodo (10.5281/zenodo.21807854). [Met]</div></article><article class="card green" id="card-plagiarism-check"><div class="card-head"><span class="badge green">MET</span><span class="card-id">plagiarism-check</span><span class="jump off">no anchor</span></div><h4>Plagiarism Check</h4><div class="card-body">Open-corpus PlagCheck (Europe PMC &amp; OpenAlex, 120 phrases): 0.0% text overlap across 0 sources. [Met]</div></article><article class="card yellow" id="card-references"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">references</span><span class="jump off">no anchor</span></div><h4>References</h4><div class="card-body">All references are cited and all citations are listed (0 retractions). The reference list uses a non-APA (ACM/humanities) style (&#x27;First Last and First Last. Year. Title.&#x27;) rather than APA 7th, which also causes the ChetaMeck reference-accuracy parser mismatches; one reference shows a year mismatch against its CrossRef record (DOI 10.1515/popets-2016-0021: 2012 vs 2016). Convert to APA 7th and verify the year. [Before peer review]</div></article><article class="card green" id="card-retractions"><div class="card-head"><span class="badge green">MET</span><span class="card-id">retractions</span><span class="jump off">no anchor</span></div><h4>Retractions</h4><div class="card-body">ChetaMeck RetractionWatch screen: 0 retracted references. [Met]</div></article><article class="card grey" id="card-run-through-problematic-paper-screener"><div class="card-head"><span class="badge grey">NOT CHECKED</span><span class="card-id">run-through-problematic-paper-screener</span><span class="jump off">no anchor</span></div><h4>Run through Problematic Paper Screener</h4><div class="card-body">Not run automatically; remains an Editorial Board manual check if desired. [Not checked]</div></article><article class="card grey" id="card-screen-authors-on-pubpeer"><div class="card-head"><span class="badge grey">NOT CHECKED</span><span class="card-id">screen-authors-on-pubpeer</span><span class="jump off">no anchor</span></div><h4>Screen authors on Pubpeer</h4><div class="card-body">ChetaMeck screened the cited references on PubPeer (0 flagged); manual PubPeer screening of the submitting authors was not performed. [Not checked]</div></article><article class="card yellow" id="card-social-impact-responsibility"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">social-impact-responsibility</span><span class="jump off">no anchor</span></div><h4>Social Impact &amp; Responsibility</h4><div class="card-body">The section engages concrete societal/policy relevance well (privacy and anonymity for whistleblowers/journalists, dual-use consideration, a concrete safety caveat about third-party online translation services introducing metadata/traffic-monitoring risks and the recommendation to use offline tools for high-risk users). It does not, however, address sample representation (MTurk-recruited, English-language writing) - add a brief note on the sample and its implications for generalising the defenses to non-English or high-risk users. [Before peer review]</div></article><article class="card yellow" id="card-statistical-reporting-issues"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">statistical-reporting-issues</span><span class="jump off">no anchor</span></div><h4>Statistical Reporting Issues</h4><div class="card-body">Table 3 reports Cohen&#x27;s d (0.51-6.89) and Bonferroni-adjusted p-values (padj &lt; .001) with formal Mann-Whitney U / Wilcoxon tests, which is good. No degrees of freedom apply (nonparametric tests) and p-values are reported as p &lt; .001 (APA-acceptable). Add 95% CIs for the central effects and align the reported gamma (0.001) with the code (0.0001). [Before peer review]</div></article><article class="card green" id="card-study-protocol"><div class="card-head"><span class="badge green">MET</span><span class="card-id">study-protocol</span><span class="jump off">no anchor</span></div><h4>Study Protocol</h4><div class="card-body">The reproduction follows the original Brennan et al. (2012) protocol (EBG corpus, candidate-pool sampling); the replication procedure (MTurk recruitment, prompts, obfuscation/imitation instructions, Google Translate round-trip, primary outcome) is described in detail. [Met]</div></article><article class="card green" id="card-study-registration"><div class="card-head"><span class="badge green">MET</span><span class="card-id">study-registration</span><a href="#mark-study-registration" class="jump" title="1 highlight(s)">1&times;</a></div><h4>Study Registration</h4><div class="card-body">&#x27;None of the reported studies were preregistered&#x27; (p. 18). This is a reproduction/replication of a published study rather than a new hypothesis test; the absence is transparently disclosed and consistent. [Met]</div></article><article class="card green" id="card-supplementary-materials"><div class="card-head"><span class="badge green">MET</span><span class="card-id">supplementary-materials</span><span class="jump off">no anchor</span></div><h4>Supplementary Materials</h4><div class="card-body">A frozen reproducibility bundle (code, scripts, RJ data, study materials) is archived on Zenodo; survey.pdf and metadata.csv are included. [Met]</div></article><article class="card green" id="card-url-integrity"><div class="card-head"><span class="badge green">MET</span><span class="card-id">url-integrity</span><span class="jump off">no anchor</span></div><h4>URL Integrity</h4><div class="card-body">All 7 main-text URLs/DOIs resolve to HTTP 200/valid: Zenodo 21908139 (data/code), 21807707 (AI reproducibility certificate), 21807854 (open review report), arXiv 2208.07395v2, github.com/psal/anonymouth, pypi.org/project/writeprints-static, github.com/psal/jstylo. [Met]</div></article><h3 class="panel-src">Editorial summary <span class="cnt">3</span></h3><article class="card grey" id="card-automated-manuscript-screening-metacheck-chetameck-plagcheck-links"><div class="card-head"><span class="badge grey">INFO</span><span class="card-id">automated-manuscript-screening-metacheck-chetameck-plagcheck-links</span><span class="jump off">no anchor</span></div><h4>Automated manuscript screening (MetaCheck, ChetaMeck, PlagCheck, links)</h4><div class="card-body">MetaCheck/ChetaMeck: 1 p-value found and precise (no imprecise p-values); no t/F tests detected (the results are accuracy percentages); data openly available; COI and funding statements present; 0 retractions, 0 miscitations, 0 PubPeer comments; no preregistration found.<br>Reference consistency RED (4 orphan citations) is a parser false positive: Overdorf and Greenstadt (2016) and Chung et al. (2024) are both in the reference list (the parser did not match &#x27;Overdorf and Greenstadt&#x27; / &#x27;Chung (2024)&#x27; to their entries); &#x27;Than (2012)&#x27; and &#x27;St (2019)&#x27; are line-wrap artefacts.<br>Reference accuracy YELLOW: most entries show an author/title mismatch with CrossRef because the reference list uses a non-APA (ACM/humanities) style; one DOI shows a real year mismatch (10.1515/popets-2016-0021: 2012 vs 2016).<br>PlagCheck (Europe PMC &amp; OpenAlex, 120 phrases): 0.0% text overlap, 0 sources (green).<br>Links: all 7 main-text URLs/DOIs resolve - Zenodo 21908139 (v1.0.1 data/code, CC0/ISC), 21807707 (AI numerical-reproduction certificate), 21807854 (open review report), arXiv 2208.07395v2, github.com/psal/anonymouth, pypi.org/project/writeprints-static, github.com/psal/jstylo.</div></article><article class="card grey" id="card-preregistration-vs-reported-study-no-preregistration-regcheck-app-direct-check"><div class="card-head"><span class="badge grey">INFO</span><span class="card-id">preregistration-vs-reported-study-no-preregistration-regcheck-app-direct-check</span><span class="jump off">no anchor</span></div><h4>Preregistration vs reported study (no preregistration; RegCheck.app + direct check)</h4><div class="card-body">The authors state &#x27;None of the reported studies were preregistered&#x27; - this is a reproduction/replication of a published study, not a new hypothesis test, so the absence of preregistration is consistent and disclosed.<br>RegCheck.app detected no preregistration links in the manuscript and was not run (status no_preregistration). This matches the manuscript&#x27;s own statement.<br>The study follows the original Brennan et al. (2012) protocol and reports how sample size was determined, all exclusions, all manipulations and all measures (transparency statement).</div></article><article class="card grey" id="card-reproai-computational-audit-live-python-run-independent-verify-004-py"><div class="card-head"><span class="badge grey">INFO</span><span class="card-id">reproai-computational-audit-live-python-run-independent-verify-004-py</span><span class="jump off">no anchor</span></div><h4>ReproAI computational audit (live Python run + independent verify_004.py)</h4><div class="card-body">RJ replication: a fresh run of the authors&#x27; v1.0.1 train.py reproduces all 24 Table 2/3 accuracy values within Monte Carlo noise (control 48.0/35.91/32.35/30.29; obfuscation 27.8/14.43/7.57/4.57/3.72; imitation 34.0/21.84/19.16; backtranslation_de 39.26/26.54/23.62/22.69; _ja 35.44/22.66/20.79/19.43; _de_ja 41.04/29.05/25.11/23.57).<br>Version robustness: identical output under scikit-learn 1.0.2 (pinned) and 1.3.2; the v1.0.1 sort fix does not bias the sampling (sorted vs set-based random.sample give the same mean).<br>EBG reproduction: 80.25% at 40 candidates vs reported 82.1% (archived 82.07%); the gap is not from the sklearn version or the sampling method but is consistent with a corpus difference (7,642 vs 8,727 words/author training). The qualitative conclusion (imitation/obfuscation reduce accuracy toward/below chance) holds.<br>Feature set: WriteprintsStatic().transform() returns 552 features (matches &#x27;uses 552 features&#x27;). Participant handling: cfeec8 excluded (no training data), matching 65 participants; 18 special_english excluded as exploratory.<br>Table 3 inferential statistics (Mann-Whitney U, Wilcoxon, Cohen&#x27;s d) are not in the shipped code - only the accuracy distributions (their input) are archived.</div></article>
+  </div>
+</div>
+<script>
+function toggleTheme() {
+  var d = document.documentElement;
+  d.setAttribute('data-theme', d.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+}
+// clicking a card scrolls to its first highlight (if any)
+document.querySelectorAll('.card .jump').forEach(function(a) {
+  a.addEventListener('click', function(e) {
+    e.preventDefault();
+    var fid = this.closest('.card').id.replace('card-','');
+    var m = document.querySelector('mark[data-find="'+fid+'"]');
+    if (m) { m.scrollIntoView({behavior:'smooth', block:'center'});
+               m.style.outline='2px solid '+getComputedStyle(document.documentElement).getPropertyValue('--accent');
+               setTimeout(function(){m.style.outline='';},1500); }
+  });
+});
+// clicking a highlight scrolls to its card
+document.querySelectorAll('mark[data-find]').forEach(function(m) {
+  m.style.cursor='pointer';
+  m.addEventListener('click', function() {
+    var c = document.getElementById('card-'+this.getAttribute('data-find'));
+    if (c) { c.scrollIntoView({behavior:'smooth', block:'center'}); c.style.outline='2px solid #009dd0'; setTimeout(function(){c.style.outline='';},1500); }
+  });
+});
+</script>
+</body></html>

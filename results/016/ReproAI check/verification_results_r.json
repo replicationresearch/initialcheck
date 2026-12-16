@@ -1,0 +1,71 @@
+{
+  "script": "verify_016.R",
+  "R": "R version 4.6.1 (2026-06-24 ucrt)",
+  "packages": "1.5.0",
+  "raw_to_clean_key": {
+    "raw_rows": 71,
+    "clean_rows": 67,
+    "clean_rows_with_one_key_match": 64,
+    "clean_rows_with_two_key_matches": 3
+  },
+  "participants_matched": [67, 67],
+  "adv001_ipip_trace": {
+    "note": "Authors' RENAME (SPSS syntax.sps): IV05 -> IPIP_CC, IV06 -> IPIP_OC. The clean file's IPIP block reverses this: IPIP_CC carries raw IV06 (OC) and IPIP_OC carries raw IV05 (CC), i.e. the Mini-IPIP OC/CC columns are swapped.",
+    "trace": [
+      {
+        "clean_block": "IPIP_T1",
+        "raw_col": "IV01",
+        "authors_RENAME": "T1",
+        "mismatches": 0
+      },
+      {
+        "clean_block": "IPIP_CC",
+        "raw_col": "IV05",
+        "authors_RENAME": "CC",
+        "mismatches": 764
+      },
+      {
+        "clean_block": "IPIP_OC",
+        "raw_col": "IV06",
+        "authors_RENAME": "OC",
+        "mismatches": 764
+      },
+      {
+        "clean_block": "IPIP_T2",
+        "raw_col": "IV07",
+        "authors_RENAME": "T2",
+        "mismatches": 0
+      }
+    ],
+    "swap_test": [
+      {
+        "test": "clean IPIP_CC == raw IV06 (RENAME=OC)?",
+        "mismatches": 0
+      },
+      {
+        "test": "clean IPIP_OC == raw IV05 (RENAME=CC)?",
+        "mismatches": 0
+      },
+      {
+        "test": "clean IPIP_T1 == raw IV01 (RENAME=T1)?",
+        "mismatches": 0
+      },
+      {
+        "test": "clean IPIP_T2 == raw IV07 (RENAME=T2)?",
+        "mismatches": 0
+      }
+    ]
+  },
+  "reproduction": {
+    "analytic_sample": 67,
+    "age": [28.5373134328358, 12.7520982922348],
+    "item_set_cross_measure_r_T1": [0.519321984657605, 0.368962889087006, 0.239918411311702, 0.640867683273828, 0.3067788307586, 0.309988447599125],
+    "item_set_cross_measure_r_T2": [0.601155866284481, 0.543184490456221, 0.27174311271362, 0.595156842341381, 0.326709679699993, 0.353679632058734],
+    "table5_mini_ipip_means_as_shipped": [1.2682015096173, 1.26415221448065, 1.1610606145454, 1.02978841540645],
+    "table5_mini_ipip_means_ipip_oc_cc_corrected": [1.2682015096173, 1.26415221448065, 1.02978841540645, 1.1610606145454]
+  },
+  "overall_composite": {
+    "as_shipped": [0.2043612803416, 0.224304979355456, -0.392541471014203, -0.0896781461364307],
+    "ipip_oc_cc_corrected": [0.2043612803416, 0.224304979355456, -0.537589322735908, 0.0126266073715965]
+  }
+}

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReproAI Verification Report: Submission 004 (Wang, Juola &amp; Riddell)</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f8fafc; --border: #e2e8f0; --ink: #0f172a; --muted: #475569;
+    --ok-bg: #ecfdf5; --ok-ink: #065f46; --ok-border: #a7f3d0;
+    --warn-bg: #fffbeb; --warn-ink: #92400e; --warn-border: #fde68a;
+    --p3-bg: #f1f5f9; --p3-ink: #334155; --p3-border: #cbd5e1; --accent: #009dd0;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.55; color: var(--ink);
+         background: var(--bg); max-width: 1120px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+  h1, h2, h3 { line-height: 1.25; margin-top: 1.8rem; }
+  h1 { font-size: 1.55rem; border-bottom: 2px solid var(--border); padding-bottom: 0.6rem; }
+  h2 { font-size: 1.2rem; color: #1e293b; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+  .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.2rem; display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; }
+  .banner { background: var(--ok-bg); border: 1px solid var(--ok-border); border-left: 5px solid #10b981; padding: 1rem 1.2rem; border-radius: 6px; margin: 1rem 0 1.5rem; }
+  .banner strong { color: var(--ok-ink); font-size: 1.05rem; }
+  .ai-note { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 5px solid #3b82f6; padding: 0.8rem 1.1rem; border-radius: 6px; margin: 1rem 0; font-size: 0.92rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.8rem; margin: 1rem 0 1.5rem; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem 0.9rem; }
+  .card .k { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .card .v { font-size: 1.22rem; font-weight: 700; margin-top: 0.2rem; }
+  table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.4rem; font-size: 0.86rem; }
+  th, td { border: 1px solid var(--border); padding: 0.45rem 0.58rem; text-align: left; vertical-align: top; }
+  th { background: var(--surface); font-weight: 600; }
+  tr:nth-child(even) td { background: #fcfdff; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .badge { display: inline-block; padding: 0.12rem 0.48rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .b-ok { background: var(--ok-bg); color: var(--ok-ink); border: 1px solid var(--ok-border); }
+  .b-p2 { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-border); }
+  .b-p3 { background: var(--p3-bg); color: var(--p3-ink); border: 1px solid var(--p3-border); }
+  code { background: #f1f5f9; padding: 0.12rem 0.32rem; border-radius: 3px; font-size: 0.85em; }
+  ul { padding-left: 1.3rem; }
+</style>
+</head>
+<body>
+
+<h1>ReproAI Computational Reproducibility Report: Submission 004</h1>
+<div class="meta">
+  <span><strong>Manuscript:</strong> <em>Reproduction and Replication of an Adversarial Stylometry Experiment</em></span>
+  <span><strong>Authors:</strong> Haining Wang, Patrick Juola &amp; Allen Riddell</span>
+  <span><strong>Published:</strong> Replication Research (R2), 2026, vol. 2, <a href="https://doi.org/10.17879/replicationresearch-2026-9414">10.17879/replicationresearch-2026-9414</a></span>
+  <span><strong>Data &amp; code:</strong> <a href="https://doi.org/10.5281/zenodo.21908139">10.5281/zenodo.21908139</a> (v1.0.1; code ISC, RJ corpus CC0)</span>
+  <span><strong>Preprint:</strong> <a href="https://arxiv.org/abs/2208.07395v2">arXiv:2208.07395v2</a></span>
+  <span><strong>Audit date:</strong> 2026-12-15</span>
+  <span><strong>Engines:</strong> live Python 3.8 run of the authors' v1.0.1 <code>train.py</code>; independent <code>verify_004.py</code>; scikit-learn 1.3.2 &amp; 1.0.2</span>
+</div>
+
+<div class="ai-note"><strong>AI-generated assessment.</strong> This report was produced by an AI coding agent following the standardized R2 initial-check procedure. It is not the editorial verdict: it is an additional basis for judging easy-to-check criteria. The editorial team reads the entire article independently before any decision.</div>
+
+<div class="banner">
+  <strong>Verdict: Reproducible (0 P0 / 0 P1 / 3 P2 / 5 P3)</strong><br>
+  A fresh run of the authors' v1.0.1 <code>train.py</code> (seed 42, bundled polynomial SVM) reproduces <strong>every</strong> Riddell&ndash;Juola (replication) accuracy value in Table 2/3 within Monte Carlo noise (largest deviation &minus;1.64&nbsp;pp at the 5-candidate obfuscation cell), and the result is identical under scikit-learn 1.0.2 and 1.3.2. The headline result &mdash; obfuscation drives SVM accuracy to 4.57% at 20 candidates, below the 5% chance rate &mdash; is confirmed, and control accuracy never approaches chance. The EBG (reproduction) cross-validation gives <strong>80.25%</strong> at 40 candidates vs the reported <strong>82.1%</strong> (archived 82.07%): a 1.8&nbsp;pp gap not explained by the sklearn version or the sampling method, but consistent with a corpus difference (the public EBG corpus has ~12% less training data per author than Table 1 reports). The reproduction is nevertheless qualitatively confirmed.
+</div>
+
+<div class="grid">
+  <div class="card"><div class="k">RJ tasks reproduced</div><div class="v">6 / 6</div></div>
+  <div class="card"><div class="k">RJ table cells</div><div class="v">24 / 24 &asymp;</div></div>
+  <div class="card"><div class="k">EBG @40 candidates</div><div class="v">80.25% vs 82.1%</div></div>
+  <div class="card"><div class="k">sklearn robustness</div><div class="v">1.0.2 = 1.3.2</div></div>
+  <div class="card"><div class="k">Severity counts</div><div class="v">0 P0, 0 P1, 3 P2, 5 P3</div></div>
+</div>
+
+<h2>1. Package, license and data-use terms (Step 2b)</h2>
+<table>
+  <tr><th>Item</th><th>Finding</th></tr>
+  <tr><td>License</td><td>Zenodo bundle <code>rr_bundle.zip</code>: code under <strong>ISC</strong> (<code>LICENSE</code>); RJ corpus, <code>metadata.csv</code> and MTurk materials under <strong>CC0 1.0</strong> (<code>DATA_LICENSE</code>). The published article is CC BY 4.0. No clause restricts automated/AI processing or redistribution.</td></tr>
+  <tr><td>Contents</td><td><code>train.py</code>, <code>train_roberta.py</code>, <code>utilities.py</code>, <code>requirements.txt</code>, <code>make_bundle.sh</code>, <code>FROZEN_COMMITS.txt</code> (code commit 413c8d3, data commit c49bb34, build 2026-08-12), <code>resource/defending-against-authorship-attribution-corpus/</code> (RJ corpus + <code>metadata.csv</code>), <code>results/*.json</code> (archived accuracy distributions), <code>survey.pdf</code>, README.</td></tr>
+  <tr><td>Third-party data</td><td>The EBG (Extended Brennan&ndash;Greenstadt) corpus is <strong>not redistributed</strong>; it is obtained from the Anonymouth repository (<code>github.com/psal/anonymouth</code>, <code>jsan_resources/corpora/amt</code>) and must be placed under <code>resource/Drexel-AMT-Corpus/</code>. This is correctly disclosed.</td></tr>
+  <tr><td>Privacy</td><td>Pre-existing writing samples were processed to remove personally identifying information; <code>metadata.csv</code> holds only self-reported gender, age bracket, task duration, collection date and exclusion notes. No direct identifiers found. Consent was obtained by agreeing to participate on MTurk after reading the study description.</td></tr>
+</table>
+
+<h2>2. Verification summary</h2>
+<table>
+  <thead><tr><th>Check</th><th>Outcome</th><th>Evidence</th></tr></thead>
+  <tbody>
+    <tr><td>Live run: <code>train.py -c rj -t control -m svm</code></td><td><span class="badge b-ok">REPRODUCED</span></td><td>48.0 / 35.91 / 32.35 / 30.29% @5/10/15/20 vs 48.92 / 36.61 / 32.25 / 30.20 archived (within noise).</td></tr>
+    <tr><td>Live run: <code>obfuscation</code></td><td><span class="badge b-ok">REPRODUCED</span></td><td>27.8 / 14.43 / 7.57 / 4.57 / 3.72% @5/10/15/20/25 vs 29.44 / 14.01 / 7.35 / 4.35 / 3.68.</td></tr>
+    <tr><td>Live run: <code>imitation</code></td><td><span class="badge b-ok">REPRODUCED</span></td><td>34.0 / 21.84 / 19.16% @5/10/15 vs 34.46 / 21.52 / 19.37.</td></tr>
+    <tr><td>Live run: <code>backtranslation_de / _ja / _de_ja</code></td><td><span class="badge b-ok">REPRODUCED</span></td><td>All 12 cells within ~1.3&nbsp;pp of the archived values (largest +1.30&nbsp;pp at de_ja @5).</td></tr>
+    <tr><td>sklearn version robustness</td><td><span class="badge b-ok">IDENTICAL</span></td><td>EBG 40-cand CV: 80.25% under both scikit-learn 1.0.2 (pinned) and 1.3.2. RJ robust to the gap.</td></tr>
+    <tr><td>Sampling method (failure mode)</td><td><span class="badge b-ok">NO BIAS</span></td><td>Sorted vs set-based <code>random.sample</code> give the same mean (~80.3% @40), so the v1.0.1 sort fix does not bias the result.</td></tr>
+    <tr><td>EBG reproduction, 40 candidates</td><td><span class="badge b-p2">CLOSE (NOT EXACT)</span></td><td>Fresh 80.25% vs reported 82.1% (archived 82.07%). Gap not from sklearn version or sampling; consistent with a corpus difference (7,642 vs 8,727 words/author training).</td></tr>
+    <tr><td>Feature set</td><td><span class="badge b-ok">MATCHES</span></td><td><code>WriteprintsStatic().transform()</code> returns 552 features (manuscript: "uses 552 features").</td></tr>
+    <tr><td>Participant handling</td><td><span class="badge b-ok">MATCHES</span></td><td>cfeec8 (no training data) excluded by the code, matching the manuscript's 65 participants (21 control + 27 obfuscation + 17 imitation); 18 special_english excluded as exploratory.</td></tr>
+    <tr><td>Table 3 inferential statistics</td><td><span class="badge b-p2">NOT IN CODE</span></td><td>The Mann&ndash;Whitney U / Wilcoxon / Cohen's d computations are not in the bundle (only accuracy distributions are archived); not directly re-runnable.</td></tr>
+  </tbody>
+</table>
+
+<h2>3. Numerical reproducibility (RJ replication, Table 2/3)</h2>
+<table>
+  <thead><tr><th>Task</th><th>Candidates</th><th class="num">Manuscript</th><th class="num">Fresh run</th><th class="num">&Delta; (pp)</th><th>Verdict</th></tr></thead>
+  <tbody>
+    <tr><td rowspan="4">Control</td><td class="num">5</td><td class="num">48.9</td><td class="num">48.00</td><td class="num">&minus;0.92</td><td><span class="badge b-ok">&asymp;</span></td></tr>
+    <tr><td class="num">10</td><td class="num">36.6</td><td class="num">35.91</td><td class="num">&minus;0.70</td><td><span class="badge b-ok">&asymp;</span></td></tr>
+    <tr><td class="num">15</td><td class="num">32.3</td><td class="num">32.35</td><td class="num">+0.10</td><td><span class="badge b-ok">&asymp;</span></td></tr>
+    <tr><td class="num">20</td><td class="num">30.2</td><td class="num">30.29</td><td class="num">+0.09</td><td><span class="badge b-ok">&asymp;</span></td></tr>
+    <tr><td rowspan="5">Obfuscation</td><td class="num">5</td><td class="num">29.4</td><td class="num">27.80</td><td class="num">&minus;1.64</td><td><span class="badge b-ok">&asymp;</span></td></tr>
+    <tr><td class="num">10</td><td class="num">14.0</td><td class="num">14.43</td><td class="num">+0.42</td><td><span class="badge b-ok">&asymp;</span></td></tr>
+    <tr><td class="num">15</td><td class="num">7.4</td><td class="num">7.57</td><td class="num">+0.22</td><td><span class="badge b-ok">&asymp;</span></td></tr>
+    <tr><td class="num">20</td><td class="num">4.3</td><td class="num">4.57</td><td class="num">+0.23</td><td><span class="badge b-ok">&asymp;</span></td></tr>
+    <tr><td class="num">25</td><td class="num">3.68</td><td class="num">3.72</td><td class="num">+0.04</td><td><span class="badge b-ok">&asymp;</span></td></tr>
+    <tr><td rowspan="3">Imitation</td><td class="num">5</td><td class="num">34.5</td><td class="num">34.00</td><td class="num">&minus;0.46</td><td><span class="badge b-ok">&asymp;</span></td></tr>
+    <tr><td class="num">10</td><td class="num">21.5</td><td class="num">21.84</td><td class="num">+0.32</td><td><span class="badge b-ok">&asymp;</span></td></tr>
+    <tr><td class="num">15</td><td class="num">19.4</td><td class="num">19.16</td><td class="num">&minus;0.21</td><td><span class="badge b-ok">&asymp;</span></td></tr>
+    <tr><td rowspan="4">Backtrans. de</td><td class="num">5</td><td class="num">38.9</td><td class="num">39.26</td><td class="num">+0.36</td><td><span class="badge b-ok">&asymp;</span></td></tr>
+    <tr><td class="num">10</td><td class="num">26.5</td><td class="num">26.54</td><td class="num">+0.04</td><td><span class="badge b-ok">&asymp;</span></td></tr>
+    <tr><td class="num">15</td><td class="num">23.6</td><td class="num">23.62</td><td class="num">+0.02</td><td><span class="badge b-ok">&asymp;</span></td></tr>
+    <tr><td class="num">20</td><td class="num">22.6</td><td class="num">22.69</td><td class="num">+0.08</td><td><span class="badge b-ok">&asymp;</span></td></tr>
+    <tr><td rowspan="4">Backtrans. ja</td><td class="num">5</td><td class="num">34.8</td><td class="num">35.44</td><td class="num">+0.64</td><td><span class="badge b-ok">&asymp;</span></td></tr>
+    <tr><td class="num">10</td><td class="num">23.6</td><td class="num">22.66</td><td class="num">&minus;0.94</td><td><span class="badge b-ok">&asymp;</span></td></tr>
+    <tr><td class="num">15</td><td class="num">20.8</td><td class="num">20.79</td><td class="num">&minus;0.01</td><td><span class="badge b-ok">&asymp;</span></td></tr>
+    <tr><td class="num">20</td><td class="num">19.6</td><td class="num">19.43</td><td class="num">&minus;0.15</td><td><span class="badge b-ok">&asymp;</span></td></tr>
+    <tr><td rowspan="4">Backtrans. de_ja</td><td class="num">5</td><td class="num">39.7</td><td class="num">41.04</td><td class="num">+1.30</td><td><span class="badge b-ok">&asymp;</span></td></tr>
+    <tr><td class="num">10</td><td class="num">28.9</td><td class="num">29.05</td><td class="num">+0.16</td><td><span class="badge b-ok">&asymp;</span></td></tr>
+    <tr><td class="num">15</td><td class="num">25.1</td><td class="num">25.11</td><td class="num">+0.01</td><td><span class="badge b-ok">&asymp;</span></td></tr>
+    <tr><td class="num">20</td><td class="num">23.6</td><td class="num">23.57</td><td class="num">&minus;0.02</td><td><span class="badge b-ok">&asymp;</span></td></tr>
+  </tbody>
+</table>
+<p style="color:var(--muted);font-size:0.85rem">Legend: &asymp; = close (within Monte Carlo noise; the largest deviations are at the smallest candidate sizes where the per-run variance is highest). Every fresh value is the mean over 1,000 random candidate sets (seed 42).</p>
+
+<h2>4. Risk register</h2>
+<table>
+  <thead><tr><th>ID</th><th>Severity</th><th>Finding</th><th>Recommendation</th></tr></thead>
+  <tbody>
+    <tr><td>ADV-001</td><td><span class="badge b-p2">P2</span></td><td>EBG reproduction is 80.25% vs the reported 82.1% @40 candidates. Not from the sklearn version or the sampling method; consistent with the public EBG corpus having ~12% less training data per author (7,642 vs 8,727 words/author) than Table 1 reports.</td><td>State the exact EBG corpus version/commit used; note the source discrepancy if the reported 8,727 words/author cannot be reproduced from the public corpus.</td></tr>
+    <tr><td>ADV-002</td><td><span class="badge b-p2">P2</span></td><td>The Table 3 inferential statistics (Mann&ndash;Whitney U, Wilcoxon signed-rank, Cohen's d) have no corresponding script in the bundle; only the accuracy distributions (their input) are archived.</td><td>Add a script that recomputes the Table 3 tests/effect sizes from the accuracy distributions.</td></tr>
+    <tr><td>ADV-003</td><td><span class="badge b-p2">P2</span></td><td>References use a non-APA (ACM/humanities) style ("First Last and First Last. Year. Title."); R2 requires APA 7th. This also causes the ChetaMeck reference-accuracy parser mismatches.</td><td>Convert the reference list to APA 7th edition (initials, ampersand, italicised title, DOI).</td></tr>
+    <tr><td>ADV-004</td><td><span class="badge b-p3">P3</span></td><td>Manuscript reports SVM gamma = 0.001; the shipped code uses gamma = 0.0001 (both yield the same accuracy, so no result changes).</td><td>Align the reported parameter with the code.</td></tr>
+    <tr><td>ADV-005</td><td><span class="badge b-p3">P3</span></td><td>The pinned <code>pydantic==1.8.2</code> conflicts with spacy 3.0.8's <code>pydantic&lt;1.9</code>; a clean install of the pinned set fails (murmurhash/cymem build needs MSVC). pydantic 1.10.11 was used.</td><td>Provide a consistent, installable environment (conda-lock / Docker) and update requirements.txt.</td></tr>
+    <tr><td>ADV-006</td><td><span class="badge b-p3">P3</span></td><td>No 95% CIs on the central effects (Table 3 accuracy reductions and Cohen's d 0.51&ndash;6.89).</td><td>Add 95% CIs for the Cohen's d and accuracy reductions.</td></tr>
+    <tr><td>ADV-007</td><td><span class="badge b-p3">P3</span></td><td>Social Impact &amp; Responsibility section does not address sample representation (MTurk, English-language crowd).</td><td>Add a brief note on the sample and generalisability to non-English/high-risk users.</td></tr>
+    <tr><td>ADV-008</td><td><span class="badge b-p3">P3</span></td><td>One reference shows a year mismatch against its CrossRef record (DOI 10.1515/popets-2016-0021: 2012 vs 2016).</td><td>Verify and correct the year; re-check references once converted to APA.</td></tr>
+  </tbody>
+</table>
+
+<h2>5. Failure-mode coverage (REPRO_STANDARDS.md &sect;2&ndash;&sect;3)</h2>
+<ul>
+  <li><strong>Raw &rarr; clean label swap:</strong> RJ author labels are read directly from corpus directories and matched to the attack folder; no swap found. The one exclusion (cfeec8) is handled by the code and matches the manuscript.</li>
+  <li><strong>Runs but semantically wrong model:</strong> the SVM/writeprints-static pipeline matches the manuscript's Methods (poly kernel, C=0.01, coef0=100, degree=3). The only parameter mismatch is gamma (0.001 reported vs 0.0001 in code), which does not change the result (ADV-004).</li>
+  <li><strong>Statistical-convention mismatch:</strong> the manuscript reports Cohen's d for the pairwise comparisons; its sign convention could not be checked because the test code is not shipped (ADV-002).</li>
+  <li><strong>Stale / version drift:</strong> the bundle pins scikit-learn 1.0.2 / numpy 1.22.3 / scipy 1.8.0 / pydantic 1.8.2; the audit ran on sklearn 1.3.2 / numpy 1.24.4 / pydantic 1.10.11 and still reproduced the RJ results (robust). The pinned pydantic is not installable (ADV-005).</li>
+  <li><strong>Method note on every non-reproduced value:</strong> the one non-exact reproduction (EBG 80.25% vs 82.1%) is traced to a corpus difference, not to code error.</li>
+</ul>
+
+<h2>6. Reusable scripts in this folder</h2>
+<ul>
+  <li><code>verify_004.py</code>: self-contained, parameterised verification of the RJ (replication) and EBG (reproduction) accuracy. <code>python verify_004.py --rj-corpus "&lt;RJ corpus&gt;" --ebg-corpus "&lt;EBG corpus&gt;" --output out.json --rj-task control --ebg-cand 40</code></li>
+  <li>Outputs: <code>verification_results.json</code>, <code>risk_register.json</code>.</li>
+</ul>
+<p style="color:var(--muted);font-size:0.85rem">The authors' RJ corpus is redistributed under CC0; the EBG corpus is third-party and is not redistributed here &mdash; obtain it from <a href="https://github.com/psal/anonymouth/tree/master/jsan_resources/corpora/amt">github.com/psal/anonymouth</a>.</p>
+</body>
+</html>

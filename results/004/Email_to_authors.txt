@@ -1,0 +1,34 @@
+RETROSPECTIVE CHECK (2026-12-15) - not sent at the desk stage; for the handling editor's reference only.
+AUTHOR EMAIL - Wang, Juola & Riddell, Submission 004
+"Reproduction and Replication of an Adversarial Stylometry Experiment"
+===========================================================================
+OPTION A - SEND BACK TO AUTHOR (revisions before open peer review)
+===========================================================================
+
+Subject: Replication Research - initial editorial assessment of "Reproduction and Replication of an Adversarial Stylometry Experiment"
+
+Dear Dr. Wang, Dr. Juola, and Dr. Riddell,
+
+Thank you for submitting "Reproduction and Replication of an Adversarial Stylometry Experiment" to Replication Research. Your reproduction and replication of Brennan et al. (2012) fits the journal's scope well. We have completed our initial editorial assessment (for details see https://zenodo.org/records/18229852) and would like you to revise the following points before we send it out for peer review. Please submit your revised manuscript alongside a point-by-point response letter in the journal system and update the preprint accordingly. I understand that this is quite a long list, please do not hesitate to reach out if anything is unclear.
+
+We were able to reproduce the reported Riddell-Juola (replication) results from your Zenodo materials: a fresh run of train.py reproduces every accuracy value in Table 2/3 within Monte Carlo noise, and the result is robust to the scikit-learn version. Thank you for this exemplary package.
+
+1. References (APA style): The reference list uses a non-APA (ACM/humanities) style ("First Last and First Last. Year. Title."). Please convert it to APA 7th edition (author initials, ampersand before the last author, italicised title, DOI as https://doi.org/...). This will also let the automated reference-accuracy check match your entries to CrossRef. Please also verify the year of DOI 10.1515/popets-2016-0021, which is listed as 2012 but matches a 2016 CrossRef record.
+
+2. Confidence intervals (Table 3): Table 3 reports the accuracy reductions (pp) and Cohen's d (0.51 to 6.89) but no confidence intervals. Please add 95% CIs for the central effects, for example the Cohen's d values and the accuracy reductions (or report the accuracy distributions, which are already archived, so the CIs can be recomputed).
+
+3. Table 3 inferential statistics: The shipped code (train.py) computes authorship-attribution accuracy but not the Table 3 Mann-Whitney U, Wilcoxon signed-rank, or Cohen's d values. The accuracy distributions (the input to those tests) are archived, but the tests themselves have no script. Please add a small script (for example table3_tests.py) that recomputes the Table 3 statistics and effect sizes, so they are fully reproducible.
+
+4. EBG corpus provenance: You report the EBG (reproduction) training length as 8,727 words per author (Table 1) and the 40-candidate SVM accuracy as 82.1%. Running your code on the public Anonymouth EBG corpus gives about 7,642 words per author and 80.25% accuracy at 40 candidates, a difference of about 1.8 percentage points. This does not change your qualitative conclusion (the reproduction confirms the original high-accuracy finding and the decline under attacks), but please state the exact EBG corpus version or commit you analysed, and note the training-length discrepancy, so the 82.1% value is fully traceable.
+
+5. Social Impact and Responsibility: The section engages societal relevance well (privacy and anonymity for whistleblowers and journalists, the dual-use consideration, and the concrete safety caveat about third-party online translation services introducing metadata-leakage and traffic-monitoring risks). Please add a brief note on the representativeness of the sample (MTurk-recruited, English-language writing) and its implications for generalising the defenses to non-English or high-risk users.
+
+6. SVM parameter (gamma): The Methods state gamma = 0.001, but the shipped code uses gamma = 0.0001. Both give the same accuracy, so no result changes, but please align the reported parameter with the code.
+
+7. Environment: The pinned requirements (pydantic 1.8.2) conflict with the spacy 3.0.8 requirement (pydantic below 1.9), so a clean install of the pinned set fails. Please provide a consistent, installable environment (for example a conda lock file or a Docker image) so re-users can run the pipeline.
+
+Best regards,
+Lukas Röseler
+Replication Research
+
+===========================================================================

@@ -1,0 +1,55 @@
+RETROSPECTIVE CHECK (2026-12-15) - not sent at the desk stage; for the handling editor's reference only.
+AUTHOR EMAIL - Leistner, Balcerzak, Erhardt, Wiedenroth, Wetzel & Leising, Submission 016
+"The Different Meanings of Response Variability: A Preregistered Replication and Extension"
+===========================================================================
+OPTION A - SEND BACK TO AUTHOR (data/code correction before open peer review)
+===========================================================================
+
+Subject: Replication Research - initial editorial assessment of "The Different Meanings of Response Variability: A Preregistered Replication and Extension"
+
+Dear Dr. Leistner,
+
+Thank you for submitting "The Different Meanings of Response Variability: A Preregistered Replication and Extension" to Replication Research. Your preregistered replication and extension of Baird et al. (2017) fits the journal's scope well. We have completed our initial editorial assessment (for details see https://zenodo.org/records/18229852) and would like you to revise the following points before we send it out for peer review. Please submit your revised manuscript alongside a point-by-point response letter in the journal system and update the preprint accordingly. Most points are minor; please do not hesitate to reach out if anything is unclear.
+
+We were able to reproduce all reported results exactly by running your "Data Analysis R Script.R" (R 4.6.1). Thank you for the complete package. There is, however, one data-integrity item that must be corrected before review, and one ethics-timing item to clarify.
+
+1. Data-label error (most important): In Clean_data_sheet.xlsx, the Mini-IPIP OC and CC condition columns are swapped relative to the RENAME in your SPSS syntax (IV05 is renamed to IPIP_CC and IV06 to IPIP_OC, matching the questionnaire groups, where CC is Gruppe 2 and OC is Gruppe 3). In the clean file, however, IPIP_CC carries the raw IV06 (OC) responses and IPIP_OC carries the raw IV05 (CC) responses. We verified this by tracing every participant back to the raw SoSciSurvey record, and the opposite mapping matches perfectly (0 mismatches), whereas the mapping to your own RENAME does not. Because of this, the Mini-IPIP condition values in Table 5 are reversed: as reported, OC = 1.16 and CC = 1.03, but the correct values are OC = 1.03 and CC = 1.16 (the strict Baird-style Mini-IPIP values likewise reverse: OC = .851, CC = .816). The equal-weight overall raw item-set composite for the careless conditions also changes (as shipped OC = -0.39 and CC = -0.09; corrected OC = -0.54 and CC = +0.01; the two truthful conditions are unaffected). Please re-derive the Mini-IPIP OC and CC columns from the raw file (IV06 = OC, IV05 = CC), re-run the analysis, correct Table 5 and any OC-versus-CC Mini-IPIP results, and briefly explain why the swap occurred in the SoSciSurvey import. The overall F and eta-squared values are unchanged because they are invariant to a condition relabel.
+2. Ethics timeline: The manuscript states the study was preregistered before data collection on 23 June 2024 and reports ethics ID 2025-10/96. The approval letter from the University of Bamberg, however, is dated "Bamberg, den 13.11.2025", about 17 months after the preregistration, and the data-collection period is not reported. Please report the exact period of data collection and clarify when ethics approval was sought and granted relative to the start of data collection and to the preregistration, so readers can confirm the timeline.
+3. Deviations from the preregistration: Please add a complete table listing the additions and changes after preregistration: the squared-mean (quadratic) term in the variability correction (the registration specifies partialling out the mean only); the repeated-allocation ROC implementation (the registration specifies two randomly composed test samples); the use of response variability itself as a careless-responding indicator; the itemwise and personwise response-correspondence analyses; and the change in the Agree_2 item wording ("rechthaberisch" vs "egoistisch" across blocks). The preregistered item-time analysis and the liking/knowing analyses are not reported in the Method and Results sections; please state this explicitly (or report them in the supplement). The strict Baird-style reconstruction and the repeated-measures ANOVAs are already appropriately disclosed as exploratory.
+4. Statistical reporting: p-values are already reported to three decimals and Greenhouse-Geisser-adjusted df are given for the ANOVAs, which is good. However, please report the degrees of freedom for each correlation, add 95% confidence intervals for the central correlations and for the AUCs (the within-person bootstrap intervals are already computed and could be reported), and add a formal comparison of the RQ1 correlations to Baird et al. (2017) rather than only a descriptive comparison.
+5. References: Please cite Wetzel et al. (2016b) (it is in the reference list but not cited in the text), resolve the orphan in-text citation "Id (2025)", and confirm the publication year for Heynicke et al. (2021 vs 2022; the DOI resolves to 13(4), 2022). Several reference DOIs returned 404 or 403 in the automated link check; most appear to be publisher bot-blocking rather than broken links, but please confirm.
+
+Best regards,
+Lukas Röseler
+Replication Research
+
+===========================================================================
+OPTION B - ASSIGN TO AN ASSOCIATE EDITOR (desk check & ReproAI briefing)
+===========================================================================
+
+Subject: R2 initial check & assignment: Submission 016 (Leistner et al.)
+
+Dear Associate Editor,
+
+Below is the initial editorial and computational assessment for Submission 016. Please note that this assessment was generated by an AI agent following the standardized R2 procedure; it is a basis for judging easy-to-check criteria, not a verdict, and should be read alongside the full manuscript.
+
+1. Manuscript and scope
+   - Title: "The Different Meanings of Response Variability: A Preregistered Replication and Extension" (Moritz Leistner, Laura Balcerzak, Moritz Erhardt, Anne Wiedenroth, Eunike Wetzel, Daniel Leising; TU Dresden; preprint https://doi.org/10.23668/psycharchives.22643).
+   - Article type: preregistered conceptual replication and extension of Baird et al. (2017), Journal of Research in Personality (N = 67 vs the original).
+   - Main result: RQ1 cross-measure correlations average r = .40 (T1) and .45 (T2) (strict Baird-style .20 and .26), reproducing Baird et al. (2017); RQ2 careless-responding indicators discriminate truthful from overtly careless responding, with weaker covert discrimination as preregistered.
+   - Desk-stage signal: WITHIN_SCOPE_BUT_SEND_BACK_FOR_DATA_AND_CODE.
+2. Computational reproducibility (ReproAI)
+   - Data and code: in the PsychArchives supplementary files (raw and clean data, R code, SoSciSurvey import, ethics approval); preregistration https://osf.io/tkqdh.
+   - Verification: live R 4.6.1 run of the authors' script plus independent Python and R reimplementations. Every reported value reproduces exactly (N = 67, age M = 28.54/SD = 12.75, overall raw item-set F(1.48, 97.70) = 22.43, strict Baird F(1.90, 125.23) = 7.50, T1-OC AUC = .877).
+   - Register: 1 P0 / 1 P1 / 2 P2 / 4 P3. P0: the clean data file's Mini-IPIP OC and CC columns are swapped relative to the authors' own RENAME and to every other block, reversing the reported Mini-IPIP condition values (Table 5) and the equal-weight overall OC/CC composites. P1: the ethics approval (dated 13 Nov 2025) postdates the preregistration (23 Jun 2024) and the data-collection period is not reported.
+   - Robustness: the RQ1 and RQ2 conclusions and the overall ANOVA are unaffected by the P0 swap, because the overall F and eta-squared are invariant to a condition relabel and the RQ1 analyses use only the truthful conditions.
+3. Preregistration and automated screening
+   - RegCheck.app (OSF k9p5j, registered 2024-06-23): 9 dimensions, 7 potential deviations, 1 consistent (manipulated variables), 1 unclear. Direct check: item-time and liking/knowing analyses omitted; squared-mean correction; repeated-allocation ROC change; response variability as an indicator; Agree_2 wording change.
+   - MetaCheck: StatCheck found no errors; effect sizes not auto-verified (no t/F detected). ChetaMeck: 0 retractions, 0 miscitations, 0 PubPeer comments; funding/COI/AI statements present; 1 uncited reference and 1 orphan citation. PlagCheck: 0.1% text overlap. Key URLs live.
+4. Items for peer review (LATER) and checks NOT performed
+   - For reviewers: strict Baird-style reliability (fewer items); the exploratory status and interpretation of the strict Baird-style reversal relative to the item-set operationalization.
+   - Not checked at desk stage: Editorial Board commercial plagiarism tool (open-corpus PlagCheck was run), Problematic Paper Screener, manual PubPeer author search, re-extraction of the original Baird et al. (2017) numbers (taken from the manuscript).
+
+Best regards,
+Editorial Office
+Replication Research

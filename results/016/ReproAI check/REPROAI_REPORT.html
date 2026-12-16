@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReproAI Verification Report: Submission 016 (Leistner et al.)</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f8fafc; --border: #e2e8f0; --ink: #0f172a; --muted: #475569;
+    --ok-bg: #ecfdf5; --ok-ink: #065f46; --ok-border: #a7f3d0;
+    --warn-bg: #fffbeb; --warn-ink: #92400e; --warn-border: #fde68a;
+    --p3-bg: #f1f5f9; --p3-ink: #334155; --p3-border: #cbd5e1;
+    --err-bg: #fef2f2; --err-ink: #991b1b; --err-border: #fecaca; --accent: #009dd0;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.55; color: var(--ink);
+         background: var(--bg); max-width: 1120px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+  h1, h2, h3 { line-height: 1.25; margin-top: 1.8rem; }
+  h1 { font-size: 1.55rem; border-bottom: 2px solid var(--border); padding-bottom: 0.6rem; }
+  h2 { font-size: 1.2rem; color: #1e293b; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+  .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.2rem; display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; }
+  .banner { background: var(--err-bg); border: 1px solid var(--err-border); border-left: 5px solid #ef4444; padding: 1rem 1.2rem; border-radius: 6px; margin: 1rem 0 1.5rem; }
+  .banner strong { color: var(--err-ink); font-size: 1.05rem; }
+  .ai-note { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 5px solid #3b82f6; padding: 0.8rem 1.1rem; border-radius: 6px; margin: 1rem 0; font-size: 0.92rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.8rem; margin: 1rem 0 1.5rem; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem 0.9rem; }
+  .card .k { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .card .v { font-size: 1.22rem; font-weight: 700; margin-top: 0.2rem; }
+  table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.4rem; font-size: 0.86rem; }
+  th, td { border: 1px solid var(--border); padding: 0.45rem 0.58rem; text-align: left; vertical-align: top; }
+  th { background: var(--surface); font-weight: 600; }
+  tr:nth-child(even) td { background: #fcfdff; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .badge { display: inline-block; padding: 0.12rem 0.48rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .b-ok { background: var(--ok-bg); color: var(--ok-ink); border: 1px solid var(--ok-border); }
+  .b-p0 { background: var(--err-bg); color: var(--err-ink); border: 1px solid var(--err-border); }
+  .b-p1 { background: var(--err-bg); color: var(--err-ink); border: 1px solid var(--err-border); }
+  .b-p2 { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-border); }
+  .b-p3 { background: var(--p3-bg); color: var(--p3-ink); border: 1px solid var(--p3-border); }
+  code { background: #f1f5f9; padding: 0.12rem 0.32rem; border-radius: 3px; font-size: 0.85em; }
+  ul { padding-left: 1.3rem; }
+</style>
+</head>
+<body>
+
+<h1>ReproAI Computational Reproducibility Report: Submission 016</h1>
+<div class="meta">
+  <span><strong>Manuscript:</strong> <em>The Different Meanings of Response Variability: A Preregistered Replication and Extension</em></span>
+  <span><strong>Authors:</strong> Moritz Leistner, Laura Balcerzak, Moritz Erhardt, Anne Wiedenroth, Frank Wetzel &amp; Daniel Leising (TU Dresden)</span>
+  <span><strong>Preprint:</strong> <a href="https://doi.org/10.23668/psycharchives.22643">10.23668/psycharchives.22643</a> (v2, PsychArchives, CC BY-SA 4.0)</span>
+  <span><strong>Preregistration:</strong> <a href="https://osf.io/tkqdh">osf.io/tkqdh</a> (registered 2024-06-23; RegCheck detected OSF registration k9p5j)</span>
+  <span><strong>Data &amp; code:</strong> in the preprint's supplementary files (data, R code, SoSciSurvey import, ethics approval)</span>
+  <span><strong>Audit date:</strong> 2026-12-15</span>
+  <span><strong>Engines:</strong> live R 4.6.1 run of the authors' <code>Data Analysis R Script.R</code>; independent Python 3.12 and R 4.6.1 reimplementations</span>
+</div>
+
+<div class="ai-note"><strong>AI-generated assessment.</strong> This report was produced by an AI coding agent following the standardized R2 initial-check procedure. It is not the editorial verdict: it is an additional basis for judging easy-to-check criteria. The editorial team reads the entire article independently before any decision.</div>
+
+<div class="banner">
+  <strong>Verdict: Reproducible, exact, but DATA-LABEL ERROR (1 P0 / 1 P1 / 2 P2 / 4 P3)</strong><br>
+  A live end-to-end run of the authors' <code>Data Analysis R Script.R</code> (R 4.6.1, <code>CR_LONGSTRING_ORDER=legacy</code>) reproduces <strong>every</strong> value in the manuscript exactly (<code>99_reproducibility_checks.csv</code> all TRUE: N=67, age M=28.54, SD=12.75, T1&ndash;T2 itemwise r=.75, overall raw new-style F(1.48, 97.70)=22.43, strict Baird F(1.90, 125.23)=7.50, T1-OC AUC=.877, T1-CC strict Baird AUC=.368). Independent R and Python reimplementations reproduce the six preregistered corrected item-set cross-measure correlations (mean r=.40 in T1, .45 in T2; self-other r=.64/.60 is the largest) and the Table 5 Mini-IPIP means. <strong>However, the shipped clean data file has the Mini-IPIP OC and CC condition columns swapped relative to the authors' own RENAME and to every other block</strong> (ADV-001, P0): every clean participant was traced back to its raw SoSciSurvey record, and <code>IPIP_CC</code> carries raw <code>IV06</code> (OC) while <code>IPIP_OC</code> carries raw <code>IV05</code> (CC) &mdash; the opposite of the <code>SPSS syntax.sps</code> RENAME (<code>IV05&rarr;IPIP_CC</code>, <code>IV06&rarr;IPIP_OC</code>). This reverses the reported Mini-IPIP condition values (Table 5) and alters the equal-weight overall OC/CC composites. The repeated-measures F and &eta;<sup>2</sup> are invariant to a condition relabel and so are unchanged, which is why every automated check and the authors' own script reproduce the manuscript.
+</div>
+
+<div class="grid">
+  <div class="card"><div class="k">Recruited</div><div class="v">71</div></div>
+  <div class="card"><div class="k">Analytic sample</div><div class="v">N = 67</div></div>
+  <div class="card"><div class="k">Raw &rarr; clean</div><div class="v">IPIP OC/CC SWAPPED</div></div>
+  <div class="card"><div class="k">RQ1 correlations reproduced</div><div class="v">6 / 6 (T1, T2)</div></div>
+  <div class="card"><div class="k">Overall ANOVAs</div><div class="v">Exact</div></div>
+  <div class="card"><div class="k">Severity counts</div><div class="v">1 P0, 1 P1, 2 P2, 4 P3</div></div>
+</div>
+
+<h2>1. Package, license and data-use terms (Step 2b)</h2>
+<table>
+  <tr><th>Item</th><th>Finding</th></tr>
+  <tr><td>License</td><td>Preprint under <strong>CC BY-SA 4.0</strong>. No clause restricts automated/AI processing or redistribution of the code; the raw human-subjects data are not redistributed here.</td></tr>
+  <tr><td>Contents</td><td>PsychArchives supplementary files: raw SoSciSurvey export (<code>zero copy.xlsx</code>), clean data (<code>Clean_data_sheet.xlsx</code>), <code>SPSS syntax.sps</code>, <code>additional information.xlsx</code>, <code>Data Analysis R Script.R</code>, ethics approval, and additional materials. Also OSF registration k9p5j.</td></tr>
+  <tr><td>Privacy</td><td>Participants are identified by numeric codes; the analytic sample (N=67) carries age (M=28.54, SD=12.75, range 18&ndash;72), gender (45 f / 21 m / 1 diverse), education, job and condition order. No direct identifiers found; raw data are not republished in this report.</td></tr>
+</table>
+
+<h2>2. Verification summary</h2>
+<table>
+  <thead><tr><th>Check</th><th>Outcome</th><th>Evidence</th></tr></thead>
+  <tbody>
+    <tr><td>Live run: <code>Data Analysis R Script.R</code></td><td><span class="badge b-ok">EXACT</span></td><td>R 4.6.1, <code>CR_LONGSTRING_ORDER=legacy</code>; <code>99_reproducibility_checks.csv</code> all TRUE. N=67, age M=28.5373134328358 / SD=12.7520982922348, T1&ndash;T2 itemwise r=0.749058886912219, overall raw new-style F=22.4320178477867, strict Baird F=7.49578749455322, T1-OC AUC=0.876875, T1-CC strict Baird AUC=0.367901234567901.</td></tr>
+    <tr><td>Raw &rarr; clean mapping (failure mode 1)</td><td><span class="badge b-p0">P0 &mdash; OC/CC SWAPPED</span></td><td>Every clean participant traced to its raw SoSciSurvey record (match key: age, gender, education, job, condition order; identical-key cases disambiguated by the IPIP_T1 pattern). Clean <code>IPIP_CC</code> vs raw <code>IV05</code> (RENAME=CC): 764 (R) / 800 (Py) mismatches; clean <code>IPIP_OC</code> vs raw <code>IV06</code> (RENAME=OC): same. The opposite mapping is perfect (0 mismatches): clean <code>IPIP_CC</code> == raw <code>IV06</code> (OC) and clean <code>IPIP_OC</code> == raw <code>IV05</code> (CC). T1 (<code>IV01</code>) and T2 (<code>IV07</code>) match perfectly (0). All other blocks (Self/role, Others/target, neutral-object attitudes) correctly follow the RENAME (CC = Gruppe 2, OC = Gruppe 3).</td></tr>
+    <tr><td>RQ1 correlations (Table 3, corrected item-set)</td><td><span class="badge b-ok">REPRODUCED</span></td><td>T1: .519 / .369 / .240 / .641 / .307 / .310, mean .40; T2: .601 / .543 / .272 / .595 / .327 / .354, mean .45. Self-other r=.64 (T1) / .60 (T2) is the largest. Confirmed independently in R and Python.</td></tr>
+    <tr><td>Table 5 Mini-IPIP means</td><td><span class="badge b-p0">SWAPPED</span></td><td>As shipped T1=1.268 / T2=1.264 / OC=1.161 / CC=1.030. Correct (after IPIP OC/CC swap correction): OC=1.030 / CC=1.161. Strict Baird Mini-IPIP likewise reverses (reported OC=.816 / CC=.851 &rarr; OC=.851 / CC=.816).</td></tr>
+    <tr><td>Overall composite &amp; ANOVA</td><td><span class="badge b-ok">EXACT (label-invariant)</span></td><td>Equal-weight overall raw item-set composite as shipped T1=0.204 / T2=0.224 / OC=&minus;0.393 / CC=&minus;0.090; with the IPIP swap corrected OC=&minus;0.538 / CC=+0.013. Overall F(1.48, 97.70)=22.43, p&lt;.001, &eta;<sup>2</sup><sub>p</sub>=.254; strict Baird F(1.90, 125.23)=7.50, p=.001, &eta;<sup>2</sup>=.102. These are invariant to a condition relabel.</td></tr>
+    <tr><td>Descriptives, stability, AUCs</td><td><span class="badge b-ok">REPRODUCED</span></td><td>Personwise response correlation r=.86; overall corrected item-set T1&ndash;T2 stability r=.92, strict r=.83; T1-OC AUC=.877 (and the reported AUC values).</td></tr>
+  </tbody>
+</table>
+
+<h2>3. Independent reimplementation (R and Python)</h2>
+<table>
+  <thead><tr><th>Script</th><th>Reproduces</th><th>Confirms swap</th></tr></thead>
+  <tbody>
+    <tr><td><code>verify_016.R</code> (R 4.6.1)</td><td>RQ1 six corrected item-set cross-measure correlations (mean .40 / .45), Table 5 Mini-IPIP means, overall composites.</td><td>Clean <code>IPIP_CC</code>==raw <code>IV06</code> (OC) and <code>IPIP_OC</code>==raw <code>IV05</code> (CC): 0 mismatches; 764 mismatches vs the authors' RENAME.</td></tr>
+    <tr><td><code>verify_016.py</code> (Python 3.12)</td><td>Same RQ1 correlations, Table 5 Mini-IPIP means, overall composites.</td><td>Swap tests both 0; 800 mismatches vs the RENAME (differs from R only in NA handling).</td></tr>
+  </tbody>
+</table>
+
+<h2>4. Risk register</h2>
+<table>
+  <thead><tr><th>ID</th><th>Severity</th><th>Finding</th><th>Recommendation</th></tr></thead>
+  <tbody>
+    <tr><td>ADV-001</td><td><span class="badge b-p0">P0</span></td><td>Clean data file's Mini-IPIP OC/CC columns are swapped relative to the authors' own RENAME and to every other block; the manuscript's Table 5 Mini-IPIP values and any OC-vs-CC Mini-IPIP contrasts/AUCs are therefore reversed in meaning.</td><td>Re-derive the Mini-IPIP OC and CC columns from the raw file (<code>IV06</code>=OC, <code>IV05</code>=CC), re-run the analysis, and correct Table 5 and any Mini-IPIP strict Baird / OC-vs-CC results; explain the SoSciSurvey import cause.</td></tr>
+    <tr><td>ADV-002</td><td><span class="badge b-p1">P1</span></td><td>Ethics approval (dossier 2025-10/96, Bamberg, dated 13 Nov 2025) postdates the preregistration (23 Jun 2024) by ~17 months; the data-collection period is not reported.</td><td>Report the exact data-collection period and clarify when approval was sought/granted relative to data collection and the preregistration; address retrospective approval explicitly if applicable.</td></tr>
+    <tr><td>ADV-003</td><td><span class="badge b-p2">P2</span></td><td>Preregistered analyses/indicators omitted or changed; several additions not framed as exploratory (item-time, liking/knowing, squared-mean correction, repeated-allocation ROC, response-variability-as-indicator, response-correspondence; Agree_2 wording).</td><td>Add a complete deviations-from-preregistration table and state that the preregistered item-time and liking/knowing analyses are not reported (or report them in the supplement).</td></tr>
+    <tr><td>ADV-004</td><td><span class="badge b-p2">P2</span></td><td>APA precision: individual correlations lack <em>df</em>; primary AUCs are point values without 95% CIs; the RQ1-to-Baird comparison is descriptive, not formally tested.</td><td>Report <em>df</em> for correlations, add 95% CIs for the central correlations and AUCs (the within-person bootstrap CIs are already computed), and add a formal comparison to Baird et al. (2017).</td></tr>
+    <tr><td>ADV-005</td><td><span class="badge b-p3">P3</span></td><td>Reference-list/in-text inconsistencies: Wetzel et al. (2016b) not cited, orphan 'Id (2025)', some inaccuracies; several DOIs 404/403 (mostly publisher bot-blocking); Heynicke year 2021 vs 2022.</td><td>Resolve the orphan citation, cite Wetzel et al. (2016b), verify the flagged DOIs, and confirm the Heynicke publication year.</td></tr>
+    <tr><td>ADV-006</td><td><span class="badge b-p3">P3</span></td><td>Automated checks did not verify effect sizes (StatCheck found no t/F it could parse); power analyses flagged; 1 non-significant p (strict-Baird F=3.10, p=.051).</td><td>Coverage limit only; effect sizes were verified by the independent reimplementation instead.</td></tr>
+    <tr><td>ADV-007</td><td><span class="badge b-p3">P3</span></td><td>Open-corpus PlagCheck: 0.1% overlap across 1 source (0.1% from a source not in the reference list); green.</td><td>None beyond a glance at the single flagged source.</td></tr>
+    <tr><td>ADV-008</td><td><span class="badge b-p3">P3</span></td><td>Strict Baird-style variability computed over fewer items in almost all instances, potentially limiting reliability (already acknowledged by the authors).</td><td>For peer review: report per-component item counts and, if feasible, a reliability estimate for the strict Baird-style scores.</td></tr>
+  </tbody>
+</table>
+
+<h2>5. Failure-mode coverage (REPRO_STANDARDS.md &sect;2&ndash;&sect;3)</h2>
+<ul>
+  <li><strong>Raw &rarr; clean label swap:</strong> checked and <strong>FOUND</strong> (ADV-001, P0): the clean file's Mini-IPIP OC/CC columns are swapped relative to the authors' own RENAME and to every other block. Verified by tracing every participant back to the raw SoSciSurvey record in both R and Python.</li>
+  <li><strong>Runs but semantically wrong model:</strong> checked; the repeated-measures ANOVAs, Greenhouse-Geisser corrections, ROC implementation and equal-weight composites reproduce the manuscript; no evidence of a wrong model specification. The strict Baird-style reliability limitation is acknowledged (ADV-008).</li>
+  <li><strong>Stale artifacts:</strong> checked; the authors' R script reproduces all current values; no stale-artifact evidence. The R script reads the shipped data files, so it inherits the ADV-001 swap.</li>
+  <li><strong>Method note on every non-reproduced value:</strong> no non-reproduced numeric values were found; the only substantive issue is the ADV-001 label swap, which is invisible to numeric checks because it reverses only the OC/CC pair.</li>
+</ul>
+
+<h2>6. Reusable scripts in this folder</h2>
+<ul>
+  <li><code>verify_016.R</code>: independent R reimplementation (raw&rarr;clean trace, RQ1 corrected item-set correlations, Table 5 Mini-IPIP means, overall composites, ADV-001 swap test). <code>Rscript verify_016.R --data "&lt;raw + clean folder&gt;"</code></li>
+  <li><code>verify_016.py</code>: independent Python 3 reimplementation (same analyses + swap test). <code>python verify_016.py --data "&lt;raw + clean folder&gt;"</code></li>
+  <li>Outputs: <code>verification_results_r.json</code>, <code>verification_results_py.json</code>, <code>risk_register.json</code>.</li>
+</ul>
+<p style="color:var(--muted);font-size:0.85rem">The authors' data are not redistributed here; download them from the PsychArchives supplementary files (<a href="https://doi.org/10.23668/psycharchives.22643">10.23668/psycharchives.22643</a>) and the OSF registration <a href="https://osf.io/tkqdh">osf.io/tkqdh</a>.</p>
+</body>
+</html>

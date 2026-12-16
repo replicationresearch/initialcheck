@@ -1,0 +1,115 @@
+{
+  "package": "R2 Leistner Response Variability (016) - PsychArchives v2 (10.23668/psycharchives.22643) / OSF data",
+  "audit_date": "2026-12-15",
+  "engine": "Claude Code (DeepSeek-V4-Flash) / live R 4.6.1 run of the authors' 'Data Analysis R Script.R' + independent R 4.6.1 (verify_016.R) and Python 3.12 (verify_016.py) reimplementations",
+  "rules": "REPRO_STANDARDS.md",
+  "audit_summary": "A live end-to-end run of the authors' 'Data Analysis R Script.R' (R 4.6.1, CR_LONGSTRING_ORDER=legacy) reproduces every value in the manuscript exactly (99_reproducibility_checks.csv all TRUE: N=67, age M=28.537 SD=12.752, T1-T2 itemwise r=.749, self-other corrected new-style r=.639, strict Baird r=.468, overall raw new-style F=22.432, strict Baird F=7.496, T1-OC AUC=.876875, T1-CC strict Baird AUC=.367901). Independent R and Python reimplementations reproduce the six preregistered corrected item-set cross-measure correlations (mean .40 in T1, .45 in T2; self-other r=.641/.595) and the Table 5 Mini-IPIP raw condition means. Register: 1 P0 / 1 P1 / 2 P2 / 4 P3.",
+  "counts": {"P0": 1, "P1": 1, "P2": 2, "P3": 4},
+  "overall_verdict": "The authors' code and data reproduce the manuscript exactly, and the main RQ1 and overall ANOVAs are unaffected by the finding below. However, the shipped clean data file has the Mini-IPIP OC and CC condition columns swapped relative to the authors' own RENAME and to every other block, which reverses the reported Mini-IPIP condition values (Table 5) and alters the equal-weight overall OC/CC composites. This is a P0 data-integrity item that must be corrected before review.",
+  "verdict": "REPRODUCIBLE but DATA-LABEL ERROR (1 P0 / 1 P1 / 2 P2 / 4 P3)",
+  "findings": [
+    {
+      "id": "ADV-001",
+      "severity": "P0",
+      "category": "raw_to_clean_label_swap",
+      "status": "open",
+      "title": "Clean data file's IPIP (Mini-IPIP) OC/CC columns are swapped relative to the authors' own RENAME and to every other block",
+      "location": "Clean_data_sheet.xlsx (columns IPIP_OC_1..20, IPIP_CC_1..20) vs SPSS syntax.sps (RENAME IV05 -> IPIP_CC, IV06 -> IPIP_OC); manuscript Table 5",
+      "evidence": "Every clean participant was traced back to its raw SoSciSurvey record (match key: age, gender, education, job, condition order; the two identical-key cases disambiguated by the IPIP_T1 pattern). The clean file's IPIP block does NOT match the authors' own RENAME: IPIP_CC vs raw IV05 (RENAME=CC) has 764 (R) / 800 (Py) mismatches and IPIP_OC vs raw IV06 (RENAME=OC) has the same. The opposite mapping is perfect (0 mismatches): clean IPIP_CC == raw IV06 (RENAME=OC) and clean IPIP_OC == raw IV05 (RENAME=CC). T1 (IV01) and T2 (IV07) match perfectly (0 mismatches). All other blocks (Self/role, Others/target, neutral_objects) correctly follow the RENAME (CC = Gruppe 2, OC = Gruppe 3).",
+      "impact": "The Mini-IPIP-specific condition values are reversed. Table 5 item-set Mini-IPIP means are reported as T1=1.27, T2=1.26, OC=1.16, CC=1.03; the correct values are OC=1.03, CC=1.16 (strict Baird Mini-IPIP likewise reverses: reported OC=.816/CC=.851 -> OC=.851/CC=.816). The equal-weight overall raw item-set composites change: as shipped OC=-0.39/CC=-0.09; with the IPIP swap corrected OC=-0.54/CC=+0.01 (T1=0.20/T2=0.22 unchanged). The repeated-measures F and partial eta^2 are invariant to a condition relabel and so are unchanged (overall F(1.48,97.70)=22.43), as are the RQ1 T-only correlations, which is why every automated check and the authors' own script reproduce the manuscript. Any Mini-IPIP-based AUC that contrasts OC vs CC is likewise swapped in meaning.",
+      "recommendation": "Re-derive the Mini-IPIP OC and CC columns from the raw file (IV06=OC, IV05=CC per the authors' RENAME), re-run the analysis, and correct the manuscript's Table 5 Mini-IPIP values, the Mini-IPIP strict Baird row, and any OC-vs-CC Mini-IPIP contrasts/AUCs; confirm the overall OC/CC composites. Explain why the swap occurred in the SoSciSurvey import."
+    },
+    {
+      "id": "ADV-002",
+      "severity": "P1",
+      "category": "ethics_timing",
+      "status": "open",
+      "title": "Ethics approval (dossier 2025-10/96, 13 Nov 2025) postdates the preregistration (23 Jun 2024); data-collection period not reported",
+      "location": "Manuscript 'Ethics' and 'Participants'; OSF 'additional materials/Ethics approval.pdf'; preregistration (OSF k9p5j, 23 Jun 2024)",
+      "evidence": "The manuscript states the study and confirmatory analyses were preregistered before data collection on 23 Jun 2024, and reports ethics ID 2025-10/96. The approval letter from the Ethics Committee of the University of Bamberg is dated 'Bamberg, den 13.11.2025' (dossier 2025-10/96), ~17 months after the preregistration. The manuscript does not report the data-collection period, so a reader cannot confirm whether data collection began before or after the ethics approval.",
+      "impact": "If data were collected before the 13 Nov 2025 approval, the approval was obtained retrospectively. This is an ethics/transparency matter that must be clarified; it does not change the computed results.",
+      "recommendation": "Report the exact data-collection period and clarify the timeline: when ethics approval was sought and granted relative to the start of data collection (and to the 23 Jun 2024 preregistration). If data collection preceded approval, address this explicitly."
+    },
+    {
+      "id": "ADV-003",
+      "severity": "P2",
+      "category": "preregistration_disclosure",
+      "status": "open",
+      "title": "Preregistered analyses/indicators omitted or changed; several additions not clearly framed as exploratory",
+      "location": "Manuscript Methods/Results; OSF preregistration k9p5j; RegCheck.app result (9 dimensions, 7 potential deviations, 1 consistent, 1 unclear)",
+      "evidence": "The preregistration lists 'item time' among the careless-responding indicators and plans analyses of item-time, liking/knowing, social-desirability/positivity and self-vs-other residual variability, but these are not reported in the Method/Results (the manuscript says the liking/knowing ratings 'are not reported'). Additions after preregistration include: the quadratic (squared-mean) term in the variability correction (registered: mean only); the repeated-allocation ROC implementation (registered: two randomly composed test samples); use of response variability itself as a carelessness indicator; and itemwise/personwise response-correspondence analyses. The strict Baird-style reconstruction is disclosed as exploratory. RegCheck flags the missing item-time analysis, the squared-mean correction, the repeated-allocation change and the Agree_2 wording ('rechthaberisch' vs 'egoistisch') as deviations.",
+      "impact": "Transparency/confirmatory-status clarity. RQ1 and RQ2 conclusions are otherwise as reported.",
+      "recommendation": "Add a complete 'deviations from preregistration' table listing the repeated-allocation ROC, the squared-mean correction, the added response-variability and correspondence analyses, and the Agree_2 wording change; state that the preregistered item-time and liking/knowing analyses are not reported (or report them in the supplement)."
+    },
+    {
+      "id": "ADV-004",
+      "severity": "P2",
+      "category": "statistical_reporting",
+      "status": "open",
+      "title": "APA statistical precision: correlations lack df; AUCs lack 95% CIs; some effects lack CIs",
+      "location": "Manuscript Results (Table 3 cross-measure correlations, Table 5, Figure 1 AUCs)",
+      "evidence": "The manuscript reports p-values to three decimals and GG-corrected df for the ANOVAs (good), and 95% CIs for T1-T2 stability (Table 4) and for the overall corrected correlations. However: (a) individual correlations in the text/tables (e.g. r=.40, r=.64) are reported without df; (b) the primary AUCs are given as point values in the text and in Figure 1 without 95% CIs (only allocation ranges are shown); (c) the 'formal comparison' of RQ1 to Baird et al. (2017) is descriptive (average r vs the original's r=.40-.47) and is not formally tested.",
+      "impact": "Readers cannot judge the precision of the correlation and AUC estimates.",
+      "recommendation": "Report df for each correlation, add 95% CIs for the central correlations and the AUCs (e.g. the within-person bootstrap CIs are already computed and could be reported), and add a formal comparison of the RQ1 correlations to Baird et al. (2017)."
+    },
+    {
+      "id": "ADV-005",
+      "severity": "P3",
+      "category": "reference_accuracy",
+      "status": "open",
+      "title": "Reference-list and in-text citation inconsistencies",
+      "location": "Manuscript References; ChetaMeck reference module",
+      "evidence": "ChetaMeck: 19 references, 18 cited, 1 not cited (Wetzel et al., 2016b), 1 orphan in-text citation ('Id (2025)'), and 'some references may contain inaccuracies'. Several DOIs return 404/403 in the automated link check (Fleeson 2001, Srivastava 2010, Meade & Craig 2012, Rau 2022, Heynicke 2021, Wetzel 2016b, Ward & Meade 2023) - most are publisher bot-blocking/DOI-resolution artefacts rather than broken links, but they should be confirmed. 0 retractions, 0 miscitations, 0 PubPeer comments.",
+      "impact": "Editorial/reference hygiene; no effect on the results.",
+      "recommendation": "Resolve the 'Id (2025)' orphan citation, cite Wetzel et al. (2016b), verify the flagged DOIs, and confirm the Heynicke et al. publication year (2021 vs 2022, the DOI resolves to 13(4), 2022)."
+    },
+    {
+      "id": "ADV-006",
+      "severity": "P3",
+      "category": "metacheck_coverage",
+      "status": "open",
+      "title": "Automated checks did not verify the effect sizes; power analyses flagged as incomplete",
+      "location": "metacheck_server_report.html; chetameck_report.html",
+      "evidence": "MetaCheck StatCheck found no errors in the t/F tests it detected, and Exact P-Values found no imprecise p values among 9. The effect-size module found no detectable t/F tests (it does not parse the ANOVA-style reporting used here), so effect sizes were not auto-verified; the 1 non-significant p value flagged is the strict-Baird adherent-only F=3.10, p=.051. ChetaMeck's own StatCheck/effect-size modules also reported 'No detectable t- or F-tests'. Both power analyses were flagged; the RQ1/RQ2 power statements are preregistration-derived and correctly reported.",
+      "impact": "Coverage limitation only; effect sizes were verified by the independent reimplementation instead.",
+      "recommendation": "No action needed on the results; note the effect-size check coverage limit in the assessment."
+    },
+    {
+      "id": "ADV-007",
+      "severity": "P3",
+      "category": "plagiarism",
+      "status": "open",
+      "title": "Open-corpus PlagCheck: 0.1% text overlap across 1 source",
+      "location": "plagiarism_report_The-Different-Meanings-of-Response-Variability--A.html",
+      "evidence": "PlagCheck (Europe PMC & OpenAlex, 120 of 454 phrases searched) reports 0.1% overlap across 1 source, with 0.1% from a source not in the reference list. Traffic light green. This is essentially clean and likely a short common phrase.",
+      "impact": "Negligible.",
+      "recommendation": "None beyond a glance at the single flagged source."
+    },
+    {
+      "id": "ADV-008",
+      "severity": "P3",
+      "category": "measurement_reliability",
+      "status": "open",
+      "title": "Strict Baird-style variability computed over fewer items, potentially lowering reliability",
+      "location": "Manuscript Methods (strict Baird-style operationalization); Results",
+      "evidence": "The manuscript itself notes strict Baird-style variability 'was consequently calculated over fewer items in almost all instances, potentially limiting reliability', and this is offered as a reason for the weaker strict Baird-style cross-measure correlations (r=.20/.26 vs item-set r=.40/.45). This is appropriately acknowledged.",
+      "impact": "Already acknowledged; informs the interpretation of the exploratory strict Baird-style results.",
+      "recommendation": "For peer review: consider reporting the per-component item counts and, if feasible, a reliability estimate for the strict Baird-style scores."
+    }
+  ],
+  "verified_ok": [
+    "Live run of the authors' 'Data Analysis R Script.R' (R 4.6.1, CR_LONGSTRING_ORDER=legacy) reproduces every manuscript value exactly (99_reproducibility_checks.csv all TRUE).",
+    "Analytic sample N=67 (71 recruited, 67 completed all four conditions); age M=28.54, SD=12.75.",
+    "RQ1: six preregistered corrected item-set cross-measure correlations, mean r=.40 (T1) and r=.45 (T2), matching the manuscript; self-other r=.64 (T1) / .60 (T2) is the largest.",
+    "Overall raw item-set F(1.48, 97.70)=22.43, p<.001, partial eta^2=.254; strict Baird F(1.90, 125.23)=7.50, p=.001, eta^2=.102 - reproduced.",
+    "T1-T2 itemwise response correlation r=.75; personwise r=.86; overall corrected item-set T1-T2 stability r=.92, strict r=.83 - reproduced.",
+    "All non-IPIP blocks (Self/roles, Others/targets, neutral-object attitudes) correctly follow the authors' RENAME (CC=Gruppe 2, OC=Gruppe 3).",
+    "Independent Python and R reimplementations agree with each other and with the manuscript for the RQ1 correlations and the Table 5 Mini-IPIP means."
+  ],
+  "failure_mode_coverage": {
+    "raw_to_clean_label_swap": "Checked and FOUND: the clean file's IPIP OC/CC columns are swapped relative to the authors' RENAME (ADV-001, P0). Verified by tracing every participant back to the raw SoSciSurvey record in both R and Python.",
+    "semantically_wrong_model_spec": "Checked: the repeated-measures ANOVAs, GG corrections, ROC implementation and equal-weight composites reproduce the manuscript; no evidence of a wrong model specification. The strict Baird-style reliability limitation is acknowledged (ADV-008).",
+    "stale_artifacts": "Checked: the authors' R script reproduces all current values; no stale-artifact evidence. The R script is self-contained but reads the shipped data files, so it inherits the ADV-001 swap.",
+    "method_note_on_non_reproduced_values": "No non-reproduced values were found in the manuscript; the only substantive issue is the ADV-001 label swap, which is invisible to numeric checks because it reverses only the OC/CC pair."
+  }
+}

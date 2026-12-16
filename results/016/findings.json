@@ -1,0 +1,152 @@
+{
+  "doi": "10.23668/psycharchives.22643",
+  "retrospective": {
+    "check_date": "2026-12-15",
+    "model": "DeepSeek V4 Flash, reviewed by Claude Opus 5.5",
+    "submitted": "2026-10-08",
+    "stage": "Pre-Review Revision (second pre-review revision)",
+    "checked_version": "PsychArchives v2 (https://doi.org/10.23668/psycharchives.22643; newer version of 10.23668/psycharchives.22555), CC BY-SA 4.0"
+  },
+  "summary": [
+    "This preregistered conceptual replication and extension of Baird et al. (2017) disentangles three interpretations of response variability: substantive individual differences, stable response styles, and careless responding. N = 67 German-speaking adults (71 recruited) completed the same questionnaire under four within-person response instructions in one laboratory session: truthful twice (T1, T2), overtly careless (OC), and covertly careless (CC). Experimenter-rated adherence and four questionnaire-based careless-responding indicators (attention-check accuracy, fake-adjective accuracy, longstring, page time) were used. The manuscript is unmasked, includes ethics approval (ID 2025-10/96), CRediT, COI, funding and AI-use statements, and shares the data, R code, SoSciSurvey import and ethics approval in the PsychArchives supplementary files under CC BY-SA 4.0.",
+    "Computational reproducibility is exact at the numeric level. A live R 4.6.1 run of the authors' 'Data Analysis R Script.R' reproduces every reported value (N=67, age M=28.54, SD=12.75; overall raw item-set F(1.48, 97.70)=22.43, p<.001, partial eta^2=.254; strict Baird F(1.90, 125.23)=7.50, p=.001, eta^2=.102; T1-T2 itemwise r=.75; T1-OC AUC=.877; T1-CC strict Baird AUC=.368). Independent Python 3.12 and R 4.6.1 reimplementations reproduce the six preregistered corrected item-set cross-measure correlations (mean r=.40 in T1, .45 in T2; self-other r=.64/.60 is the largest) and the Table 5 Mini-IPIP condition means.",
+    "However, the shipped clean data file has a P0 data-label error: the Mini-IPIP OC and CC condition columns are swapped relative to the authors' own SPSS RENAME (IV05 -> IPIP_CC, IV06 -> IPIP_OC) and to every other block. Every clean participant was traced back to its raw SoSciSurvey record; clean IPIP_CC carries raw IV06 (OC) and clean IPIP_OC carries raw IV05 (CC), with 0 mismatches on the opposite mapping and 764 (R) / 800 (Py) mismatches against the authors' RENAME. This reverses the reported Mini-IPIP condition values (Table 5: OC=1.16/CC=1.03 as shipped vs OC=1.03/CC=1.16 correct; strict Baird likewise) and changes the equal-weight overall OC/CC composites (as shipped OC=-0.39/CC=-0.09 vs OC=-0.54/CC=+0.01 corrected). The repeated-measures F and eta^2 are invariant to a condition relabel and are therefore unchanged, which is why the authors' script and every automated check reproduce the manuscript. A P1 ethics-timing item: the ethics approval (Bamberg, dossier 2025-10/96) is dated 13 Nov 2025, about 17 months after the 23 Jun 2024 preregistration, and the data-collection period is not reported.",
+    "Preregistration comparison (OSF tkqdh, registered 2024-06-23; RegCheck.app, psychology dimensions, private): 9 dimensions, 7 potential deviations, 1 consistent (manipulated variables), 1 unclear. Deviations include the omitted preregistered item-time and liking/knowing analyses, the added squared-mean (quadratic) correction term, the change from two random test samples to summaries over 2,000 balanced allocations, response variability used as a carelessness indicator, itemwise/personwise response-correspondence analyses, and the Agree_2 wording change. Several of these are disclosed as exploratory; a complete deviations table is still needed.",
+    "Automated screening: MetaCheck StatCheck found no errors in the t/F tests it detected, and no imprecise p-values among 9 (the one non-significant p flagged is the strict-Baird F=3.10, p=.051); its effect-size module found no detectable t/F tests, so effect sizes were verified by the independent reimplementation instead. ChetaMeck: 19 references, 18 cited, 1 not cited (Wetzel et al., 2016b), 1 orphan in-text citation ('Id (2025)'), 0 retractions, 0 miscitations, 0 PubPeer comments; several DOIs 404/403 (mostly publisher bot-blocking). PlagCheck: 0.1% overlap across 1 source, green. Key URLs live (preregistration osf.io/tkqdh, registration k9p5j, preprint 10.23668/psycharchives.22643 all HTTP 200).",
+    "Revisions before open peer review: (1) correct the clean data file's Mini-IPIP OC/CC label swap, re-run, and fix Table 5 and any OC-vs-CC Mini-IPIP results; (2) report the data-collection period and clarify the ethics-approval timeline (approval dated 13 Nov 2025 vs preregistration 23 Jun 2024); (3) add a complete deviations-from-preregistration table (item-time, liking/knowing, squared-mean correction, repeated-allocation ROC, response-variability-as-indicator, response-correspondence, Agree_2 wording) and label additions as exploratory; (4) APA precision: report df for correlations, 95% CIs for the central correlations and the AUCs, and a formal comparison of the RQ1 correlations to Baird et al. (2017); (5) fix the reference inconsistencies (Wetzel et al., 2016b not cited; orphan 'Id (2025)'; Heynicke year).",
+    "Desk-stage signal: WITHIN_SCOPE_BUT_SEND_BACK_FOR_DATA_AND_CODE (retrospective: signal for the checked version; not used at the desk stage)"
+  ],
+  "outcomes": [
+    {
+      "title": "ReproAI computational audit (live R run + independent Python and R reimplementations)",
+      "items": [
+        "Live R 4.6.1 run of the authors' 'Data Analysis R Script.R' (CR_LONGSTRING_ORDER=legacy): 99_reproducibility_checks.csv all TRUE; reproduces N=67, age M=28.54/SD=12.75, T1-T2 itemwise r=.75, personwise r=.86, overall raw item-set F(1.48, 97.70)=22.43 (eta^2p=.254), strict Baird F(1.90, 125.23)=7.50 (eta^2=.102), overall corrected item-set T1-T2 stability r=.92 (strict .83), T1-OC AUC=.877, T1-CC strict Baird AUC=.368.",
+        "Independent R (verify_016.R) and Python 3.12 (verify_016.py) reimplementations reproduce the six preregistered corrected item-set cross-measure correlations (T1: .519/.369/.240/.641/.307/.310, mean .40; T2: .601/.543/.272/.595/.327/.354, mean .45; self-other .64/.60 largest) and the Table 5 Mini-IPIP condition means.",
+        "P0 data-label error (ADV-001): the clean data file's Mini-IPIP OC and CC columns are swapped relative to the authors' own RENAME (IV05 -> IPIP_CC, IV06 -> IPIP_OC) and to every other block. Verified by tracing every clean participant back to its raw SoSciSurvey record: clean IPIP_CC == raw IV06 (OC) and clean IPIP_OC == raw IV05 (CC), 0 mismatches; against the authors' RENAME 764 (R) / 800 (Py) mismatches. T1 (IV01) and T2 (IV07) match perfectly; all other blocks correctly follow the RENAME (CC = Gruppe 2, OC = Gruppe 3).",
+        "Impact: Table 5 Mini-IPIP means are reversed (reported T1=1.27/T2=1.26/OC=1.16/CC=1.03 vs correct OC=1.03/CC=1.16; strict Baird likewise). Equal-weight overall raw item-set composites change (as shipped OC=-0.39/CC=-0.09 vs corrected OC=-0.54/CC=+0.01; T1=0.20/T2=0.22 unchanged). Overall F and eta^2 are label-invariant and unchanged, as are the RQ1 T-only correlations, which is why the authors' script and all automated checks reproduce the manuscript.",
+        "Ethics timing (ADV-002): the approval letter (University of Bamberg, dossier 2025-10/96) is dated 'Bamberg, den 13.11.2025', ~17 months after the 23 Jun 2024 preregistration; the data-collection period is not reported, so readers cannot confirm whether data collection preceded the approval."
+      ]
+    },
+    {
+      "title": "Preregistration vs reported study (OSF tkqdh, registered 2024-06-23; RegCheck.app + direct check)",
+      "items": [
+        "RegCheck.app (psychology dimension set, private): 9 dimensions, 7 potential deviations (hypotheses, inclusion/exclusion, sample size, measured variables, statistical models, transformations, missing data), 1 consistent (manipulated variables), 1 unclear.",
+        "Preregistered analyses/indicators omitted or changed: item time (registered among the careless-responding indicators) is not reported; the liking/knowing analyses are not reported ('not reported in the present Method and Results'); the AI-derived adjective desirability ratings and the role/target-specific two-item adjective-scale means are not reported.",
+        "Additions after preregistration: the quadratic (squared-mean) term in the variability correction (registered: mean only); the repeated-allocation ROC implementation (registered: two randomly composed test samples); response variability itself used as a carelessness indicator; itemwise/personwise response-correspondence analyses; the strict Baird-style reconstruction (disclosed as exploratory); the repeated-measures ANOVAs (disclosed as exploratory).",
+        "The variable labelled Agree_2 was excluded because its wording varied between 'rechthaberisch' and 'egoistisch' across questionnaire blocks; this changed a measured item and is a deviation to document.",
+        "Manipulated variables, the within-person crossover design, adherence monitoring and the four response instructions match the registration (consistent). The manuscript is transparent that several additions are exploratory; a single complete deviations-from-preregistration table is still missing."
+      ]
+    },
+    {
+      "title": "Automated manuscript screening (MetaCheck, ChetaMeck, PlagCheck, links)",
+      "items": [
+        "MetaCheck (server): Ethics Approval detected (statement present); Power Analysis flagged (1 detected, post-hoc); StatCheck found no errors in the t/F tests it detected; Exact P-Values: 9 detected, none imprecise; Non-Significant P: 1 flagged (strict-Baird F=3.10, p=.051); effect sizes not checked by that module (no t/F detected).",
+        "ChetaMeck (filtered): 19 references, 18 cited, 1 not cited (Wetzel et al., 2016b), 1 orphan in-text citation ('Id (2025)'), some reference inaccuracies; several DOIs 404/403 (Fleeson 2001, Srivastava 2010, Meade & Craig 2012, Rau 2022, Heynicke 2021, Wetzel 2016b, Ward & Meade 2023) - mostly publisher bot-blocking/DOI-resolution artefacts, to confirm. 0 retractions, 0 miscitations, 0 PubPeer comments; COI/funding/AI-use statements detected.",
+        "PlagCheck (Europe PMC & OpenAlex, 120 of 454 phrases searched): 0.1% overlap across 1 source, with 0.1% from a source not in the reference list; traffic light green.",
+        "Link check: osf.io/tkqdh (preregistration), osf.io/k9p5j (registration) and https://doi.org/10.23668/psycharchives.22643 (preprint) return HTTP 200. Reference DOIs resolve (e.g. 10.1037/pspp0000407, 10.1016/j.jrp.2016.10.006, 10.1016/j.jrp.2014.10.009 -> 200); SAGE returns 403 on a valid page (publisher bot-blocking)."
+      ]
+    }
+  ],
+  "rows": {
+    "Ethical Approval": {
+      "status": "REVISE",
+      "comment": "The manuscript states all procedures were approved by the responsible university ethics committee (ID 2025-10/96). However, the approval letter (University of Bamberg, dossier 2025-10/96) is dated 'Bamberg, den 13.11.2025', about 17 months after the 23 Jun 2024 preregistration, and the data-collection period is not reported. Please report the exact data-collection period and clarify the approval/collection/preregistration timeline (see also Data Repository Standards). [Before peer review]"
+    },
+    "Author Contributions (CRediT)": {
+      "status": "MET",
+      "comment": "CRediT roles listed for all six authors (Leistner, Balcerzak, Erhardt, Wiedenroth, Wetzel, Leising). [Met]"
+    },
+    "Conflicts of Interest": {
+      "status": "MET",
+      "comment": "'The authors declare that there are no conflicts of interest.' [Met]"
+    },
+    "Funding Transparency": {
+      "status": "MET",
+      "comment": "'This study did not receive any external funding.' [Met]"
+    },
+    "AI Use Statement": {
+      "status": "MET",
+      "comment": "AI Usage Disclosure: ChatGPT (GPT 5.6 Sol & GPT-6 Astra) used to refine writing and annotate the R script; authors checked all content. [Met]"
+    },
+    "Study Registration": {
+      "status": "REVISE",
+      "comment": "Preregistered on OSF (tkqdh; registered 23 Jun 2024; OSF registration k9p5j, file 'Meanings of Response Variability.pdf'). Please report the data-collection period so readers can confirm the registration preceded data collection, and add a complete 'deviations from preregistration' table (see Analysis Plan). [Before peer review]"
+    },
+    "Study Protocol": {
+      "status": "MET",
+      "comment": "Design, procedure, four response instructions, adherence monitoring, measures (Mini-IPIP, self/other adjectives, neutral-object attitudes, attention checks, fake adjectives) and timing are described in detail, with the questionnaire content summarized in Table 1. [Met]"
+    },
+    "Analysis Plan": {
+      "status": "REVISE",
+      "comment": "Add a complete deviations-from-preregistration table: the preregistered item-time analysis and the liking/knowing analyses are not reported (the paper says the liking/knowing ratings 'are not reported'); the squared-mean (quadratic) correction term, the repeated-allocation ROC implementation (registered: two random test samples), response variability as a carelessness indicator, and the itemwise/personwise response-correspondence analyses were added after preregistration. Label these as exploratory. The strict Baird-style reconstruction and the repeated-measures ANOVAs are already disclosed as exploratory. [Before peer review]"
+    },
+    "Materials Transparency": {
+      "status": "MET",
+      "comment": "Questionnaire, measures, response scales and procedure are described; data, R code, SoSciSurvey import and ethics approval are available in the PsychArchives supplementary files. The strict Baird-style reliability limitation is acknowledged. [Met]"
+    },
+    "Data Transparency": {
+      "status": "REVISE",
+      "comment": "Data (raw 'zero copy.xlsx', clean 'Clean_data_sheet.xlsx'), R code, SoSciSurvey import and ethics approval are in the supplementary files. However, the shipped clean data file has its Mini-IPIP OC and CC columns swapped relative to the authors' own RENAME (IV05 -> IPIP_CC, IV06 -> IPIP_OC) and to every other block (ADV-001, P0). Please re-derive the Mini-IPIP OC/CC columns from the raw file and re-upload the corrected clean data. [Before peer review]"
+    },
+    "Analytic CodeTransparency": {
+      "status": "MET",
+      "comment": "The authors' 'Data Analysis R Script.R' (R 4.6.1, CR_LONGSTRING_ORDER=legacy) runs end-to-end and reproduces every reported value exactly. Note that the script reads the shipped data files and therefore inherits the ADV-001 Mini-IPIP OC/CC label swap; please document the SoSciSurvey import cause in the code/README after the data are corrected. [Met]"
+    },
+    "Data Repository Standards": {
+      "status": "REVISE",
+      "comment": "ADV-001 (P0): the clean data file's Mini-IPIP OC/CC columns are swapped relative to the authors' own RENAME and to every other block; every participant was traced back to its raw SoSciSurvey record. This reverses the reported Mini-IPIP condition values (Table 5: OC=1.16/CC=1.03 as shipped vs OC=1.03/CC=1.16 correct; strict Baird likewise) and the equal-weight overall OC/CC composites (as shipped OC=-0.39/CC=-0.09 vs corrected OC=-0.54/CC=+0.01). Please re-derive the Mini-IPIP OC/CC columns from the raw file (IV06=OC, IV05=CC per the RENAME), re-run, correct Table 5 and any OC-vs-CC Mini-IPIP results, and explain why the swap occurred. Consider sequential IDs in the public files. [Before peer review]"
+    },
+    "References": {
+      "status": "REVISE",
+      "comment": "ChetaMeck: 19 references, 18 cited, 1 not cited (Wetzel et al., 2016b), 1 orphan in-text citation ('Id (2025)'), some inaccuracies; several DOIs 404/403 (mostly publisher bot-blocking). 0 retractions. Please cite Wetzel et al. (2016b), resolve the 'Id (2025)' orphan citation, verify the flagged DOIs, and confirm the Heynicke et al. publication year (2021 vs 2022; the DOI resolves to 13(4), 2022). [Before peer review]"
+    },
+    "Statistical Reporting Issues": {
+      "status": "REVISE",
+      "comment": "p-values are reported to three decimals and Greenhouse-Geisser-adjusted df are given for the ANOVAs (good). However, individual correlations in the text/tables are reported without df (e.g. r=.40, r=.64), and the effect sizes were not auto-verified by MetaCheck (its StatCheck/effect-size modules found no t/F tests to parse). Please add df for each correlation. [Before peer review]"
+    },
+    "Effect Size Reporting": {
+      "status": "REVISE",
+      "comment": "95% CIs are reported for T1-T2 stability (Table 4) and the overall corrected correlations, but the primary AUCs are given as point values in the text and Figure 1 without 95% CIs (only allocation ranges are shown), and the central correlations lack CIs. The comparison of RQ1 to Baird et al. (2017) is descriptive (average r vs the original r=.40-.47) and not formally tested. Please add 95% CIs for the central correlations and AUCs (the within-person bootstrap CIs are already computed) and a formal comparison to Baird et al. (2017). [Before peer review]"
+    },
+    "URL Integrity": {
+      "status": "MET",
+      "comment": "Preregistration osf.io/tkqdh, registration osf.io/k9p5j and preprint https://doi.org/10.23668/psycharchives.22643 all return HTTP 200. Reference DOIs resolve (e.g. 10.1037/pspp0000407, 10.1016/j.jrp.2016.10.006, 10.1016/j.jrp.2014.10.009 -> 200); SAGE returns 403 on a valid page (publisher bot-blocking). [Met]"
+    },
+    "Retractions": {
+      "status": "MET",
+      "comment": "ChetaMeck RetractionWatch screen: 0 retracted references. [Met]"
+    },
+    "OSF / Repository Links": {
+      "status": "MET",
+      "comment": "Preregistration https://osf.io/tkqdh and the OSF registration https://osf.io/k9p5j are public and live (HTTP 200). Data, code and materials are in the PsychArchives supplementary files. [Met]"
+    },
+    "Supplementary Materials": {
+      "status": "MET",
+      "comment": "Data (raw + clean), R code, SoSciSurvey import and ethics approval are in the PsychArchives supplementary files; additional materials on OSF. [Met]"
+    },
+    "Open Access Availability (Preprint)": {
+      "status": "MET",
+      "comment": "Preprint live at https://doi.org/10.23668/psycharchives.22643 (PsychArchives v2, CC BY-SA 4.0, HTTP 200). [Met]"
+    },
+    "Peer Review Transparency": {
+      "status": "MET",
+      "comment": "Manuscript is unmasked (author names, affiliations and corresponding author Moritz Leistner, TU Dresden, on the front page), suitable for R2 open peer review. [Met]"
+    },
+    "Plagiarism Check": {
+      "status": "MET",
+      "comment": "Open-corpus PlagCheck (Europe PMC & OpenAlex, 120 of 454 phrases): 0.1% overlap across 1 source (0.1% from a source not in the reference list), green. [Met]"
+    },
+    "Social Impact & Responsibility": {
+      "status": "MET",
+      "comment": "The section substantively engages societal relevance (careless-responding indicators are used to retain/exclude questionnaire records, with consequences for whose responses are represented in scientific datasets) and sample representation (it cautions against single-indicator/universal cutoffs and explicitly states the study did not test fairness/generalizability across demographic, linguistic, socioeconomic, neurodivergent, disabled or other groups). It does not read as a generic conclusion. [Met]"
+    },
+    "Run through Problematic Paper Screener": {
+      "status": "NOT CHECKED",
+      "comment": "Not run automatically; remains an Editorial Board manual check if desired. [Not checked]"
+    },
+    "Screen authors on Pubpeer": {
+      "status": "NOT CHECKED",
+      "comment": "ChetaMeck screened cited references on PubPeer (0 flagged); manual PubPeer screening of the submitting authors was not performed. [Not checked]"
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "package": "R2 Wang Stylometry (004) - Reproduction and Replication of an Adversarial Stylometry Experiment",
+  "audit_date": "2026-12-15",
+  "engine": "Claude Code (manual) + authors' bundled train.py (v1.0.1) + independent verify_004.py",
+  "rules": "REPRO_STANDARDS.md",
+  "audit_summary": "Live end-to-end run of the authors' v1.0.1 train.py in a fresh Python 3.8 environment reproduces every Riddell-Juola (replication) accuracy value in Table 2/3 within Monte Carlo noise (largest deviation -1.64 pp at the 5-candidate obfuscation cell, where variance is highest). The result is robust to the scikit-learn version gap (1.0.2 pinned vs 1.3.2 tested: identical output). The headline result (obfuscation drives SVM accuracy to 4.57% at 20 candidates, below the 5% chance rate) is confirmed, and control accuracy never approaches chance. The EBG (reproduction) cross-validation gives 80.25% at 40 candidates vs the reported 82.1% (archived 82.07%) - a 1.8 pp gap not explained by sklearn version or sampling method, but consistent with a corpus difference (the publicly available EBG corpus yields 7,642 words/author training vs Table 1's reported 8,727, ~12% less). The reproduction is qualitatively confirmed (imitation/obfuscation reduce accuracy toward/below chance).",
+  "counts": {"P0": 0, "P1": 0, "P2": 3, "P3": 5},
+  "overall_verdict": "Computationally reproducible (RJ exact within Monte Carlo noise; EBG close). Conclusions robust. 3 P2 and 5 P3 documentation, reporting and corpus-provenance items.",
+  "verdict": "REPRODUCIBLE (0 P0 / 0 P1 / 3 P2 / 5 P3)",
+  "findings": [
+    {
+      "id": "ADV-001",
+      "severity": "P2",
+      "category": "numerical_gap / corpus_provenance",
+      "status": "open",
+      "title": "EBG reproduction is numerically close but not exact (80.25% vs 82.1% @40 candidates)",
+      "what": "A fresh run of the bundled train.py (EBG cross_validation, 40 candidates, seed 42, 100 runs of 10-fold CV) gives 80.25% accuracy (std 5.02%), while the manuscript reports 82.1% (the authors' archived JSON mean is 82.07%).",
+      "evidence": "verify_004.py / train.py -c ebg -t cross_validation -m svm; fresh=80.25% (sklearn 1.0.2 and 1.3.2 identical); archived=82.07%. Not explained by sklearn version or by sorted-vs-set sampling (both ~80.3%). The anonymouth EBG corpus gives 699 genuine training samples, 7,642 words/author; Table 1 reports 8,727 words/author.",
+      "why": "A 1.8 pp gap in the headline reproduction is a real (if small) discrepancy. The most likely cause is that the publicly available EBG corpus (psal/anonymouth amt) differs from the version the authors used (less training data per author).",
+      "fix": "Confirm the exact EBG corpus version/commit the authors used and state it; if the archive's stated 8,727 words/author cannot be reproduced from the public corpus, note the source discrepancy in the Data/Materials section. This does not change the qualitative conclusion (high SVM accuracy, decline under attacks)."
+    },
+    {
+      "id": "ADV-002",
+      "severity": "P2",
+      "category": "missing_analysis_code",
+      "status": "open",
+      "title": "The Table 3 inferential statistics (Mann-Whitney U, Wilcoxon signed-rank, Cohen's d) are not in the shipped code bundle",
+      "what": "train.py computes only authorship-attribution accuracy. The Mann-Whitney U tests, Wilcoxon signed-rank tests and Cohen's d effect sizes reported in Table 3 have no corresponding script in the Zenodo bundle.",
+      "evidence": "bundle contains train.py/train_roberta.py/utilities.py and results/*.json (accuracy distributions only); no script computes the Table 3 tests or effect sizes.",
+      "why": "The primary inferential claims (all 38 comparisons padj < .001; Cohen's d 0.51-6.89) cannot be re-run directly from the shipped code. The underlying accuracy distributions are archived, so the tests could be recomputed, but no script is provided.",
+      "fix": "Add a small script (e.g. table3_tests.py) that recomputes the Mann-Whitney U / Wilcoxon / Cohen's d from the accuracy distributions, so the Table 3 statistics are fully reproducible."
+    },
+    {
+      "id": "ADV-003",
+      "severity": "P2",
+      "category": "reference_style",
+      "status": "open",
+      "title": "References use a non-APA (ACM/humanities) style; R2 requires APA 7th edition",
+      "what": "The reference list is formatted as 'First Last and First Last. Year. Title. Journal, vol(issue):pages.' (ACM SIG style), not APA 7th ('Author, A. A., & Author, B. B. (Year). Title. Journal, 1(2), pages.').",
+      "evidence": "Reference list (e.g. 'Ahmed Abbasi and Hsinchun Chen. 2008. Writeprints: ...'). ChetaMeck reference-accuracy flagged most entries as author/title mismatch with CrossRef - a parser limitation that follows from the non-APA format.",
+      "why": "R2 requires APA 7th edition. The non-APA style also hampers automated reference checks and consistency checks.",
+      "fix": "Convert the reference list to APA 7th edition (author initials, ampersand before the last author, italicised title, DOI as https://doi.org/...)."
+    },
+    {
+      "id": "ADV-004",
+      "severity": "P3",
+      "category": "documentation_inconsistency",
+      "status": "open",
+      "title": "SVM gamma parameter differs between manuscript (0.001) and code (0.0001)",
+      "what": "The manuscript states gamma = 0.001; the bundled train.py uses SVC(..., gamma=0.0001, ...).",
+      "evidence": "published text: 'gamma equal to 0.001'; train.py: SVC(C=0.01, coef0=100, degree=3, gamma=0.0001, kernel='poly'). Both values yield the same accuracy (~80-81% @40), so no result changes.",
+      "why": "A parameter mismatch between Methods and code undermines the 'exact re-implementation' claim, even though it does not change the outcome.",
+      "fix": "Align the reported gamma with the code (or vice versa) and note that the grid search found many near-equivalent parameter sets."
+    },
+    {
+      "id": "ADV-005",
+      "severity": "P3",
+      "category": "dependency_pin",
+      "status": "open",
+      "title": "The pinned requirements (pydantic 1.8.2) conflict with spacy 3.0.8's pydantic<1.9 requirement",
+      "what": "requirements.txt pins pydantic==1.8.2, but spacy 3.0.8 requires pydantic<1.9. A clean install of the pinned set fails; pydantic 1.10.11 was used instead.",
+      "evidence": "bundle requirements.txt: pydantic==1.8.2; spacy 3.0.8 metadata requires pydantic<1.9. Fresh install of the pinned set errors on murmurhash/cymem build (needs MSVC); the working environment used pydantic 1.10.11.",
+      "why": "A fresh user cannot reproduce the pinned environment exactly, which is a barrier to re-running the pipeline.",
+      "fix": "Update requirements.txt to a consistent, installable set (e.g. pydantic>=1.10) and provide a validated environment (conda-lock / renv-equivalent) or Docker image."
+    },
+    {
+      "id": "ADV-006",
+      "severity": "P3",
+      "category": "reporting",
+      "status": "open",
+      "title": "No 95% confidence intervals on the central effects (Table 3 Cohen's d, accuracy reductions)",
+      "what": "Table 3 reports accuracy reductions (pp) and Cohen's d but no confidence intervals around them.",
+      "evidence": "Table 3 columns: Strategy / Candidates / Control / Treatment / Delta (pp) / Cohen's d. No CI columns.",
+      "why": "R2's APA-precision standard asks for 95% CIs on at least the central effects; the effect sizes (d 0.51-6.89) are reported without uncertainty.",
+      "fix": "Add 95% CIs (e.g. bootstrap or analytic) for the Cohen's d values and accuracy reductions."
+    },
+    {
+      "id": "ADV-007",
+      "severity": "P3",
+      "category": "reporting",
+      "status": "open",
+      "title": "Social Impact & Responsibility section does not address sample representation",
+      "what": "The section engages societal/policy relevance well (privacy, dual-use, whistleblowers/journalists, offline safety guidance) but does not discuss the sample's representativeness (MTurk crowd, English-language).",
+      "evidence": "Social Impact & Responsibility section; sample is MTurk-recruited (EBG 2012, RJ 2019), English-language writing.",
+      "why": "R2's Social Impact standard asks for both societal/policy relevance and sample representation.",
+      "fix": "Add a brief note on the sample (MTurk, English, self-selected) and its implications for generalising the defense results to, e.g., non-English or high-risk users."
+    },
+    {
+      "id": "ADV-008",
+      "severity": "P3",
+      "category": "reference_accuracy",
+      "status": "open",
+      "title": "One reference shows a year mismatch against its CrossRef record (DOI 10.1515/popets-2016-0021)",
+      "what": "ChetaMeck flagged one DOI where the reference year (2012) differs from the CrossRef record (2016).",
+      "evidence": "ChetaMeck reference-accuracy module: DOI 10.1515/popets-2016-0021, reference year 2012, CrossRef year 2016. Most other entries are author/title mismatches that follow from the non-APA format (see ADV-003).",
+      "why": "A year discrepancy on a cited reference is a minor accuracy issue.",
+      "fix": "Verify and correct the year/volume of that reference; re-check all references once converted to APA."
+    }
+  ],
+  "positives": [
+    "The RJ (replication) is fully reproducible: a fresh run reproduces every Table 2/3 value within Monte Carlo noise.",
+    "The headline result (obfuscation drops SVM accuracy below the 5% chance rate at 20 candidates) is robustly confirmed.",
+    "The result is robust to the scikit-learn version gap (1.0.2 vs 1.3.2 give identical output).",
+    "Data (RJ corpus CC0, metadata.csv) and study materials are openly shared on Zenodo; EBG is correctly identified as third-party and not redistributed.",
+    "The bundle records exact code/data commits (FROZEN_COMMITS.txt) and a data license (ISC/CC0).",
+    "The v1.0.1 sort fix correctly makes the sampling deterministic and reproduces the RJ results.",
+    "1 imitation participant (cfeec8) with unusable training data is correctly excluded by the code, matching the manuscript."
+  ],
+  "not_guaranteed": [
+    "The Table 3 inferential statistics (Mann-Whitney U, Wilcoxon, Cohen's d) were not recomputed from code (no script provided); only the accuracy distributions (their input) were verified.",
+    "The EBG corpus used by the authors may differ from the publicly available anonymouth version; the exact corpus the authors analysed was not confirmed.",
+    "The RoBERTa model and the logistic-regression (Koppel-512) model were not re-run (GPU requirement and time); only the SVM/writeprints-static results were verified.",
+    "The pre-existing samples were only checked for corpus structure, not for the adequacy of the personal-information redaction."
+  ]
+}

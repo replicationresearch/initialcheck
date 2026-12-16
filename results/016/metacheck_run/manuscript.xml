@@ -1,0 +1,724 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xml:space="preserve" xmlns="http://www.tei-c.org/ns/1.0" 
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+xsi:schemaLocation="http://www.tei-c.org/ns/1.0 https://raw.githubusercontent.com/kermitt2/grobid/master/grobid-home/schemas/xsd/Grobid.xsd"
+ xmlns:xlink="http://www.w3.org/1999/xlink">
+	<teiHeader xml:lang="en">
+		<fileDesc>
+			<titleStmt>
+				<title level="a" type="main">The Different Meanings of Response Variability: A Preregistered Replication and Extension</title>
+				<funder ref="#_Sr2jQt5">
+					<orgName type="full">unknown</orgName>
+				</funder>
+			</titleStmt>
+			<publicationStmt>
+				<publisher/>
+				<availability status="unknown"><licence/></availability>
+			</publicationStmt>
+			<sourceDesc>
+				<biblStruct status="extracted">
+					<analytic>
+						<author>
+							<persName><forename type="first">Moritz</forename><surname>Leistner¹²</surname></persName>
+						</author>
+						<author>
+							<persName><forename type="first">Laura</forename><surname>Balcerzak²</surname></persName>
+						</author>
+						<author>
+							<persName><forename type="first">Moritz</forename><surname>Erhardt²</surname></persName>
+						</author>
+						<author>
+							<persName><forename type="first">Anne</forename><surname>Wiedenroth²</surname></persName>
+						</author>
+						<author>
+							<persName><forename type="first">Eunike</forename><surname>Wetzel³</surname></persName>
+						</author>
+						<author>
+							<persName><forename type="first">Daniel</forename><surname>Leising²</surname></persName>
+						</author>
+						<author role="corresp">
+							<persName><forename type="first">Moritz</forename><surname>Leistner</surname></persName>
+							<email>moritz.leistner1@tu-dresden.de</email>
+						</author>
+						<author>
+							<persName><forename type="first">Laura</forename><surname>Balcerzak</surname></persName>
+						</author>
+						<author>
+							<persName><forename type="first">Moritz</forename><surname>Erhardt</surname></persName>
+						</author>
+						<author>
+							<persName><forename type="first">Anne</forename><surname>Wiedenroth</surname></persName>
+						</author>
+						<author>
+							<persName><forename type="first">Eunike</forename><surname>Wetzel</surname></persName>
+						</author>
+						<author>
+							<persName><forename type="first">Daniel</forename><surname>Leising</surname></persName>
+						</author>
+						<author>
+							<affiliation key="aff0">
+								<orgName type="institution">¹Otto-Friedrich-University</orgName>
+								<address>
+									<postCode>²TU</postCode>
+									<settlement>Bamberg Dresden</settlement>
+									<country key="DE">Germany</country>
+								</address>
+							</affiliation>
+						</author>
+						<author>
+							<affiliation key="aff1">
+								<orgName type="institution">³RPTU University</orgName>
+								<address>
+									<settlement>Kaiserslautern-Landau</settlement>
+									<country key="DE">Germany</country>
+								</address>
+							</affiliation>
+						</author>
+						<title level="a" type="main">The Different Meanings of Response Variability: A Preregistered Replication and Extension</title>
+					</analytic>
+					<monogr>
+						<imprint>
+							<date/>
+						</imprint>
+					</monogr>
+					<idno type="MD5">6F2D0A930EC86815E8E2B02F20367A52</idno>
+				</biblStruct>
+			</sourceDesc>
+		</fileDesc>
+		<encodingDesc>
+			<appInfo>
+				<application version="0.9.0" ident="GROBID" when="2026-12-15T12:52+0000">
+					<desc>GROBID - A machine learning software for extracting information from scholarly documents</desc>
+					<label type="revision">0.9.0</label>
+					<label type="parameters">startPage=-1, endPage=-1, consolidateCitations=0, consolidateHeader=0, consolidateFunders=0, includeRawAffiliations=false, includeRawCitations=true, includeRawCopyrights=false, generateTeiIds=false, generateTeiCoordinates=[], flavor=null</label>
+					<ref target="https://github.com/kermitt2/grobid"/>
+				</application>
+			</appInfo>
+		</encodingDesc>
+		<profileDesc>
+			<textClass>
+				<keywords>
+					<term>Response variability</term>
+					<term>careless responding</term>
+					<term>response styles</term>
+					<term>instruction adherence</term>
+					<term>data quality</term>
+				</keywords>
+			</textClass>
+			<abstract>
+<div xmlns="http://www.tei-c.org/ns/1.0"><p>Response variability in questionnaires may reflect substantive differences, stable response tendencies, as well as careless responding, yet these interpretations are rarely examined together.</p><p>In a preregistered laboratory study, 67 participants completed the same questionnaire under two truthful, an overtly careless, and a covertly careless instruction while adherence was monitored.</p><p>We examined whether corrected response variability generalized across four content-diverse measures and how well common careless-responding indicators distinguished truthful from careless records. For the preregistered item-set operationalization, cross-measure correlations averaged r = .40 and .45 across the two truthful conditions, whereas the corresponding strict Baird-style correlations averaged r = .20 and .26. Overall corrected variability was highly stable across truthful assessments (item-set r = .92; strict r = .83) and remained moderately stable between truthful and careless conditions. Overall raw item-set variability was lower under careless instructions, whereas strict Baird-style variability was highest under covert carelessness.</p><p>For carelessness in adherence-confirmed analyses, page time showed the strongest discrimination (AUCs = .84~.88), followed by retest correspondence, attention checks, and fakeadjective accuracy; longstring performed weakly. These findings indicate that response variability contains stable individual differences while also being sensitive to task engagement.</p></div>
+			</abstract>
+		</profileDesc>
+	</teiHeader>
+	<text xml:lang="en">
+		<body>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Introduction</head><p>Differences in the variability of participants' responses across items play an ambiguous role in personality research. Such variability may reflect meaningful differences in the characteristics being assessed, stable individual differences in how respondents use rating scales, or insufficient engagement with the task, i.e., carelessness <ref type="bibr" target="#b0">(Baird et al., 2017;</ref><ref type="bibr" target="#b2">Curran, 2016;</ref><ref type="bibr" target="#b4">Fleeson, 2001;</ref><ref type="bibr" target="#b6">Goldammer et al., 2020)</ref>. In this preregistered study using experimenter-rated adherence to response instructions, we aimed to conceptually replicate and extend key findings from the latter two strands using the same dataset.</p><p>One perspective treats response variability as substantively meaningful: Responses vary because the substantive characteristics represented by the items vary. More broadly, personality research has demonstrated that variability itself may contain substantive information, with personality states showing considerable within-person dispersion across situations and occasions <ref type="bibr" target="#b4">(Fleeson, 2001;</ref><ref type="bibr" target="#b5">Fleeson &amp; Jayawickreme, 2015)</ref>.</p><p>Second, such differences may be interpreted as markers of individuals' response styles.</p><p>Research on response styles and perceiver effects has demonstrated systematic individual differences in rating behavior that generalize across items, traits, targets, and time, including acquiescence, extreme response styles, positivity, and trait-specific perceiver tendencies <ref type="bibr" target="#b7">(Heynicke et al., 2021;</ref><ref type="bibr" target="#b15">Srivastava et al., 2010;</ref><ref type="bibr" target="#b17">Wetzel et al., 2016a)</ref>. From this perspective, some respondents may make consistently broader or narrower use of response scales across different kinds of content.</p><p>Third, response variability may serve as an indicator of data quality or carelessness.</p><p>From this perspective, lower variability may signal insufficient engagement with the task.</p><p>Respondents who engage insufficiently with item content may produce characteristically restricted, i.e., repeatedly selecting the same or highly similar responses, or otherwise altered response patterns <ref type="bibr" target="#b2">(Curran, 2016;</ref><ref type="bibr" target="#b6">Goldammer et al., 2020;</ref><ref type="bibr" target="#b12">Meade &amp; Craig, 2012)</ref>.</p><p>Although these research traditions operationalize variability across different units, such as items, targets, or occasions, they share the question of how much observed dispersion in a respondent's ratings reflects substantive characteristics versus characteristics of the respondent or the response process. The present study focuses primarily on disentangling the latter two interpretations.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Response Variability as a Reflection of Substantive Individual Differences</head><p>In the first strand of research, people's responses to survey items are essentially taken at face value. When a perceiver uses a high, medium, or low value to describe a target on an item, that response is assumed to reflect the corresponding high, medium, or low level of the substantive characteristic that is supposed to be measured. For example, if a target's punctuality is rated across different occasions, variability in these ratings may reflect genuine variation in how punctual the target is across occasions. Within this framework, higher intra-individual response variability is interpreted as evidence of greater variability in the characteristic being assessed.</p><p>Research into Whole Trait Theory <ref type="bibr" target="#b4">(Fleeson, 2001;</ref><ref type="bibr" target="#b5">Fleeson &amp; Jayawickreme, 2015;</ref><ref type="bibr" target="#b9">Jayawickreme et al., 2018;</ref><ref type="bibr" target="#b11">Jones et al., 2016)</ref> has used perceivers' responses to personality-state items in this way: Whole Trait Theory proposes that personality traits should not be viewed as static but rather as density distributions of momentary states with a central tendency and some measure of dispersion. Observed variability in such ratings may therefore reflect both substantive variability in the target's states and characteristic ways in which respondents use rating scales.</p><p>However, for this study, we are less interested in variability based on substantive differences and mainly aim to disentangle other causes of response variability as described in the following.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Response Variability as a Reflection of Response Styles</head><p>A second strand of research treats differences in intra-individual response variability as something trait-like itself, but independent of the substantive target characteristics that are supposed to be measured. Research has clearly shown that perceivers d o differ systematically from one another in how they respond to survey items, regardless of item content, e.g., in their style of acquiescence <ref type="bibr" target="#b13">(Nestler et al., 2021;</ref><ref type="bibr" target="#b17">Wetzel et al., 2016a)</ref>. Further, perceivers may differ systematically in rating tendencies that are not reducible to the substantive trait being judged, including acquiescence, positivity, and trait-specific perceiver effects <ref type="bibr" target="#b7">(Heynicke et al., 2021;</ref><ref type="bibr" target="#b14">Rau et al., 2022;</ref><ref type="bibr" target="#b15">Srivastava et al., 2010)</ref>. In addition, research has also shown that some perceivers just give more variable answers than other perceivers, regardless of what items or targets are presented to them <ref type="bibr" target="#b0">(Baird et al., 2017;</ref><ref type="bibr" target="#b13">Nestler et al., 2021;</ref><ref type="bibr" target="#b18">Wetzel et al., 2016b)</ref>. <ref type="bibr" target="#b0">Baird et al. (2017)</ref> investigated whether some individuals consistently use a wider range of the available response scale than others. They compared variability in personality ratings with variability in theoretically unrelated judgments, including ratings of neutral objects and cartoon characters. Associations between these variability measures were moderate, with relevant correlations in Study 1 around r = .40 to .47. This suggested that individual differences in response variability may partly reflect a general response tendency rather than substantive variability alone. <ref type="bibr" target="#b13">Nestler et al. (2021)</ref> subsequently replicated and extended this finding in two experience-sampling studies. Individual differences in response-style variability could be assessed reliably and were moderately associated with variability in personality states, affect, and self-esteem. Together, these findings suggest that response variability contains systematic respondent-specific variance, while leaving open how strongly such variance affects substantive conclusions across different designs and measures. The present study builds on this work by examining the consistency of response variability across a new set of content-diverse measures and, additionally, whether these individual differences persist when participants are explicitly instructed to respond carelessly.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Response Variability as a Reflection of Carelessness</head><p>A third strand of research examines response variability as a potential indicator of careless responding. <ref type="bibr" target="#b12">Meade and Craig (2012)</ref> explicitly distinguish random and nonrandom careless-response patterns and emphasize that different indices detect different manifestations of carelessness. <ref type="bibr" target="#b8">Huang et al. (2012)</ref> make the same point particularly clearly: insufficient-effort responding can involve random selection of response options or repeated selection of the same category. Research has therefore linked unusual response variability, either by being limited or unusually large, to carelessness <ref type="bibr" target="#b2">(Curran, 2016;</ref><ref type="bibr" target="#b6">Goldammer et al., 2020;</ref><ref type="bibr" target="#b8">Huang et al., 2012;</ref><ref type="bibr" target="#b12">Meade &amp; Craig, 2012;</ref><ref type="bibr" target="#b16">Ward &amp; Meade, 2023)</ref>. However, indicators targeting restricted or repetitive responding, such as longstring <ref type="bibr" target="#b10">(Johnson, 2005)</ref>, do not necessarily distinguish careful responders from careless responders equally well <ref type="bibr" target="#b6">(Goldammer et al., 2020)</ref>. A central challenge in evaluating such indicators is establishing a valid criterion for whether participants actually responded carelessly. In the present study, we addressed this problem by experimentally instructing participants to respond either truthfully or carelessly and separately monitoring their adherence to these instructions in real time.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>The Current Study</head><p>The present study examined two questions that have generally been addressed separately: whether individual differences in response variability generalize across different measures (1) and whether response variability and other established careless-responding indicators distinguish truthful from careless responding (2). Participants completed the same questionnaire under four response instructions: two truthful conditions (T1 and T2), an overtly careless condition (OC), and a covertly careless condition (CC). An experimenter monitored whether participants adhered to each instruction.</p><p>Research Question 1 (RQ1) concerned the extent to which individual differences in response variability generalize across different measures. For this, we aimed to conceptually replicate <ref type="bibr">Baird et al.'s (2017)</ref> findings that corrected response variability is correlated across different measures. In each truthful condition, we calculated corrected response variability separately for the Mini-IPIP, self-descriptions across four social roles, descriptions of four public targets, and attitudes toward neutral objects. Corrected response variability was residualized for the linear and quadratic associations between participants' response means and their raw response variability.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>H1:</head><p>We predicted substantial positive correlations of approximately r = .40 among the four response-variability scores in each truthful condition. In addition, we preregistered analyses of raw response variability, disattenuated cross-measure correlations, and the stability of response variability across response conditions. We expected response variability to show substantial stability between T1 and T2 but substantially weaker stability between the truthful and careless conditions.</p><p>The preregistered operationalization calculated response variability across all items within each measure and therefore constituted a conceptual rather than strict replication of <ref type="bibr" target="#b0">Baird et al. (2017)</ref>. We refer to this operationalization as item-set response variability. To examine whether the findings generalized to a closer reconstruction of Baird et al.'s approach, we additionally calculated strict Baird-style response variability, in which variability was calculated within Mini-IPIP traits and across roles or targets for the same adjective. This stricter reconstruction was added after preregistration and is therefore treated as exploratory.</p><p>Research Question 2 (RQ2) concerned how accurately established careless-responding indicators distinguish truthful from careless responding. The preregistered indicators were attention-check accuracy, fake-adjective accuracy, longstring, and page time.</p><p>H2a: We predicted that all indicators would distinguish T1 and T2 from OC (H2a).</p><p>H2b: For the covertly careless condition, we predicted substantially weaker discrimination than for overtly careless responding, with the possibility that some indicators might fail to distinguish truthful from covertly careless responding altogether.</p><p>The primary tests of these predictions were preregistered as between-participant comparisons conducted separately for T1 and T2. Adherence-confirmed comparisons were intended to provide the primary test because participants' adherence to the experimental instructions was assessed separately from the questionnaire-based careless-responding indicators.</p><p>Corresponding intention-to-treat analyses based only on assigned response condition were additionally preregistered, for which we expected weaker but still detectable discrimination.</p><p>Finally, the preregistration classified retest correspondence as an exploratory carelessresponding indicator, including an examination of how its performance depended on the number of repeated items. Formal comparisons of mean raw response variability across the four conditions and the evaluation of item-set and strict Baird-style response variability as carelessresponding indicators were added after preregistration and are likewise interpreted as exploratory.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Method</head><p>All procedures were approved by the responsible university ethics committee (ID 2025-10/96). The study and its confirmatory analyses were <ref type="url" target="https://osf.io/tkqdh">preregistered</ref> before data collection on June 23, 2024. The present study distinguishes the preregistered operationalization from a stricter reconstruction of the indices used by <ref type="bibr" target="#b0">Baird et al. (2017)</ref>.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Participants</head><p>Seventy-one German-speaking adults were recruited for in-person participation. Sixtyseven completed all four experimental conditions and constituted the analytic sample. At the beginning of the session, 45 participants identified as women (67.2%), 21 as men (31.3%), and one as diverse (1.5%). Participants were 18 to 72 years old (M = 28.54, SD = 12.75).</p><p>The preregistered power analysis for RQ1 assumed r = .40, a two-sided α of .01, and 80% power, yielding a target of N = 68; the complete-case sample was therefore one participant smaller than planned. For RQ2, the preregistration indicated N = 48 for detecting an AUC of .80 at α = .01 and 80% power. Although the full sample exceeded that target, adherence-restricted comparisons were smaller and are interpreted with correspondingly greater caution.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Design and Procedure</head><p>The study used a within-person crossover design. During one laboratory session, each participant completed the same questionnaire on a computer monitor under four response instructions. In two truthful conditions (T1 and T2), participants were instructed to read carefully and answer as truthfully as possible. In the overtly careless condition (OC), they were instructed to respond quickly without regard for content accuracy while omitting no items. In the covertly careless condition (CC), they received the same instruction but were additionally asked to make their response pattern look as though they had responded carefully. Condition order was randomized, and each condition was followed by a five-minute break except the final condition.</p><p>Each condition contained the same four measures: the Mini-IPIP, self-descriptions, otherdescriptions, and neutral-object attitudes. Each measure appeared on a separate questionnaire page, and the order of the four measures was randomized within each condition. The order of items within each measure was fixed. Fixed item order was necessary to calculate longstring from the administered response sequence.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Measures</head></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Mini-IPIP.</head><p>The 20-item Mini-IPIP <ref type="bibr" target="#b3">(Donnellan et al., 2006)</ref> assesses Extraversion, Agreeableness, Conscientiousness, Neuroticism, and Openness with four items per trait.</p><p>Participants indicated how accurately each statement described them on a scale from 1 (very inaccurate) to 5 (very accurate). The Mini-IPIP contributed 20 substantive responses in each condition.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Neutral-Object Attitudes.</head><p>Participants rated their satisfaction with 20 everyday objects or circumstances on a scale from 1 (dissatisfied) to 3 (satisfied), e.g., participants' local newspaper, modern art, or the way people tend to drive their car. These ratings are referred to throughout as neutral-object attitudes.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Self-Descriptions and Other-Descriptions.</head><p>Participants rated how 12 adjectives applied to themselves in four social roles: family member, friend, romantic partner, and colleague. These 48 ratings are referred to as self-descriptions. Participants rated the same nominal set of 12 adjectives for four public targets: Olaf Scholz, Angela Merkel, Heidi Klum, and Dieter Bohlen.</p><p>These 48 ratings are referred to as other-descriptions. Ratings ranged from 1 (does not apply at all) to 5 (applies completely). The adjective set contained two adjectives for each of Extraversion, Neuroticism, Agreeableness, Openness, Conscientiousness, and Honesty-Humility.</p><p>The ten Big Five adjectives were taken from <ref type="bibr" target="#b1">Borkenau and Ostendorf (1998)</ref>; the two Honesty-Humility adjectives were added for the present study.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Embedded Careless-Responding Items.</head><p>Five attention checks were embedded in the fixed sequence of the Mini-IPIP. One attention check instructed participants to leave the response blank. The remaining four were implausible statements: "I have visited every country in the world," "I was born before 1900," "I sleep less than one hour every night," and "I have never brushed my teeth." The four implausible statements were answered on the Mini-IPIP response scale. Four nonwords were used as fake adjectives: nektös, pektruiert, trekeniv, and sensant. Two fake adjectives were embedded in every role and public-target adjective list, resulting in 16 fake-adjective presentations in each condition. The intended correct response was</p><p>the "cannot answer" option. Selecting "cannot answer" and omitting the item were both represented by a missing value and could not be distinguished. A missing value was therefore scored as correct for a fake adjective.</p><p>Ten additional ratings assessed liking and knowledge of the self and public targets. These ratings were collected for preregistered exploratory analyses that are not reported in the present Method and Results sections. Table <ref type="table" target="#tab_0">1</ref> summarizes the questionnaire content. </p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Adherence Monitoring</head><p>Adherence judgments were made by the experimenter observing participants during questionnaire completion. The experimenter evaluated whether participants' observable response behavior appeared consistent with the instruction given in the respective condition. We deliberately did not specify a fixed list of behavioral cues because adherence could potentially be inferred from multiple aspects of participants' behavior, including facial expressions, eye movement, mouse movements, and response behavior more generally. Experimenters were familiar with the aims and experimental conditions of the study but did not follow a standardized cue-based coding scheme. After each condition, they additionally rated their confidence in the adherence judgment on a five-point scale (0%, 25%, 50%, 75%, or 100%).</p><p>The adherence-confirmed analyses described later included a participant in a comparison only when the participant was judged to have adhered in both conditions involved in that comparison. This restriction reduced error in the criterion used to evaluate the carelessresponding indicators. The intention-to-treat analyses included all participants irrespective of the adherence judgments. Because each condition was evaluated by one experimenter, interrater reliability could not be estimated.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Response Variability</head><p>We operationalized response variability in two ways: The preregistered item-set response variability quantified dispersion across all items within a measure. In addition, we calculated strict Baird-style response variability, which reproduced the component structure of <ref type="bibr" target="#b0">Baird et al. (2017)</ref> as closely as the present questionnaire permitted.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Item-Set Response Variability</head><p>For each participant (𝑝), condition (𝑐), and measure (𝑚), raw item-set response variability was the within-person standard deviation across all 𝐼 𝑚 responses within that measure:</p><formula xml:id="formula_0">𝑆𝐷 𝑝𝑐𝑚 𝑖𝑡𝑒𝑚-𝑠𝑒𝑡 = √ 1 𝐼 𝑚 -1 ∑ (𝑥 𝑝𝑐𝑚𝑖 -𝑥 𝑝𝑐𝑚 )² 𝐼 𝑚 𝑖 = 1<label>(1)</label></formula><p>Here, 𝑥 𝑝𝑐𝑚𝑖 denotes the response of participant (𝑝) to item (𝑖), and 𝑥 𝑝𝑐𝑚 is that participant's mean response within the respective condition and measure. Item-set response variability was therefore calculated across 20 Mini-IPIP items, 48 self-descriptions, 48 otherdescriptions, or 20 neutral-object attitudes.</p><p>Overall raw item-set response variability was calculated as an equal-weight composite of raw response variability across the Mini-IPIP, self-descriptions, other-descriptions, and neutralobject attitudes. Mini-IPIP responses retained their original coding for this calculation. Raw within-person standard deviations were standardized separately for each measure. For the ROC analyses, the reference distribution pooled observations from T1 and T2, as shown in Equation</p><p>(2). For the repeated-measures ANOVAs, the reference distribution instead pooled observations from all four conditions. Standardization parameters were estimated using the full analytic sample and retained for adherence-restricted analyses. Overall scores were calculated by averaging the available standardized measure scores; Equation (3) shows the calculation when all four scores were available.:</p><formula xml:id="formula_1">𝑧𝑆𝐷 𝑝𝑐𝑚 𝑖𝑡𝑒𝑚-𝑠𝑒𝑡 = 𝑆𝐷 𝑝𝑐𝑚 𝑖𝑡𝑒𝑚 -𝑠𝑒𝑡 -𝑆𝐷 𝑚 ,𝑇1+𝑇2 𝑠 𝑆𝐷,𝑚,𝑇1+𝑇2<label>(2)</label></formula><p>𝑅𝑉 𝑝𝑐 𝑖𝑡𝑒𝑚-𝑠𝑒𝑡 ,𝑟𝑎𝑤 = (𝑧𝑆𝐷 𝑝𝑐,𝐼𝑃𝐼𝑃 𝑖𝑡𝑒𝑚-𝑠𝑒𝑡 + 𝑧𝑆𝐷 𝑝𝑐,𝑆𝑒𝑙𝑓 𝑖𝑡𝑒𝑚-𝑠𝑒𝑡 + 𝑧𝑆𝐷 𝑝𝑐,𝑂𝑡ℎ𝑒𝑟 𝑖𝑡𝑒𝑚-𝑠𝑒𝑡 + 𝑧𝑆𝐷 𝑝𝑐,𝑁𝑒𝑢𝑡𝑟𝑎𝑙 𝑖𝑡𝑒𝑚-𝑠𝑒𝑡 )/4 (3) Because the range of possible response variability depends partly on a participant's mean response level, we additionally calculated corrected item-set response variability. Separately within every condition and measure, raw item-set response variability was regressed across participants on the corresponding response mean and its squared value: 𝑆𝐷 𝑝𝑐𝑚 𝑖𝑡𝑒𝑚-𝑠𝑒𝑡 = 𝛽 0,𝑐𝑚 + 𝛽 1,𝑐𝑚 𝑥 𝑝𝑐𝑚 + 𝛽 2,𝑐𝑚 𝑥 𝑝𝑐𝑚 2 + 𝜀 𝑝𝑐𝑚 𝑖𝑡𝑒𝑚-𝑠𝑒𝑡</p><formula xml:id="formula_2">𝜀 𝑝𝑐𝑚 𝑖𝑡𝑒𝑚 = 𝑅𝑉 𝑝𝑐𝑚 𝑖𝑡𝑒𝑚-𝑠𝑒𝑡 ,𝑐𝑜𝑟𝑟<label>(4)</label></formula><p>Corrected item-set response variability represents the extent to which a participant responded more or less variably than expected given their mean response level within that condition and measure. Because these residuals have a mean of approximately zero by construction, their mean levels were not interpreted.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Strict Baird-Style Response Variability</head><p>Strict Baird-style response variability was calculated within substantively matched components rather than across the complete item set. For participant (𝑝), condition (𝑐), and measure (𝑚), and domain (𝑑), raw component-specific variability was:</p><formula xml:id="formula_4">𝑆𝐷 𝑝𝑐𝑚𝑑 𝐵𝑎𝑖𝑟𝑑 = √ 1 𝐼 𝑚𝑑 -1 ∑ (𝑥 𝑝𝑐𝑚𝑑𝑖 -𝑥 𝑝𝑐𝑚𝑑 )² 𝐼 𝑚𝑑 𝑖 = 1 (<label>6</label></formula><formula xml:id="formula_5">)</formula><p>The definition of a domain (𝑑) depended on the measure. For the Mini-IPIP, negatively keyed items were first reverse-scored, and variability was calculated separately across the four items belonging to each of the Big Five personality traits. For self-descriptions, variability was calculated separately for each of the 12 adjectives across the four social roles. For otherdescriptions, variability was calculated separately for each of 11 content-matched adjectives across the four public targets. The variable labelled Agree_2 was excluded because its wording accidentally varied between "rechthaberisch" and "egoistisch" across questionnaire blocks. The four corresponding ratings remained included in the item-set calculation.. For neutral-object attitudes, all 20 objects constituted a single component; consequently, item-set and strict Bairdstyle response variability were identical for this measure. Because of this, strict Baird -style response variability in our study design was consequently calculated over fewer items in almost all instances, potentially limiting reliability. The raw strict Baird -style response variability for each measure was then obtained by averaging the component-specific variability:</p><formula xml:id="formula_6">𝑆𝐷 𝑝𝑐𝑚 𝐵𝑎𝑖𝑟𝑑 = 1 𝐷 𝑚 ∑ 𝑆𝐷 𝑝𝑐𝑚𝑑 𝐵𝑎𝑖𝑟𝑑 𝐷 𝑚 𝑑=1 (7)</formula><p>Overall raw strict Baird-style response variability was calculated by standardizing the four measure-specific raw variability scores and averaging the available standardized scores.</p><p>Standardization followed the same analysis-specific rules described for item-set response variability: the reference distribution pooled T1 and T2 for ROC analyses and all four conditions for repeated-measures ANOVAs. Reference parameters were estimated using the full analytic sample and retained for adherence-restricted analyses. Equation (8) shows the ROC standardization, and Equation ( <ref type="formula" target="#formula_8">9</ref>) shows the composite calculation when all four measure scores were available.:</p><formula xml:id="formula_7">𝑧𝑆𝐷 𝑝𝑐𝑚 𝐵𝑎𝑖𝑟𝑑 = 𝑆𝐷 𝑝𝑐𝑚 𝐵𝑎𝑖𝑟𝑑 -𝑆𝐷 𝑚,𝑇1+𝑇2 𝑠 𝑆𝐷,𝑚,𝑇1+𝑇2<label>(8)</label></formula><formula xml:id="formula_8">𝑅𝑉 𝑝𝑐 𝐵𝑎𝑖𝑟𝑑,𝑟𝑎𝑤 = (𝑧𝑆𝐷 𝑝𝑐,𝐼𝑃𝐼𝑃 𝐵𝑎𝑖𝑟𝑑 + 𝑧𝑆𝐷 𝑝𝑐,𝑆𝑒𝑙𝑓 𝐵𝑎𝑖𝑟𝑑 + 𝑧𝑆𝐷 𝑝𝑐,𝑂𝑡ℎ𝑒𝑟 𝐵𝑎𝑖𝑟𝑑 + 𝑧𝑆𝐷 𝑝𝑐,𝑁𝑒𝑢𝑡𝑟𝑎𝑙 𝐵𝑎𝑖𝑟𝑑 )/4<label>(9)</label></formula><p>Each component-specific standard deviation was corrected separately for its association with the corresponding component mean and squared mean:</p><formula xml:id="formula_9">𝑆𝐷 𝑝𝑐𝑚𝑑 𝐵𝑎𝑖𝑟𝑑 = 𝛽 0,𝑐𝑚𝑑 + 𝛽 1,𝑐𝑚𝑑 𝑥 𝑝𝑐𝑚𝑑 + 𝛽 2,𝑐𝑚𝑑 𝑥 𝑝𝑐𝑚𝑑 2 + 𝜀 𝑝𝑐𝑚𝑑 𝐵𝑎𝑖𝑟𝑑 (<label>10</label></formula><formula xml:id="formula_10">)</formula><p>Corrected strict Baird-style response variability for a measure was then obtained by averaging the component-specific residuals:</p><formula xml:id="formula_11">𝑅𝑉 𝑝𝑐𝑚 𝐵𝑎𝑖𝑟𝑑,𝑐𝑜𝑟𝑟 = 1 𝐷 𝑚 ∑ 𝜀 𝑝𝑐𝑚𝑑 𝐵𝑎𝑖𝑟𝑑 𝐷 𝑚 𝑑=1 (11)</formula><p>Item-set response variability and strict Baird-style response variability answer different questions: Item-set response variability indicates how widely a participant's responses differ across all items within a measure. Strict Baird-style response variability indicates how widely a participant's responses differ within a trait or across roles or public targets for the same adjective. Results obtained with the two calculations are therefore reported separately.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Careless-Responding Indicators</head><p>Attention-Check Accuracy. The first attention check was scored as correct when it was left blank, as instructed. Each of the four implausible statements was scored as correct when the participant selected 1 (very inaccurate). Attention-check accuracy was the number of correct responses and ranged from 0 to 5.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Fake-Adjective Accuracy.</head><p>Fake-adjective accuracy was the number of the 16 fakeadjective presentations for which the response was missing. As explained above, the data did not distinguish selection of "cannot answer" from a genuinely omitted response. </p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Data Analysis</head></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Descriptive Response Analysis</head><p>Itemwise response correlations and personwise response-profile correlations were calculated for descriptive purposes using 132 content-matched substantive responses per condition. The four public-target Agree_2 responses were excluded from the original 136 substantive responses because their wording was not consistent across questionnaire blocks. For an itemwise response correlation, responses to one content-matched item were correlated across participants between two conditions. The mean of the 132 itemwise response correlations was then calculated for each pair of conditions. For a personwise response-profile correlation, the 132 content-matched responses were correlated between two conditions separately within each participant. The mean of these personwise response-profile correlations was then calculated.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Cross-Measure Correlations and T1-T2 Stability</head><p>The confirmatory test of Hypothesis 1 comprised the six Pearson correlations among corrected item-set response variability for the Mini-IPIP, self-descriptions, other-descriptions, and neutral-object attitudes, calculated separately in T1 and T2. Correlations for corrected strict Baird-style response variability are reported separately.</p><p>T1-T2 stability was defined as the Pearson correlation of (item-set) corrected response variability between T1 and T2 within the same measure. Disattenuated cross-measure correlations divided each observed cross-measure correlation by the square root of the product of the two corresponding T1-T2 stability coefficients. These preregistered disattenuated correlations were exploratory and were not part of <ref type="bibr">Baird et al.'s (2017)</ref> original analysis.</p><p>Cross-condition correlations involving OC and CC tested the preregistered exploratory expectation that response variability would not remain as stable between truthful and careless conditions. Overall corrected item-set and strict Baird-style response variability were calculated by standardizing the four corrected response-variability values within each condition and averaging them with equal weights.</p><p>Mean differences in overall raw response variability across T1, T2, OC, and CC were examined with repeated-measures ANOVAs using Greenhouse-Geisser-adjusted degrees of freedom and p values. Each analysis included participants with available scores in all f our conditions for the outcome being analysed. These analyses were repeated among participants judged adherent in all four conditions.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Accuracy of Careless-Responding Indicators to Distinguish Conditions</head><p>The primary ROC analyses retained the preregistered between-participant comparison. In each allocation, approximately half of the eligible participants contributed their responses from the relevant truthful condition and the remaining participants contributed their responses from OC or CC. No participant contributed responses from both conditions within an allocation. The analysis summarized 2,000 reproducible balanced allocations rather than relying on one arbitrary allocation. T1-OC, T1-CC, T2-OC, and T2-CC were analyzed separately. Eligibility was determined separately for each indicator and comparison. Participants were included only if they had defined scores for the indicator in both compared conditions. This restriction was applied before participant allocation and, for adherence-confirmed analyses, in addition to requiring adherence in both conditions. Consequently, effective sample sizes could differ between indicators.</p><p>The adherence-confirmed analyses were primary. Intention-to-treat analyses including all participants were secondary. Complementary within-person AUCs were calculated from both records of each participant, with 95% confidence intervals based on 3,000 participant bootstraps.</p><p>All indicators were oriented so that values above .50 indicated that higher oriented scores were associated with truthful responding. Longstring was therefore reversed.</p><p>For each allocation and indicator, the cutoff that maximized the Youden index (sensitivity + specificity -1) was selected. Sensitivity, specificity, positive predictive value, and negative predictive value were calculated at that cutoff and then averaged across allocations.</p><p>Because the cutoffs were selected and evaluated in the same data and differed across allocations, they are descriptive and are not presented as externally validated recommendations.</p><p>Exploratorily, retest correspondence was calculated using 1,000 random Mini-IPIP item subsets at each reduced length of 3, 5, 7, and 10 items, and using all 20 items. For each subset, AUC was calculated using both condition records from participants with d efined retest scores in both compared conditions. AUCs were then averaged across item subsets for each reduced item count. The 20-item AUC was calculated once using all items.</p><p>Pearson correlations among the oriented careless-responding indicators were calculated separately in each condition. An optimized combination of indicators was not estimated because the available sample did not provide an independent validation sample.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Non-preregistered Analyses</head><p>The strict Baird-style calculation, the repeated-allocation implementation, the repeatedmeasures ANOVAs, the use of response variability as a careless-responding indicator, and the explicit separation of itemwise response correlations from personwise response-profile correlations were additions or corrections to the preregistered analysis.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Results</head></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Response Variability Analysis</head></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Adherence and Response Correspondence</head><p>The experimenter judged 66 of 67 participants adherent in T1, 66 adherent in T2, 41 adherent in OC, and 45 adherent in CC. Twenty-nine participants were judged adherent in all four conditions. Requiring adherence in both conditions involved in a comparison resulted in adherence-confirmed samples of n = 40 for T1-OC, n = 45 for T1-CC, n = 41 for T2-OC, and n = 44 for T2-CC.</p><p>Across the 132 content-matched items, the mean itemwise response correlation was .75 between T1 and T2. It was substantially lower between a truthful and a careless condition, ranging from .35 ~ .38. The corresponding mean personwise response-profile correlation was r = .86 between T1 and T2 and ranged from r = .50 ~ .54 between a truthful and a careless condition (Table <ref type="table" target="#tab_1">2</ref>). This means that, even in the two careless conditions, the participants still seemed to consider item content somewhat. At the same time, the difference between the .75 and the .35 ~ .38 correlations clearly indicates that the participants considered item content much more when instructed to respond truthfully. Note. Itemwise response correlations were calculated across participants for each of 132 content-matched items and then averaged. Personwise response-profile correlations were calculated across 132 responses within each participant and then averaged.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Cross-Measure Correlations of Corrected Response Variability</head><p>The six cross-measure correlations of corrected item-set response variability were all positive in T1 and T2 (Table <ref type="table" target="#tab_2">3</ref>). They averaged r = .40 in T1 and r = .45 in T2, closely matching the preregistered expectation of approximately r = .40. At α = .01, three of the six correlations were significant in T1 and five were significant in T2. The largest correlation in both conditions was between self-descriptions and other-descriptions, r = .64 in T1 and r = .60 in T2.</p><p>Considering the shared item-set between self-and other-descriptions, this points towards stronger consistency in response variability when the same items are administered, even if the target is different.</p><p>The average magnitude matched the preregistered prediction, but only eight of the 12 individual correlations met the preregistered α = .01 threshold. Hypothesis 1 therefore received substantial but incomplete support for corrected item-set response variability.</p><p>The exploratory results for corrected strict Baird -style response variability were weaker.</p><p>The six cross-measure correlations averaged r = .20 in T1 and r = .26 in T2. Only the correlation between self-descriptions and other-descriptions met α = .01 in either condition, r = .42 in T1 and r = .47 in T2. Thus, the conceptual replication obtained with corrected item-set response variability did not extend fully to consistent cross-measure correlations of corrected strict Bairdstyle response variability. Despite these differences in cross-measure correlations, the two operationalizations were themselves strongly associated at the participant level. Overall corrected item-set response variability correlated with overall corrected strict Baird -style response variability at r = .77, 95% CI [.65, .85], in T1; r = .80, 95% CI [.69, .87], in T2; r = .82, 95% CI [.72, .88], in OC; and r = .80, 95% CI [.69, .87], in CC (all ps &lt; .001). Thus, although the two operationalizations differed in how strongly response variability generalized across measures, they largely preserved participants' relative standing in overall response variability.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>T1-T2 Stability and Correlations With the Careless Conditions</head><p>Corrected item-set response variability showed high T1-T2 stability in all four measures, with correlations ranging from r = .82 ~ .94 (Table <ref type="table">4</ref>). The overall corrected item-set response variability value (i.e., using equal-weight composites of the four measures) had a T1-T2 correlation of r = .92. Corrected strict Baird-style response variability also showed substantial T1-T2 stability, with correlations ranging from r = .74 ~ .93 and an overall correlation of r = .83.</p><p>Table 4 T1-T2 Stability of Corrected Response Variability Measure Item-set Strict Baird-style Mini-IPIP .82 [.73, .89] .74 [.60, .83] Self-descriptions .94 [.90, .96] .86 [.78, .91] Other-descriptions .84 [.74, .90] .75 [.62, .84] Neutral-object attitudes .93 [.88, .95] .93 [.88, .95] Overall .92 [.87, .95] .83 [.74, .89] Note. Values are T1-T2 Pearson correlations with 95% confidence intervals. The overall values are equal-weight composites of the four measures. For neutral-object attitudes, item-set = strict Baird-style response variability.</p><p>Contrary to the preregistered expectation, corrected response variability remained correlated between the truthful and careless conditions. For overall corrected item-set response variability, the correlations were r = .55 for T1-OC, r = .65 for T1-CC, r = .49 for T2-OC, and r = .65 for T2-CC. The corresponding correlations for overall corrected strict Baird -style response variability were r = .49, .54, .39, and .62. Descriptively, corrected response variability was more strongly correlated between a truthful condition and CC than between a truthful condition and OC, particularly when T2 was the truthful condition. This would imply that trying to hide careless responding in turn produces more similar response variability than being overtly careless. OC and CC were also correlated for overall corrected item-set response variability, r = .72, and overall corrected strict Baird-style response variability, r = .65.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Differences in Overall Raw Response Variability Across Conditions</head><p>Overall raw item-set response variability differed across the four conditions (Table <ref type="table" target="#tab_3">5</ref>), with higher variability in T1 and T2 than in OC and CC, F(1.48, 97.70) = 22.43, p &lt; .001, partial η² = .254. The condition effect remained significant among the 29 participants judged adherent in all four conditions, F(1.41, 39.42) = 12.48, p &lt; .001, partial η² = .308. At α = .01, the measurespecific condition effects were significant for the Mini-IPIP, self-descriptions, and neutral-object attitudes, but not for other-descriptions, p = .020.</p><p>Overall raw strict Baird-style response variability showed a different pattern. The overall value also differed across conditions, F(1.90, 125.23) = 7.50, p = .001, partial η² = .102, but it was highest in CC rather than in T1 or T2. At α = .01, the measure-specific condition effects were significant for the Mini-IPIP, self-descriptions, and neutral-object attitudes, but once again not for other-descriptions. The overall condition effect did not meet α = .01 among the participants judged adherent in all four conditions, F(2.05, 57.50) = 3.10, p = .051, partial η² = .100. Thus, careless responding was associated with lower overall raw item-set response variability, whereas covertly careless responding was associated with higher overall raw strict Baird-style response variability. </p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Careless Responding Analysis</head><p>In the adherence-confirmed T1-OC and T2-OC comparisons, page time showed the strongest ability to distinguish truthful from overtly careless responding, with AUCs of .88 and .87. Attention-check accuracy and fake-adjective accuracy produced AUCs from .72 to .74.</p><p>Longstring produced AUCs of .57 and .56, and its allocation ranges included .50. Our prediction that every preregistered careless-responding indicator would distinguish truthful from overtly careless responding was therefore only partly supported. Figure <ref type="figure" target="#fig_1">1</ref> showcases the mean AUCs from the preregistered between-participant design, implemented with repeated balanced allocations. Table <ref type="table">6</ref> in the <ref type="url" target="https://osf.io/tkqdh">supplement</ref> contains the corresponding mean values. Mean AUCs for Careless-Responding Indicators in the Primary Adherence-Confirmed Analyses Retest correspondence, which was a preregistered exploratory indicator, produced AUCs of .76 and .78 in the adherence-confirmed OC comparisons. Overall raw item-set response variability produced AUCs of .69 and .71, whereas raw Mini-IPIP response variability produced AUCs of .60 and .59. Overall raw strict Baird-style response variability was close to chance, with AUCs of .54 and .57. Overall, page time resulted in the highest average AUCs for adherence-confirmed analyses, whereas retest correspondence resulted in the highest average AUCs for the intention-</p><p>to-treat analyses. The preregistered expectation that the careless-responding indicators would distinguish the truthful conditions from CC less accurately than from OC was not consistently supported. Page time was slightly less accurate for CC than for OC, with adherence-confirmed AUCs of .84 for both truthful conditions. In contrast, attention-check accuracy and fake-adjective accuracy produced higher AUCs for CC (.78-.79) than for OC (.72-.74). Longstring also produced higher, although still modest, AUCs for CC (.65) than for OC (.56-.57). Retest correspondence produced AUCs of .77 for both CC comparisons. Overall raw item-set response variability produced AUCs of .66 for the adherenceconfirmed CC comparisons. Overall raw strict Baird -style response variability produced AUCs below .50 (.37 and .36) because raw strict Baird-style response variability was higher, rather than lower, in CC. Strict Baird-style response variability therefore did not function as a low-responsevariability indicator of covertly careless responding.</p><p>Adherence-confirmed AUCs were generally higher than the corresponding intention-totreat AUCs, particularly for page time. This difference was not uniform across all indicators. The complementary within-person analyses produced the same ordering of the indicators.</p><p>Values for sensitivity, specificity, positive predictive value, and negative predictive value at the Youden-optimal cutoff are reported in Table <ref type="table">7</ref> for the primary adherence-confirmed analyses in the <ref type="url" target="https://osf.io/tkqdh">supplement</ref>. Figure <ref type="figure">2</ref> in the <ref type="url" target="https://osf.io/tkqdh">supplement</ref> displays a ROC-analysis of one random subsample of adherence-confirmed analyses for all careless responding indicators.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Retest Correspondence by Number of Repeated Items</head><p>The ability of retest correspondence to distinguish truthful from careless responding increased as more Mini-IPIP items were repeated (Table <ref type="table" target="#tab_4">8</ref>). In the adherence-confirmed analyses, mean AUCs ranged from .68~.69 with three items, .71~.73 with five items, .73~.75 with seven items, .74~.76 with ten items, and .76~.78 with all 20 items. The item-subset distributions overlapped, indicating a gradual increase rather than a clear minimum number of repeated items. </p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Correlations Among the Careless-Responding Indicators</head><p>The careless-responding indicators were not interchangeable. Correlations among the oriented indicators were generally small to moderate in T1 and T2. The strongest correlations in the careless conditions were between attention-check accuracy and retest correspondence, r = .79 in OC and r = .81 in CC. Page time correlated with fake-adjective accuracy at r = .61 in OC and r = .48 in CC. Reversed longstring correlated negatively with raw Mini-IPIP response variability in CC, r = .81. The complete correlation matrices are reported in the online <ref type="url" target="https://osf.io/tkqdh">supplement</ref>. An optimized combination of the indicators was not calculated because its performance could not be evaluated in an independent validation sample.</p><p>target-specific adjective blocks, contrary to our preregistered expectation. Notably, covertly careless responding showed higher correlations with truthful responding than overt carelessness, and stronger correlations for response variability than for response content. Whereas personwise response-profile correlations with truthful conditions were only slightly higher for CC (.53~.54) than for OC (.50), correlations of overall corrected item-set response variability reached r = .65 for both truthful-CC comparisons compared with rs = .49~.55 for truthful-OC comparisons.</p><p>If careless responding simply replaced meaningful response patterns with arbitrary noise, one would expect little or no correspondence between truthful and careless variability profiles.</p><p>Instead, the present results suggest that even under careless instructions, participants retained characteristic ways of using the response scale. Participants instructed to hide their carelessness in particular showed variability similar to truthful response patterns without reproducing their substantive content to the same extent. This would be consistent with instructions given in the CC condition, asking participants to make their responses appear careful while responding without regard to content accuracy. A complementary explanation is carelessness for careless instructions. Whereas 66 of 67 participants were judged adherent in each truthful condition, only 41 were judged adherent in OC and 45 in CC. Some of the observed continuity may therefore reflect participants partially reverting to ordinary, content-based responding.</p><p>Third, the results regarding careless-responding indicators were consistent with <ref type="bibr" target="#b6">Goldammer et al. (2020)</ref>, broadly encouraging, but also revealed important differences between indicators. Page time showed the strongest discrimination in the adherence-confirmed comparisons, whereas attention-check accuracy, and fake-adjective accuracy also provided useful discrimination. Retest correspondence also performed well, with adherence-confirmed AUCs of .76~.78. This indicator builds on the established logic of response-consistency measures, such as personal reliability, which identify carelessness from contradictions within an individual's response pattern <ref type="bibr" target="#b6">(Goldammer et al., 2020)</ref>. In contrast to conventional personalreliability indices, however, the present approach assessed correspondence between responses to the same items across repeated administrations. Its diagnostic performance increased gradually with the number of repeated items, suggesting that even relatively small sets of repeated items may provide useful information.</p><p>Response variability itself provided a more differentiated picture. Overall raw item-set response variability showed moderate discrimination between truthful and careless records, whereas raw Mini-IPIP variability alone performed only weakly. Most notably, strict Baird-style response variability did not function as a straightforward low-variability indicator of carelessness: It was approximately at chance for overt carelessness and reversed direction under covert carelessness because participants in CC showed greater strict Baird-style variability than truthful participants. Thus, carelessness does not appear to produce a uniform reduction (or increase) in response variability.</p><p>Longstring showed comparatively weak discrimination in the present study, particularly for overtly careless responding. This finding is consistent with <ref type="bibr" target="#b6">Goldammer et al. (2020)</ref>, who likewise reported weak performance of longstring under experimentally induced carelessness.</p><p>However, the present implementation was based on a single relatively short sequence of items and therefore provides a limited test of the broader utility of longstring indices.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Adherence Monitoring</head><p>A particularly informative feature of the present study was the direct monitoring of participants' adherence to the assigned response instructions. Adherence was nearly complete in both truthful conditions, whereas substantially fewer participants were jud ged adherent in the overtly and covertly careless conditions. One possible explanation is that intentionally responding carelessly is a difficult task. Participants may have found it difficult to suppress careful responding or to maintain a (consistent) careless response strategy throughout the survey.</p><p>Experimental assignment to a careless-response condition should therefore not automatically be treated as equivalent to actually producing careless response behavior.</p><p>The adherence-confirmed analyses support the usefulness of distinguishing assigned condition from observed adherence: Across indicators, AUCs were generally higher in the adherence-confirmed analyses than in the corresponding intention-to-treat analyses, particularly for page time, although this improvement was not uniform across all indicators. Future experimental validation studies of careless-responding indicators may therefore benefit from incorporating some form of behavioral adherence monitoring.</p><p>Finally, adherence monitoring in the present study required relatively little specialized training, but it did require continuous observation of participants during an in-person laboratory session. Its main practical limitation is therefore not extensive rater training but the personnel and logistical demands associated with direct observation, which may limit its scalability to larger and especially fully remote studies.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Limitations</head><p>Several limitations should be considered. First, the present study was a conceptual rather than direct replication of <ref type="bibr" target="#b0">Baird et al. (2017)</ref>. Although the exploratory strict Baird -style operationalization reconstructed their component-based calculation as closely as the present design permitted, the underlying measures differed and several variability components contained considerably fewer responses. The resulting estimates may therefore have been less reliable, which likely contributed to the smaller cross-measure associations observed for the strict Bairdstyle operationalization.</p><p>Second, participants completed the same questionnaire four times within a single laboratory session. Although condition order was randomized, repeated exposure may have introduced memory, practice, fatigue, or other carryover effects. Such effects could have increased correspondence between conditions, including T1-T2 stability and retest correspondence, although randomization prevented them from being systematically tied to a particular condition order.</p><p>Third, adherence judgments were based on experimenter observation rather than a standardized coding scheme, and each condition was evaluated by only one experimenter, thus resulting in no way to estimate interrater reliability.</p><p>Lastly, the covertly careless instruction deliberately left participants free to determine how to hide their carelessness. Consequently, participants may have used different strategies, such as increasing response variability, approximating previously used response patterns, or responding quickly while trying to avoid obvious repetitive patterns. This heterogeneity was an intended feature of the manipulation rather than nonadherence per se, but the present data do not allow us to identify which concealment strategies individual participants used. The mechanisms underlying the distinctive response pattern observed in CC therefore remain uncertain.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Social Impact &amp; Responsibility</head><p>Careless-responding indicators are commonly used to identify or exclude questionnaire records considered to be of insufficient quality. Such classifications can have consequences for whose responses are retained and represented in scientific datasets. The present findings caution against interpreting unusual response patterns as direct evidence of carelessness: Different indicators showed substantially different diagnostic performance, and the direction and usefulness of response variability depended on how it was operationalized and on the type of careless responding. We therefore discourage using any single indicator or universal cutoff as sufficient evidence for excluding individual participants without validation in the population, questionnaire, and administration context in which it is applied. The study did not examine whether the performance of careless-responding indicators differs across demographic, linguistic, socioeconomic, neurodivergent, disabled, or other participant groups. Consequently, the present findings should not be interpreted as establishing the fairness or generalizability of these indicators across such groups.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Implications</head><p>The present findings highlight that response variability should not be interpreted uniformly, but rather that individual differences in response variability were stable across repeated assessments, generalized across measures and even remained substantially consistent between truthful vs. careless experimental conditions. This strongly supports the conclusions by <ref type="bibr" target="#b0">Baird et al. (2017)</ref> and <ref type="bibr" target="#b13">Nestler et al. (2021)</ref> that response variability contains stable respondentspecific information.</p><p>The association with careless responding further clarifies these results. Overall item-set variability decreased under careless instructions, whereas strict Baird -style variability increased under covertly careless responding. Response variability may therefore reflect both stable response tendencies and features of the immediate response process at the same time.</p><p>For researchers concerned with data quality, the findings further suggest that response variability is best considered alongside other careless-responding indicators rather than as a standalone criterion. Page time, retest correspondence, attention checks, and fake-adjective accuracy generally provided stronger discrimination, whereas longstring was less informative in the present design.</p><p>In conclusion, these findings underscore that response variability is neither purely substantive nor purely artifactual, but reflects both stable characteristics of respondents and characteristics of the response process.</p></div><figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_0"><head>Longstring.</head><figDesc>Longstring was the largest number of consecutive identical responses in the exact administered sequence of the 20 Mini-IPIP items and five embedded attention checks. This sequence was selected because it formed a fixed series of items with the same five-point response scale. A missing response interrupted a longstring. Larger longstring values indicated more repetitive responding. Page Time. Page time was the sum of the recorded times for the four pages containing the Mini-IPIP, self-descriptions, other-descriptions, and neutral-object attitudes. The instruction page and the page following the four measures were excluded. Each condition contained the same 167 responses. Retest Correspondence. Retest correspondence was the within-person Pearson correlation between responses to the same Mini-IPIP items in two conditions. Both records in an ROC comparison were correlated with a common truthful condition. T2 was used as the common truthful condition when T1 was the truthful condition in the ROC comparison: T1 was correlated with T2, and OC or CC was also correlated with T2. T1 was used as the common truthful condition when T2 was the truthful condition in the ROC comparison. Retest correspondence was calculated using all 20 Mini-IPIP items and, exploratorily, using random subsets of 3, 5, 7, and 10 items. Response Variability as a Careless-Responding Indicator. Three raw responsevariability indicators were evaluated exploratorily: Raw Mini-IPIP response variability was the within-person standard deviation across the 20 Mini-IPIP responses (𝑆𝐷 𝑝𝑐,𝐼𝑃𝐼𝑃 𝑖𝑡𝑒𝑚-𝑠𝑒𝑡 ). Additionally, we tested both the overall raw item-set response variability (𝑅𝑉 𝑝𝑐 𝑖𝑡𝑒𝑚-𝑠𝑒𝑡 ,𝑟𝑎𝑤 ) and the overall raw Baird-style response variability (𝑅𝑉 𝑝𝑐 𝐵𝑎𝑖𝑟𝑑 ,𝑟𝑎𝑤 ).</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_1"><head>Figure 1 Mean</head><label>1</label><figDesc>Figure1</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" type="table" xml:id="tab_0"><head>Table 1</head><label>1</label><figDesc>Questionnaire Components Within Each ConditionThe four substantive domains sum to 136 profile items. With checks, nonwords, and liking/knowing ratings, each condition contained 167 content responses.</figDesc><table><row><cell>Component</cell><cell>Item Presentations per Condition</cell><cell>Scale</cell></row><row><cell>Mini-IPIP</cell><cell>20</cell><cell>1-5</cell></row></table><note><p>Note.</p></note></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" type="table" xml:id="tab_1"><head>Table 2</head><label>2</label><figDesc>Response Correspondence Between Conditions</figDesc><table><row><cell cols="2">Conditions Mean itemwise response correlation</cell><cell>Mean personwise response-profile correlation</cell></row><row><cell>T1-T2</cell><cell>.75</cell><cell>.86</cell></row><row><cell>T1-OC</cell><cell>.35</cell><cell>.50</cell></row><row><cell>T1-CC</cell><cell>.37</cell><cell>.53</cell></row><row><cell>T2-OC</cell><cell>.35</cell><cell>.50</cell></row><row><cell>T2-CC</cell><cell>.38</cell><cell>.54</cell></row><row><cell>OC-CC</cell><cell>.30</cell><cell>.40</cell></row></table></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" type="table" xml:id="tab_2"><head>Table 3</head><label>3</label><figDesc>Cross-Measure Correlations of Corrected Response VariabilityNote. Values are Pearson correlations with 95% confidence intervals. item-set = corrected item-set response variability; Strict Baird-style = corrected strict Baird-style response variability. Pairwise ns ranged from 65 to 67. Bold values met the preregistered α = .01 threshold.However, given the smaller item-set in this study compared to Baird et al.'s original item set, it is plausible that the strict Baird-style response variability might be subject to limited reliability which in theory leads to expectedly lower effects using the strict Baird-style response</figDesc><table><row><cell>Measures</cell><cell>Item-set T1</cell><cell>Item-set T2</cell><cell>Strict Baird-style T1</cell><cell>Strict Baird-style T2</cell></row><row><cell>Mini-IPIP Self-descriptions</cell><cell>.53 [.33, .68]</cell><cell>.60 [.42, .73]</cell><cell>.28 [.04, .49]</cell><cell>.15 [-.09, .38]</cell></row><row><cell>Mini-IPIP Other-descriptions</cell><cell>.37 [.13, .56]</cell><cell>.55 [.36, .70]</cell><cell>.21 [-.03, .44]</cell><cell>.23 [-.02, .44]</cell></row><row><cell>Mini-IPIP Neutral-object-attitudes</cell><cell>.24 [.00, .46]</cell><cell>.27 [.03, .48]</cell><cell>.08 [-.16, .31]</cell><cell>.20 [-.04, .42]</cell></row></table><note><p>variability. The preregistered disattenuated correlations, correcting for this limitation, led to the same substantive conclusion. For corrected item-set response variability, the mean disattenuated correlation was .46 in T1 and .52 in T2. For corrected strict Baird -style response variability, the corresponding means were .25 and .32.</p></note></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" type="table" xml:id="tab_3"><head>Table 5</head><label>5</label><figDesc>Raw Response Variability Across Conditions Regardless of Adherence by Measure</figDesc><table><row><cell>Operationalization and measure</cell><cell>T1</cell><cell>T2</cell><cell>OC</cell><cell>CC</cell><cell>F (GG df)</cell><cell>p</cell><cell>Partial η²</cell></row><row><cell>Item-set: Mini-IPIP</cell><cell>1.27</cell><cell cols="2">1.26 1.16</cell><cell>1.03</cell><cell>15.44 (1.68, 109.07)</cell><cell>&lt; .001</cell><cell>.192</cell></row><row><cell>Item-set: Self-descriptions</cell><cell>1.24</cell><cell cols="2">1.23 1.02</cell><cell>1.16</cell><cell>12.95 (1.48, 93.43)</cell><cell>&lt; .001</cell><cell>.171</cell></row><row><cell>Item-set: Other-descriptions</cell><cell>1.14</cell><cell cols="2">1.16 1.04</cell><cell>1.11</cell><cell>4.47 (1.62, 97.25)</cell><cell>.020</cell><cell>.069</cell></row></table><note><p>Note.</p><p>Values for the four measures are mean within-person standard deviations. Overall values are equal-weight composites after the four measures were standardized on a common scale; negative overall values therefore indicate values below the grand mean rather than negative standard deviations. Tests used Greenhouse-Geisser-adjusted degrees of freedom and p values. Completecase ns ranged from 61 to 67.</p></note></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" type="table" xml:id="tab_4"><head>Table 8</head><label>8</label><figDesc>AUCs for Retest Correspondence by Number of Repeated Mini-IPIP ItemsValues are mean AUCs in the adherence-confirmed analyses. For 3, 5, 7, and 10 items, values were averaged across random item subsets. The 20-item values used all available Mini-IPIP items.</figDesc><table><row><cell>Repeated items</cell><cell>T1-OC</cell><cell>T1-CC</cell><cell>T2-OC</cell><cell>T2-CC</cell></row><row><cell>3</cell><cell>.68</cell><cell>.68</cell><cell>.68</cell><cell>.69</cell></row><row><cell>5</cell><cell>.71</cell><cell>.72</cell><cell>.72</cell><cell>.73</cell></row><row><cell>7</cell><cell>.73</cell><cell>.74</cell><cell>.74</cell><cell>.75</cell></row><row><cell>10</cell><cell>.74</cell><cell>.76</cell><cell>.75</cell><cell>.76</cell></row><row><cell>20</cell><cell>.76</cell><cell>.77</cell><cell>.78</cell><cell>.77</cell></row><row><cell>Note.</cell><cell></cell><cell></cell><cell></cell><cell></cell></row></table></figure>
+		</body>
+		<back>
+
+			<div type="funding">
+<div><head>Funding statement</head><p>This study did not receive any external funding.</p></div>
+<div><head>AI Usage Disclosure</head><p>ChatGPT (GPT 5.6 Sol &amp; GPT-6 Astra) was used to refine writing and annotate the Rscript. The authors checked all content and verified it. No other <rs type="grantName">AI use needs</rs> to be declared.</p></div>
+			</div>
+			<listOrg type="funding">
+				<org type="funding" xml:id="_Sr2jQt5">
+					<orgName type="grant-name">AI use needs</orgName>
+				</org>
+			</listOrg>
+
+			<div type="availability">
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Data Availability</head><p>All materials (data, R code, SoSciSurvey import, ethics approval) are available in the supplementary files.</p></div>
+			</div>
+
+
+			<div type="conflict">
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Declaration of conflicting interest</head><p>The authors declare that there are no conflicts of interest. This research received no external financial or non-financial support. This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors. There are no additional relationships to disclose. There are no patents to disclose. There are no additional activities to disclose.</p></div>
+			</div>
+
+
+			<div type="contribution">
+<div xmlns="http://www.tei-c.org/ns/1.0"><p>Author Contributions Moritz Leistner: Conceptualization, Methodology, Software, Formal analysis, Data curation, Writing -Original Draft, Writing -Review &amp; Editing, Visualization, Project administration. Laura Balcerzak: Conceptualization, Investigation. Moritz Erhardt: Conceptualization, Investigation. Anne Wiedenroth: Validation, Writing -Review &amp; Editing. Eunike Wetzel: Writing -Review &amp; Editing. Daniel Leising: Conceptualization, Methodology, Writing -Original Draft, Writing -Review &amp; Editing, Supervision, Project administration.</p></div>
+			</div>
+
+			<div type="annex">
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Discussion</head><p>The present study addressed two preregistered questions concerning response variability and careless responding. First, we aimed to conceptually replicate <ref type="bibr">Baird et al.'s (2017)</ref> finding that individual differences in response variability generalize across substantively different measures. Second, we examined how accurately established careless-responding indicators distinguish truthful from overtly and covertly careless responding.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Summary of Findings</head><p>First, within the same measure, corrected item-set response variability correlated between T1 and T2 at rs = .82~.94, with an overall correlation of r = .92. Strict Baird-style response variability was also substantially stable, with an overall T1-T2 correlation of r = .83. These correlations indicate that individual differences in response variability are highly stable across careful responses. Individual differences in response variability also, but to a lesser extent, generalized across different measures. The item-set response variability yielded mean crossmeasure correlations of r = .40 and .45 in T1 and T2, closely matching the preregistered expectation and conceptually replicating <ref type="bibr" target="#b0">Baird et al. (2017)</ref>. In contrast, the strict Baird -style reconstruction yielded considerably weaker mean correlations of r = .20 and .26. Given that the latter relied on substantially fewer responses within each variability component than Baird et al.'s original measures, these smaller associations should be interpreted in light of the reduced reliability expected from lower item counts.</p><p>Second, the findings extend prior work by showing that response variability remained stable even across truthful and careless response instructions. Although correlations between truthful and careless conditions were consistently lower than correlations between the two truthful conditions, they remained positive across all broad domains and across the role-and</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Statements and Declarations</head></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Ethical considerations</head><p>All procedures in the study were approved by the University's Human Ethics Advisory Group after data collection (ID: 2025-10/96).</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Transparency Statement</head><p>We report how we determined our sample size, all data exclusions (if any), all manipulations, and all measures in the study. Participants provided written informed consent as necessary and were further informed about the study after they were done.</p></div>			</div>
+			<div type="references">
+
+				<listBibl>
+
+<biblStruct status="extracted" xml:id="b0">
+	<analytic>
+		<title level="a" type="main">The role of response styles in the assessment of intraindividual personality variability</title>
+		<author>
+			<persName><forename type="first">B</forename><forename type="middle">M</forename><surname>Baird</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><forename type="middle">E</forename><surname>Lucas</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">B</forename><surname>Donnellan</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Research in Personality</title>
+		<imprint>
+			<biblScope unit="volume">69</biblScope>
+			<biblScope unit="page" from="170" to="179" />
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Baird, B. M., Lucas, R. E., &amp; Donnellan, M. B. (2017). The role of response styles in the assessment of intraindividual personality variability. Journal of Research in Personality, 69, 170-179.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b1">
+	<analytic>
+		<title level="a" type="main">The Big Five as states: How useful is the five-factor model to describe intra-individual variations over time</title>
+		<author>
+			<persName><forename type="first">P</forename><surname>Borkenau</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">F</forename><surname>Ostendorf</surname></persName>
+		</author>
+		<idno type="DOI">10.1006/jrpe.1997.2206</idno>
+		<ptr target="https://doi.org/10.1006/jrpe.1997.2206" />
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Research in Personality</title>
+		<imprint>
+			<biblScope unit="volume">32</biblScope>
+			<biblScope unit="page" from="202" to="221" />
+			<date type="published" when="1998">1998</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Borkenau, P., &amp; Ostendorf, F. (1998). The Big Five as states: How useful is the five-factor model to describe intra-individual variations over time? Journal of Research in Personality, 32, 202-221. https://doi.org/10.1006/jrpe.1997.2206</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b2">
+	<analytic>
+		<title level="a" type="main">Methods for the detection of carelessly invalid responses in survey data</title>
+		<author>
+			<persName><forename type="first">P</forename><forename type="middle">G</forename><surname>Curran</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/j.jesp.2015.07.006</idno>
+		<ptr target="https://doi.org/10.1016/j.jesp.2015.07.006" />
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Experimental Social Psychology</title>
+		<imprint>
+			<biblScope unit="volume">66</biblScope>
+			<biblScope unit="page" from="4" to="19" />
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Curran, P. G. (2016). Methods for the detection of carelessly invalid responses in survey data. Journal of Experimental Social Psychology, 66, 4-19. https://doi.org/10.1016/j.jesp.2015.07.006</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b3">
+	<analytic>
+		<title level="a" type="main">The Mini-IPIP scales: Tiny-yet-effective measures of the Big Five factors of personality</title>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">B</forename><surname>Donnellan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">F</forename><forename type="middle">L</forename><surname>Oswald</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">B</forename><forename type="middle">M</forename><surname>Baird</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><forename type="middle">E</forename><surname>Lucas</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Psychological Assessment</title>
+		<imprint>
+			<biblScope unit="volume">18</biblScope>
+			<biblScope unit="page" from="192" to="203" />
+			<date type="published" when="2006">2006</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Donnellan, M. B., Oswald, F. L., Baird, B. M., &amp; Lucas, R. E. (2006). The Mini-IPIP scales: Tiny-yet-effective measures of the Big Five factors of personality. Psychological Assessment, 18, 192-203.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b4">
+	<analytic>
+		<title level="a" type="main">Toward a structure-and process-integrated view of personality: Traits as density distributions of states</title>
+		<author>
+			<persName><forename type="first">W</forename><surname>Fleeson</surname></persName>
+		</author>
+		<idno type="DOI">10.1037/0022-3514.80.6.1011</idno>
+		<ptr target="https://doi.org/10.1037/0022-3514.80.6.1011" />
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Personality and Social Psychology</title>
+		<imprint>
+			<biblScope unit="volume">80</biblScope>
+			<biblScope unit="issue">6</biblScope>
+			<biblScope unit="page" from="1011" to="1027" />
+			<date type="published" when="2001">2001</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Fleeson, W. (2001). Toward a structure-and process-integrated view of personality: Traits as density distributions of states. Journal of Personality and Social Psychology, 80(6), 1011- 1027. https://doi.org/10.1037/0022-3514.80.6.1011</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b5">
+	<analytic>
+		<title level="a" type="main">Whole trait theory</title>
+		<author>
+			<persName><forename type="first">W</forename><surname>Fleeson</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">E</forename><surname>Jayawickreme</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/j.jrp.2014.10.009</idno>
+		<ptr target="https://doi.org/10.1016/j.jrp.2014.10.009" />
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Research in Personality</title>
+		<imprint>
+			<biblScope unit="volume">56</biblScope>
+			<biblScope unit="page" from="82" to="92" />
+			<date type="published" when="2015">2015</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Fleeson, W., &amp; Jayawickreme, E. (2015). Whole trait theory. Journal of Research in Personality, 56, 82-92. https://doi.org/10.1016/j.jrp.2014.10.009</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b6">
+	<analytic>
+		<author>
+			<persName><forename type="first">P</forename><surname>Goldammer</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">H</forename><surname>Annen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">P</forename><forename type="middle">L</forename><surname>Stöckli</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Klaus</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/j.leaqua.2020.101384</idno>
+		<ptr target="https://doi.org/10.1016/j.leaqua.2020.101384" />
+	</analytic>
+	<monogr>
+		<title level="m">Careless responding in questionnaire measures: Detection, impact, and remedies</title>
+		<imprint>
+			<date type="published" when="2020">2020</date>
+			<biblScope unit="volume">31</biblScope>
+			<biblScope unit="page">101384</biblScope>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Goldammer, P., Annen, H., Stöckli, P. L., &amp; Klaus, J. (2020). Careless responding in questionnaire measures: Detection, impact, and remedies. The Leadership Quarterly, 31(4), 101384. https://doi.org/10.1016/j.leaqua.2020.101384</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b7">
+	<analytic>
+		<title level="a" type="main">Perceiver effects in person perception reflect acquiescence, positivity, and trait-specific content: Evidence from a large-scale replication study</title>
+		<author>
+			<persName><forename type="first">M</forename><surname>Heynicke</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><surname>Rau</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Leising</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">N</forename><surname>Wessels</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Wiedenroth</surname></persName>
+		</author>
+		<idno type="DOI">10.1177/19485506211039101</idno>
+		<ptr target="https://doi.org/10.1177/19485506211039101" />
+	</analytic>
+	<monogr>
+		<title level="j">Social Psychological and Personality Science</title>
+		<imprint>
+			<biblScope unit="volume">13</biblScope>
+			<biblScope unit="issue">4</biblScope>
+			<biblScope unit="page" from="839" to="848" />
+			<date type="published" when="2021">2021</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Heynicke, M., Rau, R., Leising, D., Wessels, N., &amp; Wiedenroth, A. (2021). Perceiver effects in person perception reflect acquiescence, positivity, and trait-specific content: Evidence from a large-scale replication study. Social Psychological and Personality Science, 13(4), 839- 848. https://doi.org/10.1177/19485506211039101</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b8">
+	<analytic>
+		<title level="a" type="main">Detecting and deterring insufficient effort responding to surveys</title>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">L</forename><surname>Huang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">P</forename><forename type="middle">G</forename><surname>Curran</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Keeney</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">E</forename><forename type="middle">M</forename><surname>Poposki</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><forename type="middle">P</forename><surname>Deshon</surname></persName>
+		</author>
+		<idno type="DOI">10.1007/s10869-011-9231-8</idno>
+		<ptr target="https://doi.org/10.1007/s10869-011-9231-8" />
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Business and Psychology</title>
+		<imprint>
+			<biblScope unit="volume">27</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page" from="99" to="114" />
+			<date type="published" when="2012">2012</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Huang, J. L., Curran, P. G., Keeney, J., Poposki, E. M., &amp; DeShon, R. P. (2012). Detecting and deterring insufficient effort responding to surveys. Journal of Business and Psychology, 27(1), 99-114. https://doi.org/10.1007/s10869-011-9231-8</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b9">
+	<analytic>
+		<title level="a" type="main">Whole trait theory: An integrative approach to examining personality structure and process</title>
+		<author>
+			<persName><forename type="first">E</forename><surname>Jayawickreme</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><forename type="middle">E</forename><surname>Zachry</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">W</forename><surname>Fleeson</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/j.paid.2018.06.045</idno>
+		<ptr target="https://doi.org/10.1016/j.paid.2018.06.045" />
+	</analytic>
+	<monogr>
+		<title level="j">Personality and Individual Differences</title>
+		<imprint>
+			<biblScope unit="volume">136</biblScope>
+			<biblScope unit="page" from="2" to="11" />
+			<date type="published" when="2018">2018</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Jayawickreme, E., Zachry, C. E., &amp; Fleeson, W. (2018). Whole trait theory: An integrative approach to examining personality structure and process. Personality and Individual Differences, 136, 2-11. https://doi.org/10.1016/j.paid.2018.06.045</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b10">
+	<analytic>
+		<title level="a" type="main">Ascertaining the validity of individual protocols from Web-based personality inventories</title>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">A</forename><surname>Johnson</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/j.jrp.2004.09.009</idno>
+		<ptr target="https://doi.org/10.1016/j.jrp.2004.09.009" />
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Research in Personality</title>
+		<imprint>
+			<biblScope unit="volume">39</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page" from="103" to="129" />
+			<date type="published" when="2005">2005</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Johnson, J. A. (2005). Ascertaining the validity of individual protocols from Web-based personality inventories. Journal of Research in Personality, 39(1), 103-129. https://doi.org/10.1016/j.jrp.2004.09.009</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b11">
+	<analytic>
+		<title level="a" type="main">Personality and density distributions of behavior, emotions, and situations</title>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">B</forename><surname>Jones</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">N</forename><forename type="middle">A</forename><surname>Brown</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><forename type="middle">G</forename><surname>Serfass</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><forename type="middle">A</forename><surname>Sherman</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/j.jrp.2016.10.006</idno>
+		<ptr target="https://doi.org/10.1016/j.jrp.2016.10.006" />
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Research in Personality</title>
+		<imprint>
+			<biblScope unit="volume">69</biblScope>
+			<biblScope unit="page" from="225" to="236" />
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Jones, A. B., Brown, N. A., Serfass, D. G., &amp; Sherman, R. A. (2016). Personality and density distributions of behavior, emotions, and situations. Journal of Research in Personality, 69, 225-236. https://doi.org/10.1016/j.jrp.2016.10.006</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b12">
+	<analytic>
+		<title level="a" type="main">Identifying careless responses in survey data</title>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">W</forename><surname>Meade</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><forename type="middle">B</forename><surname>Craig</surname></persName>
+		</author>
+		<idno type="DOI">10.1037/a0028085</idno>
+		<ptr target="https://doi.org/10.1037/a0028085" />
+	</analytic>
+	<monogr>
+		<title level="j">Psychological Methods</title>
+		<imprint>
+			<biblScope unit="volume">17</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="437" to="455" />
+			<date type="published" when="2012">2012</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Meade, A. W., &amp; Craig, S. B. (2012). Identifying careless responses in survey data. Psychological Methods, 17(3), 437-455. https://doi.org/10.1037/a0028085</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b13">
+	<analytic>
+		<title level="a" type="main">On the role of response styles in the study of intraindividual variability</title>
+		<author>
+			<persName><forename type="first">S</forename><surname>Nestler</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">K</forename><surname>Geukes</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">T</forename><surname>Zaun</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">T</forename><surname>Eckes</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Collabra: Psychology</title>
+		<imprint>
+			<biblScope unit="volume">7</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<date type="published" when="2021">2021</date>
+		</imprint>
+	</monogr>
+	<note>Article 29929</note>
+	<note type="raw_reference">Nestler, S., Geukes, K., Zaun, T., &amp; Eckes, T. (2021). On the role of response styles in the study of intraindividual variability. Collabra: Psychology, 7(1), Article 29929.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b14">
+	<analytic>
+		<title level="a" type="main">Positivity in peer perceptions over time: Personality explains variation at zero-acquaintance, popularity explains differential change</title>
+		<author>
+			<persName><forename type="first">R</forename><surname>Rau</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">E</forename><forename type="middle">N</forename><surname>Carlson</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Dufner</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">K</forename><surname>Geukes</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Kraft</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Krause</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Nikoleizig</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Nestler</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">D</forename><surname>Back</surname></persName>
+		</author>
+		<idno type="DOI">10.1037/pspp0000407</idno>
+		<ptr target="https://doi.org/10.1037/pspp0000407" />
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Personality and Social Psychology</title>
+		<imprint>
+			<biblScope unit="volume">123</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="423" to="443" />
+			<date type="published" when="2022">2022</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Rau, R., Carlson, E. N., Dufner, M., Geukes, K., Kraft, L., Krause, S., Nikoleizig, L., Nestler, S., &amp; Back, M. D. (2022). Positivity in peer perceptions over time: Personality explains variation at zero-acquaintance, popularity explains differential change. Journal of Personality and Social Psychology, 123(2), 423-443. https://doi.org/10.1037/pspp0000407</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b15">
+	<analytic>
+		<title level="a" type="main">Perceiving others&apos; personalities: Examining the dimensionality, assumed similarity to the self, and stability of perceiver effects</title>
+		<author>
+			<persName><forename type="first">S</forename><surname>Srivastava</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Guglielmo</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">S</forename><surname>Beer</surname></persName>
+		</author>
+		<idno type="DOI">10.1037/a0017057</idno>
+		<ptr target="https://doi.org/10.1037/a0017057" />
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Personality and Social Psychology</title>
+		<imprint>
+			<biblScope unit="volume">98</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="520" to="534" />
+			<date type="published" when="2010">2010</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Srivastava, S., Guglielmo, S., &amp; Beer, J. S. (2010). Perceiving others&apos; personalities: Examining the dimensionality, assumed similarity to the self, and stability of perceiver effects. Journal of Personality and Social Psychology, 98(3), 520-534. https://doi.org/10.1037/a0017057</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b16">
+	<analytic>
+		<title level="a" type="main">Dealing with careless responding in survey data: Prevention, identification, and recommended best practices</title>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">K</forename><surname>Ward</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">W</forename><surname>Meade</surname></persName>
+		</author>
+		<idno type="DOI">10.1146/annurev-psych-040422-045007</idno>
+		<ptr target="https://doi.org/10.1146/annurev-psych-040422-045007" />
+	</analytic>
+	<monogr>
+		<title level="j">Annual Review of Psychology</title>
+		<imprint>
+			<biblScope unit="volume">74</biblScope>
+			<biblScope unit="page" from="577" to="596" />
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Ward, M. K., &amp; Meade, A. W. (2023). Dealing with careless responding in survey data: Prevention, identification, and recommended best practices. Annual Review of Psychology, 74, 577-596. https://doi.org/10.1146/annurev-psych-040422-045007</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b17">
+	<analytic>
+		<title level="a" type="main">Response biases</title>
+		<author>
+			<persName><forename type="first">E</forename><surname>Wetzel</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">R</forename><surname>Böhnke</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Brown</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">The ITC international handbook of testing and assessment</title>
+		<editor>
+			<persName><forename type="first">F</forename><forename type="middle">R L</forename><surname>Leong</surname></persName>
+		</editor>
+		<editor>
+			<persName><forename type="first">B</forename><surname>Bartram</surname></persName>
+		</editor>
+		<editor>
+			<persName><forename type="first">F</forename><surname>Cheung</surname></persName>
+		</editor>
+		<editor>
+			<persName><forename type="first">K</forename><forename type="middle">F</forename><surname>Geisinger</surname></persName>
+		</editor>
+		<editor>
+			<persName><forename type="first">D</forename><surname>Iliescu</surname></persName>
+		</editor>
+		<imprint>
+			<publisher>Oxford University Press</publisher>
+			<date type="published" when="2016">2016a</date>
+			<biblScope unit="page" from="349" to="363" />
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Wetzel, E., Böhnke, J. R., &amp; Brown, A. (2016a). Response biases. In F. R. L. Leong, B. Bartram, F. Cheung, K. F. Geisinger, &amp; D. Iliescu (Eds.), The ITC international handbook of testing and assessment (pp. 349-363). Oxford University Press.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b18">
+	<analytic>
+		<title level="a" type="main">The stability of extreme response style and acquiescence over 8 years</title>
+		<author>
+			<persName><forename type="first">E</forename><surname>Wetzel</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">O</forename><surname>Lüdtke</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">I</forename><surname>Zettler</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">R</forename><surname>Böhnke</surname></persName>
+		</author>
+		<idno type="DOI">10.1177/1073191115583714</idno>
+		<ptr target="https://doi.org/10.1177/1073191115583714" />
+	</analytic>
+	<monogr>
+		<title level="j">Assessment</title>
+		<imprint>
+			<biblScope unit="volume">23</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="279" to="291" />
+			<date type="published" when="2016">2016b</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Wetzel, E., Lüdtke, O., Zettler, I., &amp; Böhnke, J. R. (2016b). The stability of extreme response style and acquiescence over 8 years. Assessment, 23(3), 279-291. https://doi.org/10.1177/1073191115583714</note>
+</biblStruct>
+
+				</listBibl>
+			</div>
+		</back>
+	</text>
+</TEI>
