@@ -502,8 +502,32 @@ CSS = """
 *{box-sizing:border-box}html,body{margin:0;padding:0}
 body{font-family:var(--sans);max-width:1000px;margin:0 auto;padding:0 1rem 3rem;
   color:var(--ink);line-height:1.55;background:var(--bg);font-size:16px;}
-.r2-header{display:flex;flex-direction:column;align-items:flex-start;padding:1.25rem 0 1rem;
-  border-bottom:3px solid var(--accent);margin-bottom:.5rem;}
+.r2-header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem 1.5rem;
+  padding:1.25rem 0 1rem;border-bottom:3px solid var(--accent);margin-bottom:.5rem;}
+.r2-header-main{display:flex;flex-direction:column;align-items:flex-start;min-width:0;flex:1 1 320px;}
+.r2-check-badges{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:flex-end;gap:.5rem;
+  margin-left:auto;padding-bottom:.1rem;}
+.chk-badge{display:inline-flex;flex-direction:column;align-items:center;gap:.2rem;padding:.35rem .48rem;
+  border:1px solid var(--rule);border-radius:.45rem;background:var(--bg-alt);color:var(--ink);
+  text-decoration:none;transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease;}
+.chk-badge:hover{transform:translateY(-2px);border-color:var(--accent);background:#fff;
+  box-shadow:0 3px 8px rgba(0,118,156,.14);text-decoration:none;color:var(--accent-dark);}
+.chk-badge img{height:38px;width:auto;max-width:44px;object-fit:contain;display:block;}
+.chk-badge-mono{height:38px;min-width:38px;padding:0 .35rem;display:inline-flex;align-items:center;justify-content:center;
+  border-radius:.3rem;background:var(--accent-soft);color:var(--accent-dark);font-weight:800;font-size:.76rem;letter-spacing:.02em;}
+.chk-badge span{font-size:.7rem;font-weight:700;line-height:1.1;white-space:nowrap;}
+.wip-ribbon-wrap{position:fixed;top:0;right:0;width:150px;height:150px;overflow:hidden;pointer-events:none;z-index:999;}
+.wip-ribbon{position:absolute;top:34px;right:-42px;width:200px;padding:6px 0;background:#c62828;color:#fff;
+  text-align:center;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  transform:rotate(45deg);box-shadow:0 2px 6px rgba(0,0,0,.22);
+  border-top:1px solid rgba(255,255,255,.3);border-bottom:1px solid rgba(255,255,255,.3);}
+@media(max-width:1260px){.r2-header{padding-right:5.5rem;}}
+@media(max-width:640px){
+  .r2-header{padding-right:0;}
+  .r2-check-badges{justify-content:flex-start;margin-left:0;}
+  .wip-ribbon-wrap{width:116px;height:116px;}
+  .wip-ribbon{top:24px;right:-40px;width:165px;padding:4px 0;font-size:.6rem;}
+}
 .r2-logo{height:56px;width:auto;display:block;}
 .r2-brand{margin-top:1.1rem;}
 .r2-brand h1{font-family:var(--serif);font-size:1.55rem;line-height:1.2;margin:0 0 .3rem;
@@ -690,6 +714,73 @@ JS_SORT = """
 """
 
 
+WIP_RIBBON_HTML = (
+    '<div class="wip-ribbon-wrap" aria-label="Work in progress">'
+    '<div class="wip-ribbon">Work in progress</div>'
+    '</div>'
+)
+
+INDEX_CHECK_BADGES = [
+    ("metacheck", "MetaCheck", "https://www.scienceverse.org/metacheck/", "MetaCheck (ScienceVerse)"),
+    ("chetameck", "ChetaMeck", "https://github.com/replicationresearch/manuscriptchecker", "ChetaMeck (R2 manuscriptchecker)"),
+    ("plagcheck", "PlagCheck", "https://github.com/replicationresearch/manuscriptchecker", "PlagCheck (R2 manuscriptchecker)"),
+    ("regcheck", "RegCheck", "https://regcheck.app/", "RegCheck.app (preregistration comparison)"),
+    ("reprocrowd", "ReproCrowd", "https://github.com/forrtproject/reprocrowd-app", "ReproCrowd (computational reproducibility)"),
+]
+
+
+def render_index_check_badges(asset_prefix: str = "") -> str:
+    links = []
+    for key, label, href, title in INDEX_CHECK_BADGES:
+        src = f"{asset_prefix}assets/checks/{key}.png"
+        links.append(
+            f'<a class="chk-badge" href="{html.escape(href)}" target="_blank" rel="noopener" '
+            f'title="{html.escape(title)}">'
+            f'<img src="{html.escape(src)}" alt="{html.escape(label)} logo">'
+            f'<span>{html.escape(label)}</span></a>'
+        )
+    return '<nav class="r2-check-badges" aria-label="Check tools">' + "".join(links) + '</nav>'
+
+
+def render_submission_check_badges(reports, asset_prefix: str = "../") -> str:
+    by_engine = {}
+    for rel, lbl in reports:
+        eng = check_icons.engine_for_filename(rel)
+        if eng:
+            # Prefer server report over local/ref_consistency for MetaCheck
+            if eng not in by_engine or (eng == "metacheck" and rel.endswith("metacheck_server_report.html")):
+                by_engine[eng] = (rel, lbl)
+        elif "reproai_report" in rel.lower():
+            by_engine.setdefault("reproai", (rel, lbl))
+    order = [
+        ("metacheck", "MetaCheck"),
+        ("chetameck", "ChetaMeck"),
+        ("plagcheck", "PlagCheck"),
+        ("regcheck", "RegCheck"),
+        ("reprocrowd", "ReproCrowd"),
+        ("reproai", "ReproAI"),
+    ]
+    links = []
+    for key, short_label in order:
+        if key not in by_engine:
+            continue
+        rel, full_lbl = by_engine[key]
+        href = url_enc(rel)
+        if key in check_icons.CHECK_LOGOS:
+            src = f"{asset_prefix}assets/checks/{key}.png"
+            media = f'<img src="{html.escape(src)}" alt="{html.escape(short_label)} logo">'
+        else:
+            media = '<span class="chk-badge-mono" aria-hidden="true">AI</span>'
+        links.append(
+            f'<a class="chk-badge" href="{href}" target="_blank" rel="noopener" '
+            f'title="Open {html.escape(full_lbl)}">'
+            f'{media}<span>{html.escape(short_label)}</span></a>'
+        )
+    if not links:
+        return ""
+    return '<nav class="r2-check-badges" aria-label="Jump directly to check reports">' + "".join(links) + '</nav>'
+
+
 def render_index(submissions, out_dir, base, logo):
     rows = []
     for s in sorted(submissions, key=lambda s: int(str(s["id"])), reverse=True):
@@ -743,9 +834,13 @@ def render_index(submissions, out_dir, base, logo):
 <title>R2 Initial Editorial Checks</title>
 <link rel="icon" type="image/png" href="favicon.png?v=green">
 <style>{CSS}</style></head><body>
+{WIP_RIBBON_HTML}
 <header class="r2-header">
-  <img src="{url_enc(logo)}?v=green" alt="Replication Research (R2)" class="r2-logo">
-  <div class="r2-brand"><h1>Initial editorial checks</h1></div>
+  <div class="r2-header-main">
+    <img src="{url_enc(logo)}?v=green" alt="Replication Research (R2)" class="r2-logo">
+    <div class="r2-brand"><h1>Initial editorial checks</h1></div>
+  </div>
+  {render_index_check_badges(asset_prefix="")}
 </header>
 {ai_disclaimer.disclaimer_html()}
 <p class="r2-description">All manuscripts submitted to Replication Research (R2) are subject to an initial editorial assessment before peer review. The assessment is carried out using the Initial Editorial Assessment Form (M&uuml;ller, M., R&ouml;seler, L., &amp; Wallrich, L., 2026), available on Zenodo at <a href="https://doi.org/10.5281/zenodo.17911972" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.17911972</a>; see also the <a href="TEMPLATE_Initial_Check_Report.html">revised checklist &amp; report template (Version 2.0)</a>.</p>
@@ -944,14 +1039,18 @@ def render_submission(sid, path, base, out_dir, root_rel="../", versions=None, c
 <title>{html.escape(title)}{html.escape(ver_suffix)} — R2 initial check</title>
 <link rel="icon" type="image/png" href="{root_rel}favicon.png?v=green">
 <style>{CSS}</style></head><body>
+{WIP_RIBBON_HTML}
 <header class="r2-header">
-  <img src="{root_rel}logo.png?v=green" alt="Replication Research (R2)" class="r2-logo">
-  <div class="r2-brand">
-    <p class="r2-kicker"><a href="{root_rel}index.html">← All submissions</a></p>
-    <h1>Initial editorial check</h1>
-    <p class="r2-id">Submission <strong>{html.escape(str(sid) + ver_suffix)}</strong>: assessed {html.escape(date_str)}</p>
-    {prov_html}
+  <div class="r2-header-main">
+    <img src="{root_rel}logo.png?v=green" alt="Replication Research (R2)" class="r2-logo">
+    <div class="r2-brand">
+      <p class="r2-kicker"><a href="{root_rel}index.html">← All submissions</a></p>
+      <h1>Initial editorial check</h1>
+      <p class="r2-id">Submission <strong>{html.escape(str(sid) + ver_suffix)}</strong>: assessed {html.escape(date_str)}</p>
+      {prov_html}
+    </div>
   </div>
+  {render_submission_check_badges(reports, asset_prefix=root_rel)}
 </header>
 {ai_disclaimer.disclaimer_html()}
 {ai_disclaimer.retrospective_html(ai_disclaimer.retrospective_info(findings))}
