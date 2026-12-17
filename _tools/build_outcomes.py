@@ -566,14 +566,19 @@ code{{background:var(--bg-alt);padding:.1rem .35rem;border-radius:3px;font-size:
 /* --- Two-column layout with left TOC --- */
 .layout{{display:flex;gap:2rem;align-items:flex-start}}
 .toc{{width:230px;flex-shrink:0;position:sticky;top:1rem;align-self:flex-start;
+  max-height:calc(100vh - 2rem);overflow-y:auto;
   background:var(--bg-alt);border:1px solid var(--rule);border-radius:4px;padding:.9rem 1rem 1rem}}
 .toc h4{{margin:.2rem 0 .6rem;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent-dark)}}
 .toc ul{{list-style:none;margin:0;padding:0}}
-.toc li{{margin:.32rem 0}}
-.toc a{{font-weight:600;font-size:.9rem}}
-.toc a.toc-sub{{font-weight:400;color:var(--ink-soft)}}
+.toc li{{margin:.18rem 0}}
+.toc a{{display:block;font-weight:600;font-size:.9rem;padding:.22rem .5rem;border-left:3px solid transparent;border-radius:0 4px 4px 0;transition:background-color .15s ease,border-color .15s ease,color .15s ease}}
+.toc a:hover{{background:rgba(0,157,208,.07);text-decoration:none}}
+.toc a.active{{background:var(--accent-soft);border-left-color:var(--accent);color:var(--ink);font-weight:700}}
+.toc a.toc-sub{{font-weight:400;color:var(--ink-soft);padding-left:.85rem}}
+.toc a.toc-sub.active{{color:var(--ink);font-weight:600}}
 .content{{flex:1;min-width:0}}
-@media(max-width:760px){{.layout{{flex-direction:column}}.toc{{width:auto;position:static}}}}
+.content h2[id],.content h3[id]{{scroll-margin-top:1rem}}
+@media(max-width:760px){{.layout{{flex-direction:column}}.toc{{width:auto;position:static;max-height:none;overflow:visible}}}}
 /* --- Email templates --- */
 details.email{{border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:4px;margin:.7rem 0;padding:.5rem .9rem;background:var(--bg-alt)}}
 details.email summary{{cursor:pointer;font-weight:700;color:var(--accent-dark)}}
@@ -620,6 +625,49 @@ hr{{border:none;border-top:2px solid var(--accent);margin:1.5rem 0}}
 {email_html}
 </main>
 </div>
+<script>
+(function(){{
+  var nav=document.querySelector('nav.toc'); if(!nav) return;
+  var links=Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
+  var pairs=[];
+  links.forEach(function(a){{
+    var id=a.getAttribute('href').slice(1);
+    var el=id?document.getElementById(id):null;
+    if(el){{ pairs.push({{a:a,el:el}}); }}
+  }});
+  if(!pairs.length) return;
+  var current=null;
+  function setActive(a){{
+    if(current===a) return;
+    pairs.forEach(function(p){{
+      var isAct=(p.a===a);
+      p.a.classList.toggle('active', isAct);
+      if(isAct){{ p.a.setAttribute('aria-current','location'); }}
+      else {{ p.a.removeAttribute('aria-current'); }}
+    }});
+    current=a;
+  }}
+  var ticking=false;
+  function update(){{
+    ticking=false;
+    var threshold=120;
+    var active=pairs[0].a;
+    for(var i=0;i<pairs.length;i++){{
+      if(pairs[i].el.getBoundingClientRect().top<=threshold){{ active=pairs[i].a; }}
+    }}
+    var atBottom=(window.innerHeight+window.scrollY)>=(document.documentElement.scrollHeight-4);
+    var lastTop=pairs[pairs.length-1].el.getBoundingClientRect().top;
+    if(atBottom && lastTop<window.innerHeight*0.85){{ active=pairs[pairs.length-1].a; }}
+    setActive(active);
+  }}
+  function onScroll(){{ if(!ticking){{ ticking=true; window.requestAnimationFrame(update); }} }}
+  window.addEventListener('scroll', onScroll, {{passive:true}});
+  window.addEventListener('resize', onScroll, {{passive:true}});
+  window.addEventListener('hashchange', update);
+  links.forEach(function(a){{ a.addEventListener('click', function(){{ setActive(a); }}); }});
+  update();
+}})();
+</script>
 </body></html>"""
     (out_dir / "OUTCOMES.html").write_text(page, encoding="utf-8")
     print("Wrote", out_dir / "OUTCOMES.html")
