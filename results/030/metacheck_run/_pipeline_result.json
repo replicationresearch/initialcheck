@@ -1,0 +1,63 @@
+{
+  "status": "done",
+  "steps": [
+    {
+      "name": "pdf",
+      "status": "done",
+      "message": "Input was already a PDF."
+    },
+    {
+      "name": "grobid",
+      "status": "running",
+      "message": "Converting PDF to XML via https://grobid.hti.ieis.tue.nl..."
+    },
+    {
+      "name": "grobid",
+      "status": "done",
+      "message": "Produced manuscript.xml."
+    },
+    {
+      "name": "metacheck",
+      "status": "running",
+      "message": "Running metacheck..."
+    },
+    {
+      "name": "metacheck",
+      "status": "done",
+      "message": "metacheck: report generated (html)."
+    }
+  ],
+  "error": null,
+  "xml_path": "results\\030\\metacheck_run\\manuscript.xml",
+  "report_path": "results\\030\\metacheck_run\\metacheck_report_Selecting-Random-Effects-in-Linear-Mixed-Effects-M.html",
+  "report_format": "html",
+  "report_json": {
+    "status": "done",
+    "error": {},
+    "format": "html",
+    "paper_id": "manuscript",
+    "report_file": "metacheck_report_Selecting-Random-Effects-in-Linear-Mixed-Effects-M.html"
+  },
+  "pdf_path": "results\\030\\metacheck_run\\manuscript.pdf",
+  "outdir": "results\\030\\metacheck_run",
+  "engine": "metacheck",
+  "engines": [
+    "metacheck"
+  ],
+  "reports": [
+    {
+      "engine": "metacheck",
+      "status": "done",
+      "report_json": {
+        "status": "done",
+        "error": {},
+        "format": "html",
+        "paper_id": "manuscript",
+        "report_file": "metacheck_report_Selecting-Random-Effects-in-Linear-Mixed-Effects-M.html"
+      },
+      "report_file": "metacheck_report_Selecting-Random-Effects-in-Linear-Mixed-Effects-M.html",
+      "report_path": "results\\030\\metacheck_run\\metacheck_report_Selecting-Random-Effects-in-Linear-Mixed-Effects-M.html",
+      "report_format": "html"
+    }
+  ]
+}

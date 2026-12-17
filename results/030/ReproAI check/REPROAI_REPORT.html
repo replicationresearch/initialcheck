@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReproAI Report — Submission 030 (Keintzel &amp; Wiegand, Stage 1 Registered Report)</title>
+<style>
+  :root{
+    --ink:#1b2430; --muted:#5a6573; --rule:#dbe3ec; --bg:#ffffff; --alt:#f6f9fc;
+    --accent:#009dd0; --accent-dark:#00739c; --green:#1f7a4c; --amber:#b86b00; --red:#b52b27;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;padding:2rem 1.2rem 3.5rem;font-family:"Carlito","Calibri","Segoe UI",Arial,sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.55;}
+  .wrap{max-width:1040px;margin:0 auto;}
+  h1{margin:0 0 .35rem;font-size:1.7rem;color:var(--ink);}
+  h2{margin:2rem 0 .7rem;font-size:1.25rem;color:var(--ink);border-bottom:2px solid var(--accent);padding-bottom:.28rem;}
+  h3{margin:1.2rem 0 .45rem;font-size:1.05rem;color:var(--accent-dark);}
+  p{margin:.45rem 0;}
+  .meta{color:var(--muted);font-size:.93rem;margin-bottom:1.1rem;}
+  .badge{display:inline-block;padding:.2rem .62rem;border-radius:999px;font-size:.8rem;font-weight:700;color:#fff;vertical-align:middle;}
+  .b-amber{background:var(--amber);} .b-green{background:var(--green);} .b-red{background:var(--red);} .b-gray{background:#66707a;}
+  .callout{background:var(--alt);border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:6px;padding:.9rem 1.1rem;margin:1rem 0;}
+  .callout.warn{background:#fff8eb;border-color:#efd09a;border-left-color:var(--amber);}
+  table{border-collapse:collapse;width:100%;margin:.8rem 0 1.2rem;font-size:.9rem;}
+  th,td{border:1px solid var(--rule);padding:.48rem .62rem;text-align:left;vertical-align:top;}
+  th{background:#ebf6fb;color:#0e4f68;font-weight:700;}
+  tr:nth-child(even) td{background:var(--alt);}
+  code{background:#f0f4f8;border:1px solid #dde5ee;border-radius:4px;padding:.05rem .3rem;font-size:.86em;font-family:Consolas,monospace;}
+  .num{text-align:right;font-variant-numeric:tabular-nums;}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin:1rem 0;}
+  .card{border:1px solid var(--rule);border-radius:8px;padding:.75rem .9rem;background:#fff;}
+  .card .k{font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;}
+  .card .v{font-size:1.25rem;font-weight:700;margin-top:.15rem;color:var(--ink);}
+  .finding{border:1px solid var(--rule);border-left:4px solid var(--amber);border-radius:6px;padding:.8rem 1rem;margin:.8rem 0;background:#fff;}
+  .finding.p1{border-left-color:var(--red);} .finding.p3{border-left-color:#66707a;}
+  .finding h4{margin:0 0 .35rem;font-size:1rem;}
+  ul.files{list-style:none;padding:0;margin:.5rem 0;display:flex;flex-wrap:wrap;gap:.5rem;}
+  ul.files li a{display:inline-block;padding:.3rem .65rem;border:1px solid var(--accent);border-radius:6px;color:var(--accent-dark);text-decoration:none;font-weight:600;font-size:.88rem;}
+  ul.files li a:hover{background:#ebf6fb;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ReproAI Computational Audit — Submission 030 (Stage 1 Registered Report)</h1>
+  <p class="meta">
+    <strong>Manuscript:</strong> Selecting Random Effects in Linear Mixed-Effects Models: Keep it Fittable &ndash; a Replication and Generalization of Matuschek et al. (2017)<br>
+    <strong>Authors:</strong> Salome Li G. M. Keintzel &amp; Constantin Tobias Alexander Wiegand &middot; <strong>Preprint:</strong> <a href="https://doi.org/10.5281/zenodo.25243456" target="_blank" rel="noopener">10.5281/zenodo.25243456</a> (CC BY 4.0)<br>
+    <strong>Audit date:</strong> 2026-12-17 &middot; <strong>Engines:</strong> R 4.6.1 (<code>lme4 2.1.0</code>, <code>mgcv 1.9.4</code>) &amp; Python 3.12.10 (<code>scipy</code>) &middot;
+    <strong>Verdict:</strong> <span class="badge b-amber">Stage 1 Pilot Reproducible — Protocol &amp; Code Revisions Required (0 P0 / 1 P1 / 5 P2 / 3 P3)</span>
+  </p>
+
+  <div class="callout">
+    <strong>Stage 1 Registered Report Scope:</strong> Because this is a <strong>Stage 1 Registered Report</strong> of a simulation study, the full Stage 2 simulation runs (10,000&ndash;20,000 replications across 12 scenarios) have not yet been executed and no empirical Stage 2 results exist to reproduce. This ReproAI audit therefore verified: (1) static and live execution of the submitted <code>power_pilot.zip</code> R scripts; (2) exact Cholesky random-effects parameterization in <code>sim.R</code>; (3) dual-language analytical power verification of all 5 Table 1 cells (R 4.6.1 &amp; Python 3.12); (4) live <code>lme4 2.1.0</code> singularity, warning, and runtime diagnostics across all three sample-size grids; and (5) unambiguous executability of the Stage 1 selection protocol (Figure 1, Figure 2, Equations 1&ndash;4).
+  </div>
+
+  <div class="cards">
+    <div class="card"><div class="k">Risk Register</div><div class="v">0 P0 / 1 P1 / 5 P2 / 3 P3</div></div>
+    <div class="card"><div class="k">R vs. Python Cross-Check</div><div class="v">0 / 20 Discrepancies</div></div>
+    <div class="card"><div class="k">Cholesky Verification</div><div class="v">max |diff| = 0.0</div></div>
+    <div class="card"><div class="k">m1 Singularity vs. Warnings</div><div class="v">100.0% Singular / 0% Warn</div></div>
+  </div>
+
+  <h2>1. Reusable Verification Scripts &amp; Artifacts</h2>
+  <p>All verification scripts are self-contained, CLI-parameterized, free of hardcoded local paths, and uploaded alongside this report for reuse by authors, reviewers, and readers:</p>
+  <ul class="files">
+    <li><a href="verify_030_power.R">verify_030_power.R (R 4.6.1 live pilot &amp; analytical check)</a></li>
+    <li><a href="verify_030_analytical.py">verify_030_analytical.py (Python 3.12 analytical &amp; static audit)</a></li>
+    <li><a href="verification_results_r.json">verification_results_r.json</a></li>
+    <li><a href="verification_results.json">verification_results.json</a></li>
+    <li><a href="risk_register.json">risk_register.json</a></li>
+  </ul>
+
+  <h2>2. Dual-Language Table 1 Power Verification (R 4.6.1 &amp; Python 3.12)</h2>
+  <p>Under the authors' minimal DGM verified in <code>sim.R</code> (balanced crossed <code>expand.grid(C = c(-0.5, 0.5), I = 1:Ni, S = 1:Ns)</code>, <code>N = 2 &times; Ns &times; Ni</code>, RS SD = 0, &sigma; = 300 ms), subject and item random intercepts cancel in the within-(subject, item) fixed-slope estimator, yielding exact analytical standard error <code>SE(&beta;<sub>1</sub>) = 300 &times; &radic;(2 / (Ns &times; Ni))</code>. R 4.6.1 and Python 3.12 agree to <code>&lt; 1e-6</code> across all 20 scalar comparisons (0 discrepancies).</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Scenario (Ns, Ni, &beta;<sub>1</sub>)</th>
+        <th class="num">Table 1 Printed</th>
+        <th class="num">Exact Analytical (Wald/LRT)</th>
+        <th class="num">Exact Paired-<em>t</em></th>
+        <th class="num">R Live GAM <code>m5</code> (95% CI)</th>
+        <th class="num">R Live GAM <code>m1</code></th>
+        <th class="num">Exact &beta;<sub>1</sub> for 80%</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Baseline (50, 20, 25 ms)</td>
+        <td class="num">.49</td>
+        <td class="num">.4616</td>
+        <td class="num">.4609</td>
+        <td class="num">.4725 [.4217, .5239]</td>
+        <td class="num">.3353</td>
+        <td class="num">37.59 ms</td>
+      </tr>
+      <tr>
+        <td>Larger &beta;<sub>1</sub> (50, 20, 37 ms)</td>
+        <td class="num">.80</td>
+        <td class="num">.7875</td>
+        <td class="num">.7868</td>
+        <td class="num">.8061 [.7695, .8381]</td>
+        <td class="num">.6434</td>
+        <td class="num">37.59 ms</td>
+      </tr>
+      <tr>
+        <td>Larger Ns (50, 50, 25 ms)</td>
+        <td class="num">.86</td>
+        <td class="num">.8380</td>
+        <td class="num">.8377</td>
+        <td class="num">.8392 [.7919, .8773]</td>
+        <td class="num">.8260</td>
+        <td class="num">23.77 ms</td>
+      </tr>
+      <tr>
+        <td>Small Ns (30, 10, 25 ms)</td>
+        <td class="num">.17</td>
+        <td class="num">.1752</td>
+        <td class="num">.1744</td>
+        <td class="num">.1907 [.1440, .2481]</td>
+        <td class="num">.1443</td>
+        <td class="num">68.62 ms</td>
+      </tr>
+      <tr>
+        <td>Small Ns, larger &beta;<sub>1</sub> (30, 10, 65 ms)</td>
+        <td class="num">.80</td>
+        <td class="num">.7561</td>
+        <td class="num">.7534</td>
+        <td class="num">.7717 [.7208, .8158]</td>
+        <td class="num">.6825</td>
+        <td class="num">68.62 ms</td>
+      </tr>
+    </tbody>
+  </table>
+  <p><strong>Key takeaway:</strong> For <code>(50, 20, 25)</code>, exact analytical power is <strong>.462</strong> (matching Matuschek et al.'s .46 cited on p. 7), whereas Table 1 reports .49 due to 1,000-point grid GAM noise. Most importantly, for <code>(30, 10, 65 ms)</code>, exact analytical no-RS power is only <strong>.756</strong> (4.4 percentage points below .80; R GAM .772, hitting .80 at 67.48 ms; exact 80% requires <strong>68.62 ms</strong>). Calibrating this cell to 68&ndash;69 ms (or reporting exact analytical power alongside GAM curves) before locking Stage 1 avoids an underpowered &ldquo;.80&rdquo; generalizability cell.</p>
+
+  <h2>3. Live <code>lme4 2.1.0</code> Singularity, Warning Capture &amp; Runtime Audit</h2>
+  <div class="callout warn">
+    <strong>Critical Stage 1 Finding (<code>ADV-003</code>):</strong> In R 4.6.1 with <code>lme4 2.1.0</code>, maximal model <code>m1</code> produced <strong>100.0%</strong> singular fits in <code>(50, 20)</code>, <strong>80.25%</strong> in <code>(50, 50)</code>, and <strong>99.83%</strong> in <code>(30, 10)</code>, yet <code>error_handling.R</code> logged <strong>0.0% warnings</strong> for <code>m1</code> across all 2,000 runs because modern <code>lme4</code> emits <code>boundary (singular) fit</code> as an R <em>message</em>, not a <em>warning</em>.
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Simulated Grid (RS SD = 0, seed = 666)</th>
+        <th class="num">n_sim</th>
+        <th class="num">Elapsed (1 core)</th>
+        <th class="num"><code>m1</code> Singular</th>
+        <th class="num"><code>m2</code> Singular</th>
+        <th class="num"><code>m3</code> Singular</th>
+        <th class="num"><code>m4</code> Singular</th>
+        <th class="num"><code>m5</code> Singular</th>
+        <th class="num">Captured Warnings (any model)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>(50, 20)</code> exact authors' pilot (&beta; &isin; [20, 50])</td>
+        <td class="num">1,000</td>
+        <td class="num">916.6 s (15.3 min)</td>
+        <td class="num">100.0%</td>
+        <td class="num">62.0%</td>
+        <td class="num">53.9%</td>
+        <td class="num">70.6%</td>
+        <td class="num">0.0%</td>
+        <td class="num">0.0% (0/1,000)</td>
+      </tr>
+      <tr>
+        <td><code>(50, 50)</code> larger-N grid (&beta; &isin; [15, 35])</td>
+        <td class="num">400</td>
+        <td class="num">2,128.9 s (35.5 min)</td>
+        <td class="num">80.25%</td>
+        <td class="num">78.75%</td>
+        <td class="num">57.0%</td>
+        <td class="num">53.75%</td>
+        <td class="num">0.0%</td>
+        <td class="num">1.0% (4/400 on <code>m3</code>)</td>
+      </tr>
+      <tr>
+        <td><code>(30, 10)</code> small-N grid (&beta; &isin; [20, 80])</td>
+        <td class="num">600</td>
+        <td class="num">338.0 s (5.6 min)</td>
+        <td class="num">99.83%</td>
+        <td class="num">81.67%</td>
+        <td class="num">100.0%</td>
+        <td class="num">60.17%</td>
+        <td class="num">0.0%</td>
+        <td class="num">0.0% (0/600)</td>
+      </tr>
+    </tbody>
+  </table>
+  <p><strong>Monte Carlo SE &amp; Step-Size Checks:</strong> For planned <code>n = 10,000</code> replications, binomial MCSE is <code>0.0050</code> at <em>p</em> = .50 and <code>0.0022</code> at <em>p</em> = .05; for <code>n = 20,000</code>, MCSE is <code>0.0035</code> at <em>p</em> = .50 and <code>0.0015</code> at <em>p</em> = .05. Note also that p. 17 specifies random-slope SDs from 0 to 120 in steps of 0.006, which yields <strong>20,001</strong> inclusive points (not 20,000; use <code>seq(0, 120, length.out = 20000)</code>).</p>
+
+  <h2>4. Structured Risk Register (<code>ADV-001</code> &ndash; <code>ADV-009</code>)</h2>
+
+  <div class="finding p1">
+    <h4><span class="badge b-red">P1</span> ADV-001 &mdash; Six unresolved <code>[Link to be inserted]</code> placeholders &amp; missing Stage 1 simulation/analysis repository</h4>
+    <p>Only <code>power_pilot.zip</code> (4 small scripts) was submitted; no public repository URL and no prototype Stage 1 pipeline (AND/OR backward LRT, maximal fittable model, REML refit, <code>lmerTest</code> Satterthwaite, AIC/BIC, archived Matuschek et al. 2017 script) is accessible for Stage 1 peer review.</p>
+  </div>
+
+  <div class="finding">
+    <h4><span class="badge b-amber">P2</span> ADV-002 &mdash; Figure 1 swapped Step 3/Step 4 sub-labels, asymmetric Step 2 branching &amp; missing RS-S/RS-I tie-breaking</h4>
+    <p>Figure 1 (p. 10) mislabels Step 3 (<code>RS-S vs no-RS</code>) as &ldquo;Testing random slope for items&rdquo; and Step 4 (<code>RS-I vs no-RS</code>) as &ldquo;Testing random slope for subjects&rdquo;. Step 2 routes unconditionally to Step 3 when only one LRT is significant, and maximal-fittable selection (p. 20) does not specify tie-breaking between equal-parameter models <code>RS-S</code> and <code>RS-I</code>.</p>
+  </div>
+
+  <div class="finding">
+    <h4><span class="badge b-amber">P2</span> ADV-003 &mdash; <code>lme4 2.1.0</code> singularity emitted as R message (0% warnings captured despite 100% singular <code>m1</code> fits) &amp; compute/redraw cap</h4>
+    <p>Explicitly extract <code>lme4::isSingular(fit)</code> and <code>fit@optinfo$conv$lme4$messages</code> separately, set a maximum redraw cap under repetition-wise deletion, specify a parallel-safe RNG seed (<code>L'Ecuyer-CMRG</code>), and document compute/parallelization plans (single-core <code>(50, 50)</code> took 35.5 min for 400 runs).</p>
+  </div>
+
+  <div class="finding">
+    <h4><span class="badge b-amber">P2</span> ADV-004 &mdash; <code>power_pilot.zip</code> fails out-of-the-box (<code>here("public", ...)</code> paths, missing <code>dir.create()</code>, unused <code>Hmisc</code>, unguarded <code>NULL</code> in <code>simstats()</code>)</h4>
+    <p>Fix relative paths / add <code>.Rproj</code> and <code>dir.create()</code>, include all three Table 1 grids and <code>renv.lock</code>, drop unused <code>Hmisc</code>, and guard <code>m$result</code> in <code>simstats()</code> against <code>NULL</code> error fits.</p>
+  </div>
+
+  <div class="finding">
+    <h4><span class="badge b-amber">P2</span> ADV-005 &mdash; Table 1 analytical vs. GAM power check (<code>(30, 10, 65 ms)</code> exact power is .756 vs. .80 printed)</h4>
+    <p>Calibrate <code>(30, 10)</code> larger-effect &beta;<sub>1</sub> to 68&ndash;69 ms (exact 80% = 68.62 ms) or document exact analytical power alongside GAM estimates, and explain <code>(50, 20, 25)</code> printed .49 vs. Matuschek's .46 (.462 exact).</p>
+  </div>
+
+  <div class="finding">
+    <h4><span class="badge b-amber">P2</span> ADV-006 &mdash; Equation (3) index typo (<code>I_{0,s}, I_{1,s}</code>), notation shifts, 20,001 step count, 12-vs-14 scenario ambiguity &amp; original-GAM benchmark</h4>
+    <p>Fix Eq. (1) <code>&beta;<sub>o</sub></code> &rarr; <code>&beta;<sub>0</sub></code>, Eq. (3) <code>s</code> &rarr; <code>i</code>, unify &tau;<sub>1</sub>/&tau;<sub>11</sub>, clarify <code>length.out = 20000</code>, align Table 1 note with Figure 2's 12 unique scenarios and p. 20's effect sizes, and specify how Matuschek et al.'s (2017) GAM curves will be obtained for Stage 2 comparison.</p>
+  </div>
+
+  <div class="finding p3">
+    <h4><span class="badge b-gray">P3</span> ADV-007 &ndash; ADV-009 &mdash; R2 declarations, references &amp; text polish</h4>
+    <p>Add 1-sentence ethics-exemption confirmation (pure simulation study), Stage 1 transparency/MCSE statement, expanded <em>Social Impact &amp; Responsibility</em>, OJS cover-letter items; fix Matuschek doubled DOI, Neuhaus year (2011 vs. 2012) &amp; <code>disucssion</code> typo, four BibTeX artifacts, p. 11 <code>Ni = 30</code> &rarr; <code>20</code>, German thousands separators (<code>10.000</code>/<code>20.000</code>), and Figure 2 <code>replication-wise</code> &rarr; <code>repetition-wise</code>.</p>
+  </div>
+</div>
+</body>
+</html>

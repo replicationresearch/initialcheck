@@ -1,0 +1,111 @@
+{
+  "package": "R2 Keintzel & Wiegand — Keep it Fittable (030 / Stage 1 Registered Report)",
+  "audit_date": "2026-12-17",
+  "engine": "Antigravity / Dual R 4.6.1 (lme4 2.1.0, mgcv 1.9.4) & Python 3.12",
+  "rules": "REPRO_STANDARDS.md",
+  "audit_summary": "Stage 1 Registered Report computational audit (simulation study; no Stage 2 simulation outputs exist yet). Dual-language R 4.6.1 and Python 3.12 verification audited the submitted power_pilot.zip (4 R scripts), executed the authors' exact (Ns = 50, Ni = 20) power pilot (n_sim = 1,000, seed = 666) plus (50, 50) (n_sim = 400) and (30, 10) (n_sim = 600) grids in lme4 2.1.0 / mgcv 1.9.4, verified the Cholesky random-effects parameterization (max |diff| = 0), and cross-checked exact analytical power across all 5 Table 1 cells (0 R-vs-Python discrepancies across 20 analytical scalars). Key findings (0 P0 / 1 P1 / 5 P2 / 3 P3): (1) P1 — six unresolved '[Link to be inserted]' placeholders and absence of the planned Stage 1 simulation/analysis pipeline (only the minimal power_pilot.zip was submitted); (2) P2 — Figure 1 swaps the sub-labels of Step 3 ('RS-S vs no-RS' mislabeled 'Testing random slope for items') and Step 4 ('RS-I vs no-RS' mislabeled 'Testing random slope for subjects'), leaves Step 2 single-significant branching asymmetric, and leaves RS-S vs RS-I tie-breaking undefined for the maximal fittable model; (3) P2 — live lme4 2.1.0 execution revealed that maximal model m1 has 100.0% singular fits in (50, 20), 80.25% in (50, 50), and 99.83% in (30, 10), yet error_handling.R captures 0.0% warnings because modern lme4 emits boundary (singular) fit as an R message rather than a warning; (4) P2 — power_pilot.zip breaks out-of-the-box due to hardcoded here('public', ...) paths and missing dir.create(), omits (50, 50)/(30, 10) runs and .rds outputs, loads unused Hmisc, and lacks NULL guards in simstats(); (5) P2 — Table 1 (30, 10, beta1 = 65 ms) has exact analytical no-RS power of .756 (R GAM .772, 95% CI [.721, .816]; exact beta1 for 80% power is 68.62 ms), and (50, 20, 25) is .462 exact (matching Matuschek et al.'s .46) vs. .49 printed; (6) P2 — Eq. (3) subscripts item REs with s instead of i, Eq. (1) has beta_o, RS SD notation shifts between tau1/omega1 and tau11/omega11, '0 to 120 in steps of 0.006' yields 20,001 points, and Stage 1 needs explicit convergence/redraw-cap, parallel RNG seed, and original-GAM extraction criteria.",
+  "counts": {"P0": 0, "P1": 1, "P2": 5, "P3": 3},
+  "overall_verdict": "Stage 1 Pilot Reproducible with Required Protocol & Code Revisions (0 P0 / 1 P1 / 5 P2 / 3 P3; 0 R-vs-Python discrepancies across 20 analytical scalars; Cholesky max |diff| = 0)",
+  "verdict": "STAGE 1 PILOT REPRODUCIBLE — PROTOCOL & CODE REVISIONS REQUIRED (0 P0 / 1 P1 / 5 P2 / 3 P3)",
+  "findings": [
+    {
+      "id": "ADV-001",
+      "severity": "P1",
+      "category": "missing_stage1_code",
+      "status": "open",
+      "title": "Six unresolved '[Link to be inserted]' placeholders and missing Stage 1 simulation & analysis repository",
+      "location": "Author Note / Data & Code Availability (p. 1), Method (p. 16), Table 1 & Power Piloting (p. 18), Proposed Analysis Pipeline (p. 21)",
+      "evidence": "The manuscript contains six unresolved placeholders ('[Link to be inserted]' / '(Link to be inserted)') for the GitHub/OSF repository, the archived Matuschek et al. (2017) Wayback Machine code, the power-pilot script, and the planned Stage 1 simulation/analysis pipeline. The submitted archive power_pilot.zip (6.6 KB) contains only four small scripts for the no-RS power-piloting grid search (sim.R, error_handling.R, power_simulation.R, powerPlot.R) and does not include prototype code for AND/OR backward LRT selection, maximal fittable model selection, REML refitting, lmerTest Satterthwaite extraction, AIC/BIC selection, or Stage 2 summary/plotting pipelines.",
+      "impact": "Because this is a Stage 1 Registered Report of a pure simulation study, peer reviewers cannot inspect the planned simulation/analysis implementation, verify how original Matuschek et al. (2017) code is adapted, or evaluate whether the protocol is unambiguously executable prior to In-Principle Acceptance (IPA).",
+      "fix": "Publish a public, openly licensed repository (GitHub linked to Zenodo/OSF, or OSF) containing the archived Matuschek et al. (2017) script, the cleaned power_pilot scripts, and the draft Stage 1 simulation/analysis pipeline (with renv.lock and README), and replace all six '[Link to be inserted]' placeholders with live URLs/DOIs before Stage 1 peer review."
+    },
+    {
+      "id": "ADV-002",
+      "severity": "P2",
+      "category": "protocol_ambiguity",
+      "status": "open",
+      "title": "Figure 1 swaps Step 3 and Step 4 random-slope labels, has asymmetric Step 2 branching, and omits RS-S/RS-I tie-breaking",
+      "location": "Figure 1 (p. 10) & Maximal Fittable Model specification (p. 20)",
+      "evidence": "In Figure 1 (AND-backwards selection, p. 10), Step 3 ('3) RS-S vs no-RS') is sub-labeled 'Testing random slope for items' (incorrect: RS-S contains the random slope for subjects/participants, not items) and Step 4 ('4) RS-I vs no-RS') is sub-labeled 'Testing random slope for subjects' (incorrect: RS-I contains the random slope for items, not subjects). Furthermore, if Step 2 ('no-RE-cors vs RS-S AND no-RE-cors vs RS-I') fails because exactly one LRT is significant (e.g., only RS-I is truly present so no-RE-cors vs RS-S is significant while no-RE-cors vs RS-I is non-significant), Figure 1 routes unconditionally to Step 3 (RS-S vs no-RS) first, creating an order-dependent bias favoring RS-S over RS-I. Finally, on p. 20, the 'maximal fittable model' selects the converging model with the highest number of free parameters, but RS-S and RS-I have the exact same number of free RE parameters (3 variances, 0 correlations) with no tie-breaking rule stated.",
+      "impact": "An exact implementation of Figure 1 as drawn would mislabel subject vs. item slopes and introduce an asymmetric order bias when only one random slope is present; maximal-fittable selection is under-specified whenever maximal and no-RE-cors both fail to converge while RS-S and RS-I both converge.",
+      "fix": "Swap the Step 3 and Step 4 sub-labels in Figure 1 so RS-S tests the random slope for subjects and RS-I tests the random slope for items; specify explicit symmetric branching from Step 2 when exactly one of the two LRTs is significant (drop the non-significant slope and test the remaining slope against no-RS); and define an explicit tie-breaking rule between RS-S and RS-I for the maximal fittable model (e.g., higher log-likelihood / lower deviance or lower AIC)."
+    },
+    {
+      "id": "ADV-003",
+      "severity": "P2",
+      "category": "convergence_operationalization",
+      "status": "open",
+      "title": "Live lme4 2.1.0 audit reveals 100% singular fits in m1 with 0% captured warnings in error_handling.R",
+      "location": "power_pilot/functions/error_handling.R, power_pilot/functions/sim.R, Manuscript Convergence & Missing Data Handling (pp. 19-21)",
+      "evidence": "Executing the authors' exact (50, 20) power pilot (n_sim = 1,000, seed = 666) plus (50, 50) (n_sim = 400) and (30, 10) (n_sim = 600) in R 4.6.1 with lme4 2.1.0 showed singular-fit rates for maximal model m1 of 100.0% in (50, 20), 80.25% in (50, 50), and 99.83% in (30, 10) (and 53.9%-100.0% across m2-m4), yet error_handling.R's withWarnings() logged 0.0% warnings for m1 across all 2,000 runs (all5_no_warning_rate = 100.0% in (50, 20) and (30, 10); 99.0% in (50, 50) with 4/400 = 1.0% optimizer max|grad| warnings on m3). In modern lme4, 'boundary (singular) fit' is emitted as an R message rather than a warning, so warning-only handlers silently miss every singular fit.",
+      "impact": "If Stage 2 relies on error_handling.R's warning capture without explicitly inspecting lme4::isSingular(fit) and fit@optinfo$conv$lme4$messages, singularity rates will be misclassified or conflated with optimizer convergence failures. Moreover, single-threaded (50, 50) required 2,128.9 s for 400 iterations (~5.3 s/iter, implying ~30 CPU-hours per 20,000-iteration (50, 50) scenario), so unbounded redraws under repetition-wise deletion could create severe runtime/loop risks without a redraw cap.",
+      "fix": "Specify exact operational convergence vs. singularity criteria in Stage 1: record lme4::isSingular(fit) (with tolerance) separately from optimizer convergence codes/messages (fit@optinfo$conv$lme4$messages and error returns), set a maximum redraw cap per repetition under repetition-wise deletion, specify a fixed parallel-safe RNG scheme (e.g., L'Ecuyer-CMRG), and document planned compute/parallelization resources."
+    },
+    {
+      "id": "ADV-004",
+      "severity": "P2",
+      "category": "code_reproducibility",
+      "status": "open",
+      "title": "power_pilot.zip fails out-of-the-box due to hardcoded here('public', ...) paths, missing scenarios, unused Hmisc, and NULL dereference in simstats()",
+      "location": "power_pilot/scripts/simulation/power_simulation.R, scripts/plots/powerPlot.R, functions/sim.R",
+      "evidence": "power_simulation.R lines 4-5 call source(here('public', 'R', 'power_pilot', 'functions', ...)) and line 32 writes to here('public', 'data', 'power_pilot', ...), while powerPlot.R reads/writes the same here('public', 'data', 'power_pilot', ...) tree; none of those directories or .here/.Rproj markers exist in power_pilot.zip, and no dir.create() is called. power_simulation.R only runs (Nsubj = 50, Nitem = 20) with beta = seq(20, 50, length.out = 1000), omitting the (50, 50) and (30, 10) grids, .rds results, README, and renv.lock. powerPlot.R loads unused library(Hmisc). In sim.R, simstats() invokes tval(m$result) and deviance(m$result) without checking is.null(m$result), which will throw an unhandled error on any failed fit.",
+      "impact": "Running power_simulation.R or powerPlot.R directly from the submitted archive fails immediately with file-not-found errors, and an error-returning lmer() fit during Stage 2 would crash the simulation loop rather than logging NA.",
+      "fix": "Add an .Rproj/.here root marker (or relative paths + dir.create(..., recursive = TRUE)), include all three Table 1 grid-search configurations (50/20, 50/50, 30/10) with seed and session/renv.lock metadata, remove unused library(Hmisc), and guard all m$result accesses in simstats() with is.null(m$result) checks returning NA."
+    },
+    {
+      "id": "ADV-005",
+      "severity": "P2",
+      "category": "power_verification",
+      "status": "open",
+      "title": "Table 1 analytical vs. GAM power discrepancies: (30, 10, beta1 = 65 ms) has exact analytical power .756 (not .80; 80% requires 68.62 ms)",
+      "location": "Table 1 & Power Piloting prose (p. 18)",
+      "evidence": "For the balanced crossed within-subject/within-item DGM with RS SD = 0 and sigma = 300 ms (N = 2 * Ns * Ni, C in {-0.5, +0.5}, verified in sim.R with Cholesky max |diff| = 0), exact analytical Wald/LRT standard error is SE = 300 * sqrt(2 / (Ns * Ni)), giving exact analytical power (0 discrepancies between R 4.6.1 and Python 3.12 across 20 scalars): (50, 20, 25) = .4616 (Matuschek et al. reported .46; Table 1 prints .49; authors' exact seed=666 GAM m5 = .4725, 95% CI [.4217, .5239]); (50, 20, 37) = .7875 (Table 1: .80; exact 80% requires 37.59 ms; GAM m5 = .8061 [.7695, .8381], GAM 80% at 36.73 ms); (50, 50, 25) = .8380 (Table 1: .86; GAM m5 = .8392 [.7919, .8773]); (30, 10, 25) = .1752 (Table 1: .17; GAM m5 = .1907 [.1440, .2481]); and (30, 10, 65) = .7561 (paired-t .7534; Table 1: .80; R GAM m5 = .7717 [.7208, .8158]; exact 80% power requires beta1 = 68.62 ms, GAM 80% at 67.48 ms).",
+      "impact": "Using 1,000-point grid GAM noise inflated the (30, 10, 65) cell by +0.044 above exact analytical power (.756 vs. .80) and shifted (50, 20, 25) to .49 vs. Matuschek et al.'s .46 (cited on p. 7). Because the minimal no-RS model has an exact closed-form power formula, Stage 1 can calibrate the ~80% generalizability scenarios exactly before locking the protocol.",
+      "fix": "Verify Table 1 against the exact analytical formula SE = sigma * sqrt(2 / (Ns * Ni)), either adjusting the (30, 10) larger-effect scenario from 65 ms to 68-69 ms (and optionally 37 ms to 38 ms) to hit >= .80 exact analytical power or reporting exact analytical power (.462, .788, .838, .175, .756) alongside the GAM pilot estimates (and clarifying why 50/20/25 printed .49 vs. Matuschek's .46)."
+    },
+    {
+      "id": "ADV-006",
+      "severity": "P2",
+      "category": "notation_and_protocol",
+      "status": "open",
+      "title": "Equation (3) index typo, inconsistent RS SD symbols, 20,001 vs. 20,000 step count, scenario-count ambiguity, and unspecified original-GAM extraction",
+      "location": "Method Equations (1)-(3) (p. 17), Table 1 note (p. 18), Proposed Analysis Pipeline (pp. 20-21)",
+      "evidence": "Six specification inconsistencies appear in the Stage 1 Method/Analysis text: (1) Eq. (1) prints beta_o (letter o) instead of beta_0; (2) Eq. (3) writes the item random-effects vector as (I_{0,s}, I_{1,s})^T using subject index s instead of item index i; (3) random-slope SD notation alternates between tau_1 = omega_1 (p. 17) and tau_11 = omega_11 (pp. 17-18); (4) '0 to 120 in steps of 0.006' (p. 17) generates 20,001 inclusive grid points (120 / 0.006 + 1), not 20,000 (use seq(0, 120, length.out = 20000)); (5) Table 1's note says 'All scenarios are going to be simulated again with beta1 = 0', which would yield 14 runs with two duplicate null cells (50/20/0 and 30/10/0), whereas Figure 2 correctly lists 12 unique scenarios (5 minimal + 7 maximal), and p. 20 mentions only beta1 = 0 and 25 ms while omitting 37 ms and 65 ms; (6) p. 21 defines replication success via overlapping/matching GAM curves against Matuschek et al. (2017) without specifying whether reference curves are digitized from Matuschek's PDF figures or re-simulated from the archived code (and how lme4 1.1-13 vs. 2.1.0+ version differences will be handled).",
+      "impact": "Minor notation and scenario-count discrepancies create ambiguity for an independent coder reproducing the Stage 1 protocol, and the replication criterion on p. 21 is not yet operationalized against a concrete numeric benchmark from Matuschek et al. (2017).",
+      "fix": "Correct Eq. (1) to beta_0 and Eq. (3) to (I_{0,i}, I_{1,i})^T; standardize tau_1/omega_1 vs. tau_11/omega_11; clarify seq(0, 120, length.out = 20000); align the Table 1 note, Figure 2 (12 unique scenarios), and p. 20 effect-size list (0, 25, 37, 65/69 ms); and explicitly specify how Matuschek et al.'s (2017) reference GAM values will be obtained and compared."
+    },
+    {
+      "id": "ADV-007",
+      "severity": "P3",
+      "category": "r2_administrative",
+      "status": "open",
+      "title": "Missing ethics-exemption confirmation, Stage 1 transparency/MCSE statement, and substantive Social Impact & Responsibility discussion",
+      "location": "Title Page / Author Note (p. 1), Social Impact & Responsibility (p. 3), Method (p. 17)",
+      "evidence": "The manuscript is properly unmasked for R2 open peer review and includes CRediT, COI, Funding, AI Use (DeepL Write), and an open CC BY 4.0 Zenodo preprint DOI (10.5281/zenodo.25243456). However: (1) MetaCheck flagged a missing ethics approval statement — a 1-sentence note confirming no human/animal participants are involved (pure simulation study, ethics review not applicable) is needed; (2) no adapted 21-word transparency statement or Monte Carlo SE justification for n_min = 10,000 / n_max = 20,000 appears (at p = .50, MCSE = 0.0050 for n = 10,000 and 0.0035 for n = 20,000; at p = .05, MCSE = 0.0022 and 0.0015); (3) Social Impact & Responsibility (p. 3, 54 words) is generic and does not engage concrete societal/applied stakes of LMM Type I error vs. power trade-offs or design generalizability limits; (4) no cover letter was included in the submission folder to verify reviewer suggestions, badges, or reporting-guideline checklist (e.g., ADEMP / Siepe et al., 2026).",
+      "impact": "Required R2 editorial declarations and simulation-study transparency benchmarks are incomplete prior to Stage 1 open peer review.",
+      "fix": "Add a 1-sentence ethics-exemption statement for a pure simulation study, include a Stage-1-adapted transparency & MCSE justification statement for n = 10,000 / 20,000, expand Social Impact & Responsibility to discuss applied policy/clinical/educational stakes and generalizability beyond balanced 2-condition psycholinguistic designs, and ensure the OJS cover letter includes >=2 reviewer suggestions, badges, and an ADEMP/Siepe et al. checklist."
+    },
+    {
+      "id": "ADV-008",
+      "severity": "P3",
+      "category": "references",
+      "status": "open",
+      "title": "Reference formatting & metadata defects (doubled Matuschek DOI, Neuhaus year 2012 vs. 2011 & 'disucssion' typo, BibTeX artifacts)",
+      "location": "References (pp. 24-27) & p. 16 in-text citation",
+      "evidence": "Manual and ChetaMeck/CrossRef reference audit (31/31 references cited; 0/28 CrossRef DOIs retracted; 0 genuinely missing entries) identified: (1) Matuschek et al. (2017) prints a doubled DOI prefix 'https://doi.org/https://doi.org/10.1016/j.jml.2017.01.001' and lowercase 'type i error'; (2) Neuhaus, McCulloch, & Boylan is listed as '(2012)' with typo '654-6, disucssion 656-60' whereas CrossRef 10.1111/j.1541-0420.2010.01474.x is Biometrics 67(2), 2011 (online first 2010); (3) p. 16 has malformed citation '(Baird & Maxwell, 2016, e.g., )'; (4) BibTeX artifacts appear in Singmann & Kellen (2019) ('Taylor; Francis'), Wood (2017) ('Chapman; Hall/CRC'), Ushey & Wickham (2019) ('Renv: ... [Institution: Comprehensive R Archive Network Pages: 1.2.4]'), and Vandekerckhove et al. (2015) ('., 300-319', missing editors/publisher/DOI).",
+      "impact": "Doubled DOI URLs and inaccurate publication years hinder automated reference linking and citation metadata accuracy.",
+      "fix": "Fix the Matuschek et al. (2017) DOI to https://doi.org/10.1016/j.jml.2017.01.001, verify and correct Neuhaus et al. to 2011 (654-660, fixing 'disucssion'), fix '(e.g., Baird & Maxwell, 2016)', and clean the four BibTeX entries."
+    },
+    {
+      "id": "ADV-009",
+      "severity": "P3",
+      "category": "text_quality",
+      "status": "open",
+      "title": "Sample-size typo on p. 11 ('Ni = 30' instead of 20), German thousands separators, and minor text/figure typos",
+      "location": "pp. 3, 9, 11, 13, 15, 18, 20-22 & Figure 2",
+      "evidence": "Specific text errors found on full-manuscript review: p. 11 states Matuschek et al.'s baseline low-power scenario was 'Ns = 50 and Ni = 30' instead of 'Ni = 20'; pp. 18 and 21 use German decimal-point thousands separators ('10.000', '20.000') instead of English commas ('10,000', '20,000'); Figure 2 writes 'replication-wise deletion' instead of 'repetition-wise deletion'; p. 20 has double period 'Power and FPR..', double closing parenthesis '(replicating Matuschek et al., 2017))', and lowercase 'lmertest' / 'satterthwaite'; p. 22 has an unclosed parenthesis after 'in their simulation.' and lowercase 'monte carlo'; minor typos on p. 3 ('this replications'), p. 9 ('whether is a coding error'), p. 11 ('A increase'), p. 13 ('are, again, occur'), and p. 15 ('between of the maximal').",
+      "impact": "The p. 11 'Ni = 30' typo contradicts Table 1 (Ni = 20), and German thousands separators ('10.000') can be misread as 10.000 in an English journal.",
+      "fix": "Correct 'Ni = 30' to 'Ni = 20' on p. 11, replace '10.000'/'20.000' with '10,000'/'20,000', change 'replication-wise deletion' to 'repetition-wise deletion' in Figure 2, and clean up the remaining minor grammatical/punctuation typos."
+    }
+  ]
+}

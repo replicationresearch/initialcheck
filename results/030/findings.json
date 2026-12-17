@@ -1,0 +1,143 @@
+{
+  "doi": "10.5281/zenodo.25243456",
+  "summary": [
+    "This Stage 1 Registered Report proposes a direct replication and systematic generalization of Matuschek et al.'s (2017) influential linear mixed-effects model (LMM) simulation study on random-effects (RE) structure selection, extending it across 12 scenarios (5 minimal + 7 maximal) to evaluate AND-backwards vs. OR-backwards LRT selection, ~80% power regimes, repetition-wise vs. method-wise deletion under non-convergence, the maximal fittable model, RE estimation bias and singularity, LRT vs. lmerTest Satterthwaite tests, lmer() vs. refit(), and AIC/BIC.",
+    "Because this is a Stage 1 Registered Report of a pure simulation study (no human/animal data and no Stage 2 simulation outputs yet), computational verification audited the submitted power_pilot.zip (4 R scripts), executed live lme4 2.1.0 / mgcv 1.9.4 grids in R 4.6.1 across (50, 20) (n_sim = 1,000, seed = 666), (50, 50) (n_sim = 400), and (30, 10) (n_sim = 600), verified the Cholesky RE parameterization (max |diff| = 0), and cross-checked exact analytical no-RS power across all 5 Table 1 cells in both R 4.6.1 and Python 3.12 (0 discrepancies across 20 analytical scalars; ReproAI register: 0 P0 / 1 P1 / 5 P2 / 3 P3).",
+    "Automated screening shows 0.0% open-corpus text overlap across 1 source (green; 120/268 phrases searched, seed 893836), 32/32 checked URLs/DOIs resolving (22 HTTP 200 OK including Zenodo CC BY 4.0 preprint 10.5281/zenodo.25243456 + 10 publisher bot-blocked 403s, 0 dead links), 0/28 CrossRef DOIs flagged for retraction, RegCheck status 'no_preregistration' (expected for a Stage 1 Registered Report awaiting In-Principle Acceptance), and already-unmasked open-peer-review authorship with CRediT, COI, funding, and AI-use statements present.",
+    "Key revisions required before Stage 1 open peer review: (1) publish a public, openly licensed repository (GitHub/OSF/Zenodo) containing the archived Matuschek et al. (2017) script, cleaned runnable power_pilot scripts (fixing hardcoded here('public', ...) paths, missing dir.create(), unused Hmisc, missing scenarios, and NULL dereference in simstats()), and prototype Stage 1 simulation/analysis code, replacing all six '[Link to be inserted]' placeholders; (2) fix Figure 1's swapped Step 3/Step 4 sub-labels ('RS-S vs no-RS' mislabeled as testing item slope; 'RS-I vs no-RS' mislabeled as testing subject slope), clarify symmetric Step 2 single-significant branching, and specify RS-S vs. RS-I tie-breaking for the maximal fittable model; (3) explicitly separate lme4::isSingular(fit) from optimizer convergence messages (live lme4 2.1.0 runs showed 100.0% singular fits in m1 with 0.0% captured warnings in error_handling.R because singularity is an R message, not a warning), add a redraw cap, parallel RNG seed, and original-GAM extraction rule; (4) calibrate Table 1 (30, 10, beta1 = 65 ms has exact analytical no-RS power .756 vs. .80 printed; 80% requires 68.62 ms; 50/20/25 is .462 exact vs. .49 printed); (5) fix Eq. (1) beta_o, Eq. (3) item index s -> i, tau1/tau11 notation, 20,001 vs. 20,000 step count, Table 1 note vs. 12 unique Figure 2 scenarios, p. 11 'Ni = 30' -> '20', German thousands separators ('10.000'), and reference defects (Matuschek doubled DOI, Neuhaus 2012 -> 2011 & 'disucssion', BibTeX artifacts); (6) add a 1-sentence ethics-exemption confirmation for a pure simulation study, a Stage 1 transparency/MCSE justification statement, and an expanded Social Impact & Responsibility section.",
+    "Desk-stage signal: WITHIN_SCOPE_MINOR_REVISION_BEFORE_REVIEW."
+  ],
+  "outcomes": [
+    {
+      "title": "Automated Manuscript Screening (MetaCheck, ChetaMeck & RegCheck)",
+      "items": [
+        "Local R MetaCheck (v0.4.1.8, GROBID TEI XML): Funding Check green, COI Check green, Open Practices Check flagged shared-code intent, Ethics Approval Check warned of no ethics statement (requires 1-sentence confirmation that a pure simulation study requires no ethics review), Exact P-Values flagged 2 threshold strings ('p < .05' in planned Stage 1 criteria, not empirical results), and Repository Check detected 0 repository URLs (confirming the 6 '[Link to be inserted]' placeholders).",
+        "ChetaMeck (v0.6.3, filtered): 31/31 references cited and 0 uncited (3 post-filter orphan strings are accent/umlaut parser splits for Litiere, Van Smeden, Wunsch, and 'R Core Team'). Reference accuracy & manual CrossRef audit identified genuine metadata defects in Neuhaus et al. (listed as 2012 with typo 'disucssion 656-60', whereas CrossRef 10.1111/j.1541-0420.2010.01474.x is Biometrics 67(2), 2011) and Matuschek et al. (2017) (doubled DOI prefix 'https://doi.org/https://doi.org/...'), plus 4 BibTeX artifacts. ChetaMeck's local RetractionWatch DB was unavailable, so all 29 unique DOIs were queried via CrossRef API (28/29 resolved, 0 retractions flagged; 0 PubPeer comments).",
+        "URL verification (links_check.json): 32 unique URLs/DOIs verified — 22 HTTP 200 OK (including Zenodo CC BY 4.0 preprint 10.5281/zenodo.25243456, Wayback Machine, CRAN, JSS, PsyArXiv, and Matuschek et al. 2017) and 10 HTTP 403 publisher bot-challenges on valid articles; 0 broken 404 URLs (though Matuschek et al.'s printed URL carries a doubled https://doi.org/ prefix).",
+        "RegCheck.app: Scanned manuscript cleanly and returned status 'no_preregistration' ('No preregistration detected in manuscript; RegCheck.app not run'), which is expected for a Stage 1 Registered Report because the Stage 1 manuscript itself serves as the protocol to be registered following In-Principle Acceptance (IPA)."
+      ]
+    },
+    {
+      "title": "Plagiarism & Text-Overlap Screening",
+      "items": [
+        "Open-corpus scan (Europe PMC & OpenAlex, 120/268 distinctive 9-word phrases searched, seed 893836; 6,134 scored words of 6,753 total, 282 quoted words excluded): 0.0% overall text overlap across 1 compared source (green; 0 consecutive 8+ word matches).",
+        "Five unverified candidate hits matched only a single standard methodological phrase ('average difference between the estimate and the true value'). No text-overlap concerns."
+      ]
+    },
+    {
+      "title": "ReproAI Stage 1 Computational & Power-Pilot Audit (R 4.6.1 & Python 3.12)",
+      "items": [
+        "Dual-language verification (R 4.6.1 with lme4 2.1.0 & mgcv 1.9.4; Python 3.12.10 with scipy) cross-checked exact analytical power across all 5 Table 1 cells with 0 discrepancies across 20 scalar comparisons and confirmed Cholesky RE parameterization in sim.R (max |diff| = 0). Full Stage 2 simulation outputs do not exist yet (Stage 1 Registered Report).",
+        "Live execution of the authors' exact (50, 20) power pilot (n_sim = 1,000, seed = 666; 916.6 s) plus (50, 50) (n_sim = 400; 2,128.9 s) and (30, 10) (n_sim = 600; 338.0 s) revealed a critical operational issue (ADV-003): maximal model m1 produced 100.0% singular fits in (50, 20), 80.25% in (50, 50), and 99.83% in (30, 10), yet error_handling.R logged 0.0% warnings for m1 across all 2,000 runs because modern lme4 emits 'boundary (singular) fit' as an R message rather than a warning.",
+        "Table 1 power calibration (ADV-005): (30, 10, beta1 = 65 ms) has exact analytical no-RS power of .756 (R GAM .772, 95% CI [.721, .816]; exact 80% requires 68.62 ms), and (50, 20, 25 ms) has exact power .462 (matching Matuschek et al.'s .46 cited on p. 7) vs. .49 printed (R GAM .473 [.422, .524]).",
+        "Protocol & archive gaps (ADV-001, ADV-002, ADV-004, ADV-006): 6 unresolved '[Link to be inserted]' placeholders and missing Stage 1 prototype pipeline; Figure 1 swaps Step 3 ('RS-S vs no-RS') and Step 4 ('RS-I vs no-RS') sub-labels, has asymmetric Step 2 branching, and omits RS-S/RS-I tie-breaking for the maximal fittable model; power_pilot.zip fails out-of-the-box due to hardcoded here('public', ...) paths and unguarded NULL dereferences in simstats(); Eq. (3) uses subject subscript s on item REs (I_{0,s}, I_{1,s}) and '0 to 120 in steps of 0.006' yields 20,001 points."
+      ]
+    }
+  ],
+  "rows": {
+    "Ethical Approval": {
+      "status": "REVISE",
+      "comment": "MetaCheck flagged a missing ethics approval statement. Because this is a pure computational simulation study involving no human or animal participants, add a 1-sentence statement in Author Note / Method confirming that ethical approval and informed consent are not applicable. [Revise before peer review]"
+    },
+    "Author Contributions (CRediT)": {
+      "status": "MET",
+      "comment": "CRediT roles are explicitly reported on p. 1 (Author Contributions section), noting shared first authorship and specific roles for both authors. [Met]"
+    },
+    "Conflicts of Interest": {
+      "status": "MET",
+      "comment": "Explicit conflict-of-interest statement present on p. 1 ('The authors have no conflicts of interest to disclose.'). Confirmed by MetaCheck and ChetaMeck. [Met]"
+    },
+    "Funding Transparency": {
+      "status": "MET",
+      "comment": "Explicit funding statement present on p. 1 ('We have no funding to report.'). Confirmed by MetaCheck (ChetaMeck missed the negative-funding wording). [Met]"
+    },
+    "AI Use Statement": {
+      "status": "MET",
+      "comment": "Explicit AI disclosure present on p. 1 ('DeepL Write was used to assist with language editing and stylistic improvements...'). [Met]"
+    },
+    "Study Registration": {
+      "status": "N/A",
+      "comment": "Stage 1 Registered Report: no prior preregistration exists yet (RegCheck.app status: no_preregistration). Following Stage 1 peer review and In-Principle Acceptance (IPA), the accepted protocol and simulation code should be frozen and registered (e.g., OSF/Zenodo) prior to running Stage 2 simulations. [Not applicable at Stage 1]"
+    },
+    "Study Protocol": {
+      "status": "REVISE",
+      "comment": "Strong overall Stage 1 simulation protocol, but four ambiguities must be resolved before IPA/peer review: (1) swap Figure 1 Step 3/Step 4 sub-labels ('RS-S vs no-RS' tests subject slope, 'RS-I vs no-RS' tests item slope) and specify symmetric Step 2 single-significant branching; (2) define RS-S vs. RS-I tie-breaking for the maximal fittable model (p. 20); (3) separate lme4::isSingular(fit) from optimizer convergence messages, add a redraw cap under repetition-wise deletion, specify a parallel-safe RNG seed (L'Ecuyer-CMRG), and document compute/parallelization plans; (4) fix Eq. (1) beta_o, Eq. (3) item index (I_{0,i}, I_{1,i}), unify tau1/tau11, clarify seq(0, 120, length.out = 20000) (steps of 0.006 produce 20,001 points), and align Table 1's note with Figure 2's 12 unique scenarios. [Revise before peer review]"
+    },
+    "Analysis Plan": {
+      "status": "REVISE",
+      "comment": "Comprehensive ADEMP-style planned outcomes (FPR, power, singularity/convergence, FE/RE bias, SEs, LRT vs. Satterthwaite, lmer() vs. refit(), AIC/BIC), but clarify: (1) how Matuschek et al.'s (2017) original GAM curve values will be obtained for the p. 21 replication criterion (digitized PDF figures vs. re-running archived code) and how lme4 1.1-13 vs. 2.1.0+ differences will be handled; (2) include all 4 beta1 levels (0, 25, 37, 65/69 ms) on p. 20 (currently only 0 and 25 ms are named); (3) add a Monte Carlo SE justification for n_min = 10,000 / n_max = 20,000 (MCSE <= 0.0050 / 0.0035 at p = .50). [Revise before peer review]"
+    },
+    "Materials Transparency": {
+      "status": "REVISE",
+      "comment": "For a Stage 1 simulation Registered Report, the archived original Matuschek et al. (2017) code (referenced via Wayback Machine on p. 16 with '[Link to be inserted]') and full Stage 1 simulation specifications/scripts serve as the study materials; publish them in a public repository and replace all six '[Link to be inserted]' placeholders before peer review. [Revise before peer review]"
+    },
+    "Data Transparency": {
+      "status": "N/A",
+      "comment": "Stage 1 Registered Report of a pure simulation study: no empirical participant data exist and Stage 2 simulated datasets have not yet been generated. Note that the power_pilot .rds outputs supporting Table 1 should be included in the Stage 1 repository alongside the scripts. [Not applicable at Stage 1]"
+    },
+    "Analytic CodeTransparency": {
+      "status": "REVISE",
+      "comment": "Submitted power_pilot.zip contains only the 4 small power-piloting scripts (not the planned Stage 1 simulation/analysis pipeline), fails out-of-the-box due to hardcoded here('public', ...) paths and missing dir.create(), omits (50, 50) and (30, 10) grids, loads unused library(Hmisc), lacks NULL guards in simstats(), and misses 100% of lme4 2.1.0 singular fits in error_handling.R because singularity is an R message rather than a warning. Publish cleaned power_pilot scripts plus prototype Stage 1 simulation/analysis code and renv.lock in an openly licensed public repository. [Revise before peer review]"
+    },
+    "Data Repository Standards": {
+      "status": "REVISE",
+      "comment": "No public repository URL currently appears in the manuscript (six '[Link to be inserted]' placeholders; MetaCheck Repository Check: 0 links). Create a persistent, openly licensed (MIT/CC BY) GitHub+Zenodo or OSF repository containing the archived Matuschek et al. (2017) code, cleaned power_pilot code/outputs, Stage 1 prototype pipeline, README, and renv.lock before review. [Revise before peer review]"
+    },
+    "References": {
+      "status": "REVISE",
+      "comment": "All 31 references are cited in-text (0 missing, 0 uncited), but fix: (1) Matuschek et al. (2017) doubled DOI prefix ('https://doi.org/https://doi.org/10.1016/j.jml.2017.01.001') and lowercase 'type i error'; (2) Neuhaus, McCulloch, & Boylan listed as '(2012)' with typo '654-6, disucssion 656-60' (CrossRef 10.1111/j.1541-0420.2010.01474.x is Biometrics 67(2), 2011); (3) p. 16 malformed citation '(Baird & Maxwell, 2016, e.g., )'; (4) BibTeX artifacts in Singmann & Kellen ('Taylor; Francis'), Wood ('Chapman; Hall/CRC'), Ushey & Wickham ('[Institution: ... Pages: 1.2.4]'), and Vandekerckhove et al. (missing publisher/editors/DOI). [Revise before peer review]"
+    },
+    "Statistical Reporting Issues": {
+      "status": "REVISE",
+      "comment": "Stage 1 Registered Report (no empirical Stage 2 test statistics yet; MetaCheck's 2 'imprecise p-values' are planned threshold descriptions 'p < .05'). However, dual-language verification of Table 1's power pilot shows (30, 10, beta1 = 65 ms) has exact analytical no-RS power of .756 (R GAM .772, 95% CI [.721, .816]; exact 80% requires 68.62 ms) vs. .80 printed, and (50, 20, 25 ms) is .462 exact (matching Matuschek's .46) vs. .49 printed. Calibrate Table 1 (e.g., 68-69 ms for 30/10) or report exact analytical power alongside GAM pilot CIs, and commit in Stage 1 to reporting 3-decimal p-values and Monte Carlo 95% CIs in Stage 2. [Revise before peer review]"
+    },
+    "Effect Size Reporting": {
+      "status": "MET",
+      "comment": "Stage 1 simulation design explicitly specifies unstandardized effect sizes (beta1 in ms; residual SD = 300 ms; RE SDs in [0, 120] ms), planned bias/SE/power/FPR metrics, and practical-relevance thresholds (10% bias, +/-2% FPR, +/-5% power) with Monte Carlo confidence intervals. [Met]"
+    },
+    "URL Integrity": {
+      "status": "MET",
+      "comment": "All 32 unique URLs/DOIs resolve to live pages: 22 HTTP 200 OK (including Zenodo preprint 10.5281/zenodo.25243456, Wayback Machine, CRAN, JSS, PsyArXiv, and Matuschek et al. 2017) and 10 HTTP 403 publisher bot-blocks on valid articles; 0 broken 404 links (note Matuschek et al.'s doubled DOI prefix still needs cleanup under References). [Met]"
+    },
+    "Retractions": {
+      "status": "MET",
+      "comment": "ChetaMeck's local RetractionWatch database was unavailable during this run, so all 29 unique DOIs were verified directly against the CrossRef API (28/29 resolved): 0 retractions or retraction notices found. [Met via CrossRef; RetractionWatch local DB unavailable]"
+    },
+    "OSF / Repository Links": {
+      "status": "REVISE",
+      "comment": "Zenodo preprint DOI 10.5281/zenodo.25243456 is live (HTTP 200, CC BY 4.0), but all six repository/code links in the manuscript remain '[Link to be inserted]' / '(Link to be inserted)'. Replace every placeholder with live public repository links prior to peer review. [Revise before peer review]"
+    },
+    "Supplementary Materials": {
+      "status": "REVISE",
+      "comment": "Only power_pilot.zip was uploaded to OJS. Clean up power_pilot (relative paths, all 3 scenarios, .rds outputs, NULL guards, remove unused Hmisc, add README & renv.lock) and add the archived Matuschek et al. (2017) script plus draft Stage 1 simulation/analysis scripts to the public repository. [Revise before peer review]"
+    },
+    "Open Access Availability (Preprint)": {
+      "status": "MET",
+      "comment": "Stage 1 preprint is publicly available under CC BY 4.0 at https://doi.org/10.5281/zenodo.25243456 (Zenodo record 25243456, published 2026-12-16, verified HTTP 200). [Met]"
+    },
+    "Peer Review Transparency": {
+      "status": "REVISE",
+      "comment": "Manuscript is properly unmasked for R2 open peer review (authors, affiliations, and correspondence included). Before review, add a Stage-1-adapted 21-word transparency statement (confirming determination of replication counts n = 10,000-20,000, all scenarios, and planned performance metrics) and confirm the R2 cover letter in OJS includes >=2 reviewer suggestions, applied-for badges, and a simulation-study reporting checklist (e.g., ADEMP / Siepe et al., 2026). [Revise before peer review]"
+    },
+    "Plagiarism Check": {
+      "status": "MET",
+      "comment": "Open-corpus similarity check (Europe PMC & OpenAlex, 120/268 phrases searched, seed 893836; 6,134 scored words of 6,753, 282 quoted excluded): 0.0% overall text overlap across 1 compared source (green; 0 matches of 8+ consecutive words). [Met]"
+    },
+    "Social Impact & Responsibility": {
+      "status": "REVISE",
+      "comment": "The current section on p. 3 ('This work addresses a basic methodological question...', 54 words) is too brief and generic. Expand it to address concrete applied stakes of Type I error vs. statistical power trade-offs in LMM-reliant domains (e.g., clinical trials, educational interventions, cognitive/policy experiments where over- or under-conservative RE selection alters policy or treatment decisions) and generalizability limits of simulating a single balanced 2-condition psycholinguistic response-time design. [Revise before peer review]"
+    },
+    "Manuscript Text Quality": {
+      "status": "REVISE",
+      "comment": "Clear and well-structured Stage 1 prose overall, but fix: p. 11 'Ns = 50 and Ni = 30' -> 'Ni = 20'; German thousands separators ('10.000', '20.000' on pp. 18 & 21 -> '10,000', '20,000'); Figure 2 'replication-wise deletion' -> 'repetition-wise deletion'; p. 20 'Power and FPR..', double parenthesis '(replicating Matuschek et al., 2017))', lowercase 'lmertest'/'satterthwaite'; p. 22 missing closing parenthesis and lowercase 'monte carlo'; minor typos on p. 3 ('this replications'), p. 9 ('whether is a coding error'), p. 11 ('A increase'), p. 13 ('are, again, occur'), and p. 15 ('between of the maximal'). [Revise before peer review]"
+    },
+    "Run through Problematic Paper Screener": {
+      "status": "NOT CHECKED",
+      "comment": "Not run automatically; remains an Editorial Board manual check if desired. [Not checked]"
+    },
+    "Screen authors on Pubpeer": {
+      "status": "NOT CHECKED",
+      "comment": "ChetaMeck screened cited references on PubPeer (0 flagged); manual PubPeer screening of submitting authors was not performed by the Editorial Board. [Not checked]"
+    }
+  }
+}

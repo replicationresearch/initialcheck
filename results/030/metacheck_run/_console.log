@@ -1,0 +1,9 @@
+STEP pdf: done - Input was already a PDF.
+STEP grobid: running - Converting PDF to XML via https://grobid.hti.ieis.tue.nl...
+STEP grobid: done - Produced manuscript.xml.
+STEP metacheck: running - Running metacheck...
+Warnmeldungen:
+1: Unknown or uninitialised column: `schema_version`. 
+2: Unknown or uninitialised column: `schema_version`.
+STEP metacheck: done - metacheck: report generated (html).
+ref_consistency: official metacheck package not installed; using the filtered ChetaMeck report.

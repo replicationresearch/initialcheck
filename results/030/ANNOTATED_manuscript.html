@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annotated manuscript - Selecting Random Effects in Linear Mixed-Effects Models: Keep it Fittable - a Replication and Generalization of Matuschek et al. (2017)</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<style>
+:root {
+  --bg:#ffffff; --panel:#f6f6f8; --panel2:#eaeaf0; --line:#dcdce4;
+  --text:#1a1a22; --muted:#6b6b7b; --accent:#009dd0; --link:#1a56db;
+  --green:#2e7d32; --yellow:#c9a227; --red:#c0392b; --orange:#e67e22;
+  --blue:#2980b9; --grey:#7f8c8d;
+}
+[data-theme="dark"] {
+  --bg:#1e1e2e; --panel:#27273a; --panel2:#31314a; --line:#3b3b58;
+  --text:#e6e6ee; --muted:#9a9ab5; --accent:#009dd0; --link:#7aa2f7;
+  --green:#2e7d32; --yellow:#c9a227; --red:#c0392b; --orange:#e67e22;
+  --blue:#2980b9; --grey:#7f8c8d;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Segoe UI',system-ui,sans-serif; margin:0; padding:0;
+       background:var(--bg); color:var(--text); line-height:1.5; }
+header { background:var(--panel); padding:18px 32px; border-bottom:1px solid var(--line);
+         display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.header-left { display:flex; align-items:center; gap:16px; }
+.header-left .logo { height:48px; width:auto; }
+header h1 { margin:0 0 4px; font-size:1.2rem; }
+header .sub { color:var(--muted); margin:0; font-size:.85rem; }
+.theme-toggle { background:var(--panel2); color:var(--text); border:1px solid var(--line);
+                width:38px; height:38px; padding:0; border-radius:8px; cursor:pointer; }
+.banner { background:var(--panel); border-left:4px solid var(--accent); margin:16px 32px;
+          padding:12px 16px; border-radius:6px; font-size:.9rem; }
+.layout { display:flex; gap:24px; align-items:flex-start; max-width:1500px;
+          margin:0 auto; padding:0 32px; }
+.content { flex:1 1 auto; min-width:0; max-width:820px; }
+.sidebar { flex:0 0 360px; position:sticky; top:16px; max-height:calc(100vh - 32px);
+           overflow-y:auto; padding-right:4px; }
+@media (max-width: 1100px) {
+  .layout { flex-direction:column; }
+  .sidebar { position:static; max-height:none; width:100%; overflow:visible; }
+}
+
+/* --- manuscript --- */
+.manuscript { font-family:Georgia,'Times New Roman',serif; font-size:1.05rem; }
+.manuscript p { margin:.85rem 0; text-align:justify; }
+.manuscript h3.sec { font-family:'Segoe UI',system-ui,sans-serif; font-size:1.05rem;
+       margin:1.6rem 0 .6rem; padding:.4rem .6rem; background:var(--panel);
+       border-left:4px solid var(--accent); border-radius:4px; }
+.manuscript .cite { color:var(--muted); font-size:.9em; }
+.manuscript .figure { margin:1.2rem 0; padding:.8rem; background:var(--panel);
+       border:1px solid var(--line); border-radius:6px; }
+.manuscript .figure .cap { font-family:'Segoe UI',system-ui,sans-serif;
+       font-size:.8rem; color:var(--muted); margin-bottom:.5rem; }
+.manuscript .figure table { width:100%; border-collapse:collapse; font-size:.85rem;
+       font-family:'Segoe UI',system-ui,sans-serif; }
+.manuscript .figure table td, .manuscript .figure table th { border:1px solid var(--line);
+       padding:3px 6px; vertical-align:top; }
+.manuscript .figdesc { font-size:.85rem; color:var(--muted); font-family:'Segoe UI',system-ui,sans-serif; }
+.manuscript .figimg { color:var(--muted); font-style:italic; padding:1rem 0; }
+.manuscript .note { font-size:.85rem; color:var(--muted); border-top:1px solid var(--line);
+       padding:.5rem 0; font-family:'Segoe UI',system-ui,sans-serif; }
+details.refs { margin-top:2rem; }
+details.refs summary { cursor:pointer; font-weight:600; color:var(--accent); }
+details.refs p { font-size:.9rem; }
+
+/* --- highlights --- */
+mark { padding:0 .1em; border-radius:2px; }
+mark.h-red { background:#ffcdd2; }
+mark.h-orange { background:#ffe0b2; }
+mark.h-yellow { background:#fff3cd; }
+mark.h-green { background:#c8e6c9; }
+mark.h-blue { background:#bbdefb; }
+mark.h-grey { background:#e0e0e0; }
+
+/* --- sidebar cards --- */
+.panel-src { font-size:.85rem; text-transform:uppercase; letter-spacing:.5px;
+       color:var(--muted); border-bottom:1px solid var(--line); padding-bottom:.3rem;
+       margin:1.2rem 0 .5rem; }
+.panel-src .cnt { background:var(--panel2); color:var(--muted); border-radius:10px;
+       padding:1px 8px; font-size:.75em; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:8px;
+       padding:10px 12px; margin:.6rem 0; border-left:4px solid var(--grey); }
+.card.red { border-left-color:var(--red); }
+.card.orange { border-left-color:var(--orange); }
+.card.yellow { border-left-color:var(--yellow); }
+.card.green { border-left-color:var(--green); }
+.card.blue { border-left-color:var(--blue); }
+.card.grey { border-left-color:var(--grey); }
+.card-head { display:flex; align-items:center; gap:8px; margin-bottom:4px; }
+.badge { font-size:.72rem; padding:2px 8px; border-radius:10px; color:#fff; font-weight:700; }
+.badge.red { background:var(--red); } .badge.orange { background:var(--orange); }
+.badge.yellow { background:var(--yellow); } .badge.green { background:var(--green); }
+.badge.blue { background:var(--blue); } .badge.grey { background:var(--grey); }
+.card-id { font-size:.75rem; color:var(--muted); }
+.card .jump { margin-left:auto; font-size:.8rem; color:var(--link); text-decoration:none; }
+.card .jump:hover { text-decoration:underline; }
+.card .jump.off { color:var(--muted); font-size:.72rem; font-style:italic; }
+.card h4 { margin:.1rem 0 .3rem; font-size:.95rem; }
+.card-body { font-size:.85rem; color:var(--text); }
+.card-body strong { color:var(--text); }
+.summary-bar { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:1rem; }
+.summary-bar .s { background:var(--panel); border:1px solid var(--line); border-radius:8px;
+       padding:6px 12px; font-size:.8rem; }
+.summary-bar .s b { display:block; font-size:1.1rem; color:var(--accent); }
+</style></head><body>
+<header>
+  <div class="header-left">
+    <img src="logo.png" alt="R2" class="logo" onerror="this.style.display='none'">
+    <div>
+      <h1>Annotated manuscript</h1>
+      <p class="sub">Selecting Random Effects in Linear Mixed-Effects Models: Keep it Fittable - a Replication and Generalization of Matuschek et al. (2017) (Submission 030, 2026-12-17)</p>
+    </div>
+  </div>
+  <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode">◐</button>
+</header>
+<div class="r2-ai-disclaimer" role="note" data-r2-ai-disclaimer="1" style="box-sizing:border-box;margin:12px auto;max-width:1100px;padding:10px 16px;background:#fff7e6;border:1px solid #f0c36d;border-left:6px solid #d98e04;border-radius:4px;color:#3d2c00;font:14px/1.45 -apple-system,Segoe UI,Calibri,Carlito,Arial,sans-serif;"><strong style="display:block;margin-bottom:2px;">&#9888; AI-generated assessment: not a final verdict</strong>This is AI-generated output based on R2's standardized initial-check procedure. It is not the final verdict on a submission; it provides an additional basis for judgments on easy-to-check criteria (e.g., whether an ethics statement exists). The editorial team does not adopt any of it without having read the entire article independently of this assessment.</div>
+
+<div class="banner">Everything is read-only. Highlights are placed automatically
+from the findings; click a highlight or a card to jump between them.
+<b>11/38</b> findings have at least one highlight in the text.</div>
+<div class="layout">
+  <div class="content manuscript" id="manuscript">
+<p>Our simulation code and result files will be made available on Github <mark class="h-ADV-001" data-find="ADV-001">[Link to be inserted]</mark>.</p><h3 class="sec" id="sec-selecting-random-effects-in-linear-mixed-effects-models-keep-it-fittable-a-rep">Selecting Random Effects in Linear Mixed-Effects Models: Keep it Fittable -a Replication and Generalization of Matuschek et al. (2017)</h3><p>When applying linear mixed-effects models in experimental psychology (LMMs; see e.g., <span class="cite">Singmann &amp; Kellen, 2019)</span>, researchers have to decide on a random-effects (RE) structure to model. There is growing body of research on RE (mis-) specification (e.g., <span class="cite">Baayen et al., 2017;</span><span class="cite">Barr, 2013;</span><span class="cite">Barr et al., 2013;</span><span class="cite">Bell et al., 2019;</span><span class="cite">Heisig &amp; Schaeffer, 2019;</span><span class="cite">Litière et al., 2007;</span><span class="cite">Matuschek et al., 2017;</span><span class="cite">Neuhaus et al., 2012;</span><span class="cite">Park et al., 2020)</span>. Regarding the choice of REs, the relevant <mark class="h-ADV-004" data-find="ADV-004">public</mark>ations agree that omitting relevant REs leads to inflated false-positive rates (FPR, type-1-error rate) for the respective fixed-effects (FE) estimates. However, including a large number of REs can lead to computational difficulties and produce RE estimates that are barely detectable, redundant or difficult to interpret <span class="cite">(Barr et al., 2013;</span><span class="cite">Bates et al., 2015;</span><span class="cite">Bell et al., 2019;</span><span class="cite">Matuschek et al., 2017;</span><span class="cite">Park et al., 2020)</span>. This raises the subsequent question of how to choose an appropriate RE structure.</p><p>There are two prominent recommendations coming from simulation studies on crossed-random effects LMMs <span class="cite">(Baayen et al., 2008)</span>. One recommendation is to model the maximal RE structure warranted by the design (or rather, maximal yet still converging; <span class="cite">Barr et al., 2013)</span>, which has recently been revisited for more complex RE structures <span class="cite">(Park et al., 2020)</span>. The second recommendation is to choose an appropriate RE structure using model comparison, to balance FPR and power, even when the true data generating model is the maximal model <span class="cite">(Matuschek et al., 2017)</span>. These articles made an important contribution to the literature by providing clear recommendations for this methodological question many applied researchers are confronted with and they offer a nuanced discussion of their recommendations in text. However, these seemingly contradictory recommendations are often reduced to their titles and used as a mere justification for choosing one or the other modeling strategy (for a similar argument, see <span class="cite">Matuschek et al., 2017)</span>. The present registered report revisits the simulation study by <span class="cite">Matuschek et al. (2017)</span> to better understand the mechanisms contributing to the proclaimed advantage of the model selection procedure over the maximal RE structure.</p><p>To this end, we provide a comprehensive examination of the relationship between RE structure, power, FPR, convergence issues, singular fits and parameter estimates in LMMs. The objective of this article is threefold:</p><p>• Replication. First, we conducted a direct replication of the simulation study in <span class="cite">Matuschek et al. (2017)</span>. As with all empirical work, simulation studies have pitfalls and researchers&#x27; degrees of freedom which pose a potential threat to the validity of the conclusions <span class="cite">(Pawel et al., 2024)</span>. However, despite the growing recognition of the importance of replication in substantive psychological research, simulation studies are still rarely replicated, even though they have considerable influence on the analyses conducted in the field <span class="cite">(Luijken et al., 2024)</span>. To our knowledge, no direct replication of <span class="cite">Matuschek et al. (2017)</span> has been conducted before. A successful replication could further strengthen the evidence for the recommendation. Late-phase methodological studies like this article have been considered suitable for a registered report <span class="cite">(Siepe et al., 2026)</span>.</p><p>• Generalizability. Second, we extend the simulation design (e.g., different data scenarios), model selection algorithm, and model performance measures (e.g., model convergence, RE estimates) to investigate generalizability of the recommendations provided by <span class="cite">Matuschek et al. (2017)</span>.</p><p>• Educational Purpose. Third, our aim is to provide structured educational insights into the underlying mechanisms driving the alleged power advantage of model selection over the maximal model, enabling researchers to make informed decisions about how to specify the RE structure in their analyses. To this end, we also investigate singularity and convergence issues.</p><p>In the following, we first provide an overview of the rationale, design, and results of <span class="cite">Matuschek et al. (2017)</span>, and then discuss some key design choices.</p><p>The recommendations given by <span class="cite">Matuschek et al. (2017)</span> are primarily based on a simulation study -that is, data are repeatedly generated according to a predefined data-generating model and analyzed using various modeling approaches, whose performance is then evaluated <span class="cite">(Strobl et al., 2024, english version in preparation)</span>. They based their simulation on data from a prototypical psycholinguistic experiment, where N s (50 vs 30) participants are presented with N i (20 vs 10) different items to respond to with a key press. Each simulated participant (s) responded to various items (i) in a randomized order. Each item was presented under two different conditions (c) per participant, creating a crossed-random design with observations nested in both participants and items <span class="cite">(Baayen et al., 2008)</span>. In one simulation scenario, they only simulated random intercepts (RIs) for participants and items (minimal scenario, in which the maximal model is over-parameterized), whereas in the other scenario they simulated RIs and random slopes (RSs) for the experimental condition for participants and items (maximal scenario). For the FE and RE parameters, they chose realistic values for response time experiments. By simulating rather small sample sizes for participants and items they ensured that the RS variance components were &quot;barely detectable over a wide range of the interval [0, 120]&quot; <span class="cite">(Matuschek et al., 2017, p. 307)</span>.</p><p>Thus, their explicit aim was to investigate &quot;difficult&quot; data situations. The simulated data were analyzed by crossed-random effects LMMs with equal FE-but different RS structures: (1) a maximal model including all FEs and REs warranted by the design (FEs for experimental condition, RI and RS and their correlations for items and participants, respectively), (2) a no-RE-cors model with both RE correlations set to zero, (3) a RS-S model with only participant RSs (no item RSs), (4) a RS-I model with only item RSs (no participant RSs) and (5) a no-RS model with no RSs. 1 The best-fitting model for each dataset was selected via model comparison using likelihood ratio tests (LRT; see section Model Selection Procedure). The selected model was compared with the maximal model regarding power and FPR for the experimental FE.</p><p>Any simulation runs in which at least one of the models did not converge were discarded and redrawn, so that the results refer to situations in which all models converged (<mark class="h-ADV-009" data-find="ADV-009">repetition-wise deletion</mark>; <span class="cite">Pawel et al., 2026</span>). 1 The model selection algorithm only includes models with RE correlations for either both (maximal) or none of the level-2-units (all other models), matching the data-generating model in the simulation. It remains unclear how this algorithm performs for data scenarios where only one of the RE correlations is significant.</p><p>For the minimal scenario (i.e., no RSs in the data), <span class="cite">Matuschek et al. (2017)</span> find that the maximal model had a lower (conservative) FPR and statistical power for the FE than the more parsimonious models (maximal vs no-RS model FPR 3% vs 5% and power 36% vs 46%). Contradicting <span class="cite">Barr et al. (2013)</span>, they concluded that this loss of power due to &quot;over-parameterization&quot; with REs that are not &quot;supported by the data&quot; <span class="cite">(Matuschek et al., 2017, p. 306)</span> is substantial rather than negligible. For the maximal scenario (including both RSs in the data), they reported that the no-RS model was predominantly selected for small RS SDs and as the RS SDs increased, the maximal model took over. The other models were rarely selected. Again, the maximal model showed a conservative FPR for small RS SDs, whereas the selected models did not.</p><p>Interestingly, the FPR for the FE of both the maximal model and the selected model increased with a larger RS SD, even surpassing the nominal α = 5%. This finding is not discussed in <span class="cite">Matuschek et al. (2017)</span>. Moreover, and more importantly, <span class="cite">Matuschek et al. (2017)</span> also reported lower power for the maximal model compared to the selected model for smaller RS SDs (RS SD &lt; 50 ms; largest difference ca. 38% vs 43% power, ca. 5% absolute power gain). The vanishing difference in power for RS SDs &gt; 50ms coincided with the finding that the maximal model was predominantly selected for RS SDs &gt; 50ms, meaning that the maximal and selected model were identical in these cases. In a follow-up simulation involving an even smaller sample size of N s = 30 and N i = 10, the pattern for the FPR was found to be more pronounced and the model selection&#x27;s power gain over the maximal model persisted over a larger range of RS SDs &lt; 100ms (largest difference ca. 10% vs 15% power; again 5% absolute power gain).</p><p>Taking these findings together, <span class="cite">Matuschek et al. (2017)</span> recommend using a model selection procedure to determine the best RE structure for maintaining optimal FPR and power for the experimental effect. However, they also acknowledge that there is room for argument. We argue that and investigate the extent to which their results and recommendations may be specific to their simulated data scenarios, the model selection procedure, power, handling non-convergence and the performance measures.</p><h3 class="sec" id="sec-model-selection-procedure">Model Selection Procedure</h3><p>Data driven model selection can be performed using information criteria (such as AIC, BIC) or successive likelihood ratio tests (LRT). In their article, <span class="cite">Matuschek et al. (2017)</span> focused on LRT backwards selection (which performed similarly to forward selection). They describe starting with the maximal model and successively testing the reduced models &quot;until a further reduction results in a significant loss&quot; (p. 308) with α = 0.20 in the following order: maximal model → no-RE-cors model→ RS-S model → RS-I model → no-RS (minimal) model. However, the RS-S and RS-I models are not nested, so they cannot be compared using LRT. This conflict is not explained in the article. We reconstructed the model selection procedure using the original simulation code<span class="cite">foot_0</span> and found the implemented procedure rather unintuitive.</p><p>In order to understand why, let us first consider a more intuitive procedure (<mark class="h-ADV-002" data-find="ADV-002">Figure </mark><mark class="h-ADV-002" data-find="ADV-002"><span class="cite">1</span></mark>). Bear in mind that a significant LRT indicates that the model containing more estimated parameters (more REs in this case) fits the data better. To illustrate the procedure, we assume that we collected a large data set that we know is generated from the RS-S model (i.e., RI for participants and items, RS for participants, no RE correlations)<span class="cite">foot_1</span> . First, the full model, with both RSs and random correlations (maximal) is compared to the one with no random correlations (no-RE-cors; step one in Figure <span class="cite">1</span>.</p><p>Ideally, this LRT should yield no significant difference, because there are no RE correlations in the data generating RS-S model. Second, the no-RE-cors model is compared to the model with only participant RS (RS-S) and only item RS (RS-I), respectively. The comparison of the no-RE-cors model with RS-S model should not be significant, but the comparison with the RS-I model should be, because there is no RS for items but for participants in the data-generating model. The criterion for step two is not met, because only one of the LRTs is significant. Importantly, this algorithm only selects the no-RE-cors model if it fits better than both the RS-I and RS-S model -evidence for the presence of RS for both items and participants. We proceed to step three, comparing the RS-S model to the no-RS (minimal) model. This comparison should be significant and thus the model with more REs, the RS-S model, the true model, should be selected. This can be played through for all models.</p><p>However, <span class="cite">Matuschek et al. (2017)</span> employed a logical OR rather than an AND in step two. This way, in our example, we would end up incorrectly selecting the no-RE-cors model, because at least one of the tests in step two is significant. We cannot determine <mark class="h-ADV-009" data-find="ADV-009">whether is a coding error</mark> or intentional decision, as the model selection algorithm is not explained or justified in enough detail in the original article.</p><p>Hypotheses. Overall, we expect negligible differences between the AND-approach (<mark class="h-ADV-002" data-find="ADV-002">Figure </mark><mark class="h-ADV-002" data-find="ADV-002"><span class="cite">1</span></mark>) and the OR-approach by <span class="cite">Matuschek et al. (2017)</span> in this simulation, because the true, data generating model is always either the maximal model or the no-RS (minimal) model and these models are also overwhelmingly selected in <span class="cite">Matuschek et al. (2017)</span>. Nevertheless, there are other data generating scenarios where the two approaches lead to very different decisions (see example for the RS-S model). If anything, we expect the OR-approach to select the (less parsimonious) no-RE-cors model more often and the RS-S and RS-I model less often compared with the AND-approach. Thus, differences in power between the maximal and the selected models should be smaller for the OR-approach than for the AND-approach, as the OR-approach has a tendency to select models closer to the maximal model.</p><p>For generalization, we also expect the success of the LRT model selection procedure to depend on the α = .20 chosen. We therefore test the hypothesis raised by <span class="cite">Matuschek et al. (2017, p. 308</span>) that the LRT model selection procedure &quot;may imply an overly strong penalty on model complexity&quot; when using a smaller α = .05. Similarly, we compare information-criteria based best-subset model selection (using AIC, BIC) with the LRT model selection. We test the hypothesis that BIC might impose too strong a penalty on model complexity <span class="cite">(Matuschek et al., 2017;</span><span class="cite">Vandekerckhove et al., 2015)</span>. 1) Maximal vs no-RE-cors Testing RE correlation Test significant? 2) no-RE-cors vs RS-S AND no-RE-cors vs RS-I Testing both random slopes Tests significant? no-RE-cors model Maximal model <mark class="h-ADV-002" data-find="ADV-002">3) </mark><mark class="h-ADV-002" data-find="ADV-002">RS-S vs no-RS</mark> Testing random slope for items Test significant? 4) RS-I vs no-RS Testing random slope for subjects Test significant? RS-S model no-RS (minimal) model RS-I model no yes no yes no yes no yes Note. Model selection algorithm based on likelihood ratio tests. RI = random intercept, RS = random slope, RE-cors = random effects correlations, I = Items, S = participants.</p><p>Scenarios with power of .80: How big is the loss of power in adequately powered scenarios?</p><p>We acknowledge that <span class="cite">Matuschek et al. (2017)</span> deliberately selected their parameter values with reference to real data and with the aim of creating scenarios, in which the RE could barely be detected, requiring a small number of observations in combination with small RE SDs. Simultaneously, the parameters that <span class="cite">Matuschek et al. (2017)</span> selected for their simulation resulted in power estimates ranging from .46 to approximately .08 in one scenario with N s = 50 and N i = 30 (low power), and from .15 to .08 in another scenario with N s = 30 and N i = 10 (devastatingly low power). <span class="cite">Matuschek et al. (2017)</span> argue that not everyone may consider the reported absolute difference in power of max. 5 percentage points to be &quot;substantial enough&quot;, but the &quot;relative power gain&quot; was larger for the smaller sample size (p.310). We find the term &quot;relative power gain&quot; misleading. Naturally, a difference in power of .05 (5 absolute percentage points) from .10 to .15 is relatively larger than from .80 to .85 -but in the first case the practical impact is virtually non-existent because the study is still not worth conducting whatsoever, whereas in the second it is an improvement toward a (more) viable study. We rather consider it the other way around: <mark class="h-ADV-009" data-find="ADV-009">A increase</mark> in absolute power of .05 for an already well-powered study could be a nice bonus to strive for.</p><p>&quot;Relative power gain&quot; aside, there is a more convincing reason to conclude that model selection is especially useful in small samples. <span class="cite">Matuschek et al. (2017)</span> show that in smaller sample sizes, the absolute power gain for the model selection over the maximal model persisted over a wider range of possible RS SD scenarios.</p><p>Overall, we argue that the scenarios <span class="cite">Matuschek et al. (2017)</span> simulated result in statistical power that no experimental psychologist should aim for. We agree with the authors that &quot;aiming for high power is important&quot; <span class="cite">(Matuschek et al., 2017, p. 313)</span>. As the field commonly uses sample size planning with power analyses, we want to investigate the (absolute) power gain of the model selection over the maximal model for scenarios with power of .80.</p><p>Hypotheses. We hypothesize that, in scenarios with greater power, the difference in power between the maximal model and the selected model will change (see also <span class="cite">Matuschek et al., 2017, p.313)</span>. More specifically, we expect that increasing power by collecting a larger number of observations makes the difference between the maximal model and the model selection procedure negligible (i.e., only affecting a very narrow range of RE SDs), or even eliminate it entirely. This hypothesis is directly linked to the issues addressed in the following section and may reflect the same underlying mechanisms. Secondly, power can also be increased if the underlying FE is increased.</p><p>We therefore investigated whether the difference in power between the maximal model and the selected model changes (in size or range of RSs) in scenarios with larger power due to a larger FE coefficient.</p><h3 class="sec" id="sec-explicitly-investigating-non-convergence-what-role-do-model">Explicitly investigating Non-Convergence: What Role do Model</h3><p>Convergence and Singularity play?</p><p>As previously mentioned, <span class="cite">Matuschek et al. (2017)</span> explicitly aimed to simulate data scenarios in which the REs were &quot;barely detectable&quot; (p. 307) by simulating small variance components and small sample sizes. However, the terms &quot;detectable&quot; and &quot;supported by the data&quot; are not explicitly defined. There are several aspects to this, some of which are more technical but frequently encountered issues when estimating LMMs.</p><p>First and most importantly, the RE variances might not be &quot;detectable&quot; as in not significantly different from zero in a sample (tested using an LRT). That is, the statistical power for detecting a small RE coefficient might be low. The authors manipulated power for detecting the RE by simulating different RE SDs.</p><p>Second, the RE (co-) variances might yield a singular fit, that is, the estimated variance-covariance matrices have less than full rank, indicating a certain redundancy in the RE (co-) variances. Singularity frequently manifests in RE correlation estimates of -1 or 1, yielding a mathematically correct solution, that is however hard to interpret and there is no clear consensus on how to handle such estimates <span class="cite">(Bates et al., 2015;</span><span class="cite">Bridge et al., 2024)</span>. <span class="cite">Matuschek et al. (2017)</span> go as far as to call such RE estimates nonsensical and misleading (p. 313). In present day LMM software, a singularity warning is usually returned along with the estimates in case of a singular fit, which was not yet the case when <span class="cite">Matuschek et al. (2017)</span> ran their simulation 10 years ago. In our replication, we therefore provide further quantification of singularity to see whether the model selection approach is effective in selecting a suitable non-singular model (as alluded to in <span class="cite">Matuschek et al., 2017, p. 313)</span>.</p><p>Third, the optimization algorithm used to find the maximum likelihood estimates might fail to converge due to lack of information present in the data. In such cases, the software usually either returns estimates alongside a warning or returns no estimates altogether. This is a very relevant issue many researchers are confronted with when analyzing data using LMMs. In their simulation study, <span class="cite">Matuschek et al. (2017)</span> discarded all simulation runs where at least one of the evaluated models did not converge (repetition-wise deletion), without quantifying the convergence per simulated scenario. The authors state that &quot;thus it is ensured that simulation results are not influenced by numerical convergence issues&quot; <span class="cite">(Matuschek et al., 2017, p. 308)</span>. However, we argue that this comes close to saying &quot;our results are not influenced by the patients that dropped out of the study&quot;. Convergence, much like dropout in a clinical trial, is not an entirely random phenomenon and different handling of nonconvergence can change the conclusions of simulation studies <span class="cite">(Pawel et al., 2026;</span><span class="cite">Van Smeden et al., 2016;</span><span class="cite">Wünsch et al., 2025)</span>. Much like singularity, non-convergence can also be related to estimates close to the parameter space boundary <span class="cite">(Bridge et al., 2024)</span>. Such cases with very small RE variance estimates or very large correlations of RE <mark class="h-ADV-009" data-find="ADV-009">are, again, occur</mark> in the scenarios simulated by <span class="cite">Matuschek et al. (2017)</span>. Thus, we believe that <span class="cite">Matuschek et al. (2017)</span> discarded a significant number of runs with particularly small sample RS variances due to non-convergence of the maximal model. Consequently, only those samples where sample RE variances are sufficiently large -potentially even systematically larger than the true RE variance -remain in the simulation study, potentially skewing the sampling distributions.</p><p>To illustrate this alleged phenomenon, let us imagine a simplified example run from the maximal cost scenario, where the true, data generating RS SD is zero. When we draw a random sample from this scenario (one simulation run), the sample RS SD will be slightly different from zero due to random sampling error, for example, 0.01.</p><p>This very small sample RS SD then causes convergence issues in the maximal model (where the RS is estimated). The whole simulation run is in turn discarded. Per study protocol of <span class="cite">Matuschek et al. (2017)</span>, this sample is then replaced by a newly drawn sample, where, again due to sampling error, the RS SD is close to zero but not zero, for example 0.001. Again, the sample is discarded due to convergence issues in the maximal model. This repeats until a sample with a sample RS SD = x is drawn, which is sufficiently large for the maximal model to still converge and corresponding small FE SEs in the maximal model that could have resulted in significant test decisions. This mechanism could make the maximal model seem more conservative compared with the model comparison approach (which predominantly selected models with no RSs in scenarios with small true RS SDs) in a simulation with repetition-wise deletion. We again acknowledge that <span class="cite">Matuschek et al. (2017)</span> explicitly selected their parameter estimates to create scenarios, in which the RE could barely be detected, producing singularity and convergence issues. However, we argue that discarding the simulation runs with convergence issues in any model (repetition-wise deletion) results in the recommendations relying on a very specific subset on runs (those in which all models converge), that may not be representative for the data scenarios under investigation.</p><p>Hypotheses. We hypothesize that (1) naturally, simulating from a model with small true RS SDs results in simulated samples with smaller sample RS SDs and (2) more convergence issues occur in runs with small sample RE SDs. If (3) these samples are excluded from analysis due to non-convergence, (4) the sample RS SDs and ( <span class="cite">5</span>) the estimated RS SDs in the remaining runs are larger than the true RS SD on average. These larger RS SDs (6) inflate FE SEs in maximal models and ( <span class="cite">7</span>) decrease power and FPR of maximal models.</p><p>Therefore, in our simulation study, we explicitly investigate (a) convergence per simulation scenario, (b) the degree to which repetition-wise deletion influences the simulation study results regarding sample and estimated REs (next section), FPR and power compared with method-wise deletion and (c) derive recommendations on how to proceed with the analysis when faced with convergence issues. To this end, we also determine a <mark class="h-ADV-002" data-find="ADV-002">maximal fittable model</mark> (i.e., the model with the largest RE structure that still reaches convergence) and compare its performance to the model selection approach (as previously done by <span class="cite">Barr et al., 2013;</span><span class="cite">Park et al., 2020)</span>. This allows us to directly compare the recommendations by <span class="cite">Barr et al. (2013)</span> to those of <span class="cite">Matuschek et al. (2017)</span>.</p><p>Based on previous simulation results, we expect negligible differences in power <mark class="h-ADV-009" data-find="ADV-009">between of the </mark><mark class="h-ADV-009" data-find="ADV-009">maximal</mark><mark class="h-ADV-002" data-find="ADV-002"> fittable model</mark> and the model comparison approach <span class="cite">(Barr et al., 2013;</span><span class="cite">Park et al., 2020)</span>. Regarding singularity, we test the hypothesis whether the model selection approach protects against singular fits as proposed by <span class="cite">Matuschek et al. (2017)</span>.</p><p>Estimates as performance measures: Moving Beyond False Positive Rate and Power <span class="cite">Matuschek et al. (2017)</span> encouraged researchers to hypothesize about RE sizes in their recommendations. However, in their simulation, they focused exclusively on power and FPR as performance measures, which are based on dichotomous decisions regarding the FE. We shift the focus from dichotomous significance testing towards investigating effect sizes, that is, bias in FE and RE estimates (see also <span class="cite">Park et al., 2020)</span>.</p><p>Hypotheses. We hypothesize that FE estimates are not biased by the choice of RE structure <mark class="h-ADV-008" data-find="ADV-008"><span class="cite">(Baird &amp; Maxwell, 2016, e.g., )</span></mark>. 56 In accordance with the previous section on convergence, we hypothesize that the average RS SD estimates for the converged maximal models are too large in samples with small true RS SD (i.e., scenarios where a large proportion of maximal models do not converge).</p><h3 class="sec" id="sec-robustness-to-researcher-degrees-of-freedom">Robustness to Researcher Degrees of Freedom</h3><p>Finally, we are going to test the robustness of the results and conclusions to several researcher degrees of freedom regarding technical details such as changing the kind of significance test for the FE parameter, changing the α used in the model selection procedure and using a new software version. We explicate these additions in the method section in more detail.</p><h3 class="sec" id="sec-this-study">This Study</h3><p>Our overarching goal is to understand the mechanisms underlying the recommendations given by <span class="cite">Matuschek et al. (2017)</span>. This incorporates replication, robustness analyses (regarding different model selection procedures) and testing generalizability of the recommendations to different plausible data scenarios (higher power, scenarios with non-converging models) and different outcomes (singularity, model convergence and parameter estimates).</p><h3 class="sec" id="sec-method">Method</h3><p>All information to replicate the original simulation study was retrieved from the article by <span class="cite">Matuschek et al. (2017)</span> and the code repository, which was accessed using the Wayback Machine (&quot;Wayback Machine,&quot; n.d.), as the original repository was no longer online. Our simulation code will be made available on Github <mark class="h-ADV-001" data-find="ADV-001">[Link to be inserted]</mark>. All deviations from and additions to the original simulation by <span class="cite">Matuschek et al. (2017)</span> are explicitly stated.</p><p>5 <span class="cite">Matuschek et al. (2017)</span> mention this in their conclusion, but do not report it in their results.</p><h3 class="sec" id="sec-data-generating-mechanism">Data Generating Mechanism</h3><p>The data-generating crossed-effects LMM for the response times (Y) are going to be identical to <span class="cite">Matuschek et al. (2017)</span> and can be formulated as follows, with certain parameters fixed across all simulation scenarios: </p><p>Y c,s,i = β o + S 0,s + I 0,i + (β 1 + S 1,s + I 1,i )X c + ε c,s,i(1)</p><p>    S 0,s S 1,s     ∼ N (     0 0     , (     τ 2 0 ρ S τ 0 τ 1 ρ S τ 0 τ 1 τ 2 1     ) (2)     I 0,s I 1,s     ∼ N (     0 0     , (     ω 2 0 ρ I ω 0 ω 1 ρ I ω 0 ω 1 ω 2 1     ) (3</p><p>)</p><p>ε c,s,i ∼ N (0, 300 2 ) (4</p><h3 class="sec" id="sec-simulation-scenarios">Simulation Scenarios</h3><p>All simulation scenarios are listed in <mark class="h-ADV-005" data-find="ADV-005">Table </mark><mark class="h-ADV-005" data-find="ADV-005"><span class="cite">1</span></mark>. Following <span class="cite">Matuschek et al. (2017)</span>, we are going to simulate one minimal scenario, where the RS SDs are set to zero in the data-generating model and one maximal scenario with full RE structure as described above and RS SDs τ 11 = ω 11 ranging from 0 to 120 ms in steps of 0.006. For the 7 It should be noted that this way, the simulated items and subject units are going to follow the same distributions, with the only systematic discrepancy lying in the sample size (see below). Thus, any resulting systematic differences between items and participants reflect differences in sample size rather than typical item-or participant-data properties. This should be taken into consideration when interpreting the results.</p><p>replication, we will vary sample size (baseline vs small sample size scenario for the maximal scenario) and are going to vary β 1 = 25 ms vs 0 ms to investigate power and FPR for the experimental effect. For generalizability, we are also going to implement a larger sample size scenario and a larger effect scenario yielding power of around .80 for τ 11 = ω 11 = 0 (see <mark class="h-ADV-005" data-find="ADV-005">Table </mark><mark class="h-ADV-005" data-find="ADV-005"><span class="cite">1</span></mark>). The sample size and β 1 for the generalizability scenarios were determined by a grid-search power simulation <mark class="h-ADV-001" data-find="ADV-001">(Link to be inserted)</mark>.</p><p><mark class="h-ADV-005" data-find="ADV-005">Table 1</mark> Simulation Scenarios DGM RS SD N s N I β 1 Power (no RS) Replication minimal -baseline Ns 0 50 20 25 .49 Generalizability minimal -larger β 1 0 50 20 37 .80 Generalizability minimal -larger Ns 0 50 50 25 .86 Replication maximal -baseline Ns [0; 120] 50 20 25 .49 Replication maximal -small Ns [0; 120] 30 10 25 .17 Generalizability maximal -larger Ns [0; 120] 50 50 25 .86 Generalizability maximal -larger β 1 [0; 120] 30 10 65 .80</p><p>Note. DGM = Data generating model; RS SD = random slope standard deviation; N S = sample size participants; N I = sample size items. Number of simulation replications: n minimal = <mark class="h-manuscript-text-quality" data-find="manuscript-text-quality">10.000</mark> and n maximal = <mark class="h-ADV-009" data-find="ADV-009">20.000</mark>. All scenarios are going to be simulated again with β 1 = 0 to obtain false positive rates. Bold values mark parameters that are different from the respective replication scenario. The power column refers to simulated statistical power for the minimal (no-RS) model in the minimal scenario (RS SD = 0) based on a grid search with the original simulation <mark class="h-ADV-004" data-find="ADV-004">functions</mark> used by <span class="cite">Matuschek et al. (2017)</span>. We used 1000 iterations on different spans of effect sizes and sample size to estimate power using generalized additive models (GAMs; Link to be inserted). Consequently, for the maximal scenario, this power refers to simulation runs on the lower bound of the interval of simulated RS [0; 120].</p><h3 class="sec" id="sec-simulation-procedure-and-model-selection">Simulation Procedure and Model Selection</h3><p>We are going to simulate at least 8 n minimal scenario = <mark class="h-manuscript-text-quality" data-find="manuscript-text-quality">10.000</mark> and n maximal scenario = <mark class="h-ADV-009" data-find="ADV-009">20.000</mark> (defined by the stepsize of the RS SD) simulation replications using R (R Core Team, 2025, latest version upon acceptance of stage 1 submission). A comprehensive list of all packages used will be generated and documented using renv (Ushey &amp; Wickham, 2019) for reproducibility.</p><p>8 See section Missing Data Handling for more information.</p><h3 class="sec" id="sec-models-and-model-selection">Models and Model Selection</h3><p>Replicating <span class="cite">Matuschek et al. (2017)</span>, we are going to fit the five models introduced before to each dataset in lme4 <span class="cite">(Bates et al., 2015, latest</span> version upon acceptance of stage 1 submission) 9 using maximum likelihood estimation:</p><p>• (1) a maximal model Y ∼ x + (1 + x|s) + (1 + x|i) • (2) a no-RE-cors model Y ∼ x + (1 + x||s) + (1 + x||i) • (3) a RS-S model Y ∼ x + (1 + x||s) + (1|i), • (4) a RS-I model Y ∼ x + (1|s) + (1 + x||i), • (5) a no-RS model Y ∼ x + (1|s) + (1|i).</p><p>For the replication, we are also going to use the lme4 function refit() to fit the models. In order to examine sensitivity to the use of this specific function for model fitting, we are also going to rerun the simulation using lmer() per model instead.</p><p>We are going to determine the best fitting model using information criteria (lowest AIC 10 and, extending <span class="cite">Matuschek et al. (2017)</span>, also lowest BIC) and LRT. For the LRT model selection, we are going to implement the original OR-backwards selection by <span class="cite">Matuschek et al. (2017)</span> as well as the AND-approach from <mark class="h-ADV-002" data-find="ADV-002">Figure </mark><mark class="h-ADV-002" data-find="ADV-002"><span class="cite">1</span></mark>. We are going to run the LRT algorithms once using an α = .20 as in <span class="cite">Matuschek et al. (2017)</span> and once using α = .05 (commonly used by researchers), to investigate the claim by <span class="cite">Matuschek et al. (2017)</span> that α = .05 might be too restrictive.</p><h3 class="sec" id="sec-extracted-quantities-and-performance-measures">Extracted Quantities and Performance Measures</h3><p>Non-Convergence and Singularity. <span class="cite">Extending Matuschek et al. (2017)</span>, we are going to determine singularity using isSingular(). All lme4 warning and error messages are going to be extracted for descriptive purposes and to determine model convergence. We are going to calculate the proportion of singular models and non-convergence per model and scenario. Specifically, we are going to compare the  number of singular fits among selected models to the maximal model, to see whether the model selection approaches protect against singular fits.</p><p>Selected model and Maximal Fittable Model. We are going to extract model deviance, the LRT p-values of the model comparisons, AIC and BIC per model.</p><p>We are going to determine the selected model using the model selection procedures described above. Additionally, we are going to determine the maximal fittable model, that is, the model including the largest number of free RE parameters (defined by the backwards selection hierarchy) that still reaches convergence. This will lead to the In recent years, the package lmertest <span class="cite">(Kuznetsova et al., 2017)</span> gained popularity, making p-values of the t-test of FE against zero available using satterthwaite approximation <span class="cite">(Satterthwaite, 1946)</span>. We are going to also extract these p-values for b 1 (t-test-p-values) as a robustness check. We are going to calculate FPR and power as the proportion of p-values &lt; .05 for the FE of X c in scenarios with the true β 1 = 0 and β 1 = 25 ms, respectively, once based on LRT-p-values and once using t-test-p-values. Consequently, we are going to investigate FPR and power using the proportion of <mark class="h-statistical-reporting-issues" data-find="statistical-reporting-issues">p &lt; .05</mark> for the FE once using LRT <mark class="h-ADV-009" data-find="ADV-009">(replicating </mark><mark class="h-ADV-009" data-find="ADV-009"><span class="cite">Matuschek et al., 2017)</span></mark><mark class="h-ADV-009" data-find="ADV-009">)</mark></p><p>and once using t-test-p-values.</p><h3 class="sec" id="sec-random-effect-estimates">Random-Effect Estimates.</h3><p>Extending <span class="cite">Matuschek et al. (2017)</span>, we are going to refit all models using restricted maximum likelihood (REML) estimation in order to extract an accurate RE covariance matrix despite small sample sizes <span class="cite">(Pinheiro &amp; Bates, 2000)</span>. We are going to investigate absolute and relative bias (defined as the average difference between the estimate and the true value) in RE estimates and the RE estimate distributions.</p><p>Other. For the sake of completeness, we are going to also extract FE estimates and their SE. We are going to report <mark class="h-ADV-009" data-find="ADV-009">monte carlo</mark> uncertainty for all performance measures.</p><h3 class="sec" id="sec-missing-data-handling-runs-with-non-converging-models">Missing Data: Handling Runs with Non-Converging Models</h3><p>Differing from <span class="cite">Matuschek et al. (2017)</span>, we are not going to discard and redraw runs where at least one model did not reach convergence. Instead, we are going to keep these runs but also draw an additional data set, so that we will reach at least n minimal = <mark class="h-manuscript-text-quality" data-find="manuscript-text-quality">10.000</mark> and n maximal = <mark class="h-ADV-009" data-find="ADV-009">20.000</mark> runs per scenario without any convergence issues in any model. This way, we are still going to achieve the same number of runs where all models converged as in the original study (replication with repetition-wise deletion), while simultaneously obtaining information on non-convergence and results for also implementing a method-wise deletion.</p><h3 class="sec" id="sec-proposed-analysis-pipeline">Proposed Analysis Pipeline</h3><p>The planned analysis consists of the replication of <span class="cite">Matuschek et al. (2017)</span> and an extension. An overview of the simulation procedure and quantities that are going to be analyzed is provided in <mark class="h-ADV-006" data-find="ADV-006">Figure </mark><mark class="h-ADV-006" data-find="ADV-006"><span class="cite">2</span></mark>. We are going to report all extracted quantities per scenario and model for runs where all models reached convergence (replication, repetition-wise deletion) and for all runs (extension, method-wise deletion) in the additional online material <mark class="h-ADV-001" data-find="ADV-001">[Link to be inserted]</mark>. We are going to focus on reporting the comparisons between (a) the maximal and the selected model (AIC, BIC, LRT) and (b)</p><p>the maximal fittable and the selected model (AIC, BIC, LRT) regarding convergence, singularity, FPR, power and RE estimates in the main article.</p><p>Replication. We are going to replicate <span class="cite">Matuschek et al. (2017)</span> as described in the Method section, with repetition-wise deletion for handling non-convergence. We will consider the replication successful if the 95% confidence intervals based on the monte carlo errors contain the original point estimates of the reported quantities (for the minimal scenario) and if the 95% confidence intervals of the generalized additive models (GAMs; e.g., <span class="cite">Wood, 2017)</span> cover the original GAM estimates (for the maximal scenario, with RS on the x-axis).</p><p>Extension. We are going to test robustness of the results regarding the different outcomes, convergence handling, and model selection procedures as described in the Method section and displayed in Figure <span class="cite">2</span>. We are going to again report point estimates for the minimal scenario and GAM estimates for the maximal scenario (once using the true (data-generating) and once using the empirical sample RS). Furthermore, we are going to investigate the distribution of RE estimates per scenario for the selected models and the maximal model visually for asymmetries, bimodal distributions or heavy tails.</p><p>Recommendations. To derive recommendations, differences in performance between approaches are going to be considered to be meaningful if the respective monte carlo confidence intervals do not overlap and also based on practical relevance (10% bias, +/-2% FPR and +/-5% power, because this is what <span class="cite">Matuschek et al. (2017)</span> considered a meaningful difference in power in their simulation. However, we are going to also discuss the practical implication of a 5% power gain as we already alluded to in the introduction. Repeat until target n of converged models is reached Simulate Data Simulation Scenarios Ns N i β 1 minimal 50 20 25 minimal 50 20 0 minimal 50 20 37 minimal 50 50 25 minimal 50 50 0 maximal 50 20 25 maximal 50 20 0 maximal 30 10 25 maximal 30 10 0 maximal 50 50 25 maximal 50 50 0 maximal 30 10 65 Fit Candidate Models with ML • using refit() • using lmer() Apply Model Selection Procedure • Matuschek et al. OR-backwards α = .2 LRTs α = .05 LRTs • AND-backwards (Figure 1) α = .2 LRTs α = .05 LRTs • AIC • Maximal Fittable Model • BIC Extract Quantities • p-values for FE of x -LRT • Singularity and convergence Refit with REML and Extract Quantities • p-values for FE of x t-tests (<mark class="h-ADV-009" data-find="ADV-009">Satterthwaite</mark>) • FE estimates (sanity check) • RE estimates • Singularity and convergence Did all ML-models converge? no Aggregate Outcomes per Model and Scenario • Power and False Positive Rate • Singularity and Model Convergence • Bias in FE and RE • SE estimates yes Color Code • Replication • Extension redraw (for replicationwise deletion) but also keep results from current run (for method-wise deletion) Note. LRT = Likelihood Ratio Test, FE = Fixed Effect, RE = Random Effect; ML = Maximum Likelihood estimation, REML = Restricted Maximum Likelihood estimation. Minimal scenario = random slope variance = 0; maximal scenario = varying random slope variance.</p><div class="figure"><div class="cap">Figure 1</div><div class="figdesc">Figure 1 Potential Backwards Model Selection Procedure</div></div><div class="figure"><div class="cap">4 . This run is kept in the simulation r</div><div class="figdesc">4 . This run is kept in the simulation results for analysis. Thus, only samples where the sample RS SD is systematically (much) larger than the true population value used for data generation are kept for analysis. The simulation outcomes are thus calculated across a very specific set of simulation runs (with large enough RE SDs), potentially truncating the sampling distribution -not only of the REs (see next section) but also of the FE standard error (SE) with consequences for FPR and power. The FE SE of predictors in LMMs depend on their respective RS SD, so that larger RS SDs of x come with larger FE SEs of x (see e.g.,<span class="cite">Searle, 1970)</span>, and larger SEs lead to fewer significant test results. Therefore, a lack of power (and also decreased FPR) of maximal models (with RSs) in conditions with small true RS SDs might be driven by systematically larger sample RS SDs leading to larger FE SEs in the maximal model. Or rather, a systematic lack of small sample RS</div></div><div class="figure"><div class="cap">) with fixed effects (grand mean) β 0 = </div><div class="figdesc">) with fixed effects (grand mean) β 0 = 2000 ms and an experimental effect β 1 for the experimental condition X c (effect coded X = -0.5 vs X = 0.5), RIs S 0,s and I 0,i with their respective standard deviations τ 0 = ω 0 = 100 ms, and RSs S 1,s and I 1,i for the experimental effect for participants (s) and items (i) respectively, with the RS SDs τ 1 = ω 1 (equal expected values per simulation run) and the RE correlation set to ρ I = ρ S = 0.60 for both subjects and items, a realistic upper bound for a lot of experimental scenarios 7 .</div></div><div class="figure"><div class="cap">9</div><div class="figdesc"><span class="cite">Matuschek et al. (2017)</span> used lme4 version 1.1-13.</div></div><div class="figure"><div class="cap">10</div><div class="figdesc"><span class="cite">Matuschek et al. (2017)</span> report those results in their Appendix.</div></div><div class="figure"><div class="cap">following five model selection approache</div><div class="figdesc">following five model selection approaches: backwards-selection by Matuschek et al. (2017), backwards-selection as in Figure 1, using the maximal fittable model, AIC model selection, and BIC model selection. We are going to compare all following performance measures between the maximal model and the five model selection approaches per simulation scenario. P-Values for the Experimental Effect, <mark class="h-ADV-009" data-find="ADV-009">Power and FPR..</mark> For each model, we are going to extract p-values for an LRT comparing each model to a model without the FE b 1 • X c (LRT-p-values).</div></div><div class="figure"><div class="cap">Figure 2</div><div class="figdesc">Figure 2 Flowchart of the Simulation Procedure</div></div><div class="note">Which was accessed via the Wayback Machine (&quot;Wayback Machine,&quot; n.d., https://archive.org/web/), as the original repository was no longer online</div><div class="note">This is not used as a data-generating model in<span class="cite">Matuschek et al. (2017)</span>. However, a good model selection algorithm should work for all potential models in the subset.</div><div class="note">We leave out potential interplay of RE correlation and RS SD here for the sake of this simplified illustration.</div><div class="note">We only investigate cases where the distributional assumptions for RE are met, for a simulation using non-normal RE distributions see for example<span class="cite">Hui et al. (2021)</span>.</div><details class="refs"><summary>References</summary><p>AcknowledgmentsThe authors want to thank Anna Ehrnstraßer, Kim-Laura Speck and Florian Scharf for the helpful discussion in the journal club that made us proceed with this project. We also want to thank Jana Guschlbauer for her help with literature research and Anna Rücker for proof reading and feedback on comprehensibility of the Introduction and Method sections.</p><p>FundingThe authors received no external funding.</p><p>Data and Code Availability</p><p>Conflicts of interest<mark class="h-conflicts-of-interest" data-find="conflicts-of-interest">The authors have no conflicts of interest to disclose.</mark></p><p>
+
+
+	
+		The cave of shadows: Addressing the human factor with generalized additive mixed models
+		
+			HBaayen
+		
+		
+			SVasishth
+		
+		
+			RKliegl
+		
+		
+			DBates
+		
+		10.1016/j.jml.2016.11.006
+		
+	
+	
+		Journal of Memory and Language
+		
+			94
+			
+			2017
+		
+	
+	Baayen, H., Vasishth, S., Kliegl, R., &amp; Bates, D. (2017). The cave of shadows: Addressing the human factor with generalized additive mixed models. Journal of Memory and Language, 94, 206-234. https://doi.org/10.1016/j.jml.2016.11.006
+
+
+
+	
+		Mixed-effects modeling with crossed random effects for subjects and items
+		
+			RBaayen
+		
+		
+			DDavidson
+		
+		
+			DBates
+		
+		10.1016/j.jml.2007.12.005
+		
+	
+	
+		Journal of Memory and Language
+		
+			59
+			4
+			
+			2008
+		
+	
+	Baayen, R., Davidson, D., &amp; Bates, D. (2008). Mixed-effects modeling with crossed random effects for subjects and items. Journal of Memory and Language, 59 (4), 390-412. https://doi.org/10.1016/j.jml.2007.12.005
+
+
+
+	
+		Performance of time-varying predictors in multilevel models under an assumption of fixed or random effects
+		
+			RBaird
+		
+		
+			SEMaxwell
+		
+		10.1037/met0000070
+		
+	
+	
+		Psychological Methods
+		
+			21
+			2
+			
+			2016
+		
+	
+	Baird, R., &amp; Maxwell, S. E. (2016). Performance of time-varying predictors in multilevel models under an assumption of fixed or random effects. Psychological Methods, 21 (2), 175-188. https://doi.org/10.1037/met0000070
+
+
+
+	
+		Random effects structure for testing interactions in linear mixed-effects models
+		
+			DJBarr
+		
+		10.3389/fpsyg.2013.00328
+		
+	
+	
+		Frontiers in Psychology
+		
+			4
+			2013
+		
+	
+	Barr, D. J. (2013). Random effects structure for testing interactions in linear mixed-effects models. Frontiers in Psychology, 4. https://doi.org/10.3389/fpsyg.2013.00328
+
+
+
+	
+		Random effects structure for confirmatory hypothesis testing: Keep it maximal
+		
+			DJBarr
+		
+		
+			RLevy
+		
+		
+			CScheepers
+		
+		
+			HJTily
+		
+		10.1016/j.jml.2012.11.001
+		
+	
+	
+		Journal of Memory and Language
+		
+			68
+			3
+			
+			2013
+		
+	
+	Barr, D. J., Levy, R., Scheepers, C., &amp; Tily, H. J. (2013). Random effects structure for confirmatory hypothesis testing: Keep it maximal. Journal of Memory and Language, 68 (3), 255-278. https://doi.org/10.1016/j.jml.2012.11.001
+
+
+
+	
+		Fitting Linear Mixed-Effects Models Using lme4
+		
+			DBates
+		
+		
+			MMächler
+		
+		
+			BBolker
+		
+		
+			SWalker
+		
+		10.18637/jss.v067.i01
+		
+	
+	
+		Journal of Statistical Software
+		
+			67
+			1
+			
+			2015
+		
+	
+	Bates, D., Mächler, M., Bolker, B., &amp; Walker, S. (2015). Fitting Linear Mixed-Effects Models Using lme4. Journal of Statistical Software, 67 (1), 1-48. https://doi.org/10.18637/jss.v067.i01
+
+
+
+	
+		Fixed and random effects models: Making an informed choice
+		
+			ABell
+		
+		
+			MFairbrother
+		
+		
+			KJones
+		
+		10.1007/s11135-018-0802-x
+		
+	
+	
+		Quality &amp; Quantity
+		
+			53
+			2
+			
+			2019
+		
+	
+	Bell, A., Fairbrother, M., &amp; Jones, K. (2019). Fixed and random effects models: Making an informed choice. Quality &amp; Quantity, 53 (2), 1051-1074. https://doi.org/10.1007/s11135-018-0802-x
+
+
+
+	
+		Negative variance components and intercept-slope correlations greater than one in magnitude: How do such &quot;non-regular&quot; random intercept and slope models arise, and what should be done when they do?
+		
+			HBridge
+		
+		
+			KEMorgan
+		
+		
+			CFrost
+		
+		10.1002/sim.10070
+		
+	
+	
+		Statistics in Medicine
+		
+			43
+			14
+			
+			2024
+		
+	
+	Bridge, H., Morgan, K. E., &amp; Frost, C. (2024). Negative variance components and intercept-slope correlations greater than one in magnitude: How do such &quot;non-regular&quot; random intercept and slope models arise, and what should be done when they do? Statistics in Medicine, 43 (14), 2747-2764. https://doi.org/10.1002/sim.10070
+
+
+
+	
+		Why You Should Always Include a Random Slope for the Lower-Level Variable Involved in a Cross-Level Interaction
+		
+			JPHeisig
+		
+		
+			MSchaeffer
+		
+		10.1093/esr/jcy053
+		
+	
+	
+		European Sociological Review
+		
+			35
+			2
+			
+			2019
+		
+	
+	Heisig, J. P., &amp; Schaeffer, M. (2019). Why You Should Always Include a Random Slope for the Lower-Level Variable Involved in a Cross-Level Interaction. European Sociological Review, 35 (2), 258-279. https://doi.org/10.1093/esr/jcy053
+
+
+
+	
+		Random Effects Misspecification Can Have Severe Consequences for Random Effects Inference in Linear Mixed Models
+		
+			FK CHui
+		
+		
+			SMüller
+		
+		
+			AHWelsh
+		
+		10.1111/insr.12378
+		
+	
+	
+		International Statistical Review
+		
+			89
+			1
+			
+			2021
+		
+	
+	Hui, F. K. C., Müller, S., &amp; Welsh, A. H. (2021). Random Effects Misspecification Can Have Severe Consequences for Random Effects Inference in Linear Mixed Models. International Statistical Review, 89 (1), 186-206. https://doi.org/10.1111/insr.12378
+
+
+
+	
+		<mark class="h-ADV-009" data-find="ADV-009">lmerTest</mark> Package: Tests in Linear Mixed Effects Models
+		
+			AKuznetsova
+		
+		
+			PBBrockhoff
+		
+		
+			RH BChristensen
+		
+		10.18637/jss.v082.i13
+		
+	
+	
+		Journal of Statistical Software
+		
+			82
+			13
+			
+			2017
+		
+	
+	Kuznetsova, A., Brockhoff, P. B., &amp; Christensen, R. H. B. (2017). lmerTest Package: Tests in Linear Mixed Effects Models. Journal of Statistical Software, 82 (13), 1-26. https://doi.org/10.18637/jss.v082.i13
+
+
+
+	
+		
+			SLitière
+		
+		
+			AAlonso
+		
+		
+			GMolenberghs
+		
+		Type I and Type II Error Under Random-Effects Misspecification in Generalized Linear Mixed Models
+		
+			2007
+		
+	
+	Litière, S., Alonso, A., &amp; Molenberghs, G. (2007). Type I and Type II Error Under Random-Effects Misspecification in Generalized Linear Mixed Models.
+
+
+
+	
+		
+		10.1111/j.1541-0420.2007.00782.x
+		
+	
+	
+		Biometrics
+		
+			63
+			4
+			
+		
+	
+	Biometrics, 63 (4), 1038-1044. https://doi.org/10.1111/j.1541-0420.2007.00782.x
+
+
+
+	
+		Replicability of simulation studies for the investigation of statistical methods: The RepliSims project
+		
+			KLuijken
+		
+		
+			ALohmann
+		
+		
+			UAlter
+		
+		
+			JClaramunt Gonzalez
+		
+		
+			FJClouth
+		
+		
+			JLFossum
+		
+		
+			LHesen
+		
+		
+			AH JHuizing
+		
+		
+			JKetelaar
+		
+		
+			AKMontoya
+		
+		
+			LNab
+		
+		
+			RC CNijman
+		
+		
+			BB LPenning De Vries
+		
+		
+			TDTibbe
+		
+		
+			YAWang
+		
+		
+			RH HGroenwold
+		
+		10.1098/rsos.231003
+		
+	
+	
+		Royal Society Open Science
+		
+			11
+			1
+			231003
+			2024
+		
+	
+	Luijken, K., Lohmann, A., Alter, U., Claramunt Gonzalez, J., Clouth, F. J., Fossum, J. L., Hesen, L., Huizing, A. H. J., Ketelaar, J., Montoya, A. K., Nab, L., Nijman, R. C. C., Penning de Vries, B. B. L., Tibbe, T. D., Wang, Y. A., &amp; Groenwold, R. H. H. (2024). Replicability of simulation studies for the investigation of statistical methods: The RepliSims project. Royal Society Open Science, 11 (1), 231003. https://doi.org/10.1098/rsos.231003
+
+
+
+	
+		Balancing type i error and power in linear mixed models
+		
+			HMatuschek
+		
+		
+			RKliegl
+		
+		
+			SVasishth
+		
+		
+			HBaayen
+		
+		
+			DBates
+		
+		10.1016/j.jml.2017.01.001
+		
+	
+	
+		Journal of Memory and Language
+		
+			94
+			
+			2017
+		
+	
+	Matuschek, H., Kliegl, R., Vasishth, S., Baayen, H., &amp; Bates, D. (2017). Balancing type i error and power in linear mixed models. Journal of Memory and Language, 94, 305-315. <mark class="h-references" data-find="references">https://doi.org/https://doi.org/10.1016/j.jml.2017.01.001</mark>
+
+
+
+	
+		
+			JMNeuhaus
+		
+		
+			CEMcculloch
+		
+		
+			RBoylan
+		
+		10.1111/j.1541-0420.2010.01474.x
+		
+	
+	
+		Rejoinder to &quot;A Note on Type II Error Under Random Effects Misspecification in Generalized Linear Mixed Models
+		
+			2012
+			67
+			
+		
+	
+	Neuhaus, J. M., McCulloch, C. E., &amp; Boylan, R. (2012). Rejoinder to &quot;A Note on Type II Error Under Random Effects Misspecification in Generalized Linear Mixed Models&quot;. Biometrics, 67 (2), 654-6, <mark class="h-ADV-008" data-find="ADV-008">disucssion</mark> 656-60. https://doi.org/10.1111/j.1541-0420.2010.01474.x
+
+
+
+	
+		Handling Missingness, Failures, and Non-Convergence in Simulation Studies: A Review of Current Practices and Recommendations
+		
+			JPark
+		
+		
+			RCardwell
+		
+		
+			H.-TYu
+		
+		
+			SPawel
+		
+		
+			FBartoš
+		
+		
+			BSSiepe
+		
+		
+			ALohmann
+		
+		10.1080/00031305.2025.2540002
+		
+	
+	
+		The American Statistician
+		
+			80
+			1
+			
+			2020. 2026
+		
+	
+	Specifying the random effect structure in linear mixed effect models for analyzing psycholinguistic data Methodology
+	Park, J., Cardwell, R., &amp; Yu, H.-T. (2020). Specifying the random effect structure in linear mixed effect models for analyzing psycholinguistic data. Methodology, Pawel, S., Bartoš, F., Siepe, B. S., &amp; Lohmann, A. (2026). Handling Missingness, Failures, and Non-Convergence in Simulation Studies: A Review of Current Practices and Recommendations. The American Statistician, 80 (1), 31-48. https://doi.org/10.1080/00031305.2025.2540002
+
+
+
+	
+		Pitfalls and potentials in simulation studies: Questionable research practices in comparative simulation studies allow for spurious claims of superiority of any method
+		
+			SPawel
+		
+		
+			LKook
+		
+		
+			KReeve
+		
+		10.1002/bimj.202200091
+		
+	
+	
+		Biometrical Journal
+		
+			66
+			1
+			2200091
+			2024
+		
+	
+	Pawel, S., Kook, L., &amp; Reeve, K. (2024). Pitfalls and potentials in simulation studies: Questionable research practices in comparative simulation studies allow for spurious claims of superiority of any method. Biometrical Journal, 66 (1), 2200091. https://doi.org/10.1002/bimj.202200091
+
+
+
+	
+		
+			JCPinheiro
+		
+		
+			DMBates
+		
+		10.1007/b98882
+		
+		Mixed-Effects Models in S and S-PLUS
+		
+			Springer
+			2000
+		
+	
+	Pinheiro, J. C., &amp; Bates, D. M. (2000). Mixed-Effects Models in S and S-PLUS. Springer. https://doi.org/10.1007/b98882
+
+
+
+	
+		R: A Language and Environment for Statistical Computing
+		
+			R Core Team.
+		
+		
+	
+	
+		R Foundation for Statistical Computing
+		
+			2025
+		
+	
+	R Core Team. (2025). R: A Language and Environment for Statistical Computing. R Foundation for Statistical Computing. https://www.R-project.org/
+
+
+
+	
+		An Approximate Distribution of Estimates of Variance Components
+		
+			FESatterthwaite
+		
+		10.2307/3002019
+		
+	
+	
+		Biometrics Bulletin
+		
+			2
+			6
+			110
+			1946
+		
+	
+	Satterthwaite, F. E. (1946). An Approximate Distribution of Estimates of Variance Components. Biometrics Bulletin, 2 (6), 110. https://doi.org/10.2307/3002019
+
+
+
+	
+		Large Sample Variances of Maximum Likelihood Estimators of Variance Components Using Unbalanced Data
+		
+			SRSearle
+		
+		10.2307/2529105
+		
+	
+	
+		Biometrics
+		
+			26
+			3
+			505
+			1970
+		
+	
+	Searle, S. R. (1970). Large Sample Variances of Maximum Likelihood Estimators of Variance Components Using Unbalanced Data. Biometrics, 26 (3), 505. https://doi.org/10.2307/2529105
+
+
+
+	
+		Why, when, and how to (or not to) preregister a simulation study
+		
+			BSSiepe
+		
+		
+			FBartoš
+		
+		
+			A.-LBoulesteix
+		
+		
+			DWHeck
+		
+		
+			APeikert
+		
+		
+			ASarafoglou
+		
+		
+			SPawel
+		
+		10.31234/osf.io/cxjrb_v1
+		
+		
+			2026
+		
+	
+	Siepe, B. S., Bartoš, F., Boulesteix, A.-L., Heck, D. W., Peikert, A., Sarafoglou, A., &amp; Pawel, S. (2026). Why, when, and how to (or not to) preregister a simulation study. https://doi.org/10.31234/osf.io/cxjrb_v1
+
+
+
+	
+		An introduction to mixed models for experimental psychology
+		
+			HSingmann
+		
+		
+			DKellen
+		
+		10.4324/9780429318405-2
+		
+	
+	
+		New Methods in Cognitive Psychology
+		
+			FrancisTaylor
+		
+		
+			2019
+			
+		
+	
+	Singmann, H., &amp; Kellen, D. (2019). An introduction to mixed models for experimental psychology. In New Methods in Cognitive Psychology (pp. 4-31). Taylor; Francis. https://doi.org/10.4324/9780429318405-2
+
+
+
+	
+		Simulationsstudien in R: Design und praktische Durchführung
+		
+			CStrobl
+		
+		
+			MHenninger
+		
+		
+			YRothacher
+		
+		
+			RDebelak
+		
+		10.1007/978-3-662-70561-2
+		
+		
+			2024
+			Springer
+			Berlin Heidelberg
+		
+	
+	Strobl, C., Henninger, M., Rothacher, Y., &amp; Debelak, R. (2024). Simulationsstudien in R: Design und praktische Durchführung. Springer Berlin Heidelberg. https://doi.org/10.1007/978-3-662-70561-2
+
+
+
+	
+		
+			KUshey
+		
+		
+			HWickham
+		
+		10.32614/CRAN.package.renv
+		
+		Renv: Project Environments
+		
+			2019
+		
+	
+	Institution: Comprehensive R Archive Network Pages: 1.2.4
+	Ushey, K., &amp; Wickham, H. (2019). Renv: Project Environments [Institution: Comprehensive R Archive Network Pages: 1.2.4]. https://doi.org/10.32614/CRAN.package.renv
+
+
+
+	
+		No rationale for 1 variable per 10 events criterion for binary logistic regression analysis
+		
+			MVan Smeden
+		
+		
+			JA HDe Groot
+		
+		
+			KG MMoons
+		
+		
+			GSCollins
+		
+		
+			DGAltman
+		
+		
+			MJ CEijkemans
+		
+		
+			JBReitsma
+		
+		10.1186/s12874-016-0267-3
+		
+	
+	
+		BMC Medical Research Methodology
+		
+			16
+			1
+			163
+			2016
+		
+	
+	Van Smeden, M., De Groot, J. A. H., Moons, K. G. M., Collins, G. S., Altman, D. G., Eijkemans, M. J. C., &amp; Reitsma, J. B. (2016). No rationale for 1 variable per 10 events criterion for binary logistic regression analysis. BMC Medical Research Methodology, 16 (1), 163. https://doi.org/10.1186/s12874-016-0267-3
+
+
+
+	
+		Model comparison and the principle of parsimony. The Oxford handbook of computational and mathematical psychology
+		
+			JVandekerckhove
+		
+		
+			DMatzke
+		
+		
+			E.-JWagenmakers
+		
+		
+			2015
+			
+		
+	
+	Vandekerckhove, J., Matzke, D., &amp; Wagenmakers, E.-J. (2015). Model comparison and the principle of parsimony. The Oxford handbook of computational and mathematical psychology., 300-319.
+
+
+
+	
+		
+		
+			WaybackMachine
+		
+		
+		
+	
+	Wayback Machine. (n.d.). https://archive.org/web/
+
+
+
+	
+		
+			SNWood
+		
+		10.1201/9781315370279
+		
+		Generalized Additive Models: An Introduction with R
+		
+			Chapman; Hall/CRC
+			2017
+		
+	
+	nd ed.
+	Wood, S. N. (2017). Generalized Additive Models: An Introduction with R (2nd ed.). Chapman; Hall/CRC. https://doi.org/10.1201/9781315370279
+
+
+
+	
+		Rethinking the Handling of Method Failure in Comparison Studies
+		
+			MWünsch
+		
+		
+			MHerrmann
+		
+		
+			ENoltenius
+		
+		
+			MMohr
+		
+		
+			TPMorris
+		
+		
+			A.-LBoulesteix
+		
+		10.1002/sim.70257
+		
+	
+	
+		Statistics in Medicine
+		
+			44
+			70257
+			2025
+		
+	
+	Wünsch, M., Herrmann, M., Noltenius, E., Mohr, M., Morris, T. P., &amp; Boulesteix, A.-L. (2025). Rethinking the Handling of Method Failure in Comparison Studies. Statistics in Medicine, 44 (23-24), e70257. https://doi.org/10.1002/sim.70257
+
+
+				</p></details>
+  </div>
+  <div class="sidebar" id="sidebar">
+    <div class="summary-bar">
+      <div class="s"><b>47</b>highlight(s)</div>
+      <div class="s"><b>38</b>finding(s)</div>
+      <div class="s"><b>11</b>anchored</div>
+    </div>
+<h3 class="panel-src">ReproAI reproducibility <span class="cnt">9</span></h3><article class="card orange" id="card-adv-001"><div class="card-head"><span class="badge orange">P1</span><span class="card-id">ADV-001</span><a href="#mark-adv-001" class="jump" title="4 highlight(s)">4&times;</a></div><h4>Six unresolved &#x27;[Link to be inserted]&#x27; placeholders and missing Stage 1 simulation &amp; analysis repository</h4><div class="card-body">The manuscript contains six unresolved placeholders (&#x27;[Link to be inserted]&#x27; / &#x27;(Link to be inserted)&#x27;) for the GitHub/OSF repository, the archived Matuschek et al. (2017) Wayback Machine code, the power-pilot script, and the planned Stage 1 simulation/analysis pipeline. The submitted archive power_pilot.zip (6.6 KB) contains only four small scripts for the no-RS power-piloting grid search (sim.R, error_handling.R, power_simulation.R, powerPlot.R) and does not include prototype code for AND/OR backward LRT selection, maximal fittable model selection, REML refitting, lmerTest Satterthwaite extraction, AIC/BIC selection, or Stage 2 summary/plotting pipelines.<br><br><strong>Impact:</strong> Because this is a Stage 1 Registered Report of a pure simulation study, peer reviewers cannot inspect the planned simulation/analysis implementation, verify how original Matuschek et al. (2017) code is adapted, or evaluate whether the protocol is unambiguously executable prior to In-Principle Acceptance (IPA).<br><br><strong>Fix:</strong> Publish a public, openly licensed repository (GitHub linked to Zenodo/OSF, or OSF) containing the archived Matuschek et al. (2017) script, the cleaned power_pilot scripts, and the draft Stage 1 simulation/analysis pipeline (with renv.lock and README), and replace all six &#x27;[Link to be inserted]&#x27; placeholders with live URLs/DOIs before Stage 1 peer review.</div></article><article class="card yellow" id="card-adv-002"><div class="card-head"><span class="badge yellow">P2</span><span class="card-id">ADV-002</span><a href="#mark-adv-002" class="jump" title="10 highlight(s)">10&times;</a></div><h4>Figure 1 swaps Step 3 and Step 4 random-slope labels, has asymmetric Step 2 branching, and omits RS-S/RS-I tie-breaking</h4><div class="card-body">In Figure 1 (AND-backwards selection, p. 10), Step 3 (&#x27;3) RS-S vs no-RS&#x27;) is sub-labeled &#x27;Testing random slope for items&#x27; (incorrect: RS-S contains the random slope for subjects/participants, not items) and Step 4 (&#x27;4) RS-I vs no-RS&#x27;) is sub-labeled &#x27;Testing random slope for subjects&#x27; (incorrect: RS-I contains the random slope for items, not subjects). Furthermore, if Step 2 (&#x27;no-RE-cors vs RS-S AND no-RE-cors vs RS-I&#x27;) fails because exactly one LRT is significant (e.g., only RS-I is truly present so no-RE-cors vs RS-S is significant while no-RE-cors vs RS-I is non-significant), Figure 1 routes unconditionally to Step 3 (RS-S vs no-RS) first, creating an order-dependent bias favoring RS-S over RS-I. Finally, on p. 20, the &#x27;maximal fittable model&#x27; selects the converging model with the highest number of free parameters, but RS-S and RS-I have the exact same number of free RE parameters (3 variances, 0 correlations) with no tie-breaking rule stated.<br><br><strong>Impact:</strong> An exact implementation of Figure 1 as drawn would mislabel subject vs. item slopes and introduce an asymmetric order bias when only one random slope is present; maximal-fittable selection is under-specified whenever maximal and no-RE-cors both fail to converge while RS-S and RS-I both converge.<br><br><strong>Fix:</strong> Swap the Step 3 and Step 4 sub-labels in Figure 1 so RS-S tests the random slope for subjects and RS-I tests the random slope for items; specify explicit symmetric branching from Step 2 when exactly one of the two LRTs is significant (drop the non-significant slope and test the remaining slope against no-RS); and define an explicit tie-breaking rule between RS-S and RS-I for the maximal fittable model (e.g., higher log-likelihood / lower deviance or lower AIC).</div></article><article class="card yellow" id="card-adv-003"><div class="card-head"><span class="badge yellow">P2</span><span class="card-id">ADV-003</span><span class="jump off">no anchor</span></div><h4>Live lme4 2.1.0 audit reveals 100% singular fits in m1 with 0% captured warnings in error_handling.R</h4><div class="card-body">Executing the authors&#x27; exact (50, 20) power pilot (n_sim = 1,000, seed = 666) plus (50, 50) (n_sim = 400) and (30, 10) (n_sim = 600) in R 4.6.1 with lme4 2.1.0 showed singular-fit rates for maximal model m1 of 100.0% in (50, 20), 80.25% in (50, 50), and 99.83% in (30, 10) (and 53.9%-100.0% across m2-m4), yet error_handling.R&#x27;s withWarnings() logged 0.0% warnings for m1 across all 2,000 runs (all5_no_warning_rate = 100.0% in (50, 20) and (30, 10); 99.0% in (50, 50) with 4/400 = 1.0% optimizer max|grad| warnings on m3). In modern lme4, &#x27;boundary (singular) fit&#x27; is emitted as an R message rather than a warning, so warning-only handlers silently miss every singular fit.<br><br><strong>Impact:</strong> If Stage 2 relies on error_handling.R&#x27;s warning capture without explicitly inspecting lme4::isSingular(fit) and fit@optinfo$conv$lme4$messages, singularity rates will be misclassified or conflated with optimizer convergence failures. Moreover, single-threaded (50, 50) required 2,128.9 s for 400 iterations (~5.3 s/iter, implying ~30 CPU-hours per 20,000-iteration (50, 50) scenario), so unbounded redraws under repetition-wise deletion could create severe runtime/loop risks without a redraw cap.<br><br><strong>Fix:</strong> Specify exact operational convergence vs. singularity criteria in Stage 1: record lme4::isSingular(fit) (with tolerance) separately from optimizer convergence codes/messages (fit@optinfo$conv$lme4$messages and error returns), set a maximum redraw cap per repetition under repetition-wise deletion, specify a fixed parallel-safe RNG scheme (e.g., L&#x27;Ecuyer-CMRG), and document planned compute/parallelization resources.</div></article><article class="card yellow" id="card-adv-004"><div class="card-head"><span class="badge yellow">P2</span><span class="card-id">ADV-004</span><a href="#mark-adv-004" class="jump" title="2 highlight(s)">2&times;</a></div><h4>power_pilot.zip fails out-of-the-box due to hardcoded here(&#x27;public&#x27;, ...) paths, missing scenarios, unused Hmisc, and NULL dereference in simstats()</h4><div class="card-body">power_simulation.R lines 4-5 call source(here(&#x27;public&#x27;, &#x27;R&#x27;, &#x27;power_pilot&#x27;, &#x27;functions&#x27;, ...)) and line 32 writes to here(&#x27;public&#x27;, &#x27;data&#x27;, &#x27;power_pilot&#x27;, ...), while powerPlot.R reads/writes the same here(&#x27;public&#x27;, &#x27;data&#x27;, &#x27;power_pilot&#x27;, ...) tree; none of those directories or .here/.Rproj markers exist in power_pilot.zip, and no dir.create() is called. power_simulation.R only runs (Nsubj = 50, Nitem = 20) with beta = seq(20, 50, length.out = 1000), omitting the (50, 50) and (30, 10) grids, .rds results, README, and renv.lock. powerPlot.R loads unused library(Hmisc). In sim.R, simstats() invokes tval(m$result) and deviance(m$result) without checking is.null(m$result), which will throw an unhandled error on any failed fit.<br><br><strong>Impact:</strong> Running power_simulation.R or powerPlot.R directly from the submitted archive fails immediately with file-not-found errors, and an error-returning lmer() fit during Stage 2 would crash the simulation loop rather than logging NA.<br><br><strong>Fix:</strong> Add an .Rproj/.here root marker (or relative paths + dir.create(..., recursive = TRUE)), include all three Table 1 grid-search configurations (50/20, 50/50, 30/10) with seed and session/renv.lock metadata, remove unused library(Hmisc), and guard all m$result accesses in simstats() with is.null(m$result) checks returning NA.</div></article><article class="card yellow" id="card-adv-005"><div class="card-head"><span class="badge yellow">P2</span><span class="card-id">ADV-005</span><a href="#mark-adv-005" class="jump" title="5 highlight(s)">5&times;</a></div><h4>Table 1 analytical vs. GAM power discrepancies: (30, 10, beta1 = 65 ms) has exact analytical power .756 (not .80; 80% requires 68.62 ms)</h4><div class="card-body">For the balanced crossed within-subject/within-item DGM with RS SD = 0 and sigma = 300 ms (N = 2 * Ns * Ni, C in {-0.5, +0.5}, verified in sim.R with Cholesky max |diff| = 0), exact analytical Wald/LRT standard error is SE = 300 * sqrt(2 / (Ns * Ni)), giving exact analytical power (0 discrepancies between R 4.6.1 and Python 3.12 across 20 scalars): (50, 20, 25) = .4616 (Matuschek et al. reported .46; Table 1 prints .49; authors&#x27; exact seed=666 GAM m5 = .4725, 95% CI [.4217, .5239]); (50, 20, 37) = .7875 (Table 1: .80; exact 80% requires 37.59 ms; GAM m5 = .8061 [.7695, .8381], GAM 80% at 36.73 ms); (50, 50, 25) = .8380 (Table 1: .86; GAM m5 = .8392 [.7919, .8773]); (30, 10, 25) = .1752 (Table 1: .17; GAM m5 = .1907 [.1440, .2481]); and (30, 10, 65) = .7561 (paired-t .7534; Table 1: .80; R GAM m5 = .7717 [.7208, .8158]; exact 80% power requires beta1 = 68.62 ms, GAM 80% at 67.48 ms).<br><br><strong>Impact:</strong> Using 1,000-point grid GAM noise inflated the (30, 10, 65) cell by +0.044 above exact analytical power (.756 vs. .80) and shifted (50, 20, 25) to .49 vs. Matuschek et al.&#x27;s .46 (cited on p. 7). Because the minimal no-RS model has an exact closed-form power formula, Stage 1 can calibrate the ~80% generalizability scenarios exactly before locking the protocol.<br><br><strong>Fix:</strong> Verify Table 1 against the exact analytical formula SE = sigma * sqrt(2 / (Ns * Ni)), either adjusting the (30, 10) larger-effect scenario from 65 ms to 68-69 ms (and optionally 37 ms to 38 ms) to hit &gt;= .80 exact analytical power or reporting exact analytical power (.462, .788, .838, .175, .756) alongside the GAM pilot estimates (and clarifying why 50/20/25 printed .49 vs. Matuschek&#x27;s .46).</div></article><article class="card yellow" id="card-adv-006"><div class="card-head"><span class="badge yellow">P2</span><span class="card-id">ADV-006</span><a href="#mark-adv-006" class="jump" title="2 highlight(s)">2&times;</a></div><h4>Equation (3) index typo, inconsistent RS SD symbols, 20,001 vs. 20,000 step count, scenario-count ambiguity, and unspecified original-GAM extraction</h4><div class="card-body">Six specification inconsistencies appear in the Stage 1 Method/Analysis text: (1) Eq. (1) prints beta_o (letter o) instead of beta_0; (2) Eq. (3) writes the item random-effects vector as (I_{0,s}, I_{1,s})^T using subject index s instead of item index i; (3) random-slope SD notation alternates between tau_1 = omega_1 (p. 17) and tau_11 = omega_11 (pp. 17-18); (4) &#x27;0 to 120 in steps of 0.006&#x27; (p. 17) generates 20,001 inclusive grid points (120 / 0.006 + 1), not 20,000 (use seq(0, 120, length.out = 20000)); (5) Table 1&#x27;s note says &#x27;All scenarios are going to be simulated again with beta1 = 0&#x27;, which would yield 14 runs with two duplicate null cells (50/20/0 and 30/10/0), whereas Figure 2 correctly lists 12 unique scenarios (5 minimal + 7 maximal), and p. 20 mentions only beta1 = 0 and 25 ms while omitting 37 ms and 65 ms; (6) p. 21 defines replication success via overlapping/matching GAM curves against Matuschek et al. (2017) without specifying whether reference curves are digitized from Matuschek&#x27;s PDF figures or re-simulated from the archived code (and how lme4 1.1-13 vs. 2.1.0+ version differences will be handled).<br><br><strong>Impact:</strong> Minor notation and scenario-count discrepancies create ambiguity for an independent coder reproducing the Stage 1 protocol, and the replication criterion on p. 21 is not yet operationalized against a concrete numeric benchmark from Matuschek et al. (2017).<br><br><strong>Fix:</strong> Correct Eq. (1) to beta_0 and Eq. (3) to (I_{0,i}, I_{1,i})^T; standardize tau_1/omega_1 vs. tau_11/omega_11; clarify seq(0, 120, length.out = 20000); align the Table 1 note, Figure 2 (12 unique scenarios), and p. 20 effect-size list (0, 25, 37, 65/69 ms); and explicitly specify how Matuschek et al.&#x27;s (2017) reference GAM values will be obtained and compared.</div></article><article class="card grey" id="card-adv-007"><div class="card-head"><span class="badge grey">P3</span><span class="card-id">ADV-007</span><span class="jump off">no anchor</span></div><h4>Missing ethics-exemption confirmation, Stage 1 transparency/MCSE statement, and substantive Social Impact &amp; Responsibility discussion</h4><div class="card-body">The manuscript is properly unmasked for R2 open peer review and includes CRediT, COI, Funding, AI Use (DeepL Write), and an open CC BY 4.0 Zenodo preprint DOI (10.5281/zenodo.25243456). However: (1) MetaCheck flagged a missing ethics approval statement — a 1-sentence note confirming no human/animal participants are involved (pure simulation study, ethics review not applicable) is needed; (2) no adapted 21-word transparency statement or Monte Carlo SE justification for n_min = 10,000 / n_max = 20,000 appears (at p = .50, MCSE = 0.0050 for n = 10,000 and 0.0035 for n = 20,000; at p = .05, MCSE = 0.0022 and 0.0015); (3) Social Impact &amp; Responsibility (p. 3, 54 words) is generic and does not engage concrete societal/applied stakes of LMM Type I error vs. power trade-offs or design generalizability limits; (4) no cover letter was included in the submission folder to verify reviewer suggestions, badges, or reporting-guideline checklist (e.g., ADEMP / Siepe et al., 2026).<br><br><strong>Impact:</strong> Required R2 editorial declarations and simulation-study transparency benchmarks are incomplete prior to Stage 1 open peer review.<br><br><strong>Fix:</strong> Add a 1-sentence ethics-exemption statement for a pure simulation study, include a Stage-1-adapted transparency &amp; MCSE justification statement for n = 10,000 / 20,000, expand Social Impact &amp; Responsibility to discuss applied policy/clinical/educational stakes and generalizability beyond balanced 2-condition psycholinguistic designs, and ensure the OJS cover letter includes &gt;=2 reviewer suggestions, badges, and an ADEMP/Siepe et al. checklist.</div></article><article class="card grey" id="card-adv-008"><div class="card-head"><span class="badge grey">P3</span><span class="card-id">ADV-008</span><a href="#mark-adv-008" class="jump" title="2 highlight(s)">2&times;</a></div><h4>Reference formatting &amp; metadata defects (doubled Matuschek DOI, Neuhaus year 2012 vs. 2011 &amp; &#x27;disucssion&#x27; typo, BibTeX artifacts)</h4><div class="card-body">Manual and ChetaMeck/CrossRef reference audit (31/31 references cited; 0/28 CrossRef DOIs retracted; 0 genuinely missing entries) identified: (1) Matuschek et al. (2017) prints a doubled DOI prefix &#x27;https://doi.org/https://doi.org/10.1016/j.jml.2017.01.001&#x27; and lowercase &#x27;type i error&#x27;; (2) Neuhaus, McCulloch, &amp; Boylan is listed as &#x27;(2012)&#x27; with typo &#x27;654-6, disucssion 656-60&#x27; whereas CrossRef 10.1111/j.1541-0420.2010.01474.x is Biometrics 67(2), 2011 (online first 2010); (3) p. 16 has malformed citation &#x27;(Baird &amp; Maxwell, 2016, e.g., )&#x27;; (4) BibTeX artifacts appear in Singmann &amp; Kellen (2019) (&#x27;Taylor; Francis&#x27;), Wood (2017) (&#x27;Chapman; Hall/CRC&#x27;), Ushey &amp; Wickham (2019) (&#x27;Renv: ... [Institution: Comprehensive R Archive Network Pages: 1.2.4]&#x27;), and Vandekerckhove et al. (2015) (&#x27;., 300-319&#x27;, missing editors/publisher/DOI).<br><br><strong>Impact:</strong> Doubled DOI URLs and inaccurate publication years hinder automated reference linking and citation metadata accuracy.<br><br><strong>Fix:</strong> Fix the Matuschek et al. (2017) DOI to https://doi.org/10.1016/j.jml.2017.01.001, verify and correct Neuhaus et al. to 2011 (654-660, fixing &#x27;disucssion&#x27;), fix &#x27;(e.g., Baird &amp; Maxwell, 2016)&#x27;, and clean the four BibTeX entries.</div></article><article class="card grey" id="card-adv-009"><div class="card-head"><span class="badge grey">P3</span><span class="card-id">ADV-009</span><a href="#mark-adv-009" class="jump" title="16 highlight(s)">16&times;</a></div><h4>Sample-size typo on p. 11 (&#x27;Ni = 30&#x27; instead of 20), German thousands separators, and minor text/figure typos</h4><div class="card-body">Specific text errors found on full-manuscript review: p. 11 states Matuschek et al.&#x27;s baseline low-power scenario was &#x27;Ns = 50 and Ni = 30&#x27; instead of &#x27;Ni = 20&#x27;; pp. 18 and 21 use German decimal-point thousands separators (&#x27;10.000&#x27;, &#x27;20.000&#x27;) instead of English commas (&#x27;10,000&#x27;, &#x27;20,000&#x27;); Figure 2 writes &#x27;replication-wise deletion&#x27; instead of &#x27;repetition-wise deletion&#x27;; p. 20 has double period &#x27;Power and FPR..&#x27;, double closing parenthesis &#x27;(replicating Matuschek et al., 2017))&#x27;, and lowercase &#x27;lmertest&#x27; / &#x27;satterthwaite&#x27;; p. 22 has an unclosed parenthesis after &#x27;in their simulation.&#x27; and lowercase &#x27;monte carlo&#x27;; minor typos on p. 3 (&#x27;this replications&#x27;), p. 9 (&#x27;whether is a coding error&#x27;), p. 11 (&#x27;A increase&#x27;), p. 13 (&#x27;are, again, occur&#x27;), and p. 15 (&#x27;between of the maximal&#x27;).<br><br><strong>Impact:</strong> The p. 11 &#x27;Ni = 30&#x27; typo contradicts Table 1 (Ni = 20), and German thousands separators (&#x27;10.000&#x27;) can be misread as 10.000 in an English journal.<br><br><strong>Fix:</strong> Correct &#x27;Ni = 30&#x27; to &#x27;Ni = 20&#x27; on p. 11, replace &#x27;10.000&#x27;/&#x27;20.000&#x27; with &#x27;10,000&#x27;/&#x27;20,000&#x27;, change &#x27;replication-wise deletion&#x27; to &#x27;repetition-wise deletion&#x27; in Figure 2, and clean up the remaining minor grammatical/punctuation typos.</div></article><h3 class="panel-src">Editorial form / desk check <span class="cnt">26</span></h3><article class="card green" id="card-ai-use-statement"><div class="card-head"><span class="badge green">MET</span><span class="card-id">ai-use-statement</span><span class="jump off">no anchor</span></div><h4>AI Use Statement</h4><div class="card-body">Explicit AI disclosure present on p. 1 (&#x27;DeepL Write was used to assist with language editing and stylistic improvements...&#x27;). [Met]</div></article><article class="card yellow" id="card-analysis-plan"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">analysis-plan</span><span class="jump off">no anchor</span></div><h4>Analysis Plan</h4><div class="card-body">Comprehensive ADEMP-style planned outcomes (FPR, power, singularity/convergence, FE/RE bias, SEs, LRT vs. Satterthwaite, lmer() vs. refit(), AIC/BIC), but clarify: (1) how Matuschek et al.&#x27;s (2017) original GAM curve values will be obtained for the p. 21 replication criterion (digitized PDF figures vs. re-running archived code) and how lme4 1.1-13 vs. 2.1.0+ differences will be handled; (2) include all 4 beta1 levels (0, 25, 37, 65/69 ms) on p. 20 (currently only 0 and 25 ms are named); (3) add a Monte Carlo SE justification for n_min = 10,000 / n_max = 20,000 (MCSE &lt;= 0.0050 / 0.0035 at p = .50). [Revise before peer review]</div></article><article class="card yellow" id="card-analytic-codetransparency"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">analytic-codetransparency</span><span class="jump off">no anchor</span></div><h4>Analytic CodeTransparency</h4><div class="card-body">Submitted power_pilot.zip contains only the 4 small power-piloting scripts (not the planned Stage 1 simulation/analysis pipeline), fails out-of-the-box due to hardcoded here(&#x27;public&#x27;, ...) paths and missing dir.create(), omits (50, 50) and (30, 10) grids, loads unused library(Hmisc), lacks NULL guards in simstats(), and misses 100% of lme4 2.1.0 singular fits in error_handling.R because singularity is an R message rather than a warning. Publish cleaned power_pilot scripts plus prototype Stage 1 simulation/analysis code and renv.lock in an openly licensed public repository. [Revise before peer review]</div></article><article class="card green" id="card-author-contributions-credit"><div class="card-head"><span class="badge green">MET</span><span class="card-id">author-contributions-credit</span><span class="jump off">no anchor</span></div><h4>Author Contributions (CRediT)</h4><div class="card-body">CRediT roles are explicitly reported on p. 1 (Author Contributions section), noting shared first authorship and specific roles for both authors. [Met]</div></article><article class="card green" id="card-conflicts-of-interest"><div class="card-head"><span class="badge green">MET</span><span class="card-id">conflicts-of-interest</span><a href="#mark-conflicts-of-interest" class="jump" title="1 highlight(s)">1&times;</a></div><h4>Conflicts of Interest</h4><div class="card-body">Explicit conflict-of-interest statement present on p. 1 (&#x27;The authors have no conflicts of interest to disclose.&#x27;). Confirmed by MetaCheck and ChetaMeck. [Met]</div></article><article class="card yellow" id="card-data-repository-standards"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">data-repository-standards</span><span class="jump off">no anchor</span></div><h4>Data Repository Standards</h4><div class="card-body">No public repository URL currently appears in the manuscript (six &#x27;[Link to be inserted]&#x27; placeholders; MetaCheck Repository Check: 0 links). Create a persistent, openly licensed (MIT/CC BY) GitHub+Zenodo or OSF repository containing the archived Matuschek et al. (2017) code, cleaned power_pilot code/outputs, Stage 1 prototype pipeline, README, and renv.lock before review. [Revise before peer review]</div></article><article class="card grey" id="card-data-transparency"><div class="card-head"><span class="badge grey">N/A</span><span class="card-id">data-transparency</span><span class="jump off">no anchor</span></div><h4>Data Transparency</h4><div class="card-body">Stage 1 Registered Report of a pure simulation study: no empirical participant data exist and Stage 2 simulated datasets have not yet been generated. Note that the power_pilot .rds outputs supporting Table 1 should be included in the Stage 1 repository alongside the scripts. [Not applicable at Stage 1]</div></article><article class="card green" id="card-effect-size-reporting"><div class="card-head"><span class="badge green">MET</span><span class="card-id">effect-size-reporting</span><span class="jump off">no anchor</span></div><h4>Effect Size Reporting</h4><div class="card-body">Stage 1 simulation design explicitly specifies unstandardized effect sizes (beta1 in ms; residual SD = 300 ms; RE SDs in [0, 120] ms), planned bias/SE/power/FPR metrics, and practical-relevance thresholds (10% bias, +/-2% FPR, +/-5% power) with Monte Carlo confidence intervals. [Met]</div></article><article class="card yellow" id="card-ethical-approval"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">ethical-approval</span><span class="jump off">no anchor</span></div><h4>Ethical Approval</h4><div class="card-body">MetaCheck flagged a missing ethics approval statement. Because this is a pure computational simulation study involving no human or animal participants, add a 1-sentence statement in Author Note / Method confirming that ethical approval and informed consent are not applicable. [Revise before peer review]</div></article><article class="card green" id="card-funding-transparency"><div class="card-head"><span class="badge green">MET</span><span class="card-id">funding-transparency</span><span class="jump off">no anchor</span></div><h4>Funding Transparency</h4><div class="card-body">Explicit funding statement present on p. 1 (&#x27;We have no funding to report.&#x27;). Confirmed by MetaCheck (ChetaMeck missed the negative-funding wording). [Met]</div></article><article class="card yellow" id="card-manuscript-text-quality"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">manuscript-text-quality</span><a href="#mark-manuscript-text-quality" class="jump" title="3 highlight(s)">3&times;</a></div><h4>Manuscript Text Quality</h4><div class="card-body">Clear and well-structured Stage 1 prose overall, but fix: p. 11 &#x27;Ns = 50 and Ni = 30&#x27; -&gt; &#x27;Ni = 20&#x27;; German thousands separators (&#x27;10.000&#x27;, &#x27;20.000&#x27; on pp. 18 &amp; 21 -&gt; &#x27;10,000&#x27;, &#x27;20,000&#x27;); Figure 2 &#x27;replication-wise deletion&#x27; -&gt; &#x27;repetition-wise deletion&#x27;; p. 20 &#x27;Power and FPR..&#x27;, double parenthesis &#x27;(replicating Matuschek et al., 2017))&#x27;, lowercase &#x27;lmertest&#x27;/&#x27;satterthwaite&#x27;; p. 22 missing closing parenthesis and lowercase &#x27;monte carlo&#x27;; minor typos on p. 3 (&#x27;this replications&#x27;), p. 9 (&#x27;whether is a coding error&#x27;), p. 11 (&#x27;A increase&#x27;), p. 13 (&#x27;are, again, occur&#x27;), and p. 15 (&#x27;between of the maximal&#x27;). [Revise before peer review]</div></article><article class="card yellow" id="card-materials-transparency"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">materials-transparency</span><span class="jump off">no anchor</span></div><h4>Materials Transparency</h4><div class="card-body">For a Stage 1 simulation Registered Report, the archived original Matuschek et al. (2017) code (referenced via Wayback Machine on p. 16 with &#x27;[Link to be inserted]&#x27;) and full Stage 1 simulation specifications/scripts serve as the study materials; publish them in a public repository and replace all six &#x27;[Link to be inserted]&#x27; placeholders before peer review. [Revise before peer review]</div></article><article class="card green" id="card-open-access-availability-preprint"><div class="card-head"><span class="badge green">MET</span><span class="card-id">open-access-availability-preprint</span><span class="jump off">no anchor</span></div><h4>Open Access Availability (Preprint)</h4><div class="card-body">Stage 1 preprint is publicly available under CC BY 4.0 at https://doi.org/10.5281/zenodo.25243456 (Zenodo record 25243456, published 2026-12-16, verified HTTP 200). [Met]</div></article><article class="card yellow" id="card-osf-repository-links"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">osf-repository-links</span><span class="jump off">no anchor</span></div><h4>OSF / Repository Links</h4><div class="card-body">Zenodo preprint DOI 10.5281/zenodo.25243456 is live (HTTP 200, CC BY 4.0), but all six repository/code links in the manuscript remain &#x27;[Link to be inserted]&#x27; / &#x27;(Link to be inserted)&#x27;. Replace every placeholder with live public repository links prior to peer review. [Revise before peer review]</div></article><article class="card yellow" id="card-peer-review-transparency"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">peer-review-transparency</span><span class="jump off">no anchor</span></div><h4>Peer Review Transparency</h4><div class="card-body">Manuscript is properly unmasked for R2 open peer review (authors, affiliations, and correspondence included). Before review, add a Stage-1-adapted 21-word transparency statement (confirming determination of replication counts n = 10,000-20,000, all scenarios, and planned performance metrics) and confirm the R2 cover letter in OJS includes &gt;=2 reviewer suggestions, applied-for badges, and a simulation-study reporting checklist (e.g., ADEMP / Siepe et al., 2026). [Revise before peer review]</div></article><article class="card green" id="card-plagiarism-check"><div class="card-head"><span class="badge green">MET</span><span class="card-id">plagiarism-check</span><span class="jump off">no anchor</span></div><h4>Plagiarism Check</h4><div class="card-body">Open-corpus similarity check (Europe PMC &amp; OpenAlex, 120/268 phrases searched, seed 893836; 6,134 scored words of 6,753, 282 quoted excluded): 0.0% overall text overlap across 1 compared source (green; 0 matches of 8+ consecutive words). [Met]</div></article><article class="card yellow" id="card-references"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">references</span><a href="#mark-references" class="jump" title="1 highlight(s)">1&times;</a></div><h4>References</h4><div class="card-body">All 31 references are cited in-text (0 missing, 0 uncited), but fix: (1) Matuschek et al. (2017) doubled DOI prefix (&#x27;https://doi.org/https://doi.org/10.1016/j.jml.2017.01.001&#x27;) and lowercase &#x27;type i error&#x27;; (2) Neuhaus, McCulloch, &amp; Boylan listed as &#x27;(2012)&#x27; with typo &#x27;654-6, disucssion 656-60&#x27; (CrossRef 10.1111/j.1541-0420.2010.01474.x is Biometrics 67(2), 2011); (3) p. 16 malformed citation &#x27;(Baird &amp; Maxwell, 2016, e.g., )&#x27;; (4) BibTeX artifacts in Singmann &amp; Kellen (&#x27;Taylor; Francis&#x27;), Wood (&#x27;Chapman; Hall/CRC&#x27;), Ushey &amp; Wickham (&#x27;[Institution: ... Pages: 1.2.4]&#x27;), and Vandekerckhove et al. (missing publisher/editors/DOI). [Revise before peer review]</div></article><article class="card green" id="card-retractions"><div class="card-head"><span class="badge green">MET</span><span class="card-id">retractions</span><span class="jump off">no anchor</span></div><h4>Retractions</h4><div class="card-body">ChetaMeck&#x27;s local RetractionWatch database was unavailable during this run, so all 29 unique DOIs were verified directly against the CrossRef API (28/29 resolved): 0 retractions or retraction notices found. [Met via CrossRef; RetractionWatch local DB unavailable]</div></article><article class="card grey" id="card-run-through-problematic-paper-screener"><div class="card-head"><span class="badge grey">NOT CHECKED</span><span class="card-id">run-through-problematic-paper-screener</span><span class="jump off">no anchor</span></div><h4>Run through Problematic Paper Screener</h4><div class="card-body">Not run automatically; remains an Editorial Board manual check if desired. [Not checked]</div></article><article class="card grey" id="card-screen-authors-on-pubpeer"><div class="card-head"><span class="badge grey">NOT CHECKED</span><span class="card-id">screen-authors-on-pubpeer</span><span class="jump off">no anchor</span></div><h4>Screen authors on Pubpeer</h4><div class="card-body">ChetaMeck screened cited references on PubPeer (0 flagged); manual PubPeer screening of submitting authors was not performed by the Editorial Board. [Not checked]</div></article><article class="card yellow" id="card-social-impact-responsibility"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">social-impact-responsibility</span><span class="jump off">no anchor</span></div><h4>Social Impact &amp; Responsibility</h4><div class="card-body">The current section on p. 3 (&#x27;This work addresses a basic methodological question...&#x27;, 54 words) is too brief and generic. Expand it to address concrete applied stakes of Type I error vs. statistical power trade-offs in LMM-reliant domains (e.g., clinical trials, educational interventions, cognitive/policy experiments where over- or under-conservative RE selection alters policy or treatment decisions) and generalizability limits of simulating a single balanced 2-condition psycholinguistic response-time design. [Revise before peer review]</div></article><article class="card yellow" id="card-statistical-reporting-issues"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">statistical-reporting-issues</span><a href="#mark-statistical-reporting-issues" class="jump" title="1 highlight(s)">1&times;</a></div><h4>Statistical Reporting Issues</h4><div class="card-body">Stage 1 Registered Report (no empirical Stage 2 test statistics yet; MetaCheck&#x27;s 2 &#x27;imprecise p-values&#x27; are planned threshold descriptions &#x27;p &lt; .05&#x27;). However, dual-language verification of Table 1&#x27;s power pilot shows (30, 10, beta1 = 65 ms) has exact analytical no-RS power of .756 (R GAM .772, 95% CI [.721, .816]; exact 80% requires 68.62 ms) vs. .80 printed, and (50, 20, 25 ms) is .462 exact (matching Matuschek&#x27;s .46) vs. .49 printed. Calibrate Table 1 (e.g., 68-69 ms for 30/10) or report exact analytical power alongside GAM pilot CIs, and commit in Stage 1 to reporting 3-decimal p-values and Monte Carlo 95% CIs in Stage 2. [Revise before peer review]</div></article><article class="card yellow" id="card-study-protocol"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">study-protocol</span><span class="jump off">no anchor</span></div><h4>Study Protocol</h4><div class="card-body">Strong overall Stage 1 simulation protocol, but four ambiguities must be resolved before IPA/peer review: (1) swap Figure 1 Step 3/Step 4 sub-labels (&#x27;RS-S vs no-RS&#x27; tests subject slope, &#x27;RS-I vs no-RS&#x27; tests item slope) and specify symmetric Step 2 single-significant branching; (2) define RS-S vs. RS-I tie-breaking for the maximal fittable model (p. 20); (3) separate lme4::isSingular(fit) from optimizer convergence messages, add a redraw cap under repetition-wise deletion, specify a parallel-safe RNG seed (L&#x27;Ecuyer-CMRG), and document compute/parallelization plans; (4) fix Eq. (1) beta_o, Eq. (3) item index (I_{0,i}, I_{1,i}), unify tau1/tau11, clarify seq(0, 120, length.out = 20000) (steps of 0.006 produce 20,001 points), and align Table 1&#x27;s note with Figure 2&#x27;s 12 unique scenarios. [Revise before peer review]</div></article><article class="card grey" id="card-study-registration"><div class="card-head"><span class="badge grey">N/A</span><span class="card-id">study-registration</span><span class="jump off">no anchor</span></div><h4>Study Registration</h4><div class="card-body">Stage 1 Registered Report: no prior preregistration exists yet (RegCheck.app status: no_preregistration). Following Stage 1 peer review and In-Principle Acceptance (IPA), the accepted protocol and simulation code should be frozen and registered (e.g., OSF/Zenodo) prior to running Stage 2 simulations. [Not applicable at Stage 1]</div></article><article class="card yellow" id="card-supplementary-materials"><div class="card-head"><span class="badge yellow">REVISE</span><span class="card-id">supplementary-materials</span><span class="jump off">no anchor</span></div><h4>Supplementary Materials</h4><div class="card-body">Only power_pilot.zip was uploaded to OJS. Clean up power_pilot (relative paths, all 3 scenarios, .rds outputs, NULL guards, remove unused Hmisc, add README &amp; renv.lock) and add the archived Matuschek et al. (2017) script plus draft Stage 1 simulation/analysis scripts to the public repository. [Revise before peer review]</div></article><article class="card green" id="card-url-integrity"><div class="card-head"><span class="badge green">MET</span><span class="card-id">url-integrity</span><span class="jump off">no anchor</span></div><h4>URL Integrity</h4><div class="card-body">All 32 unique URLs/DOIs resolve to live pages: 22 HTTP 200 OK (including Zenodo preprint 10.5281/zenodo.25243456, Wayback Machine, CRAN, JSS, PsyArXiv, and Matuschek et al. 2017) and 10 HTTP 403 publisher bot-blocks on valid articles; 0 broken 404 links (note Matuschek et al.&#x27;s doubled DOI prefix still needs cleanup under References). [Met]</div></article><h3 class="panel-src">Editorial summary <span class="cnt">3</span></h3><article class="card grey" id="card-automated-manuscript-screening-metacheck-chetameck-regcheck"><div class="card-head"><span class="badge grey">INFO</span><span class="card-id">automated-manuscript-screening-metacheck-chetameck-regcheck</span><span class="jump off">no anchor</span></div><h4>Automated Manuscript Screening (MetaCheck, ChetaMeck &amp; RegCheck)</h4><div class="card-body">Local R MetaCheck (v0.4.1.8, GROBID TEI XML): Funding Check green, COI Check green, Open Practices Check flagged shared-code intent, Ethics Approval Check warned of no ethics statement (requires 1-sentence confirmation that a pure simulation study requires no ethics review), Exact P-Values flagged 2 threshold strings (&#x27;p &lt; .05&#x27; in planned Stage 1 criteria, not empirical results), and Repository Check detected 0 repository URLs (confirming the 6 &#x27;[Link to be inserted]&#x27; placeholders).<br>ChetaMeck (v0.6.3, filtered): 31/31 references cited and 0 uncited (3 post-filter orphan strings are accent/umlaut parser splits for Litiere, Van Smeden, Wunsch, and &#x27;R Core Team&#x27;). Reference accuracy &amp; manual CrossRef audit identified genuine metadata defects in Neuhaus et al. (listed as 2012 with typo &#x27;disucssion 656-60&#x27;, whereas CrossRef 10.1111/j.1541-0420.2010.01474.x is Biometrics 67(2), 2011) and Matuschek et al. (2017) (doubled DOI prefix &#x27;https://doi.org/https://doi.org/...&#x27;), plus 4 BibTeX artifacts. ChetaMeck&#x27;s local RetractionWatch DB was unavailable, so all 29 unique DOIs were queried via CrossRef API (28/29 resolved, 0 retractions flagged; 0 PubPeer comments).<br>URL verification (links_check.json): 32 unique URLs/DOIs verified — 22 HTTP 200 OK (including Zenodo CC BY 4.0 preprint 10.5281/zenodo.25243456, Wayback Machine, CRAN, JSS, PsyArXiv, and Matuschek et al. 2017) and 10 HTTP 403 publisher bot-challenges on valid articles; 0 broken 404 URLs (though Matuschek et al.&#x27;s printed URL carries a doubled https://doi.org/ prefix).<br>RegCheck.app: Scanned manuscript cleanly and returned status &#x27;no_preregistration&#x27; (&#x27;No preregistration detected in manuscript; RegCheck.app not run&#x27;), which is expected for a Stage 1 Registered Report because the Stage 1 manuscript itself serves as the protocol to be registered following In-Principle Acceptance (IPA).</div></article><article class="card grey" id="card-plagiarism-text-overlap-screening"><div class="card-head"><span class="badge grey">INFO</span><span class="card-id">plagiarism-text-overlap-screening</span><span class="jump off">no anchor</span></div><h4>Plagiarism &amp; Text-Overlap Screening</h4><div class="card-body">Open-corpus scan (Europe PMC &amp; OpenAlex, 120/268 distinctive 9-word phrases searched, seed 893836; 6,134 scored words of 6,753 total, 282 quoted words excluded): 0.0% overall text overlap across 1 compared source (green; 0 consecutive 8+ word matches).<br>Five unverified candidate hits matched only a single standard methodological phrase (&#x27;average difference between the estimate and the true value&#x27;). No text-overlap concerns.</div></article><article class="card grey" id="card-reproai-stage-1-computational-power-pilot-audit-r-4-6-1-python-3-12"><div class="card-head"><span class="badge grey">INFO</span><span class="card-id">reproai-stage-1-computational-power-pilot-audit-r-4-6-1-python-3-12</span><span class="jump off">no anchor</span></div><h4>ReproAI Stage 1 Computational &amp; Power-Pilot Audit (R 4.6.1 &amp; Python 3.12)</h4><div class="card-body">Dual-language verification (R 4.6.1 with lme4 2.1.0 &amp; mgcv 1.9.4; Python 3.12.10 with scipy) cross-checked exact analytical power across all 5 Table 1 cells with 0 discrepancies across 20 scalar comparisons and confirmed Cholesky RE parameterization in sim.R (max |diff| = 0). Full Stage 2 simulation outputs do not exist yet (Stage 1 Registered Report).<br>Live execution of the authors&#x27; exact (50, 20) power pilot (n_sim = 1,000, seed = 666; 916.6 s) plus (50, 50) (n_sim = 400; 2,128.9 s) and (30, 10) (n_sim = 600; 338.0 s) revealed a critical operational issue (ADV-003): maximal model m1 produced 100.0% singular fits in (50, 20), 80.25% in (50, 50), and 99.83% in (30, 10), yet error_handling.R logged 0.0% warnings for m1 across all 2,000 runs because modern lme4 emits &#x27;boundary (singular) fit&#x27; as an R message rather than a warning.<br>Table 1 power calibration (ADV-005): (30, 10, beta1 = 65 ms) has exact analytical no-RS power of .756 (R GAM .772, 95% CI [.721, .816]; exact 80% requires 68.62 ms), and (50, 20, 25 ms) has exact power .462 (matching Matuschek et al.&#x27;s .46 cited on p. 7) vs. .49 printed (R GAM .473 [.422, .524]).<br>Protocol &amp; archive gaps (ADV-001, ADV-002, ADV-004, ADV-006): 6 unresolved &#x27;[Link to be inserted]&#x27; placeholders and missing Stage 1 prototype pipeline; Figure 1 swaps Step 3 (&#x27;RS-S vs no-RS&#x27;) and Step 4 (&#x27;RS-I vs no-RS&#x27;) sub-labels, has asymmetric Step 2 branching, and omits RS-S/RS-I tie-breaking for the maximal fittable model; power_pilot.zip fails out-of-the-box due to hardcoded here(&#x27;public&#x27;, ...) paths and unguarded NULL dereferences in simstats(); Eq. (3) uses subject subscript s on item REs (I_{0,s}, I_{1,s}) and &#x27;0 to 120 in steps of 0.006&#x27; yields 20,001 points.</div></article>
+  </div>
+</div>
+<script>
+function toggleTheme() {
+  var d = document.documentElement;
+  d.setAttribute('data-theme', d.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+}
+// clicking a card scrolls to its first highlight (if any)
+document.querySelectorAll('.card .jump').forEach(function(a) {
+  a.addEventListener('click', function(e) {
+    e.preventDefault();
+    var fid = this.closest('.card').id.replace('card-','');
+    var m = document.querySelector('mark[data-find="'+fid+'"]');
+    if (m) { m.scrollIntoView({behavior:'smooth', block:'center'});
+               m.style.outline='2px solid '+getComputedStyle(document.documentElement).getPropertyValue('--accent');
+               setTimeout(function(){m.style.outline='';},1500); }
+  });
+});
+// clicking a highlight scrolls to its card
+document.querySelectorAll('mark[data-find]').forEach(function(m) {
+  m.style.cursor='pointer';
+  m.addEventListener('click', function() {
+    var c = document.getElementById('card-'+this.getAttribute('data-find'));
+    if (c) { c.scrollIntoView({behavior:'smooth', block:'center'}); c.style.outline='2px solid #009dd0'; setTimeout(function(){c.style.outline='';},1500); }
+  });
+});
+</script>
+</body></html>
