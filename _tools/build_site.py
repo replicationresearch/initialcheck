@@ -637,103 +637,177 @@ def document_links(path: Path, reports, asset_prefix: str = "../") -> str:
 
 
 # ---------------------------------------------------------------------------
-# Index page
+# R2 site styling & chrome (matching https://www.replicationresearch.org/)
 # ---------------------------------------------------------------------------
+FEEDBACK_FORM_URL = (
+    "https://docs.google.com/forms/d/e/"
+    "1FAIpQLSdz_H-M_wVlVyvcDJLoD32TO5Mtj08wKOiwfhNmC-0ANU9vjQ/viewform"
+)
+
 CSS = """
-:root{--accent:#009dd0;--accent-dark:#00769c;--accent-soft:#e6f5fa;--ink:#1c2733;
-  --ink-soft:#4a5866;--muted:#75828f;--rule:#cfe8f2;--bg:#ffffff;--bg-alt:#f6f8fa;
+:root{--accent:#009dd0;--accent-dark:#00769c;--accent-deep:#006080;--accent-soft:#e6f5fa;
+  --ink:#1c2733;--ink-soft:#4a5866;--muted:#75828f;--rule:#e3e8ed;--rule-blue:#cfe8f2;
+  --bg:#ffffff;--bg-alt:#f6f8fa;
   --green:#1b7f4b;--green-soft:#e5f4ea;--amber:#a86a00;--amber-soft:#fdf3e0;
   --blue:#1d6fa5;--blue-soft:#e8f2fa;
   --red:#b3352b;--red-soft:#fbe9e7;--gray:#5b6570;--gray-soft:#eef1f3;
-  --sans:"Carlito","Calibri","Segoe UI",Arial,sans-serif;--serif:"Carlito","Calibri",Georgia,serif;}
-*{box-sizing:border-box}html,body{margin:0;padding:0}
-body{font-family:var(--sans);max-width:1080px;margin:0 auto;padding:0 1rem 3rem;
-  color:var(--ink);line-height:1.55;background:var(--bg);font-size:16px;}
+  --shadow:0 1px 2px rgba(28,39,51,.06),0 4px 16px rgba(28,39,51,.07);--radius:10px;
+  --serif:"Source Serif 4","Charter",Cambria,Georgia,serif;
+  --sans:"Source Sans 3",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0;padding:0}
+body{font-family:var(--sans);font-size:16.5px;line-height:1.62;color:var(--ink);
+  background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip;}
+img{max-width:100%;height:auto;}
+a{color:var(--accent-deep);text-decoration:none;font-weight:600;}
+a:hover{color:var(--accent);text-decoration:underline;}
+h1,h2,h3,h4{font-family:var(--serif);line-height:1.25;color:var(--ink);}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--accent);color:#fff;padding:.5rem 1rem;z-index:1000;}
+.skip-link:focus{left:0;}
+
+/* Red top-right "Work in progress" corner ribbon */
+.wip-ribbon-wrap{position:fixed;top:0;right:0;width:150px;height:150px;overflow:hidden;pointer-events:none;z-index:999;}
+.wip-ribbon{position:absolute;top:34px;right:-42px;width:200px;padding:6px 0;background:#c62828;color:#fff;
+  text-align:center;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  transform:rotate(45deg);box-shadow:0 2px 6px rgba(0,0,0,.25);
+  border-top:1px solid rgba(255,255,255,.3);border-bottom:1px solid rgba(255,255,255,.3);}
+
+/* Dark sticky top navigation bar (matching replicationresearch.org) */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(38,45,52,.97);
+  backdrop-filter:blur(8px);border-bottom:1px solid #1b2127;}
+.header-inner{max-width:1400px;display:flex;align-items:center;gap:1.5rem;min-height:72px;padding-right:108px;}
+.brand{flex-shrink:0;display:inline-flex;align-items:center;gap:.6rem;color:#fff;text-decoration:none;}
+.brand:hover{text-decoration:none;opacity:.94;}
+.brand img{max-height:42px;width:auto;display:block;}
+.site-nav{margin-left:auto;}
+.site-nav>ul{list-style:none;display:flex;align-items:center;gap:.25rem;margin:0;padding:0;flex-wrap:wrap;}
+.site-nav>ul>li{position:relative;}
+.site-nav a:not(.btn){display:block;padding:.45rem .75rem;color:#c9d4de;font-weight:600;font-size:.94rem;border-radius:6px;}
+.site-nav a:not(.btn):hover{color:#fff;background:rgba(255,255,255,.1);text-decoration:none;}
+.site-nav a.nav-active:not(.btn){color:#fff;background:rgba(0,157,208,.26);}
+.nav-cta{margin-left:.45rem;}
+.site-nav .nav-journal a{font-size:.82rem;font-weight:500;color:#8ba2b5;}
+.site-nav .nav-journal a:hover{color:#fff;}
+.nav-toggle,.nav-toggle-label{display:none;}
+
+/* Buttons (matching replicationresearch.org pills + tool buttons) */
+.btn{display:inline-block;padding:.5rem 1.1rem;border-radius:999px;font-weight:600;font-size:.9rem;
+  border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--accent-dark);
+  cursor:pointer;text-decoration:none !important;transition:all .15s ease;}
+.btn:hover{background:var(--accent);color:#fff !important;}
+.btn-primary{background:var(--accent);color:#fff !important;border-color:var(--accent);}
+.btn-primary:hover{background:var(--accent-dark);border-color:var(--accent-dark);color:#fff !important;}
+.btn.ghost,.btn-ghost{background:#fff;border-color:var(--accent);color:var(--accent-deep) !important;}
+.btn.ghost:hover,.btn-ghost:hover{background:var(--accent-soft);color:var(--accent-dark) !important;}
+.btn-sm{padding:.36rem .85rem;font-size:.84rem;}
+
+/* Hero & page header (above the blue rule, with check badges on the right) */
+.hero{background:linear-gradient(160deg,#f2f7fb 0%,#ffffff 58%,var(--accent-soft) 135%);
+  border-bottom:3px solid var(--accent);padding:2.6rem 0 2.1rem;margin-bottom:1.2rem;}
+.hero-inner{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.4rem 2rem;}
+.hero-main{flex:1 1 460px;min-width:0;}
+.hero-kicker{text-transform:uppercase;letter-spacing:.12em;font-size:.76rem;font-weight:700;
+  color:var(--accent-deep);margin:0 0 .5rem;}
+.hero h1{font-size:clamp(1.85rem,3.6vw,2.55rem);margin:0 0 .65rem;font-weight:700;}
+.hero-lead{font-size:1.05rem;color:var(--ink-soft);margin:0 0 1.2rem;max-width:66ch;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;}
+
 .r2-header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem 1.5rem;
-  padding:1.25rem 0 1rem;border-bottom:3px solid var(--accent);margin-bottom:.5rem;}
-.r2-header-main{display:flex;flex-direction:column;align-items:flex-start;min-width:0;flex:1 1 320px;}
+  padding:1.6rem 0 1.05rem;border-bottom:3px solid var(--accent);margin-bottom:.8rem;}
+.r2-header-main{display:flex;flex-direction:column;align-items:flex-start;min-width:0;flex:1 1 360px;}
 .r2-check-badges{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:flex-end;gap:.5rem;
   margin-left:auto;padding-bottom:.1rem;}
 .chk-badge{display:inline-flex;flex-direction:column;align-items:center;gap:.2rem;padding:.35rem .48rem;
-  border:1px solid var(--rule);border-radius:.45rem;background:var(--bg-alt);color:var(--ink);
+  border:1px solid var(--rule-blue);border-radius:.5rem;background:rgba(255,255,255,.92);color:var(--ink);
   text-decoration:none;transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease;}
 .chk-badge:hover{transform:translateY(-2px);border-color:var(--accent);background:#fff;
-  box-shadow:0 3px 8px rgba(0,118,156,.14);text-decoration:none;color:var(--accent-dark);}
+  box-shadow:0 3px 10px rgba(0,118,156,.15);text-decoration:none;color:var(--accent-dark);}
 .chk-badge img{height:38px;width:auto;max-width:44px;object-fit:contain;display:block;}
 .chk-badge-mono{height:38px;min-width:38px;padding:0 .35rem;display:inline-flex;align-items:center;justify-content:center;
   border-radius:.3rem;background:var(--accent-soft);color:var(--accent-dark);font-weight:800;font-size:.76rem;letter-spacing:.02em;}
 .chk-badge span{font-size:.7rem;font-weight:700;line-height:1.1;white-space:nowrap;}
-.wip-ribbon-wrap{position:fixed;top:0;right:0;width:150px;height:150px;overflow:hidden;pointer-events:none;z-index:999;}
-.wip-ribbon{position:absolute;top:34px;right:-42px;width:200px;padding:6px 0;background:#c62828;color:#fff;
-  text-align:center;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
-  transform:rotate(45deg);box-shadow:0 2px 6px rgba(0,0,0,.22);
-  border-top:1px solid rgba(255,255,255,.3);border-bottom:1px solid rgba(255,255,255,.3);}
-@media(max-width:1340px){.r2-header{padding-right:5.5rem;}}
-@media(max-width:640px){
-  .r2-header{padding-right:0;}
-  .r2-check-badges{justify-content:flex-start;margin-left:0;}
-  .wip-ribbon-wrap{width:116px;height:116px;}
-  .wip-ribbon{top:24px;right:-40px;width:165px;padding:4px 0;font-size:.6rem;}
-}
-.r2-logo{height:56px;width:auto;display:block;}
-.r2-brand{margin-top:1.1rem;}
-.r2-brand h1{font-family:var(--serif);font-size:1.55rem;line-height:1.2;margin:0 0 .3rem;
-  color:var(--ink);font-weight:700;}
-.r2-kicker{color:var(--accent-dark);font-size:.85rem;margin:0 0 .5rem;font-weight:600;}
-.r2-kicker a{color:var(--accent-dark);text-decoration:none;}
+.r2-brand h1{font-family:var(--serif);font-size:1.7rem;line-height:1.2;margin:0 0 .25rem;color:var(--ink);font-weight:700;}
+.r2-kicker{color:var(--accent-deep);font-size:.86rem;margin:0 0 .4rem;font-weight:600;}
+.r2-kicker a{color:var(--accent-deep);text-decoration:none;}
 .r2-kicker a:hover{text-decoration:underline;}
-.r2-id{color:var(--ink-soft);font-size:.9rem;margin:.2rem 0 0;}
-.r2-provenance{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin:.55rem 0 0;font-size:.8rem;color:var(--ink-soft);}
+.r2-id{color:var(--ink-soft);font-size:.92rem;margin:.2rem 0 0;}
+.r2-provenance{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin:.5rem 0 0;font-size:.82rem;color:var(--ink-soft);}
 .r2-provenance .prov-key{font-weight:700;color:var(--accent-dark);text-transform:uppercase;letter-spacing:.03em;font-size:.68rem;margin-right:.3rem;}
-.r2-description{margin:1.4rem 0 0;max-width:74ch;line-height:1.65;color:var(--ink);}
-.r2-actions{display:flex;gap:.6rem;flex-wrap:wrap;padding:.7rem 0;margin-bottom:.5rem;
-  border-bottom:2px solid var(--accent);}
+.r2-description{margin:.9rem 0 1.2rem;max-width:78ch;line-height:1.65;color:var(--ink-soft);}
+
+/* Cards & content sections (About / How to pages) */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1rem;margin:1rem 0 1.5rem;}
+.card{background:#fff;border:1px solid var(--rule);border-radius:var(--radius);padding:1.15rem 1.25rem;
+  box-shadow:0 1px 3px rgba(28,39,51,.05);}
+.card h3{margin:0 0 .45rem;font-size:1.05rem;color:var(--ink);}
+.card p{margin:0;color:var(--ink-soft);font-size:.94rem;}
+.engine-head{display:flex;align-items:center;gap:.75rem;margin-bottom:.55rem;}
+.engine-head img{height:38px;width:auto;max-width:44px;object-fit:contain;flex-shrink:0;}
+.engine-head h3{margin:0;}
+.engine-sub{font-size:.8rem;color:var(--muted);display:block;font-family:var(--sans);font-weight:600;}
+.tag-upcoming{display:inline-block;padding:.1rem .48rem;border-radius:999px;font-size:.7rem;font-weight:700;
+  background:var(--amber-soft);color:var(--amber);margin-left:.35rem;vertical-align:middle;}
+.callout{background:var(--bg-alt);border:1px solid var(--rule);border-left:4px solid var(--accent);
+  border-radius:6px;padding:1rem 1.2rem;margin:1rem 0 1.4rem;}
+.callout.warn{background:#fff7e6;border-color:#f0c36d;border-left-color:#d98e04;color:#3d2c00;}
+.callout h3{margin:0 0 .35rem;font-size:1rem;color:inherit;}
+.callout p{margin:.3rem 0 0;font-size:.94rem;}
+.step-list{counter-reset:steps;list-style:none;padding:0;margin:1rem 0 1.6rem;display:flex;flex-direction:column;gap:.85rem;}
+.step-list>li{position:relative;padding:1rem 1.15rem 1rem 3.5rem;background:#fff;border:1px solid var(--rule);
+  border-radius:var(--radius);box-shadow:0 1px 2px rgba(28,39,51,.04);}
+.step-list>li::before{counter-increment:steps;content:counter(steps);position:absolute;left:1rem;top:1rem;
+  width:1.85rem;height:1.85rem;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;
+  font-size:.9rem;display:flex;align-items:center;justify-content:center;font-family:var(--sans);}
+.step-list>li h3{margin:0 0 .35rem;font-size:1.05rem;color:var(--ink);}
+.step-list>li p{margin:.35rem 0;color:var(--ink-soft);font-size:.95rem;}
+.cite-list{list-style:none;padding:0;margin:.8rem 0 1.5rem;display:flex;flex-direction:column;gap:.65rem;}
+.cite-list li{padding:.75rem 1rem;background:var(--bg-alt);border:1px solid var(--rule);border-radius:8px;
+  font-size:.93rem;line-height:1.55;}
+.prompt-box{position:relative;}
+.prompt-box pre{margin:.5rem 0 0;white-space:pre-wrap;}
+.copy-bar{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-top:.5rem;}
+
+/* Submission page controls & tables */
+.r2-actions{display:flex;gap:.6rem;flex-wrap:wrap;padding:.75rem 0;margin-bottom:.6rem;border-bottom:2px solid var(--accent);}
 .r2-versions{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;padding:.65rem .85rem;
-  margin:.4rem 0 .4rem;background:var(--bg-alt);border:1px solid var(--rule);border-left:4px solid var(--accent);
+  margin:.4rem 0 .4rem;background:var(--bg-alt);border:1px solid var(--rule-blue);border-left:4px solid var(--accent);
   border-radius:6px;font-size:.86rem;}
 .r2-versions-label{font-weight:700;color:var(--ink);margin-right:.25rem;}
 .ver-pill{display:inline-block;padding:.24rem .68rem;border-radius:999px;border:1px solid var(--accent);
   background:#fff;color:var(--accent-dark);font-weight:700;font-size:.82rem;text-decoration:none;}
 .ver-pill:hover{background:var(--accent-soft);text-decoration:none;}
 .ver-pill.active{background:var(--accent-dark);border-color:var(--accent-dark);color:#fff;cursor:default;}
-.btn{display:inline-block;background:var(--accent-soft);color:var(--accent-dark);
-  border:1px solid var(--accent);border-radius:.4rem;padding:.4rem .8rem;font-size:.85rem;
-  font-weight:700;text-decoration:none;cursor:pointer;}
-.btn:hover{background:var(--accent);color:#fff;}
-.btn.ghost{background:#fff;border:1px solid var(--rule);color:var(--ink-soft);}
-h2{font-family:var(--serif);font-size:1.25rem;color:var(--ink);border-bottom:2px solid var(--accent);
-  padding-bottom:.35rem;margin:2.2rem 0 .8rem;}
-h3{font-family:var(--serif);font-size:1.05rem;color:var(--accent-dark);margin:1.4rem 0 .5rem;}
+main h2{font-family:var(--serif);font-size:1.35rem;color:var(--ink);border-bottom:2px solid var(--accent);
+  padding-bottom:.35rem;margin:2.2rem 0 .85rem;}
+main h3{font-family:var(--serif);font-size:1.08rem;color:var(--accent-deep);margin:1.35rem 0 .5rem;}
+.table-wrap{overflow-x:auto;margin:1rem 0;}
 table{border-collapse:collapse;width:100%;margin:1rem 0;}
-th,td{border:1px solid var(--rule);padding:.5rem .7rem;text-align:left;vertical-align:top;font-size:.92rem;}
-th{background:var(--accent-soft);color:var(--accent-dark);font-weight:700;border-bottom:2px solid var(--accent);}
+.table-wrap table{margin:0;}
+th,td{border:1px solid var(--rule-blue);padding:.55rem .72rem;text-align:left;vertical-align:top;font-size:.92rem;}
+th{background:var(--accent-soft);color:var(--accent-deep);font-weight:700;border-bottom:2px solid var(--accent);}
 td:first-child{white-space:nowrap;}
 tr:nth-child(even) td{background:var(--bg-alt);}
-a{color:var(--accent-dark);text-decoration:none;font-weight:600;}
-a:hover{color:var(--accent);text-decoration:underline;}
 .note{color:var(--muted);font-size:.9rem;}
-.layout{display:flex;gap:2rem;align-items:flex-start;margin-top:1rem;}
-.toc{width:220px;flex-shrink:0;position:sticky;top:1rem;align-self:flex-start;
-  max-height:calc(100vh - 2rem);overflow-y:auto;
-  background:var(--bg-alt);border:1px solid var(--rule);border-radius:6px;padding:.9rem 1rem 1rem;}
-.toc h4{margin:.2rem 0 .6rem;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent-dark);}
+.layout{display:flex;gap:2rem;align-items:flex-start;margin-top:1.1rem;}
+.toc{width:225px;flex-shrink:0;position:sticky;top:5.4rem;align-self:flex-start;
+  max-height:calc(100vh - 6.4rem);overflow-y:auto;
+  background:var(--bg-alt);border:1px solid var(--rule);border-radius:8px;padding:.9rem 1rem 1rem;}
+.toc h4{margin:.2rem 0 .6rem;font-family:var(--sans);font-size:.72rem;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--accent-deep);}
 .toc ul{list-style:none;margin:0;padding:0;}
 .toc li{margin:.18rem 0;}
-.toc a{display:block;font-weight:600;font-size:.9rem;color:var(--accent-dark);text-decoration:none;
+.toc a{display:block;font-weight:600;font-size:.89rem;color:var(--accent-deep);text-decoration:none;
   padding:.24rem .5rem;border-left:3px solid transparent;border-radius:0 4px 4px 0;
   transition:background-color .15s ease,border-color .15s ease,color .15s ease;}
 .toc a:hover{color:var(--accent);background:rgba(0,157,208,.07);text-decoration:none;}
 .toc a.active{background:var(--accent-soft);border-left-color:var(--accent);color:var(--ink);font-weight:700;}
 .content{flex:1;min-width:0;}
-.content h2[id],.content h3[id]{scroll-margin-top:1rem;}
-@media(max-width:820px){.layout{flex-direction:column;}.toc{width:auto;position:static;max-height:none;overflow:visible;}}
-.signal{display:inline-block;padding:.18rem .6rem;border-radius:1rem;font-size:.8rem;
-  font-weight:700;white-space:nowrap;color:#fff;}
-.signal-green{background:var(--green);}
-.signal-amber{background:var(--amber);}
-.signal-red{background:var(--red);}
-.signal-gray{background:var(--gray);}
-.signal-neutral{background:var(--gray);}
+.content h2[id],.content h3[id]{scroll-margin-top:5.5rem;}
+.signal{display:inline-block;padding:.18rem .6rem;border-radius:1rem;font-size:.8rem;font-weight:700;white-space:nowrap;color:#fff;}
+.signal-green{background:var(--green);}.signal-amber{background:var(--amber);}
+.signal-red{background:var(--red);}.signal-gray,.signal-neutral{background:var(--gray);}
 .signal-note{display:block;color:var(--muted);font-size:.78rem;margin-top:.2rem;white-space:normal;}
 .cur-status{display:inline-block;padding:.18rem .58rem;border-radius:1rem;font-size:.78rem;
   font-weight:700;white-space:nowrap;text-decoration:none;}
@@ -748,17 +822,14 @@ a.cur-status:hover{opacity:.88;text-decoration:none;}
 .cur-unknown{background:var(--gray-soft);color:var(--gray);}
 .r2-signals{display:flex;flex-wrap:wrap;gap:.5rem .75rem;align-items:center;margin:.4rem 0 .2rem;}
 .r2-signals-sep{color:var(--muted);font-size:.82rem;font-weight:600;}
-.status{display:inline-block;padding:.12rem .5rem;border-radius:.3rem;font-size:.78rem;
-  font-weight:700;color:#fff;}
+.status{display:inline-block;padding:.12rem .5rem;border-radius:.3rem;font-size:.78rem;font-weight:700;color:#fff;}
 .status-green{background:var(--green);}.status-amber{background:var(--amber);}
-.status-blue{background:var(--blue);}
-.status-red{background:var(--red);}.status-gray{background:var(--gray);}
-.status-neutral{background:var(--gray);}
+.status-blue{background:var(--blue);}.status-red{background:var(--red);}
+.status-gray,.status-neutral{background:var(--gray);}
 .status-legend{display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;font-size:.83rem;color:var(--ink-soft);
   background:var(--bg-alt);border:1px solid var(--rule);border-radius:6px;padding:.55rem .8rem;margin:.5rem 0 .85rem;align-items:center;}
 .status-legend-item{display:inline-flex;align-items:center;gap:.35rem;}
-.r2-title{font-family:var(--serif);font-size:1.3rem;line-height:1.3;color:var(--ink);
-  margin:1.5rem 0 .6rem;}
+.r2-title{font-family:var(--serif);font-size:1.35rem;line-height:1.3;color:var(--ink);margin:1.2rem 0 .6rem;}
 .r2-title a{color:var(--ink);}
 .r2-title a:hover{color:var(--accent);text-decoration:underline;}
 .summary p{margin:.5rem 0;}
@@ -767,27 +838,146 @@ a.cur-status:hover{opacity:.88;text-decoration:none;}
 .email-issues label{font-size:.9rem;display:flex;align-items:center;gap:.5rem;}
 .email-issues input{width:1.05rem;height:1.05rem;}
 .email-editor{width:100%;min-height:220px;font-family:ui-monospace,Consolas,"Courier New",monospace;
-  font-size:.85rem;line-height:1.5;border:1px solid var(--rule);border-radius:.4rem;padding:.7rem;
+  font-size:.85rem;line-height:1.5;border:1px solid var(--rule-blue);border-radius:.45rem;padding:.75rem;
   resize:vertical;background:#fcfdfe;color:var(--ink);}
 .email-actions{display:flex;gap:.6rem;margin:.6rem 0 1.5rem;flex-wrap:wrap;}
 .doc-list{list-style:none;padding:0;margin:.5rem 0;}
 .doc-list li{margin:.35rem 0;}
 .doc-list a{font-size:.92rem;}
-pre{background:var(--bg-alt);border:1px solid var(--rule);border-radius:.4rem;padding:.8rem;
-  overflow:auto;font-size:.85rem;}
+code{background:var(--bg-alt);border:1px solid var(--rule);border-radius:4px;padding:.06rem .32rem;
+  font-size:.86em;font-family:ui-monospace,Consolas,"Courier New",monospace;}
+pre{background:var(--bg-alt);border:1px solid var(--rule);border-radius:8px;padding:.85rem 1rem;
+  overflow:auto;font-size:.85rem;line-height:1.5;}
+pre code{background:none;border:none;padding:0;font-size:inherit;}
 .assessment h1,.assessment h2,.assessment h3{font-family:var(--serif);color:var(--ink);}
 .assessment h1{font-size:1.4rem;border-bottom:2px solid var(--accent);padding-bottom:.3rem;}
 .assessment h2{font-size:1.15rem;border-bottom:1px solid var(--rule);}
 .assessment table{font-size:.88rem;}
-.assessment blockquote{border-left:3px solid var(--accent);margin:0 0 0 .2rem;padding:0 .9rem;
-  color:var(--ink-soft);}
+.assessment blockquote{border-left:3px solid var(--accent);margin:0 0 0 .2rem;padding:0 .9rem;color:var(--ink-soft);}
 table.sortable th.sortable{cursor:pointer;user-select:none;white-space:nowrap;}
 table.sortable th.sortable .arrow{display:inline-block;margin-left:.3rem;font-size:.7rem;opacity:.35;}
-table.sortable th.sortable.asc .arrow,
-table.sortable th.sortable.desc .arrow{opacity:1;}
+table.sortable th.sortable.asc .arrow,table.sortable th.sortable.desc .arrow{opacity:1;}
 table.sortable th.sortable.asc .arrow::after{content:"\\25B2";}
 table.sortable th.sortable.desc .arrow::after{content:"\\25BC";}
+
+/* Dark footer (matching replicationresearch.org) */
+.site-footer{background:#262d34;color:#c6d2dd;margin-top:3.5rem;padding:2.6rem 0 1.8rem;}
+.site-footer a{color:#9ec8e8;font-weight:500;}
+.site-footer a:hover{color:#fff;}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.6rem;padding-bottom:1.6rem;}
+.footer-col h2{font-family:var(--sans);font-size:.76rem;text-transform:uppercase;letter-spacing:.12em;
+  color:#8ba2b5;margin:0 0 .7rem;border:none;padding:0;}
+.footer-col ul{list-style:none;margin:0;padding:0;}
+.footer-col li{margin-bottom:.42rem;font-size:.92rem;}
+.footer-meta{border-top:1px solid #35485c;padding-top:1.2rem;font-size:.84rem;color:#8ba2b5;}
+.footer-meta p{margin:.25rem 0;}
+
+@media(max-width:980px){
+  .header-inner{flex-wrap:wrap;padding-top:.55rem;padding-bottom:.55rem;padding-right:84px;}
+  .nav-toggle-label{display:block;margin-left:auto;cursor:pointer;padding:.75rem;}
+  .nav-toggle-label span,.nav-toggle-label span::before,.nav-toggle-label span::after{
+    display:block;width:24px;height:2.5px;background:#fff;border-radius:2px;position:relative;}
+  .nav-toggle-label span::before,.nav-toggle-label span::after{content:"";position:absolute;}
+  .nav-toggle-label span::before{top:-7px;}.nav-toggle-label span::after{top:7px;}
+  .site-nav{display:none;width:100%;margin:0;}
+  .nav-toggle:checked~.site-nav{display:block;}
+  .site-nav>ul{flex-direction:column;align-items:stretch;gap:.15rem;padding-bottom:.8rem;}
+  .site-nav a:not(.btn){padding:.7rem .75rem;font-size:1rem;}
+  .nav-cta{margin:.5rem 0 0;}
+}
+@media(max-width:820px){
+  .layout{flex-direction:column;}
+  .toc{width:auto;position:static;max-height:none;overflow:visible;}
+}
+@media(max-width:640px){
+  .wrap{padding:0 16px;}
+  .header-inner{padding-right:66px;}
+  .r2-check-badges{justify-content:flex-start;margin-left:0;}
+  .wip-ribbon-wrap{width:116px;height:116px;}
+  .wip-ribbon{top:24px;right:-40px;width:165px;padding:4px 0;font-size:.6rem;}
+}
 """ + run_regcheck.SETUP_NOTICE_CSS + check_icons.ICON_CSS
+
+
+def site_css(root_rel: str = "") -> str:
+    """Return full CSS with relative @font-face paths for Source Sans 3 & Source Serif 4."""
+    fonts = (
+        f'@font-face{{font-family:"Source Sans 3";font-style:normal;font-weight:200 900;font-display:swap;'
+        f'src:url("{root_rel}assets/fonts/SourceSans3-variable.woff2") format("woff2");}}\n'
+        f'@font-face{{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;'
+        f'src:url("{root_rel}assets/fonts/SourceSerif4-variable.woff2") format("woff2");}}\n'
+    )
+    return fonts + CSS
+
+
+def render_navbar(root_rel: str = "", active: str = "") -> str:
+    """Dark sticky top navigation bar matching https://www.replicationresearch.org/."""
+    def cls(key: str) -> str:
+        return ' class="nav-active" aria-current="page"' if active == key else ""
+
+    return f"""<a class="skip-link" href="#main">Skip to content</a>
+{WIP_RIBBON_HTML}
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{root_rel}index.html" title="R2 Initial Editorial Checks">
+      <img src="{root_rel}logo-dark.png?v=green" alt="Replication Research (R2)">
+    </a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+    <label for="nav-toggle" class="nav-toggle-label" aria-label="Menu"><span></span></label>
+    <nav class="site-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="{root_rel}index.html"{cls("about")}>About the initial checks</a></li>
+        <li><a href="{root_rel}overview.html"{cls("overview")}>Overview</a></li>
+        <li><a href="{root_rel}how-to.html"{cls("howto")}>How to</a></li>
+        <li class="nav-cta"><a class="btn btn-primary" href="{FEEDBACK_FORM_URL}" target="_blank" rel="noopener">Give feedback</a></li>
+        <li class="nav-journal"><a href="https://www.replicationresearch.org/" target="_blank" rel="noopener">R2 Journal &#8599;</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>"""
+
+
+def render_footer(root_rel: str = "") -> str:
+    """Dark footer matching https://www.replicationresearch.org/."""
+    today = date.today().isoformat()
+    return f"""<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <section class="footer-col">
+        <h2>Initial checks</h2>
+        <ul>
+          <li><a href="{root_rel}index.html">About the initial checks</a></li>
+          <li><a href="{root_rel}overview.html">Overview (checked submissions)</a></li>
+          <li><a href="{root_rel}how-to.html">How to run before submission</a></li>
+          <li><a href="{root_rel}TEMPLATE_Initial_Check_Report.html">Blank &amp; worked checklist template (v2.0)</a></li>
+          <li><a href="{FEEDBACK_FORM_URL}" target="_blank" rel="noopener">Give feedback</a></li>
+        </ul>
+      </section>
+      <section class="footer-col">
+        <h2>Screening tools &amp; resources</h2>
+        <ul>
+          <li><a href="https://www.scienceverse.org/metacheck/" target="_blank" rel="noopener">MetaCheck (ScienceVerse)</a></li>
+          <li><a href="https://github.com/replicationresearch/manuscriptchecker" target="_blank" rel="noopener">ChetaMeck &amp; PlagCheck</a></li>
+          <li><a href="https://regcheck.app/" target="_blank" rel="noopener">RegCheck.app</a></li>
+          <li><a href="https://github.com/forrtproject/reprocrowd-app" target="_blank" rel="noopener">ReproCrowd (upcoming)</a></li>
+          <li><a href="https://www.replicationresearch.org/synth/" target="_blank" rel="noopener">R2 Synthetic Data Generator</a></li>
+        </ul>
+      </section>
+      <section class="footer-col">
+        <h2>Replication Research (R2)</h2>
+        <ul>
+          <li><a href="https://www.replicationresearch.org/" target="_blank" rel="noopener">Journal website</a></li>
+          <li><a href="https://www.replicationresearch.org/about/submissions/" target="_blank" rel="noopener">Submission guidelines &amp; funnel</a></li>
+          <li><a href="https://doi.org/10.5281/zenodo.17911972" target="_blank" rel="noopener">Assessment form on Zenodo (DOI)</a></li>
+          <li><a href="https://github.com/replicationresearch/initialcheck" target="_blank" rel="noopener">Pipeline source on GitHub</a></li>
+        </ul>
+      </section>
+    </div>
+    <div class="footer-meta">
+      <p>Replication Research (R2) Initial Editorial Checks &middot; Content licensed CC BY 4.0 &middot; Statuses synced automatically from the editors&#39; submission ledger &middot; Last build {today}.</p>
+    </div>
+  </div>
+</footer>"""
 
 JS_COMMON = """
 function cleanPlainEmail(s){
@@ -855,7 +1045,7 @@ function initTocSpy(){
   var ticking=false;
   function update(){
     ticking=false;
-    var threshold=120;
+    var threshold=160;
     var active=pairs[0].a;
     for(var i=0;i<pairs.length;i++){
       if(pairs[i].el.getBoundingClientRect().top<=threshold){ active=pairs[i].a; }
@@ -987,7 +1177,132 @@ def render_submission_check_badges(reports, asset_prefix: str = "../") -> str:
     return '<nav class="r2-check-badges" aria-label="Jump directly to check reports">' + "".join(links) + '</nav>'
 
 
-def render_index(submissions, out_dir, base, logo):
+def render_about(submissions, out_dir: Path, base: str, logo: str):
+    """Landing page (index.html): About the initial checks, how it works,
+    non-finality disclaimer, and sources with citations."""
+    n_sub = len(submissions)
+    n_pub = sum(1 for s in submissions if (s.get("sheet_status") or {}).get("bucket") == "published")
+    sub_count_label = f"{n_sub} checked submissions" if n_sub != 1 else "1 checked submission"
+    pub_note = f" ({n_pub} already published)" if n_pub else ""
+
+    page = f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About the Initial Editorial Checks — Replication Research (R2)</title>
+<link rel="icon" type="image/png" href="favicon.png?v=green">
+<style>{site_css("")}</style></head><body>
+{render_navbar(root_rel="", active="about")}
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-main">
+      <p class="hero-kicker">Replication Research (R2) &middot; Desk-Stage Screening</p>
+      <h1>Initial editorial checks</h1>
+      <p class="hero-lead">Every manuscript submitted to <em>Replication Research</em> (R2) undergoes a transparent, standardized initial editorial assessment before open peer review — combining automated screening tools, computational reproducibility checks, and a 25-item editorial checklist.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="overview.html">Browse overview ({html.escape(sub_count_label)})</a>
+        <a class="btn btn-ghost" href="how-to.html">Run the check before submission</a>
+        <a class="btn btn-ghost" href="TEMPLATE_Initial_Check_Report.html">Blank checklist template (v2.0)</a>
+      </div>
+    </div>
+    {render_index_check_badges(asset_prefix="")}
+  </div>
+</section>
+
+<main id="main" class="wrap">
+  {ai_disclaimer.disclaimer_html()}
+
+  <h2 id="what-it-is">What the initial check is — and is not</h2>
+  <p>The initial editorial check is an auditable, repeatable desk-stage screen designed to surface easy-to-verify transparency, reporting, and computational reproducibility issues <em>before</em> peer reviewers invest time in a submission. Currently, this portal displays <strong>{n_sub}</strong> active or published submissions{html.escape(pub_note)}.</p>
+  <div class="card-grid">
+    <div class="card">
+      <h3>Not a final editorial decision</h3>
+      <p>Automated and AI-assisted reports are <strong>never</strong> adopted blindly and do not constitute an editorial verdict. Human editors independently read every manuscript, verify flagged points, and decide what is requested from authors or passed to peer reviewers.</p>
+    </div>
+    <div class="card">
+      <h3>Explicitly labelled gaps</h3>
+      <p>Every screening layer reports both what was verified and what was <strong>not</strong> checked (for example, restricted microdata not processed with AI, commercial plagiarism databases, or manual PubPeer author lookups).</p>
+    </div>
+    <div class="card">
+      <h3>Privacy &amp; status sync</h3>
+      <p>Desk-rejected, declined, and withdrawn manuscripts are automatically excluded from this public site via daily synchronization with the editors&#39; submission ledger. Private cover letters, reviewer email addresses, and unpublished raw data are never published.</p>
+    </div>
+  </div>
+
+  <h2 id="how-it-works">How the initial check works</h2>
+  <p>Each submission is evaluated against the 25-item <em>Initial Editorial Assessment Form</em> (aligned with TOP 2025 and R2&#39;s open-peer-review policies) across five screening layers. Older submissions that passed the desk stage before the current pipeline existed are clearly marked as <em>Retrospective checks</em>.</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="engine-head">
+        <img src="assets/checks/metacheck.png" alt="MetaCheck logo">
+        <div><h3><a href="https://www.scienceverse.org/metacheck/" target="_blank" rel="noopener">MetaCheck &#8599;</a></h3><span class="engine-sub">ScienceVerse R package &amp; hosted server</span></div>
+      </div>
+      <p>Checks statistical reporting consistency (<code>statcheck</code>), exact 3-decimal <em>p</em>-values, non-significant and marginal-significance framing, power mentions, and ethics/disclosure statements.</p>
+    </div>
+    <div class="card">
+      <div class="engine-head">
+        <img src="assets/checks/chetameck.png" alt="ChetaMeck logo">
+        <div><h3><a href="https://github.com/replicationresearch/manuscriptchecker" target="_blank" rel="noopener">ChetaMeck &#8599;</a></h3><span class="engine-sub">GROBID TEI-XML + CrossRef + RetractionWatch + PubPeer</span></div>
+      </div>
+      <p>Audits in-text vs. reference-list consistency, CrossRef bibliographic accuracy, retracted or PubPeer-flagged citations, open-science statements, and live URL integrity.</p>
+    </div>
+    <div class="card">
+      <div class="engine-head">
+        <img src="assets/checks/plagcheck.png" alt="PlagCheck logo">
+        <div><h3><a href="https://github.com/replicationresearch/manuscriptchecker" target="_blank" rel="noopener">PlagCheck &#8599;</a></h3><span class="engine-sub">Open-corpus similarity check (Europe PMC &amp; OpenAlex)</span></div>
+      </div>
+      <p>Screens manuscripts against open full texts via 9-word phrase search and 6-word shingle overlap without relying on proprietary plagiarism databases.</p>
+    </div>
+    <div class="card">
+      <div class="engine-head">
+        <img src="assets/checks/regcheck.png" alt="RegCheck logo">
+        <div><h3><a href="https://regcheck.app/" target="_blank" rel="noopener">RegCheck.app &#8599;</a></h3><span class="engine-sub">Automated preregistration comparison (API v1)</span></div>
+      </div>
+      <p>Detects OSF registrations, AsPredicted PDFs, and protocol files and compares preregistered hypotheses, exclusions, and analyses against the submitted manuscript.</p>
+    </div>
+    <div class="card">
+      <div class="engine-head">
+        <span class="chk-badge-mono" aria-hidden="true">AI</span>
+        <div><h3><a href="https://github.com/replicationresearch/initialcheck/blob/main/REPRO_STANDARDS.md" target="_blank" rel="noopener">ReproAI &#8599;</a></h3><span class="engine-sub">Live execution &amp; dual-language R/Python verification</span></div>
+      </div>
+      <p>Runs authors&#39; analysis code (and independent R/Python reimplementations) to audit raw-to-clean variable mappings, model specifications, stale artifacts, and unreported deviations. All reusable verification scripts are published alongside each report.</p>
+    </div>
+    <div class="card">
+      <div class="engine-head">
+        <img src="assets/checks/reprocrowd.png" alt="ReproCrowd logo">
+        <div><h3><a href="https://github.com/forrtproject/reprocrowd-app" target="_blank" rel="noopener">ReproCrowd &#8599;</a> <span class="tag-upcoming">Upcoming</span></h3><span class="engine-sub">FORRT multi-agent &amp; crowd reproduction workflow</span></div>
+      </div>
+      <p>Will soon supersede ReproAI as R2&#39;s standardized computational reproduction workflow, combining structured reproduction targets with transparent audit bundles.</p>
+    </div>
+  </div>
+
+  <h3 id="status-labels">Checklist status labels</h3>
+  {STATUS_LEGEND_HTML}
+  <p>Each completed assessment summarizes its desk-stage recommendation as a colour-coded signal (<em>Clearly within scope for review</em>, <em>Within scope — minor revision before review</em>, <em>Within scope — send back for data and code</em>, or <em>Borderline scope or transparency</em>) and pairs it with an <a href="overview.html">automatically synced current editorial status</a>.</p>
+
+  <h2 id="sources">Sources &amp; citations</h2>
+  <p>If you reuse or reference the R2 initial editorial assessment procedure, checklist, or automated screening pipeline, please cite the relevant sources below:</p>
+  <ul class="cite-list">
+    <li><strong>Initial Editorial Assessment Form &amp; Pipeline (v2.0):</strong> M&uuml;ller, M., R&ouml;seler, L., &amp; Wallrich, L. (2026). <em>Initial Editorial Assessment Form and Automated Screening Pipeline (Replication Research)</em> (Version 2.0). Zenodo. <a href="https://doi.org/10.5281/zenodo.17911972" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.17911972</a> &middot; Detailed procedure record: <a href="https://zenodo.org/records/18229852" target="_blank" rel="noopener">https://zenodo.org/records/18229852</a> &middot; Source repository: <a href="https://github.com/replicationresearch/initialcheck" target="_blank" rel="noopener">github.com/replicationresearch/initialcheck</a></li>
+    <li><strong>Replication Research (R2) Journal Description:</strong> R&ouml;seler, L., et al. (2025). <em>Replication Research</em>. Zenodo. <a href="https://doi.org/10.5281/zenodo.17241396" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.17241396</a> &middot; Journal site: <a href="https://www.replicationresearch.org/" target="_blank" rel="noopener">https://www.replicationresearch.org/</a></li>
+    <li><strong>TOP 2025 Guidelines:</strong> Grant, S., Mayo-Wilson, E., Kianersi, S., Naaman, K., &amp; Henschel, B. (2025). <em>Transparency and Openness Promotion (TOP) Guidelines 2025</em>. MetaArXiv. <a href="https://doi.org/10.31222/osf.io/nmfs6_v2" target="_blank" rel="noopener">https://doi.org/10.31222/osf.io/nmfs6_v2</a></li>
+    <li><strong>MetaCheck:</strong> Lakens, D., DeBruine, L., Bekkers, R., et al. <em>MetaCheck: Automated checks for scientific manuscripts</em> (ScienceVerse). <a href="https://doi.org/10.59350/x5h3c-54450" target="_blank" rel="noopener">https://doi.org/10.59350/x5h3c-54450</a> &middot; <a href="https://www.scienceverse.org/metacheck/" target="_blank" rel="noopener">scienceverse.org/metacheck</a> &middot; <a href="https://github.com/scienceverse/metacheck" target="_blank" rel="noopener">github.com/scienceverse/metacheck</a></li>
+    <li><strong>ChetaMeck &amp; PlagCheck:</strong> Replication Research <em>manuscriptchecker</em> (Python pipeline using GROBID TEI-XML, CrossRef, RetractionWatch, PubPeer, Europe PMC, and OpenAlex). <a href="https://github.com/replicationresearch/manuscriptchecker" target="_blank" rel="noopener">github.com/replicationresearch/manuscriptchecker</a></li>
+    <li><strong>RegCheck.app:</strong> Cummins, J., et al. <em>RegCheck: Automated preregistration-to-manuscript comparison</em>. <a href="https://regcheck.app/" target="_blank" rel="noopener">https://regcheck.app/</a> &middot; <a href="https://github.com/JamieCummins/regcheck" target="_blank" rel="noopener">github.com/JamieCummins/regcheck</a></li>
+    <li><strong>ReproCrowd (upcoming):</strong> FORRT <em>ReproCrowd</em> computational reproduction workflow. <a href="https://github.com/forrtproject/reprocrowd-app" target="_blank" rel="noopener">github.com/forrtproject/reprocrowd-app</a></li>
+    <li><strong>R2 Synthetic Data Generator:</strong> Client-side browser tool &amp; R <code>synthpop</code> generator for submissions where participant consent restricts raw data sharing. <a href="https://www.replicationresearch.org/synth/" target="_blank" rel="noopener">replicationresearch.org/synth</a> &middot; <a href="https://github.com/replicationresearch/synth" target="_blank" rel="noopener">github.com/replicationresearch/synth</a></li>
+  </ul>
+</main>
+
+{render_footer(root_rel="")}
+</body></html>"""
+    (out_dir / "index.html").write_text(page, encoding="utf-8")
+
+
+def render_overview(submissions, out_dir: Path, base: str, logo: str):
+    """Overview page (overview.html): sortable list of all active/published
+    checked submissions with desk-stage signal and synced current status."""
     rows = []
     for s in sorted(submissions, key=lambda s: int(str(s["id"])), reverse=True):
         sid = html.escape(str(s["id"]))
@@ -998,7 +1313,7 @@ def render_index(submissions, out_dir, base, logo):
                      f'target="_blank" rel="noopener">{title}</a>')
         label, color, note = signal_info(s.get("signal", ""))
         sig = signal_cell(label, color, note)
-        date = html.escape(str(s.get("date", "")))
+        date_str = html.escape(str(s.get("date", "")))
         vers = s.get("versions") or []
         if len(vers) > 1:
             latest_href = html.escape(vers[-1]["site_rel"])
@@ -1008,17 +1323,17 @@ def render_index(submissions, out_dir, base, logo):
             )
             sub_cell = f'<a href="{latest_href}">{sid}</a><span class="signal-note">Versions: {vlinks}</span>'
             prev_dates = ", ".join(f'{v["key"]}: {v["date"]}' for v in vers[:-1])
-            date_cell = f'{date} ({html.escape(vers[-1]["key"])})<span class="signal-note">{html.escape(prev_dates)}</span>'
+            date_cell = f'{date_str} ({html.escape(vers[-1]["key"])})<span class="signal-note">{html.escape(prev_dates)}</span>'
         else:
             sub_cell = f'<a href="{sid}/">{sid}</a>'
-            date_cell = date
+            date_cell = date_str
         if s.get("retrospective"):
             date_cell += ('<span class="signal-note" title="Run after the desk stage with the current pipeline and model setup; '
                           'not part of the desk assessment">Retrospective check</span>')
         cur_html, cur_sort = current_status_cell(s.get("sheet_status"))
         rows.append(
             f'<tr data-id="{int(str(s["id"]))}" data-title="{html.escape(title_text)}" '
-            f'data-date="{date}" data-signal="{html.escape(label)}" '
+            f'data-date="{date_str}" data-signal="{html.escape(label)}" '
             f'data-curstatus="{html.escape(cur_sort)}">'
             f'<td>{sub_cell}</td>'
             f'<td class="title-cell">{title}</td>'
@@ -1027,38 +1342,176 @@ def render_index(submissions, out_dir, base, logo):
             f'<td>{cur_html}</td></tr>')
 
     if rows:
-        table = ('<table class="sortable"><thead><tr>'
+        table = ('<div class="table-wrap"><table class="sortable"><thead><tr>'
                  '<th class="sortable" data-key="id" data-type="num">Submission <span class="arrow"></span></th>'
                  '<th class="sortable" data-key="title" data-type="text">Title <span class="arrow"></span></th>'
                  '<th class="sortable" data-key="date" data-type="text">Checked <span class="arrow"></span></th>'
                  '<th class="sortable" data-key="signal" data-type="text">Desk-stage signal <span class="arrow"></span></th>'
                  '<th class="sortable" data-key="curstatus" data-type="text">Current status <span class="arrow"></span></th>'
                  '</tr></thead>'
-                 f'<tbody>{"".join(rows)}</tbody></table>')
+                 f'<tbody>{"".join(rows)}</tbody></table></div>')
     else:
         table = '<p class="note">No checked submissions yet. Run a check and push <code>results/&lt;submission-id&gt;/</code>.</p>'
 
     page = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>R2 Initial Editorial Checks</title>
+<title>Overview: Checked Submissions — R2 Initial Editorial Checks</title>
 <link rel="icon" type="image/png" href="favicon.png?v=green">
-<style>{CSS}</style></head><body>
-{WIP_RIBBON_HTML}
-<header class="r2-header">
-  <div class="r2-header-main">
-    <img src="{url_enc(logo)}?v=green" alt="Replication Research (R2)" class="r2-logo">
-    <div class="r2-brand"><h1>Initial editorial checks</h1></div>
-  </div>
-  {render_index_check_badges(asset_prefix="")}
-</header>
-{ai_disclaimer.disclaimer_html()}
-<p class="r2-description">All manuscripts submitted to Replication Research (R2) are subject to an initial editorial assessment before peer review. The assessment is carried out using the Initial Editorial Assessment Form (M&uuml;ller, M., R&ouml;seler, L., &amp; Wallrich, L., 2026), available on Zenodo at <a href="https://doi.org/10.5281/zenodo.17911972" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.17911972</a>; see also the <a href="TEMPLATE_Initial_Check_Report.html">revised checklist &amp; report template (Version 2.0)</a>.</p>
-<h2>Submissions checked</h2>
-{table}
+<style>{site_css("")}</style></head><body>
+{render_navbar(root_rel="", active="overview")}
+
+<main id="main" class="wrap">
+  <header class="r2-header">
+    <div class="r2-header-main">
+      <div class="r2-brand">
+        <p class="r2-kicker"><a href="index.html">&larr; About the initial checks</a></p>
+        <h1>Checked submissions</h1>
+        <p class="r2-id">Showing <strong>{len(submissions)}</strong> active and published submissions. Current statuses are synced daily from the editors&#39; ledger; declined and withdrawn manuscripts are excluded automatically.</p>
+      </div>
+    </div>
+    {render_index_check_badges(asset_prefix="")}
+  </header>
+
+  {ai_disclaimer.disclaimer_html()}
+
+  <p class="r2-description">Click any submission ID to open its full initial editorial check, interactive checklists, and reusable verification scripts, or click a column header to sort. See <a href="index.html#sources">About the initial checks</a> for methodology and citations, or view the <a href="TEMPLATE_Initial_Check_Report.html">blank &amp; worked template (v2.0)</a>.</p>
+
+  {table}
+</main>
+
+{render_footer(root_rel="")}
 <script>{JS_SORT}</script>
 </body></html>"""
-    (out_dir / "index.html").write_text(page, encoding="utf-8")
+    (out_dir / "overview.html").write_text(page, encoding="utf-8")
+
+
+def render_howto(out_dir: Path):
+    """How-to page (how-to.html): step-by-step instructions for authors to run
+    the R2 initial check on their own manuscript BEFORE submitting."""
+    starter_prompt = (
+        "Conduct the Replication Research (R2) initial editorial pre-submission check on my "
+        "manuscript at <path/to/manuscript.pdf> and data/code at <path/to/data-and-code>. "
+        "Follow CHECK_RUNBOOK.md, AGENTS.md, and REPRO_STANDARDS.md in this repository. "
+        "Run _tools/run_checks.py (MetaCheck, ChetaMeck, PlagCheck, and RegCheck.app if configured), "
+        "independently verify all reported statistics and code from raw data, check R2 open-peer-review "
+        "unmasking, 3-decimal p-values/df/95% CIs, substantive Social Impact & Responsibility, and "
+        "label everything not checked. Write the report under results/precheck/."
+    )
+    js_copy = (
+        "function copyStarterPrompt(){"
+        "var el=document.getElementById('starter-prompt');"
+        "var btn=document.getElementById('copy-prompt-btn');"
+        "if(!el) return;"
+        "var txt=el.textContent||'';"
+        "if(navigator.clipboard && navigator.clipboard.writeText){"
+        "navigator.clipboard.writeText(txt).then(function(){if(btn){btn.textContent='Copied!';setTimeout(function(){btn.textContent='Copy prompt';},1800);}});"
+        "} else { var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); }"
+        "}"
+    )
+
+    page = f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Run the Initial Check Before Submission — Replication Research (R2)</title>
+<link rel="icon" type="image/png" href="favicon.png?v=green">
+<style>{site_css("")}</style></head><body>
+{render_navbar(root_rel="", active="howto")}
+
+<main id="main" class="wrap">
+  <header class="r2-header">
+    <div class="r2-header-main">
+      <div class="r2-brand">
+        <p class="r2-kicker"><a href="index.html">&larr; About the initial checks</a></p>
+        <h1>How to run the initial check before submission</h1>
+        <p class="r2-id">Catch transparency, statistical reporting, preregistration, and reproducibility issues on your own manuscript before submitting to <em>Replication Research</em> (R2).</p>
+      </div>
+    </div>
+    {render_index_check_badges(asset_prefix="")}
+  </header>
+
+  <div class="callout warn">
+    <h3>Privacy &amp; data-use reminder before using online or AI tools</h3>
+    <p>Never upload confidential human-subjects microdata, restricted secondary datasets (e.g., registration-gated survey files), or datasets whose license forbids AI processing to third-party web services or cloud AI models. Run checks locally on your own machine or use a synthetic companion dataset (<a href="https://www.replicationresearch.org/synth/" target="_blank" rel="noopener">R2 Synthetic Data Generator</a>) whenever raw data cannot leave your environment.</p>
+  </div>
+
+  <h2 id="quick-check">Option 1: Quick browser self-check (no local setup, ~10 minutes)</h2>
+  <p>You can catch the vast majority of pre-review revision requests without installing any software by running through five quick checks:</p>
+  <ol class="step-list">
+    <li>
+      <h3>Unmask your manuscript &amp; complete R2 declarations</h3>
+      <p>R2 conducts <strong>open peer review</strong> (not anonymous review). Include author names, affiliations, ORCIDs, approving IRB/ethics statement, informed consent confirmation, funding, conflicts of interest, CRediT author contributions, AI-use disclosure, a complete 21-word transparency statement (sample-size determination, all exclusions, all manipulations, all measures), and a substantive <em>Social Impact &amp; Responsibility</em> section directly in the main manuscript.</p>
+    </li>
+    <li>
+      <h3>Screen statistical reporting &amp; references with MetaCheck</h3>
+      <p>Upload your manuscript PDF to <a href="https://www.scienceverse.org/metacheck/" target="_blank" rel="noopener">MetaCheck &#8599;</a> to detect statistical inconsistencies (<code>statcheck</code>), imprecise <em>p</em>-values, and missing disclosures. Make sure all <em>p</em>-values use 3 decimal places (<code>p &lt; .001</code> below <code>.001</code>), correlations and test statistics include degrees of freedom (<code>df</code>), central effects include 95% confidence intervals, and comparative claims (&ldquo;stronger/more relevant than&rdquo;) are backed by formal contrast tests.</p>
+    </li>
+    <li>
+      <h3>Compare against your preregistration with RegCheck.app</h3>
+      <p>If your study was preregistered, run a private comparison on <a href="https://regcheck.app/" target="_blank" rel="noopener">RegCheck.app &#8599;</a> and explicitly disclose any deviations (hypotheses, exclusions, sample size, or analytic choices) in a dedicated section of your manuscript.</p>
+    </li>
+    <li>
+      <h3>Verify data, runnable code &amp; privacy</h3>
+      <p>Deposit your de-identified dataset, a tested plain-text analysis script (<code>.R</code>, <code>.py</code>, <code>.sps</code>, or <code>.do</code> with relative paths — no hardcoded local machine paths), and a variable codebook in OSF or Zenodo with an open license (e.g., CC BY 4.0 / MIT). Re-run the script from scratch in a clean session. If ethics/consent terms prohibit sharing raw participant data, generate a local synthetic dataset in your browser via the <a href="https://www.replicationresearch.org/synth/" target="_blank" rel="noopener">R2 Synthetic Data Generator &#8599;</a> so reviewers can test your analysis pipeline.</p>
+    </li>
+    <li>
+      <h3>Walk through the 25-item R2 checklist</h3>
+      <p>Compare your submission package against the <a href="TEMPLATE_Initial_Check_Report.html">blank &amp; worked checklist template (v2.0)</a> or the downloadable Word/PDF form on Zenodo (<a href="https://doi.org/10.5281/zenodo.17911972" target="_blank" rel="noopener">10.5281/zenodo.17911972</a>).</p>
+    </li>
+  </ol>
+
+  <h2 id="full-pipeline">Option 2: Run the full automated R2 pipeline locally</h2>
+  <p>If you want to run the exact same pipeline used by the R2 editorial office (including ChetaMeck, PlagCheck, RegCheck.app API, and a ReproAI reproducibility audit), clone our open-source repository and run it locally on a copy of your manuscript and data:</p>
+  <ol class="step-list">
+    <li>
+      <h3>Clone the pipeline repository &amp; configure paths</h3>
+      <p>Clone <a href="https://github.com/replicationresearch/initialcheck" target="_blank" rel="noopener">replicationresearch/initialcheck</a> (and the companion <a href="https://github.com/replicationresearch/manuscriptchecker" target="_blank" rel="noopener">manuscriptchecker</a> environment) and copy the configuration template:</p>
+      <pre><code>git clone https://github.com/replicationresearch/initialcheck.git
+cd initialcheck
+cp config.example.json config.json</code></pre>
+      <p>Set <code>metacheck_dir</code> (and your local Python / R paths) in <code>config.json</code>. To include automatic preregistration comparison, generate an API key at <a href="https://regcheck.app/login" target="_blank" rel="noopener">regcheck.app/login</a> (Profile &rarr; <code>rc_live_...</code>) and add it to git-ignored <code>config.json</code> as <code>&quot;regcheck_api_key&quot;</code> (or set <code>REGCHECK_API_KEY</code>).</p>
+    </li>
+    <li>
+      <h3>Run the automated manuscript screening tools</h3>
+      <p>Run MetaCheck (hosted server), ChetaMeck (GROBID + CrossRef + RetractionWatch + PubPeer), PlagCheck (Europe PMC + OpenAlex), and RegCheck.app in one command:</p>
+      <pre><code>python _tools/run_checks.py path/to/manuscript.pdf results/precheck/metacheck_run \
+  --metacheck-server https://metacheckserve.metacheck.src.surf-hosted.nl</code></pre>
+      <p>All HTML reports are saved directly under <code>results/precheck/metacheck_run/</code> (and <code>results/precheck/regcheck/</code>).</p>
+    </li>
+    <li>
+      <h3>Optional: Run the full checklist &amp; ReproAI audit with a coding agent</h3>
+      <p>Open the cloned <code>initialcheck</code> repository in your preferred coding agent (e.g., Claude Code, Codex, OpenCode, or Antigravity) and paste the starter prompt below (adapted from <code>prompt.txt</code> in the repo):</p>
+      <div class="prompt-box">
+        <div class="copy-bar">
+          <span class="note">Starter prompt for local pre-submission self-check</span>
+          <button id="copy-prompt-btn" class="btn btn-sm" type="button" onclick="copyStarterPrompt()">Copy prompt</button>
+        </div>
+        <pre id="starter-prompt">{html.escape(starter_prompt)}</pre>
+      </div>
+    </li>
+    <li>
+      <h3>Build the interactive HTML summary locally</h3>
+      <p>Generate the one-page summary and annotated manuscript locally to inspect every flagged highlight before submitting:</p>
+      <pre><code>python _tools/build_outcomes.py --out results/precheck --manuscript path/to/manuscript.pdf --title &quot;Your Manuscript Title&quot;
+python _tools/annotate_manuscript.py --xml results/precheck/metacheck_run/manuscript.xml --out results/precheck/ANNOTATED_manuscript.html</code></pre>
+    </li>
+  </ol>
+
+  <h2 id="submission-checklist">Ready to submit to Replication Research?</h2>
+  <div class="callout">
+    <h3>Before uploading to OJS, double-check these four essentials</h3>
+    <p>1. <strong>Non-commercial preprint DOI</strong> (e.g., OSF Preprints, PsyArXiv, SocArXiv, bioRxiv, Zenodo) linked in both the manuscript and cover letter.<br>
+    2. <strong>Unmasked manuscript</strong> with all author details, IRB/ethics statement, CRediT roles, COI, funding, AI-use disclosure, 21-word statement, and substantive <em>Social Impact &amp; Responsibility</em>.<br>
+    3. <strong>Persistent repository DOI</strong> (OSF or Zenodo, with an explicit open license) containing your de-identified or synthetic data, runnable plain-text code, and variable codebook.<br>
+    4. <strong>Cover letter</strong> listing at least two independent reviewer suggestions, applied-for open-science badges, and the reporting guideline followed (e.g., JARS, STROBE, PRISMA).</p>
+  </div>
+  <p>Have suggestions for improving this workflow or the automated checks? <a href="{FEEDBACK_FORM_URL}" target="_blank" rel="noopener">Share your feedback with the R2 editorial team &#8599;</a>.</p>
+</main>
+
+{render_footer(root_rel="")}
+<script>{js_copy}</script>
+</body></html>"""
+    (out_dir / "how-to.html").write_text(page, encoding="utf-8")
 
 
 def issue_label(text: str) -> str:
@@ -1253,13 +1706,13 @@ def render_submission(sid, path, base, out_dir, root_rel="../", versions=None, c
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}{html.escape(ver_suffix)} — R2 initial check</title>
 <link rel="icon" type="image/png" href="{root_rel}favicon.png?v=green">
-<style>{CSS}</style></head><body>
-{WIP_RIBBON_HTML}
+<style>{site_css(root_rel)}</style></head><body>
+{render_navbar(root_rel=root_rel, active="overview")}
+<div class="wrap">
 <header class="r2-header">
   <div class="r2-header-main">
-    <img src="{root_rel}logo.png?v=green" alt="Replication Research (R2)" class="r2-logo">
     <div class="r2-brand">
-      <p class="r2-kicker"><a href="{root_rel}index.html">← All submissions</a></p>
+      <p class="r2-kicker"><a href="{root_rel}overview.html">&larr; Overview (all checked submissions)</a></p>
       <h1>Initial editorial check</h1>
       <p class="r2-id">Submission <strong>{html.escape(str(sid) + ver_suffix)}</strong>: assessed {html.escape(date_str)}</p>
       {prov_html}
@@ -1271,12 +1724,12 @@ def render_submission(sid, path, base, out_dir, root_rel="../", versions=None, c
 {ai_disclaimer.retrospective_html(ai_disclaimer.retrospective_info(findings))}
 {version_bar}
 <div class="r2-actions">
-  <a class="btn" href="findings.json" download>JSON</a>
+  <a class="btn btn-sm" href="findings.json" download>JSON</a>
   {manuscript_btn}
 </div>
 <div class="layout">
 {toc_html}
-<main class="content">
+<main id="main" class="content">
 {title_html}
 <div class="r2-signals">{signal_badge(sig_label, sig_color)}{cur_badge_html}</div>
 {"<p class='signal-note' style='color:var(--muted);margin:.2rem 0 1rem;'>"+html.escape(sig_note)+"</p>" if sig_note else ""}
@@ -1284,6 +1737,8 @@ def render_submission(sid, path, base, out_dir, root_rel="../", versions=None, c
 {content}
 </main>
 </div>
+</div>
+{render_footer(root_rel=root_rel)}
 {email_js}
 <script>{JS_COMMON}</script>
 </body></html>"""
@@ -1441,6 +1896,12 @@ def build(results_dir: Path, out_dir: Path, base: str, logo: Path,
             shutil.copyfile(logo, out_dir / "logo.png")
         except Exception:
             pass
+    logo_dark = REPO_ROOT / "logo-dark.png"
+    if logo_dark.exists():
+        try:
+            shutil.copyfile(logo_dark, out_dir / "logo-dark.png")
+        except Exception:
+            pass
     favicon = REPO_ROOT / "favicon.png"
     if favicon.exists():
         try:
@@ -1453,16 +1914,19 @@ def build(results_dir: Path, out_dir: Path, base: str, logo: Path,
             shutil.copyfile(tpl_report, out_dir / "TEMPLATE_Initial_Check_Report.html")
         except Exception:
             pass
-    checks_assets = REPO_ROOT / "assets" / "checks"
-    if checks_assets.exists():
-        dst_checks = out_dir / "assets" / "checks"
-        if dst_checks.exists():
-            shutil.rmtree(dst_checks)
-        shutil.copytree(checks_assets, dst_checks)
+    for sub_asset in ("checks", "fonts"):
+        src_asset = REPO_ROOT / "assets" / sub_asset
+        if src_asset.exists():
+            dst_asset = out_dir / "assets" / sub_asset
+            if dst_asset.exists():
+                shutil.rmtree(dst_asset)
+            shutil.copytree(src_asset, dst_asset)
 
-    render_index(submissions, out_dir, base, "logo.png")
+    render_about(submissions, out_dir, base, "logo.png")
+    render_overview(submissions, out_dir, base, "logo.png")
+    render_howto(out_dir)
     skip_note = f", excluded {len(skipped)} declined/withdrawn" if skipped else ""
-    print(f"Built site in {out_dir} ({len(submissions)} submission(s){skip_note}).")
+    print(f"Built site in {out_dir} ({len(submissions)} submission(s){skip_note}; generated index.html, overview.html, how-to.html).")
 
 
 def main():
