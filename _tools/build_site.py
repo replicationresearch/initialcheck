@@ -1505,7 +1505,7 @@ python _tools/annotate_manuscript.py --xml results/precheck/metacheck_run/manusc
     3. <strong>Persistent repository DOI</strong> (OSF or Zenodo, with an explicit open license) containing your de-identified or synthetic data, runnable plain-text code, and variable codebook.<br>
     4. <strong>Cover letter</strong> listing at least two independent reviewer suggestions, applied-for open-science badges, and the reporting guideline followed (e.g., JARS, STROBE, PRISMA).</p>
   </div>
-  <p>Have suggestions for improving this workflow or the automated checks? <a href="{FEEDBACK_FORM_URL}" target="_blank" rel="noopener">Share your feedback with the R2 editorial team &#8599;</a>.</p>
+  <p>Have suggestions for improving this workflow or the automated checks? <a href="{FEEDBACK_FORM_URL}" target="_blank" rel="noopener">Share your feedback with the R2 editorial team &#8599;</a> or email <code>contact[at]replicationresearch[dot]org</code>.</p>
 </main>
 
 {render_footer(root_rel="")}
