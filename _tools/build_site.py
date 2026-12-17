@@ -15,12 +15,17 @@ Usage:
     python _tools/build_site.py [--results <dir>] [--out <dir>]
         [--base ""] [--logo <path>]
 """
+from __future__ import annotations
+
 import argparse
+import csv
 import html
+import io
 import json
 import re
 import shutil
 import sys
+import urllib.request
 from datetime import date
 from pathlib import Path
 
@@ -37,6 +42,148 @@ if str(_TOOLS_DIR) not in sys.path:
 import run_regcheck  # noqa: E402
 import ai_disclaimer  # noqa: E402
 import check_icons  # noqa: E402
+
+# ---------------------------------------------------------------------------
+# Editors' Google Sheet status sync (same public CSV as replicationresearch.org/about/submissions/)
+# ---------------------------------------------------------------------------
+SHEET_ID = "1aayvi3FR25suhT_DNPQXsef6YObErgIF1iGP6OS1R-w"
+SHEET_TAB = "Submissions"
+SHEET_CSV_URL = (
+    f"https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq"
+    f"?tqx=out:csv&sheet={SHEET_TAB}"
+)
+SHEET_CACHE_PATH = _TOOLS_DIR / "sheet_status_cache.json"
+
+_TERMINAL_DECLINED_RE = re.compile(r"\b(declined|rejected|desk\s+reject)\b", re.IGNORECASE)
+_TERMINAL_WITHDRAWN_RE = re.compile(r"\bwithdrawn\b", re.IGNORECASE)
+
+
+def _bare_doi(raw: str) -> str:
+    s = (raw or "").strip()
+    s = re.sub(r"^https?://(?:dx\.)?doi\.org/", "", s, flags=re.IGNORECASE)
+    return s if re.match(r"^10\.\d{4,}/\S+$", s) else ""
+
+
+def _classify_sheet_row(row: dict) -> dict:
+    """Return public-only status metadata for one Google Sheet row.
+
+    Mirrors replicationresearch.org/about/submissions/ (fetch.py + build.py):
+    never exposes internal free-text 'Stage' or 'Notes' strings.
+    """
+    stage = (row.get("Stage") or "").strip()
+    stage_l = stage.lower()
+    stage_web = (row.get("Stage website") or "").strip()
+    stage_web_l = stage_web.lower()
+    pub_doi = _bare_doi(row.get("Published DOI") or "")
+
+    if stage_l == "published" or pub_doi or stage_web_l == "published":
+        bucket = "published"
+    elif stage_l.startswith("withdrawn") or _TERMINAL_WITHDRAWN_RE.search(stage_web):
+        bucket = "withdrawn"
+    elif "reject" in stage_l or "declin" in stage_l or _TERMINAL_DECLINED_RE.search(stage_web):
+        bucket = "declined"
+    else:
+        bucket = "underReview"
+
+    return {
+        "bucket": bucket,
+        "stage_website": stage_web if bucket == "underReview" else "",
+        "published_doi": pub_doi if bucket == "published" else "",
+    }
+
+
+def _trim_status_note(label: str, raw: str) -> str:
+    s = (raw or "").strip()
+    if not s or s.lower() == label.lower():
+        return ""
+    m = re.match(r"^(?:under\s+review|with\s+authors?)\s*\((.+)\)$", s, re.IGNORECASE)
+    if m:
+        return m.group(1).strip()
+    return s
+
+
+def _stage_style_key(bucket: str, stage_web: str) -> tuple:
+    """Map (bucket, Stage website) -> (css_class, label, detail_note),
+    matching https://www.replicationresearch.org/about/submissions/."""
+    if bucket == "published":
+        return ("cur-published", "Published", "")
+    if bucket == "declined":
+        return ("cur-declined", "Declined", "")
+    if bucket == "withdrawn":
+        return ("cur-withdrawn", "Withdrawn", "")
+    s = (stage_web or "").strip()
+    sl = s.lower()
+    if "copy" in sl:
+        note = "" if sl in ("copy-editing", "copy editing") else s
+        return ("cur-copyedit", "Copy-editing", note)
+    if "author" in sl or "revision" in sl:
+        return ("cur-withauthor", "With author(s)", _trim_status_note("With author(s)", s))
+    if "assessment" in sl or not s:
+        note = "" if (not s or sl == "initial editorial assessment") else s
+        return ("cur-assessment", "Initial editorial assessment", note)
+    return ("cur-inreview", "Under review", _trim_status_note("Under review", s))
+
+
+def current_status_cell(info: dict | None) -> tuple:
+    """Return (html_cell, sort_label) for the 'Current status' column."""
+    if not info:
+        return ('<span class="cur-status cur-unknown">—</span>', "")
+    bucket = info.get("bucket", "")
+    stage_web = info.get("stage_website", "")
+    pub_doi = info.get("published_doi", "")
+    css_cls, label, note = _stage_style_key(bucket, stage_web)
+    if bucket == "published" and pub_doi:
+        href = f"https://doi.org/{html.escape(pub_doi)}"
+        badge = (
+            f'<a class="cur-status {css_cls}" href="{href}" target="_blank" '
+            f'rel="noopener" title="Open published article ({html.escape(pub_doi)})">'
+            f'{html.escape(label)} &#8599;</a>'
+        )
+    else:
+        badge = f'<span class="cur-status {css_cls}">{html.escape(label)}</span>'
+    if note:
+        badge += f'<span class="signal-note">{html.escape(note)}</span>'
+    sort_val = f"{label} {note}".strip()
+    return badge, sort_val
+
+
+def load_sheet_statuses(sheet_url: str = SHEET_CSV_URL, cache_path: Path = SHEET_CACHE_PATH,
+                        fetch: bool = True, update_cache: bool = False) -> dict:
+    """Fetch public submission statuses from the editors' Google Sheet CSV,
+    falling back to the committed public-only cache if offline."""
+    statuses = {}
+    if fetch and sheet_url:
+        try:
+            req = urllib.request.Request(
+                sheet_url,
+                headers={"User-Agent": "R2-initialcheck-bot/1.0 (+https://www.replicationresearch.org/initialcheck/)"},
+            )
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                raw_csv = resp.read().decode("utf-8", errors="replace")
+            rows = list(csv.DictReader(io.StringIO(raw_csv)))
+            for row in rows:
+                sub_id = (row.get("ID") or "").strip()
+                if not sub_id.isdigit():
+                    continue
+                statuses[str(int(sub_id))] = _classify_sheet_row(row)
+            if statuses:
+                print(f"Loaded {len(statuses)} submission status(es) from editors' Google Sheet.")
+                if update_cache and cache_path:
+                    cache_path.write_text(
+                        json.dumps(dict(sorted(statuses.items(), key=lambda kv: int(kv[0]))),
+                                   indent=2, ensure_ascii=False) + "\n",
+                        encoding="utf-8",
+                    )
+                return statuses
+        except Exception as exc:
+            print(f"Warning: Google Sheet status fetch failed ({exc}); falling back to cache.", file=sys.stderr)
+    if cache_path and cache_path.exists():
+        cached = read_json(cache_path)
+        if isinstance(cached, dict) and cached:
+            print(f"Using cached submission statuses from {cache_path} ({len(cached)} entries).")
+            return cached
+    return {}
+
 
 # ---------------------------------------------------------------------------
 # Desk-stage signal normalisation
@@ -500,7 +647,7 @@ CSS = """
   --red:#b3352b;--red-soft:#fbe9e7;--gray:#5b6570;--gray-soft:#eef1f3;
   --sans:"Carlito","Calibri","Segoe UI",Arial,sans-serif;--serif:"Carlito","Calibri",Georgia,serif;}
 *{box-sizing:border-box}html,body{margin:0;padding:0}
-body{font-family:var(--sans);max-width:1000px;margin:0 auto;padding:0 1rem 3rem;
+body{font-family:var(--sans);max-width:1080px;margin:0 auto;padding:0 1rem 3rem;
   color:var(--ink);line-height:1.55;background:var(--bg);font-size:16px;}
 .r2-header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem 1.5rem;
   padding:1.25rem 0 1rem;border-bottom:3px solid var(--accent);margin-bottom:.5rem;}
@@ -521,7 +668,7 @@ body{font-family:var(--sans);max-width:1000px;margin:0 auto;padding:0 1rem 3rem;
   text-align:center;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
   transform:rotate(45deg);box-shadow:0 2px 6px rgba(0,0,0,.22);
   border-top:1px solid rgba(255,255,255,.3);border-bottom:1px solid rgba(255,255,255,.3);}
-@media(max-width:1260px){.r2-header{padding-right:5.5rem;}}
+@media(max-width:1340px){.r2-header{padding-right:5.5rem;}}
 @media(max-width:640px){
   .r2-header{padding-right:0;}
   .r2-check-badges{justify-content:flex-start;margin-left:0;}
@@ -588,6 +735,19 @@ a:hover{color:var(--accent);text-decoration:underline;}
 .signal-gray{background:var(--gray);}
 .signal-neutral{background:var(--gray);}
 .signal-note{display:block;color:var(--muted);font-size:.78rem;margin-top:.2rem;white-space:normal;}
+.cur-status{display:inline-block;padding:.18rem .58rem;border-radius:1rem;font-size:.78rem;
+  font-weight:700;white-space:nowrap;text-decoration:none;}
+a.cur-status:hover{opacity:.88;text-decoration:none;}
+.cur-published{background:#2a8a5f;color:#fff;}
+.cur-copyedit{background:#9bbf3a;color:#1c2733;}
+.cur-withauthor{background:#c8960c;color:#fff;}
+.cur-inreview{background:#f2d46a;color:#1c2733;}
+.cur-assessment{background:#4d5762;color:#fff;}
+.cur-declined{background:#c1594f;color:#fff;}
+.cur-withdrawn{background:#cfd5db;color:#1c2733;}
+.cur-unknown{background:var(--gray-soft);color:var(--gray);}
+.r2-signals{display:flex;flex-wrap:wrap;gap:.5rem .75rem;align-items:center;margin:.4rem 0 .2rem;}
+.r2-signals-sep{color:var(--muted);font-size:.82rem;font-weight:600;}
 .status{display:inline-block;padding:.12rem .5rem;border-radius:.3rem;font-size:.78rem;
   font-weight:700;color:#fff;}
 .status-green{background:var(--green);}.status-amber{background:var(--amber);}
@@ -855,13 +1015,16 @@ def render_index(submissions, out_dir, base, logo):
         if s.get("retrospective"):
             date_cell += ('<span class="signal-note" title="Run after the desk stage with the current pipeline and model setup; '
                           'not part of the desk assessment">Retrospective check</span>')
+        cur_html, cur_sort = current_status_cell(s.get("sheet_status"))
         rows.append(
             f'<tr data-id="{int(str(s["id"]))}" data-title="{html.escape(title_text)}" '
-            f'data-date="{date}" data-signal="{html.escape(label)}">'
+            f'data-date="{date}" data-signal="{html.escape(label)}" '
+            f'data-curstatus="{html.escape(cur_sort)}">'
             f'<td>{sub_cell}</td>'
             f'<td class="title-cell">{title}</td>'
             f'<td>{date_cell}</td>'
-            f'<td>{sig}</td></tr>')
+            f'<td>{sig}</td>'
+            f'<td>{cur_html}</td></tr>')
 
     if rows:
         table = ('<table class="sortable"><thead><tr>'
@@ -869,6 +1032,7 @@ def render_index(submissions, out_dir, base, logo):
                  '<th class="sortable" data-key="title" data-type="text">Title <span class="arrow"></span></th>'
                  '<th class="sortable" data-key="date" data-type="text">Checked <span class="arrow"></span></th>'
                  '<th class="sortable" data-key="signal" data-type="text">Desk-stage signal <span class="arrow"></span></th>'
+                 '<th class="sortable" data-key="curstatus" data-type="text">Current status <span class="arrow"></span></th>'
                  '</tr></thead>'
                  f'<tbody>{"".join(rows)}</tbody></table>')
     else:
@@ -957,7 +1121,7 @@ def render_version_bar(versions: list, cur_key: str, root_rel: str) -> str:
     )
 
 
-def render_submission(sid, path, base, out_dir, root_rel="../", versions=None, cur_ver="v1"):
+def render_submission(sid, path, base, out_dir, root_rel="../", versions=None, cur_ver="v1", sheet_status=None):
     findings = read_json(path / "findings.json")
     oc = path / "OUTCOMES.html"
     oc_text = oc.read_text(encoding="utf-8") if oc.exists() else ""
@@ -1079,6 +1243,11 @@ def render_submission(sid, path, base, out_dir, root_rel="../", versions=None, c
     else:
         manuscript_btn = ""
 
+    cur_badge_html = ""
+    if sheet_status:
+        c_html, _ = current_status_cell(sheet_status)
+        cur_badge_html = f'<span class="r2-signals-sep">Current status:</span> {c_html}'
+
     page = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1109,7 +1278,7 @@ def render_submission(sid, path, base, out_dir, root_rel="../", versions=None, c
 {toc_html}
 <main class="content">
 {title_html}
-<p>{signal_badge(sig_label, sig_color)}</p>
+<div class="r2-signals">{signal_badge(sig_label, sig_color)}{cur_badge_html}</div>
 {"<p class='signal-note' style='color:var(--muted);margin:.2rem 0 1rem;'>"+html.escape(sig_note)+"</p>" if sig_note else ""}
 {regcheck_banner}
 {content}
@@ -1192,11 +1361,25 @@ def find_version_dirs(path: Path) -> list:
     return sorted(out, key=lambda x: x[0])
 
 
-def build(results_dir: Path, out_dir: Path, base: str, logo: Path):
+def build(results_dir: Path, out_dir: Path, base: str, logo: Path,
+          sheet_url: str = SHEET_CSV_URL, fetch_sheet: bool = True, update_cache: bool = False):
     out_dir.mkdir(parents=True, exist_ok=True)
+    sheet_statuses = load_sheet_statuses(
+        sheet_url=sheet_url, cache_path=SHEET_CACHE_PATH,
+        fetch=fetch_sheet, update_cache=update_cache,
+    )
     submissions = []
+    skipped = []
     for sid, path in iter_submissions(results_dir):
+        sid_key = str(int(sid)) if str(sid).isdigit() else str(sid)
+        st_info = sheet_statuses.get(sid_key)
         dest = out_dir / sid
+        if st_info and st_info.get("bucket") in ("declined", "withdrawn"):
+            if dest.exists():
+                shutil.rmtree(dest)
+            skipped.append((sid, st_info.get("bucket")))
+            print(f"Excluding submission {sid} (sheet status: {st_info.get('bucket')}).")
+            continue
         if dest.exists():
             shutil.rmtree(dest)
         shutil.copytree(path, dest)
@@ -1224,10 +1407,10 @@ def build(results_dir: Path, out_dir: Path, base: str, logo: Path):
                 "findings": vf,
             })
 
-        render_submission(sid, path, base, dest, root_rel="../", versions=versions, cur_ver="v1")
+        render_submission(sid, path, base, dest, root_rel="../", versions=versions, cur_ver="v1", sheet_status=st_info)
         for v in versions[1:]:
             vdest = dest / v["key"]
-            render_submission(sid, v["path"], base, vdest, root_rel="../../", versions=versions, cur_ver=v["key"])
+            render_submission(sid, v["path"], base, vdest, root_rel="../../", versions=versions, cur_ver=v["key"], sheet_status=st_info)
             if logo and logo.exists():
                 try:
                     shutil.copyfile(logo, vdest / "logo.png")
@@ -1250,6 +1433,7 @@ def build(results_dir: Path, out_dir: Path, base: str, logo: Path):
         meta.setdefault("title", str(sid))
         meta["date"] = latest["date"]
         meta["retrospective"] = bool(ai_disclaimer.retrospective_info(latest_findings))
+        meta["sheet_status"] = st_info
         submissions.append(meta)
 
     if logo and logo.exists():
@@ -1277,7 +1461,8 @@ def build(results_dir: Path, out_dir: Path, base: str, logo: Path):
         shutil.copytree(checks_assets, dst_checks)
 
     render_index(submissions, out_dir, base, "logo.png")
-    print(f"Built site in {out_dir} ({len(submissions)} submission(s)).")
+    skip_note = f", excluded {len(skipped)} declined/withdrawn" if skipped else ""
+    print(f"Built site in {out_dir} ({len(submissions)} submission(s){skip_note}).")
 
 
 def main():
@@ -1286,8 +1471,17 @@ def main():
     ap.add_argument("--out", default=str(REPO_ROOT / "_site"))
     ap.add_argument("--base", default="")
     ap.add_argument("--logo", default=str(REPO_ROOT / "logo.png"))
+    ap.add_argument("--sheet-url", default=SHEET_CSV_URL)
+    ap.add_argument("--no-sheet-fetch", action="store_true",
+                    help="Skip live Google Sheet fetch and use local cache only.")
+    ap.add_argument("--update-cache", action="store_true",
+                    help="Write fetched public statuses to _tools/sheet_status_cache.json.")
     args = ap.parse_args()
-    build(Path(args.results), Path(args.out), args.base, Path(args.logo))
+    build(
+        Path(args.results), Path(args.out), args.base, Path(args.logo),
+        sheet_url=args.sheet_url, fetch_sheet=not args.no_sheet_fetch,
+        update_cache=args.update_cache,
+    )
 
 
 if __name__ == "__main__":
