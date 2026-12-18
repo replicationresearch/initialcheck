@@ -190,9 +190,9 @@ def load_sheet_statuses(sheet_url: str = SHEET_CSV_URL, cache_path: Path = SHEET
 # ---------------------------------------------------------------------------
 SIGNAL_LABELS = {
     "CLEARLY_WITHIN_SCOPE_FOR_REVIEW": "Clearly within scope for review",
-    "WITHIN_SCOPE_MINOR_REVISION_BEFORE_REVIEW": "Within scope — minor revision before review",
-    "WITHIN_SCOPE_BUT_SEND_BACK_FOR_DATA_AND_CODE": "Within scope — send back for data and code",
-    "WITHIN_SCOPE_PENDING_DISCIPLINE_DECISION": "Within scope — pending discipline decision",
+    "WITHIN_SCOPE_MINOR_REVISION_BEFORE_REVIEW": "Within scope: minor revision before review",
+    "WITHIN_SCOPE_BUT_SEND_BACK_FOR_DATA_AND_CODE": "Within scope: send back for data and code",
+    "WITHIN_SCOPE_PENDING_DISCIPLINE_DECISION": "Within scope: pending discipline decision",
     "BORDERLINE_SCOPE_OR_TRANSPARENCY": "Borderline scope or transparency",
 }
 SIGNAL_COLORS = {
@@ -974,7 +974,7 @@ def render_footer(root_rel: str = "") -> str:
       </section>
     </div>
     <div class="footer-meta">
-      <p>Replication Research (R2) Initial Editorial Checks &middot; Content licensed CC BY 4.0 &middot; Statuses synced automatically from the editors&#39; submission ledger &middot; Last build {today}.</p>
+      <p>Replication Research (R2) Initial Editorial Checks. Content licensed CC BY 4.0. Statuses update automatically from the editorial ledger (last build: {today}).</p>
     </div>
   </div>
 </footer>"""
@@ -1188,7 +1188,7 @@ def render_about(submissions, out_dir: Path, base: str, logo: str):
     page = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About the Initial Editorial Checks — Replication Research (R2)</title>
+<title>Initial Editorial Checks | Replication Research (R2)</title>
 <link rel="icon" type="image/png" href="favicon.png?v=green">
 <style>{site_css("")}</style></head><body>
 {render_navbar(root_rel="", active="about")}
@@ -1196,13 +1196,13 @@ def render_about(submissions, out_dir: Path, base: str, logo: str):
 <section class="hero">
   <div class="wrap hero-inner">
     <div class="hero-main">
-      <p class="hero-kicker">Replication Research (R2) &middot; Desk-Stage Screening</p>
+      <p class="hero-kicker">Replication Research (R2): Desk-stage screening</p>
       <h1>Initial editorial checks</h1>
-      <p class="hero-lead">Every manuscript submitted to <em>Replication Research</em> (R2) undergoes a transparent, standardized initial editorial assessment before open peer review — combining automated screening tools, computational reproducibility checks, and a 25-item editorial checklist.</p>
+      <p class="hero-lead">Before open peer review, every submission to <em>Replication Research</em> (R2) goes through a standardized initial check using automated screening tools, computational reproducibility checks, and a 25-item checklist.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="overview.html">Browse overview ({html.escape(sub_count_label)})</a>
         <a class="btn btn-ghost" href="how-to.html">Run the check before submission</a>
-        <a class="btn btn-ghost" href="TEMPLATE_Initial_Check_Report.html">Blank checklist template (v2.0)</a>
+        <a class="btn btn-ghost" href="TEMPLATE_Initial_Check_Report.html">Checklist template (v2.0)</a>
       </div>
     </div>
     {render_index_check_badges(asset_prefix="")}
@@ -1212,86 +1212,86 @@ def render_about(submissions, out_dir: Path, base: str, logo: str):
 <main id="main" class="wrap">
   {ai_disclaimer.disclaimer_html()}
 
-  <h2 id="what-it-is">What the initial check is — and is not</h2>
-  <p>The initial editorial check is an auditable, repeatable desk-stage screen designed to surface easy-to-verify transparency, reporting, and computational reproducibility issues <em>before</em> peer reviewers invest time in a submission. Currently, this portal displays <strong>{n_sub}</strong> active or published submissions{html.escape(pub_note)}.</p>
+  <h2 id="what-it-is">What is the Initial Check?</h2>
+  <p>The initial check screens submissions for transparency, statistical reporting, and computational reproducibility issues before peer review. This site currently lists <strong>{n_sub}</strong> active or published submissions{html.escape(pub_note)}.</p>
   <div class="card-grid">
     <div class="card">
-      <h3>Not a final editorial decision</h3>
-      <p>Automated and AI-assisted reports are <strong>never</strong> adopted blindly and do not constitute an editorial verdict. Human editors independently read every manuscript, verify flagged points, and decide what is requested from authors or passed to peer reviewers.</p>
+      <h3>Not a final decision</h3>
+      <p>Automated and AI-assisted reports are not editorial decisions. Human editors read every manuscript independently, verify flagged points, and decide what to ask authors to revise before peer review.</p>
     </div>
     <div class="card">
-      <h3>Explicitly labelled gaps</h3>
-      <p>Every screening layer reports both what was verified and what was <strong>not</strong> checked (for example, restricted microdata not processed with AI, commercial plagiarism databases, or manual PubPeer author lookups).</p>
+      <h3>Documented scope</h3>
+      <p>Each report lists both what was checked and what was <strong>not</strong> checked (for example, restricted data not processed with AI, commercial plagiarism databases, or manual PubPeer author searches).</p>
     </div>
     <div class="card">
-      <h3>Privacy &amp; status sync</h3>
-      <p>Desk-rejected, declined, and withdrawn manuscripts are automatically excluded from this public site via daily synchronization with the editors&#39; submission ledger. Private cover letters, reviewer email addresses, and unpublished raw data are never published.</p>
+      <h3>Privacy and status updates</h3>
+      <p>Declined and withdrawn submissions are removed automatically via daily updates from the editorial ledger. Cover letters, reviewer email addresses, and unpublished raw data are never published.</p>
     </div>
   </div>
 
-  <h2 id="how-it-works">How the initial check works</h2>
-  <p>Each submission is evaluated against the 25-item <em>Initial Editorial Assessment Form</em> (aligned with TOP 2025 and R2&#39;s open-peer-review policies) across five screening layers. Older submissions that passed the desk stage before the current pipeline existed are clearly marked as <em>Retrospective checks</em>.</p>
+  <h2 id="how-it-works">How does the Initial Check work?</h2>
+  <p>Each submission is checked against the 25-item <em>Initial Editorial Assessment Form</em> (based on TOP 2025 and R2&#39;s open peer review guidelines) using the tools below. Submissions that passed the desk stage before this pipeline existed are labeled as <em>Retrospective checks</em>.</p>
 
   <div class="card-grid">
     <div class="card">
       <div class="engine-head">
         <img src="assets/checks/metacheck.png" alt="MetaCheck logo">
-        <div><h3><a href="https://www.scienceverse.org/metacheck/" target="_blank" rel="noopener">MetaCheck &#8599;</a></h3><span class="engine-sub">ScienceVerse R package &amp; hosted server</span></div>
+        <div><h3><a href="https://www.scienceverse.org/metacheck/" target="_blank" rel="noopener">MetaCheck &#8599;</a></h3><span class="engine-sub">ScienceVerse R package and hosted server</span></div>
       </div>
-      <p>Checks statistical reporting consistency (<code>statcheck</code>), exact 3-decimal <em>p</em>-values, non-significant and marginal-significance framing, power mentions, and ethics/disclosure statements.</p>
+      <p>Checks statistical reporting consistency (<code>statcheck</code>), exact 3-decimal <em>p</em>-values, non-significant and marginal-significance wording, power analyses, and disclosure statements.</p>
     </div>
     <div class="card">
       <div class="engine-head">
         <img src="assets/checks/chetameck.png" alt="ChetaMeck logo">
-        <div><h3><a href="https://github.com/replicationresearch/manuscriptchecker" target="_blank" rel="noopener">ChetaMeck &#8599;</a></h3><span class="engine-sub">GROBID TEI-XML + CrossRef + RetractionWatch + PubPeer</span></div>
+        <div><h3><a href="https://github.com/replicationresearch/manuscriptchecker" target="_blank" rel="noopener">ChetaMeck &#8599;</a></h3><span class="engine-sub">GROBID TEI-XML, CrossRef, RetractionWatch, and PubPeer</span></div>
       </div>
-      <p>Audits in-text vs. reference-list consistency, CrossRef bibliographic accuracy, retracted or PubPeer-flagged citations, open-science statements, and live URL integrity.</p>
+      <p>Checks reference consistency, CrossRef metadata, retracted or PubPeer-flagged citations, open-science statements, and URL validity.</p>
     </div>
     <div class="card">
       <div class="engine-head">
         <img src="assets/checks/plagcheck.png" alt="PlagCheck logo">
-        <div><h3><a href="https://github.com/replicationresearch/manuscriptchecker" target="_blank" rel="noopener">PlagCheck &#8599;</a></h3><span class="engine-sub">Open-corpus similarity check (Europe PMC &amp; OpenAlex)</span></div>
+        <div><h3><a href="https://github.com/replicationresearch/manuscriptchecker" target="_blank" rel="noopener">PlagCheck &#8599;</a></h3><span class="engine-sub">Open-corpus similarity check (Europe PMC and OpenAlex)</span></div>
       </div>
-      <p>Screens manuscripts against open full texts via 9-word phrase search and 6-word shingle overlap without relying on proprietary plagiarism databases.</p>
+      <p>Screens manuscripts against open full texts using phrase and shingle matching, without proprietary plagiarism databases.</p>
     </div>
     <div class="card">
       <div class="engine-head">
         <img src="assets/checks/regcheck.png" alt="RegCheck logo">
         <div><h3><a href="https://regcheck.app/" target="_blank" rel="noopener">RegCheck.app &#8599;</a></h3><span class="engine-sub">Automated preregistration comparison (API v1)</span></div>
       </div>
-      <p>Detects OSF registrations, AsPredicted PDFs, and protocol files and compares preregistered hypotheses, exclusions, and analyses against the submitted manuscript.</p>
+      <p>Detects OSF registrations, AsPredicted PDFs, and protocol files, then compares preregistered hypotheses, exclusions, and analyses against the manuscript.</p>
     </div>
     <div class="card">
       <div class="engine-head">
         <span class="chk-badge-mono" aria-hidden="true">AI</span>
-        <div><h3><a href="https://github.com/replicationresearch/initialcheck/blob/main/REPRO_STANDARDS.md" target="_blank" rel="noopener">ReproAI &#8599;</a></h3><span class="engine-sub">Live execution &amp; dual-language R/Python verification</span></div>
+        <div><h3><a href="https://github.com/replicationresearch/initialcheck/blob/main/REPRO_STANDARDS.md" target="_blank" rel="noopener">ReproAI &#8599;</a></h3><span class="engine-sub">Live execution and R/Python verification</span></div>
       </div>
-      <p>Runs authors&#39; analysis code (and independent R/Python reimplementations) to audit raw-to-clean variable mappings, model specifications, stale artifacts, and unreported deviations. All reusable verification scripts are published alongside each report.</p>
+      <p>Runs authors&#39; analysis code and independent R/Python reimplementations to check variable coding, model specifications, and deviations. All verification scripts are published with each report.</p>
     </div>
     <div class="card">
       <div class="engine-head">
         <img src="assets/checks/reprocrowd.png" alt="ReproCrowd logo">
-        <div><h3><a href="https://github.com/forrtproject/reprocrowd-app" target="_blank" rel="noopener">ReproCrowd &#8599;</a> <span class="tag-upcoming">Upcoming</span></h3><span class="engine-sub">FORRT multi-agent &amp; crowd reproduction workflow</span></div>
+        <div><h3><a href="https://github.com/forrtproject/reprocrowd-app" target="_blank" rel="noopener">ReproCrowd &#8599;</a> <span class="tag-upcoming">Upcoming</span></h3><span class="engine-sub">FORRT computational reproduction workflow</span></div>
       </div>
-      <p>Will soon supersede ReproAI as R2&#39;s standardized computational reproduction workflow, combining structured reproduction targets with transparent audit bundles.</p>
+      <p>Planned successor to ReproAI for computational reproduction, combining structured reproduction targets with open audit bundles.</p>
     </div>
   </div>
 
   <h3 id="status-labels">Checklist status labels</h3>
   {STATUS_LEGEND_HTML}
-  <p>Each completed assessment summarizes its desk-stage recommendation as a colour-coded signal (<em>Clearly within scope for review</em>, <em>Within scope — minor revision before review</em>, <em>Within scope — send back for data and code</em>, or <em>Borderline scope or transparency</em>) and pairs it with an <a href="overview.html">automatically synced current editorial status</a>.</p>
+  <p>Each check ends with a color-coded desk-stage signal (<em>Clearly within scope for review</em>; <em>Within scope: minor revision before review</em>; <em>Within scope: send back for data and code</em>; or <em>Borderline scope or transparency</em>) alongside the submission&#39;s <a href="overview.html">current editorial status</a>.</p>
 
-  <h2 id="sources">Sources &amp; citations</h2>
-  <p>If you reuse or reference the R2 initial editorial assessment procedure, checklist, or automated screening pipeline, please cite the relevant sources below:</p>
+  <h2 id="sources">Sources and citations</h2>
+  <p>If you use or refer to the R2 initial check procedure, checklist, or pipeline, please cite the relevant sources below:</p>
   <ul class="cite-list">
-    <li><strong>Initial Editorial Assessment Form &amp; Pipeline (v2.0):</strong> M&uuml;ller, M., R&ouml;seler, L., &amp; Wallrich, L. (2026). <em>Initial Editorial Assessment Form and Automated Screening Pipeline (Replication Research)</em> (Version 2.0). Zenodo. <a href="https://doi.org/10.5281/zenodo.17911972" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.17911972</a> &middot; Detailed procedure record: <a href="https://zenodo.org/records/18229852" target="_blank" rel="noopener">https://zenodo.org/records/18229852</a> &middot; Source repository: <a href="https://github.com/replicationresearch/initialcheck" target="_blank" rel="noopener">github.com/replicationresearch/initialcheck</a></li>
-    <li><strong>Replication Research (R2) Journal Description:</strong> R&ouml;seler, L., et al. (2025). <em>Replication Research</em>. Zenodo. <a href="https://doi.org/10.5281/zenodo.17241396" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.17241396</a> &middot; Journal site: <a href="https://www.replicationresearch.org/" target="_blank" rel="noopener">https://www.replicationresearch.org/</a></li>
-    <li><strong>TOP 2025 Guidelines:</strong> Grant, S., Mayo-Wilson, E., Kianersi, S., Naaman, K., &amp; Henschel, B. (2025). <em>Transparency and Openness Promotion (TOP) Guidelines 2025</em>. MetaArXiv. <a href="https://doi.org/10.31222/osf.io/nmfs6_v2" target="_blank" rel="noopener">https://doi.org/10.31222/osf.io/nmfs6_v2</a></li>
-    <li><strong>MetaCheck:</strong> Lakens, D., DeBruine, L., Bekkers, R., et al. <em>MetaCheck: Automated checks for scientific manuscripts</em> (ScienceVerse). <a href="https://doi.org/10.59350/x5h3c-54450" target="_blank" rel="noopener">https://doi.org/10.59350/x5h3c-54450</a> &middot; <a href="https://www.scienceverse.org/metacheck/" target="_blank" rel="noopener">scienceverse.org/metacheck</a> &middot; <a href="https://github.com/scienceverse/metacheck" target="_blank" rel="noopener">github.com/scienceverse/metacheck</a></li>
-    <li><strong>ChetaMeck &amp; PlagCheck:</strong> Replication Research <em>manuscriptchecker</em> (Python pipeline using GROBID TEI-XML, CrossRef, RetractionWatch, PubPeer, Europe PMC, and OpenAlex). <a href="https://github.com/replicationresearch/manuscriptchecker" target="_blank" rel="noopener">github.com/replicationresearch/manuscriptchecker</a></li>
-    <li><strong>RegCheck.app:</strong> Cummins, J., et al. <em>RegCheck: Automated preregistration-to-manuscript comparison</em>. <a href="https://regcheck.app/" target="_blank" rel="noopener">https://regcheck.app/</a> &middot; <a href="https://github.com/JamieCummins/regcheck" target="_blank" rel="noopener">github.com/JamieCummins/regcheck</a></li>
-    <li><strong>ReproCrowd (upcoming):</strong> FORRT <em>ReproCrowd</em> computational reproduction workflow. <a href="https://github.com/forrtproject/reprocrowd-app" target="_blank" rel="noopener">github.com/forrtproject/reprocrowd-app</a></li>
-    <li><strong>R2 Synthetic Data Generator:</strong> Client-side browser tool &amp; R <code>synthpop</code> generator for submissions where participant consent restricts raw data sharing. <a href="https://www.replicationresearch.org/synth/" target="_blank" rel="noopener">replicationresearch.org/synth</a> &middot; <a href="https://github.com/replicationresearch/synth" target="_blank" rel="noopener">github.com/replicationresearch/synth</a></li>
+    <li><strong>Initial Editorial Assessment Form and Pipeline (v2.0):</strong> M&uuml;ller, M., R&ouml;seler, L., &amp; Wallrich, L. (2026). <em>Initial Editorial Assessment Form and Automated Screening Pipeline (Replication Research)</em> (Version 2.0). Zenodo: <a href="https://doi.org/10.5281/zenodo.17911972" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.17911972</a>. Procedure record: <a href="https://zenodo.org/records/18229852" target="_blank" rel="noopener">https://zenodo.org/records/18229852</a>. Source code: <a href="https://github.com/replicationresearch/initialcheck" target="_blank" rel="noopener">github.com/replicationresearch/initialcheck</a>.</li>
+    <li><strong>Replication Research (R2) Journal Description:</strong> R&ouml;seler, L., et al. (2025). <em>Replication Research</em>. Zenodo: <a href="https://doi.org/10.5281/zenodo.17241396" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.17241396</a>. Journal website: <a href="https://www.replicationresearch.org/" target="_blank" rel="noopener">https://www.replicationresearch.org/</a>.</li>
+    <li><strong>TOP 2025 Guidelines:</strong> Grant, S., Mayo-Wilson, E., Kianersi, S., Naaman, K., &amp; Henschel, B. (2025). <em>Transparency and Openness Promotion (TOP) Guidelines 2025</em>. MetaArXiv: <a href="https://doi.org/10.31222/osf.io/nmfs6_v2" target="_blank" rel="noopener">https://doi.org/10.31222/osf.io/nmfs6_v2</a>.</li>
+    <li><strong>MetaCheck:</strong> Lakens, D., DeBruine, L., Bekkers, R., et al. <em>MetaCheck: Automated checks for scientific manuscripts</em> (ScienceVerse): <a href="https://doi.org/10.59350/x5h3c-54450" target="_blank" rel="noopener">https://doi.org/10.59350/x5h3c-54450</a>, <a href="https://www.scienceverse.org/metacheck/" target="_blank" rel="noopener">scienceverse.org/metacheck</a>, <a href="https://github.com/scienceverse/metacheck" target="_blank" rel="noopener">github.com/scienceverse/metacheck</a>.</li>
+    <li><strong>ChetaMeck and PlagCheck:</strong> Replication Research <em>manuscriptchecker</em> (Python pipeline using GROBID TEI-XML, CrossRef, RetractionWatch, PubPeer, Europe PMC, and OpenAlex): <a href="https://github.com/replicationresearch/manuscriptchecker" target="_blank" rel="noopener">github.com/replicationresearch/manuscriptchecker</a>.</li>
+    <li><strong>RegCheck.app:</strong> Cummins, J., et al. <em>RegCheck: Automated preregistration-to-manuscript comparison</em>: <a href="https://regcheck.app/" target="_blank" rel="noopener">https://regcheck.app/</a>, <a href="https://github.com/JamieCummins/regcheck" target="_blank" rel="noopener">github.com/JamieCummins/regcheck</a>.</li>
+    <li><strong>ReproCrowd (upcoming):</strong> FORRT <em>ReproCrowd</em> computational reproduction workflow: <a href="https://github.com/forrtproject/reprocrowd-app" target="_blank" rel="noopener">github.com/forrtproject/reprocrowd-app</a>.</li>
+    <li><strong>R2 Synthetic Data Generator:</strong> Local browser tool and R <code>synthpop</code> generator for submissions where consent restricts sharing raw data: <a href="https://www.replicationresearch.org/synth/" target="_blank" rel="noopener">replicationresearch.org/synth</a>, <a href="https://github.com/replicationresearch/synth" target="_blank" rel="noopener">github.com/replicationresearch/synth</a>.</li>
   </ul>
 </main>
 
@@ -1356,7 +1356,7 @@ def render_overview(submissions, out_dir: Path, base: str, logo: str):
     page = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Overview: Checked Submissions — R2 Initial Editorial Checks</title>
+<title>Overview: Checked Submissions | R2 Initial Editorial Checks</title>
 <link rel="icon" type="image/png" href="favicon.png?v=green">
 <style>{site_css("")}</style></head><body>
 {render_navbar(root_rel="", active="overview")}
@@ -1367,7 +1367,7 @@ def render_overview(submissions, out_dir: Path, base: str, logo: str):
       <div class="r2-brand">
         <p class="r2-kicker"><a href="index.html">&larr; About the initial checks</a></p>
         <h1>Checked submissions</h1>
-        <p class="r2-id">Showing <strong>{len(submissions)}</strong> active and published submissions. Current statuses are synced daily from the editors&#39; ledger; declined and withdrawn manuscripts are excluded automatically.</p>
+        <p class="r2-id">Showing <strong>{len(submissions)}</strong> active and published submissions. Statuses update daily from the editorial ledger; declined and withdrawn manuscripts are excluded automatically.</p>
       </div>
     </div>
     {render_index_check_badges(asset_prefix="")}
@@ -1375,7 +1375,7 @@ def render_overview(submissions, out_dir: Path, base: str, logo: str):
 
   {ai_disclaimer.disclaimer_html()}
 
-  <p class="r2-description">Click any submission ID to open its full initial editorial check, interactive checklists, and reusable verification scripts, or click a column header to sort. See <a href="index.html#sources">About the initial checks</a> for methodology and citations, or view the <a href="TEMPLATE_Initial_Check_Report.html">blank &amp; worked template (v2.0)</a>.</p>
+  <p class="r2-description">Select a submission ID to open its full check, email templates, and verification scripts, or click a column header to sort. See <a href="index.html#sources">About the initial checks</a> for methodology and citations, or view the <a href="TEMPLATE_Initial_Check_Report.html">checklist template (v2.0)</a>.</p>
 
   {table}
 </main>
@@ -1413,7 +1413,7 @@ def render_howto(out_dir: Path):
     page = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How to Run the Initial Check Before Submission — Replication Research (R2)</title>
+<title>How to Run the Initial Check | Replication Research (R2)</title>
 <link rel="icon" type="image/png" href="favicon.png?v=green">
 <style>{site_css("")}</style></head><body>
 {render_navbar(root_rel="", active="howto")}
@@ -1424,88 +1424,88 @@ def render_howto(out_dir: Path):
       <div class="r2-brand">
         <p class="r2-kicker"><a href="index.html">&larr; About the initial checks</a></p>
         <h1>How to run the initial check before submission</h1>
-        <p class="r2-id">Catch transparency, statistical reporting, preregistration, and reproducibility issues on your own manuscript before submitting to <em>Replication Research</em> (R2).</p>
+        <p class="r2-id">Check your manuscript for transparency, statistical reporting, preregistration, and reproducibility issues before submitting to <em>Replication Research</em> (R2).</p>
       </div>
     </div>
     {render_index_check_badges(asset_prefix="")}
   </header>
 
   <div class="callout warn">
-    <h3>Privacy &amp; data-use reminder before using online or AI tools</h3>
-    <p>Never upload confidential human-subjects microdata, restricted secondary datasets (e.g., registration-gated survey files), or datasets whose license forbids AI processing to third-party web services or cloud AI models. Run checks locally on your own machine or use a synthetic companion dataset (<a href="https://www.replicationresearch.org/synth/" target="_blank" rel="noopener">R2 Synthetic Data Generator</a>) whenever raw data cannot leave your environment.</p>
+    <h3>Privacy and data use</h3>
+    <p>Do not upload confidential participant data, restricted secondary datasets (such as registration-gated surveys), or datasets whose license forbids AI processing to third-party web services or cloud AI models. Run checks locally or use a synthetic dataset (<a href="https://www.replicationresearch.org/synth/" target="_blank" rel="noopener">R2 Synthetic Data Generator</a>) when raw data cannot be shared.</p>
   </div>
 
-  <h2 id="quick-check">Option 1: Quick browser self-check (no local setup, ~10 minutes)</h2>
-  <p>You can catch the vast majority of pre-review revision requests without installing any software by running through five quick checks:</p>
+  <h2 id="quick-check">Option 1: Quick browser check (~10 minutes, no installation)</h2>
+  <p>These five steps cover most pre-review revision requests without installing software:</p>
   <ol class="step-list">
     <li>
-      <h3>Unmask your manuscript &amp; complete R2 declarations</h3>
-      <p>R2 conducts <strong>open peer review</strong> (not anonymous review). Include author names, affiliations, ORCIDs, approving IRB/ethics statement, informed consent confirmation, funding, conflicts of interest, CRediT author contributions, AI-use disclosure, a complete 21-word transparency statement (sample-size determination, all exclusions, all manipulations, all measures), and a substantive <em>Social Impact &amp; Responsibility</em> section directly in the main manuscript.</p>
+      <h3>Unmask your manuscript and complete R2 declarations</h3>
+      <p>R2 uses <strong>open peer review</strong>, not anonymous review. Include author names, affiliations, ORCIDs, ethics/IRB approval and informed consent details, funding, conflicts of interest, CRediT roles, AI-use disclosure, a 21-word transparency statement (sample-size determination, exclusions, manipulations, and measures), and a substantive <em>Social Impact &amp; Responsibility</em> section in the main manuscript.</p>
     </li>
     <li>
-      <h3>Screen statistical reporting &amp; references with MetaCheck</h3>
-      <p>Upload your manuscript PDF to <a href="https://www.scienceverse.org/metacheck/" target="_blank" rel="noopener">MetaCheck &#8599;</a> to detect statistical inconsistencies (<code>statcheck</code>), imprecise <em>p</em>-values, and missing disclosures. Make sure all <em>p</em>-values use 3 decimal places (<code>p &lt; .001</code> below <code>.001</code>), correlations and test statistics include degrees of freedom (<code>df</code>), central effects include 95% confidence intervals, and comparative claims (&ldquo;stronger/more relevant than&rdquo;) are backed by formal contrast tests.</p>
+      <h3>Check statistical reporting and references with MetaCheck</h3>
+      <p>Upload your manuscript PDF to <a href="https://www.scienceverse.org/metacheck/" target="_blank" rel="noopener">MetaCheck &#8599;</a> to check for statistical inconsistencies (<code>statcheck</code>), imprecise <em>p</em>-values, and missing disclosures. Report <em>p</em>-values to 3 decimal places (<code>p &lt; .001</code> below <code>.001</code>), degrees of freedom (<code>df</code>) for correlations and test statistics, 95% confidence intervals for central effects, and formal contrast tests for comparative claims.</p>
     </li>
     <li>
       <h3>Compare against your preregistration with RegCheck.app</h3>
-      <p>If your study was preregistered, run a private comparison on <a href="https://regcheck.app/" target="_blank" rel="noopener">RegCheck.app &#8599;</a> and explicitly disclose any deviations (hypotheses, exclusions, sample size, or analytic choices) in a dedicated section of your manuscript.</p>
+      <p>If your study was preregistered, run a private comparison on <a href="https://regcheck.app/" target="_blank" rel="noopener">RegCheck.app &#8599;</a> and report any deviations (hypotheses, exclusions, sample size, or analyses) in a dedicated section of the manuscript.</p>
     </li>
     <li>
-      <h3>Verify data, runnable code &amp; privacy</h3>
-      <p>Deposit your de-identified dataset, a tested plain-text analysis script (<code>.R</code>, <code>.py</code>, <code>.sps</code>, or <code>.do</code> with relative paths — no hardcoded local machine paths), and a variable codebook in OSF or Zenodo with an open license (e.g., CC BY 4.0 / MIT). Re-run the script from scratch in a clean session. If ethics/consent terms prohibit sharing raw participant data, generate a local synthetic dataset in your browser via the <a href="https://www.replicationresearch.org/synth/" target="_blank" rel="noopener">R2 Synthetic Data Generator &#8599;</a> so reviewers can test your analysis pipeline.</p>
+      <h3>Verify data, runnable code, and privacy</h3>
+      <p>Deposit your de-identified dataset, a tested plain-text analysis script (<code>.R</code>, <code>.py</code>, <code>.sps</code>, or <code>.do</code> using relative paths, not local machine paths), and a variable codebook on OSF or Zenodo under an open license (e.g., CC BY 4.0 or MIT). Re-run the script in a clean session. If consent terms prevent sharing raw data, generate a local synthetic dataset in your browser with the <a href="https://www.replicationresearch.org/synth/" target="_blank" rel="noopener">R2 Synthetic Data Generator &#8599;</a> so reviewers can test your code.</p>
     </li>
     <li>
-      <h3>Walk through the 25-item R2 checklist</h3>
-      <p>Compare your submission package against the <a href="TEMPLATE_Initial_Check_Report.html">blank &amp; worked checklist template (v2.0)</a> or the downloadable Word/PDF form on Zenodo (<a href="https://doi.org/10.5281/zenodo.17911972" target="_blank" rel="noopener">10.5281/zenodo.17911972</a>).</p>
+      <h3>Check the 25-item R2 checklist</h3>
+      <p>Compare your submission against the <a href="TEMPLATE_Initial_Check_Report.html">checklist template (v2.0)</a> or the downloadable Word/PDF form on Zenodo (<a href="https://doi.org/10.5281/zenodo.17911972" target="_blank" rel="noopener">10.5281/zenodo.17911972</a>).</p>
     </li>
   </ol>
 
-  <h2 id="full-pipeline">Option 2: Run the full automated R2 pipeline locally</h2>
-  <p>If you want to run the exact same pipeline used by the R2 editorial office (including ChetaMeck, PlagCheck, RegCheck.app API, and a ReproAI reproducibility audit), clone our open-source repository and run it locally on a copy of your manuscript and data:</p>
+  <h2 id="full-pipeline">Option 2: Run the full pipeline locally</h2>
+  <p>To run the same pipeline used by the R2 editorial office (ChetaMeck, PlagCheck, RegCheck.app API, and ReproAI), clone the repository and run it locally on a copy of your manuscript and data:</p>
   <ol class="step-list">
     <li>
-      <h3>Clone the pipeline repository &amp; configure paths</h3>
-      <p>Clone <a href="https://github.com/replicationresearch/initialcheck" target="_blank" rel="noopener">replicationresearch/initialcheck</a> (and the companion <a href="https://github.com/replicationresearch/manuscriptchecker" target="_blank" rel="noopener">manuscriptchecker</a> environment) and copy the configuration template:</p>
+      <h3>Clone the repository and configure paths</h3>
+      <p>Clone <a href="https://github.com/replicationresearch/initialcheck" target="_blank" rel="noopener">replicationresearch/initialcheck</a> (and the companion <a href="https://github.com/replicationresearch/manuscriptchecker" target="_blank" rel="noopener">manuscriptchecker</a> environment) and copy the config template:</p>
       <pre><code>git clone https://github.com/replicationresearch/initialcheck.git
 cd initialcheck
 cp config.example.json config.json</code></pre>
-      <p>Set <code>metacheck_dir</code> (and your local Python / R paths) in <code>config.json</code>. To include automatic preregistration comparison, generate an API key at <a href="https://regcheck.app/login" target="_blank" rel="noopener">regcheck.app/login</a> (Profile &rarr; <code>rc_live_...</code>) and add it to git-ignored <code>config.json</code> as <code>&quot;regcheck_api_key&quot;</code> (or set <code>REGCHECK_API_KEY</code>).</p>
+      <p>Set <code>metacheck_dir</code> (and your local Python / R paths) in <code>config.json</code>. For automatic preregistration comparison, generate an API key at <a href="https://regcheck.app/login" target="_blank" rel="noopener">regcheck.app/login</a> (Profile &rarr; <code>rc_live_...</code>) and add it to git-ignored <code>config.json</code> as <code>&quot;regcheck_api_key&quot;</code> (or set <code>REGCHECK_API_KEY</code>).</p>
     </li>
     <li>
-      <h3>Run the automated manuscript screening tools</h3>
-      <p>Run MetaCheck (hosted server), ChetaMeck (GROBID + CrossRef + RetractionWatch + PubPeer), PlagCheck (Europe PMC + OpenAlex), and RegCheck.app in one command:</p>
+      <h3>Run the automated screening tools</h3>
+      <p>Run MetaCheck (hosted server), ChetaMeck (GROBID, CrossRef, RetractionWatch, and PubPeer), PlagCheck (Europe PMC and OpenAlex), and RegCheck.app in one command:</p>
       <pre><code>python _tools/run_checks.py path/to/manuscript.pdf results/precheck/metacheck_run \
   --metacheck-server https://metacheckserve.metacheck.src.surf-hosted.nl</code></pre>
-      <p>All HTML reports are saved directly under <code>results/precheck/metacheck_run/</code> (and <code>results/precheck/regcheck/</code>).</p>
+      <p>HTML reports are written to <code>results/precheck/metacheck_run/</code> and <code>results/precheck/regcheck/</code>.</p>
     </li>
     <li>
-      <h3>Optional: Run the full checklist &amp; ReproAI audit with a coding agent</h3>
-      <p>Open the cloned <code>initialcheck</code> repository in your preferred coding agent (e.g., Claude Code, Codex, OpenCode, or Antigravity) and paste the starter prompt below (adapted from <code>prompt.txt</code> in the repo):</p>
+      <h3>Optional: Run the checklist and ReproAI audit with a coding agent</h3>
+      <p>Open the cloned <code>initialcheck</code> repository in your coding agent (e.g., Claude Code, Codex, OpenCode, or Antigravity) and paste this starter prompt (adapted from <code>prompt.txt</code>):</p>
       <div class="prompt-box">
         <div class="copy-bar">
-          <span class="note">Starter prompt for local pre-submission self-check</span>
+          <span class="note">Starter prompt for local pre-submission check</span>
           <button id="copy-prompt-btn" class="btn btn-sm" type="button" onclick="copyStarterPrompt()">Copy prompt</button>
         </div>
         <pre id="starter-prompt">{html.escape(starter_prompt)}</pre>
       </div>
     </li>
     <li>
-      <h3>Build the interactive HTML summary locally</h3>
-      <p>Generate the one-page summary and annotated manuscript locally to inspect every flagged highlight before submitting:</p>
+      <h3>Build the HTML summary locally</h3>
+      <p>Generate the summary page and annotated manuscript locally to inspect flagged passages before submitting:</p>
       <pre><code>python _tools/build_outcomes.py --out results/precheck --manuscript path/to/manuscript.pdf --title &quot;Your Manuscript Title&quot;
 python _tools/annotate_manuscript.py --xml results/precheck/metacheck_run/manuscript.xml --out results/precheck/ANNOTATED_manuscript.html</code></pre>
     </li>
   </ol>
 
-  <h2 id="submission-checklist">Ready to submit to Replication Research?</h2>
+  <h2 id="submission-checklist">Before submitting to Replication Research</h2>
   <div class="callout">
-    <h3>Before uploading to OJS, double-check these four essentials</h3>
-    <p>1. <strong>Non-commercial preprint DOI</strong> (e.g., OSF Preprints, PsyArXiv, SocArXiv, bioRxiv, Zenodo) linked in both the manuscript and cover letter.<br>
-    2. <strong>Unmasked manuscript</strong> with all author details, IRB/ethics statement, CRediT roles, COI, funding, AI-use disclosure, 21-word statement, and substantive <em>Social Impact &amp; Responsibility</em>.<br>
-    3. <strong>Persistent repository DOI</strong> (OSF or Zenodo, with an explicit open license) containing your de-identified or synthetic data, runnable plain-text code, and variable codebook.<br>
+    <h3>Four items to check before uploading to OJS</h3>
+    <p>1. <strong>Non-commercial preprint DOI</strong> (e.g., OSF Preprints, PsyArXiv, SocArXiv, bioRxiv, Zenodo) linked in the manuscript and cover letter.<br>
+    2. <strong>Unmasked manuscript</strong> with author details, IRB/ethics statement, CRediT roles, COI, funding, AI-use disclosure, 21-word statement, and a substantive <em>Social Impact &amp; Responsibility</em> section.<br>
+    3. <strong>Persistent repository DOI</strong> (OSF or Zenodo, with an open license) containing de-identified or synthetic data, runnable plain-text code, and a variable codebook.<br>
     4. <strong>Cover letter</strong> listing at least two independent reviewer suggestions, applied-for open-science badges, and the reporting guideline followed (e.g., JARS, STROBE, PRISMA).</p>
   </div>
-  <p>Have suggestions for improving this workflow or the automated checks? <a href="{FEEDBACK_FORM_URL}" target="_blank" rel="noopener">Share your feedback with the R2 editorial team &#8599;</a> or email <code>contact[at]replicationresearch[dot]org</code>.</p>
+  <p>Questions or suggestions about this workflow or the automated checks? <a href="{FEEDBACK_FORM_URL}" target="_blank" rel="noopener">Share feedback with the R2 editorial team &#8599;</a> or email <code>contact[at]replicationresearch[dot]org</code>.</p>
 </main>
 
 {render_footer(root_rel="")}
