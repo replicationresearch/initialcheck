@@ -1182,7 +1182,6 @@ def render_about(submissions, out_dir: Path, base: str, logo: str):
     non-finality disclaimer, and sources with citations."""
     n_sub = len(submissions)
     n_pub = sum(1 for s in submissions if (s.get("sheet_status") or {}).get("bucket") == "published")
-    sub_count_label = f"{n_sub} checked submissions" if n_sub != 1 else "1 checked submission"
     pub_note = f" ({n_pub} already published)" if n_pub else ""
 
     page = f"""<!doctype html>
@@ -1199,11 +1198,6 @@ def render_about(submissions, out_dir: Path, base: str, logo: str):
       <p class="hero-kicker">Replication Research (R2): Desk-stage screening</p>
       <h1>Initial editorial checks</h1>
       <p class="hero-lead">Before open peer review, every submission to <em>Replication Research</em> (R2) goes through a standardized initial check using automated screening tools, computational reproducibility checks, and a 25-item checklist.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="overview.html">Browse overview ({html.escape(sub_count_label)})</a>
-        <a class="btn btn-ghost" href="how-to.html">Run the check before submission</a>
-        <a class="btn btn-ghost" href="TEMPLATE_Initial_Check_Report.html">Checklist template (v2.0)</a>
-      </div>
     </div>
     {render_index_check_badges(asset_prefix="")}
   </div>
