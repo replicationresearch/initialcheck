@@ -769,6 +769,37 @@ h1,h2,h3,h4{font-family:var(--serif);line-height:1.25;color:var(--ink);}
 .prompt-box pre{margin:.5rem 0 0;white-space:pre-wrap;}
 .copy-bar{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-top:.5rem;}
 
+/* Decision tree (How to page) */
+.dtree{background:var(--bg-alt);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:1.2rem 1.3rem;margin:1.2rem 0 1.6rem;}
+.dtree-head{display:flex;justify-content:space-between;align-items:center;gap:.8rem;margin-bottom:.75rem;flex-wrap:wrap;}
+.dtree-q{margin:0;font-family:var(--serif);font-size:1.12rem;color:var(--ink);font-weight:700;}
+.dtree-reset{background:none;border:none;color:var(--accent-dark);font-family:var(--sans);font-size:.86rem;
+  font-weight:600;cursor:pointer;padding:.2rem .4rem;text-decoration:underline;}
+.dtree-reset[hidden]{display:none;}
+.dtree-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:.8rem;}
+.dtree-choice{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:.28rem;
+  width:100%;padding:.95rem 1.1rem;background:#fff;border:2px solid var(--rule);border-radius:var(--radius);
+  cursor:pointer;font-family:var(--sans);color:var(--ink);
+  transition:border-color .15s ease,background-color .15s ease,box-shadow .15s ease,transform .12s ease;}
+.dtree-choice:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,118,156,.1);}
+.dtree-choice.active{border-color:var(--accent);background:var(--accent-soft);
+  box-shadow:0 0 0 1px var(--accent);}
+.dtree-choice strong{font-size:1rem;color:var(--ink);}
+.dtree-choice.active strong{color:var(--accent-deep);}
+.dtree-choice span{font-size:.88rem;color:var(--ink-soft);line-height:1.45;}
+.dtree-sub{margin-top:1.15rem;padding-top:1.05rem;border-top:1px dashed var(--rule-blue);}
+.dtree-sub[hidden]{display:none;}
+.dtree-hint{margin:.9rem 0 0;font-size:.9rem;color:var(--muted);}
+.dtree-hint[hidden]{display:none;}
+.dtree-panel{margin:1.2rem 0 1.8rem;}
+.dtree-panel[hidden]{display:none;}
+.dtree-panel-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.5rem;
+  border-bottom:2px solid var(--accent);padding-bottom:.35rem;margin:0 0 .9rem;}
+.dtree-panel-head h2{margin:0;border:none;padding:0;font-family:var(--serif);font-size:1.3rem;color:var(--ink);}
+.dtree-badge{font-size:.78rem;font-weight:700;padding:.15rem .55rem;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent-deep);}
+
 /* Submission page controls & tables */
 .r2-actions{display:flex;gap:.6rem;flex-wrap:wrap;padding:.75rem 0;margin-bottom:.6rem;border-bottom:2px solid var(--accent);}
 .r2-versions{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;padding:.65rem .85rem;
@@ -1381,8 +1412,8 @@ def render_overview(submissions, out_dir: Path, base: str, logo: str):
 
 
 def render_howto(out_dir: Path):
-    """How-to page (how-to.html): step-by-step instructions for authors to run
-    the R2 initial check on their own manuscript BEFORE submitting."""
+    """How-to page (how-to.html): interactive decision tree so authors pick one
+    workflow at the top and see only the steps for that option."""
     starter_prompt = (
         "Conduct the Replication Research (R2) initial editorial pre-submission check on my "
         "manuscript at <path/to/manuscript.pdf> and data/code at <path/to/data-and-code>. "
@@ -1392,17 +1423,103 @@ def render_howto(out_dir: Path):
         "unmasking, 3-decimal p-values/df/95% CIs, substantive Social Impact & Responsibility, and "
         "label everything not checked. Write the report under results/precheck/."
     )
-    js_copy = (
-        "function copyStarterPrompt(){"
-        "var el=document.getElementById('starter-prompt');"
-        "var btn=document.getElementById('copy-prompt-btn');"
-        "if(!el) return;"
-        "var txt=el.textContent||'';"
-        "if(navigator.clipboard && navigator.clipboard.writeText){"
-        "navigator.clipboard.writeText(txt).then(function(){if(btn){btn.textContent='Copied!';setTimeout(function(){btn.textContent='Copy prompt';},1800);}});"
-        "} else { var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); }"
-        "}"
-    )
+    js_howto = """
+function copyStarterPrompt(){
+  var el=document.getElementById('starter-prompt');
+  var btn=document.getElementById('copy-prompt-btn');
+  if(!el) return;
+  var txt=el.textContent||'';
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){
+      if(btn){btn.textContent='Copied!';setTimeout(function(){btn.textContent='Copy prompt';},1800);}
+    });
+  } else {
+    var ta=document.createElement('textarea'); ta.value=txt;
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+  }
+}
+(function(){
+  var step1Btns=Array.prototype.slice.call(document.querySelectorAll('[data-step1]'));
+  var step2Box=document.getElementById('dtree-step2');
+  var step2Btns=Array.prototype.slice.call(document.querySelectorAll('[data-step2]'));
+  var panels=Array.prototype.slice.call(document.querySelectorAll('.dtree-panel'));
+  var hint=document.getElementById('dtree-hint');
+  var resetBtn=document.getElementById('dtree-reset');
+  var state={s1:null,s2:null};
+
+  function setPressed(btns, attr, val){
+    btns.forEach(function(b){
+      var on=(b.getAttribute(attr)===val);
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function render(updateHash){
+    setPressed(step1Btns, 'data-step1', state.s1);
+    setPressed(step2Btns, 'data-step2', state.s2);
+    var activePanel=null;
+    if(state.s1==='browser'){
+      if(step2Box) step2Box.hidden=true;
+      activePanel='browser';
+    } else if(state.s1==='local'){
+      if(step2Box) step2Box.hidden=false;
+      if(state.s2==='cli') activePanel='local-cli';
+      else if(state.s2==='agent') activePanel='local-agent';
+    } else {
+      if(step2Box) step2Box.hidden=true;
+    }
+    panels.forEach(function(p){ p.hidden=(p.id!=='panel-'+activePanel); });
+    if(hint){
+      if(!state.s1){
+        hint.textContent='Select an option above to display the matching instructions.';
+        hint.hidden=false;
+      } else if(state.s1==='local' && !state.s2){
+        hint.textContent='Select whether you want to run the commands manually or with a coding agent.';
+        hint.hidden=false;
+      } else {
+        hint.hidden=true;
+      }
+    }
+    if(resetBtn) resetBtn.hidden=(!state.s1);
+    if(updateHash){
+      if(activePanel){ history.replaceState(null, '', '#'+activePanel); }
+      else if(window.location.hash){ history.replaceState(null, '', window.location.pathname + window.location.search); }
+    }
+  }
+
+  step1Btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var v=b.getAttribute('data-step1');
+      if(state.s1!==v){ state.s1=v; if(v!=='local') state.s2=null; }
+      render(true);
+    });
+  });
+  step2Btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      state.s1='local';
+      state.s2=b.getAttribute('data-step2');
+      render(true);
+    });
+  });
+  if(resetBtn){
+    resetBtn.addEventListener('click', function(){
+      state.s1=null; state.s2=null;
+      render(true);
+    });
+  }
+
+  function applyHash(){
+    var h=(window.location.hash||'').replace(/^#/,'');
+    if(h==='browser'){ state.s1='browser'; state.s2=null; }
+    else if(h==='local-cli'){ state.s1='local'; state.s2='cli'; }
+    else if(h==='local-agent'){ state.s1='local'; state.s2='agent'; }
+    render(false);
+  }
+  window.addEventListener('hashchange', applyHash);
+  applyHash();
+})();
+"""
 
     page = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -1418,7 +1535,7 @@ def render_howto(out_dir: Path):
       <div class="r2-brand">
         <p class="r2-kicker"><a href="index.html">&larr; About the initial checks</a></p>
         <h1>How to run the initial check before submission</h1>
-        <p class="r2-id">Check your manuscript for transparency, statistical reporting, preregistration, and reproducibility issues before submitting to <em>Replication Research</em> (R2).</p>
+        <p class="r2-id">Choose your preferred workflow below to see only the steps that apply to you.</p>
       </div>
     </div>
     {render_index_check_badges(asset_prefix="")}
@@ -1429,67 +1546,131 @@ def render_howto(out_dir: Path):
     <p>Do not upload confidential participant data, restricted secondary datasets (such as registration-gated surveys), or datasets whose license forbids AI processing to third-party web services or cloud AI models. Run checks locally or use a synthetic dataset (<a href="https://www.replicationresearch.org/synth/" target="_blank" rel="noopener">R2 Synthetic Data Generator</a>) when raw data cannot be shared.</p>
   </div>
 
-  <h2 id="quick-check">Option 1: Quick browser check (~10 minutes, no installation)</h2>
-  <p>These five steps cover most pre-review revision requests without installing software:</p>
-  <ol class="step-list">
-    <li>
-      <h3>Unmask your manuscript and complete R2 declarations</h3>
-      <p>R2 uses <strong>open peer review</strong>, not anonymous review. Include author names, affiliations, ORCIDs, ethics/IRB approval and informed consent details, funding, conflicts of interest, CRediT roles, AI-use disclosure, a 21-word transparency statement (sample-size determination, exclusions, manipulations, and measures), and a substantive <em>Social Impact &amp; Responsibility</em> section in the main manuscript.</p>
-    </li>
-    <li>
-      <h3>Check statistical reporting and references with MetaCheck</h3>
-      <p>Upload your manuscript PDF to <a href="https://www.scienceverse.org/metacheck/" target="_blank" rel="noopener">MetaCheck &#8599;</a> to check for statistical inconsistencies (<code>statcheck</code>), imprecise <em>p</em>-values, and missing disclosures. Report <em>p</em>-values to 3 decimal places (<code>p &lt; .001</code> below <code>.001</code>), degrees of freedom (<code>df</code>) for correlations and test statistics, 95% confidence intervals for central effects, and formal contrast tests for comparative claims.</p>
-    </li>
-    <li>
-      <h3>Compare against your preregistration with RegCheck.app</h3>
-      <p>If your study was preregistered, run a private comparison on <a href="https://regcheck.app/" target="_blank" rel="noopener">RegCheck.app &#8599;</a> and report any deviations (hypotheses, exclusions, sample size, or analyses) in a dedicated section of the manuscript.</p>
-    </li>
-    <li>
-      <h3>Verify data, runnable code, and privacy</h3>
-      <p>Deposit your de-identified dataset, a tested plain-text analysis script (<code>.R</code>, <code>.py</code>, <code>.sps</code>, or <code>.do</code> using relative paths, not local machine paths), and a variable codebook on OSF or Zenodo under an open license (e.g., CC BY 4.0 or MIT). Re-run the script in a clean session. If consent terms prevent sharing raw data, generate a local synthetic dataset in your browser with the <a href="https://www.replicationresearch.org/synth/" target="_blank" rel="noopener">R2 Synthetic Data Generator &#8599;</a> so reviewers can test your code.</p>
-    </li>
-    <li>
-      <h3>Check the 25-item R2 checklist</h3>
-      <p>Compare your submission against the <a href="TEMPLATE_Initial_Check_Report.html">checklist template (v2.0)</a> or the downloadable Word/PDF form on Zenodo (<a href="https://doi.org/10.5281/zenodo.17911972" target="_blank" rel="noopener">10.5281/zenodo.17911972</a>).</p>
-    </li>
-  </ol>
+  <section class="dtree" aria-label="Choose your pre-submission check workflow">
+    <div class="dtree-head">
+      <p class="dtree-q">1. Where do you want to run the check?</p>
+      <button id="dtree-reset" class="dtree-reset" type="button" hidden>Reset choice</button>
+    </div>
+    <div class="dtree-options">
+      <button class="dtree-choice" type="button" data-step1="browser" aria-pressed="false">
+        <strong>In the browser (~10 min, no installation)</strong>
+        <span>Quick manual self-check using MetaCheck, RegCheck.app, the R2 Synthetic Data Generator, and the 25-item checklist.</span>
+      </button>
+      <button class="dtree-choice" type="button" data-step1="local" aria-pressed="false">
+        <strong>Locally on my computer (Python &amp; R)</strong>
+        <span>Run the full R2 screening pipeline on a local copy of your manuscript, data, and analysis code.</span>
+      </button>
+    </div>
 
-  <h2 id="full-pipeline">Option 2: Run the full pipeline locally</h2>
-  <p>To run the same pipeline used by the R2 editorial office (ChetaMeck, PlagCheck, RegCheck.app API, and ReproAI), clone the repository and run it locally on a copy of your manuscript and data:</p>
-  <ol class="step-list">
-    <li>
-      <h3>Clone the repository and configure paths</h3>
-      <p>Clone <a href="https://github.com/replicationresearch/initialcheck" target="_blank" rel="noopener">replicationresearch/initialcheck</a> (and the companion <a href="https://github.com/replicationresearch/manuscriptchecker" target="_blank" rel="noopener">manuscriptchecker</a> environment) and copy the config template:</p>
-      <pre><code>git clone https://github.com/replicationresearch/initialcheck.git
+    <div id="dtree-step2" class="dtree-sub" hidden>
+      <div class="dtree-head">
+        <p class="dtree-q">2. How do you want to run the local pipeline?</p>
+      </div>
+      <div class="dtree-options">
+        <button class="dtree-choice" type="button" data-step2="cli" aria-pressed="false">
+          <strong>Command line only</strong>
+          <span>Run MetaCheck, ChetaMeck, PlagCheck, RegCheck.app, and HTML reports yourself in the terminal.</span>
+        </button>
+        <button class="dtree-choice" type="button" data-step2="agent" aria-pressed="false">
+          <strong>With a coding agent (full checklist + ReproAI)</strong>
+          <span>Use Claude Code, Codex, OpenCode, or Antigravity to run the screening tools, verify your code from raw data, and fill the 25-item checklist.</span>
+        </button>
+      </div>
+    </div>
+
+    <p id="dtree-hint" class="dtree-hint">Select an option above to display the matching instructions.</p>
+  </section>
+
+  <section id="panel-browser" class="dtree-panel" hidden>
+    <div class="dtree-panel-head">
+      <h2>Browser check</h2>
+      <span class="dtree-badge">~10 minutes, no installation</span>
+    </div>
+    <ol class="step-list">
+      <li>
+        <h3>Unmask your manuscript and complete R2 declarations</h3>
+        <p>R2 uses <strong>open peer review</strong>, not anonymous review. Include author names, affiliations, ORCIDs, ethics/IRB approval and informed consent details, funding, conflicts of interest, CRediT roles, AI-use disclosure, a 21-word transparency statement (sample-size determination, exclusions, manipulations, and measures), and a substantive <em>Social Impact &amp; Responsibility</em> section in the main manuscript.</p>
+      </li>
+      <li>
+        <h3>Check statistical reporting and references with MetaCheck</h3>
+        <p>Upload your manuscript PDF to <a href="https://www.scienceverse.org/metacheck/" target="_blank" rel="noopener">MetaCheck &#8599;</a> to check for statistical inconsistencies (<code>statcheck</code>), imprecise <em>p</em>-values, and missing disclosures. Report <em>p</em>-values to 3 decimal places (<code>p &lt; .001</code> below <code>.001</code>), degrees of freedom (<code>df</code>) for correlations and test statistics, 95% confidence intervals for central effects, and formal contrast tests for comparative claims.</p>
+      </li>
+      <li>
+        <h3>Compare against your preregistration with RegCheck.app</h3>
+        <p>If your study was preregistered, run a private comparison on <a href="https://regcheck.app/" target="_blank" rel="noopener">RegCheck.app &#8599;</a> and report any deviations (hypotheses, exclusions, sample size, or analyses) in a dedicated section of the manuscript.</p>
+      </li>
+      <li>
+        <h3>Verify data, runnable code, and privacy</h3>
+        <p>Deposit your de-identified dataset, a tested plain-text analysis script (<code>.R</code>, <code>.py</code>, <code>.sps</code>, or <code>.do</code> using relative paths, not local machine paths), and a variable codebook on OSF or Zenodo under an open license (e.g., CC BY 4.0 or MIT). Re-run the script in a clean session. If consent terms prevent sharing raw data, generate a local synthetic dataset in your browser with the <a href="https://www.replicationresearch.org/synth/" target="_blank" rel="noopener">R2 Synthetic Data Generator &#8599;</a> so reviewers can test your code.</p>
+      </li>
+      <li>
+        <h3>Check the 25-item R2 checklist</h3>
+        <p>Compare your submission against the <a href="TEMPLATE_Initial_Check_Report.html">checklist template (v2.0)</a> or the downloadable Word/PDF form on Zenodo (<a href="https://doi.org/10.5281/zenodo.17911972" target="_blank" rel="noopener">10.5281/zenodo.17911972</a>).</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="panel-local-cli" class="dtree-panel" hidden>
+    <div class="dtree-panel-head">
+      <h2>Local pipeline (command line only)</h2>
+      <span class="dtree-badge">Python &amp; R</span>
+    </div>
+    <ol class="step-list">
+      <li>
+        <h3>Clone the repository and configure paths</h3>
+        <p>Clone <a href="https://github.com/replicationresearch/initialcheck" target="_blank" rel="noopener">replicationresearch/initialcheck</a> (and the companion <a href="https://github.com/replicationresearch/manuscriptchecker" target="_blank" rel="noopener">manuscriptchecker</a> environment) and copy the config template:</p>
+        <pre><code>git clone https://github.com/replicationresearch/initialcheck.git
 cd initialcheck
 cp config.example.json config.json</code></pre>
-      <p>Set <code>metacheck_dir</code> (and your local Python / R paths) in <code>config.json</code>. For automatic preregistration comparison, generate an API key at <a href="https://regcheck.app/login" target="_blank" rel="noopener">regcheck.app/login</a> (Profile &rarr; <code>rc_live_...</code>) and add it to git-ignored <code>config.json</code> as <code>&quot;regcheck_api_key&quot;</code> (or set <code>REGCHECK_API_KEY</code>).</p>
-    </li>
-    <li>
-      <h3>Run the automated screening tools</h3>
-      <p>Run MetaCheck (hosted server), ChetaMeck (GROBID, CrossRef, RetractionWatch, and PubPeer), PlagCheck (Europe PMC and OpenAlex), and RegCheck.app in one command:</p>
-      <pre><code>python _tools/run_checks.py path/to/manuscript.pdf results/precheck/metacheck_run \
+        <p>Set <code>metacheck_dir</code> (and your local Python / R paths) in <code>config.json</code>. For automatic preregistration comparison, generate an API key at <a href="https://regcheck.app/login" target="_blank" rel="noopener">regcheck.app/login</a> (Profile &rarr; <code>rc_live_...</code>) and add it to git-ignored <code>config.json</code> as <code>&quot;regcheck_api_key&quot;</code> (or set <code>REGCHECK_API_KEY</code>).</p>
+      </li>
+      <li>
+        <h3>Run the automated screening tools</h3>
+        <p>Run MetaCheck (hosted server), ChetaMeck (GROBID, CrossRef, RetractionWatch, and PubPeer), PlagCheck (Europe PMC and OpenAlex), and RegCheck.app on a copy of your manuscript:</p>
+        <pre><code>python _tools/run_checks.py path/to/manuscript.pdf results/precheck/metacheck_run \
   --metacheck-server https://metacheckserve.metacheck.src.surf-hosted.nl</code></pre>
-      <p>HTML reports are written to <code>results/precheck/metacheck_run/</code> and <code>results/precheck/regcheck/</code>.</p>
-    </li>
-    <li>
-      <h3>Optional: Run the checklist and ReproAI audit with a coding agent</h3>
-      <p>Open the cloned <code>initialcheck</code> repository in your coding agent (e.g., Claude Code, Codex, OpenCode, or Antigravity) and paste this starter prompt (adapted from <code>prompt.txt</code>):</p>
-      <div class="prompt-box">
-        <div class="copy-bar">
-          <span class="note">Starter prompt for local pre-submission check</span>
-          <button id="copy-prompt-btn" class="btn btn-sm" type="button" onclick="copyStarterPrompt()">Copy prompt</button>
-        </div>
-        <pre id="starter-prompt">{html.escape(starter_prompt)}</pre>
-      </div>
-    </li>
-    <li>
-      <h3>Build the HTML summary locally</h3>
-      <p>Generate the summary page and annotated manuscript locally to inspect flagged passages before submitting:</p>
-      <pre><code>python _tools/build_outcomes.py --out results/precheck --manuscript path/to/manuscript.pdf --title &quot;Your Manuscript Title&quot;
+        <p>HTML reports are written to <code>results/precheck/metacheck_run/</code> and <code>results/precheck/regcheck/</code>.</p>
+      </li>
+      <li>
+        <h3>Build the HTML summary locally</h3>
+        <p>Generate the summary page and annotated manuscript locally to inspect flagged passages before submitting:</p>
+        <pre><code>python _tools/build_outcomes.py --out results/precheck --manuscript path/to/manuscript.pdf --title &quot;Your Manuscript Title&quot;
 python _tools/annotate_manuscript.py --xml results/precheck/metacheck_run/manuscript.xml --out results/precheck/ANNOTATED_manuscript.html</code></pre>
-    </li>
-  </ol>
+      </li>
+    </ol>
+  </section>
+
+  <section id="panel-local-agent" class="dtree-panel" hidden>
+    <div class="dtree-panel-head">
+      <h2>Local pipeline with a coding agent</h2>
+      <span class="dtree-badge">Full 25-item checklist + ReproAI</span>
+    </div>
+    <ol class="step-list">
+      <li>
+        <h3>Clone the repository and configure paths</h3>
+        <p>Clone <a href="https://github.com/replicationresearch/initialcheck" target="_blank" rel="noopener">replicationresearch/initialcheck</a> (and the companion <a href="https://github.com/replicationresearch/manuscriptchecker" target="_blank" rel="noopener">manuscriptchecker</a> environment) and copy the config template:</p>
+        <pre><code>git clone https://github.com/replicationresearch/initialcheck.git
+cd initialcheck
+cp config.example.json config.json</code></pre>
+        <p>Set <code>metacheck_dir</code> (and your local Python / R paths) in <code>config.json</code>. For automatic preregistration comparison, generate an API key at <a href="https://regcheck.app/login" target="_blank" rel="noopener">regcheck.app/login</a> (Profile &rarr; <code>rc_live_...</code>) and add it to git-ignored <code>config.json</code> as <code>&quot;regcheck_api_key&quot;</code> (or set <code>REGCHECK_API_KEY</code>).</p>
+      </li>
+      <li>
+        <h3>Open the repository in a coding agent and run the starter prompt</h3>
+        <p>Open <code>initialcheck</code> in your coding agent (e.g., Claude Code, Codex, OpenCode, or Antigravity) and paste this prompt (adapted from <code>prompt.txt</code>). The agent runs <code>_tools/run_checks.py</code>, re-executes your analysis scripts from raw data, checks the 25-item checklist, and writes all reports under <code>results/precheck/</code>:</p>
+        <div class="prompt-box">
+          <div class="copy-bar">
+            <span class="note">Starter prompt for local pre-submission check</span>
+            <button id="copy-prompt-btn" class="btn btn-sm" type="button" onclick="copyStarterPrompt()">Copy prompt</button>
+          </div>
+          <pre id="starter-prompt">{html.escape(starter_prompt)}</pre>
+        </div>
+      </li>
+      <li>
+        <h3>Inspect the generated reports</h3>
+        <p>Open <code>results/precheck/OUTCOMES.html</code>, <code>ANNOTATED_manuscript.html</code>, and <code>ReproAI check/REPROAI_REPORT.html</code> in your browser to review all flagged passages and verification results before submitting.</p>
+      </li>
+    </ol>
+  </section>
 
   <h2 id="submission-checklist">Before submitting to Replication Research</h2>
   <div class="callout">
@@ -1503,7 +1684,7 @@ python _tools/annotate_manuscript.py --xml results/precheck/metacheck_run/manusc
 </main>
 
 {render_footer(root_rel="")}
-<script>{js_copy}</script>
+<script>{js_howto}</script>
 </body></html>"""
     (out_dir / "how-to.html").write_text(page, encoding="utf-8")
 
