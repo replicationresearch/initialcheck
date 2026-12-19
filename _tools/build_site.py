@@ -42,6 +42,7 @@ if str(_TOOLS_DIR) not in sys.path:
 import run_regcheck  # noqa: E402
 import ai_disclaimer  # noqa: E402
 import check_icons  # noqa: E402
+import private_files  # noqa: E402
 
 # ---------------------------------------------------------------------------
 # Editors' Google Sheet status sync (same public CSV as replicationresearch.org/about/submissions/)
@@ -603,14 +604,13 @@ def document_links(path: Path, reports, asset_prefix: str = "../") -> str:
     if rev_dir.exists():
         rev_labels = {
             "Manuscript with changes tracked.docx": "Revised manuscript (tracked changes)",
-            "Cover letter.docx": "Cover letter (revision)",
             "SPSS output with syntax.spv": "SPSS output (.spv)",
             "AUSGABE.htm": "SPSS output (HTML export)",
             "GPower protocol.rtf": "G*Power protocol",
             "Supplementary Materials.docx": "Supplementary materials (revision)",
         }
         for f in sorted(rev_dir.iterdir()):
-            if f.is_file():
+            if f.is_file() and not private_files.is_private(f.name):
                 rel = f.relative_to(path).as_posix()
                 seen.add(rel)
                 items.append(f'<li><a href="{url_enc(rel)}" target="_blank">{html.escape(rev_labels.get(f.name, f.name))}</a></li>')
@@ -2012,7 +2012,7 @@ def build(results_dir: Path, out_dir: Path, base: str, logo: Path,
             continue
         if dest.exists():
             shutil.rmtree(dest)
-        shutil.copytree(path, dest)
+        shutil.copytree(path, dest, ignore=private_files.copytree_ignore)
 
         v1_findings = read_json(path / "findings.json")
         ver_dirs = find_version_dirs(path)

@@ -38,6 +38,7 @@ if str(_TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(_TOOLS_DIR))
 import run_regcheck  # noqa: E402
 import check_icons  # noqa: E402
+import private_files  # noqa: E402
 import ai_disclaimer  # noqa: E402
 
 STATUS_ALIASES = {"BEFORE": "REVISE", "AFTER": "LATER", "NOTCHK": "NOT CHECKED"}
@@ -65,7 +66,7 @@ def find_report(out_dir):
     out_dir = Path(out_dir)
     files = [
         p for p in out_dir.rglob("*")
-        if p.is_file() and not re.match(r"^v\d+$", p.relative_to(out_dir).parts[0], re.IGNORECASE)
+        if p.is_file() and not private_files.is_private(p.name) and not re.match(r"^v\d+$", p.relative_to(out_dir).parts[0], re.IGNORECASE)
     ]
     found = {}
     for p in files:
@@ -311,14 +312,13 @@ def main():
     if rev_dir.exists():
         rev_labels = {
             "Manuscript with changes tracked.docx": "Revised manuscript (tracked changes)",
-            "Cover letter.docx": "Cover letter (revision)",
             "SPSS output with syntax.spv": "SPSS output (.spv)",
             "AUSGABE.htm": "SPSS output (HTML export)",
             "GPower protocol.rtf": "G*Power protocol",
             "Supplementary Materials.docx": "Supplementary materials (revision)",
         }
         for f in sorted(rev_dir.iterdir()):
-            if f.is_file():
+            if f.is_file() and not private_files.is_private(f.name):
                 docs.append(link(f, out_dir, rev_labels.get(f.name, f.name)))
     # synthetic dataset (reproducibility check), if present
     seen_docs = set()

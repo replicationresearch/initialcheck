@@ -223,7 +223,6 @@ The author's revision materials are in the `Pre-Review Revision/` subfolder:
 - [SPSS output (HTML export)](Pre-Review%20Revision/AUSGABE.htm) — the complete SPSS output, incl. syntax.
 - [SPSS output (.spv)](Pre-Review%20Revision/SPSS%20output%20with%20syntax.spv) — the SPSS Viewer file (requires SPSS).
 - [Manuscript with changes tracked (.docx)](Pre-Review%20Revision/Manuscript%20with%20changes%20tracked.docx)
-- [Cover letter (.docx)](Pre-Review%20Revision/Cover%20letter.docx)
 - [G\*Power protocol (.rtf)](Pre-Review%20Revision/GPower%20protocol.rtf)
 - [Supplementary materials (.docx)](Pre-Review%20Revision/Supplementary%20Materials.docx)
 

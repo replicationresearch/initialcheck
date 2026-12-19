@@ -12,6 +12,6 @@ Start with `OUTCOMES.html`.
 | `References_Verification_claude.md` | 6 references verified against Crossref/DataCite/Dataverse |
 | `metacheck_run/` | metacheck server, ChetaMeck, plagcheck reports |
 | `findings.json`, `summaries.json`, `_build_findings.py` | Inputs for the form and OUTCOMES page |
-| `v2_manuscript.txt`, `AEA+RCT+Registry.txt`, `revised_cover_letter.txt`, `manuscript.pdf` | Text dumps / copy of the submitted v2 |
+| `v2_manuscript.txt`, `AEA+RCT+Registry.txt`, `manuscript.pdf` | Text dumps / copy of the submitted v2 |
 | `links_check.log`, `run_checks_stdout.log` | Logs |
 | `HANDOFF_for_deepseek.md` | Hand-off note (all steps now done) |
