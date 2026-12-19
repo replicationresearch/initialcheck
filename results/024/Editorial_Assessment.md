@@ -11,6 +11,8 @@
 
 > **Two checks, same submission.** Sections 1–8 record the **initial check** of the R1 manuscript (2026-11-19). Section 9 records a **second check** of the author's **pre-review revision** (2026-12-08), which addresses the initial check's points and provides the previously-unavailable SPSS output. §9 also gives a combined resolution table that maps each initial finding to its status after revision.
 
+> **Superseded files.** The badges in `ANNOTATED_manuscript.html` and the ReproAI `risk_register.json` still show the initial check. Where they differ, §9 and `findings.json` are current.
+
 ---
 
 ## 1. What the manuscript does (desk-stage classification)

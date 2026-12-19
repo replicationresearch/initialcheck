@@ -8,6 +8,8 @@
 **Assessment date:** 2026-11-26
 **Assessor:** AI-assisted editorial screen (metacheck remote server + ChetaMeck + plagiarism/text-overlap check) and a live ReproAI reproducibility run (R 4.6.1).
 
+> **Unresolved discrepancy.** This assessment, `findings.json` and the annotated manuscript disagree on two checklist rows: Author contributions (CRediT) and URL integrity. The handling editor should confirm these before relying on either.
+
 > **Version assessed.** The blinded submitted PDF `R2_like_me_biases_1Sub.pdf` (26 pp.), plus the cover letter (`Cover Letter.docx`). The full reproduction report is Klünter et al. (2026), DOI 10.5281/zenodo.24470095. The original article under test is Brough et al. (2024), *Nature Human Behaviour* 8(9):1706–1715.
 
 ---
