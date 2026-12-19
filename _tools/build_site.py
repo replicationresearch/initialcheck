@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import csv
 import html
+import hashlib
 import io
 import json
 import re
@@ -43,6 +44,8 @@ import run_regcheck  # noqa: E402
 import ai_disclaimer  # noqa: E402
 import check_icons  # noqa: E402
 import private_files  # noqa: E402
+from findings import load_checklist, normalize_status, read_record
+from report_inputs import parse_email, report_files
 
 # ---------------------------------------------------------------------------
 # Editors' Google Sheet status sync (same public CSV as replicationresearch.org/about/submissions/)
@@ -160,13 +163,20 @@ def load_sheet_statuses(sheet_url: str = SHEET_CSV_URL, cache_path: Path = SHEET
                 headers={"User-Agent": "R2-initialcheck-bot/1.0 (+https://www.replicationresearch.org/initialcheck/)"},
             )
             with urllib.request.urlopen(req, timeout=20) as resp:
-                raw_csv = resp.read().decode("utf-8", errors="replace")
-            rows = list(csv.DictReader(io.StringIO(raw_csv)))
+                raw_csv = resp.read().decode("utf-8-sig")
+            rows = csv.DictReader(io.StringIO(raw_csv))
+            fields = rows.fieldnames or []
+            required = {"ID", "Stage", "Stage website", "Published DOI"}
+            if not required.issubset(fields) or any(fields.count(name) != 1 for name in required):
+                raise ValueError("Missing or duplicate status columns")
             for row in rows:
                 sub_id = (row.get("ID") or "").strip()
                 if not sub_id.isdigit():
                     continue
-                statuses[str(int(sub_id))] = _classify_sheet_row(row)
+                key = str(int(sub_id))
+                if key in statuses or any(row[field] is None for field in required):
+                    raise ValueError(f"Duplicate or truncated status row for {key}")
+                statuses[key] = _classify_sheet_row(row)
             if statuses:
                 print(f"Loaded {len(statuses)} submission status(es) from editors' Google Sheet.")
                 if update_cache and cache_path:
@@ -179,10 +189,16 @@ def load_sheet_statuses(sheet_url: str = SHEET_CSV_URL, cache_path: Path = SHEET
         except Exception as exc:
             print(f"Warning: Google Sheet status fetch failed ({exc}); falling back to cache.", file=sys.stderr)
     if cache_path and cache_path.exists():
-        cached = read_json(cache_path)
-        if isinstance(cached, dict) and cached:
-            print(f"Using cached submission statuses from {cache_path} ({len(cached)} entries).")
-            return cached
+        cached = read_record(cache_path)
+        if not isinstance(cached, dict) or not cached or any(
+            not key.isdecimal() or str(int(key)) != key or not isinstance(info, dict)
+            or info.get("bucket") not in ("published", "declined", "withdrawn", "underReview")
+            or any(not isinstance(info.get(field, ""), str) for field in ("published_doi", "stage_website"))
+            for key, info in cached.items()
+        ):
+            raise ValueError(f"Invalid status cache: {cache_path}")
+        print(f"Using cached submission statuses from {cache_path} ({len(cached)} entries).")
+        return cached
     return {}
 
 
@@ -202,12 +218,6 @@ SIGNAL_COLORS = {
     "WITHIN_SCOPE_BUT_SEND_BACK_FOR_DATA_AND_CODE": "amber",
     "WITHIN_SCOPE_PENDING_DISCIPLINE_DECISION": "amber",
     "BORDERLINE_SCOPE_OR_TRANSPARENCY": "red",
-}
-
-STATUS_ALIASES = {
-    "BEFORE": "REVISE",
-    "AFTER": "LATER",
-    "NOTCHK": "NOT CHECKED",
 }
 
 STATUS_COLORS = {
@@ -237,11 +247,6 @@ STATUS_LEGEND_HTML = (
 )
 
 
-def normalize_status(status: str) -> str:
-    s = (status or "").strip().upper()
-    return STATUS_ALIASES.get(s, s)
-
-
 def signal_info(raw: str):
     raw = (raw or "").strip().rstrip(".")
     base, note = raw, ""
@@ -262,7 +267,7 @@ def status_color(status: str) -> str:
 
 def read_json(path: Path) -> dict:
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
+        return json.loads(path.read_text(encoding="utf-8-sig"))
     except Exception:
         return {}
 
@@ -294,7 +299,7 @@ def extract_date(path: Path) -> str:
     ea = path / "Editorial_Assessment.md"
     if ea.exists():
         t = ea.read_text(encoding="utf-8")
-        m = re.search(r"\*\*Assessment date:\*\*\s*(.+)", t)
+        m = re.search(r"\*\*Assessment date:\*\*[ \t]*(\d{4}-\d{2}-\d{2})\b", t)
         if m:
             return m.group(1).strip()
     oc = path / "OUTCOMES.html"
@@ -302,12 +307,7 @@ def extract_date(path: Path) -> str:
         m = re.search(r'r2-meta-date">([^<]+)</div>\s*<div>([^<]+)</div>', oc.read_text(encoding="utf-8"))
         if m:
             return m.group(2).strip()
-    return date.fromtimestamp(path.stat().st_mtime).isoformat()
-
-
-def sort_key(s: dict) -> str:
-    m = re.search(r"(\d{4}-\d{2}-\d{2})", s.get("date", ""))
-    return m.group(1) if m else "0000-00-00"
+    return "Unknown"
 
 
 # ---------------------------------------------------------------------------
@@ -327,44 +327,6 @@ def md_to_html(text: str) -> str:
 # ---------------------------------------------------------------------------
 # Email parsing (Option A / Option B, numbered issues)
 # ---------------------------------------------------------------------------
-def clean_plain_email(text: str) -> str:
-    """Strip Markdown inline-code backticks and **bold** / *italic* wrappers so
-    author emails paste cleanly into OJS without stray grave accents."""
-    if not text:
-        return ""
-    s = text.replace("`", "")
-    s = re.sub(
-        r"(^|[\s(])\*\*(?=\S)([^*\n]*?\S)\*\*(?=[\s).,;:!?]|$)",
-        r"\1\2",
-        s,
-        flags=re.MULTILINE,
-    )
-    s = re.sub(
-        r"(^|[\s(])\*(?=[A-Za-z])([^*\n]*?[A-Za-z0-9])\*(?=[\s).,;:!?]|$)",
-        r"\1\2",
-        s,
-        flags=re.MULTILINE,
-    )
-    return s
-
-
-def parse_email(text: str):
-    text = clean_plain_email(text)
-    chunks = re.split(r"\n={3,}\n", text)
-    preamble = chunks[0].strip()
-    options = []
-    pending = None
-    for chunk in chunks[1:]:
-        c = chunk.strip()
-        m = re.match(r"^OPTION\s+([AB])\s*[—\-–:]\s*(.+)$", c, re.IGNORECASE)
-        if m:
-            pending = (m.group(1).upper(), m.group(2).strip())
-        elif pending:
-            options.append({"letter": pending[0], "title": pending[1], "body": c})
-            pending = None
-    return preamble, options
-
-
 def split_issues(body: str):
     lines = body.splitlines()
     starts = [i for i, ln in enumerate(lines) if re.match(r"^\s*\d+\.\s", ln)]
@@ -403,43 +365,9 @@ def signal_cell(label: str, color: str, note: str = ""):
 
 
 def find_reports(path: Path):
-    reports = []
-    candidates = [
-        ("metacheck_run/metacheck_server_report.html", "Metacheck report"),
-        ("metacheck_run/metacheck_local_report.html", "Metacheck (local) report"),
-        ("ANNOTATED_manuscript.html", "Annotated manuscript"),
-        ("OUTCOMES.html", "Full outcomes summary"),
-    ]
-    for rel, label in candidates:
-        if (path / rel).exists():
-            reports.append((rel, label))
-    seen_regcheck = False
-    for sub in sorted(path.glob("regcheck/*.html")):
-        name = sub.name
-        if name == "regcheck_report.html":
-            reports.append((f"regcheck/{name}", "RegCheck preregistration report"))
-            seen_regcheck = True
-        elif name.startswith("regcheck_comparison_"):
-            reports.append((f"regcheck/{name}", f"RegCheck comparison ({name.stem.split('_')[-1]})"))
-    for sub in sorted(path.glob("metacheck_run/*.html")):
-        name = sub.name
-        if name.startswith(("chetameck_report_", "plagiarism_report_", "metacheck_", "regcheck_report")):
-            if sub.name in ("metacheck_server_report.html", "metacheck_local_report.html"):
-                continue
-            if name == "metacheck_ref_consistency.html":
-                label = "Reference consistency (metacheck)"
-            elif name.startswith("regcheck_report"):
-                if seen_regcheck:
-                    continue
-                label = "RegCheck preregistration report"
-            else:
-                label = name.split("_")[0].capitalize() + " report"
-            reports.append((f"metacheck_run/{name}", label))
-    for sub in sorted(path.glob("ReproAI*/REPROAI_REPORT*.html")):
-        reports.append((f"{sub.parent.name}/{sub.name}", "ReproAI reproducibility report"))
-    for sub in sorted(path.glob("ReproCrowd*/*.html")):
-        reports.append((f"{sub.parent.name}/{sub.name}", "ReproCrowd reproducibility report"))
-    return reports
+    links = [("ANNOTATED_manuscript.html", "Annotated manuscript"),
+             ("OUTCOMES.html", "Full outcomes summary")]
+    return [(rel, name) for rel, name in links if (path / rel).is_file()] + report_files(path)
 
 
 def extract_provenance(outcomes_html: str) -> dict:
@@ -455,12 +383,23 @@ def extract_provenance(outcomes_html: str) -> dict:
 
 
 def locate_report(path: Path, fname: str) -> str:
-    for p in path.rglob(fname):
-        rel_parts = p.relative_to(path).parts
-        if rel_parts and re.match(r"^v\d+$", rel_parts[0], re.IGNORECASE):
+    key = Path(fname)
+    if key.is_absolute() or ".." in key.parts:
+        return ""
+    if fname == "regcheck_report.html":
+        return _regcheck_report_rel(path)
+    matches = []
+    for p in path.rglob("*"):
+        rel = p.relative_to(path)
+        if p.name != key.name or not p.is_file() or re.fullmatch(r"v\d+", rel.parts[0], re.I):
             continue
-        return p.relative_to(path).as_posix()
-    return fname
+        if any(private_files.is_private(part) for part in rel.parts):
+            continue
+        if rel == key:
+            return rel.as_posix()
+        if len(key.parts) == 1:
+            matches.append(rel.as_posix())
+    return matches[0] if len(matches) == 1 else ""
 
 
 def _regcheck_result(path: Path) -> dict:
@@ -495,6 +434,7 @@ def checks_summary_html(path: Path, asset_prefix: str = "../") -> str:
     saw_rc = False
     for fname, result in (sj or {}).items():
         href = url_enc(locate_report(path, fname))
+        fname = Path(fname).name
         label = fname
         if fname.startswith("chetameck_report_"):
             label = "ChetaMeck"
@@ -504,7 +444,8 @@ def checks_summary_html(path: Path, asset_prefix: str = "../") -> str:
             label = "Plagiarism / text overlap"
         elif fname.startswith("regcheck_report"):
             label = "RegCheck (preregistration comparison)"
-            saw_rc = True
+            saw_rc = bool(href)
+            result = run_regcheck.report_summary(rc_data, str(result))
         elif fname.startswith("metacheck_ref_consistency"):
             label = "Reference consistency (metacheck)"
         elif fname.startswith("REPROAI_REPORT"):
@@ -518,6 +459,8 @@ def checks_summary_html(path: Path, asset_prefix: str = "../") -> str:
             res_html = '<span class="status status-amber">SETUP REQUIRED</span> ' + res_html
         icon = check_icons.icon_img(check_icons.engine_for_filename(fname), asset_prefix=asset_prefix)
         cell_inner = f'<span class="chk-cell">{icon}<a href="{href}" target="_blank">{html.escape(label)}</a></span>' if icon else f'<a href="{href}" target="_blank">{html.escape(label)}</a>'
+        if not href:
+            cell_inner = f"{html.escape(label)} (report unavailable)"
         rows.append(
             f'<tr><td>{cell_inner}</td>'
             f'<td>{res_html}</td></tr>')
@@ -1019,25 +962,43 @@ function cleanPlainEmail(s){
 }
 function collectEmails(){ return window.R2_SUB.emails || {}; }
 function currentText(letter){ var ta=document.getElementById('ta-'+letter); return ta?ta.value:''; }
-function saveEmail(letter){ try{ localStorage.setItem('r2-email-'+window.R2_SUB.id+'-'+letter, cleanPlainEmail(currentText(letter))); }catch(e){} }
+function emailKey(letter){
+  return 'r2-email-'+window.R2_SUB.id+'-'+letter+'-'+collectEmails()[letter].revision;
+}
+function issueBoxes(letter){
+  return Array.from(document.querySelectorAll('input[data-letter="'+letter+'"]'));
+}
+function saveEmail(letter){
+  var boxes=issueBoxes(letter);
+  var draft={text:currentText(letter), selected:boxes.map(function(b){return b.checked;})};
+  try{ localStorage.setItem(emailKey(letter), JSON.stringify(draft)); }catch(e){}
+}
 function restoreEmail(letter){
   try{
-    var key='r2-email-'+window.R2_SUB.id+'-'+letter;
-    var v=localStorage.getItem(key);
-    if(v!==null){
-      if(v.indexOf('`')!==-1){ localStorage.removeItem(key); return; }
-      document.getElementById('ta-'+letter).value=cleanPlainEmail(v);
-    }
+    var draft=JSON.parse(localStorage.getItem(emailKey(letter)));
+    var boxes=issueBoxes(letter);
+    if(!draft || typeof draft.text!=='string' || draft.selected.length!==boxes.length) return;
+    var ta=document.getElementById('ta-'+letter);
+    ta.value=draft.text; ta.dataset.restored='1';
+    boxes.forEach(function(b,i){ b.checked=draft.selected[i]; });
   }catch(e){}
 }
-function rebuild(letter){
-  var em=collectEmails()[letter]; if(!em) return;
-  var boxes=Array.prototype.slice.call(document.querySelectorAll('input[data-letter="'+letter+'"]'));
-  var sel=boxes.filter(function(b){return b.checked;});
-  var parts=[em.intro];
-  sel.forEach(function(b){ parts.push(em.issues[parseInt(b.dataset.idx,10)].text); });
-  if(em.outro){ parts.push(em.outro); }
-  document.getElementById('ta-'+letter).value=cleanPlainEmail(parts.filter(function(p){return p&&p.trim();}).join('\\n\\n'));
+function selectedEmail(letter){
+  var em=collectEmails()[letter], parts=[em.intro], number=0;
+  issueBoxes(letter).forEach(function(b){
+    if(b.checked) parts.push(em.issues[Number(b.dataset.idx)].text.replace(/^\\d+\\./, (++number)+'.'));
+  });
+  parts.push(em.outro);
+  return parts.filter(function(p){return p&&p.trim();}).join('\\n\\n');
+}
+function rebuild(letter,box){
+  var ta=document.getElementById('ta-'+letter);
+  if(ta.value!==ta.dataset.generated &&
+     !window.confirm('Changing the selection will replace your manual edits with the template text. Continue?')){
+    box.checked=!box.checked;
+    return;
+  }
+  ta.value=ta.dataset.generated=selectedEmail(letter);
   saveEmail(letter);
 }
 function copyEmail(letter){
@@ -1097,9 +1058,12 @@ function initEmails(){
   Object.keys(collectEmails()).forEach(function(letter){
     restoreEmail(letter);
     var ta=document.getElementById('ta-'+letter);
-    if(ta){ ta.addEventListener('input', function(){ saveEmail(letter); }); }
+    if(ta){
+      ta.dataset.generated=ta.dataset.restored ? selectedEmail(letter) : ta.value;
+      ta.addEventListener('input', function(){ saveEmail(letter); });
+    }
     var boxes=Array.prototype.slice.call(document.querySelectorAll('input[data-letter="'+letter+'"]'));
-    boxes.forEach(function(b){ b.addEventListener('change', function(){ rebuild(letter); }); });
+    boxes.forEach(function(b){ b.addEventListener('change', function(){ rebuild(letter,b); }); });
   });
 }
 document.addEventListener('DOMContentLoaded', function(){ initEmails(); initTocSpy(); });
@@ -1193,7 +1157,7 @@ def render_submission_check_badges(reports, asset_prefix: str = "../") -> str:
             continue
         rel, full_lbl = by_engine[key]
         href = url_enc(rel)
-        if key in check_icons.CHECK_LOGOS:
+        if key in check_icons.CHECK_ALTS:
             src = f"{asset_prefix}assets/checks/{key}.png"
             media = f'<img src="{html.escape(src)}" alt="{html.escape(short_label)} logo">'
         else:
@@ -1329,6 +1293,7 @@ def render_overview(submissions, out_dir: Path, base: str, logo: str):
     """Overview page (overview.html): sortable list of all active/published
     checked submissions with desk-stage signal and synced current status."""
     rows = []
+    prefix = html.escape(base.rstrip("/") + "/") if base else ""
     for s in sorted(submissions, key=lambda s: int(str(s["id"])), reverse=True):
         sid = html.escape(str(s["id"]))
         title_text = str(s.get("title", ""))
@@ -1341,16 +1306,16 @@ def render_overview(submissions, out_dir: Path, base: str, logo: str):
         date_str = html.escape(str(s.get("date", "")))
         vers = s.get("versions") or []
         if len(vers) > 1:
-            latest_href = html.escape(vers[-1]["site_rel"])
+            latest_href = prefix + html.escape(vers[-1]["site_rel"])
             vlinks = ", ".join(
-                f'<a href="{html.escape(v["site_rel"])}">{html.escape(v["key"])}</a>'
+                f'<a href="{prefix}{html.escape(v["site_rel"])}">{html.escape(v["key"])}</a>'
                 for v in vers
             )
             sub_cell = f'<a href="{latest_href}">{sid}</a><span class="signal-note">Versions: {vlinks}</span>'
             prev_dates = ", ".join(f'{v["key"]}: {v["date"]}' for v in vers[:-1])
             date_cell = f'{date_str} ({html.escape(vers[-1]["key"])})<span class="signal-note">{html.escape(prev_dates)}</span>'
         else:
-            sub_cell = f'<a href="{sid}/">{sid}</a>'
+            sub_cell = f'<a href="{prefix}{sid}/">{sid}</a>'
             date_cell = date_str
         if s.get("retrospective"):
             date_cell += ('<span class="signal-note" title="Run after the desk stage with the current pipeline and model setup; '
@@ -1417,11 +1382,11 @@ def render_howto(out_dir: Path):
     starter_prompt = (
         "Conduct the Replication Research (R2) initial editorial pre-submission check on my "
         "manuscript at <path/to/manuscript.pdf> and data/code at <path/to/data-and-code>. "
-        "Follow CHECK_RUNBOOK.md, AGENTS.md, and REPRO_STANDARDS.md in this repository. "
+        "Follow the screening steps in CHECK_RUNBOOK.md and REPRO_STANDARDS.md. Keep all outputs local. Do not commit, push or publish. "
         "Run _tools/run_checks.py (MetaCheck, ChetaMeck, PlagCheck, and RegCheck.app if configured), "
         "independently verify all reported statistics and code from raw data, check R2 open-peer-review "
         "unmasking, 3-decimal p-values/df/95% CIs, substantive Social Impact & Responsibility, and "
-        "label everything not checked. Write the report under results/precheck/."
+        "label everything not checked. Write the report under submission_tmp/precheck/."
     )
     js_howto = """
 function copyStarterPrompt(){
@@ -1627,15 +1592,14 @@ cp config.example.json config.json</code></pre>
       <li>
         <h3>Run the automated screening tools</h3>
         <p>Run MetaCheck (hosted server), ChetaMeck (GROBID, CrossRef, RetractionWatch, and PubPeer), PlagCheck (Europe PMC and OpenAlex), and RegCheck.app on a copy of your manuscript:</p>
-        <pre><code>python _tools/run_checks.py path/to/manuscript.pdf results/precheck/metacheck_run \
+        <pre><code>python _tools/run_checks.py path/to/manuscript.pdf submission_tmp/precheck/metacheck_run \
   --metacheck-server https://metacheckserve.metacheck.src.surf-hosted.nl</code></pre>
-        <p>HTML reports are written to <code>results/precheck/metacheck_run/</code> and <code>results/precheck/regcheck/</code>.</p>
+        <p>HTML reports are written to <code>submission_tmp/precheck/metacheck_run/</code> and <code>submission_tmp/precheck/regcheck/</code>.</p>
       </li>
       <li>
         <h3>Build the HTML summary locally</h3>
-        <p>Generate the summary page and annotated manuscript locally to inspect flagged passages before submitting:</p>
-        <pre><code>python _tools/build_outcomes.py --out results/precheck --manuscript path/to/manuscript.pdf --title &quot;Your Manuscript Title&quot;
-python _tools/annotate_manuscript.py --xml results/precheck/metacheck_run/manuscript.xml --out results/precheck/ANNOTATED_manuscript.html</code></pre>
+        <p>Generate a local tools-only summary. The editorial checklist is unassessed. Annotations need findings and the XML file.</p>
+        <pre><code>python _tools/build_outcomes.py --tools-only --out submission_tmp/precheck --title &quot;Your Manuscript Title&quot;</code></pre>
       </li>
     </ol>
   </section>
@@ -1656,7 +1620,7 @@ cp config.example.json config.json</code></pre>
       </li>
       <li>
         <h3>Open the repository in a coding agent and run the starter prompt</h3>
-        <p>Open <code>initialcheck</code> in your coding agent (e.g., Claude Code, Codex, OpenCode, or Antigravity) and paste this prompt (adapted from <code>prompt.txt</code>). The agent runs <code>_tools/run_checks.py</code>, re-executes your analysis scripts from raw data, checks the 25-item checklist, and writes all reports under <code>results/precheck/</code>:</p>
+        <p>Open <code>initialcheck</code> in your coding agent (e.g., Claude Code, Codex, OpenCode, or Antigravity) and paste this prompt (adapted from <code>prompt.txt</code>). The agent runs <code>_tools/run_checks.py</code>, re-executes your analysis scripts from raw data, checks the 25-item checklist, and writes all reports under <code>submission_tmp/precheck/</code>:</p>
         <div class="prompt-box">
           <div class="copy-bar">
             <span class="note">Starter prompt for local pre-submission check</span>
@@ -1667,7 +1631,7 @@ cp config.example.json config.json</code></pre>
       </li>
       <li>
         <h3>Inspect the generated reports</h3>
-        <p>Open <code>results/precheck/OUTCOMES.html</code>, <code>ANNOTATED_manuscript.html</code>, and <code>ReproAI check/REPROAI_REPORT.html</code> in your browser to review all flagged passages and verification results before submitting.</p>
+        <p>Open <code>submission_tmp/precheck/OUTCOMES.html</code>, <code>ANNOTATED_manuscript.html</code>, and <code>ReproAI check/REPROAI_REPORT.html</code> in your browser to review all flagged passages and verification results before submitting.</p>
       </li>
     </ol>
   </section>
@@ -1700,7 +1664,7 @@ def issue_label(text: str) -> str:
     return first
 
 
-def render_email_block(letter, opt, sid):
+def render_email_block(letter, opt):
     parsed = split_issues(opt["body"])
     issues = parsed["issues"]
     labels = []
@@ -1750,7 +1714,9 @@ def render_version_bar(versions: list, cur_key: str, root_rel: str) -> str:
 
 
 def render_submission(sid, path, base, out_dir, root_rel="../", versions=None, cur_ver="v1", sheet_status=None):
-    findings = read_json(path / "findings.json")
+    findings = next((v["findings"] for v in versions or [] if v["key"] == cur_ver), None)
+    if findings is None:
+        findings = load_checklist(path / "findings.json")
     oc = path / "OUTCOMES.html"
     oc_text = oc.read_text(encoding="utf-8") if oc.exists() else ""
     title = extract_title(oc_text) or str(sid)
@@ -1790,10 +1756,15 @@ def render_submission(sid, path, base, out_dir, root_rel="../", versions=None, c
     else:
         rows_html = ""
 
+    reports = find_reports(path)
+
     # Editorial assessment
     ea = path / "Editorial_Assessment.md"
     if ea.exists():
         ea_html = f'<div class="assessment">{md_to_html(ea.read_text(encoding="utf-8"))}</div>'
+        if reports:
+            # Pages has no directory listings for the report folders.
+            ea_html = re.sub(r'href="(?:\./)?(?:metacheck_run|regcheck)/"', 'href="#documents"', ea_html)
         ea_btns = ('<div class="email-actions"><a class="btn" href="Editorial_Assessment.md" '
                    'download>Download .md</a></div>')
     else:
@@ -1804,17 +1775,18 @@ def render_submission(sid, path, base, out_dir, root_rel="../", versions=None, c
     email_html = ""
     email_js = ""
     if email_file.exists():
-        preamble, options = parse_email(email_file.read_text(encoding="utf-8"))
+        options = parse_email(email_file.read_text(encoding="utf-8-sig"))
         emails_js = {}
         blocks = []
         for opt in options:
             letter = opt["letter"]
             parsed = split_issues(opt["body"])
-            emails_js[letter] = {"intro": parsed["intro"], "issues": parsed["issues"],
-                                 "outro": parsed["outro"]}
-            blocks.append(render_email_block(letter, opt, sid))
+            parsed["revision"] = hashlib.sha256(opt["body"].encode()).hexdigest()[:16]
+            emails_js[letter] = parsed
+            blocks.append(render_email_block(letter, opt))
         email_html = "".join(blocks)
-        email_js = (f"<script>window.R2_SUB={{id:{json.dumps(storage_id)},emails:{json.dumps(emails_js)}}};</script>")
+        data = json.dumps({"id": storage_id, "emails": emails_js}).replace("<", r"\u003c")
+        email_js = f"<script>window.R2_SUB={data};</script>"
 
     # Checks summary + outcomes + build provenance + optional RegCheck setup banner
     checks_html = checks_summary_html(path, asset_prefix=root_rel)
@@ -1831,7 +1803,6 @@ def render_submission(sid, path, base, out_dir, root_rel="../", versions=None, c
         prov_html = '<div class="r2-provenance">' + "".join(prov_parts) + "</div>"
 
     # Documents / reports
-    reports = find_reports(path)
     doc_html = document_links(path, reports, asset_prefix=root_rel) if (reports or (path / "manuscript.pdf").exists()) else ""
 
     # Assemble page sections (in order) for the floating TOC
@@ -1924,8 +1895,10 @@ def iter_submissions(results_dir: Path):
     if not results_dir.exists():
         return
     for p in sorted(results_dir.iterdir()):
-        if not p.is_dir() or p.name.startswith("."):
+        if not p.is_dir() or not re.fullmatch(r"[0-9]+", p.name):
             continue
+        if p.is_symlink():
+            raise ValueError(f"Expected a submission directory, found a symlink: {p}")
         if (p / "OUTCOMES.html").exists() or (p / "findings.json").exists():
             yield p.name, p
 
@@ -1993,6 +1966,11 @@ def find_version_dirs(path: Path) -> list:
 
 def build(results_dir: Path, out_dir: Path, base: str, logo: Path,
           sheet_url: str = SHEET_CSV_URL, fetch_sheet: bool = True, update_cache: bool = False):
+    results_dir, out_dir = results_dir.resolve(), out_dir.resolve()
+    if not results_dir.is_dir():
+        raise ValueError(f"Missing results directory: {results_dir}")
+    if results_dir.is_relative_to(out_dir) or out_dir.is_relative_to(results_dir):
+        raise ValueError("Results and site output directories must not overlap")
     out_dir.mkdir(parents=True, exist_ok=True)
     sheet_statuses = load_sheet_statuses(
         sheet_url=sheet_url, cache_path=SHEET_CACHE_PATH,
@@ -2001,7 +1979,7 @@ def build(results_dir: Path, out_dir: Path, base: str, logo: Path,
     submissions = []
     skipped = []
     for sid, path in iter_submissions(results_dir):
-        sid_key = str(int(sid)) if str(sid).isdigit() else str(sid)
+        sid_key = str(int(sid))
         st_info = sheet_statuses.get(sid_key)
         dest = out_dir / sid
         if st_info and st_info.get("bucket") in ("declined", "withdrawn"):
@@ -2010,11 +1988,7 @@ def build(results_dir: Path, out_dir: Path, base: str, logo: Path,
             skipped.append((sid, st_info.get("bucket")))
             print(f"Excluding submission {sid} (sheet status: {st_info.get('bucket')}).")
             continue
-        if dest.exists():
-            shutil.rmtree(dest)
-        shutil.copytree(path, dest, ignore=private_files.copytree_ignore)
-
-        v1_findings = read_json(path / "findings.json")
+        v1_findings = load_checklist(path / "findings.json")
         ver_dirs = find_version_dirs(path)
         versions = [{
             "num": 1,
@@ -2026,7 +2000,7 @@ def build(results_dir: Path, out_dir: Path, base: str, logo: Path,
             "findings": v1_findings,
         }]
         for vnum, vkey, vpath in ver_dirs:
-            vf = read_json(vpath / "findings.json")
+            vf = load_checklist(vpath / "findings.json")
             versions.append({
                 "num": vnum,
                 "key": vkey,
@@ -2037,6 +2011,9 @@ def build(results_dir: Path, out_dir: Path, base: str, logo: Path,
                 "findings": vf,
             })
 
+        if dest.exists():
+            shutil.rmtree(dest)
+        shutil.copytree(path, dest, ignore=private_files.copytree_ignore)
         render_submission(sid, path, base, dest, root_rel="../", versions=versions, cur_ver="v1", sheet_status=st_info)
         for v in versions[1:]:
             vdest = dest / v["key"]
@@ -2108,7 +2085,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", default=str(REPO_ROOT / "results"))
     ap.add_argument("--out", default=str(REPO_ROOT / "_site"))
-    ap.add_argument("--base", default="")
+    ap.add_argument("--base", default="", help="Prefix the overview links to submissions, e.g. /initialcheck/")
     ap.add_argument("--logo", default=str(REPO_ROOT / "logo.png"))
     ap.add_argument("--sheet-url", default=SHEET_CSV_URL)
     ap.add_argument("--no-sheet-fetch", action="store_true",

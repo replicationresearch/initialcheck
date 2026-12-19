@@ -27,12 +27,11 @@ Read `CHECK_RUNBOOK.md` for the full SOP. This file is the short version.
    `regcheck_url`, `regcheck_api_key` (never commit keys),
    `regcheck_dimension_set`, and `regcheck_visibility`. Only `metacheck_dir`
    is strictly needed by the scripts; the rest are for the runbook commands.
-3. Check you can import the metacheck pipeline:
+3. From the repository root, use the pipeline environment to check the
+   configured `metacheck_dir` and imports. The help command only prints usage.
    ```bash
-   <python> _tools/run_checks.py --help
+   python -c "import sys; sys.path.insert(0, '_tools'); import run_checks; run_checks.load_pipeline()"
    ```
-   This prints the usage (and confirms `metacheck_dir` resolves). It will exit
-   with an error if `metacheck_dir` is missing.
 
 Dependencies (all external, documented in `CHECK_RUNBOOK.md` §1):
 - **metacheck** (R package / ScienceVerse server) + **ChetaMeck** (Python) + **PlagCheck** — via the metacheck venv.
@@ -88,8 +87,8 @@ given the manuscript + data/code at an external path or URL.
 3. **Run the checks** following `CHECK_RUNBOOK.md` Steps 1–4, writing all reports
    into `results/<submission-id>/`:
    - `metacheck_run/` (metacheck + ChetaMeck + plagiarism HTML/JSON/XML;
-     `metacheck_ref_consistency.html` is the reference-consistency report;
-     `regcheck_report.html` + `regcheck_result.json` when `RegCheck.app` ran
+     `metacheck_ref_consistency.html` is the reference-consistency report)
+   - `regcheck/` (`regcheck_report.html` + `regcheck_result.json` when `RegCheck.app` ran
      or when setup was missing)
    - **If `regcheck_result.json` has `"status": "skipped_no_api_key"`:** leave the
      generated setup-required notice in `regcheck_report.html` and
@@ -119,10 +118,10 @@ given the manuscript + data/code at an external path or URL.
    markers, because editors paste `Email_to_authors.txt` directly into OJS where
    grave accents render as stray diacritics). Open Option A with:
    `Thank you for submitting "[Title]" to Replication Research. Your [replication type] of [Author (Year)] fits the journal's scope well. We have completed our initial editorial assessment (for details see https://zenodo.org/records/18229852) and would like you to revise the following points before we send it out for peer review. Please submit your revised manuscript alongside a point-by-point response letter in the journal system and update the preprint accordingly. I understand that this is quite a long list, please do not hesitate to reach out if anything is unclear.`
-6. **Generate** `OUTCOMES.html` (Step 7) and `ANNOTATED_manuscript.html`
-   (Step 8).
-7. **Add the manuscript** (when public preprint/open license permits): copy the
+6. **Add the manuscript** (when public preprint/open license permits): copy the
    manuscript PDF into `results/<submission-id>/` as `manuscript.pdf`.
+7. **Generate** `ANNOTATED_manuscript.html` (Step 7), then `OUTCOMES.html`
+   (Step 8) so the summary links to the completed files.
 
 ### Required files in `results/<submission-id>/`
 
@@ -136,7 +135,7 @@ given the manuscript + data/code at an external path or URL.
 | `summaries.json` | One-line result per check report |
 | `Initial Checks _ R2 (FILLED).docx` | The filled editorial form |
 | `ANNOTATED_manuscript.html` | Manuscript with findings highlighted |
-| `metacheck_run/` | metacheck + ChetaMeck + plagiarism + RegCheck reports |
+| `metacheck_run/` | metacheck + ChetaMeck + plagiarism reports |
 | `regcheck/` | Standalone `regcheck_report.html` + `regcheck_result.json` |
 | `ReproAI check/` | ReproAI report + reusable `.R` / `.py` verification scripts & JSON artifacts |
 

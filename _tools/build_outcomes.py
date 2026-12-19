@@ -30,8 +30,9 @@ Usage (run with the metacheck .venv Python):
         [--agent "opencode"] [--model "DeepSeek-V4-Flash"] [--prompter "Lukas"]
         [--summaries path/to/summaries.json]
 """
-import argparse, datetime, json, os, re, sys, html
+import argparse, datetime, json, re, sys, html
 from pathlib import Path
+from urllib.parse import quote
 
 _TOOLS_DIR = Path(__file__).resolve().parent
 if str(_TOOLS_DIR) not in sys.path:
@@ -41,52 +42,15 @@ import check_icons  # noqa: E402
 import private_files  # noqa: E402
 import ai_disclaimer  # noqa: E402
 
-STATUS_ALIASES = {"BEFORE": "REVISE", "AFTER": "LATER", "NOTCHK": "NOT CHECKED"}
-
-
-def normalize_status(raw: str) -> str:
-    s = str(raw or "").strip().upper()
-    return STATUS_ALIASES.get(s, s)
-
-# Filename pattern -> (section label, kind)
-CHECK_PATTERNS = [
-    (r"^metacheck_server_report\.html$", "Metacheck (remote server)", "report"),
-    (r"^metacheck_report_.*\.html$", "Metacheck (local)", "report"),
-    (r"^metacheck_ref_consistency\.html$", "Reference consistency (metacheck)", "report"),
-    (r"^chetameck_report_.*\.html$", "ChetaMeck", "report"),
-    (r"^plagiarism_report_.*\.html$", "Plagiarism / text overlap", "report"),
-    (r"^regcheck_report\.html$", "RegCheck (preregistration comparison)", "report"),
-    (r"^REPROCROWD.*\.html$", "ReproCrowd reproducibility", "report"),
-    (r"^AUSGABE\.htm$", "SPSS output (author)", "report"),
-]
-REPRO = r"^REPROAI_REPORT\.html$"
-
-
-def find_report(out_dir):
-    out_dir = Path(out_dir)
-    files = [
-        p for p in out_dir.rglob("*")
-        if p.is_file() and not private_files.is_private(p.name) and not re.match(r"^v\d+$", p.relative_to(out_dir).parts[0], re.IGNORECASE)
-    ]
-    found = {}
-    for p in files:
-        name = p.name
-        rel = p.relative_to(out_dir).as_posix()
-        for pat, label, kind in CHECK_PATTERNS:
-            if re.match(pat, name):
-                found.setdefault("checks", []).append((rel, label))
-                break
-        else:
-            if re.match(REPRO, name):
-                found.setdefault("checks", []).append((rel, "ReproAI reproducibility"))
-    return found
+from findings import load_checklist, normalize_status
+from report_inputs import parse_email, report_files
 
 
 def load_summaries(out_dir, explicit):
     p = Path(explicit) if explicit else Path(out_dir) / "summaries.json"
     if p.exists():
         try:
-            return json.loads(p.read_text(encoding="utf-8"))
+            return json.loads(p.read_text(encoding="utf-8-sig"))
         except Exception:
             return {}
     # starter template
@@ -95,57 +59,19 @@ def load_summaries(out_dir, explicit):
     return template
 
 
-def clean_plain_email(text: str) -> str:
-    """Strip Markdown inline-code backticks and **bold** / *italic* wrappers so
-    author emails paste cleanly into OJS without stray grave accents."""
-    if not text:
-        return ""
-    s = text.replace("`", "")
-    s = re.sub(
-        r"(^|[\s(])\*\*(?=\S)([^*\n]*?\S)\*\*(?=[\s).,;:!?]|$)",
-        r"\1\2",
-        s,
-        flags=re.MULTILINE,
-    )
-    s = re.sub(
-        r"(^|[\s(])\*(?=[A-Za-z])([^*\n]*?[A-Za-z0-9])\*(?=[\s).,;:!?]|$)",
-        r"\1\2",
-        s,
-        flags=re.MULTILINE,
-    )
-    return s
-
-
 def email_templates(out_dir):
-    txt = ""
     for name in ("Email_to_authors.txt", "email_to_authors.txt", "Email_to_authors.md"):
-        p = Path(out_dir) / name
-        if p.exists():
-            txt = clean_plain_email(p.read_text(encoding="utf-8"))
-            break
-    if not txt:
-        return [], []
-    # The file separates Option A and Option B with lines of '=' characters.
-    # The header line and the body often land in two adjacent parts, so join
-    # them (unless the part already contains the body).
-    parts = re.split(r"\n=+\n", txt)
-    a_txt = b_txt = ""
-    for i, part in enumerate(parts):
-        s = part.strip()
-        if s.startswith("OPTION A") and not a_txt:
-            a_txt = s
-            if "Subject:" not in a_txt and i + 1 < len(parts):
-                a_txt += "\n\n" + parts[i + 1].strip()
-        elif s.startswith("OPTION B") and not b_txt:
-            b_txt = s
-            if "Subject:" not in b_txt and i + 1 < len(parts):
-                b_txt += "\n\n" + parts[i + 1].strip()
-    return a_txt, b_txt
+        path = out_dir / name
+        if path.exists():
+            options = parse_email(path.read_text(encoding="utf-8-sig"))
+            letters = {o["letter"]: o["header"] + "\n\n" + o["body"] for o in options}
+            return letters.get("A", ""), letters.get("B", "")
+    return "", ""
 
 
 def link(path, out_dir, label):
-    rel = os.path.relpath(path, out_dir).replace("\\", "/")
-    return f'<a href="{html.escape(rel)}">{html.escape(label)}</a>'
+    rel = Path(path).resolve().relative_to(Path(out_dir).resolve()).as_posix()
+    return f'<a href="{quote(rel)}">{html.escape(label)}</a>'
 
 
 def copy_logo(out_dir, logo_arg):
@@ -170,52 +96,6 @@ def copy_logo(out_dir, logo_arg):
         return None
 
 
-def outcomes_sections(out_dir):
-    """Read the optional editorial-summary sections from findings.json."""
-    try:
-        f = json.loads((Path(out_dir) / "findings.json").read_text(encoding="utf-8"))
-    except Exception:
-        return []
-    secs = f.get("outcomes", [])
-    if not isinstance(secs, list):
-        return []
-    out = []
-    for s in secs:
-        if not isinstance(s, dict):
-            continue
-        title = (s.get("title") or "").strip()
-        items = s.get("items", [])
-        if isinstance(items, str):
-            items = [items]
-        if title:
-            out.append({"title": title, "items": [i for i in items if str(i).strip()]})
-    return out
-
-
-def not_met_rows(out_dir):
-    """Return the findings.json form rows whose status is not MET.
-
-    Returns a list of ``(item, status, comment)`` tuples, in insertion order.
-    ``status`` is the uppercased raw status (e.g. BEFORE / NOTCHK / ...).
-    """
-    try:
-        f = json.loads((Path(out_dir) / "findings.json").read_text(encoding="utf-8"))
-    except Exception:
-        return []
-    rows = f.get("rows", {})
-    if not isinstance(rows, dict):
-        return []
-    out = []
-    for name, v in rows.items():
-        if not isinstance(v, dict):
-            continue
-        status = normalize_status(v.get("status", ""))
-        comment = str(v.get("comment", "")).strip()
-        if status != "MET":
-            out.append((name, status, comment))
-    return out
-
-
 def status_badge(status):
     """Return an HTML badge span for a findings.json row status."""
     norm = normalize_status(status)
@@ -227,12 +107,6 @@ def status_badge(status):
         "N/A": "notchk",
     }.get(norm, "other")
     return f'<span class="badge {cls}">{html.escape(norm)}</span>'
-
-
-def slugify(text):
-    """A slug suitable for an HTML fragment id."""
-    text = re.sub(r"[^A-Za-z0-9]+", "-", text).strip("-").lower()
-    return text or "section"
 
 
 def regcheck_setup_banner(out_dir: Path) -> str:
@@ -252,11 +126,20 @@ def main():
     ap.add_argument("--model", default="")
     ap.add_argument("--prompter", default="")
     ap.add_argument("--summaries", default=None)
+    ap.add_argument("--tools-only", action="store_true", help="Show tool reports without assessing the checklist")
     args = ap.parse_args()
 
     out_dir = Path(args.out)
+    try:
+        findings = {} if args.tools_only else load_checklist(out_dir / "findings.json")
+    except ValueError as exc:
+        ap.error(str(exc))
+    if args.manuscript:
+        manuscript = Path(args.manuscript).resolve()
+        if not manuscript.is_file() or not manuscript.is_relative_to(out_dir.resolve()):
+            ap.error("--manuscript must be an existing file inside the output folder")
     summ = load_summaries(out_dir, args.summaries)
-    checks = find_report(out_dir).get("checks", [])
+    checks = report_files(out_dir)
     # sort: metacheck server, metacheck local, chetameck, plagiarism, regcheck, reproai
     order = ["metacheck_server_report", "metacheck_report", "metacheck_ref_consistency",
              "chetameck_report", "plagiarism_report", "regcheck_report", "REPROAI_REPORT"]
@@ -264,36 +147,36 @@ def main():
                                     if Path(c[0]).name.startswith(k)), 99))
 
     a_tpl, b_tpl = email_templates(out_dir)
-    secs = outcomes_sections(out_dir)
-    notmet = not_met_rows(out_dir)
+    secs = findings.get("outcomes", [])
+    notmet = [(name, row["status"], row["comment"]) for name, row in findings.get("rows", {}).items()
+              if row["status"] != "MET"]
 
     rows = []
     for rel, label in checks:
-        summary = summ.get(Path(rel).name, "").strip()
+        summary = summ.get(rel, summ.get(Path(rel).name, "")).strip()
         rc_data = None
         if Path(rel).name == "regcheck_report.html":
             rc_json = (out_dir / rel).parent / "regcheck_result.json"
             if rc_json.exists():
                 try:
-                    rc_data = json.loads(rc_json.read_text(encoding="utf-8"))
+                    rc_data = json.loads(rc_json.read_text(encoding="utf-8-sig"))
                 except Exception:
                     rc_data = None
-        if not summary and rc_data:
-            summary = str(rc_data.get("summary_text") or "").strip()
+            summary = run_regcheck.report_summary(rc_data, summary)
         if not summary:
             summary = "See the report for details."
         summary_html = html.escape(summary)
         if rc_data and rc_data.get("status") == "skipped_no_api_key":
             summary_html = '<span class="badge revise">SETUP REQUIRED</span> ' + summary_html
         icon = check_icons.icon_img(check_icons.engine_for_filename(rel), asset_prefix="inline")
-        cell_html = f'<span class="chk-cell">{icon}<a href="{html.escape(rel)}">{html.escape(label)}</a></span>' if icon else f'<a href="{html.escape(rel)}">{html.escape(label)}</a>'
+        cell_html = f'<span class="chk-cell">{icon}<a href="{quote(rel)}">{html.escape(label)}</a></span>' if icon else f'<a href="{quote(rel)}">{html.escape(label)}</a>'
         rows.append(
             f'<tr><td>{cell_html}</td>'
             f'<td>{summary_html}</td></tr>')
 
     # other documents
     docs = []
-    if args.manuscript and Path(args.manuscript).exists():
+    if args.manuscript:
         docs.append(link(args.manuscript, out_dir, "Manuscript (PDF)"))
     for name, label in [
         ("Editorial_Assessment.md", "Editorial assessment"),
@@ -356,14 +239,11 @@ def main():
 
     # desk-stage signal
     signal = ""
-    try:
-        f = json.loads((out_dir / "findings.json").read_text(encoding="utf-8"))
-        for line in f.get("summary", []):
-            m = re.search(r"Desk-stage signal:\s*(.+)", line)
-            if m:
-                signal = m.group(1)
-    except Exception:
-        pass
+    for line in findings.get("summary", []):
+        m = re.search(r"Desk-stage signal:\s*(.+)", line)
+        if m:
+            signal = m.group(1)
+            break
 
     date = args.date or datetime.date.today().isoformat()
     title = html.escape(args.title or "Submission initial checks")
@@ -386,7 +266,9 @@ def main():
         '<span><span class="badge notchk">N/A</span> Not applicable</span>'
         '</div>'
     )
-    if notmet:
+    if args.tools_only:
+        notmet_html = '<h3 id="not-met">Initial-checks form</h3><p>Editorial checklist not assessed.</p>'
+    elif notmet:
         nm_rows = "".join(
             f'<tr><td>{status_badge(s)}</td><td>{html.escape(n)}</td>'
             f'<td>{html.escape(c)}</td></tr>' for n, s, c in notmet)
@@ -444,7 +326,7 @@ def main():
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Initial checks - {title}</title>
-<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="icon" type="image/png" href="{check_icons.favicon()}">
 <style>
 :root{{
   --accent:#009dd0;          /* R2 logo cornflower blue */
@@ -611,7 +493,7 @@ hr{{border:none;border-top:2px solid var(--accent);margin:1.5rem 0}}
 {toc_html}
 <main class="content">
 {ai_disclaimer.disclaimer_html()}
-{ai_disclaimer.retrospective_html(ai_disclaimer.retrospective_info_from_dir(out_dir))}
+{ai_disclaimer.retrospective_html(ai_disclaimer.retrospective_info(findings))}
 {regcheck_banner}
 <h2 id="documents">Documents</h2>
 <ul>{doc_list}</ul>

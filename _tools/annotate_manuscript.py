@@ -14,9 +14,9 @@ Usage (run with the metacheck .venv Python):
         [--submission 10441] [--date 2026-10-30]
 
 If --findings is omitted, the tool auto-discovers ``risk_register.json`` and
-``findings.json`` next to the XML (in the submission's output folder).
+``findings.json`` in the submission's output folder.
 """
-import argparse, datetime, html, json, os, re, sys
+import argparse, datetime, html, re, sys
 from pathlib import Path
 
 import lxml.etree as ET
@@ -25,6 +25,8 @@ _TOOLS_DIR = Path(__file__).resolve().parent
 if str(_TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(_TOOLS_DIR))
 import ai_disclaimer  # noqa: E402
+import check_icons
+from findings import read_record, validate_checklist
 
 
 # ---------------------------------------------------------------------------
@@ -35,7 +37,6 @@ SEV_COLOR = {
     "MET": "green", "REVISE": "yellow", "BEFORE": "yellow",
     "LATER": "blue", "AFTER": "blue", "NOT CHECKED": "grey", "NOTCHK": "grey", "N/A": "grey",
 }
-STATUS_ALIASES = {"BEFORE": "REVISE", "AFTER": "LATER", "NOTCHK": "NOT CHECKED"}
 
 
 def local(tag):
@@ -162,19 +163,6 @@ def render_body(body):
     return items
 
 
-def render_back(back):
-    """Render the references section as a single collapsible item."""
-    items = []
-    for el in back:
-        tag = local(el.tag)
-        if tag == "div":
-            for sub in el:
-                items.append(build_item(sub))
-        else:
-            items.append(build_item(el))
-    return items
-
-
 # ---------------------------------------------------------------------------
 # Highlighting
 # ---------------------------------------------------------------------------
@@ -189,14 +177,29 @@ def make_searchable(plain):
             sb.append(" ")
             mp.append(i)
         else:
-            sb.append(ch.lower())
-            mp.append(i)
+            lower = ch.lower()
+            sb.extend(lower)
+            mp.extend([i] * len(lower))
     return "".join(sb), mp
 
 
-def apply_marks(runs, marks):
+def apply_marks(runs, marks, mark_counts):
     """Apply marks (list of {start,end,find_id} in plain coords) to a run list.
     Returns the highlighted inner HTML."""
+    def highlight(text, matches):
+        # Shared spans have a single click target and a fragment for every card.
+        ids = [m["find_id"] for m in matches]
+        if not ids:
+            return text
+        anchors = []
+        for fid in ids:
+            if fid not in mark_counts:
+                anchors.append(f'<span id="mark-{fid}"></span>')
+            mark_counts[fid] = mark_counts.get(fid, 0) + 1
+        color = matches[0]["color"]
+        return ("".join(anchors) +
+                f'<mark class="h-{color}" data-find="{" ".join(ids)}">{text}</mark>')
+
     marks = sorted(marks, key=lambda m: (m["start"], m["end"]))
     out = []
     pos = 0
@@ -209,8 +212,7 @@ def apply_marks(runs, marks):
             out.append(run["html"])
             continue
         if run.get("inline"):
-            fid = rel[0]["find_id"]
-            out.append(f'<mark class="h-{fid}" data-find="{fid}">{run["html"]}</mark>')
+            out.append(highlight(run["html"], rel))
             continue
         cuts = sorted({rs, re} |
                       {max(rs, m["start"]) for m in rel} |
@@ -220,13 +222,7 @@ def apply_marks(runs, marks):
             if b <= a:
                 continue
             seg = run["plain"][a - rs: b - rs]
-            fid = next((m["find_id"] for m in rel
-                        if m["start"] <= a and m["end"] >= b), None)
-            h = escape(seg)
-            if fid:
-                out.append(f'<mark class="h-{fid}" data-find="{fid}">{h}</mark>')
-            else:
-                out.append(h)
+            out.append(highlight(escape(seg), [m for m in rel if m["start"] <= a and m["end"] >= b]))
     return "".join(out)
 
 
@@ -274,56 +270,66 @@ def slug(s):
 def load_findings(paths):
     cards = []
     for p in paths:
-        if not Path(p).exists():
-            print(f"  [skip] findings file not found: {p}")
-            continue
-        data = json.loads(Path(p).read_text(encoding="utf-8"))
-        if isinstance(data, dict) and isinstance(data.get("findings"), list):
-            # ReproAI risk_register.json
-            for f in data["findings"]:
-                body = escape(f.get("evidence", "")).replace("\n", "<br>")
-                for k in ("impact", "fix"):
-                    if f.get(k):
+        data = read_record(p)
+        if isinstance(data, dict) and "rows" in data:
+            validate_checklist(data, p)
+        else:
+            risks = data.get("findings") if isinstance(data, dict) else data
+            if not isinstance(risks, list):
+                raise ValueError(f"{p}: expected checklist rows or a list of findings")
+            for f in risks:
+                if not isinstance(f, dict) or not f.get("id"):
+                    raise ValueError(f"{p}: expected a finding with an id")
+                title = f.get("title") or f.get("claim") or ""
+                evidence = f.get("evidence") or f.get("detail") or ""
+                body = escape(evidence).replace("\n", "<br>")
+                for k in ("detail", "impact", "fix", "recommendation"):
+                    if f.get(k) and f[k] != evidence:
                         body += f"<br><br><strong>{k.capitalize()}:</strong> " \
                                 f"{escape(f[k]).replace(chr(10), '<br>')}"
+                texts = (title, evidence, f.get("detail") if f.get("detail") != evidence else "")
                 cards.append({
-                    "id": f.get("id") or "ADV",
-                    "severity": (f.get("severity") or "").upper(),
-                    "title": f.get("title") or "",
+                    "id": str(f["id"]),
+                    "severity": (f.get("severity") or f.get("sev") or "").upper(),
+                    "title": title,
                     "body": body,
                     "source": "ReproAI reproducibility",
-                    "anchors": extract_quotes(f.get("title"), f.get("evidence")) +
-                               extract_refs(f.get("title"), f.get("evidence")),
+                    "anchors": extract_quotes(*texts) + extract_refs(*texts),
                 })
-        if isinstance(data, dict) and isinstance(data.get("rows"), dict):
-            for task, r in data["rows"].items():
-                raw_st = (r.get("status") or "").strip().upper()
-                st = STATUS_ALIASES.get(raw_st, raw_st)
-                comment = r.get("comment", "")
-                body = escape(comment).replace("\n", "<br>")
-                cards.append({
-                    "id": slug(task),
-                    "severity": st,
-                    "title": task,
-                    "body": body,
-                    "source": "Editorial form / desk check",
-                    "anchors": extract_quotes(task, comment) + extract_refs(task, comment),
-                })
-        if isinstance(data, dict) and isinstance(data.get("outcomes"), list):
-            for o in data["outcomes"]:
-                title = (o.get("title") or "").strip()
-                items = o.get("items", [])
-                if isinstance(items, str):
-                    items = [items]
-                body = "<br>".join(html.escape(str(i)) for i in items)
-                cards.append({
-                    "id": slug(title) or "outcome",
-                    "severity": "INFO",
-                    "title": title or "Editorial summary",
-                    "body": body,
-                    "source": "Editorial summary",
-                    "anchors": [],
-                })
+            continue
+        for task, r in data["rows"].items():
+            st = r["status"]
+            comment = r.get("comment", "")
+            body = escape(comment).replace("\n", "<br>")
+            cards.append({
+                "id": slug(task),
+                "severity": st,
+                "title": task,
+                "body": body,
+                "source": "Editorial form / desk check",
+                "anchors": extract_quotes(task, comment) + extract_refs(task, comment),
+            })
+        for o in data.get("outcomes", []):
+            title = (o.get("title") or "").strip()
+            items = o.get("items", [])
+            body = "<br>".join(html.escape(str(i)) for i in items)
+            cards.append({
+                "id": slug(title) or "outcome",
+                "severity": "INFO",
+                "title": title or "Editorial summary",
+                "body": body,
+                "source": "Editorial summary",
+                "anchors": [],
+            })
+    used = set()
+    for card in cards:
+        base = slug(card["id"])
+        key, index = base, 1
+        while key in used:
+            index += 1
+            key = f"{base}-{index}"
+        used.add(key)
+        card["key"] = key
     return cards
 
 
@@ -355,7 +361,8 @@ def main():
                 findings_paths.append(str(cand))
         # a ReproAI risk_register may live in a subfolder (e.g. "ReproAI check")
         if not any(p.endswith("risk_register.json") for p in findings_paths):
-            rr = sorted(out_dir.rglob("risk_register.json"))
+            rr = sorted(p for p in out_dir.rglob("risk_register.json")
+                        if not re.fullmatch(r"v\d+", p.relative_to(out_dir).parts[0], re.I))
             if rr:
                 findings_paths.append(str(rr[0]))
 
@@ -365,7 +372,7 @@ def main():
     back = root.find(".//{*}back")
 
     body_items = render_body(body)
-    refs_items = render_back(back) if back is not None else []
+    refs_items = render_body(back) if back is not None else []
 
     cards = load_findings(findings_paths)
     print(f"Loaded {len(cards)} finding cards.")
@@ -380,16 +387,18 @@ def main():
         if item["kind"] == "heading" and item.get("n"):
             heading_n.setdefault(str(item["n"]), i)
 
-    def search_all(text):
+    def search_all(text, numbered=False):
         """Return list of (chunk_pos, start, end) for text in any chunk."""
         res = []
-        needle = norm_text(text).lower()
+        needle, _ = make_searchable(norm_text(text))
         if not needle:
             return res
+        pattern = re.compile(r"\b" + re.escape(needle) + r"\b" if numbered else re.escape(needle))
         for pos, (i, ch, sb, mp) in enumerate(chunk_index):
-            idx = sb.find(needle)
-            if idx == -1:
+            match = pattern.search(sb)
+            if not match:
                 continue
+            idx = match.start()
             start = mp[idx]
             end = mp[idx + len(needle) - 1] + 1
             res.append((pos, start, end))
@@ -398,7 +407,8 @@ def main():
     # Assign marks per chunk; keep per-find first-location for navigation
     chunk_marks = [[] for _ in chunk_index]
     for card in cards:
-        fid = card["id"]
+        fid = card["key"]
+        color = SEV_COLOR.get(card["severity"], "grey")
         seen = set()
         for anch in card["anchors"]:
             if anch["kind"] == "section":
@@ -410,7 +420,7 @@ def main():
                         if pos not in seen:
                             chunk_marks[pos].append(
                                 {"start": 0, "end": len(ch["plain"]),
-                                 "find_id": fid})
+                                 "find_id": fid, "color": color})
                             seen.add(pos)
                         break
                 continue
@@ -420,10 +430,10 @@ def main():
                 needle = f"Table {anch['text']}"
             elif anch["kind"] == "figure":
                 needle = f"Figure {anch['text']}"
-            for pos, start, end in search_all(needle):
+            for pos, start, end in search_all(needle, anch["kind"] in ("table", "figure")):
                 if pos in seen:
                     continue
-                chunk_marks[pos].append({"start": start, "end": end, "find_id": fid})
+                chunk_marks[pos].append({"start": start, "end": end, "find_id": fid, "color": color})
                 seen.add(pos)
                 if len(seen) >= 3:
                     break
@@ -433,6 +443,8 @@ def main():
     for pos, (i, ch, sb, mp) in enumerate(chunk_index):
         marks_by_chunkid[id(ch)] = chunk_marks[pos]
 
+    mark_counts = {}
+
     def render_item(item):
         parts = []
         for kind, val in item["pieces"]:
@@ -440,7 +452,7 @@ def main():
                 parts.append(val)
             else:
                 mks = marks_by_chunkid.get(id(val), [])
-                parts.append(apply_marks(val["runs"], mks))
+                parts.append(apply_marks(val["runs"], mks, mark_counts))
         return "".join(parts)
 
     def item_html(item):
@@ -465,11 +477,7 @@ def main():
         manuscript_html += (f'<details class="refs"><summary>References</summary>'
                             f'{refs_html}</details>')
 
-    # Count actual highlights per finding (from the rendered manuscript)
-    mark_counts = {}
-    for m in re.finditer(r'data-find="([^"]+)"', manuscript_html):
-        mark_counts[m.group(1)] = mark_counts.get(m.group(1), 0) + 1
-    total_marks = sum(mark_counts.values())
+    total_marks = manuscript_html.count("<mark ")
     anchored = len(mark_counts)
 
     # Right panel cards
@@ -480,14 +488,14 @@ def main():
     def card_html(card):
         sev = (card["severity"] or "P3").upper()
         color = SEV_COLOR.get(sev, "grey")
-        cnt = mark_counts.get(card["id"], 0)
+        cnt = mark_counts.get(card["key"], 0)
         if cnt:
-            anchor = (f'<a href="#mark-{slug(card["id"])}" class="jump" '
+            anchor = (f'<a href="#mark-{card["key"]}" class="jump" '
                       f'title="{cnt} highlight(s)">{cnt}&times;</a>')
         else:
             anchor = '<span class="jump off">no anchor</span>'
-        return (f'<article class="card {color}" id="card-{slug(card["id"])}">'
-                f'<div class="card-head"><span class="badge {color}">{sev}</span>'
+        return (f'<article class="card {color}" id="card-{card["key"]}">'
+                f'<div class="card-head"><span class="badge {color}">{escape(sev)}</span>'
                 f'<span class="card-id">{escape(card["id"])}</span>{anchor}</div>'
                 f'<h4>{escape(card["title"])}</h4>'
                 f'<div class="card-body">{card["body"]}</div>'
@@ -501,7 +509,6 @@ def main():
         panel.extend(card_html(c) for c in group)
     panel_html = "".join(panel)
 
-    total_find = total_marks
 
     date = args.date or datetime.date.today().isoformat()
     title = escape(args.title or "Submission initial checks")
@@ -511,7 +518,7 @@ def main():
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Annotated manuscript - {title}</title>
-<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="icon" type="image/png" href="{check_icons.favicon()}">
 <style>
 :root {{
   --bg:#ffffff; --panel:#f6f6f8; --panel2:#eaeaf0; --line:#dcdce4;
@@ -625,7 +632,7 @@ mark.h-grey {{ background:#e0e0e0; }}
 {ai_disclaimer.disclaimer_html()}
 {ai_disclaimer.retrospective_html(ai_disclaimer.retrospective_info_from_dir(Path(args.out).resolve().parent))}
 <div class="banner">Everything is read-only. Highlights are placed automatically
-from the findings; click a highlight or a card to jump between them.
+from the findings. Click a highlight to reach its card. Click again to cycle through shared findings.
 <b>{anchored}/{len(cards)}</b> findings have at least one highlight in the text.</div>
 <div class="layout">
   <div class="content manuscript" id="manuscript">
@@ -633,7 +640,7 @@ from the findings; click a highlight or a card to jump between them.
   </div>
   <div class="sidebar" id="sidebar">
     <div class="summary-bar">
-      <div class="s"><b>{total_find}</b>highlight(s)</div>
+      <div class="s"><b>{total_marks}</b>highlight(s)</div>
       <div class="s"><b>{len(cards)}</b>finding(s)</div>
       <div class="s"><b>{anchored}</b>anchored</div>
     </div>
@@ -650,8 +657,9 @@ document.querySelectorAll('.card .jump').forEach(function(a) {{
   a.addEventListener('click', function(e) {{
     e.preventDefault();
     var fid = this.closest('.card').id.replace('card-','');
-    var m = document.querySelector('mark[data-find="'+fid+'"]');
-    if (m) {{ m.scrollIntoView({{behavior:'smooth', block:'center'}});
+    var m = document.querySelector('mark[data-find~="'+fid+'"]');
+    if (m) {{ var refs=m.closest('details'); if(refs) refs.open=true;
+               m.scrollIntoView({{behavior:'smooth', block:'center'}});
                m.style.outline='2px solid '+getComputedStyle(document.documentElement).getPropertyValue('--accent');
                setTimeout(function(){{m.style.outline='';}},1500); }}
   }});
@@ -659,8 +667,10 @@ document.querySelectorAll('.card .jump').forEach(function(a) {{
 // clicking a highlight scrolls to its card
 document.querySelectorAll('mark[data-find]').forEach(function(m) {{
   m.style.cursor='pointer';
+  var ids = m.dataset.find.split(' '), index=0;
+  if (ids.length>1) m.title='Click repeatedly to cycle through '+ids.length+' findings';
   m.addEventListener('click', function() {{
-    var c = document.getElementById('card-'+this.getAttribute('data-find'));
+    var c = document.getElementById('card-'+ids[index++ % ids.length]);
     if (c) {{ c.scrollIntoView({{behavior:'smooth', block:'center'}}); c.style.outline='2px solid #009dd0'; setTimeout(function(){{c.style.outline='';}},1500); }}
   }});
 }});
@@ -679,7 +689,7 @@ document.querySelectorAll('mark[data-find]').forEach(function(m) {{
 
     out_path.write_text(page, encoding="utf-8")
     print("Wrote", out_path)
-    print(f"  {len(cards)} findings, {total_find} highlights, {anchored} anchored")
+    print(f"  {len(cards)} findings, {total_marks} highlights, {anchored} anchored")
 
 
 if __name__ == "__main__":

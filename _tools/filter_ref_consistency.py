@@ -7,7 +7,7 @@ produced by naive pattern matching of "a word followed by a year", e.g.
 
 This script re-reads a ChetaMeck / metacheck report (HTML) and removes those
 rows from the ``ref_consistency`` module, then updates the orphan-citation
-count in the free-text summary so only real references are shown.
+count in the free-text summary. Review the suppressed rows for genuine names.
 
 A row is treated as a false positive (removed) only when it is an "orphan
 citation" row (the reference column says "No matching reference") **and** its
@@ -28,7 +28,7 @@ Usage (run with the metacheck .venv Python):
 By default the cleaned report is written next to the input with a
 ``.filtered.html`` suffix and the input is left untouched.  With ``--inplace``
 the file is overwritten.  A small JSON summary of what was removed is written
-to ``<report>.filtered.json`` (or ``--write-json PATH``).
+when ``--write-json PATH`` is specified.
 """
 import argparse
 import datetime
@@ -42,9 +42,23 @@ from pathlib import Path
 # exactly the "No matching reference" marker and the second cell holds the
 # in-text citation.
 ORPHAN_ROW = re.compile(
-    r'<tr><td class="cell-r">No matching reference</td><td>(.*?)</td></tr>',
-    re.DOTALL,
+    r'<tr>\s*<td\s+class="cell-r">\s*No matching reference\s*</td>\s*'
+    r'<td>((?:(?!</td>).)*)</td>\s*</tr>',
+    re.DOTALL | re.IGNORECASE,
 )
+
+ORPHAN_COUNT = re.compile(r"(\d+)\s+orphan\s+citations?\b", re.I)
+
+
+def update_count(text, count):
+    return ORPHAN_COUNT.sub(f"{count} orphan citation" + ("" if count == 1 else "s"), text)
+
+
+def filter_summary(removed, kept):
+    return {"raw_orphans": len(removed) + len(kept), "orphan_count": len(kept),
+            "suppressed": removed, "rule": "single-token common word or year outside "
+            f"{YEAR_MIN}–{CURRENT_YEAR}"}
+
 
 # The naive shape: a single word (with optional apostrophe / hyphen) followed
 # by a parenthesised number, e.g. "File (2020)".
@@ -185,16 +199,13 @@ def filter_report(report_html):
 
     new_html = ORPHAN_ROW.sub(replace, report_html)
 
-    # Rewrite the orphan-citation count in the free-text summary (e.g.
-    # "... 18 orphan citations" -> "... N ..."), but only if rows were removed.
-    remaining = len(kept)
+    # Never rewrite counts when markup drift leaves rows unaccounted for.
+    raw = len(kept) + len(removed)
+    if (len(re.findall("No matching reference", report_html, re.I)) != raw
+            or any(int(n) != raw for n in ORPHAN_COUNT.findall(report_html))):
+        raise ValueError("Orphan count and reference rows disagree. Check the report format.")
     if removed:
-        new_html = re.sub(
-            r"(\d+)\s+orphan\s+citations?",
-            lambda m: f"{remaining} orphan citation" if remaining == 1
-            else f"{remaining} orphan citations",
-            new_html,
-        )
+        new_html = update_count(new_html, len(kept))
     return new_html, removed, kept
 
 
@@ -213,8 +224,10 @@ def main(argv=None):
     args = ap.parse_args(argv)
 
     summaries = []
+    failed = False
     for report in args.reports:
         if not report.exists():
+            failed = True
             print(f"skip {report}: not found", file=sys.stderr)
             continue
         orig = report.read_text(encoding="utf-8")
@@ -232,6 +245,7 @@ def main(argv=None):
             "output": str(out),
             "removed": removed,
             "kept": kept,
+            **filter_summary(removed, kept),
         })
         print(f"{report}: removed {len(removed)} naive false-positive orphan "
               f"citations, kept {len(kept)}.  Wrote {out}")
@@ -242,7 +256,7 @@ def main(argv=None):
         out.write_text(json.dumps(summaries, indent=2, ensure_ascii=False),
                        encoding="utf-8")
         print(f"Wrote summary {out}")
-    return 0
+    return int(failed)
 
 
 if __name__ == "__main__":

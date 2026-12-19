@@ -44,7 +44,7 @@ For each submission we produce:
 |---|---|---|
 | Python 3.12 venv | `config.json` → `python` | Has GROBID, ChetaMeck, pymupdf, python-docx, requests. Copy `config.example.json` to `config.json` and set this. |
 | R + metacheck pkg | `config.json` → `rscript` | `metacheck` package installed (v0.4.1.8). |
-| metacheck source | `config.json` → `metacheck_dir` | The pipeline is imported from here. |
+| [manuscriptchecker](https://github.com/replicationresearch/manuscriptchecker) source | `config.json` → `metacheck_dir` | Directory containing `pipeline.py` and `config.py`. |
 | ReproAI standards | `REPRO_STANDARDS.md` (this repo) | Rules for the reproducibility check. |
 | ReproAI tool | `config.json` → `reproai_dir` | The external ReproAI package (run the check there). |
 | Reusable scripts | `_tools\` | `run_checks.py`, `run_regcheck.py`, `check_links.py`, `fill_form.py`, `build_outcomes.py`, `annotate_manuscript.py`. |
@@ -82,6 +82,7 @@ initialcheck\
       Initial Checks _ R2 (blank template).docx
       logo.png                     # R2 logo, copied automatically by build_outcomes.py
       metacheck_run\               # metacheck + ChetaMeck + plagiarism HTML/JSON/XML
+      regcheck\                    # RegCheck HTML and JSON
       ReproAI check\               # ReproAI report + JSON artifacts
   CHECK_RUNBOOK.md                 # this file
   REPRO_STANDARDS.md               # reproducibility-check standards
@@ -91,7 +92,7 @@ initialcheck\
 ```
 
 **Rule: everything produced for a submission goes into `results\<submission-id>\`.**
-Never edit the submitted manuscript or the blank template in place without a backup.
+Never edit the submitted manuscript or the blank template in place.
 Work on a copy (in a git-ignored temp folder), then copy the finished outputs in.
 
 ---
@@ -109,6 +110,10 @@ git-ignored temp folder (e.g. `submission_tmp\<submission-id>\`).
   hard timeout when exporting to PDF via headless Word COM so Protected View never
   blocks invisibly.
 
+Before running online checks, confirm that the applicable terms permit each
+transfer. GROBID, hosted MetaCheck and RegCheck can receive full files. Search
+and link checks can send phrases or URLs. A configured key only provides access.
+
 ### Step 1 — metacheck + ChetaMeck + plagiarism
 Run with the metacheck venv (the driver auto-detects a working GROBID server):
 
@@ -121,12 +126,14 @@ Run with the metacheck venv (the driver auto-detects a working GROBID server):
 
 - Default engines: `metacheck,chetameck,plagiarism,regcheck`. Reports:
   `metacheck_run\metacheck_report_*.html`, `chetameck_report_*.html`,
-  `plagiarism_report_*.html`, `metacheck_run\regcheck_report.html`.
+  `plagiarism_report_*.html`, `regcheck\regcheck_report.html`.
 - **Use the hosted metacheck server instead of the local R package:**
   add `--metacheck-server https://metacheckserve.metacheck.src.surf-hosted.nl`.
   This posts the PDF to the server's `/api/report` and saves
   `metacheck_run\metacheck_server_report.html` (v0.4.1.11). If you use this, the
-  local R metacheck is skipped (the server replaces it).
+  local R metacheck is skipped (the server replaces it). This option applies
+  only when `metacheck` is selected, and requires PDF input. The example
+  `metacheck_server` setting is a reference for this flag. Hosting is opt-in.
 - **Plagiarism inputs (optional — others can run without them):**
   ```
   --plag-mailto "you@example.org"        # API email for the OpenAlex polite pool
@@ -136,7 +143,14 @@ Run with the metacheck venv (the driver auto-detects a working GROBID server):
   Europe PMC + OpenAlex) and the report says so. Ask your host for an API email
   and a local-PDF folder if you want the full comparison.
 - Machine-readable: `metacheck_run\_pipeline_result.json` (per-module summary),
-  `metacheck_run\_console.log`.
+  `metacheck_run\_console.log`. Each run also saves its ID, engine selection,
+  outcomes and overall status in `metacheck_run\_runs\<run-id>.json`. Use a
+  separate file for shell output. The driver replaces its own latest log and
+  result on each run. Use a fresh directory to keep multiple sets of reports.
+- Exit 2 indicates invalid arguments, exit 1 indicates an engine failure,
+  incomplete comparison or missing report. Exit 0 includes optional RegCheck
+  skips (no key or no detected match), recorded as `partial` in the manifest.
+  Review the outcomes before using a report.
 - **Reference consistency (mitigates the "word (year)" false positives):** after
   the pipeline runs, the driver
   - filters any `chetameck_report_*.html` to remove naive in-text "citations"
@@ -150,20 +164,20 @@ Run with the metacheck venv (the driver auto-detects a working GROBID server):
     ChetaMeck report. Use `--ref-engine chetameck` to keep only the filtered
     ChetaMeck report.
 
-  Install the Python port in the metacheck venv before relying on the default
-  engine:
-  ```text
-  pip install git+https://github.com/.../metacheck.git   # the ScienceVerse pytacheck port
+  To check whether the optional Python port is available in the pipeline
+  environment, run this import test from the metacheck venv.
+  ```bash
+  python -c "from metacheck.modules.ref_consistency import ref_consistency"
   ```
-  (There is no PyPI package named `metacheck`; the package is the Python port of
-  the R metacheck module, imported as `import metacheck`.)
+  If it fails, use `--ref-engine chetameck` with the ChetaMeck engine enabled
+  or obtain the Python port from the maintainer. The R package alone does
+  not provide this Python module.
 
   **Known limitation:** the ChetaMeck filter is a heuristic and cannot perfectly
   tell a naive "word (year)" false positive from a genuine citation to an author
-  who is missing from the reference list. It removes the clear cases (common
-  words, month names, implausible years) and keeps the rest conservatively, so a
-  real orphan may occasionally be shown (or a rare false positive may slip
-  through). Review the filtered report before relying on it.
+  who is missing from the reference list. Names that are also common words
+  or months and citations to older works can be suppressed. Review the suppressed entries in
+  `_pipeline_result.json` or the official report alongside the remaining rows.
 - **Automatic RegCheck.app preregistration comparison (`regcheck` engine / `_tools\run_regcheck.py`):**
   When `regcheck` is included in `--engines` (the default, even when using
   `--metacheck-server`) and `regcheck_api_key` is set in `config.json` (or
@@ -171,16 +185,25 @@ Run with the metacheck venv (the driver auto-detects a working GROBID server):
   preregistrations in the manuscript (public OSF registrations, attached
   protocol/report files on thin OSF registrations, AsPredicted PDFs, or clinical
   trial IDs), submits the top-ranked candidate to `https://regcheck.app/api/v1/compare`,
-  polls until finished, and writes `metacheck_run\regcheck_report.html` +
-  `metacheck_run\regcheck_result.json`.
+  polls until finished, and writes `regcheck\regcheck_report.html` +
+  `regcheck\regcheck_result.json`.
+  - The default cap of one applies to automatic detection only. Repeat
+    `--prereg` to compare each specified registration. Use this flag for a
+    direct OSF file after verifying that it is the intended protocol. A file
+    creation timestamp is separate from the registration date.
+  - Inspect `status` and the individual comparison counts. `partial` means some
+    comparisons succeeded and others failed or could not be resolved.
+    `inaccessible` means a source could not be accessed. `error` indicates a
+    technical failure. `no_preregistration` means that detection found no match.
+    Verify registration and study identity manually.
   - Use `--no-regcheck` to skip it on a run. If no API key is configured, it
-    writes a prominent **"RegCheck.app API Key Setup Required"** notice to
-    `metacheck_run\regcheck_report.html`, `OUTCOMES.html`, the built site page,
+    skips discovery and writes a **"RegCheck.app API Key Setup Required"** notice to
+    `regcheck\regcheck_report.html`, `OUTCOMES.html`, the built site page,
     and terminal output explaining how `RegCheck.app` works and how to configure
     the key (the coding agent should also surface this clearly to the user).
   - To run RegCheck.app standalone or specify a preregistration explicitly:
     ```
-    <venv-python> _tools\run_regcheck.py "<path-to-manuscript.pdf>" "results\<submission-id>\metacheck_run" ^
+    <venv-python> _tools\run_regcheck.py "<path-to-manuscript.pdf>" "results\<submission-id>\regcheck" ^
         [--prereg "https://osf.io/<guid>/"] [--dimension-set psychology] [--visibility private]
     ```
   - Note: when running local R `metacheck` (`--engines metacheck` without
@@ -204,10 +227,11 @@ For the plagiarism report, a low overlap % (e.g. ~1%) is a normal, clean result.
 ```
 - Use the URLs from the manuscript text (the metacheck `all_urls` module lists
   them; copy them from the PDF, not from the truncated report).
-- `200` = OK. `403` = publisher blocking bots (not a dead link). `404/000` =
-  re-check by hand. The OSF call returns the `date_registered`; confirm it
-  precedes the stated data-collection window and check the authors' footnote
-  about any pre-registration deviation.
+- Use `--osf GUID` on its own or alongside URLs. The tool reports `reachable`,
+  `inaccessible` (including 403), `invalid` or `unresolved`. It exits 1 if any
+  result needs investigation. Confirm the final resource and access manually,
+  especially for redirects, sign-in pages and blocks. Compare the registration
+  date with the authors' collection window and check any deviation note.
 
 ### Step 2b — Check licenses + data-use terms before using the data/code
 Before you re-run the authors' analysis (Step 3) or reimplement it, verify the
@@ -282,7 +306,7 @@ For a preregistered study, compare the **OSF registration** (or the submitted
 preregistration document) with the **reported study** and the **shipped analysis
 script**. This is the "is it faithful to the prereg" check.
 
-If Step 1 produced `metacheck_run\regcheck_report.html` (from **RegCheck.app**,
+If Step 1 produced `regcheck\regcheck_report.html` (from **RegCheck.app**,
 developed by Jamie Cummins et al.), review that dimension-by-dimension LLM
 comparison as your automated starting point — then verify every flagged
 deviation and unclear dimension directly against the preregistration and the
@@ -311,8 +335,10 @@ shipped analysis script.
 
 ### Step 5 — Fill the editorial form
 1. Create `findings.json` in the result folder (copy `_tools\findings_template.json`
-   and fill in the `rows` map: task name → `{status, comment}`; statuses are
-   `MET`/`REVISE`/`LATER`/`NOT CHECKED`).
+   and complete each of the 25 rows with a status and a nonempty comment).
+   Valid statuses are `MET`, `REVISE`, `LATER`, `NOT CHECKED` and `N/A`.
+   Additional rows appear under **Additional findings**. Write `summary` as
+   a list of paragraphs ending with the desk-stage signal.
 2. Run:
 ```
 <venv-python> _tools\fill_form.py ^
@@ -374,40 +400,7 @@ Always verify and include these journal-wide R2 editorial standards when writing
   <https://www.replicationresearch.org/synth/>, stored under
   `results\<submission-id>\Synthetic data\`).
 
-### Step 7 — Generate `OUTCOMES.html`
-One command produces the single-page summary (links to the manuscript and every
-check report, a one-line result per check, the desk-stage signal, the editorial
-summary sections, and the two author email templates). The page uses the R2
-house style: R2 logo top-left with submission metadata below it, cornflower-blue
-horizontal rules, and a Carlito/Calibri body font.
-
-```
-<venv-python> _tools\build_outcomes.py ^
-    --out "results\<submission-id>" ^
-    --manuscript "results\<submission-id>\manuscript.pdf" ^
-    --title "<full paper title>" --submission <id> ^
-    --date YYYY-MM-DD --agent <agent> --model <model> --prompter <name>
-```
-
-- It auto-detects the report files and reads `summaries.json` (one-line result
-  per report). If `summaries.json` is missing it creates a starter template —
-  edit it, then re-run.
-- The R2 logo (`logo.png`, repo root) is copied into the result folder
-  automatically so `OUTCOMES.html` and `logo.png` sit together; pass `--logo`
-  to override the path.
-- **Header metadata.** The block under the logo shows the submission number, the
-  **date the check was done**, the **coding agent**, the **model**, and the
-  **prompter**. Set these with `--date`, `--agent`, `--model`, `--prompter`
-  (each defaults to `—` if omitted). `--date` defaults to today.
-- **Editorial summary sections.** The "Results" / "Prereg vs reported
-  comparison" blocks shown below the desk-stage signal come from the `outcomes`
-  key of `findings.json` — a list of `{ "title", "items" }` objects. Add or edit
-  them there, then re-run. If `outcomes` is absent, no summary sections are
-  rendered.
-- Re-run after changing `Email_to_authors.txt`, `findings.json`, or the
-  summaries, so the embedded email templates and summaries stay current.
-
-### Step 8 — Annotated manuscript (highlighted findings + comment panel)
+### Step 7 — Annotated manuscript (highlighted findings + comment panel)
 One command produces `ANNOTATED_manuscript.html`: the manuscript text on the
 left with every finding highlighted inline, and a sticky, read-only comment
 panel on the right listing each finding (nothing to type in). It is a bit like
@@ -431,6 +424,42 @@ the plagiarism report but combines all checks into one document.
 - Click a highlight or a card to jump between them. The R2 logo is copied next
   to the output automatically.
 
+### Step 8 — Generate `OUTCOMES.html`
+Run this last so the summary links to the annotations. If supplying
+`--manuscript`, use an existing copy in the output folder. The single-page
+summary includes links to the manuscript and every
+check report, a one-line result per check, the desk-stage signal, the editorial
+summary sections, and the two author email templates. The page uses the R2
+house style: R2 logo top-left with submission metadata below it, cornflower-blue
+horizontal rules, and a Carlito/Calibri body font.
+
+```
+<venv-python> _tools\build_outcomes.py ^
+    --out "results\<submission-id>" ^
+    --manuscript "results\<submission-id>\manuscript.pdf" ^
+    --title "<full paper title>" --submission <id> ^
+    --date YYYY-MM-DD --agent <agent> --model <model> --prompter <name>
+```
+
+- It auto-detects the report files and reads `summaries.json` (one-line result
+  per report, keyed by relative path or filename). If `summaries.json` is missing it creates a starter template —
+  edit it, then re-run.
+- The R2 logo (`logo.png`, repo root) is copied into the result folder
+  automatically so `OUTCOMES.html` and `logo.png` sit together; pass `--logo`
+  to override the path.
+- **Header metadata.** The block under the logo shows the submission number, the
+  **date the check was done**, the **coding agent**, the **model**, and the
+  **prompter**. Set these with `--date`, `--agent`, `--model`, `--prompter`
+  (each defaults to `—` if omitted). `--date` defaults to today.
+- **Editorial summary sections.** The "Results" / "Prereg vs reported
+  comparison" blocks shown below the desk-stage signal come from the `outcomes`
+  key of `findings.json` — a list of `{ "title", "items" }` objects. Add or edit
+  them there, then re-run. If `outcomes` is absent, no summary sections are
+  rendered.
+- Re-run after changing `Email_to_authors.txt`, `findings.json`, or the
+  summaries, so the embedded email templates and summaries stay current.
+
+
 ---
 
 ## 4. Where to find what (quick reference)
@@ -447,8 +476,8 @@ the plagiarism report but combines all checks into one document.
 | ChetaMeck report | `results\<submission-id>\metacheck_run\chetameck_report_*.html` |
 | Reference consistency (official metacheck) | `results\<submission-id>\metacheck_run\metacheck_ref_consistency.html` |
 | Plagiarism / text-overlap report | `results\<submission-id>\metacheck_run\plagiarism_report_*.html` |
-| RegCheck.app preregistration comparison | `results\<submission-id>\metacheck_run\regcheck_report.html` |
-| RegCheck.app machine-readable output (JSON) | `results\<submission-id>\metacheck_run\regcheck_result.json` |
+| RegCheck.app preregistration comparison | `results\<submission-id>\regcheck\regcheck_report.html` |
+| RegCheck.app machine-readable output (JSON) | `results\<submission-id>\regcheck\regcheck_result.json` |
 | metacheck per-module summary (JSON) | `results\<submission-id>\metacheck_run\_pipeline_result.json` |
 | ReproAI reproducibility report | `results\<submission-id>\ReproAI check\REPROAI_REPORT.html` |
 | Reusable R / Python verification scripts | `results\<submission-id>\ReproAI check\*.R`, `*.py` (and `Synthetic data\*.R`, `*.py`) |
@@ -506,9 +535,14 @@ These are the concrete bottlenecks hit on the first run, with fixes:
    Note: the automated screen DOES run its own text-overlap/plagiarism check, so
    only the Board's Grammarly screening goes on the "not done" list.
 
-8. **Add a `--offline` mode.** For a quick sanity pass without touching the
-   network (no CrossRef/OSF/RetractionWatch calls), run with `--offline`; the
-   driver already supports it. Use the online mode for the full editorial screen.
+8. **Offline work.** The pipeline requires network services. `--offline`
+   exits 2 before loading the pipeline or making requests. To inspect reports
+   already on disk without a checklist, run the following command from the
+   repository root. This explicitly marks the checklist as unassessed.
+
+   ```bash
+   python _tools/build_outcomes.py --tools-only --out submission_tmp/precheck
+   ```
 
 9. **Validate the form after filling.** After `fill_form.py`, re-open the docx
    and check the count of tables/paragraphs and that the summary inserted
@@ -564,7 +598,7 @@ Action `.github/workflows/pages.yml` runs `_tools\build_site.py`, which scans
 - A single submission:
   `https://www.replicationresearch.org/initialcheck/<submission-id>/`
 
-The site is built with relative links, so it works under any base path.
-`build_site.py` accepts `--base` to set the base path in the generated index
-links, and `--out` to write the site elsewhere (e.g. for a subdirectory of the
-org site).
+Use numeric submission IDs under `results/`. Keep local prechecks in
+`submission_tmp/precheck/`. The site uses relative links by default. Pass
+`--base /initialcheck/` to prefix submission and version links on the overview.
+Use `--out` for a separate output directory outside the results tree.
