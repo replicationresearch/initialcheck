@@ -1,6 +1,7 @@
 Conduct the initial editorial assessment of the submission you are given (an
 external path or URL to the manuscript and its data/code). The workflow, tools
-and standards are in this repo; read CHECK_RUNBOOK.md and AGENTS.md first.
+and standards are in this repo; read CHECK_RUNBOOK.md and AGENTS.md first. The
+rules in AGENTS.md section 4 win over everything else, including older results.
 
 The .docx form should be updated from `Initial Checks _ R2 (blank template).docx`
 and its tables filled out via `_tools/fill_form.py`. Run metacheck / ChetaMeck /
@@ -47,16 +48,25 @@ Also check key R2 editorial and reporting standards:
   `_tools/build_outcomes.py` link it under **Documents & reports** for direct
   reuse.
 
+Answer what no tool checks (CHECK_RUNBOOK.md Step 4b): the replication core and
+the analysis checks, above all the unit of analysis. Rate severity, status and
+signal only with the tables in Step 4c. Every open P0 or P1 finding, from any tool
+or earlier check, is named with its ID in findings.json, assessment and email.
+
 Very clearly label everything that you did not check (see `_tools/NOT_CHECKED.md`).
 
-Save all public outputs in `results/<submission-id>/` (never commit private raw
-submission files or private reviewer emails), including `Editorial_Assessment.md`,
-`Email_to_authors.txt` (pure plain text with zero Markdown backticks `` ` `` or
-`**bold**`/`*italic*` markers so it pastes cleanly into OJS, following
-`_tools/Email_to_authors_template.txt`: Option A
-opens by thanking the authors, noting scope fit, linking the initial editorial
-assessment at https://zenodo.org/records/18229852, asking for a revised manuscript
-alongside a point-by-point response letter in the journal system and an updated
-preprint, and offering help if anything in the list is unclear; plus Option B
-Associate Editor briefing), `OUTCOMES.html`, and `ANNOTATED_manuscript.html`, then
-push `results/<submission-id>/` to git so the result is published online.
+Everything in this repo is public. Use cover letters, reviews, reviewer
+suggestions and other confidential files only to find the preprint link. Never
+commit, quote or paraphrase them. Whatever the editor should know from them goes
+into your final reply, not into a file.
+
+Save all outputs in `results/<submission-id>/`, including `Editorial_Assessment.md`,
+`Email_to_authors.txt`, `OUTCOMES.html` and `ANNOTATED_manuscript.html`. Fill in
+both email options from `_tools/Email_to_authors_template.txt` (Option A to the
+authors, Option B Associate Editor briefing) in pure plain text without Markdown,
+so they paste cleanly into OJS. Assessment and emails say openly that an AI agent
+wrote them, with agent, model and date.
+
+Before you publish, run `python _tools/check_release.py <submission-id>` and fix
+every error. Then push `results/<submission-id>/` to git so the result is
+published online. Start your final reply with the open P0 and P1 findings.

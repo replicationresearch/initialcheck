@@ -1005,7 +1005,7 @@ def render_footer(root_rel: str = "") -> str:
       </section>
     </div>
     <div class="footer-meta">
-      <p>Replication Research (R2) Initial Editorial Checks. Content licensed CC BY 4.0. Statuses update automatically from the editorial ledger (last build: {today}).</p>
+      <p>Replication Research (R2) Initial Editorial Checks. Content licensed CC BY 4.0. Last build: {today}.</p>
     </div>
   </div>
 </footer>"""
@@ -1250,7 +1250,7 @@ def render_about(submissions, out_dir: Path, base: str, logo: str):
     </div>
     <div class="card">
       <h3>Privacy and status updates</h3>
-      <p>Declined and withdrawn submissions are removed automatically via daily updates from the editorial ledger. Cover letters, reviewer email addresses, and unpublished raw data are never published.</p>
+      <p>Results of declined and withdrawn submissions are not published. Cover letters, reviewer email addresses, and unpublished raw data are never published.</p>
     </div>
   </div>
 
@@ -1392,7 +1392,7 @@ def render_overview(submissions, out_dir: Path, base: str, logo: str):
       <div class="r2-brand">
         <p class="r2-kicker"><a href="index.html">&larr; About the initial checks</a></p>
         <h1>Checked submissions</h1>
-        <p class="r2-id">Showing <strong>{len(submissions)}</strong> active and published submissions. Statuses update daily from the editorial ledger; declined and withdrawn manuscripts are excluded automatically.</p>
+        <p class="r2-id">Showing <strong>{len(submissions)}</strong> active and published submissions. Declined and withdrawn submissions are not listed.</p>
       </div>
     </div>
     {render_index_check_badges(asset_prefix="")}
@@ -1415,6 +1415,7 @@ def render_howto(out_dir: Path):
     """How-to page (how-to.html): interactive decision tree so authors pick one
     workflow at the top and see only the steps for that option."""
     starter_prompt = (
+        "This is my own check before submission. Keep all output on this computer: do not commit, push, or publish anything. "
         "Conduct the Replication Research (R2) initial editorial pre-submission check on my "
         "manuscript at <path/to/manuscript.pdf> and data/code at <path/to/data-and-code>. "
         "Follow CHECK_RUNBOOK.md, AGENTS.md, and REPRO_STANDARDS.md in this repository. "
