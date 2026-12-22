@@ -33,9 +33,10 @@ def claim(tid, status, **kw):
     return dict({"target_id": tid, "status": status, "judged_by": "Judged by AI"}, **kw)
 
 
-def row(tid, status, expected, reproduced, description):
-    return {"target": tid, "status": status, "expected_text": expected, "reproduced_text": reproduced,
-            "description": description, "type": "number"}
+def row(tid, status, expected, reproduced, description, note=None):
+    out = {"target": tid, "status": status, "expected_text": expected, "reproduced_text": reproduced,
+           "description": description, "type": "number"}
+    return {**out, "note": note} if note else out
 
 
 def outcome(matched, total, within=0, run="succeeded"):
@@ -60,9 +61,9 @@ class ReproCrowdTests(ToolTest):
                     "policy": "reprocrowd-verdict/4", "judged_by": "Judged by AI", "run_complete": True,
                     "required_scripts": 1, "failed_required_scripts": 0, "confined": False,
                     "claim_determinism_status": "identical", "package_status": "partial_reproduction",
-                    "reason": "At least half of the checked results reproduced.", "total_targets": 10,
-                    "counts": {"verified": 3, "verified_within_rounding": 1, "different_specification": 2,
-                               "unverifiable_blocked": 2, "failed_verification": 4},
+                    "reason": "At least half of the checked results reproduced.", "total_targets": 12,
+                    "counts": {"verified": 4, "verified_within_rounding": 1, "different_specification": 2,
+                               "unverifiable_blocked": 2, "failed_verification": 5},
                     "provenance_counts": {"unmodified_author_code": 6, "approved_change": 2},
                     "basis": {"created_at": "2030-01-02T03:04:05Z"},
                     "claims": [
@@ -83,6 +84,8 @@ class ReproCrowdTests(ToolTest):
                               reason="contrast_direction_unclear"),
                         claim("T010", "failed_verification", reason="Did not reproduce in this environment."),
                         claim("T011", "failed_verification", reason="Did not reproduce in this environment."),
+                        claim("T012", "failed_verification", reason="Did not reproduce in this environment."),
+                        claim("T013", "verified"),
                     ]})
                 write(oc / "comparison.json", {"rows": [
                     row("T002", "deviation", "0.45", "0.52  (0.52)", "Group difference estimate"),
@@ -93,6 +96,11 @@ class ReproCrowdTests(ToolTest):
                     # a reversed contrast's interval: paper [0.25, 0.67], code [-0.673, -0.245]
                     row("T010", "deviation", "0.25", "-0.67  (-0.6731)", "Contrast A vs B: lower bound"),
                     row("T011", "deviation", "0.67", "-0.25  (-0.2454)", "Contrast A vs B: upper bound"),
+                    # same size, opposite sign, but not a contrast: stays a failure
+                    row("T012", "deviation", "0.30", "-0.30  (-0.3012)", "Correlation of age and score"),
+                    # ReproCrowd read the code's contrast the other way round and matched it
+                    row("T013", "match", "0.40", "0.40  (0.4012)", "Effect of C on D",
+                        note="The code prints this contrast the other way round (D_0 - D_1)."),
                 ]})
             write(oc / "descriptive.json", {
                 "advisory_notice": "Advisory model assessment.", "summary": "Checked 3 reported analyses: "
@@ -130,7 +138,7 @@ class ReproCrowdTests(ToolTest):
             ]})
             write(rec / "comparison.json", {"rows": [
                 row("T001", "match", "1.2", "1.2", "Mean"),
-                row("T004", "deviation", "-0.25", "0.25  (0.2512)", "Reversed effect"),
+                row("T004", "deviation", "-0.25", "0.25  (0.2512)", "Condition A vs B effect"),
                 row("T005", "deviation", "2.5", "3.1", "Odd value"),
             ]})
         return folder
@@ -173,16 +181,21 @@ class ReproCrowdTests(ToolTest):
         # Computational: verdict as recorded, not regraded
         head = self.by_title(reg, "Computational: Partially reproduced (Judged by AI)")
         self.assertEqual(head["severity"], "P2")
-        self.assertIn("4 of 8 checked results reproduced, 4 did not, 4 not checked", head["title"])
+        self.assertIn("5 of 10 checked results reproduced, 5 did not, 4 not checked", head["title"])
         self.assertIn("3 results counted as not reproduced differ only in sign convention", head["detail"])
         hard = self.by_title(reg, "Did not reproduce: Group difference estimate")
         self.assertEqual(hard["severity"], "P2")
         self.assertEqual(hard["targets"], ["T002"])
-        # a sign-only difference and an unclear contrast direction are one soft note, never a failure
-        sign = self.by_title(reg, "Sign convention differs for 4 results")
-        self.assertEqual((sign["severity"], sign["targets"]), ("NOTE", ["T003", "T010", "T011", "T008"]))
+        # reversed contrasts (failed, unclear or matched by ReproCrowd) are one soft note, never a failure
+        sign = self.by_title(reg, "Sign convention differs for 5 results")
+        self.assertEqual((sign["severity"], sign["targets"]), ("NOTE", ["T003", "T010", "T011", "T008", "T013"]))
+        self.assertIn("matched 1 result after reading the code's contrast the other way round: T013", sign["detail"])
         self.assertEqual([f["targets"] for f in reg["findings"] if f["title"].startswith("Did not reproduce")],
-                         [["T002"]])
+                         [["T002"], ["T012"]])
+        flipped = self.by_title(reg, "Did not reproduce: Correlation of age and score")
+        self.assertEqual(flipped["severity"], "P2")
+        self.assertIn("Only the sign differs from the paper, and the result is not described as a contrast",
+                      flipped["detail"])
         self.assertEqual(reg["checks"]["computational"]["contrast_direction_unclear"], 1)
         spec = self.by_title(reg, "Computed differently from the paper: The code uses 90% intervals.")
         self.assertEqual(spec["targets"], ["T005", "T006"])
@@ -205,7 +218,7 @@ class ReproCrowdTests(ToolTest):
         self.assertEqual(rec["severity"], "P3")
         self.assertIn("1 result differs only in sign convention", rec["detail"])
         self.assertIn("T005 (Odd value)", rec["detail"])
-        self.assertNotIn("T004 (Reversed effect)", rec["detail"])
+        self.assertNotIn("T004 (Condition A vs B effect)", rec["detail"])
         self.assertEqual(self.by_title(reg, "Recovering results needed a departure")["severity"], "P2")
         self.assertEqual(self.by_title(reg, "Methods leave a choice open: Used listwise deletion.")["severity"], "P3")
         self.assertEqual(self.by_title(reg, "Recreation corrected its own coding error")["severity"], "NOTE")
@@ -219,7 +232,7 @@ class ReproCrowdTests(ToolTest):
         self.assertEqual(summaries["ReproCrowd check/recreation/report.html"], "Editor's own line")
         line = summaries["ReproCrowd check/original_code/report.html"]
         self.assertTrue(line.startswith("Computational: Partially reproduced (Judged by AI)"))
-        self.assertIn("4 did not, 4 not checked (3 of those 4 only in sign convention)", line)
+        self.assertIn("5 did not, 4 not checked (3 of those 5 only in sign convention)", line)
 
     def test_every_package_status(self):
         expected = {"failed_reproduction": "P1", "partial_reproduction": "P2", "blocked": "P2",
@@ -300,4 +313,4 @@ class ReproCrowdTests(ToolTest):
             annotate.main()
         text = html.parse(str(page)).getroot().text_content()
         self.assertIn("Old finding", text)
-        self.assertIn("Sign convention differs for 4 results", text)
+        self.assertIn("Sign convention differs for 5 results", text)

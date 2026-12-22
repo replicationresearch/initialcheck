@@ -22,8 +22,10 @@ without overwriting lines an editor already wrote.
 The mapping is deterministic. ReproCrowd's own verdict and counts are reported
 as recorded ("Judged by AI" unless a person endorsed it); severities only
 order the findings for the editor (see ``SEVERITY``). A result whose only
-difference is its sign (the code prints a contrast the other way round) is a
-low-severity note, never a failure.
+difference is its sign is a low-severity note, never a failure, when it is a
+contrast (ReproCrowd notes that the code prints it the other way round, or the
+result is described as "A vs B", a contrast or a difference). Any other
+sign-only difference stays a failure.
 
 Usage:
     python _tools/import_reprocrowd.py <reproduction-folder> results/<id>
@@ -226,11 +228,25 @@ def target_number(tid):
     return int(m.group(1)) if m else None
 
 
+#: ReproCrowd's note when the code prints a contrast the other way round from the paper.
+REVERSED_NOTE = "prints this contrast the other way round"
+CONTRAST_WORDS = re.compile(r"\bvs\b|\bversus\b|\bcontrasts?\b|\bdifferences?\b|\bcompared (?:with|to)\b|"
+                            r"\brelative to\b|\bminus\b", re.I)
+
+
+def is_contrast(row):
+    """A result ReproCrowd or its description treats as a contrast between two groups or conditions."""
+    row = row or {}
+    return REVERSED_NOTE in str(row.get("note") or "") or bool(CONTRAST_WORDS.search(str(row.get("description") or "")))
+
+
 def sign_convention(rows, failed_ids):
-    """Failed targets explained by a reversed contrast: the value itself is negated, or the two bounds of an
-    interval are negated and swapped (paper [a, b], code [-b, -a]). Bounds pair only with a nearby target."""
-    soft = [t for t in failed_ids if sign_only(rows.get(t))]
-    rest = [t for t in failed_ids if t not in soft]
+    """Failed contrasts explained by their direction: the value itself is negated, or the two bounds of an
+    interval are negated and swapped (paper [a, b], code [-b, -a]). Bounds pair only with a nearby target.
+    A sign-only difference in anything other than a contrast stays a failure."""
+    contrasts = [t for t in failed_ids if is_contrast(rows.get(t))]
+    soft = [t for t in contrasts if sign_only(rows.get(t))]
+    rest = [t for t in contrasts if t not in soft]
     for a in rest:
         if a in soft:
             continue
@@ -389,6 +405,9 @@ def map_computational(pkg, reg, checks):
         tid = c.get("target_id")
         row = rows.get(tid)
         reason = (c.get("reason") or "").strip()
+        if sign_only(row):
+            reason = ("Only the sign differs from the paper, and the result is not described as a contrast, so the "
+                      "direction may be wrong. " + reason).strip()
         reg.add("RC-C", "result_failed", "Computational / did not reproduce",
                 f"Did not reproduce: {(row or {}).get('description') or tid}",
                 result_line(tid, row) + ".\n\n" + reason, [tid])
@@ -415,14 +434,21 @@ def map_computational(pkg, reg, checks):
                 + ("\n".join(f"- {n}" for n in extra) + "\n\n" if extra else "")
                 + listing([result_line(t, rows.get(t)) for t in ids]), ids)
 
-    if soft:
+    soft_ids = [c.get("target_id") for c in soft]
+    flipped = [t for t, r in rows.items() if r.get("status") in ("match", "within")
+               and REVERSED_NOTE in str(r.get("note") or "") and t not in soft_ids]
+    if soft or flipped:
+        parts = ["The code reports these contrasts the other way round from the paper (same size, opposite sign). "
+                 "This is a labelling convention, not a failure; the authors may want to align the direction "
+                 "with the text."]
+        if soft:
+            parts.append(listing([result_line(t, rows.get(t)) for t in soft_ids]))
+        if flipped:
+            parts.append(f"ReproCrowd also matched {plural(len(flipped), 'result')} after reading the code's contrast "
+                         "the other way round: " + ", ".join(flipped) + ".")
         reg.add("RC-C", "sign_convention", "Computational / sign convention",
-                f"Sign convention differs for {plural(len(soft), 'result')}",
-                "The code reports these contrasts the other way round from the paper (same size, opposite sign). "
-                "This is a labelling convention, not a failure; the authors may want to align the direction "
-                "with the text.\n\n" + listing([result_line(c.get("target_id"), rows.get(c.get("target_id")))
-                                                 for c in soft]),
-                [c.get("target_id") for c in soft])
+                f"Sign convention differs for {plural(len(soft) + len(flipped), 'result')}",
+                "\n\n".join(parts), soft_ids + flipped)
 
     blocked = {}
     for c in claims:
@@ -691,8 +717,8 @@ def main(argv=None):
     ap.add_argument("--recreation", help="a standalone Recreation package, if it is not in the reproduction folder")
     ap.add_argument("--title", default="", help="paper title for the register")
     ap.add_argument("--no-reports", action="store_true",
-                    help="write the register and summaries only; do not copy report.html (e.g. the manuscript "
-                         "is not a public preprint)")
+                    help="write the register and summaries only; do not copy the reports (they quote the "
+                         "manuscript, which R2 requires to be a public preprint)")
     args = ap.parse_args(argv)
 
     sources = [args.source] + ([args.recreation] if args.recreation else [])

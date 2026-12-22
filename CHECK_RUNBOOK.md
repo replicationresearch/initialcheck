@@ -367,9 +367,9 @@ This writes `results\<submission-id>\ReproCrowd check\`:
   `ReproCrowd check/...` lines before importing again so they take the new
   headlines; the import prints a note when a kept line differs.
 
-The reports quote passages of the manuscript. Copy them only when the
-manuscript is a public preprint (the same rule as for `manuscript.pdf`);
-otherwise add `--no-reports`, which writes only the register and summaries. A
+The reports are copied by default. They quote passages of the manuscript,
+which is fine because R2 requires a public preprint. `--no-reports` writes only
+the register and summaries, for the rare case where that does not hold. A
 standalone Recreation package can be added with `--recreation <folder>`.
 
 #### Step 3c — Read the results
@@ -387,7 +387,11 @@ standalone Recreation package can be added with `--recreation <folder>`.
   discrepancy a method note as in `REPRO_STANDARDS.md` §4.
 - **Sign conventions.** When the code prints a contrast the other way round from
   the text (same size, opposite sign), mention it at most softly ("sign
-  convention differs"), never as a failure. The import files these as `NOTE`.
+  convention differs"), never as a failure. The import files these as `NOTE`
+  only for contrasts: results ReproCrowd notes as printed the other way round,
+  or described as "A vs B", a contrast or a difference. Any other result whose
+  sign alone differs (e.g. a correlation) stays a "Did not reproduce" finding,
+  because the direction itself may be wrong.
 - **Computed differently** (e.g. 90% instead of 95% intervals) and **not computed
   by the code** (often a power analysis done in another tool) are usually
   REVISE or LATER items: ask the authors to align the code or share it.
@@ -680,8 +684,7 @@ These are the concrete bottlenecks hit on the first run, with fixes:
       assessment and flagged to the editor.
 - [ ] ReproCrowd run with all three checks; Computational finished with a
       verdict (or the reason it could not, e.g. private data, is recorded).
-- [ ] `ReproCrowd check\` imported with `import_reprocrowd.py` (reports, or
-      `--no-reports` when the manuscript is not a public preprint, plus
+- [ ] `ReproCrowd check\` imported with `import_reprocrowd.py` (reports and
       `risk_register.json`); the version used is recorded.
 - [ ] The assessment reports the Computational verdict with its label (*Judged
       by AI*), both Recreation outcomes (first blind attempt and after

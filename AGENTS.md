@@ -106,9 +106,11 @@ given the manuscript + data/code at an external path or URL.
      "machine-confirmed"); report Recreation's first blind attempt and the
      outcome after informed revisions, with the blinding status; mention a
      contrast printed with the opposite sign only softly ("sign convention
-     differs"), never as a failure. On Windows, Computational runs without an OS
-     sandbox and Recreation's blinding is recorded as `unverified`. Use
-     `--no-reports` when the manuscript is not a public preprint.
+     differs"), never as a failure (the import does this for contrasts only; any
+     other sign-only difference stays a failure). On Windows, Computational runs
+     without an OS sandbox and Recreation's blinding is recorded as
+     `unverified`. The import copies the reports by default (R2 requires a
+     public preprint).
    - **Before using the authors' data/code** (Step 2b) verify the **license,
      privacy/re-identification risks, and any data-use terms** — especially
      anything that forbids automated/AI processing or redistribution. When
