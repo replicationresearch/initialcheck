@@ -3,7 +3,7 @@
     "This is a transparently-reported conceptual replication (LeBel et al. 2018 taxonomy) by Jeanne L. Shinskey (Royal Holloway, University of London) that tests whether the 'positive decalage' (search persistence advantage for a person over an object) reported by Slaughter and Boh (2001) generalises to an unfamiliar woman vs. a person-sized unfamiliar object. The result is the opposite: N=22 12-month-olds tolerated longer delays before failing for the object (M = 11.41 s) than the person (M = 2.77 s), i.e. negative decalage, and the failure pattern differed (person condition: 18 no-search vs 4 wrong-location). NOTE: this assessment was re-run against the tracked-changes DOCX ('Decalage in Search for Person vs Object unblinded R1.docx', changes resolved to their accepted/final state) rather than the blinded submitted PDF; the DOCX is the authoritative latest version.",
     "It is a replication (within R2 scope) but carries a major transparency/verifiability limitation: the participant-level data cannot be shared (parental consent for public data sharing was not obtained), there is no analysis code (SPSS), and the study was not preregistered (data collected 2011-2012). The results therefore cannot be independently reproduced, which is a central concern for a reproducibility-focused journal. The author is transparent about all of these constraints.",
     "",
-    "Compared with the earlier PDF-based check, the DOCX version resolves two points: the manuscript NOW contains a Lay Summary and a 'Social Impact and Responsibility' section (consistent with the cover letter), and the institution is now named (Royal Holloway, University of London) rather than a placeholder. The DOCX also explicitly discloses the study's provenance (2011-2012 undergraduate project), the non-preregistration, and that the power analysis was conducted retrospectively.",
+    "Compared with the earlier PDF-based check, the DOCX version resolves two points: the manuscript NOW contains a Lay Summary and a 'Social Impact and Responsibility' section, and the institution is now named (Royal Holloway, University of London) rather than a placeholder. The DOCX also explicitly discloses the study's provenance (2011-2012 undergraduate project), the non-preregistration, and that the power analysis was conducted retrospectively.",
     "",
     "NOTE (Check 2, 2026-12-08/09 — Pre-Review Revision): The author addressed all addressable Check-1 items (added funding, COI, data-availability and AI-use sections to the manuscript; fixed the broken preprint DOI to 10.5281/zenodo.24848860; updated correlations to two-tailed throughout; supplied full SPSS v30 Viewer output + syntax, a retrospective G*Power protocol, and Supplementary Tables S1–S2; fixed reference DOI formatting; removed the stray citation block; copy-edited demographics). Remaining unresolved items before peer review:",
     "1. Three Table 2 correlation errors (found by verifying Table 2 against AUSGABE.htm): Person delay x Sociability is printed as .626 but SPSS gives rho = .263, p = .238 (transcription error); Positive Affect x Proximity is printed as .62** but SPSS gives rho = -.618**, p = .002 (missing minus sign); Endurance x Proximity is printed as .18 but SPSS gives rho = -.180, p = .435 (missing minus sign).",
@@ -38,7 +38,7 @@
     {
       "title": "Prereg vs reported comparison (key findings)",
       "items": [
-        "The study was NOT preregistered (data collected 2011-2012, before preregistration became established practice). The manuscript and cover letter disclose this clearly.",
+        "The study was NOT preregistered (data collected 2011-2012, before preregistration became established practice). The manuscript discloses this clearly.",
         "This is a conceptual replication of Slaughter & Boh (2001), classified per LeBel et al. (2018); the replication-closeness table is provided (Table 1).",
         "The power analysis (G*Power 3.1.9.2) is retrospective — the manuscript explicitly states it was not used to determine recruitment or the stopping point, and was conducted when the data were revisited for publication.",
         "No preregistered hypotheses or analysis plan exist to compare against; the predictions are stated in the manuscript and are directional but the correlation tests appear to have been run one-tailed without stating so."
@@ -62,15 +62,15 @@
   "rows": {
     "Ethical Approval": {
       "status": "MET",
-      "comment": "Met. The study received ethical approval from the Department of Psychology Ethics Committee at Royal Holloway, University of London and conformed to the Declaration of Helsinki; parents gave informed consent. This is now stated explicitly in the manuscript (Participants section) — the unblinded R1 names the institution (no longer a 'XXXX' placeholder). Metacheck ethics check: green. The cover letter notes the original 2011 approval email is no longer available but the application is retained."
+      "comment": "Met. The study received ethical approval from the Department of Psychology Ethics Committee at Royal Holloway, University of London and conformed to the Declaration of Helsinki; parents gave informed consent. This is now stated explicitly in the manuscript (Participants section) — the unblinded R1 names the institution (no longer a 'XXXX' placeholder). Metacheck ethics check: green."
     },
     "Author Contributions (CRediT)": {
       "status": "REVISE",
-      "comment": "Still missing from the revised manuscript body after the pre-review revision (2026-12-08). Funding, COI, data-availability and AI-use sections were added to the manuscript, but no CRediT / author-contribution statement appears in the manuscript body (single author, Dr Jeanne L. Shinskey; cover letter states 'order of authorship is not applicable'). Add a brief single-author CRediT statement to the manuscript."
+      "comment": "Still missing from the revised manuscript body after the pre-review revision (2026-12-08). Funding, COI, data-availability and AI-use sections were added to the manuscript, but no CRediT / author-contribution statement appears in the manuscript body (single author, Dr Jeanne L. Shinskey). Add a brief single-author CRediT statement to the manuscript."
     },
     "Conflicts of Interest": {
       "status": "MET",
-      "comment": "Met after pre-review revision (2026-12-08). A 'Funding and Conflicts of Interest' declaration section is now included in the revised manuscript body ('The author declares no conflicts of interest'), resolving the Check 1 finding where it appeared only in the cover letter."
+      "comment": "Met after pre-review revision (2026-12-08). A 'Funding and Conflicts of Interest' declaration section is now included in the revised manuscript body ('The author declares no conflicts of interest'), resolving the Check 1 finding."
     },
     "Funding Transparency": {
       "status": "MET",
@@ -82,7 +82,7 @@
     },
     "Study Registration": {
       "status": "MET",
-      "comment": "Met (transparently, not separately registered). The study was NOT preregistered; the manuscript and cover letter disclose this clearly (data collected 2011-2012, before preregistration became established). No preregistration link (correctly, none exists)."
+      "comment": "Met (transparently, not separately registered). The study was NOT preregistered; the manuscript discloses this clearly (data collected 2011-2012, before preregistration became established). No preregistration link (correctly, none exists)."
     },
     "Study Protocol": {
       "status": "MET",
@@ -130,7 +130,7 @@
     },
     "OSF / Repository Links": {
       "status": "NOT CHECKED",
-      "comment": "No OSF data repository. The revised manuscript/cover letter cites Zenodo record 10.5281/zenodo.24848860 (resolves as Preprint v2, CC BY 4.0; code file listing in Zenodo metadata still needs verification). No public raw-data deposit exists (consent not obtained)."
+      "comment": "No OSF data repository. The revised manuscript cites Zenodo record 10.5281/zenodo.24848860 (resolves as Preprint v2, CC BY 4.0; code file listing in Zenodo metadata still needs verification). No public raw-data deposit exists (consent not obtained)."
     },
     "Supplementary Materials": {
       "status": "MET",
@@ -142,7 +142,7 @@
     },
     "Peer Review Transparency": {
       "status": "NOT CHECKED",
-      "comment": "Not applicable at this stage - review-report publication is decided at the editorial outcome. (Infancy reviews.pdf remains 0 bytes, but Part 3 of the revision Cover letter.docx includes the author's point-by-point response to prior Infancy reviewer comments.)"
+      "comment": "Not applicable at this stage - review-report publication is decided at the editorial outcome."
     },
     "Plagiarism Check": {
       "status": "MET",
@@ -150,7 +150,7 @@
     },
     "Social Impact & Responsibility": {
       "status": "MET",
-      "comment": "Met. The manuscript (unblinded R1 DOCX) NOW contains a 'Social Impact and Responsibility' section and a Lay Summary, consistent with the cover-letter statement. No further action needed on this point."
+      "comment": "Met. The manuscript (unblinded R1 DOCX) NOW contains a 'Social Impact and Responsibility' section and a Lay Summary. No further action needed on this point."
     },
     "Manuscript Text Quality": {
       "status": "MET",

@@ -246,8 +246,6 @@ demographics <- list(
   bipoc_0_pct = round(mean(df$BIPOC == 0, na.rm = TRUE) * 100, 4),
   gender_0_n = sum(df$gender == 0, na.rm = TRUE),
   gender_0_pct = round(mean(df$gender == 0, na.rm = TRUE) * 100, 4),
-  gender_1_n = sum(df$gender == 1, na.rm = TRUE),
-  gender_2_n = sum(df$gender == 2, na.rm = TRUE),
   lgbtq_1_n = sum(df$LGBTQ == 1, na.rm = TRUE),
   lgbtq_1_pct = round(mean(df$LGBTQ == 1, na.rm = TRUE) * 100, 4),
   age_n = sum(!is.na(df$age)),
@@ -402,8 +400,8 @@ internals_and_cutoffs <- list(
   psqi_ge5_pct_valid = round(mean(valid_psqi >= 5) * 100, 4),
   psqi_ge5_pct_total = round(sum(valid_psqi >= 5) / nrow(df) * 100, 4),
   hab_sleep_eff_gt100_n = sum(df$hab_sleep_eff > 100, na.rm = TRUE),
-  unmapped_sleep1_ids = as.list(df$ID[!is.na(df$Sleep_1) & !(df$Sleep_1 %in% 16:24)]),
-  unmapped_sleep3_ids = as.list(df$ID[!is.na(df$Sleep_3) & !(df$Sleep_3 %in% c(1:9, 12))])
+  unmapped_sleep1_n = sum(!is.na(df$Sleep_1) & !(df$Sleep_1 %in% 16:24)),
+  unmapped_sleep3_n = sum(!is.na(df$Sleep_3) & !(df$Sleep_3 %in% c(1:9, 12)))
 )
 
 t1_vars <- c(
@@ -465,7 +463,6 @@ psqi_component5_audit <- list(
   valid_c5_n = sum(both_c5),
   c5_changed_n = sum(changed_mask),
   c5_changed_pct = round(sum(changed_mask) / sum(both_c5) * 100, 4),
-  c5_changed_ids = as.list(df$ID[changed_mask]),
   shipped_psqi_sum = list(
     n = length(valid_psqi),
     mean = round(mean(valid_psqi), 6),
@@ -623,7 +620,7 @@ for (y_col in contrast_outcomes) {
   )
 }
 
-# SMCSQ floor percentages, age quantiles, and gender == 1 uniqueness check
+# SMCSQ floor percentages, age quantiles, and small demographic cells
 s_online <- df$active_sm_online[!is.na(df$active_sm_online)]
 online_item_pct1 <- list()
 for (cc in online_cols) {
@@ -666,11 +663,9 @@ smcsq_floor_and_privacy <- list(
     max = round(age_q[5], 6),
     unique_2dec_values_n = length(unique(s_age))
   ),
-  gender_cell_check = list(
-    gender_0_n = sum(df$gender == 0, na.rm = TRUE),
-    gender_1_n = sum(df$gender == 1, na.rm = TRUE),
-    gender_2_n = sum(df$gender == 2, na.rm = TRUE),
-    singleton_gender_1_ids = as.list(df$ID[!is.na(df$gender) & df$gender == 1])
+  # Report only whether small cells exist, never which case they contain.
+  demographic_cell_check = list(
+    smallest_cell_below_5 = min(table(df$gender)) < 5
   )
 )
 
@@ -683,10 +678,10 @@ df_t4_cc <- df[ders_sub_complete, ]
 df_t6_cc <- df[burn_complete, ]
 
 sensitivity_complete_case <- list(
-  partial_sum_ids = list(
-    phq_incomplete_ids = as.list(df$ID[!phq_complete & !is.na(df$PHQ_sum)]),
-    ders_subscale_incomplete_ids = as.list(df$ID[!ders_sub_complete & !is.na(df$DERS_full_scale_sum)]),
-    burnout_incomplete_ids = as.list(df$ID[!burn_complete & !is.na(df$burnout_total_sum)])
+  partial_sum_n = list(
+    phq_incomplete_n = sum(!phq_complete & !is.na(df$PHQ_sum)),
+    ders_subscale_incomplete_n = sum(!ders_sub_complete & !is.na(df$DERS_full_scale_sum)),
+    burnout_incomplete_n = sum(!burn_complete & !is.na(df$burnout_total_sum))
   ),
   Table2_int_sx_complete = run_ols(df_t2_cc, "int_sx", x_cols),
   Table4_DERS_complete = list(

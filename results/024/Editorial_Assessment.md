@@ -28,11 +28,11 @@
 
 | Item | Status | Notes |
 |---|---|---|
-| Ethical approval | ✅ Met | Approved by the Department of Psychology Ethics Committee at Royal Holloway, University of London and conformed to the Declaration of Helsinki; informed consent obtained. Now stated explicitly in the manuscript (Participants section) — the institution is named (no longer a "XXXX" placeholder). Metacheck ethics check: green. Cover letter notes the original 2011 approval email is no longer available (application retained). |
-| Author contributions (CRediT) | ⚠️ BEFORE | Only in the cover letter (single author; "order of authorship is not applicable"). No CRediT/contribution statement in the manuscript body. Add to the manuscript. |
-| Conflicts of interest | ⚠️ BEFORE | Only in the cover letter ("The author declares no conflicts of interest"). No COI statement in the manuscript (ChetaMeck flagged correctly). Add to the manuscript. |
-| Funding transparency | ⚠️ BEFORE | Only in the cover letter ("unfunded undergraduate research project"). No funding statement in the manuscript (ChetaMeck flagged correctly). Add to the manuscript. |
-| AI use statement | ⚠️ BEFORE | Only in the cover letter (ChatGPT GPT-6 used for manuscript revision and to generate Figure 1; appropriately qualified). No AI-use statement in the manuscript. Add to the manuscript. |
+| Ethical approval | ✅ Met | Approved by the Department of Psychology Ethics Committee at Royal Holloway, University of London and conformed to the Declaration of Helsinki; informed consent obtained. Now stated explicitly in the manuscript (Participants section) — the institution is named (no longer a "XXXX" placeholder). Metacheck ethics check: green. |
+| Author contributions (CRediT) | ⚠️ BEFORE | No CRediT/contribution statement in the manuscript body (single author). Add to the manuscript. |
+| Conflicts of interest | ⚠️ BEFORE | No COI statement in the manuscript (ChetaMeck flagged correctly). Add to the manuscript. |
+| Funding transparency | ⚠️ BEFORE | No funding statement in the manuscript (ChetaMeck flagged correctly). Add to the manuscript. |
+| AI use statement | ⚠️ BEFORE | No AI-use statement in the manuscript. Add to the manuscript. |
 
 ## 3. Study registration & reproducibility
 
@@ -42,7 +42,7 @@
 | Study protocol | ✅ Met | Design, stimuli (curtained tables, 67×67×63 cm teddy bear, female assistant), procedure (practice + test trials, delay escalation 3→5→8→10 s) and scoring are described in detail. |
 | Analysis plan | ✅ Met (not preregistered) | Analyses enumerated: non-parametric delay comparisons, failure-type McNemar tests, AQS correlation matrix (Table 2), Fisher's exact direction comparison. No prospective plan. |
 | Materials transparency | ✅ Met | Materials described; the adapted 31-item AQS questionnaire is provided in full in the Appendix (themes + reverse-scored items). |
-| Data transparency | ⚠️ BEFORE (key) | **Participant-level data are NOT available** — parental consent for public data sharing was not obtained. The author is transparent (in the cover letter; the manuscript body has no data-availability statement), but the results cannot be independently verified. This is the central limitation for R2. |
+| Data transparency | ⚠️ BEFORE (key) | **Participant-level data are NOT available** — parental consent for public data sharing was not obtained. The manuscript body has no data-availability statement, and the results cannot be independently verified. This is the central limitation for R2. |
 | Analytic code transparency | ⚠️ BEFORE (key) | **No analysis code** (all analyses in SPSS). Cannot be independently checked. |
 | Data repository standards | ➖ N/A | No data/code repository exists (data not shared, no code). No OSF/Dataverse/Zenodo deposit. |
 
@@ -53,7 +53,7 @@
 | References | ✅ Met (formatting) | 40 references; all DOIs verified against CrossRef and correct. Minor: 8 have a malformed DOI prefix (`https://doi.org/https://doi.org/...` for 7; Diamond 1985 has `https://doi.org/DOI: 10.2307/1130099`). ChetaMeck "30 not cited / 12 orphan" is a GROBID parsing artifact. |
 | Statistical reporting | ⚠️ BEFORE | **Table 2 correlation p-values appear one-tailed** (each ≈ half the two-tailed value, df = 20; e.g. Sociability r = .31 reported as p = .080, two-tailed p = .160), though the Table 2 note states "two-tailed". Direction not stated. Other reported statistics are internally consistent (Wilcoxon Z = 2.34 → p = .019, r = .55; McNemar person exact p = .004, φ = .59; Fisher's exact p < .001, OR = 33.8). StatCheck: no t/F tests (non-parametric). |
 | Effect size reporting | ✅ Met | r = .55, φ = .59, r ≈ .79 (original study), correlation coefficients. Means/SDs plus medians/IQRs (added per reviewer feedback). |
-| URL integrity | ⚠️ BEFORE | **Preprint DOI in the cover letter (10.5281/zenodo.24321381) does not resolve (HTTP 404); no matching Zenodo record.** Manuscript body contains no URLs. Reference DOIs resolve. |
+| URL integrity | ⚠️ BEFORE | **The preprint DOI given with the submission (10.5281/zenodo.24321381) does not resolve (HTTP 404); no matching Zenodo record.** Manuscript body contains no URLs. Reference DOIs resolve. |
 | Retractions | ✅ Met | None found (no retraction warnings). |
 | OSF / repository links | ➖ N/A | No OSF or data/code repository links. |
 | Supplementary materials | ✅ Met | Appendix provides the full adapted AQS questionnaire. No data/code supplement (none available). Figures 1–2 in text. |
@@ -63,10 +63,10 @@
 
 | Item | Status | Notes |
 |---|---|---|
-| Open access (preprint) | ⚠️ BEFORE | Cover letter cites a Zenodo preprint (10.5281/zenodo.24321381) that does not resolve. Submitted to the open-access R2 journal (CC BY 4.0 on acceptance). |
-| Peer review transparency | ➖ N/A | Review-report publication decided at outcome. (Prior Infancy reviews could not be read — `Infancy reviews.pdf` is 0 bytes.) |
+| Open access (preprint) | ⚠️ BEFORE | The Zenodo preprint DOI given with the submission (10.5281/zenodo.24321381) does not resolve. Submitted to the open-access R2 journal (CC BY 4.0 on acceptance). |
+| Peer review transparency | ➖ N/A | Review-report publication decided at outcome. |
 | Plagiarism check | ✅ Met (0.0%) | Automated text-overlap check: 0.0% overlap across 0 sources; effectively no plagiarised passages (green). Editorial Board's own Grammarly screening not run. |
-| Social impact & responsibility | ✅ Met | The manuscript now includes a "Social Impact and Responsibility" section and a Lay Summary, consistent with the cover-letter statement. |
+| Social impact & responsibility | ✅ Met | The manuscript now includes a "Social Impact and Responsibility" section and a Lay Summary. |
 | Problematic Paper Screener | ➖ NOT CHECKED | Not run (no tool access). |
 | PubPeer author screening | ➖ NOT CHECKED | Not performed. No PubPeer comments on cited refs. |
 
@@ -81,7 +81,7 @@ Findings:
 - **P1** SHK-002: no analysis code — analytic reproducibility cannot be verified.
 - **P2** SHK-003: Table 2 correlation p-values appear **one-tailed** (each ≈ half the two-tailed value), despite the Table 2 note stating "two-tailed"; affects the "marginally significant" framing of r = .31, p = .080.
 - **P2** SHK-004: power analysis is retrospective (disclosed) and incomplete (no alpha level, no effect-size metric).
-- **P3** SHK-005: preprint DOI 10.5281/zenodo.24321381 broken (404) — cited in the cover letter only.
+- **P3** SHK-005: preprint DOI 10.5281/zenodo.24321381 broken (404); the manuscript itself contains no preprint DOI.
 - **P3** SHK-006: 8 reference DOIs have a malformed DOI prefix.
 - **P3** SHK-008: misplaced/duplicated citation block at the start of the Participants section (plus minor "was73%" copy-edit).
 - ~~P3 SHK-007~~ (no longer applies): the manuscript now includes the "Social Impact & Responsibility" section and the Lay Summary.
@@ -99,7 +99,6 @@ Findings:
 - **PubPeer author screening**.
 - **The actual data and code** — neither is available. No independent re-analysis of the reported results was possible; only the internal consistency of the reported statistics was verified.
 - **The original study's (Slaughter & Boh, 2001) individual-level data** — not available; the Fisher's exact direction comparison was checked as a 2×2 table on the reported counts only.
-- **The Infancy reviews** — `Infancy reviews.pdf` is 0 bytes (empty/corrupt), so the prior-review context was not available.
 - **The manuscript's reported means/SDs and the AQS correlations** — these cannot be recomputed without the participant-level data (only the internal consistency of the p-values was checked).
 
 ---
@@ -116,7 +115,7 @@ Recommended path: **Option A (send back to the author)** to address the addressa
 
 ## 9. Pre-Review Revision re-check (2026-12-08)
 
-> **Second check of the same submission (024).** The author resubmitted a revised manuscript with tracked changes, a response-to-editor cover letter, a complete SPSS output (`.spv`, with syntax), a retrospective G\*Power protocol, and supplementary materials (Tables S1–S2). This section records the re-check and combines it with the initial check (§1–§8, dated 2026-11-19).
+> **Second check of the same submission (024).** The author resubmitted a revised manuscript, a complete SPSS output (`.spv`, with syntax), a retrospective G\*Power protocol, and supplementary materials (Tables S1–S2). This section records the re-check and combines it with the initial check (§1–§8, dated 2026-11-19).
 
 ### 9.1 What was provided / changed
 
@@ -149,11 +148,11 @@ The SPSS syntax confirms the analyses used and the reporting choices:
 **Resolution of the initial check's "one-tailed" concern:** the SPSS output uses `…SPEARMAN TWOTAIL` and the Table 2 note states "ρ = Spearman's rho … two-tailed." The correlations are Spearman, computed two-tailed. This matches the author's correction and resolves the flagged inconsistency. (Note: the initial check had inferred Pearson's r from the manuscript; the actual statistic is Spearman's rho, which is appropriate for the non-normal delay data.)
 
 **Data-level reproducibility.** The SPSS output references the raw data only by **local paths** (not shared), e.g.:
-- `C:\Users\urjt156\…\PersonPerm Search + Q-set data.sav`
-- `C:\Users\urjt156\…\PersonPerm data for Fisher's exact test.sav`
-- `C:\Users\Jeanne\…\PersonPerm Search + Q-set data corrected 2026-12-05.sav`
+- `PersonPerm Search + Q-set data.sav`
+- `PersonPerm data for Fisher's exact test.sav`
+- `PersonPerm Search + Q-set data corrected 2026-12-05.sav`
 
-The participant-level data are still not available (parental consent for public sharing was not obtained, per the cover letter). The **analysis code (syntax) and the results are now available**, so output-level reproducibility is checkable, but **full independent recomputation from the raw data remains impossible**. This is the central remaining limitation.
+The participant-level data are still not available (parental consent for public sharing was not obtained). The **analysis code (syntax) and the results are now available**, so output-level reproducibility is checkable, but **full independent recomputation from the raw data remains impossible**. This is the central remaining limitation.
 
 **Verification against the exported output.** The full output was exported to HTML (`AUSGABE.htm`) and reviewed against the manuscript's reported values. The reported statistics are confirmed:
 
@@ -186,14 +185,13 @@ The remaining Table 2 correlations match SPSS to two decimals (e.g. Person delay
 
 | Initial-check finding (2026-11-19) | Status after revision (2026-12-08) |
 |---|---|
-| 1. Declaration sections (funding, COI, data availability, AI-use, CRediT) missing from the manuscript | **Resolved** for funding / COI / data availability / AI-use (added to the manuscript). CRediT / author-contribution statement still absent (single author; cover letter states "order of authorship is not applicable"). |
+| 1. Declaration sections (funding, COI, data availability, AI-use, CRediT) missing from the manuscript | **Resolved** for funding / COI / data availability / AI-use (added to the manuscript). CRediT / author-contribution statement still absent (single author). |
 | 2. Preprint DOI `10.5281/zenodo.24321381` broken | **Resolved** — corrected to `10.5281/zenodo.24848860` (valid, findable; v2; CC BY 4.0; 2026-12-05). Caveat: the record is registered as a *Preprint*, and its metadata does not list the SPSS output/code files, so the "Open Code" badge claim needs verification. |
 | 3. Table 2 correlation p-values appear one-tailed | **Resolved** — text corrected to two-tailed; SPSS `SPEARMAN TWOTAIL`; Table 2 note "ρ = Spearman's rho … two-tailed." |
 | 4. Power analysis retrospective; no alpha level or effect-size metric | **Resolved** — full G\*Power protocol supplied (see §9.4). Still retrospective (disclosed). |
 | 5. Reference DOI formatting (malformed prefixes) | **Resolved** — no doubled `https://doi.org/` or `DOI:` prefixes remain. |
 | 6. Stray citation block at Participants start | **Resolved** — removed. |
 | 7. Minor copy-editing (`was73%`, grammar) | **Resolved** — corrected. |
-| 8. `Infancy reviews.pdf` was 0 bytes (prior reviews unreadable) | **Partially addressed** — the prior-review PDF is still 0 bytes, but the author's point-by-point response to the Infancy reviewers is now included in the cover letter (Part 3). |
 
 ### 9.4 Power analysis (G\*Power protocol)
 
@@ -224,7 +222,6 @@ The author's revision materials are in the `Pre-Review Revision/` subfolder:
 
 - [SPSS output (HTML export)](Pre-Review%20Revision/AUSGABE.htm) — the complete SPSS output, incl. syntax.
 - [SPSS output (.spv)](Pre-Review%20Revision/SPSS%20output%20with%20syntax.spv) — the SPSS Viewer file (requires SPSS).
-- [Manuscript with changes tracked (.docx)](Pre-Review%20Revision/Manuscript%20with%20changes%20tracked.docx)
 - [G\*Power protocol (.rtf)](Pre-Review%20Revision/GPower%20protocol.rtf)
 - [Supplementary materials (.docx)](Pre-Review%20Revision/Supplementary%20Materials.docx)
 

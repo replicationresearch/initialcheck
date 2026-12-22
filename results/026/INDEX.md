@@ -5,8 +5,7 @@ Generated 2026-11-26 for the initial editorial assessment of
 (Marie Klünter, Rose Hörsting, Luca Leppert, Gina Reinhard & Elen Le Foll).
 
 > **Version assessed.** The blinded submitted PDF
-> (`Submission\R2_like_me_biases_1Sub.pdf`), plus the cover letter
-> (`Submission\Cover Letter.docx`). This is a **computational reproduction +
+> (`Submission\R2_like_me_biases_1Sub.pdf`). This is a **computational reproduction +
 > robustness-check** of Brough et al. (2024), *Nature Human Behaviour* 8(9):1706–1715,
 > DOI 10.1038/s41562-024-01943-3. It is an **empirical** reproduction (no new data
 > collected; analyses real participant-level data), so the standard reproducibility /
@@ -52,7 +51,7 @@ Generated 2026-11-26 for the initial editorial assessment of
   not preregistered). See `Editorial_Assessment.md` §3/§5.
 - **Submission-guideline compliance:** checked against the R2 Submission Preparation
   Checklist and Author Guidelines (21-word transparency statement, file-drawer statement,
-  formal CRediT, cover-letter preprint DOI/badges/reporting guidelines, reproducibility
+  formal CRediT, preprint DOI/badges/reporting guidelines, reproducibility
   instructions, ethics statement, connection to the original authors). See
   `Editorial_Assessment.md` §6.
 

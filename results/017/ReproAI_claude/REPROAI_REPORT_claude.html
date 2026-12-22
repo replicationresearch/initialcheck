@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ReproAI Veer</title><style>body{font-family:Calibri,Carlito,Arial,sans-serif;max-width:1000px;margin:2em auto;padding:0 16px;line-height:1.5;color:#222}h1,h2{border-bottom:2px solid #6495ED;padding-bottom:.2em}table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em}th,td{border:1px solid #bbb;padding:.35em .6em;vertical-align:top;text-align:left}th{background:#e8eefc}code{background:#f2f2f2;padding:0 .2em}</style></head><body><h1>ReproAI re-check (claude): Veer &amp; Fiala v2, comment on Björkman Nyqvist, Jayachandran &amp; Zipfel (2024)</h1>
 <p><strong>Engine:</strong> Claude Sonnet 5.5 in Claude Code · <strong>Date:</strong> 2026-11-25 · <strong>Prompter:</strong> L. Röseler
-<strong>Submitted v2:</strong> manuscript dated 2026-10-29 (SocArXiv 7qgtj_v2), revised Stata file <code>mothersvoice reproduction and robustness - main results only_revised.do</code>, AEA registry PDF, cover letter.
+<strong>Submitted v2:</strong> manuscript dated 2026-10-29 (SocArXiv 7qgtj_v2), revised Stata file <code>mothersvoice reproduction and robustness - main results only_revised.do</code>, AEA registry PDF.
 <strong>Previous check:</strong> <code>ReproAI\R2 Veer\</code> (2026-10-12, v1): Python reimplementation of BJZ24 Tables 1–4, all reproduce exactly; Table 5 not reproducible (V2 data).
 <strong>Mode:</strong> static review + partial independent reimplementation. <strong>No Stata is installed on this machine, so no <code>.do</code> file was executed.</strong> The previous Python reimplementation (<code>ReproAI/reproduce/</code>) was reused for one new check (Table 20).</p>
 <h2>Bottom line</h2>
@@ -21,7 +21,7 @@
 <tr>
 <td>P1</td>
 <td>1</td>
-<td>Table 5 (child health) cannot be reproduced from public data; V1 of the data (which allowed it) contained participant PII and is held privately by the authors</td>
+<td>Table 5 (child health) cannot be reproduced from public data; V1 of the data (which allowed it) is no longer publicly available</td>
 </tr>
 <tr>
 <td>P2</td>
@@ -66,8 +66,8 @@
 <ul>
 <li>Dataverse versions (API): <strong>V1 released 2024-02-24; V2 released 2026-04-17</strong>; the V2 version note is empty.</li>
 <li>Our v1 check (2026-10-12) found that V2 <code>child_level_mcm.dta</code> (22,308 rows) <strong>has no <code>birthdate</code> column</strong>; the code needs it for the birth-year/month construction in Table 5. This answers "which variable is absent".</li>
-<li>The authors' cover letter states that V1 "leaked personally identifiable information (PII) of research participants", that the original authors removed it on the authors' request and issued V2, and that the authors keep V1 archived and will not distribute it. The manuscript only says V1 "is no longer publicly available" (Data, Materials and Code Availability; footnote 2).</li>
-<li><strong>Consequence:</strong> Table 5 reproduction rests on a dataset that cannot be shared and whose retention by the authors is itself a data-protection matter. Offering log files is reasonable, but R2 cannot verify them. Recommendation: do <strong>not</strong> request V1; state in the article that Table 5 was reproduced from V1 (log files only) and could not be reproduced from V2; handling editor to decide on the Code Works badge scope.</li>
+<li>The manuscript says that V1 "is no longer publicly available" (Data, Materials and Code Availability; footnote 2) and gives no reason.</li>
+<li><strong>Consequence:</strong> Table 5 was reproduced from a data version that is no longer public, so R2 cannot verify it. Recommendation: state in the article that Table 5 was reproduced from V1 and could not be reproduced from V2; handling editor to decide on the Code Works badge scope.</li>
 <li>Date of access of V1 and V2 by the authors: not stated.</li>
 </ul>
 <h2>3. v2 robustness tables: partial independent check (request 4)</h2>
@@ -79,7 +79,7 @@
 <li>Any <code>.do</code> file execution (no Stata). The revised file was only diffed and read.</li>
 <li>v2 Tables 2–34 other than the directional Table 20 check (not reimplemented: sharpened q-values, imputation, irregular-observation removal).</li>
 <li>BJZ24 Tables 1–4 were <strong>not re-run</strong> in this round; the October 2026 reproduction is carried over (the shipped data and all code lines other than line 1774 are unchanged).</li>
-<li>V1 data, the PII, and the authors' Table 5 logs (not available).</li>
+<li>V1 data and the Table 5 results based on it (not available).</li>
 <li>The original paper's numbers beyond what the October check compared.</li>
 </ul>
 <h2>5. Findings</h2>
@@ -95,7 +95,7 @@
 <tr>
 <td>ADV-V2-001</td>
 <td>P1</td>
-<td>Table 5 not reproducible from public data; the V1 dataset contained PII.</td>
+<td>Table 5 not reproducible from public data; V1 is no longer public.</td>
 </tr>
 <tr>
 <td>ADV-V2-002</td>

@@ -1,21 +1,21 @@
 {
   "summary": [
-    "This is the revised submission (v2, dated 2026-10-29) of Veer & Fiala's computational reproduction and robustness analysis of Björkman Nyqvist, Jayachandran & Zipfel (2024, J. Dev. Econ.), prepared for the Institute for Replication. It was sent back after the first screening with 12 requests; this check verifies each of them against v2 and the authors' cover letter.",
-    "Status of the 12 requests: done: 2 (badge), 5 (Social Impact in main body), 7 (q-values explained), 11 (DOIs), 12 (typos); resolved by explanation/code: 6 (link works, PDF supplied), 8 (variable names: single-line change; unique-prefix explanation plausible; no Stata to confirm); open or partly: 1 (discipline: authors ask the editor), 3 (terminology: some 'replication' wording remains), 4 (alpha not defined; 'narrowly crosses 5%' remains), 9 (Dataverse citation lacks version/UNF), 10 (V1 removal explained only in the cover letter; PII; variable not identified in the manuscript).",
-    "Reproducibility: no Stata on this machine, so nothing was executed. The revised .do file differs from the checked one in one line. A new independent check of the untrimmed Table 20 (Python) agrees qualitatively (meat/fish effect not significant). Table 5 cannot be reproduced from public data; the authors state V1 contained participant PII and keep it archived.",
+    "This is the revised submission (v2, dated 2026-10-29) of Veer & Fiala's computational reproduction and robustness analysis of Björkman Nyqvist, Jayachandran & Zipfel (2024, J. Dev. Econ.), prepared for the Institute for Replication. It was sent back after the first screening with 12 requests; this check verifies each of them against v2.",
+    "Status of the 12 requests: done: 2 (badge), 5 (Social Impact in main body), 7 (q-values explained), 11 (DOIs), 12 (typos); resolved by explanation/code: 6 (link works, PDF supplied), 8 (variable names: single-line change; unique-prefix explanation plausible; no Stata to confirm); open or partly: 1 (discipline: editor decision), 3 (terminology: some 'replication' wording remains), 4 (alpha not defined; 'narrowly crosses 5%' remains), 9 (Dataverse citation lacks version/UNF), 10 (the manuscript does not say why V1 was removed or which variable is missing).",
+    "Reproducibility: no Stata on this machine, so nothing was executed. The revised .do file differs from the checked one in one line. A new independent check of the untrimmed Table 20 (Python) agrees qualitatively (meat/fish effect not significant). Table 5 cannot be reproduced from public data (V2 lacks birthdate; V1 is no longer publicly available).",
     "New points: the AEA registration (2013-09-18) post-dates the trial start (2012-08-01); the corresponding author is affiliated with the Institute for Replication (declare); AI-use statement should be separate; Dataverse and Brodeur et al. reference details.",
     "",
     "Points to raise before review:",
     "1. Define alpha and revise significance wording (q = .051 'narrowly crosses'; 'somewhat sensitive').",
     "2. Describe the AEA entry as a registration made after the start of the trial.",
-    "3. Put the Dataverse citation in the website's recommended form (V2, UNF), state V1 and V2 access dates, identify the variable absent from V2 (birthdate), and handle the V1 PII issue in the text (what was removed, that V1 is not shared).",
+    "3. Put the Dataverse citation in the website's recommended form (V2, UNF), state V1 and V2 access dates, identify the variable absent from V2 (birthdate), and say that Table 5 was reproduced from V1 only.",
     "4. Remaining terminology: 'robustness replication', 'replication of BJZ24' -> 'reproduction'.",
     "5. Declare the Institute for Replication affiliation/commission under Conflicts of Interest; separate AI Use Statement.",
     "6. Update the second .do file in the OSF archive (abbreviated names) and keep the AEA URL unbroken.",
     "",
     "Checks NOT performed: execution of any Stata file; v2 Tables 2-34 (except a directional Table 20 check); BJZ24 Tables 1-4 not re-run (October 2026 reproduction carried over); V1 data; Grammarly screening, Problematic Paper Screener, PubPeer author screening, ReproCrowd bundle.",
     "",
-    "Desk-stage signal: WITHIN_SCOPE_PENDING_DISCIPLINE_DECISION (EDITOR_DECISION_NEEDED: discipline/JCR referral; V1 PII handling)."
+    "Desk-stage signal: WITHIN_SCOPE_PENDING_DISCIPLINE_DECISION (EDITOR_DECISION_NEEDED: discipline/JCR referral; Table 5 depends on V1)."
   ],
   "outcomes": [
     {
@@ -23,7 +23,7 @@
       "items": [
         "Revised v2 of a reproduction/robustness comment on BJZ24 (I4R). Of 12 requests: 5 done, 2 resolved by explanation, 5 partly/open (discipline, terminology, alpha wording, Dataverse citation details, V1 explanation).",
         "No Stata available: no .do file executed. Revised .do differs in one line (variable names). Table 20 (untrimmed) independently re-estimated in Python: qualitatively reproduced (meat/fish effect not significant).",
-        "Table 5: not reproducible from public data (V2 lacks birthdate); V1 contained participant PII (cover letter).",
+        "Table 5: not reproducible from public data (V2 lacks birthdate; V1 is no longer publicly available).",
         "References: 6, all with DOIs, none fabricated; Dataverse/Brodeur details to fix.",
         "Checks: metacheck server, ChetaMeck, plagiarism (see reports)."
       ]
@@ -39,7 +39,7 @@
   "rows": {
     "Ethical Approval": {
       "status": "NOT CHECKED",
-      "comment": "Not applicable/not stated: this is a computational reproduction and robustness analysis of existing data (no new data collection). The manuscript does not discuss the ethics of using the Dataverse data. See data-protection note on Dataverse V1 (cover letter: V1 leaked participant PII; authors keep V1 archived). Handling editor to decide whether a statement is needed."
+      "comment": "Not applicable/not stated: this is a computational reproduction and robustness analysis of existing data (no new data collection). The manuscript does not discuss the ethics of using the Dataverse data. Handling editor to decide whether a statement is needed."
     },
     "Author Contributions (CRediT)": {
       "status": "MET",
@@ -75,7 +75,7 @@
     },
     "Data Transparency": {
       "status": "REVISE",
-      "comment": "Partly. BJZ24 Version 2 data are on Harvard Dataverse (no permission to re-publish); Version 1, needed for Table 5, is no longer public (authors say it contained participant PII). Dataverse versions: V1 2024-02-24, V2 2026-04-17. Table 5 is therefore not reproducible from public data."
+      "comment": "Partly. BJZ24 Version 2 data are on Harvard Dataverse (no permission to re-publish); Version 1, needed for Table 5, is no longer public. Dataverse versions: V1 2024-02-24, V2 2026-04-17. Table 5 is therefore not reproducible from public data."
     },
     "Analytic CodeTransparency": {
       "status": "MET",

@@ -4,7 +4,6 @@
   "input": {
     "manuscript": "Manuscript_to submit Dec 9 2026.docx",
     "cover_page": "Cover+page+with+identifying+info.docx",
-    "cover_letter": "Cover letter Dec 7 2026 final.docx",
     "open_access_data": "Open access data.csv (141 rows x 211 numeric columns)",
     "analytic_syntax": "SPSS code supplemental materials.docx (1,091 paragraphs)",
     "preprint": "https://doi.org/10.31235/osf.io/mzb8v_v1 (SocArXiv, CC BY 4.0; preprint DOCX only, no public data/code node yet)"
@@ -37,7 +36,7 @@
     ]
   },
   "verification": {
-    "r_vs_python_agreement": "0 discrepancies across 1,328 verified scalar metrics (tolerance 1e-6)",
+    "r_vs_python_agreement": "0 discrepancies across 1,300 verified scalar metrics (tolerance 1e-6)",
     "table1": "Exact match to all printed M, SD, Min, Max, n, and 28 correlation cells (PSQI M shifts from 6.22 to 6.08 after fixing Component 5)",
     "regressions": "Exact match to all printed B, SE, 95% CI, t, beta, p, and R-squared across Tables 2-6 (Table 5 online-only B shifts from 0.961 to 0.928, beta = .228, p = .010 after fixing Component 5)",
     "findings": "0 P0 / 0 P1 / 7 P2 / 3 P3"
