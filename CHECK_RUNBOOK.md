@@ -363,7 +363,9 @@ This writes `results\<submission-id>\ReproCrowd check\`:
   context that is not a problem with the submission). `annotate_manuscript.py`
   shows them in the comment panel.
 - One-line results for both reports in `summaries.json` (lines an editor has
-  already written are kept).
+  already written are kept). After a ReproCrowd re-run, clear the two
+  `ReproCrowd check/...` lines before importing again so they take the new
+  headlines; the import prints a note when a kept line differs.
 
 The reports quote passages of the manuscript. Copy them only when the
 manuscript is a public preprint (the same rule as for `manuscript.pdf`);

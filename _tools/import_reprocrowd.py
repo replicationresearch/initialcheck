@@ -645,10 +645,14 @@ def update_summaries(out_dir, lines):
     data = read_json(path) or {}
     if not isinstance(data, dict):
         raise SystemExit(f"{path}: expected an object of report -> one-line result")
+    kept = []
     for key, line in lines.items():
         if not str(data.get(key) or "").strip():
             data[key] = line
+        elif data[key] != line:
+            kept.append(key)
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return kept
 
 
 def build_register(packages, package_name="", title=""):
@@ -696,6 +700,8 @@ def main(argv=None):
     if not packages:
         raise SystemExit("No ReproCrowd package found.")
     out_dir = Path(args.out)
+    if out_dir.name == CHECK_DIR:  # given the check folder itself: write beside it, not inside it
+        out_dir = out_dir.parent
     dest = out_dir / CHECK_DIR
     dest.mkdir(parents=True, exist_ok=True)
     register = build_register(packages, Path(args.source).resolve().name, args.title)
@@ -713,7 +719,9 @@ def main(argv=None):
     if f"{CHECK_DIR}/recreation/report.html" in reports:
         lines[f"{CHECK_DIR}/recreation/report.html"] = checks["recreation"]["summary"]
     if lines:
-        update_summaries(out_dir, lines)
+        kept = update_summaries(out_dir, lines)
+    else:
+        kept = []
     c = register["summary_counts"]
     print(f"Wrote {dest / 'risk_register.json'}: " + ", ".join(f"{c[s]} {s}" for s in SEVERITY_ORDER)
           + f"; reports copied: {len(reports)}")
@@ -722,6 +730,9 @@ def main(argv=None):
             print("  " + checks[k]["summary"])
     for link in register.get("dead_links", []):
         print(f"  warning: link not copied (missing, outside the package or over 10 MB): {link}")
+    for key in kept:
+        print(f"  note: summaries.json keeps its existing line for {key}; it differs from the headline above "
+              "(clear it to take the new one after a re-run)")
     return 0
 
 

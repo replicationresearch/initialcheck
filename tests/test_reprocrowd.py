@@ -1,5 +1,7 @@
 """ReproCrowd import, on small synthetic reproduction folders (no real package content)."""
+import io
 import json
+from contextlib import redirect_stdout
 from unittest.mock import patch
 
 from lxml import html
@@ -148,7 +150,11 @@ class ReproCrowdTests(ToolTest):
         folder = self.paper()
         out = self.root / "results" / "001"
         write(out / "summaries.json", {"ReproCrowd check/recreation/report.html": "Editor's own line"})
-        rc.main([str(folder), str(out)])
+        printed = io.StringIO()
+        with redirect_stdout(printed):
+            rc.main([str(folder), str(out)])
+        self.assertIn("summaries.json keeps its existing line for ReproCrowd check/recreation/report.html",
+                      printed.getvalue())
         dest = out / rc.CHECK_DIR
         reg = json.loads((dest / "risk_register.json").read_text(encoding="utf-8"))
         self.assertEqual(reg["engine"], "ReproCrowd 9.9.9")
@@ -214,6 +220,21 @@ class ReproCrowdTests(ToolTest):
         line = summaries["ReproCrowd check/original_code/report.html"]
         self.assertTrue(line.startswith("Computational: Partially reproduced (Judged by AI)"))
         self.assertIn("4 did not, 4 not checked (3 of those 4 only in sign convention)", line)
+
+    def test_every_package_status(self):
+        expected = {"failed_reproduction": "P1", "partial_reproduction": "P2", "blocked": "P2",
+                    "inconclusive": "P2", "stale_or_invalid": "P2"}
+        for status, label in rc.PACKAGE_LABEL.items():
+            with self.subTest(status=status):
+                folder = self.paper(name=status)
+                path = folder / "original_code" / "verdict.json"
+                verdict = json.loads(path.read_text())
+                verdict["package_status"] = status
+                write(path, verdict)
+                out, reg = self.run_import(folder)
+                head = self.by_title(reg, f"Computational: {label} (Judged by AI)")
+                self.assertEqual(head["severity"], expected.get(status, "NOTE"))
+                self.assertEqual(reg["checks"]["computational"]["assessed"], status not in rc.NOT_ASSESSED)
 
     def test_not_assessed_is_visible(self):
         folder = self.paper(verdict=False)
