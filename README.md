@@ -12,8 +12,11 @@ Each submission is screened across five automated/agentic layers plus a structur
 | <img src="assets/checks/chetameck.png" alt="ChetaMeck" height="36"> | **ChetaMeck** | Python reimplementation via GROBID TEI-XML: reference consistency and CrossRef accuracy, RetractionWatch screening, PubPeer reference lookup, miscitations, open-practices detection, and URL inventory. |
 | <img src="assets/checks/plagcheck.png" alt="PlagCheck" height="36"> | **PlagCheck** | Licence-free open-corpus similarity check across Europe PMC and OpenAlex full texts (plus optional local PDF folders) with 9-word phrase search and 6-word shingle overlap. |
 | <img src="assets/checks/regcheck.png" alt="RegCheck.app" height="36"> | **RegCheck.app** | [Jamie Cummins et al.](https://github.com/JamieCummins/regcheck): detects preregistrations (OSF registrations, attached protocol files, AsPredicted PDFs, clinical trial IDs) and runs dimension-by-dimension preregistration-vs.-manuscript comparison via `https://regcheck.app/api/v1/compare`. |
-| — | **ReproAI** | `REPRO_STANDARDS.md`: live execution and/or dual-language (R + Python) reimplementation of data and analytic code, auditing four structural failure modes (raw-to-clean label swaps, model specifications, stale artifacts, and method notes). |
-| <img src="assets/checks/reprocrowd.png" alt="ReproCrowd" height="36"> | **ReproCrowd** *(upcoming)* | Will soon supersede ReproAI for crowd / multi-agent computational reproduction checks (not yet active in the automated pipeline). |
+| <img src="assets/checks/reprocrowd.png" alt="ReproCrowd" height="36"> | **ReproCrowd** | [FORRT ReproCrowd](https://github.com/forrtproject/reprocrowd-app), three checks: **Computational** runs the authors' code and compares every selected reported result (verdicts labelled *Judged by AI* unless a person reviewed them); **Descriptive** compares the described methods with the scripts (advisory); **Recreation** rebuilds the analysis from the methods and raw data, first blind, then with documented revisions. Imported with `_tools/import_reprocrowd.py`. |
+
+Submissions checked before ReproCrowd used **ReproAI**, an agent-run check following
+[`REPRO_STANDARDS.md`](REPRO_STANDARDS.md); their `ReproAI check/` folders are still read
+by the tools.
 
 ### Checklist Item Status Labels (`findings.json`)
 
@@ -42,11 +45,13 @@ landing report published via GitHub Pages.
   [`Initial Checks _ R2 (blank template).pdf`](Initial%20Checks%20_%20R2%20(blank%20template).pdf) —
   the blank v2.0 25-item editorial form (machine-fillable via `_tools/fill_form.py`).
 - [`CHECK_RUNBOOK.md`](CHECK_RUNBOOK.md) — full standard operating procedure.
-- [`REPRO_STANDARDS.md`](REPRO_STANDARDS.md) — ReproAI computational audit standards.
+- [`REPRO_STANDARDS.md`](REPRO_STANDARDS.md) — reproducibility audit standards: the
+  reference for manual follow-up on ReproCrowd findings, and the standard behind
+  the older ReproAI results.
 - [`AGENTS.md`](AGENTS.md) & [`prompt.txt`](prompt.txt) — instructions and starter
   prompt for a coding agent running the pipeline.
 - `_tools/` — reusable Python scripts (`run_checks.py`, `run_regcheck.py`,
-  `check_links.py`, `fill_form.py`, `build_outcomes.py`, `annotate_manuscript.py`,
+  `check_links.py`, `import_reprocrowd.py`, `fill_form.py`, `build_outcomes.py`, `annotate_manuscript.py`,
   `build_site.py`, `filter_ref_consistency.py`, `run_ref_consistency.py`) plus
   `findings_template.json` and `NOT_CHECKED.md`.
 - `config.example.json` — machine-specific configuration template (copy to
@@ -74,7 +79,12 @@ landing report published via GitHub Pages.
      Required"** banner into `regcheck/regcheck_report.html`, `OUTCOMES.html`, the built
      site page, and console output explaining that automated preregistration
      comparison was skipped and how to enable it.
-3. Point your coding agent (or run the commands in `CHECK_RUNBOOK.md`) at a
+3. **Set up ReproCrowd** for the reproducibility check: install the desktop app from
+   the [ReproCrowd releases](https://github.com/forrtproject/reprocrowd-app/releases)
+   (or use its `rc` CLI) and sign in to one supported coding CLI (Claude Code, Codex,
+   OpenCode or Antigravity). See `CHECK_RUNBOOK.md` Step 3, including what differs
+   on Windows (no OS sandbox; Recreation blinding recorded as unverified).
+4. Point your coding agent (or run the commands in `CHECK_RUNBOOK.md`) at a
    submission folder or preprint/repository URL. The check writes
    `results/<submission-id>/` and pushes to `main`, triggering `.github/workflows/pages.yml`.
 

@@ -45,7 +45,7 @@ import ai_disclaimer  # noqa: E402
 import check_icons  # noqa: E402
 import private_files  # noqa: E402
 from findings import load_checklist, normalize_status, read_record
-from report_inputs import parse_email, report_files
+from report_inputs import parse_email, report_files, reprocrowd_label
 
 # ---------------------------------------------------------------------------
 # Editors' Google Sheet status sync (same public CSV as replicationresearch.org/about/submissions/)
@@ -434,9 +434,12 @@ def checks_summary_html(path: Path, asset_prefix: str = "../") -> str:
     saw_rc = False
     for fname, result in (sj or {}).items():
         href = url_enc(locate_report(path, fname))
+        rc_label = reprocrowd_label(Path(fname).as_posix())
         fname = Path(fname).name
         label = fname
-        if fname.startswith("chetameck_report_"):
+        if rc_label:
+            label = rc_label
+        elif fname.startswith("chetameck_report_"):
             label = "ChetaMeck"
         elif fname.startswith("metacheck_server_report"):
             label = "Metacheck (remote server)"
@@ -457,7 +460,8 @@ def checks_summary_html(path: Path, asset_prefix: str = "../") -> str:
         res_html = html.escape(str(result))
         if fname.startswith("regcheck_report") and is_rc_setup:
             res_html = '<span class="status status-amber">SETUP REQUIRED</span> ' + res_html
-        icon = check_icons.icon_img(check_icons.engine_for_filename(fname), asset_prefix=asset_prefix)
+        icon = check_icons.icon_img("reprocrowd" if rc_label else check_icons.engine_for_filename(fname),
+                                    asset_prefix=asset_prefix)
         cell_inner = f'<span class="chk-cell">{icon}<a href="{href}" target="_blank">{html.escape(label)}</a></span>' if icon else f'<a href="{href}" target="_blank">{html.escape(label)}</a>'
         if not href:
             cell_inner = f"{html.escape(label)} (report unavailable)"
@@ -933,7 +937,7 @@ def render_footer(root_rel: str = "") -> str:
           <li><a href="https://www.scienceverse.org/metacheck/" target="_blank" rel="noopener">MetaCheck (ScienceVerse)</a></li>
           <li><a href="https://github.com/replicationresearch/manuscriptchecker" target="_blank" rel="noopener">ChetaMeck &amp; PlagCheck</a></li>
           <li><a href="https://regcheck.app/" target="_blank" rel="noopener">RegCheck.app</a></li>
-          <li><a href="https://github.com/forrtproject/reprocrowd-app" target="_blank" rel="noopener">ReproCrowd (upcoming)</a></li>
+          <li><a href="https://github.com/forrtproject/reprocrowd-app" target="_blank" rel="noopener">ReproCrowd</a></li>
           <li><a href="https://www.replicationresearch.org/synth/" target="_blank" rel="noopener">R2 Synthetic Data Generator</a></li>
         </ul>
       </section>
@@ -1252,18 +1256,19 @@ def render_about(submissions, out_dir: Path, base: str, logo: str):
     </div>
     <div class="card">
       <div class="engine-head">
-        <span class="chk-badge-mono" aria-hidden="true">AI</span>
-        <div><h3><a href="https://github.com/replicationresearch/initialcheck/blob/main/REPRO_STANDARDS.md" target="_blank" rel="noopener">ReproAI &#8599;</a></h3><span class="engine-sub">Live execution and R/Python verification</span></div>
+        <img src="assets/checks/reprocrowd.png" alt="ReproCrowd logo">
+        <div><h3><a href="https://github.com/forrtproject/reprocrowd-app" target="_blank" rel="noopener">ReproCrowd &#8599;</a></h3><span class="engine-sub">FORRT computational reproduction workflow</span></div>
       </div>
-      <p>Runs authors&#39; analysis code and independent R/Python reimplementations to check variable coding, model specifications, and deviations. All verification scripts are published with each report.</p>
+      <p>Three checks: <strong>Computational</strong> runs the authors&#39; own code and compares every selected reported result; <strong>Descriptive</strong> compares the described methods with the scripts (an advisory model assessment); <strong>Recreation</strong> rebuilds the analysis from the methods and data, first blind, then with documented revisions. Verdicts are labelled &ldquo;Judged by AI&rdquo; unless a person reviewed them.</p>
     </div>
     <div class="card">
       <div class="engine-head">
-        <img src="assets/checks/reprocrowd.png" alt="ReproCrowd logo">
-        <div><h3><a href="https://github.com/forrtproject/reprocrowd-app" target="_blank" rel="noopener">ReproCrowd &#8599;</a> <span class="tag-upcoming">Upcoming</span></h3><span class="engine-sub">FORRT computational reproduction workflow</span></div>
+        <span class="chk-badge-mono" aria-hidden="true">AI</span>
+        <div><h3><a href="https://github.com/replicationresearch/initialcheck/blob/main/REPRO_STANDARDS.md" target="_blank" rel="noopener">ReproAI &#8599;</a></h3><span class="engine-sub">Earlier submissions</span></div>
       </div>
-      <p>Planned successor to ReproAI for computational reproduction, combining structured reproduction targets with open audit bundles.</p>
+      <p>The agent-run reproducibility check used for earlier submissions: authors&#39; code and independent R/Python reimplementations, with the verification scripts published with each report.</p>
     </div>
+  </div>
   </div>
 
   <h3 id="status-labels">Checklist status labels</h3>
@@ -1279,7 +1284,7 @@ def render_about(submissions, out_dir: Path, base: str, logo: str):
     <li><strong>MetaCheck:</strong> Lakens, D., DeBruine, L., Bekkers, R., et al. <em>MetaCheck: Automated checks for scientific manuscripts</em> (ScienceVerse): <a href="https://doi.org/10.59350/x5h3c-54450" target="_blank" rel="noopener">https://doi.org/10.59350/x5h3c-54450</a>, <a href="https://www.scienceverse.org/metacheck/" target="_blank" rel="noopener">scienceverse.org/metacheck</a>, <a href="https://github.com/scienceverse/metacheck" target="_blank" rel="noopener">github.com/scienceverse/metacheck</a>.</li>
     <li><strong>ChetaMeck and PlagCheck:</strong> Replication Research <em>manuscriptchecker</em> (Python pipeline using GROBID TEI-XML, CrossRef, RetractionWatch, PubPeer, Europe PMC, and OpenAlex): <a href="https://github.com/replicationresearch/manuscriptchecker" target="_blank" rel="noopener">github.com/replicationresearch/manuscriptchecker</a>.</li>
     <li><strong>RegCheck.app:</strong> Cummins, J., et al. <em>RegCheck: Automated preregistration-to-manuscript comparison</em>: <a href="https://regcheck.app/" target="_blank" rel="noopener">https://regcheck.app/</a>, <a href="https://github.com/JamieCummins/regcheck" target="_blank" rel="noopener">github.com/JamieCummins/regcheck</a>.</li>
-    <li><strong>ReproCrowd (upcoming):</strong> FORRT <em>ReproCrowd</em> computational reproduction workflow: <a href="https://github.com/forrtproject/reprocrowd-app" target="_blank" rel="noopener">github.com/forrtproject/reprocrowd-app</a>.</li>
+    <li><strong>ReproCrowd:</strong> FORRT <em>ReproCrowd</em> computational reproduction workflow (Computational, Descriptive and Recreation checks): <a href="https://github.com/forrtproject/reprocrowd-app" target="_blank" rel="noopener">github.com/forrtproject/reprocrowd-app</a>.</li>
     <li><strong>R2 Synthetic Data Generator:</strong> Local browser tool and R <code>synthpop</code> generator for submissions where consent restricts sharing raw data: <a href="https://www.replicationresearch.org/synth/" target="_blank" rel="noopener">replicationresearch.org/synth</a>, <a href="https://github.com/replicationresearch/synth" target="_blank" rel="noopener">github.com/replicationresearch/synth</a>.</li>
   </ul>
 </main>
@@ -1382,9 +1387,9 @@ def render_howto(out_dir: Path):
     starter_prompt = (
         "Conduct the Replication Research (R2) initial editorial pre-submission check on my "
         "manuscript at <path/to/manuscript.pdf> and data/code at <path/to/data-and-code>. "
-        "Follow the screening steps in CHECK_RUNBOOK.md and REPRO_STANDARDS.md. Keep all outputs local. Do not commit, push or publish. "
+        "Follow the screening steps in CHECK_RUNBOOK.md. Keep all outputs local. Do not commit, push or publish. "
         "Run _tools/run_checks.py (MetaCheck, ChetaMeck, PlagCheck, and RegCheck.app if configured), "
-        "independently verify all reported statistics and code from raw data, check R2 open-peer-review "
+        "run the ReproCrowd checks (CHECK_RUNBOOK.md Step 3) and import them with _tools/import_reprocrowd.py, check R2 open-peer-review "
         "unmasking, 3-decimal p-values/df/95% CIs, substantive Social Impact & Responsibility, and "
         "label everything not checked. Write the report under submission_tmp/precheck/."
     )
@@ -1537,7 +1542,7 @@ function copyStarterPrompt(){
           <span>Run MetaCheck, ChetaMeck, PlagCheck, RegCheck.app, and HTML reports yourself in the terminal.</span>
         </button>
         <button class="dtree-choice" type="button" data-step2="agent" aria-pressed="false">
-          <strong>With a coding agent (full checklist + ReproAI)</strong>
+          <strong>With a coding agent (full checklist + ReproCrowd)</strong>
           <span>Use Claude Code, Codex, OpenCode, or Antigravity to run the screening tools, verify your code from raw data, and fill the 25-item checklist.</span>
         </button>
       </div>
@@ -1607,7 +1612,7 @@ cp config.example.json config.json</code></pre>
   <section id="panel-local-agent" class="dtree-panel" hidden>
     <div class="dtree-panel-head">
       <h2>Local pipeline with a coding agent</h2>
-      <span class="dtree-badge">Full 25-item checklist + ReproAI</span>
+      <span class="dtree-badge">Full 25-item checklist + ReproCrowd</span>
     </div>
     <ol class="step-list">
       <li>
@@ -1620,7 +1625,7 @@ cp config.example.json config.json</code></pre>
       </li>
       <li>
         <h3>Open the repository in a coding agent and run the starter prompt</h3>
-        <p>Open <code>initialcheck</code> in your coding agent (e.g., Claude Code, Codex, OpenCode, or Antigravity) and paste this prompt (adapted from <code>prompt.txt</code>). The agent runs <code>_tools/run_checks.py</code>, re-executes your analysis scripts from raw data, checks the 25-item checklist, and writes all reports under <code>submission_tmp/precheck/</code>:</p>
+        <p>Open <code>initialcheck</code> in your coding agent (e.g., Claude Code, Codex, OpenCode, or Antigravity) and paste this prompt (adapted from <code>prompt.txt</code>). The agent runs <code>_tools/run_checks.py</code>, runs ReproCrowd on your code and data, checks the 25-item checklist, and writes all reports under <code>submission_tmp/precheck/</code>:</p>
         <div class="prompt-box">
           <div class="copy-bar">
             <span class="note">Starter prompt for local pre-submission check</span>
@@ -1631,7 +1636,7 @@ cp config.example.json config.json</code></pre>
       </li>
       <li>
         <h3>Inspect the generated reports</h3>
-        <p>Open <code>submission_tmp/precheck/OUTCOMES.html</code>, <code>ANNOTATED_manuscript.html</code>, and <code>ReproAI check/REPROAI_REPORT.html</code> in your browser to review all flagged passages and verification results before submitting.</p>
+        <p>Open <code>submission_tmp/precheck/OUTCOMES.html</code>, <code>ANNOTATED_manuscript.html</code>, and the ReproCrowd reports under <code>ReproCrowd check/</code> in your browser to review all flagged passages and verification results before submitting.</p>
       </li>
     </ol>
   </section>

@@ -23,7 +23,7 @@ Read `CHECK_RUNBOOK.md` for the full SOP. This file is the short version.
    cp config.example.json config.json
    ```
    `config.json` is git-ignored. It holds `metacheck_dir`, `python`, `rscript`,
-   `reproai_dir`, `metacheck_server`, `reproai_standards`, plus optional
+   `reprocrowd_rc`, `metacheck_server`, plus optional
    `regcheck_url`, `regcheck_api_key` (never commit keys),
    `regcheck_dimension_set`, and `regcheck_visibility`. Only `metacheck_dir`
    is strictly needed by the scripts; the rest are for the runbook commands.
@@ -37,7 +37,7 @@ Dependencies (all external, documented in `CHECK_RUNBOOK.md` §1):
 - **metacheck** (R package / ScienceVerse server) + **ChetaMeck** (Python) + **PlagCheck** — via the metacheck venv.
 - **GROBID** (a free server, auto-detected) — for PDF parsing.
 - **RegCheck.app** ([Jamie Cummins et al.](https://github.com/JamieCummins/regcheck)) — API key in `config.json` (`regcheck_api_key`) or `REGCHECK_API_KEY` for automatic preregistration comparison (`_tools/run_regcheck.py`). If unset when running the check, tell the user clearly that setup is required and how it works (sign in at `https://regcheck.app/login` -> Profile -> `rc_live_...` -> `config.json` `"regcheck_api_key"`, or prompt via `request_secret` if supported).
-- **ReproAI** reproducibility check + `REPRO_STANDARDS.md` (this repo).
+- **ReproCrowd** ([forrtproject/reprocrowd-app](https://github.com/forrtproject/reprocrowd-app)): the desktop app or the `rc` CLI, with a signed-in coding CLI (Claude Code, Codex, OpenCode or Antigravity) and the runtimes the submission needs. Its results are imported with `_tools/import_reprocrowd.py`. The version to use is in `CHECK_RUNBOOK.md` Step 3 (not pinned yet). `REPRO_STANDARDS.md` (this repo) is the reference for manual follow-up.
 
 ---
 
@@ -47,8 +47,9 @@ The starter prompt an editor uses is in `prompt.txt`. It tells you to:
 
 - Run metacheck / ChetaMeck / plagiarism / RegCheck.app on the manuscript.
 - Verify URLs + preregistration.
-- Run the ReproAI reproducibility check (and go beyond "the code runs": look for
-  the four failure modes in `REPRO_STANDARDS.md` §2–§3).
+- Run the three ReproCrowd checks (Computational first, then Descriptive and
+  Recreation) and import them with `_tools/import_reprocrowd.py`
+  (`CHECK_RUNBOOK.md` Step 3).
 - Compare preregistration vs the reported study (if preregistered, combining
   `RegCheck.app` output with direct script/protocol verification).
 - Enforce key R2 editorial standards:
@@ -97,11 +98,17 @@ given the manuscript + data/code at an external path or URL.
      reply that `RegCheck.app` API key setup is needed and how it works (auto-detects
      preregistrations and submits privately to `https://regcheck.app/api/v1/compare`
      once `regcheck_api_key` is added to git-ignored `config.json` or `REGCHECK_API_KEY`).
-   - `ReproAI check/` (`REPROAI_REPORT.html` + **all reusable R and Python
-     verification/reimplementation scripts** `*.R`, `*.py` + JSON registers;
-     make every script self-contained and parameterized via CLI arguments /
-     relative paths with zero hardcoded local machine paths so authors,
-     reviewers, and readers can download and reuse it directly)
+   - `ReproCrowd check/` (written by `_tools/import_reprocrowd.py`:
+     `original_code/report.html` for Computational + Descriptive,
+     `recreation/report.html`, and `risk_register.json`). Run all three checks;
+     Computational is the priority. Report its verdict as ReproCrowd gives it,
+     labelled **Judged by AI** (a substantive verdict, not "inconclusive" and not
+     "machine-confirmed"); report Recreation's first blind attempt and the
+     outcome after informed revisions, with the blinding status; mention a
+     contrast printed with the opposite sign only softly ("sign convention
+     differs"), never as a failure. On Windows, Computational runs without an OS
+     sandbox and Recreation's blinding is recorded as `unverified`. Use
+     `--no-reports` when the manuscript is not a public preprint.
    - **Before using the authors' data/code** (Step 2b) verify the **license,
      privacy/re-identification risks, and any data-use terms** — especially
      anything that forbids automated/AI processing or redistribution. When
@@ -137,7 +144,8 @@ given the manuscript + data/code at an external path or URL.
 | `ANNOTATED_manuscript.html` | Manuscript with findings highlighted |
 | `metacheck_run/` | metacheck + ChetaMeck + plagiarism reports |
 | `regcheck/` | Standalone `regcheck_report.html` + `regcheck_result.json` |
-| `ReproAI check/` | ReproAI report + reusable `.R` / `.py` verification scripts & JSON artifacts |
+| `ReproCrowd check/` | ReproCrowd reports (Computational + Descriptive, Recreation) + `risk_register.json` |
+| `ReproAI check/` | Older submissions only: ReproAI report + `.R` / `.py` scripts & JSON artifacts |
 
 ---
 
@@ -173,7 +181,7 @@ https://www.replicationresearch.org/initialcheck/<submission-id>/
   you write custom R or Python scripts (verification, reimplementation,
   statistical contrast/power checks, or synthetic-data generation), keep them
   clean, documented, and free of hardcoded local paths, and commit them inside
-  `results/<submission-id>/` (e.g. `ReproAI check/` or `Synthetic data/`).
+  `results/<submission-id>/` (e.g. `Synthetic data/`).
   `_tools/build_site.py` and `_tools/build_outcomes.py` automatically surface
   every `.R` and `.py` file under **Documents & reports**.
 - Keep the result folder self-contained and all `OUTCOMES.html` links working.

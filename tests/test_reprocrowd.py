@@ -1,0 +1,262 @@
+"""ReproCrowd import, on small synthetic reproduction folders (no real package content)."""
+import json
+from unittest.mock import patch
+
+from lxml import html
+
+from support import ToolTest
+import annotate_manuscript as annotate
+import build_site
+import check_icons
+import import_reprocrowd as rc
+from report_inputs import report_files
+
+QUOTE = "A sentence quoted verbatim from the paper"
+
+
+def write(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if isinstance(data, str):
+        path.write_text(data, encoding="utf-8")
+    else:
+        path.write_text(json.dumps(data), encoding="utf-8")
+
+
+def package_meta(track):
+    return {"name": track, "resources": [],
+            "reprocrowd": {"track": track, "written_by": {"name": "ReproCrowd", "version": "9.9.9"}}}
+
+
+def claim(tid, status, **kw):
+    return dict({"target_id": tid, "status": status, "judged_by": "Judged by AI"}, **kw)
+
+
+def row(tid, status, expected, reproduced, description):
+    return {"target": tid, "status": status, "expected_text": expected, "reproduced_text": reproduced,
+            "description": description, "type": "number"}
+
+
+def outcome(matched, total, within=0, run="succeeded"):
+    return {"run_status": run, "matched": matched, "within": within, "total": total, "statuses": {}}
+
+
+class ReproCrowdTests(ToolTest):
+    def paper(self, name="paper", original=True, recreation=True, verdict=True):
+        folder = self.root / name
+        write(folder / "paper.json", {"schema_version": "1", "packages": {
+            "original_code": "original_code", "recreation": "recreation"}})
+        oc, rec = folder / "original_code", folder / "recreation"
+        if original:
+            write(oc / "datapackage.json", package_meta("original_code"))
+            write(oc / "report.html", '<a href="../recreation/report.html">Recreation</a>')
+            if verdict:
+                write(oc / "verdict.json", {
+                    "policy": "reprocrowd-verdict/4", "judged_by": "Judged by AI", "run_complete": True,
+                    "required_scripts": 1, "failed_required_scripts": 0, "confined": False,
+                    "claim_determinism_status": "identical", "package_status": "partial_reproduction",
+                    "reason": "At least half of the checked results reproduced.", "total_targets": 10,
+                    "counts": {"verified": 3, "verified_within_rounding": 1, "different_specification": 2,
+                               "unverifiable_blocked": 2, "failed_verification": 2},
+                    "provenance_counts": {"unmodified_author_code": 6, "approved_change": 2},
+                    "basis": {"created_at": "2030-01-02T03:04:05Z"},
+                    "claims": [
+                        claim("T001", "verified"),
+                        claim("T002", "failed_verification", reason="Did not reproduce in this environment.",
+                              observed_raw="0.52"),
+                        claim("T003", "failed_verification", reason="Did not reproduce in this environment. "
+                              "The code prints this contrast the other way round (B - A).", observed_raw="0.31"),
+                        claim("T004", "unverifiable_blocked", blocker_code="not_computed_by_code",
+                              reason="not_computed_by_code: No script runs the power analysis."),
+                        claim("T005", "different_specification",
+                              reason="Computed differently from the paper: The code uses 90% intervals."),
+                        claim("T006", "different_specification",
+                              reason="Computed differently from the paper: Same as T005."),
+                        claim("T007", "unverifiable_blocked", blocker_code="no_mapping",
+                              reason="no_mapping: No extraction mapping says where this result is."),
+                        claim("T008", "unverifiable_blocked", blocker_code="contrast_direction_unclear",
+                              reason="contrast_direction_unclear"),
+                    ]})
+                write(oc / "comparison.json", {"rows": [
+                    row("T002", "deviation", "0.45", "0.52  (0.52)", "Group difference estimate"),
+                    row("T003", "deviation", "0.31", "-0.31  (-0.3104)", "Contrast A vs B"),
+                    row("T004", "missing", "80", None, "Planned sample size"),
+                    row("T005", "deviation", "0.10", "0.08", "CI lower bound"),
+                    row("T006", "deviation", "0.30", "0.33", "CI upper bound"),
+                ]})
+            write(oc / "descriptive.json", {
+                "advisory_notice": "Advisory model assessment.", "summary": "Checked 3 reported analyses: "
+                "1 consistent, 1 differs, 1 unclear. More text.",
+                "counts": {"consistent": 1, "differs": 1, "unclear": 1, "not_found_in_code": 0},
+                "coverage": {"complete": True}, "provenance": {"model_used": "model-x"},
+                "shared_differences": [{"id": 1, "dimension": "sample", "paper_says": "All participants.",
+                                        "code_does": "Drops incomplete cases.", "affected_analyses": ["D01", "D02"],
+                                        "paper_evidence": [{"quote": QUOTE}]}],
+                "reported_analyses": [
+                    {"id": "D01", "title": "Main model", "status": "consistent", "dimensions": []},
+                    {"id": "D02", "title": "Robustness model", "status": "differs",
+                     "differing_dimensions": ["parameter_model"], "summary": "Different covariates.",
+                     "dimensions": [{"dimension": "parameter_model", "status": "differs",
+                                     "paper_says": "Adjusts for age.", "code_does": "Adjusts for age and sex.",
+                                     "paper_evidence": [{"quote": QUOTE}]}]},
+                    {"id": "D03", "title": "Exploratory test", "status": "unclear", "summary": "Cannot tell."},
+                ],
+                "data_corrections": [{"description": "One age value is set to missing.",
+                                      "question": "Was this reported?", "paper_disclosure": "Not described."}],
+                "code_only": [{"id": "C01", "kind": "variant", "title": "Extra subset", "description": "Also run."},
+                              {"id": "C02", "kind": "step", "title": "Plot", "description": "Routine."}],
+            })
+        if recreation:
+            write(rec / "datapackage.json", package_meta("recreation"))
+            write(rec / "report.html", '<a href="../original_code/report.html">Computational</a>')
+            write(rec / "attempts.json", {"attempts": [
+                {"number": 1, "kind": "first", "frozen": True, "blinding_status": "unverified", "changes": [],
+                 "outcome": outcome(3, 6, within=1)},
+                {"number": 2, "kind": "revision", "frozen": False, "blinding_status": "not_blinded",
+                 "outcome": outcome(5, 6), "changes": [
+                     {"basis": "ambiguity", "targets": ["T001"], "note": "Used listwise deletion. Details."},
+                     {"basis": "departure", "targets": ["T002"], "note": "Used a one-tailed test."},
+                     {"basis": "correction", "targets": ["T003"], "note": "Fixed a typo in the script."}]},
+            ]})
+            write(rec / "comparison.json", {"rows": [
+                row("T001", "match", "1.2", "1.2", "Mean"),
+                row("T004", "deviation", "-0.25", "0.25  (0.2512)", "Reversed effect"),
+                row("T005", "deviation", "2.5", "3.1", "Odd value"),
+            ]})
+        return folder
+
+    def run_import(self, *args):
+        out = self.root / "results" / "001"
+        out.mkdir(parents=True, exist_ok=True)
+        rc.main([*map(str, args), str(out)] if args else [])
+        return out, json.loads((out / rc.CHECK_DIR / "risk_register.json").read_text(encoding="utf-8"))
+
+    def by_title(self, register, start):
+        hits = [f for f in register["findings"] if f["title"].startswith(start)]
+        self.assertEqual(len(hits), 1, [f["title"] for f in register["findings"]])
+        return hits[0]
+
+    def test_full_import(self):
+        folder = self.paper()
+        out = self.root / "results" / "001"
+        write(out / "summaries.json", {"ReproCrowd check/recreation/report.html": "Editor's own line"})
+        rc.main([str(folder), str(out)])
+        dest = out / rc.CHECK_DIR
+        reg = json.loads((dest / "risk_register.json").read_text(encoding="utf-8"))
+        self.assertEqual(reg["engine"], "ReproCrowd 9.9.9")
+        self.assertEqual(reg["source"], "ReproCrowd reproducibility")
+        self.assertEqual(reg["audit_date"], "2030-01-02")
+        self.assertEqual(reg["judged_by"], "Judged by AI")
+        self.assertEqual(sorted(reg["reports"]), ["ReproCrowd check/original_code/report.html",
+                                                 "ReproCrowd check/recreation/report.html"])
+        for rel in reg["reports"] + ["ReproCrowd check/original_code/verdict.json"]:
+            self.assertTrue((out / rel).is_file(), rel)
+        self.assertIn("../recreation/report.html", (dest / "original_code" / "report.html").read_text())
+
+        # Computational: verdict as recorded, not regraded
+        head = self.by_title(reg, "Computational: Partially reproduced (Judged by AI)")
+        self.assertEqual(head["severity"], "P2")
+        self.assertIn("4 of 6 checked results reproduced, 2 did not, 4 not checked", head["title"])
+        hard = self.by_title(reg, "Did not reproduce: Group difference estimate")
+        self.assertEqual(hard["severity"], "P2")
+        self.assertEqual(hard["targets"], ["T002"])
+        # a sign-only difference and an unclear contrast direction are one soft note, never a failure
+        sign = self.by_title(reg, "Sign convention differs for 2 results")
+        self.assertEqual((sign["severity"], sign["targets"]), ("NOTE", ["T003", "T008"]))
+        self.assertFalse([f for f in reg["findings"] if f["title"].startswith("Did not reproduce: Contrast")])
+        spec = self.by_title(reg, "Computed differently from the paper: The code uses 90% intervals.")
+        self.assertEqual(spec["targets"], ["T005", "T006"])
+        self.assertEqual(self.by_title(reg, "Not checked (not computed by the authors' code)")["severity"], "P3")
+        self.assertEqual(self.by_title(reg, "Not checked (no mapping")["severity"], "NOTE")
+        self.assertEqual(self.by_title(reg, "Authors' code ran without an OS sandbox")["severity"], "NOTE")
+
+        # Descriptive
+        self.assertEqual(self.by_title(reg, "Paper and code differ (sample)")["severity"], "P2")
+        differs = self.by_title(reg, "Paper and code differ (parameters/model): Robustness model")
+        self.assertIn("Adjusts for age and sex.", differs["detail"])
+        self.assertEqual(self.by_title(reg, "Unclear whether the code matches the paper: 1 analysis")["severity"], "P3")
+        self.assertEqual(self.by_title(reg, "Data correction in the code")["severity"], "P2")
+        self.assertIn("Extra subset", self.by_title(reg, "1 analysis or variant in the code")["detail"])
+        self.assertNotIn(QUOTE, json.dumps(reg))
+
+        # Recreation: blind and final outcome, revisions by basis
+        rec = self.by_title(reg, "Recreation: first attempt (blinding unverified): 3 of 6 matched")
+        self.assertIn("after 1 informed revision: 5 of 6 matched", rec["title"])
+        self.assertEqual(rec["severity"], "P3")
+        self.assertIn("1 result differs only in sign convention", rec["detail"])
+        self.assertIn("T005 (Odd value)", rec["detail"])
+        self.assertNotIn("T004 (Reversed effect)", rec["detail"])
+        self.assertEqual(self.by_title(reg, "Recovering results needed a departure")["severity"], "P2")
+        self.assertEqual(self.by_title(reg, "Methods leave a choice open: Used listwise deletion.")["severity"], "P3")
+        self.assertEqual(self.by_title(reg, "Recreation corrected its own coding error")["severity"], "NOTE")
+
+        severities = [f["severity"] for f in reg["findings"]]
+        self.assertEqual(severities, sorted(severities, key=rc.SEVERITY_ORDER.index))
+        self.assertEqual(reg["summary_counts"]["total"], len(reg["findings"]))
+        self.assertEqual(len({f["id"] for f in reg["findings"]}), len(reg["findings"]))
+
+        summaries = json.loads((out / "summaries.json").read_text(encoding="utf-8"))
+        self.assertEqual(summaries["ReproCrowd check/recreation/report.html"], "Editor's own line")
+        self.assertTrue(summaries["ReproCrowd check/original_code/report.html"].startswith(
+            "Computational: Partially reproduced (Judged by AI)"))
+
+    def test_not_assessed_is_visible(self):
+        folder = self.paper(verdict=False)
+        write(folder / "recreation" / "attempts.json", {"attempts": [
+            {"number": 1, "kind": "first", "frozen": False, "blinding_status": "partial", "changes": []}]})
+        out, reg = self.run_import(folder)
+        comp = self.by_title(reg, "Computational check: not assessed")
+        self.assertEqual(comp["severity"], "P2")
+        self.assertEqual(self.by_title(reg, "Recreation: first attempt (partly blinded): no run recorded")["severity"],
+                         "NOTE")
+        self.assertFalse(reg["checks"]["computational"]["assessed"])
+
+    def test_failed_first_run_and_standalone_recreation(self):
+        folder = self.paper(original=False)
+        attempts = json.loads((folder / "recreation" / "attempts.json").read_text())
+        attempts["attempts"][0]["outcome"] = outcome(0, 0, run="run_failed")
+        write(folder / "recreation" / "attempts.json", attempts)
+        out, reg = self.run_import(folder / "recreation")
+        self.by_title(reg, "Recreation: first attempt (blinding unverified): run failed, no results; "
+                           "after 1 informed revision: 5 of 6 matched")
+        self.by_title(reg, "Computational check: not assessed")
+        self.by_title(reg, "Descriptive check: not run")
+
+    def test_no_reports(self):
+        out, reg = self.run_import("--no-reports", self.paper())
+        self.assertEqual(reg["reports"], [])
+        self.assertFalse((out / rc.CHECK_DIR / "original_code").exists())
+        self.assertFalse((out / "summaries.json").exists())
+
+    def test_sign_only(self):
+        cases = [("0.31", "-0.31  (-0.3104)", True), ("0.040", "1.884", False), ("0.45", "-0.46", False),
+                 ("1.17e-3", "-0.00117", True), ("−0.20", "0.2", True), ("0.5", "0.5", False),
+                 ("< .001", "-0.0001", False), ("0.06", "-0.05  (-0.05); known to lie in [-0.055, -0.045]", True)]
+        for expected, reproduced, want in cases:
+            self.assertIs(rc.sign_only({"expected_text": expected, "reproduced_text": reproduced}), want,
+                          (expected, reproduced))
+
+    def test_reports_reach_outcomes_site_and_annotations(self):
+        out, reg = self.run_import(self.paper())
+        old = out / "ReproAI check"
+        write(old / "REPROAI_REPORT.html", "Earlier report")
+        write(old / "risk_register.json", {"findings": [
+            {"id": "ADV-001", "severity": "P3", "title": "Old finding", "detail": "See Table 2"}]})
+        labels = dict(report_files(out))
+        self.assertEqual(labels["ReproCrowd check/original_code/report.html"], "ReproCrowd: Computational + Descriptive")
+        self.assertEqual(labels["ReproCrowd check/recreation/report.html"], "ReproCrowd: Recreation")
+        self.assertEqual(labels["ReproAI check/REPROAI_REPORT.html"], "ReproAI reproducibility")
+        self.assertEqual(check_icons.engine_for_filename("ReproCrowd check/recreation/report.html"), "reprocrowd")
+
+        site = build_site.checks_summary_html(out)
+        self.assertIn("ReproCrowd: Recreation", site)
+        self.assertIn("ReproCrowd%20check/recreation/report.html", site)
+
+        cards = annotate.load_findings([str(out / rc.CHECK_DIR / "risk_register.json")])
+        self.assertEqual({c["source"] for c in cards}, {"ReproCrowd reproducibility"})
+        xml, page = out / "manuscript.xml", out / "ANNOTATED_manuscript.html"
+        xml.write_text("<TEI><text><body><p>Results in Table 2.</p></body></text></TEI>")
+        with patch("sys.argv", ["annotate", "--xml", str(xml), "--out", str(page)]):
+            annotate.main()
+        text = html.parse(str(page)).getroot().text_content()
+        self.assertIn("Old finding", text)
+        self.assertIn("Sign convention differs for 2 results", text)

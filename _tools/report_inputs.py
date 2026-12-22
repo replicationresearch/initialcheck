@@ -19,6 +19,23 @@ CHECK_PATTERNS = [
 ]
 
 
+#: ReproCrowd reports keep their package folder names so they can link to each other.
+REPROCROWD_LABELS = {
+    "original_code": "ReproCrowd: Computational + Descriptive",
+    "recreation": "ReproCrowd: Recreation",
+}
+
+
+def reprocrowd_label(rel):
+    """Label for a report inside a "ReproCrowd check" folder, or None."""
+    parts = rel.split("/") if isinstance(rel, str) else list(rel.parts)
+    if len(parts) < 2 or not parts[-1].lower().endswith(".html"):
+        return None
+    if not any(p.lower().startswith("reprocrowd") for p in parts[:-1]):
+        return None
+    return REPROCROWD_LABELS.get(parts[-2], "ReproCrowd reproducibility")
+
+
 def report_files(root):
     """Discover reports only for this version, preferring the dedicated RegCheck folder."""
     found = []
@@ -37,8 +54,9 @@ def report_files(root):
                 found.append((rel.as_posix(), label))
                 break
         else:
-            if path.parent.name.startswith("ReproCrowd") and path.suffix == ".html":
-                found.append((rel.as_posix(), "ReproCrowd reproducibility"))
+            label = reprocrowd_label(rel.as_posix())
+            if label:
+                found.append((rel.as_posix(), label))
     return found
 
 

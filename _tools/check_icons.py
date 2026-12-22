@@ -30,7 +30,10 @@ ICON_CSS = (
 )
 
 def engine_for_filename(fname: str) -> str:
-    base = (fname or '').replace('\\', '/').rsplit('/', 1)[-1].lower()
+    path = (fname or '').replace('\\', '/').lower()
+    base = path.rsplit('/', 1)[-1]
+    if base.endswith('.html') and any(part.startswith('reprocrowd') for part in path.split('/')[:-1]):
+        return 'reprocrowd'
     if base.startswith(('plagiarism_', 'plagcheck_')):
         return 'plagcheck'
     for engine in CHECK_ALTS:

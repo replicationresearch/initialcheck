@@ -2,7 +2,7 @@
   "doi": "",
   "summary": [
     "One-paragraph summary of the submission, target study replicated/reproduced, sample/data, and scope fit.",
-    "ReproAI computational verification summary (languages/tools used, reproduced results, P0-P3 risk counts, and any data/code hazards).",
+    "ReproCrowd summary: Computational verdict with its label (e.g. Partially reproduced, Judged by AI) and counts; Recreation first blind attempt and outcome after informed revisions, with blinding status; main Descriptive differences.",
     "Automated checks summary (MetaCheck, ChetaMeck, open-corpus PlagCheck overlap %, URL integrity, and RegCheck.app preregistration status or setup-required notice).",
     "Before open peer review, the following revisions are recommended: (1) unmask the manuscript for R2's open peer review if masked; (2) ...; (3) ...",
     "Desk-stage signal: CLEARLY_WITHIN_SCOPE_FOR_REVIEW / WITHIN_SCOPE_MINOR_REVISION_BEFORE_REVIEW / WITHIN_SCOPE_BUT_SEND_BACK_FOR_DATA_AND_CODE / WITHIN_SCOPE_PENDING_DISCIPLINE_DECISION / BORDERLINE_SCOPE_OR_TRANSPARENCY."
@@ -22,9 +22,9 @@
       ]
     },
     {
-      "title": "ReproAI Computational Reproducibility Check",
+      "title": "ReproCrowd Reproducibility Check (Computational, Descriptive, Recreation)",
       "items": [
-        "Execution / independent reimplementation summary, 4 structural failure-mode checks (REPRO_STANDARDS.md), and P0-P3 findings."
+        "Computational verdict and the results that did not reproduce (with method notes), Descriptive differences, Recreation outcomes and revisions (ambiguity / departure), and P0-P3 findings from risk_register.json."
       ]
     }
   ],

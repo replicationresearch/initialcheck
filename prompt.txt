@@ -12,12 +12,15 @@ automatically detects preregistrations and submits the manuscript to
 notice in the report and tell the user clearly that RegCheck.app API key setup
 is needed and how it works.
 
-Run the ReproAI reproducibility check with an HTML report in the R2 house style,
-following REPRO_STANDARDS.md in this repo. Go beyond "the code runs and the
-numbers recur": explicitly audit the four failure modes in REPRO_STANDARDS.md
-§2–§3 (raw-to-clean label/mapping swap, runs-and-reproduces-but-semantically-wrong
-model spec, stale/version-mismatched artifacts, and a method note for every
-non-reproduced value).
+Run the ReproCrowd reproducibility check (CHECK_RUNBOOK.md Step 3): all three
+checks, Computational first, then Descriptive and Recreation. Import the results
+with `_tools/import_reprocrowd.py` into `results/<submission-id>/ReproCrowd check/`.
+Report the Computational verdict as ReproCrowd gives it, labelled "Judged by AI";
+report Recreation's first blind attempt and its outcome after informed
+revisions, with the blinding status; mention a contrast that the code prints
+with the opposite sign only softly ("sign convention differs"). Give every
+non-reproduced value you raise with the authors a method note
+(REPRO_STANDARDS.md §4).
 
 Also check key R2 editorial and reporting standards:
 - **Open peer review unmasking:** *Replication Research* conducts open peer
@@ -42,8 +45,8 @@ Also check key R2 editorial and reporting standards:
   new R or Python code (verification scripts, independent reimplementations,
   power/contrast checks, or synthetic-data scripts), make it clean, documented,
   and parameterized (CLI arguments / relative paths, zero hardcoded local machine
-  paths) and commit it inside `results/<submission-id>/` (e.g. under `ReproAI
-  check/` or `Synthetic data/`) so `_tools/build_site.py` and
+  paths) and commit it inside `results/<submission-id>/` (e.g. under
+  `Synthetic data/`) so `_tools/build_site.py` and
   `_tools/build_outcomes.py` link it under **Documents & reports** for direct
   reuse.
 

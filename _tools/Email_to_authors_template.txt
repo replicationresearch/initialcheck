@@ -13,7 +13,7 @@ Thank you for submitting "[Manuscript Title]" to Replication Research. Your [clo
 1. Unmask the manuscript for open peer review: Replication Research conducts open peer review rather than anonymous review. Please include author names, affiliations, conflict-of-interest, and funding disclosures directly in the main manuscript and replace any "(masked for anonymous review)" placeholders (including the approving IRB/ethics board name, approval or exemption status, and informed-consent confirmation).
 2. Complete author contributions (CRediT) and the 21-word transparency statement: Add a CRediT roles section and confirm sample-size determination, all data exclusions, all manipulations, and all measures in the disclosures section.
 3. Deposit data, runnable plain-text code, and a codebook in a persistent repository: Upload the de-identified dataset (or a synthetic dataset generated via https://www.replicationresearch.org/synth/ if participant consent restricts public raw data), a tested plain-text analysis script (.R / .py / .sps / .do), and a variable codebook to OSF or Zenodo, and cite the persistent repository DOI in the manuscript.
-4. Resolve computational or scoring items flagged during verification: [Specific ReproAI verification items, e.g., variable coding, partial-missingness rules, or component scoring].
+4. Resolve computational or scoring items flagged during verification: [Specific items from the ReproCrowd checks, e.g., results that did not reproduce from the shared code, values no shared script computes, methods choices the paper leaves open, or data corrections in the code that the paper does not describe].
 5. Statistical reporting precision: Please report 3 decimal places for p-values (using p < .001 below .001), degrees of freedom (df) for all correlations and test statistics, 95% confidence intervals for at least the central effects, and formal contrast/comparison tests (e.g., Fisher's z vs. the original effect, equivalence/power context, Steiger's Z / Wald contrasts).
 6. Revise the Social Impact & Responsibility section: Expand the section so it addresses concrete policy/societal implications and sample representation/equity considerations rather than reading as a general conclusion.
 7. Reference and text cleanup: [Specific missing references, broken URLs, table numbering, or wording fixes].
@@ -23,7 +23,7 @@ Best regards,
 Replication Research
 
 ===========================================================================
-OPTION B — ASSIGN TO AN ASSOCIATE EDITOR (desk check & ReproAI briefing)
+OPTION B — ASSIGN TO AN ASSOCIATE EDITOR (desk check & ReproCrowd briefing)
 ===========================================================================
 
 Subject: R2 initial check & assignment: MS [OJS-ID] ([Author Surname et al.])
@@ -36,10 +36,11 @@ Below is the initial editorial and computational assessment for Submission [ID] 
    - Title: "[Manuscript Title]" ([Authors]; Preprint DOI: [DOI]).
    - Article type: [Close / conceptual replication or computational reproduction] of [Target Author (Year)].
    - Desk-stage signal: [SIGNAL].
-2. Computational reproducibility (ReproAI)
+2. Computational reproducibility (ReproCrowd)
    - Data & code location / license: [Repository URL & CC/MIT license].
-   - Verification mode: [Live R/Python/Stata run + independent reimplementation].
-   - Summary of reproduced tables/models and P0–P3 risk register items: [Summary].
+   - Computational (authors' code): [Verdict as given, e.g. Partially reproduced (Judged by AI): X of Y checked results reproduced; main discrepancies].
+   - Recreation (from the methods and raw data): [First blind attempt: X of Y matched; after N informed revisions: Z of Y; blinding status; choices the methods left open].
+   - Descriptive (paper vs code, advisory): [Main differences and questions about data corrections].
 3. Preregistration & automated screening
    - RegCheck.app comparison: [Aligned / deviations noted / not preregistered / setup required].
    - MetaCheck & ChetaMeck: [Exact p-values, statcheck, reference consistency, 0 retractions, URL check].
