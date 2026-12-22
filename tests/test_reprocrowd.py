@@ -234,6 +234,21 @@ class ReproCrowdTests(ToolTest):
         self.assertTrue(line.startswith("Computational: Partially reproduced (Judged by AI)"))
         self.assertIn("5 did not, 4 not checked (3 of those 5 only in sign convention)", line)
 
+    def test_rounding_tie_is_low(self):
+        folder = self.paper()
+        path = folder / "original_code" / "verdict.json"
+        verdict = json.loads(path.read_text())
+        for c in verdict["claims"]:
+            if c["target_id"] == "T002":
+                c["reason"] += (" Differs at the precision the output prints: it may stand for any value from 0.505 to "
+                                "0.515, of which only the tie 0.505 could round to the paper's 0.51.")
+        write(path, verdict)
+        out, reg = self.run_import(folder)
+        tie = self.by_title(reg, "Check rounding: 1 result the code prints with too few digits")
+        self.assertEqual((tie["severity"], tie["targets"]), ("P3", ["T002"]))
+        self.assertEqual([f["targets"] for f in reg["findings"] if f["title"].startswith("Did not reproduce")],
+                         [["T012"]])
+
     def test_every_package_status(self):
         expected = {"failed_reproduction": "P1", "partial_reproduction": "P2", "blocked": "P2",
                     "inconclusive": "P2", "stale_or_invalid": "P2"}

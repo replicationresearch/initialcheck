@@ -51,6 +51,7 @@ SEVERITY = {
     "verdict_not_assessed": "P2",     # no verdict, blocked, inconclusive, stale: the priority check is missing
     "script_failed": "P1",            # a required author script failed
     "result_failed": "P2",            # a reported result did not reproduce
+    "rounding_tie": "P3",             # the output prints too few digits; only a boundary value rounds to the paper's
     "different_specification": "P2",  # code computes it differently from the paper
     "not_computed": "P3",             # the paper reports a value no script computes or prints
     "author_blocker": "P3",           # missing input, private data, licence, inaccessible output
@@ -228,6 +229,8 @@ def target_number(tid):
     return int(m.group(1)) if m else None
 
 
+#: ReproCrowd's reason when a value printed to fewer digits could match only at a rounding boundary.
+ROUNDING_TIE = "differs at the precision the output prints"
 #: ReproCrowd's note when the code prints a contrast the other way round from the paper.
 REVERSED_NOTE = "prints this contrast the other way round"
 CONTRAST_WORDS = re.compile(r"\bvs\b|\bversus\b|\bcontrasts?\b|\bdifferences?\b|\bcompared (?:with|to)\b|"
@@ -401,7 +404,23 @@ def map_computational(pkg, reg, checks):
                 f"({verdict['claim_determinism_status']}); see the report for the affected results "
                 "(unseeded randomness or figures that change between runs).")
 
+    def is_tie(c):
+        text = f"{c.get('reason') or ''} {(rows.get(c.get('target_id')) or {}).get('note') or ''}".lower()
+        return ROUNDING_TIE in text
+
+    ties = [c for c in hard if is_tie(c)]
+    if ties:
+        ids = [c.get("target_id") for c in ties]
+        reg.add("RC-C", "rounding_tie", "Computational / rounding",
+                f"Check rounding: {plural(len(ties), 'result')} the code prints with too few digits",
+                "The code prints these values with fewer digits than the paper. Each printed value may stand for a "
+                "range, and only the boundary of that range rounds to the paper's value, so ReproCrowd counts them as "
+                "not reproduced. A small point to clarify or fix: ask the authors to check the rounding or to print "
+                "more digits.\n\n" + listing([result_line(t, rows.get(t)) for t in ids]), ids)
+
     for c in hard:
+        if is_tie(c):
+            continue
         tid = c.get("target_id")
         row = rows.get(tid)
         reason = (c.get("reason") or "").strip()

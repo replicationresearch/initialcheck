@@ -404,9 +404,15 @@ standalone Recreation package can be added with `--recreation <folder>`.
   stated method: raise it with the authors) or `correction` (ReproCrowd fixed its
   own coding error). Recreation starts from the raw data and does not compare the
   shared processed files with the raw data.
-- **Severities.** The mapping from ReproCrowd results to `P0`–`P3`/`NOTE` is the
-  `SEVERITY` table in `_tools\import_reprocrowd.py`. It orders findings for the
-  editor; the editorial judgement (MET / REVISE / LATER) stays with you.
+- **Severities.** The levels follow `REPRO_STANDARDS.md` §9, by impact on the
+  conclusions: `P1` high (a primary result or required script fails), `P2`
+  medium (a result does not reproduce, is computed differently, or the paper
+  misdescribes the method), `P3` low (still to clarify or fix, but unlikely to
+  change a conclusion, e.g. a value the code prints with too few digits to
+  confirm its rounding), `NOTE` (context, not a problem with the submission).
+  The mapping is the `SEVERITY` table in `_tools\import_reprocrowd.py`. It
+  orders findings for the editor; the editorial judgement (MET / REVISE /
+  LATER) stays with you.
 
 #### Older submissions: ReproAI
 Submissions checked before ReproCrowd have a `ReproAI check\` folder
