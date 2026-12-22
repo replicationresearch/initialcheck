@@ -48,7 +48,11 @@ class ReproCrowdTests(ToolTest):
         oc, rec = folder / "original_code", folder / "recreation"
         if original:
             write(oc / "datapackage.json", package_meta("original_code"))
-            write(oc / "report.html", '<a href="../recreation/report.html">Recreation</a>')
+            write(oc / "report.html", '<a href="../recreation/report.html">Recreation</a> <a href="verdict.json">v</a>'
+                  ' <a href="evidence/execution.json">e</a> <img src="outputs/figures/T1.png"> <a href="gone.json">x</a>'
+                  ' <a href="https://example.org/">web</a> <a href="#top">top</a>')
+            write(oc / "evidence" / "execution.json", {"runs": []})
+            write(oc / "outputs" / "figures" / "T1.png", "png")
             if verdict:
                 write(oc / "verdict.json", {
                     "policy": "reprocrowd-verdict/4", "judged_by": "Judged by AI", "run_complete": True,
@@ -56,7 +60,7 @@ class ReproCrowdTests(ToolTest):
                     "claim_determinism_status": "identical", "package_status": "partial_reproduction",
                     "reason": "At least half of the checked results reproduced.", "total_targets": 10,
                     "counts": {"verified": 3, "verified_within_rounding": 1, "different_specification": 2,
-                               "unverifiable_blocked": 2, "failed_verification": 2},
+                               "unverifiable_blocked": 2, "failed_verification": 4},
                     "provenance_counts": {"unmodified_author_code": 6, "approved_change": 2},
                     "basis": {"created_at": "2030-01-02T03:04:05Z"},
                     "claims": [
@@ -75,6 +79,8 @@ class ReproCrowdTests(ToolTest):
                               reason="no_mapping: No extraction mapping says where this result is."),
                         claim("T008", "unverifiable_blocked", blocker_code="contrast_direction_unclear",
                               reason="contrast_direction_unclear"),
+                        claim("T010", "failed_verification", reason="Did not reproduce in this environment."),
+                        claim("T011", "failed_verification", reason="Did not reproduce in this environment."),
                     ]})
                 write(oc / "comparison.json", {"rows": [
                     row("T002", "deviation", "0.45", "0.52  (0.52)", "Group difference estimate"),
@@ -82,6 +88,9 @@ class ReproCrowdTests(ToolTest):
                     row("T004", "missing", "80", None, "Planned sample size"),
                     row("T005", "deviation", "0.10", "0.08", "CI lower bound"),
                     row("T006", "deviation", "0.30", "0.33", "CI upper bound"),
+                    # a reversed contrast's interval: paper [0.25, 0.67], code [-0.673, -0.245]
+                    row("T010", "deviation", "0.25", "-0.67  (-0.6731)", "Contrast A vs B: lower bound"),
+                    row("T011", "deviation", "0.67", "-0.25  (-0.2454)", "Contrast A vs B: upper bound"),
                 ]})
             write(oc / "descriptive.json", {
                 "advisory_notice": "Advisory model assessment.", "summary": "Checked 3 reported analyses: "
@@ -151,18 +160,24 @@ class ReproCrowdTests(ToolTest):
         for rel in reg["reports"] + ["ReproCrowd check/original_code/verdict.json"]:
             self.assertTrue((out / rel).is_file(), rel)
         self.assertIn("../recreation/report.html", (dest / "original_code" / "report.html").read_text())
+        for rel in ("evidence/execution.json", "outputs/figures/T1.png"):
+            self.assertTrue((dest / "original_code" / rel).is_file(), rel)
+        self.assertEqual(reg["dead_links"], ["original_code/report.html -> gone.json"])
 
         # Computational: verdict as recorded, not regraded
         head = self.by_title(reg, "Computational: Partially reproduced (Judged by AI)")
         self.assertEqual(head["severity"], "P2")
-        self.assertIn("4 of 6 checked results reproduced, 2 did not, 4 not checked", head["title"])
+        self.assertIn("4 of 8 checked results reproduced, 4 did not, 4 not checked", head["title"])
+        self.assertIn("3 results counted as not reproduced differ only in sign convention", head["detail"])
         hard = self.by_title(reg, "Did not reproduce: Group difference estimate")
         self.assertEqual(hard["severity"], "P2")
         self.assertEqual(hard["targets"], ["T002"])
         # a sign-only difference and an unclear contrast direction are one soft note, never a failure
-        sign = self.by_title(reg, "Sign convention differs for 2 results")
-        self.assertEqual((sign["severity"], sign["targets"]), ("NOTE", ["T003", "T008"]))
-        self.assertFalse([f for f in reg["findings"] if f["title"].startswith("Did not reproduce: Contrast")])
+        sign = self.by_title(reg, "Sign convention differs for 4 results")
+        self.assertEqual((sign["severity"], sign["targets"]), ("NOTE", ["T003", "T010", "T011", "T008"]))
+        self.assertEqual([f["targets"] for f in reg["findings"] if f["title"].startswith("Did not reproduce")],
+                         [["T002"]])
+        self.assertEqual(reg["checks"]["computational"]["contrast_direction_unclear"], 1)
         spec = self.by_title(reg, "Computed differently from the paper: The code uses 90% intervals.")
         self.assertEqual(spec["targets"], ["T005", "T006"])
         self.assertEqual(self.by_title(reg, "Not checked (not computed by the authors' code)")["severity"], "P3")
@@ -196,8 +211,9 @@ class ReproCrowdTests(ToolTest):
 
         summaries = json.loads((out / "summaries.json").read_text(encoding="utf-8"))
         self.assertEqual(summaries["ReproCrowd check/recreation/report.html"], "Editor's own line")
-        self.assertTrue(summaries["ReproCrowd check/original_code/report.html"].startswith(
-            "Computational: Partially reproduced (Judged by AI)"))
+        line = summaries["ReproCrowd check/original_code/report.html"]
+        self.assertTrue(line.startswith("Computational: Partially reproduced (Judged by AI)"))
+        self.assertIn("4 did not, 4 not checked (3 of those 4 only in sign convention)", line)
 
     def test_not_assessed_is_visible(self):
         folder = self.paper(verdict=False)
@@ -220,6 +236,10 @@ class ReproCrowdTests(ToolTest):
                            "after 1 informed revision: 5 of 6 matched")
         self.by_title(reg, "Computational check: not assessed")
         self.by_title(reg, "Descriptive check: not run")
+
+    def test_single_report_flags_dead_cross_link(self):
+        out, reg = self.run_import(self.paper(recreation=False))
+        self.assertIn("original_code/report.html -> ../recreation/report.html", reg["dead_links"])
 
     def test_no_reports(self):
         out, reg = self.run_import("--no-reports", self.paper())
@@ -259,4 +279,4 @@ class ReproCrowdTests(ToolTest):
             annotate.main()
         text = html.parse(str(page)).getroot().text_content()
         self.assertIn("Old finding", text)
-        self.assertIn("Sign convention differs for 2 results", text)
+        self.assertIn("Sign convention differs for 4 results", text)

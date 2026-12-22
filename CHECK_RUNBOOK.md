@@ -266,12 +266,14 @@ and make sure it finishes before spending time on the other two.
 |---|---|---|
 | **Computational** | Runs the authors' own code on their data and compares every selected reported result with the output. Code ReproCrowd cannot run directly (e.g. Stata or SPSS without a licence) is translated, and the report discloses the translation and any repairs. | `original_code\report.html`, `original_code\verdict.json` |
 | **Descriptive** | Compares the methods the paper describes with the authors' scripts, dimension by dimension (variables, coding, test, parameters/model, inference, transformation, sample), and lists data corrections in the code that the paper does not mention. An advisory model assessment; it runs no code. | A section of `original_code\report.html`; `original_code\descriptive.json` |
-| **Recreation** | Rebuilds the analysis from the paper's methods and the shared raw data, without the authors' code. The first attempt is written blind (the results are withheld). Informed revisions then see the comparison and must give a reason for every change. The question is whether a consistent, justifiable reading of the methods yields the reported results. | `recreation\report.html`, `recreation\attempts.json` |
+| **Recreation** | Rebuilds the analysis from the paper's methods and the shared raw data, without the authors' code. The first attempt is written blind (the reported results are hidden from it). Informed revisions then see the comparison and must give a reason for every change. The question is whether a consistent, justifiable reading of the methods yields the reported results. | `recreation\report.html`, `recreation\attempts.json` |
 
 **ReproCrowd version.** `<!-- VERSION PIN PLACEHOLDER -->` *Not pinned yet:
-a release or commit will be named here once the pending ReproCrowd changes are
-merged. Until then use the latest release (or `main`).* The import step below
-records the version that wrote the results (`engine` in `risk_register.json`).
+the check needs a ReproCrowd build that includes changes still pending in
+ReproCrowd (revising a failed first Recreation attempt, among others). A release
+or commit will be named here once they are merged; releases may lag behind
+`main`.* The import step below records the version that wrote the results
+(`engine` in `risk_register.json`).
 
 **On Windows** there is no OS sandbox yet:
 - **Computational** runs the authors' code unattended in a temporary copy. The
@@ -304,32 +306,37 @@ check?*, then add the authors' deposit with **Add scripts** and the data with
 workflow** (step 1, below the input files) and give execution consent. For
 Descriptive, open the assessment, check the prompt and send it.
 
-**Run it — command line.** Start the service once in its own window (`rc serve`)
-and keep the reproduction folder outside the repo, e.g. under the git-ignored
-`submission_tmp\<submission-id>\`:
+**Run it — command line.** Start the service once in its own window (`rc serve`).
+Keep the reproduction folder outside the repo, under the git-ignored
+`submission_tmp\<submission-id>\`, and give it a name that is unique across
+submissions: ReproCrowd names the two packages after it (`r2-<submission-id>-original-code`
+and `r2-<submission-id>-recreation`).
 
 ```
-rc paper create "submission_tmp\<submission-id>\reprocrowd" ^
+rc paper create "submission_tmp\<submission-id>\r2-<submission-id>" ^
     --check computational --check descriptive --check recreation
-rc paper fulltext "submission_tmp\<submission-id>\reprocrowd" ^
-    "results\<submission-id>\manuscript.pdf" --convert docling
-rc paper input "submission_tmp\<submission-id>\reprocrowd" ^
+rc paper fulltext "submission_tmp\<submission-id>\r2-<submission-id>" ^
+    "results\<submission-id>\manuscript.pdf"
+rc extract parse r2-<submission-id>-original-code <fulltext-id>
+rc extract parse r2-<submission-id>-recreation <fulltext-id>
+rc input add r2-<submission-id>-original-code ^
     "submission_tmp\<submission-id>\<deposit with code and data>" --role code
-rc paper input "submission_tmp\<submission-id>\reprocrowd" ^
-    "submission_tmp\<submission-id>\<raw data folder>" --role data
-rc paper run "submission_tmp\<submission-id>\reprocrowd" --check computational --allow-execution
-rc paper run "submission_tmp\<submission-id>\reprocrowd" --check descriptive
-rc paper run "submission_tmp\<submission-id>\reprocrowd" --check recreation --allow-execution
-rc paper show "submission_tmp\<submission-id>\reprocrowd"
+rc input add r2-<submission-id>-recreation ^
+    "submission_tmp\<submission-id>\<raw data>" --role data
+rc paper run "submission_tmp\<submission-id>\r2-<submission-id>" --check computational --allow-execution
+rc paper run "submission_tmp\<submission-id>\r2-<submission-id>" --check descriptive
+rc paper run "submission_tmp\<submission-id>\r2-<submission-id>" --check recreation --allow-execution
+rc paper show "submission_tmp\<submission-id>\r2-<submission-id>"
 ```
 
-- `--role code` gives the whole deposit to the authors' workspace only
-  (Computational and Descriptive). Recreation never sees the authors' scripts,
-  so add the **raw** data it should start from again with `--role data`.
-- Without Docling or GROBID, leave out `--convert`; then parse the PDF as plain
-  text in each package with `rc extract parse <package-id> <fulltext-id>` (the
-  package ids end in `-original-code` and `-recreation`; `rc paper show` lists
-  them, and `rc paper fulltext` prints the full-text id).
+- `<fulltext-id>` is the name `rc paper fulltext` prints. `rc extract parse` reads
+  the PDF as plain text. With Docling or GROBID installed, add
+  `--convert docling` (or `grobid`) to `rc paper fulltext` instead: it then
+  parses both packages itself and keeps sections and tables.
+- The authors' deposit goes only to the authors'-code package (Computational and
+  Descriptive). Recreation never sees the authors' scripts: give it the **raw**
+  data it should start from. (`rc paper input` adds a file to both packages, or,
+  with `--role code`, to the authors'-code package only.)
 - `rc paper run` exits with code 3 when a check pauses for a decision (e.g. a
   set-up question). See why with `rc paper show` or in the desktop app, resolve
   it, and run the same command again: it reuses finished work.
@@ -343,13 +350,15 @@ rc paper show "submission_tmp\<submission-id>\reprocrowd"
 #### Step 3b — Import the results
 ```
 <venv-python> _tools\import_reprocrowd.py ^
-    "submission_tmp\<submission-id>\reprocrowd" ^
+    "submission_tmp\<submission-id>\r2-<submission-id>" ^
     "results\<submission-id>"
 ```
 This writes `results\<submission-id>\ReproCrowd check\`:
-- `original_code\report.html` (Computational + Descriptive), with the
-  `verdict.json` and `descriptive.json` it links to, and `recreation\report.html`.
-  The folder names are kept so the two reports link to each other.
+- `original_code\report.html` (Computational + Descriptive) and
+  `recreation\report.html`, each with the package files it links to
+  (`verdict.json`, `descriptive.json`, execution evidence, figures, translated
+  scripts). The folder names are kept so the two reports link to each other.
+  Links that could not be copied are listed as `dead_links` in the register.
 - `risk_register.json`: the results as findings (`P0`–`P3`, plus `NOTE` for
   context that is not a problem with the submission). `annotate_manuscript.py`
   shows them in the comment panel.
@@ -592,7 +601,7 @@ horizontal rules, and a Carlito/Calibri body font.
 | Inputs to the form filler | `results\<submission-id>\findings.json` |
 | Editorial summary sections (outcomes) | `results\<submission-id>\findings.json` → `outcomes` key |
 | Check summaries for OUTCOMES.html | `results\<submission-id>\summaries.json` |
-| ReproCrowd working folder (full packages) | `submission_tmp\<submission-id>\reprocrowd\` (git-ignored) |
+| ReproCrowd working folder (full packages) | `submission_tmp\<submission-id>\r2-<submission-id>\` (git-ignored) |
 | Reproducibility standards | `REPRO_STANDARDS.md` (this repo) |
 | Reusable scripts | `_tools\` |
 
@@ -628,7 +637,7 @@ These are the concrete bottlenecks hit on the first run, with fixes:
    reconstructed afterwards). Add these to the top of the assessment file.
 
 6. **Keep the ReproCrowd working folder.** The full packages (runs, logs, model
-   calls) stay in `submission_tmp\<submission-id>\reprocrowd\`; only the reports
+   calls) stay in `submission_tmp\<submission-id>\r2-<submission-id>\`; only the reports
    and `risk_register.json` are copied into the result folder (Step 3b). Keep the
    working folder until the review is finished, so a revised submission can be
    re-run from it.

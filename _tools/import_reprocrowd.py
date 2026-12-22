@@ -108,7 +108,7 @@ BLOCKER_LABEL = {
 }
 BLINDING_LABEL = {
     "blinded": "blinded",
-    "partial": "partly blinded (a withheld or short value was visible to the agent)",
+    "partial": "partly blinded (a hidden or short value was visible to the agent)",
     "unverified": "blinding unverified (no OS file mask, e.g. on Windows)",
     "not_blinded": "not blinded",
     "not_recorded": "blinding not recorded",
@@ -204,16 +204,44 @@ def compared_value(row, claim):
     return to_float(str((claim or {}).get("observed_raw") or "")), 0.0
 
 
-def sign_only(row, claim=None):
-    """True if the result differs from the paper only in its sign."""
-    expected = str((row or {}).get("expected_text") or "").strip()
+def negated_match(expected_row, value_row, claim=None):
+    """True if the value compared for value_row, negated, equals expected_row's reported number."""
+    expected = str((expected_row or {}).get("expected_text") or "").strip()
     if not re.fullmatch(NUM, expected):
         return False
     e = to_float(expected)
-    v, spread = compared_value(row, claim)
+    v, spread = compared_value(value_row, claim)
     if e is None or v is None or e == 0 or v == 0 or (e > 0) == (v > 0):
         return False
     return abs(abs(v) - abs(e)) <= half_unit(expected) + spread + 1e-12
+
+
+def sign_only(row, claim=None):
+    """True if the result differs from the paper only in its sign."""
+    return negated_match(row, row, claim)
+
+
+def target_number(tid):
+    m = re.search(r"(\d+)$", str(tid or ""))
+    return int(m.group(1)) if m else None
+
+
+def sign_convention(rows, failed_ids):
+    """Failed targets explained by a reversed contrast: the value itself is negated, or the two bounds of an
+    interval are negated and swapped (paper [a, b], code [-b, -a]). Bounds pair only with a nearby target."""
+    soft = [t for t in failed_ids if sign_only(rows.get(t))]
+    rest = [t for t in failed_ids if t not in soft]
+    for a in rest:
+        if a in soft:
+            continue
+        for b in rest:
+            na, nb = target_number(a), target_number(b)
+            if (b == a or b in soft or na is None or nb is None or abs(na - nb) > 2):
+                continue
+            if negated_match(rows.get(a), rows.get(b)) and negated_match(rows.get(b), rows.get(a)):
+                soft += [a, b]
+                break
+    return [t for t in failed_ids if t in soft]
 
 
 # ---------------------------------------------------------------- helpers
@@ -294,10 +322,11 @@ def map_computational(pkg, reg, checks):
     unchecked = counts.get("unverifiable_blocked", 0) + counts.get("different_specification", 0)
 
     failed_claims = [c for c in claims if c.get("status") == "failed_verification"]
-    soft = [c for c in failed_claims if sign_only(rows.get(c.get("target_id")), c)]
-    soft += [c for c in claims if c.get("blocker_code") == "contrast_direction_unclear"]
-    soft_ids = {c.get("target_id") for c in soft}
-    hard = [c for c in failed_claims if c.get("target_id") not in soft_ids]
+    sign_ids = set(sign_convention(rows, [c.get("target_id") for c in failed_claims]))
+    sign_failed = [c for c in failed_claims if c.get("target_id") in sign_ids]
+    unclear = [c for c in claims if c.get("blocker_code") == "contrast_direction_unclear"]
+    soft = sign_failed + unclear
+    hard = [c for c in failed_claims if c.get("target_id") not in sign_ids]
 
     if status in NOT_ASSESSED:
         kind = "verdict_not_assessed"
@@ -317,10 +346,13 @@ def map_computational(pkg, reg, checks):
               f"{counts.get('verified', 0)} reproduced exactly, {counts.get('verified_within_rounding', 0)} within "
               f"rounding, {failed} did not reproduce, {counts.get('different_specification', 0)} computed to a "
               f"different specification, {counts.get('unverifiable_blocked', 0)} could not be checked."]
-    if soft:
-        detail.append(f"{plural(len(soft), 'result')} {'differs' if len(soft) == 1 else 'differ'} only in sign "
-                      "convention (the code prints the contrast "
-                      "the other way round); they are listed as a note, not as failures.")
+    if sign_failed:
+        detail.append(f"{plural(len(sign_failed), 'result')} counted as not reproduced "
+                      f"{'differs' if len(sign_failed) == 1 else 'differ'} only in sign convention (the code prints "
+                      "the contrast the other way round); they are listed as a note, not as failures.")
+    if unclear:
+        detail.append(f"{plural(len(unclear), 'result')} could not be checked because the contrast direction is "
+                      "unclear (same size, sign not stated); listed with the sign-convention note.")
     provenance = verdict.get("provenance_counts") or {}
     changed = {k: v for k, v in provenance.items() if k != "unmodified_author_code" and v}
     if changed:
@@ -329,9 +361,10 @@ def map_computational(pkg, reg, checks):
     reg.add("RC-C", kind, "Computational", "Computational: " + headline, "\n\n".join(detail))
     checks["computational"] = {
         "assessed": status not in NOT_ASSESSED, "package_status": status, "label": label, "judged_by": judged,
-        "counts": counts, "sign_convention_only": len(soft), "total_targets": verdict.get("total_targets"),
-        "summary": f"Computational: {headline}" + (f" ({plural(len(soft), 'difference')} in sign convention only)"
-                                                   if soft else "") + ".",
+        "counts": counts, "sign_convention_only": len(sign_failed), "contrast_direction_unclear": len(unclear),
+        "total_targets": verdict.get("total_targets"),
+        "summary": f"Computational: {headline}" + (f" ({len(sign_failed)} of those {failed} only in sign convention)"
+                                                   if sign_failed else "") + ".",
     }
 
     if verdict.get("failed_required_scripts") or verdict.get("run_complete") is False:
@@ -524,7 +557,7 @@ def map_recreation(pkg, reg, checks):
         kind = "recreation_few"
     detail = [
         "Recreation rebuilds the analysis from the paper's methods and the shared data, without the authors' "
-        "code. The first attempt is written blind (results withheld); informed revisions then see the comparison "
+        "code. The first attempt is written blind (the reported results are hidden); informed revisions then see the comparison "
         "and must give a reason for each change. The question is whether a consistent, justifiable reading of the "
         "methods yields the reported results.",
         f"First attempt: {BLINDING_LABEL.get(blinding, blinding)}; {first_text}.",
@@ -533,8 +566,10 @@ def map_recreation(pkg, reg, checks):
         detail.append(f"Latest of {plural(revisions, 'informed revision')}: {last_text}.")
     rows = [r for r in comparison.get("rows", []) if isinstance(r, dict)]
     misses = [r for r in rows if r.get("status") in ("deviation", "missing", "unparsable")]
-    soft = [r for r in misses if r.get("status") == "deviation" and sign_only(r)]
-    hard = [r for r in misses if r not in soft]
+    by_target = {r.get("target"): r for r in rows}
+    soft_ids = set(sign_convention(by_target, [r.get("target") for r in misses if r.get("status") == "deviation"]))
+    soft = [r for r in misses if r.get("target") in soft_ids]
+    hard = [r for r in misses if r.get("target") not in soft_ids]
     if soft:
         detail.append(f"{plural(len(soft), 'result')} {'differs' if len(soft) == 1 else 'differ'} only in sign "
                       "convention (counted as not matching by "
@@ -566,20 +601,43 @@ def map_recreation(pkg, reg, checks):
 
 # ---------------------------------------------------------------- output
 
+MAX_LINKED_BYTES = 10 * 1024 * 1024
+
+
+def local_links(page):
+    """Relative href/src targets of a report (no URLs, anchors or data URIs)."""
+    links = re.findall(r'(?:href|src)="([^"#?]+)"', page)
+    return sorted({l for l in links if not re.match(r"[a-z][a-z0-9+.-]*:", l, re.I) and not l.startswith("/")})
+
+
 def copy_reports(packages, dest):
-    copied = []
+    """Copy each report and the package files it links to; return copied reports and links left dead."""
+    copied, dead = [], []
     for track in ("original_code", "recreation"):
         pkg = packages.get(track)
         if not pkg or not (pkg / "report.html").is_file():
             continue
         (dest / track).mkdir(parents=True, exist_ok=True)
+        page = (pkg / "report.html").read_text(encoding="utf-8")
         shutil.copyfile(pkg / "report.html", dest / track / "report.html")
         copied.append(f"{CHECK_DIR}/{track}/report.html")
-        if track == "original_code":
-            for name in ("verdict.json", "descriptive.json"):
-                if (pkg / name).is_file():
-                    shutil.copyfile(pkg / name, dest / track / name)
-    return copied
+        for link in local_links(page):
+            if link.startswith("../"):
+                continue  # the other report: checked below
+            src = (pkg / link).resolve()
+            if (not src.is_relative_to(pkg.resolve()) or not src.is_file()
+                    or src.stat().st_size > MAX_LINKED_BYTES):
+                dead.append(f"{track}/report.html -> {link}")
+                continue
+            (dest / track / link).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, dest / track / link)
+    for track in ("original_code", "recreation"):
+        other = "recreation" if track == "original_code" else "original_code"
+        page = dest / track / "report.html"
+        if page.is_file() and f"../{other}/report.html" in page.read_text(encoding="utf-8") \
+                and not (dest / other / "report.html").is_file():
+            dead.append(f"{track}/report.html -> ../{other}/report.html")
+    return copied, dead
 
 
 def update_summaries(out_dir, lines):
@@ -641,8 +699,10 @@ def main(argv=None):
     dest = out_dir / CHECK_DIR
     dest.mkdir(parents=True, exist_ok=True)
     register = build_register(packages, Path(args.source).resolve().name, args.title)
-    reports = [] if args.no_reports else copy_reports(packages, dest)
+    reports, dead = ([], []) if args.no_reports else copy_reports(packages, dest)
     register["reports"] = reports
+    if dead:
+        register["dead_links"] = dead
     (dest / "risk_register.json").write_text(json.dumps(register, indent=2, ensure_ascii=False) + "\n",
                                              encoding="utf-8")
     checks = register["checks"]
@@ -660,6 +720,8 @@ def main(argv=None):
     for k in ("computational", "descriptive", "recreation"):
         if k in checks:
             print("  " + checks[k]["summary"])
+    for link in register.get("dead_links", []):
+        print(f"  warning: link not copied (missing, outside the package or over 10 MB): {link}")
     return 0
 
 
