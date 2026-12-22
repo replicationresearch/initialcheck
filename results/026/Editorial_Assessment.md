@@ -81,7 +81,6 @@ The submission was checked against the R2 Submission Preparation Checklist and A
 |---|---|---|
 | Preprint on a non-commercial repository with DOI | ✅ Met | Manuscript preprint at Zenodo (`10.5281/zenodo.24526241`); full reproduction report at `10.5281/zenodo.24470095`. |
 | Preprint DOI | ⚠️ BEFORE | Use the manuscript preprint DOI `10.5281/zenodo.24526241`; `10.5281/zenodo.24470095` is the full reproduction report. |
-| ≥2 reviewer suggestions | ✅ Met | Provided. |
 | List of applied-for badges | ⚠️ BEFORE | The authors may qualify for Open Data, Open Code, Open Materials, Code works and Reproductions (same data); the Preregistered badge does not apply (not preregistered). |
 | Reference to reporting guideline(s) | ⚠️ BEFORE | The manuscript says its structure is based on the Röseler et al. (2025) / FORRT reproduction-report template; name it as the reporting guideline. |
 | Optional results-blind review request (reproductions only) | ➖ Optional | Offer it (this is a reproduction study). |
