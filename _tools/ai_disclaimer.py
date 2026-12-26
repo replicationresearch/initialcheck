@@ -67,7 +67,7 @@ def retrospective_info(findings: dict) -> dict:
 
 def retrospective_info_from_dir(path) -> dict:
     try:
-        return retrospective_info(json.loads((Path(path) / "findings.json").read_text(encoding="utf-8")))
+        return retrospective_info(json.loads((Path(path) / "findings.json").read_text(encoding="utf-8-sig")))
     except Exception:
         return {}
 

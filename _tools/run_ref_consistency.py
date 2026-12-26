@@ -27,9 +27,9 @@ import sys
 from pathlib import Path
 
 try:
-    from filter_ref_consistency import _classify, COMMON_WORDS
+    from filter_ref_consistency import _classify, COMMON_WORDS, filter_summary
 except ImportError:  # pragma: no cover - when run as a script from another cwd
-    from _tools.filter_ref_consistency import _classify, COMMON_WORDS
+    from _tools.filter_ref_consistency import _classify, COMMON_WORDS, filter_summary
 
 
 _CSS = """
@@ -79,7 +79,7 @@ def _rows(res):
         yield (r.get("bib_id"), r.get("reference"), r.get("contents"), r.get("text"))
 
 
-def render(res, title="Reference consistency (official metacheck)"):
+def _report(res, title):
     """Build a self-contained HTML report from the official result table."""
     rows = list(_rows(res))
     uncited, orphans = [], []
@@ -111,10 +111,18 @@ def render(res, title="Reference consistency (official metacheck)"):
 
     n_uncited = len(uncited)
     n_orphans = len(kept_orphans)
-    if n_uncited == 0 and n_orphans == 0:
-        badge, badge_cls = "No issues", "green"
-    else:
+    if n_uncited or n_orphans:
         badge, badge_cls = "Issue", "red"
+    elif dropped or not rows:
+        badge, badge_cls = "Review needed", "yellow"
+    else:
+        badge, badge_cls = "No issues", "green"
+    summary = (f"{n_uncited} reference(s) not cited, {n_orphans} orphan citation(s), "
+               f"{len(dropped)} suppressed by the heuristic.")
+    if not rows:
+        summary = "No reference data extracted."
+    metadata = {"summary_text": summary, "traffic_light": badge_cls,
+                "filter": filter_summary(dropped, kept_orphans)}
 
     def esc(v):
         return html.escape(str(v)) if v is not None else ""
@@ -125,8 +133,7 @@ def render(res, title="Reference consistency (official metacheck)"):
     parts.append(f"<title>{esc(title)}</title><style>{_CSS}</style></head><body>")
     parts.append(f"<h2>{esc(title)}</h2>")
     parts.append(f'<p><span class="badge {badge_cls}">{esc(badge)}</span> '
-                 f'<span class="note">{n_uncited} reference(s) not cited; '
-                 f'{n_orphans} orphan citation(s).</span></p>')
+                 f'<span class="note">{summary}</span></p>')
 
     if uncited:
         parts.append("<h3>References in the list that are not cited in the text</h3>")
@@ -143,17 +150,21 @@ def render(res, title="Reference consistency (official metacheck)"):
         parts.append("</tbody></table>")
 
     if dropped:
-        parts.append("<h3>Discarded false positives</h3>")
+        parts.append("<h3>Suppressed citations for review</h3>")
         parts.append("<p class=\"note\">The following naive 'word (year)' strings were "
-                     "removed because they are not real citations:</p>")
+                     "flagged by a heuristic and may include genuine citations:</p>")
         parts.append("<ul>" + "".join(f"<li>{esc(d)}</li>" for d in dropped) + "</ul>")
 
-    if not uncited and not kept_orphans:
+    if badge_cls == "green":
         parts.append("<p class=\"note\">Every reference is cited and every citation has "
                      "a matching reference.</p>")
 
     parts.append("</body></html>")
-    return "\n".join(parts)
+    return "\n".join(parts), metadata
+
+
+def render(res, title="Reference consistency (official metacheck)"):
+    return _report(res, title)[0]
 
 
 def run(manuscript_xml, outdir):
@@ -171,7 +182,7 @@ def run(manuscript_xml, outdir):
     paper = metacheck.read(manuscript_xml)
     res = ref_consistency(paper)
 
-    report_html = render(res)
+    report_html, metadata = _report(res, "Reference consistency (official metacheck)")
     html_path = outdir / "metacheck_ref_consistency.html"
     html_path.write_text(report_html, encoding="utf-8")
 
@@ -184,9 +195,10 @@ def run(manuscript_xml, outdir):
         json.dumps({
             "engine": "metacheck (official python port)",
             "manuscript": str(manuscript_xml),
-            "traffic_light": res.get("traffic_light"),
-            "summary_text": res.get("summary_text"),
-            "summary_table": res["summary_table"].to_dict(orient="records"),
+            **metadata,
+            "raw": {"traffic_light": res.get("traffic_light"),
+                    "summary_text": res.get("summary_text"),
+                    "summary_table": res["summary_table"].to_dict(orient="records")},
             "table": tab.to_dict(orient="records"),
         }, indent=2, ensure_ascii=False, default=str),
         encoding="utf-8",
@@ -194,7 +206,7 @@ def run(manuscript_xml, outdir):
     return {
         "html": str(html_path),
         "json": str(json_path),
-        "traffic_light": res.get("traffic_light"),
+        "traffic_light": metadata["traffic_light"],
     }
 
 

@@ -32,14 +32,21 @@ def config_path(path=None):
 
 
 def load(path=None):
-    """Load and parse the config file (empty dict if absent/invalid)."""
+    """Load and parse the config file (empty dict if absent)."""
     p = config_path(path)
     if p.exists():
         try:
             # utf-8-sig: tolerate a BOM, which Windows editors add by default.
-            return json.loads(p.read_text(encoding="utf-8-sig"))
-        except Exception:
-            return {}
+            settings = json.loads(p.read_text(encoding="utf-8-sig"))
+        except (OSError, ValueError) as exc:
+            raise ValueError(f"Cannot read configuration {p}: {exc}") from exc
+        if not isinstance(settings, dict):
+            raise ValueError(f"Invalid configuration {p}: expected a JSON object")
+        for key in ("metacheck_dir", "regcheck_url", "regcheck_api_key", "regcheck_dimension_set",
+                    "regcheck_visibility", "regcheck_client", "regcheck_parser"):
+            if key in settings and not isinstance(settings[key], str):
+                raise ValueError(f"Invalid configuration {p}: {key} must be a string")
+        return settings
     return {}
 
 

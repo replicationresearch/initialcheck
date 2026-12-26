@@ -64,8 +64,9 @@ landing report published via GitHub Pages.
    ```bash
    cp config.example.json config.json
    ```
-   Set `metacheck_dir` (and local `python` / `rscript` paths if needed) in
-   `config.json` (git-ignored; never commit credentials).
+   Set `metacheck_dir` in `config.json` to the [manuscriptchecker](https://github.com/replicationresearch/manuscriptchecker)
+   directory with `pipeline.py` and `config.py`. Use local paths appropriate
+   for your system. Keep credentials outside version control.
 2. **Configure `RegCheck.app` (strongly recommended):**
    - Sign in at <https://regcheck.app/login>, open **Profile**, and generate an API
      key (`rc_live_...`).
@@ -75,7 +76,7 @@ landing report published via GitHub Pages.
      `config.json` or via CLI flags.
    - **What happens without an API key:** The rest of the pipeline still runs, and
      `_tools/run_regcheck.py` injects a prominent **"RegCheck.app API Key Setup
-     Required"** banner into `regcheck_report.html`, `OUTCOMES.html`, the built
+     Required"** banner into `regcheck/regcheck_report.html`, `OUTCOMES.html`, the built
      site page, and console output explaining that automated preregistration
      comparison was skipped and how to enable it.
 3. Point your coding agent (or run the commands in `CHECK_RUNBOOK.md`) at a
@@ -83,6 +84,17 @@ landing report published via GitHub Pages.
    `results/<submission-id>/` and tests it with `_tools/check_release.py`. If the
    prompt asks for publication, it pushes to `main`, which triggers
    `.github/workflows/pages.yml`.
+
+## Testing the tools
+
+Run the synthetic tests from the repository root with Python 3.12. They
+block network calls and use temporary output directories. Node runs the
+draft-editing test when available.
+
+```bash
+python -m pip install markdown==3.11.4 python-docx==1.2.0 requests==2.34.2
+python -m unittest discover -s tests -v
+```
 
 ## Browse Live Reports
 

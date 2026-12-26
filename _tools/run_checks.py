@@ -22,7 +22,7 @@ Usage (run with the metacheck .venv Python):
     python run_checks.py <manuscript.pdf|docx|html> <outdir>
         [--metacheck-server https://metacheckserve.metacheck.src.surf-hosted.nl]
         [--engines metacheck,chetameck,plagiarism,regcheck]
-        [--offline]                     # exclude online (network) modules
+        [--offline]                     # refuse any network-dependent run
         [--plag-mailto <email>]         # API email for OpenAlex polite pool
         [--plag-library <folder>]       # folder of local PDFs/DOCX to compare
         [--plag-extra file1,file2]      # extra local files to compare
@@ -45,40 +45,36 @@ If either is not given, the check still runs (online only) and the report says
 so; ask your host if you want the local comparison / polite pool.
 """
 import sys, os, json, argparse
+from datetime import datetime, timezone
 from pathlib import Path
+from uuid import uuid4
+
+from urls import redact_urls
+from filter_ref_consistency import filter_report, filter_summary, update_count
 import _config
 
-# The metacheck source directory (holds `pipeline` / `config`) is machine
-# specific. It is read from config.json (or R2_METACHECK_DIR / --metacheck-dir)
-# so this repo has no hardcoded paths.
-METACHECK_DIR = (
-    os.environ.get("R2_METACHECK_DIR")
-    or _config.get("metacheck_dir")
-    or ""
-)
-if not METACHECK_DIR:
-    print("ERROR: no metacheck source path configured.\n"
-          "  Copy config.example.json to config.json and set 'metacheck_dir',\n"
-          "  or set the R2_METACHECK_DIR environment variable.", file=sys.stderr)
-    sys.exit(2)
-if METACHECK_DIR not in sys.path:
-    sys.path.insert(0, METACHECK_DIR)
-try:
-    import pipeline  # noqa: E402
-    import config    # noqa: E402
-except ImportError as e:
-    print(f"ERROR: could not import the metacheck pipeline from {METACHECK_DIR}: {e}",
-          file=sys.stderr)
-    sys.exit(2)
+ENGINES = ("metacheck", "chetameck", "plagiarism", "regcheck")
+
+
+def load_pipeline():
+    source = os.environ.get("R2_METACHECK_DIR") or _config.get("metacheck_dir")
+    if not source or not Path(source).is_dir():
+        raise ValueError("Set metacheck_dir in config.json or R2_METACHECK_DIR to the pipeline directory")
+    if source not in sys.path:
+        sys.path.insert(0, source)
+    import pipeline
+    import config
+    return pipeline, config
+
 
 SERVER_DEFAULT = "https://metacheckserve.metacheck.src.surf-hosted.nl"
 
 
-def pick_grobid():
+def pick_grobid(pipeline, config, log):
     """Return the first reachable GROBID server (fallback list)."""
     for s in config.PUBLIC_GROBID_SERVERS:
-        ok, detail = pipeline.check_grobid(s["url"])
-        print(f"GROBID {s['id']}: {'OK' if ok else 'DOWN'} ({detail})")
+        ok, _ = pipeline.check_grobid(s["url"])
+        log(f"GROBID {s['id']}: {'OK' if ok else 'DOWN'}")
         if ok:
             return s["url"]
     raise RuntimeError("No reachable GROBID server found. Check network / add one.")
@@ -86,6 +82,8 @@ def pick_grobid():
 
 def submit_metacheck_server(server, manuscript, outdir, crossref=True):
     """POST the manuscript to the remote metacheck server and save the HTML report."""
+    if Path(manuscript).suffix.lower() != ".pdf":
+        raise ValueError("Hosted MetaCheck requires a PDF")
     import requests
     name = os.path.basename(manuscript)
     with open(manuscript, "rb") as f:
@@ -93,17 +91,16 @@ def submit_metacheck_server(server, manuscript, outdir, crossref=True):
                           files={"file": (name, f, "application/pdf")},
                           params={"crossref": "true" if crossref else "false"},
                           timeout=900)
-    if r.status_code != 200:
-        raise RuntimeError(f"metacheck server {server} returned HTTP {r.status_code}: {r.text[:300]}")
+    if r.status_code != 200 or not r.text.strip():
+        raise RuntimeError(f"MetaCheck report unavailable (HTTP {r.status_code})")
     os.makedirs(outdir, exist_ok=True)
     path = os.path.join(outdir, "metacheck_server_report.html")
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(r.text)
-    print(f"Remote metacheck report saved to {path} (server {server})")
     return path
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("manuscript")
     ap.add_argument("outdir")
@@ -111,8 +108,8 @@ def main():
     ap.add_argument("--metacheck-server", default=None,
                     help=f"remote metacheck server URL (default none; e.g. {SERVER_DEFAULT}). "
                          "If set, the R metacheck check runs there instead of locally.")
-    ap.add_argument("--engines", default="metacheck,chetameck,plagiarism,regcheck")
-    ap.add_argument("--offline", action="store_true")
+    ap.add_argument("--engines", default=",".join(ENGINES))
+    ap.add_argument("--offline", action="store_true", help="Refuse network use (no offline pipeline available)")
     ap.add_argument("--ref-engine", default="metacheck",
                     choices=["metacheck", "chetameck"],
                     help="engine for the reference-consistency check: 'metacheck' "
@@ -142,156 +139,204 @@ def main():
                     help="Max auto-detected preregistrations to submit to RegCheck.app (default 1; 0 = all)")
     ap.add_argument("--regcheck-outdir", default=None,
                     help="Dedicated output folder for RegCheck report & JSON (defaults to sibling 'regcheck/' when outdir is 'metacheck_run', else '<outdir>/regcheck')")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
+    engines = list(dict.fromkeys(e.strip() for e in args.engines.split(",") if e.strip()))
+    if not engines or set(engines).difference(ENGINES):
+        ap.error("Select one or more engines from " + ", ".join(ENGINES))
+    if args.no_regcheck:
+        engines = [e for e in engines if e != "regcheck"]
+    if not engines:
+        ap.error("No engines selected after --no-regcheck")
+    if args.offline:
+        ap.error("--offline cannot run these checks without network access. No checks were started.")
+    if not Path(args.manuscript).is_file():
+        ap.error("Manuscript file not found")
+    if args.regcheck_max < 0:
+        ap.error("--regcheck-max must be non-negative")
+    hosted = args.metacheck_server and "metacheck" in engines
+    if hosted and Path(args.manuscript).suffix.lower() != ".pdf":
+        ap.error("Hosted MetaCheck requires a PDF")
+    try:
+        _config.load()
+    except ValueError as exc:
+        ap.error(str(exc))
+    return run(args, engines, bool(hosted))
 
-    engines = [e.strip() for e in args.engines.split(",") if e.strip()]
-    want_regcheck = ("regcheck" in engines) and (not args.no_regcheck) and (not args.offline)
-    pipeline_engines = [e for e in engines if e != "regcheck"]
-    modules = pipeline.module_list(include_online=not args.offline)
 
-    log = []
-    def logf(m):
-        log.append(m); print(m, flush=True)
+def _snapshot(directory):
+    return {p.name: (p.stat().st_mtime_ns, p.stat().st_size)
+            for p in directory.iterdir() if p.is_file()} if directory.is_dir() else {}
 
-    # --- remote metacheck server (replaces the local R metacheck) -------------
-    server_report_path = None
-    if args.metacheck_server:
-        logf(f"Submitting manuscript to remote metacheck server {args.metacheck_server} ...")
-        server_report_path = submit_metacheck_server(args.metacheck_server, args.manuscript, args.outdir)
-        pipeline_engines = [e for e in pipeline_engines if e != "metacheck"]
-        if not pipeline_engines and not want_regcheck:
-            logf("No local engines left to run (metacheck was handled remotely).")
-            print("Done.")
-            return
 
-    # --- plagiarism options ---------------------------------------------------
-    plag_options = None
-    if "plagiarism" in pipeline_engines:
-        plag_options = {
+def _fresh(path, before):
+    if not path.is_file():
+        return False
+    stat = path.stat()
+    return stat.st_size > 0 and before.get(path.name) != (stat.st_mtime_ns, stat.st_size)
+
+
+def _filter_cheta(report, result, entry):
+    original = report.read_text(encoding="utf-8")
+    filtered, removed, kept = filter_report(original)
+    if not removed:
+        return
+    details = filter_summary(removed, kept)
+    for source in (entry, result):
+        data = source.get("report_json") or {}
+        if source is result and data.get("engine") != "chetameck":
+            continue
+        for row in data.get("summary", []):
+            if row.get("module") == "ref_consistency":
+                row["summary_text"] = update_count(row["summary_text"], len(kept))
+                row["filter"] = details
+    entry["reference_filter"] = details
+    report.write_text(filtered, encoding="utf-8")
+
+
+def _local_checks(args, local, directory, before, manifest, log):
+    pipeline, config = load_pipeline()
+    options = None
+    if "plagiarism" in local:
+        options = {
             "mailto": args.plag_mailto,
             "library_dir": args.plag_library,
             "extra_files": [x.strip() for x in (args.plag_extra or "").split(",") if x.strip()],
         }
-        if not args.plag_mailto:
-            logf("NOTE: no API email (--plag-mailto) given - OpenAlex will not use its polite pool.")
-        if not args.plag_library:
-            logf("NOTE: no local-PDF folder (--plag-library) given - no local comparison. "
-                 "Ask your host for one if you want the manuscript compared against local PDFs.")
-
-    os.makedirs(args.outdir, exist_ok=True)
-    res = {}
-    if pipeline_engines:
-        grobid = args.grobid or pick_grobid()
-        res = pipeline.run_pipeline(
-            args.manuscript,
-            grobid_url=grobid,
-            engines=pipeline_engines,
-            modules=modules,
-            outdir=args.outdir,
-            include_online=not args.offline,
-            plag_options=plag_options,
-            on_step=lambda n, s, m: logf(f"STEP {n}: {s} - {m}"),
-            on_log=logf,
-        )
-
-        # --- reference-consistency post-processing (fixes the "word (year)"
-        #     false-positive orphan citations reported in issue #1) -------------
-        try:
-            from filter_ref_consistency import filter_report
-            from run_ref_consistency import run as run_official_ref_consistency
-        except Exception as e:  # pragma: no cover - defensive
-            logf(f"NOTE: could not import reference-consistency post-processing ({e}); skipping.")
-            filter_report = run_official_ref_consistency = None
-
-        if filter_report is not None:
-            # (B) filter any ChetaMeck report(s): remove naive "word (year)" false
-            # positives so non-references are not displayed.
-            for rep in sorted(Path(args.outdir).glob("chetameck_report_*.html")):
+    result = pipeline.run_pipeline(
+        args.manuscript, grobid_url=args.grobid or pick_grobid(pipeline, config, log),
+        engines=local, modules=pipeline.module_list(include_online=True),
+        outdir=args.outdir, include_online=True, plag_options=options,
+        on_step=lambda n, s, m: log(f"STEP {n}: {s} - {m}"), on_log=log,
+    )
+    if not isinstance(result, dict):
+        raise ValueError("Invalid pipeline result")
+    outcomes = manifest["outcomes"]
+    for field in [result, *(result.get("steps") or []), *(result.get("reports") or [])]:
+        if not isinstance(field, dict):
+            continue
+        for key in ("error", "message"):
+            if isinstance(field.get(key), str):
+                field[key] = redact_urls(field[key])
+    entries = {item["engine"]: item for item in result.get("reports") or []}
+    for engine in local:
+        item = entries.get(engine, {})
+        data = item.get("report_json") or {}
+        name = item.get("report_path") or item.get("report_file") or data.get("report_file")
+        if (item.get("error") or data.get("error") or item.get("status") != "done"
+                or data.get("status", "done") != "done"):
+            outcomes[engine] = "error" if item else "missing_report"
+        elif not name or not _fresh(directory / Path(name).name, before):
+            outcomes[engine] = "missing_report"
+        else:
+            outcomes[engine] = "completed"
+            if engine == "chetameck":
                 try:
-                    orig = rep.read_text(encoding="utf-8")
-                    new_html, removed, kept = filter_report(orig)
-                except Exception as e:
-                    logf(f"ref_consistency: could not filter {rep.name}: {e}")
-                    continue
-                if removed:
-                    rep.write_text(new_html, encoding="utf-8")
-                    logf(f"ref_consistency: removed {len(removed)} naive false-positive "
-                         f"orphan citations from {rep.name} (kept {len(kept)}).")
+                    _filter_cheta(directory / Path(name).name, result, item)
+                except (ValueError, OSError, KeyError) as exc:
+                    outcomes[engine] = "filter_error"
+                    log(f"Reference filtering failed ({type(exc).__name__}). Check the original report.")
+    if result.get("error") or result.get("status") != "done":
+        manifest["errors"]["pipeline"] = "unsuccessful pipeline result"
 
-            # (C) prefer the official metacheck (pytacheck) reference-consistency
-            # check, which reads real GROBID <ref> nodes and does not emit the
-            # naive "word (year)" pattern.
-            if args.ref_engine == "metacheck":
-                xml = Path(args.outdir) / "manuscript.xml"
-                if xml.exists():
-                    try:
-                        out = run_official_ref_consistency(xml, args.outdir)
-                        logf(f"ref_consistency: official metacheck report written to "
-                             f"{Path(out['html']).name}")
-                    except ImportError:
-                        logf("ref_consistency: official metacheck package not installed; "
-                             "using the filtered ChetaMeck report.")
-                    except Exception as e:
-                        logf(f"ref_consistency: official metacheck run failed ({e}); "
-                             "using the filtered ChetaMeck report.")
-                else:
-                    logf("ref_consistency: no manuscript.xml found; skipping the "
-                         "official metacheck run (using the filtered ChetaMeck report).")
-    elif server_report_path:
-        res["metacheck_server"] = server_report_path
+    xml = directory / "manuscript.xml"
+    if outcomes.get("chetameck") == "completed":
+        manifest["reference_engine"] = "chetameck"
+    if args.ref_engine == "metacheck" and _fresh(xml, before):
+        try:
+            from run_ref_consistency import run as official
+            official(xml, directory)
+            manifest["reference_engine"] = "metacheck"
+        except Exception as exc:
+            fallback = manifest.get("reference_engine", "unavailable")
+            log(f"Official reference check failed ({type(exc).__name__}). Reference check: {fallback}.")
+    return result
 
-    # --- automatic RegCheck.app comparison (saved separately in regcheck/) ----
-    if want_regcheck:
+
+def run(args, engines, hosted):
+    directory = Path(args.outdir).resolve()
+    directory.mkdir(parents=True, exist_ok=True)
+    before = _snapshot(directory)
+    local = [e for e in engines if e != "regcheck" and not (e == "metacheck" and hosted)]
+    outcomes = {}
+    manifest = {
+        "run_id": uuid4().hex,
+        "started_at": datetime.now(timezone.utc).isoformat(),
+        "requested": [e.strip() for e in args.engines.split(",") if e.strip()],
+        "effective": ["metacheck_server" if hosted and e == "metacheck" else e for e in engines],
+        "outcomes": outcomes,
+        "errors": {},
+    }
+    messages = []
+
+    def log(message):
+        line = redact_urls(str(message))
+        messages.append(line)
+        print(line, flush=True)
+
+    result = {}
+    if hosted:
+        try:
+            path = submit_metacheck_server(args.metacheck_server, args.manuscript, args.outdir)
+            result["metacheck_server"] = path
+            outcomes["metacheck"] = "completed" if _fresh(Path(path), before) else "missing_report"
+        except Exception as exc:
+            manifest["errors"]["metacheck"] = type(exc).__name__
+            outcomes["metacheck"] = "error"
+            log(f"Hosted MetaCheck failed ({type(exc).__name__}).")
+
+    if local:
+        try:
+            result.update(_local_checks(args, local, directory, before, manifest, log))
+        except Exception as exc:
+            manifest["errors"]["pipeline"] = type(exc).__name__
+            outcomes.update(dict.fromkeys(local, "error"))
+            log(f"Local pipeline failed ({type(exc).__name__}).")
+            if isinstance(exc, (ImportError, ValueError)):
+                log("Check metacheck_dir, config.json and the pipeline environment.")
+
+    if "regcheck" in engines:
+        rc_dir = (Path(args.regcheck_outdir) if args.regcheck_outdir else
+                  (directory.parent if directory.name.lower() == "metacheck_run" else directory) / "regcheck")
         try:
             import run_regcheck
-            out_p = Path(args.outdir).resolve()
-            if args.regcheck_outdir:
-                rc_outdir = Path(args.regcheck_outdir)
-            elif out_p.name.lower() == "metacheck_run":
-                rc_outdir = out_p.parent / "regcheck"
-            else:
-                rc_outdir = out_p / "regcheck"
-            xml_cand = out_p / "manuscript.xml"
-            res["regcheck"] = run_regcheck.run(
-                args.manuscript,
-                rc_outdir,
-                api_key=args.regcheck_api_key,
-                base_url=args.regcheck_url,
-                prereg=args.prereg,
-                dimension_set=args.regcheck_dimension_set,
-                visibility=args.regcheck_visibility,
-                client=args.regcheck_client,
-                max_comparisons=args.regcheck_max,
-                write_html_always=True,
-                manuscript_xml=xml_cand if xml_cand.exists() else None,
-                on_log=logf,
+            previous = _snapshot(rc_dir)
+            xml = directory / "manuscript.xml"
+            rc = run_regcheck.run(
+                args.manuscript, rc_dir, api_key=args.regcheck_api_key, base_url=args.regcheck_url,
+                prereg=args.prereg, dimension_set=args.regcheck_dimension_set,
+                visibility=args.regcheck_visibility, client=args.regcheck_client,
+                max_comparisons=args.regcheck_max, write_html_always=True,
+                manuscript_xml=xml if _fresh(xml, before) else None, discover_xml=False, on_log=log,
             )
-        except Exception as e:
-            logf(f"NOTE: RegCheck.app step failed ({e}); continuing.")
-            res["regcheck"] = {"status": "error", "error": str(e)}
+            result["regcheck"] = rc
+            outcomes["regcheck"] = rc["status"]
+            if not all(_fresh(rc_dir / f, previous) for f in ("regcheck_report.html", "regcheck_result.json")):
+                outcomes["regcheck"] = "missing_report"
+        except Exception as exc:
+            manifest["errors"]["regcheck"] = type(exc).__name__
+            outcomes["regcheck"] = "error"
+            result["regcheck"] = {"status": "error", "error": type(exc).__name__}
+            log(f"RegCheck failed ({type(exc).__name__}).")
 
-    with open(os.path.join(args.outdir, "_pipeline_result.json"), "w", encoding="utf-8") as f:
-        json.dump(res, f, indent=2, ensure_ascii=False, default=str)
-    with open(os.path.join(args.outdir, "_console.log"), "w", encoding="utf-8") as f:
-        f.write("\n".join(log))
-
-    print("\n===== RESULT =====")
-    print(json.dumps(res, indent=2, ensure_ascii=False, default=str))
-    print("\nDone. Reports (HTML) are in:", args.outdir)
-    rc_out = res.get("regcheck")
-    if isinstance(rc_out, dict) and rc_out.get("status") == "skipped_no_api_key":
-        try:
-            import run_regcheck
-            print(
-                "\n"
-                + run_regcheck.format_console_setup_notice(
-                    rc_out.get("detected_preregistrations") or [],
-                    base_url=rc_out.get("base_url") or run_regcheck.DEFAULT_BASE_URL,
-                )
-            )
-        except Exception:
-            pass
+    skips = {"skipped_no_api_key", "no_preregistration"}
+    statuses = set(outcomes.values())
+    failed = bool(manifest["errors"] or statuses - skips - {"completed"})
+    status = "partial" if failed or statuses & skips else "completed"
+    if failed and not statuses.intersection({"completed", "partial"}):
+        status = "error"
+    manifest["status"] = status
+    manifest["exit_code"] = int(failed)
+    result["manifest"] = manifest
+    result["status"] = "done" if status == "completed" else status
+    log(f"Run {manifest['run_id']}: {status} {outcomes}")
+    history = directory / "_runs"
+    history.mkdir(exist_ok=True)
+    (history / (manifest["run_id"] + ".json")).write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    (directory / "_pipeline_result.json").write_text(
+        json.dumps(result, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
+    (directory / "_console.log").write_text("\n".join(messages), encoding="utf-8")
+    return int(failed)
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

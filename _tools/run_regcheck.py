@@ -42,8 +42,10 @@ except ImportError:  # pragma: no cover - stdlib-only contexts such as build_sit
 
 try:
     import _config
+    from urls import display_url, redact_urls
 except ImportError:  # pragma: no cover - when imported as _tools.run_regcheck
     from _tools import _config
+    from _tools.urls import display_url, redact_urls
 
 try:
     import check_icons as _check_icons
@@ -130,6 +132,29 @@ details summary{cursor:pointer;font-weight:700;color:var(--accent-dark)}
 code{background:var(--bg-alt);padding:.1rem .35rem;border-radius:3px;font-size:.85em;color:var(--accent-dark)}
 .note{color:var(--muted);font-size:.9rem}
 """ + SETUP_NOTICE_CSS
+
+
+class ComparisonError(RuntimeError):
+    """Diagnostic safe to show in reports, without raw request or response text."""
+
+
+class Inaccessible(ComparisonError):
+    pass
+
+
+def _reason(exc):
+    return str(exc) if isinstance(exc, ComparisonError) else type(exc).__name__
+
+
+def _safe_candidate(candidate):
+    result = dict(candidate)
+    if "file_path" in result:
+        result.pop("file_path")
+        result["source"] = result["file_name"]
+    for field in ("osf_url", "download_url", "source", "label"):
+        if result.get(field):
+            result[field] = redact_urls(result[field])
+    return result
 
 
 def _default_session() -> requests.Session:
@@ -273,9 +298,13 @@ def _walk_osf_storage(
     while next_url and pages < 5:
         pages += 1
         r = session.get(next_url, headers=headers, timeout=20)
+        if r.status_code in (401, 403, 404):
+            raise Inaccessible(f"OSF listing unavailable (HTTP {r.status_code})")
         if r.status_code != 200:
-            break
+            raise ComparisonError(f"OSF listing failed (HTTP {r.status_code})")
         payload = r.json()
+        if not isinstance(payload.get("data"), list):
+            raise ComparisonError("Invalid OSF listing")
         for item in payload.get("data", []):
             att = item.get("attributes", {})
             kind = att.get("kind")
@@ -330,34 +359,31 @@ def _resolve_osf_guid(
 
     Returns ``(candidate_or_None, skipped_or_None, is_public_node)``.
     """
-    headers = {"Accept": "application/vnd.api+json"}
     try:
-        r = session.get(f"https://api.osf.io/v2/guids/{guid}/", headers=headers, timeout=20)
+        return _lookup_osf(guid, source_url, session, allow_node_prereg)
     except Exception as exc:
-        return None, {"source": source_url, "reason": f"OSF API request failed: {exc}"}, False
+        return None, {"source": display_url(source_url), "reason": _reason(exc),
+                      "status": "inaccessible" if isinstance(exc, Inaccessible) else "error"}, False
 
-    if r.status_code in (401, 403):
-        return None, {
-            "source": source_url,
-            "reason": f"OSF link is private or unauthorized (HTTP {r.status_code})",
-        }, False
-    if r.status_code == 404:
-        return None, {"source": source_url, "reason": "OSF link returned HTTP 404 (not found)"}, False
+
+def _lookup_osf(guid, source_url, session, allow_node_prereg):
+    headers = {"Accept": "application/vnd.api+json"}
+    r = session.get(f"https://api.osf.io/v2/guids/{guid}/", headers=headers, timeout=20)
+    if r.status_code in (401, 403, 404):
+        raise Inaccessible(f"OSF link unavailable (HTTP {r.status_code})")
     if r.status_code != 200:
-        return None, {"source": source_url, "reason": f"OSF API returned HTTP {r.status_code}"}, False
-
-    data = r.json().get("data", {})
-    osf_type = data.get("type", "")
-    att = data.get("attributes", {})
+        raise ComparisonError(f"OSF API returned HTTP {r.status_code}")
+    data = r.json()["data"]
+    osf_type = data["type"]
+    att = data["attributes"]
 
     if osf_type == "registrations":
-        reg_att = att
-        try:
-            rr = session.get(f"https://api.osf.io/v2/registrations/{guid}/", headers=headers, timeout=20)
-            if rr.status_code == 200:
-                reg_att = rr.json().get("data", {}).get("attributes", reg_att)
-        except Exception:
-            pass
+        rr = session.get(f"https://api.osf.io/v2/registrations/{guid}/", headers=headers, timeout=20)
+        if rr.status_code in (401, 403, 404):
+            raise Inaccessible(f"OSF registration unavailable (HTTP {rr.status_code})")
+        if rr.status_code != 200:
+            raise ComparisonError(f"OSF registration lookup failed (HTTP {rr.status_code})")
+        reg_att = rr.json()["data"]["attributes"]
         title = reg_att.get("title") or ""
         date_reg = reg_att.get("date_registered") or ""
         supplement = reg_att.get("registration_supplement") or ""
@@ -406,7 +432,7 @@ def _resolve_osf_guid(
                 "source": source_url,
                 "label": f"OSF file {guid} ({name})",
                 "title": name,
-                "date_registered": att.get("date_created") or "",
+                "date_created": att.get("date_created") or "",
             }, None, False
         return None, None, False
 
@@ -433,7 +459,7 @@ def _resolve_osf_guid(
                 "source": source_url,
                 "label": f"OSF project {guid} prereg file ({best['name']})",
                 "title": att.get("title") or best["name"],
-                "date_registered": att.get("date_created") or "",
+                "date_created": att.get("date_created") or "",
             }, None, True
         return None, None, True
 
@@ -531,7 +557,7 @@ def detect_preregistrations(
     # 1. OSF links
     seen_guids: set[str] = set()
     osf_matches = re.finditer(
-        r"(?:https?://(?:www\.)?|(?:https?://)?doi\.org/10\.17605/)osf\.io/([A-Za-z0-9]{5,})(?:/[^\s\"'<>)]*)?",
+        r"(?<![\w.])(?:https?://)?(?:www\.|doi\.org/10\.17605/)?osf\.io/([A-Za-z0-9]{5,})(?:/[^\s\"'<>)]*)?",
         pool,
         re.IGNORECASE,
     )
@@ -540,11 +566,11 @@ def detect_preregistrations(
         if guid == _OSF_DOC_EXAMPLE_GUID or guid in seen_guids:
             continue
         seen_guids.add(guid)
-        raw_url = _clean_url(m.group(0))
+        raw_url = display_url(_clean_url(m.group(0)))
         if not raw_url.startswith("http"):
             raw_url = "https://" + raw_url
         cand, skip, is_node = _resolve_osf_guid(guid, raw_url, sess, allow_node_prereg=False)
-        if cand:
+        if cand and cand["kind"] != "osf_file":
             candidates.append(cand)
         if skip:
             skipped.append(skip)
@@ -554,7 +580,7 @@ def detect_preregistrations(
     # 2. AsPredicted links
     seen_ap: set[str] = set()
     ap_matches = re.finditer(
-        r"https?://(?:www\.)?aspredicted\.org/([A-Za-z0-9_-]{4,})(?:\.pdf)?(?=$|[^\w.])",
+        r"https?://(?:www\.)?aspredicted\.org/([A-Za-z0-9_-]{4,})(?:\.pdf)?(?=$|[^\w.]|\.(?!\w))",
         pool,
         re.IGNORECASE,
     )
@@ -638,7 +664,7 @@ def resolve_explicit_prereg(spec: str, session: requests.Session | None = None) 
     sess = session or _default_session()
     s = spec.strip()
     p = Path(s)
-    if p.exists() and p.is_file():
+    if "://" not in s and p.is_file():
         return {
             "kind": "local_file",
             "mode": "local_file",
@@ -657,17 +683,9 @@ def resolve_explicit_prereg(spec: str, session: requests.Session | None = None) 
         if cand:
             return cand
         if skip:
-            raise ValueError(skip["reason"])
-        return {
-            "kind": "osf_registration",
-            "mode": "osf_url",
-            "osf_guid": guid,
-            "osf_url": f"https://osf.io/{guid}/",
-            "source": s,
-            "label": f"OSF {guid}",
-            "title": "",
-            "date_registered": "",
-        }
+            error = Inaccessible if skip.get("status") == "inaccessible" else ComparisonError
+            raise error(skip["reason"])
+        raise ComparisonError("No registration or protocol file found at this OSF link")
 
     m_ap = re.search(r"aspredicted\.org/([A-Za-z0-9_-]{4,})(?:\.pdf)?", s, re.IGNORECASE)
     if m_ap:
@@ -700,7 +718,7 @@ def resolve_explicit_prereg(spec: str, session: requests.Session | None = None) 
         }
 
     if s.startswith(("http://", "https://")):
-        fname = Path(s.split("?", 1)[0]).name or "preregistration.txt"
+        fname = Path(display_url(s)).name or "preregistration.txt"
         return {
             "kind": "remote_url",
             "mode": "remote_file",
@@ -727,13 +745,17 @@ def _prepare_upload(filename: str, data_bytes: bytes) -> tuple[str, bytes, str]:
 
 def _download_prereg_bytes(candidate: dict[str, Any], session: requests.Session) -> tuple[str, bytes, str]:
     url = candidate["download_url"]
-    r = session.get(url, timeout=60)
+    try:
+        r = session.get(url, timeout=60)
+    except Exception as exc:
+        raise ComparisonError(f"Download failed for {display_url(url)} ({type(exc).__name__})") from None
     if r.status_code != 200:
-        raise RuntimeError(f"Failed to download {url} (HTTP {r.status_code})")
+        error = Inaccessible if r.status_code in (401, 403, 404) else ComparisonError
+        raise error(f"Download failed for {display_url(url)} (HTTP {r.status_code})")
     content = r.content
     if candidate.get("mode") == "aspredicted_pdf" and not content.lstrip().startswith(b"%PDF"):
-        raise RuntimeError(
-            f"AsPredicted URL {url} did not return a PDF (received HTML/anti-bot page)"
+        raise ComparisonError(
+            f"AsPredicted URL {display_url(url)} did not return a PDF (received HTML/anti-bot page)"
         )
     fname = candidate.get("file_name") or "preregistration.txt"
     return _prepare_upload(fname, content)
@@ -768,16 +790,33 @@ def _tally_items(items: list[dict[str, Any]]) -> dict[str, int]:
     }
 
 
-def _extract_server_detail(resp: requests.Response) -> str:
-    try:
-        j = resp.json()
-        if isinstance(j, dict):
-            det = j.get("detail") or j.get("message") or j.get("error")
-            if det:
-                return str(det)[:300]
-    except Exception:
-        pass
-    return resp.text.strip()[:300]
+def _validate_items(items, expected):
+    if not items:
+        raise ComparisonError("Empty comparison report")
+    seen = set()
+    seen_ids = set()
+    for item in items:
+        if not isinstance(item, dict):
+            raise ComparisonError("Invalid comparison item")
+        name = item.get("dimension")
+        judgement = item.get("deviation_judgement")
+        if (not isinstance(name, str) or not name.strip() or name.strip().casefold() in seen
+                or not isinstance(judgement, str) or not judgement.strip()):
+            raise ComparisonError("Missing or duplicate dimension or missing judgement")
+        seen.add(name.strip().casefold())
+        if "dimension_id" in item:
+            key = item["dimension_id"]
+            if not isinstance(key, (int, str)) or not str(key).strip() or str(key) in seen_ids:
+                raise ComparisonError("Missing or duplicate dimension ID")
+            seen_ids.add(str(key))
+        for field in ("deviation_information", "registration_content_summary", "paper_content_summary"):
+            if item.get(field) is not None and not isinstance(item[field], str):
+                raise ComparisonError(f"Invalid {field} in comparison report")
+    if seen_ids and len(seen_ids) != len(items):
+        raise ComparisonError("Missing dimension ID")
+    for count in expected:
+        if count is not None and str(count) != str(len(items)):
+            raise ComparisonError(f"Incomplete comparison report ({len(items)} dimensions)")
 
 
 def submit_and_wait(
@@ -838,8 +877,7 @@ def submit_and_wait(
             if mode == "remote_file" and candidate.get("osf_url") and candidate.get("kind") == "osf_registration":
                 if on_log:
                     on_log(
-                        f"RegCheck: local download of {candidate.get('file_name') or candidate['download_url']} "
-                        f"failed ({exc}); falling back to osf_url={candidate['osf_url']}"
+                        f"RegCheck: {_reason(exc)}. Retrying via the OSF registration."
                     )
                 data["osf_url"] = candidate["osf_url"]
                 submitted_via = "osf_url_fallback"
@@ -850,8 +888,8 @@ def submit_and_wait(
 
     if on_log:
         on_log(
-            f"RegCheck: submitting '{candidate.get('label', mode)}' "
-            f"(dimension_set={eff_dim_label}, visibility={visibility}) to {base} ..."
+            f"RegCheck: submitting '{_safe_candidate(candidate).get('label', mode)}' "
+            f"(dimension_set={eff_dim_label}, visibility={visibility}) to {display_url(base)} ..."
         )
 
     resp = sess.post(
@@ -862,47 +900,50 @@ def submit_and_wait(
         timeout=120,
     )
     if resp.status_code == 401:
-        raise RuntimeError(
+        raise ComparisonError(
             "Invalid or missing RegCheck.app API key (HTTP 401 Unauthorized)"
         )
     if resp.status_code == 422:
-        raise RuntimeError(
-            f"RegCheck.app validation error (HTTP 422): {_extract_server_detail(resp)}"
+        raise ComparisonError(
+            "RegCheck.app validation error (HTTP 422)"
         )
     if resp.status_code not in (200, 202):
-        raise RuntimeError(
-            f"RegCheck.app /api/v1/compare failed (HTTP {resp.status_code}): "
-            f"{_extract_server_detail(resp)}"
+        raise ComparisonError(
+            f"RegCheck.app /api/v1/compare failed (HTTP {resp.status_code})"
         )
 
     sub = resp.json()
     task_id = sub.get("task_id")
     if not task_id:
-        raise RuntimeError("RegCheck.app response did not include task_id")
+        raise ComparisonError("RegCheck.app response did not include task_id")
 
     view_url = sub.get("view_url") or f"{base}/result/{task_id}"
     if isinstance(view_url, str) and view_url.startswith("/"):
         view_url = f"{base}{view_url}"
     if on_log:
-        on_log(f"RegCheck: queued task {task_id} ({view_url})")
+        on_log(f"RegCheck: queued task {task_id} ({display_url(view_url)})")
 
     deadline = time.monotonic() + float(timeout)
     last_progress: tuple[Any, Any, Any] | None = None
     title = sub.get("title") or candidate.get("title") or ""
 
+    expected = [sub.get("total_dimensions")]
+    if dimensions_data:
+        expected.append(len(json.loads(dimensions_data)))
     while True:
         st_resp = sess.get(f"{base}/api/v1/status/{task_id}", headers=headers, timeout=30)
         if st_resp.status_code == 401:
-            raise RuntimeError("RegCheck.app API key rejected while polling status (HTTP 401)")
+            raise ComparisonError("RegCheck.app API key rejected while polling status (HTTP 401)")
         if st_resp.status_code != 200:
-            raise RuntimeError(
-                f"RegCheck.app /api/v1/status/{task_id} returned HTTP {st_resp.status_code}: "
-                f"{_extract_server_detail(st_resp)}"
+            raise ComparisonError(
+                f"RegCheck.app /api/v1/status/{task_id} returned HTTP {st_resp.status_code}"
             )
         st = st_resp.json()
         state = str(st.get("state") or "").upper()
         proc = st.get("processed_dimensions")
         tot = st.get("total_dimensions")
+        if tot is not None and (tot or state == "SUCCESS"):
+            expected.append(tot)
         title = st.get("title") or title
         prog = (state, proc, tot)
         if on_log and prog != last_progress:
@@ -914,10 +955,9 @@ def submit_and_wait(
 
         if state == "SUCCESS":
             break
-        if state in ("FAILURE", "ERROR", "REVOKED"):
-            raise RuntimeError(
-                f"RegCheck.app task {task_id} ended with state={state}: "
-                f"{st.get('status') or 'unknown error'}"
+        if state in ("FAILURE", "ERROR", "REVOKED", "PARTIAL", "INCOMPLETE"):
+            raise ComparisonError(
+                f"RegCheck.app task {task_id} ended with state={state}"
             )
         if time.monotonic() >= deadline:
             raise TimeoutError(f"Timed out waiting for RegCheck.app task {task_id} after {timeout}s")
@@ -925,12 +965,20 @@ def submit_and_wait(
 
     rep_resp = sess.get(f"{base}/api/v1/reports/{task_id}", headers=headers, timeout=60)
     if rep_resp.status_code != 200:
-        raise RuntimeError(
-            f"RegCheck.app /api/v1/reports/{task_id} returned HTTP {rep_resp.status_code}: "
-            f"{_extract_server_detail(rep_resp)}"
+        raise ComparisonError(
+            f"RegCheck.app /api/v1/reports/{task_id} returned HTTP {rep_resp.status_code}"
         )
     rep = rep_resp.json()
     items = _extract_result_items(rep)
+    expected.append(proc)
+    for part in (rep, rep.get("result")):
+        if not isinstance(part, dict):
+            continue
+        status = str(part.get("status", "")).lower()
+        if part.get("partial") or status in ("partial", "incomplete", "failed", "error"):
+            raise ComparisonError("RegCheck.app reported an incomplete comparison")
+        expected.extend([part.get("total_dimensions"), part.get("processed_dimensions")])
+    _validate_items(items, expected)
     counts = _tally_items(items)
 
     rep_view_url = rep.get("view_url") or view_url
@@ -943,9 +991,9 @@ def submit_and_wait(
         "visibility": rep.get("visibility") or visibility,
         "dimension_set": eff_dim_label,
         "submitted_via": submitted_via,
-        "view_url": rep_view_url,
-        "report_url": f"{base}/api/v1/reports/{task_id}",
-        "preregistration": candidate,
+        "view_url": display_url(rep_view_url),
+        "report_url": display_url(f"{base}/api/v1/reports/{task_id}"),
+        "preregistration": _safe_candidate(candidate),
         "counts": counts,
         "items": items,
         "settings": (rep.get("result") or {}).get("settings") if isinstance(rep.get("result"), dict) else None,
@@ -967,7 +1015,7 @@ def _format_quote(raw: Any) -> str:
 def _judgement_badge(raw: Any) -> str:
     j = str(raw or "").strip().lower()
     if j == "yes":
-        return '<span class="badge red">Deviation</span>'
+        return '<span class="badge red">Potential deviation</span>'
     if j == "no":
         return '<span class="badge green">Consistent</span>'
     if j == "missing":
@@ -975,33 +1023,24 @@ def _judgement_badge(raw: Any) -> str:
     return f'<span class="badge gray">{html.escape(str(raw or "Unclear"))}</span>'
 
 
+def report_summary(data, manual=""):
+    """Keep an earlier summary from hiding an incomplete comparison."""
+    if data and (not manual or data.get("status") in ("error", "inaccessible", "partial", "skipped_no_api_key")):
+        return str(data.get("summary_text") or data.get("status") or "").strip()
+    return manual
+
+
 def _build_summary_text(payload: dict[str, Any]) -> str:
     status = payload.get("status")
     if status == "no_preregistration":
-        skipped = payload.get("skipped_candidates") or []
-        if skipped:
-            return (
-                "No accessible preregistration could be submitted to RegCheck.app "
-                f"({len(skipped)} skipped link(s); see regcheck_result.json)."
-            )
-        return "No preregistration detected in manuscript; RegCheck.app not run."
+        return "No preregistration detected in the manuscript. RegCheck.app did not run."
     if status == "skipped_no_api_key":
-        n_det = len(payload.get("detected_preregistrations") or [])
-        if n_det > 0:
-            return (
-                f"SETUP REQUIRED: {n_det} preregistration(s) detected, but RegCheck.app "
-                "was not run because no API key is configured. Set regcheck_api_key in "
-                "config.json or REGCHECK_API_KEY (see report for setup steps)."
-            )
-        return (
-            "SETUP REQUIRED: No RegCheck.app API key is configured (0 preregistrations "
-            "detected in this manuscript). Set regcheck_api_key in config.json or "
-            "REGCHECK_API_KEY (see report for setup steps)."
-        )
-    if status == "error":
-        comps = payload.get("comparisons") or []
-        err = payload.get("error") or (comps[0].get("error") if comps else "unknown error")
-        return f"RegCheck.app comparison failed: {err}"
+        return ("SETUP REQUIRED: Discovery and comparison skipped. Set regcheck_api_key in "
+                "config.json or REGCHECK_API_KEY (see report for setup steps).")
+    if status in ("error", "inaccessible"):
+        errors = [c["error"] for c in payload["comparisons"] if c.get("error")]
+        errors.extend(s["reason"] for s in payload["skipped_candidates"])
+        return f"RegCheck.app {status}: " + (errors[0] if errors else "comparison failed")
 
     comps = [c for c in (payload.get("comparisons") or []) if c.get("status") == "success"]
     if not comps:
@@ -1011,8 +1050,12 @@ def _build_summary_text(payload: dict[str, Any]) -> str:
     tot_con = sum(c["counts"]["consistent"] for c in comps)
     tot_unc = sum(c["counts"]["unclear"] for c in comps)
     noun = "preregistration" if len(comps) == 1 else "preregistrations"
+    prefix = ""
+    if status == "partial":
+        failed = len(payload["comparisons"]) - len(comps)
+        prefix = f"Partial result ({failed} failed, {len(payload['skipped_candidates'])} unresolved). "
     return (
-        f"RegCheck.app compared {len(comps)} {noun} ({tot_dim} dimensions): "
+        f"{prefix}RegCheck.app compared {len(comps)} {noun} ({tot_dim} dimensions): "
         f"{tot_dev} potential deviation(s), {tot_con} consistent, {tot_unc} unclear."
     )
 
@@ -1030,7 +1073,7 @@ def format_console_setup_notice(
         "API key (rc_live_...) is configured in config.json, REGCHECK_API_KEY, or",
         "--regcheck-api-key.",
         "",
-        f"Detected preregistrations in manuscript: {len(det)}",
+        f"Detected preregistrations in manuscript: {len(det)}" if det else "Discovery was skipped.",
     ]
     for c in det:
         src = c.get("osf_url") or c.get("source") or c.get("registration_id") or ""
@@ -1049,7 +1092,7 @@ def format_console_setup_notice(
         f"  1. Sign in at {base_url.rstrip('/')}/login -> Profile -> create an API key (rc_live_...).",
         '  2. Add "regcheck_api_key": "rc_live_..." to local git-ignored config.json',
         "     (copy config.example.json to config.json), or set REGCHECK_API_KEY.",
-        '  3. Re-run: python _tools/run_regcheck.py "<manuscript.pdf>" "<metacheck_run_dir>"',
+        '  3. Re-run: python _tools/run_regcheck.py "<manuscript.pdf>" "<regcheck_dir>"',
         "=" * 74,
     ])
     return "\n".join(lines)
@@ -1088,9 +1131,7 @@ def setup_notice_html(
         )
     else:
         det_block = (
-            "<p><strong>Detected in this manuscript:</strong> 0 preregistrations were "
-            "auto-detected (configure the key so future preregistered checks or explicit "
-            "<code>--prereg</code> runs submit automatically).</p>"
+            "<p>Preregistration discovery was skipped.</p>"
         )
 
     link_block = (
@@ -1127,7 +1168,7 @@ def setup_notice_html(
         "<code>config.json</code> at the repo root (copy <code>config.example.json</code> to "
         "<code>config.json</code> if needed), or set the <code>REGCHECK_API_KEY</code> "
         "environment variable.</li>"
-        '<li>Re-run <code>python _tools/run_regcheck.py "&lt;manuscript.pdf&gt;" "&lt;metacheck_run_dir&gt;"</code> '
+        '<li>Re-run <code>python _tools/run_regcheck.py "&lt;manuscript.pdf&gt;" "&lt;regcheck_dir&gt;"</code> '
         "(and rebuild <code>OUTCOMES.html</code> with <code>python _tools/build_outcomes.py ...</code>).</li>"
         "</ol>"
         f"{link_block}"
@@ -1153,7 +1194,7 @@ def regcheck_setup_banner_from_dir(
     if not rc_json or not rc_json.exists():
         return ""
     try:
-        data = json.loads(rc_json.read_text(encoding="utf-8"))
+        data = json.loads(rc_json.read_text(encoding="utf-8-sig"))
     except Exception:
         return ""
     if data.get("status") != "skipped_no_api_key":
@@ -1203,8 +1244,6 @@ def render_html(payload: dict[str, Any], manuscript_name: str = "") -> str:
             "not as automated conclusions.</div>",
             f"<p><strong>Summary:</strong> {esc(summary_text)}</p>",
         ])
-        if not comparisons:
-            parts.append(f'<div class="box">{esc(summary_text)}</div>')
 
     compared_sources = set()
     for idx, comp in enumerate(comparisons, start=1):
@@ -1229,6 +1268,8 @@ def render_html(payload: dict[str, Any], manuscript_name: str = "") -> str:
             parts.append(f"<dt>Registration title</dt><dd>{esc(cand['title'])}</dd>")
         if cand.get("date_registered"):
             parts.append(f"<dt>Date registered</dt><dd>{esc(cand['date_registered'])}</dd>")
+        if cand.get("date_created"):
+            parts.append(f"<dt>Date created</dt><dd>{esc(cand['date_created'])}</dd>")
         if src_url:
             if src_url.startswith(("http://", "https://")):
                 parts.append(
@@ -1240,7 +1281,7 @@ def render_html(payload: dict[str, Any], manuscript_name: str = "") -> str:
             parts.append(f"<dt>Uploaded file</dt><dd><code>{esc(cand['file_name'])}</code></dd>")
         parts.append(f"<dt>Dimension set</dt><dd><code>{esc(comp.get('dimension_set', ''))}</code></dd>")
         parts.append(
-            f'<dt>Counts</dt><dd>{counts.get("deviations", 0)} deviation(s), '
+            f'<dt>Counts</dt><dd>{counts.get("deviations", 0)} potential deviation(s), '
             f'{counts.get("consistent", 0)} consistent, {counts.get("unclear", 0)} not specified '
             f'(of {counts.get("total_dimensions", 0)} dimensions)</dd>'
         )
@@ -1310,6 +1351,30 @@ def render_html(payload: dict[str, Any], manuscript_name: str = "") -> str:
     return "\n".join(parts)
 
 
+def _summarize(payload):
+    comparisons = payload["comparisons"]
+    skipped = payload["skipped_candidates"]
+    complete = sum(c["status"] == "success" for c in comparisons)
+    failures = [c for c in comparisons if c["status"] != "success"] + skipped
+    payload["detected_count"] = len(payload["detected_preregistrations"])
+    payload["attempted_count"] = len(comparisons)
+    payload["completed_count"] = complete
+    payload["failed_count"] = len(comparisons) - complete
+    payload["unresolved_count"] = len(skipped)
+    if failures:
+        if complete:
+            payload["status"] = "partial"
+        elif all(c.get("status") == "inaccessible" for c in failures):
+            payload["status"] = "inaccessible"
+        else:
+            payload["status"] = "error"
+    elif complete:
+        payload["status"] = "completed"
+    elif not payload.get("status"):
+        payload["status"] = "no_preregistration"
+    payload["summary_text"] = _build_summary_text(payload)
+
+
 def run(
     manuscript: str | Path,
     outdir: str | Path,
@@ -1327,9 +1392,14 @@ def run(
     write_html_always: bool = True,
     manuscript_xml: str | Path | None = None,
     on_log=None,
+    discover_xml: bool = True,
 ) -> dict[str, Any]:
     """Detect preregistrations, submit to RegCheck.app, and write standalone HTML + JSON outputs."""
+    if max_comparisons < 0:
+        raise ValueError("max_comparisons must be non-negative")
+
     def log(msg: str) -> None:
+        msg = redact_urls(msg)
         if on_log:
             on_log(msg)
         else:
@@ -1338,7 +1408,7 @@ def run(
     out_path = Path(outdir)
     out_path.mkdir(parents=True, exist_ok=True)
     paper_path = Path(manuscript)
-    if manuscript_xml is None:
+    if discover_xml and manuscript_xml is None:
         for cand_xml in (out_path / "manuscript.xml", out_path.parent / "metacheck_run" / "manuscript.xml"):
             if cand_xml.exists():
                 manuscript_xml = cand_xml
@@ -1373,34 +1443,42 @@ def run(
 
     dimensions_data: str | None = None
     if dimensions_file:
-        raw_dims = Path(dimensions_file).read_text(encoding="utf-8")
-        json.loads(raw_dims)  # validate JSON early
+        raw_dims = Path(dimensions_file).read_text(encoding="utf-8-sig")
+        dims = json.loads(raw_dims)
+        if not isinstance(dims, list) or not dims:
+            raise ValueError("Custom dimensions must be a nonempty JSON array")
         dimensions_data = raw_dims
 
-    sess = _default_session()
-    detected: list[dict[str, Any]] = []
-    skipped: list[dict[str, str]] = []
-
-    if prereg:
-        for spec in prereg:
+    detected = []
+    skipped = []
+    if eff_key:
+        sess = _default_session()
+        if prereg:
+            for spec in prereg:
+                try:
+                    detected.append(resolve_explicit_prereg(spec, session=sess))
+                except Exception as exc:
+                    skipped.append({"source": display_url(spec) if "://" in spec else Path(spec).name,
+                                    "status": "inaccessible" if isinstance(exc, Inaccessible) else "error",
+                                    "reason": _reason(exc)})
+        else:
+            log("RegCheck: scanning manuscript for preregistration links/IDs ...")
             try:
-                detected.append(resolve_explicit_prereg(spec, session=sess))
+                det = detect_preregistrations(paper_path, manuscript_xml=manuscript_xml, session=sess)
+                detected = det["candidates"]
+                skipped = det["skipped"]
             except Exception as exc:
-                skipped.append({"source": spec, "reason": str(exc)})
-    else:
-        log("RegCheck: scanning manuscript for preregistration links/IDs ...")
-        det = detect_preregistrations(paper_path, manuscript_xml=manuscript_xml, session=sess)
-        detected = det["candidates"]
-        skipped = det["skipped"]
+                skipped.append({"source": paper_path.name, "status": "error", "reason": _reason(exc)})
 
     payload: dict[str, Any] = {
         "generated_at": datetime.date.today().isoformat(),
         "manuscript": str(paper_path.name),
-        "base_url": eff_url,
+        "base_url": display_url(eff_url),
         "dimension_set": eff_dim_set if not dimensions_data else "custom",
         "visibility": eff_vis,
-        "detected_preregistrations": detected,
+        "detected_preregistrations": [_safe_candidate(c) for c in detected],
         "skipped_candidates": skipped,
+        "explicit_count": len(prereg or []),
         "comparisons": [],
         "status": "",
         "summary_text": "",
@@ -1408,16 +1486,9 @@ def run(
 
     if not eff_key:
         payload["status"] = "skipped_no_api_key"
-        payload["summary_text"] = _build_summary_text(payload)
-        notice = format_console_setup_notice(detected, base_url=eff_url)
-        for line in notice.splitlines():
-            log(line)
-    elif not detected:
-        payload["status"] = "no_preregistration"
-        payload["summary_text"] = _build_summary_text(payload)
-        log(f"RegCheck: {payload['summary_text']}")
-    else:
-        targets = detected if max_comparisons == 0 else detected[:max_comparisons]
+        log(format_console_setup_notice(base_url=display_url(eff_url)))
+    elif detected:
+        targets = detected if prereg or max_comparisons == 0 else detected[:max_comparisons]
         comparisons: list[dict[str, Any]] = []
         for cand in targets:
             try:
@@ -1439,45 +1510,44 @@ def run(
                 )
                 comparisons.append(comp)
             except Exception as exc:
-                log(f"RegCheck comparison failed for {cand.get('label', cand.get('source'))}: {exc}")
+                log(f"RegCheck comparison failed: {_reason(exc)}")
                 comparisons.append({
-                    "status": "error",
-                    "preregistration": cand,
-                    "error": str(exc),
+                    "status": "inaccessible" if isinstance(exc, Inaccessible) else "error",
+                    "preregistration": _safe_candidate(cand),
+                    "error": _reason(exc),
                 })
-
         payload["comparisons"] = comparisons
-        any_ok = any(c.get("status") == "success" for c in comparisons)
-        payload["status"] = "completed" if any_ok else "error"
-        payload["summary_text"] = _build_summary_text(payload)
-        log(f"RegCheck: {payload['summary_text']}")
+
+    _summarize(payload)
+    log(f"RegCheck: {payload['summary_text']}")
 
     json_path = out_path / "regcheck_result.json"
     json_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    html_path: Path | None = None
-    if payload["status"] in ("completed", "skipped_no_api_key", "no_preregistration", "error") or write_html_always:
-        html_path = out_path / "regcheck_report.html"
-        html_path.write_text(render_html(payload, manuscript_name=paper_path.name), encoding="utf-8")
-        log(f"RegCheck: report written to {html_path}")
-        if len(payload.get("comparisons") or []) > 1:
-            for idx, comp in enumerate(payload["comparisons"], start=1):
-                sub_payload = dict(payload, comparisons=[comp])
-                (out_path / f"regcheck_comparison_{idx}.json").write_text(
-                    json.dumps(sub_payload, indent=2, ensure_ascii=False), encoding="utf-8"
-                )
-                (out_path / f"regcheck_comparison_{idx}.html").write_text(
-                    render_html(sub_payload, manuscript_name=paper_path.name), encoding="utf-8"
-                )
-
+    # All terminal states get a report, including skipped and partial runs.
+    html_path = out_path / "regcheck_report.html"
+    html_path.write_text(render_html(payload, manuscript_name=paper_path.name), encoding="utf-8")
+    log(f"RegCheck: report written to {html_path}")
+    if len(payload.get("comparisons") or []) > 1:
+        for idx, comp in enumerate(payload["comparisons"], start=1):
+            sub_payload = dict(payload, comparisons=[comp], status="", skipped_candidates=[],
+                               explicit_count=int(bool(prereg)),
+                               detected_preregistrations=[comp["preregistration"]])
+            _summarize(sub_payload)
+            (out_path / f"regcheck_comparison_{idx}.json").write_text(
+                json.dumps(sub_payload, indent=2, ensure_ascii=False), encoding="utf-8"
+            )
+            (out_path / f"regcheck_comparison_{idx}.html").write_text(
+                render_html(sub_payload, manuscript_name=paper_path.name), encoding="utf-8"
+            )
     return {
         "status": payload["status"],
         "summary_text": payload["summary_text"],
-        "base_url": eff_url,
-        "detected_preregistrations": detected,
+        "base_url": display_url(eff_url),
+        "detected_preregistrations": payload["detected_preregistrations"],
         "json": str(json_path),
-        "html": str(html_path) if html_path else None,
-        "detected_count": len(detected),
+        "html": str(html_path),
+        **{k: v for k, v in payload.items() if k.endswith("_count")},
         "comparisons": [
             {
                 "status": c.get("status"),
@@ -1525,7 +1595,13 @@ def main(argv: list[str] | None = None) -> int:
                     help="Write regcheck_report.html even when skipped or no prereg detected")
     args = ap.parse_args(argv)
 
-    if not Path(args.manuscript).exists():
+    if args.max_comparisons < 0:
+        ap.error("--max-comparisons must be non-negative")
+    try:
+        _config.load()
+    except ValueError as exc:
+        ap.error(str(exc))
+    if not Path(args.manuscript).is_file():
         print(f"ERROR: manuscript not found: {args.manuscript}", file=sys.stderr)
         return 2
 
@@ -1546,7 +1622,7 @@ def main(argv: list[str] | None = None) -> int:
         write_html_always=args.write_html_always,
     )
     print(json.dumps(res, indent=2, ensure_ascii=False))
-    return 1 if res["status"] == "error" else 0
+    return 1 if res["status"] in ("error", "inaccessible", "partial") else 0
 
 
 if __name__ == "__main__":
