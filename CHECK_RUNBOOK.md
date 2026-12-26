@@ -387,14 +387,21 @@ rc paper show "submission_tmp\<submission-id>\r2-<submission-id>"
 ```
 <venv-python> _tools\import_reprocrowd.py ^
     "submission_tmp\<submission-id>\r2-<submission-id>" ^
-    "results\<submission-id>"
+    "results\<submission-id>" --main T001,T004
 ```
+`--main` names the paper's **main results** with their IDs from the report: the
+results behind the claims in title, abstract and conclusion. Step 4c rates them
+more strictly than the rest. Use `--main none` if no main result is among the
+selected ones, and say so in the assessment. The release check fails until the main
+results are named. Later imports keep the list.
+
 This writes `results\<submission-id>\ReproCrowd check\`:
 - `original_code\report.html` (Computational + Descriptive) and
-  `recreation\report.html`, each with the package files it links to
-  (`verdict.json`, `descriptive.json`, execution evidence, figures, translated
-  scripts). The folder names are kept so the two reports link to each other.
-  Links that could not be copied are listed as `dead_links` in the register.
+  `recreation\report.html`, each with `verdict.json`, `descriptive.json`, the
+  execution evidence, figures and translated scripts it links to. Run logs,
+  prompts, copies of the paper and data stay local. Links to them are listed as
+  `dead_links` in the register. The folder names are kept so the two reports link
+  to each other.
 - `risk_register.json`: the results as findings (`P0`–`P3`, plus `NOTE` for
   context that is not a problem with the submission). `annotate_manuscript.py`
   shows them in the comment panel.
@@ -405,8 +412,16 @@ This writes `results\<submission-id>\ReproCrowd check\`:
 
 The reports are copied by default. They quote passages of the manuscript,
 which is fine because R2 requires a public preprint. `--no-reports` writes only
-the register and summaries, for the rare case where that does not hold. A
+the register and summaries, for the rare case where that does not hold, and
+removes the copies of an earlier import. A
 standalone Recreation package can be added with `--recreation <folder>`.
+
+**Importing again** (after a re-run) keeps the finding IDs: `RC-C-T053` is always
+result T053, and findings in a `v2\` folder start with `RC2-`. A finding that
+ReproCrowd reports unchanged keeps its status and your edits. If its content
+changed, it is open again and the old closure moves to `earlier`. A finding that is
+no longer reported stays, marked `not_in_latest_import`: check why, then close it
+with a reason (Step 4c).
 
 #### Step 3c — Read the results
 - **Computational verdict.** ReproCrowd's verdict (e.g. *Partially reproduced*)
@@ -430,7 +445,11 @@ standalone Recreation package can be added with `--recreation <folder>`.
   only for contrasts: results ReproCrowd notes as printed the other way round,
   or described as "A vs B", a contrast or a difference. Any other result whose
   sign alone differs (e.g. a correlation) stays a "Did not reproduce" finding,
-  because the direction itself may be wrong.
+  because the direction itself may be wrong. So does a main result (`--main`),
+  unless ReproCrowd itself noted the reversed contrast.
+- **Coverage.** ReproCrowd says "Reproduced" if every *checked* result matches. If
+  less than 80% of the selected results or not all main results were checked, the
+  headline is a `P2`. Name the numbers in the assessment.
 - **Computed differently** (e.g. 90% instead of 95% intervals) and **not computed
   by the code** (often a power analysis done in another tool) are usually
   REVISE or LATER items: ask the authors to align the code or share it.

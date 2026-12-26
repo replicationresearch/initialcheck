@@ -16,6 +16,7 @@ is needed and how it works.
 Run the ReproCrowd reproducibility check (CHECK_RUNBOOK.md Step 3): all three
 checks, Computational first, then Descriptive and Recreation. Import the results
 with `_tools/import_reprocrowd.py` into `results/<submission-id>/ReproCrowd check/`.
+Name the paper's main results with `--main`, so that they are rated by Step 4c.
 Report the Computational verdict as ReproCrowd gives it, labelled "Judged by AI";
 report Recreation's first blind attempt and its outcome after informed
 revisions, with the blinding status; mention a contrast that the code prints

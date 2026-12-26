@@ -10,6 +10,7 @@ from support import ToolTest
 import annotate_manuscript as annotate
 import build_site
 import check_icons
+import check_release
 import import_reprocrowd as rc
 from report_inputs import report_files
 
@@ -295,6 +296,160 @@ class ReproCrowdTests(ToolTest):
         self.assertEqual(reg["reports"], [])
         self.assertFalse((out / rc.CHECK_DIR / "original_code").exists())
         self.assertFalse((out / "summaries.json").exists())
+
+    def edit_verdict(self, folder, change):
+        path = folder / "original_code" / "verdict.json"
+        verdict = json.loads(path.read_text())
+        change(verdict, {c["target_id"]: c for c in verdict["claims"]})
+        write(path, verdict)
+
+    def severities(self, register):
+        return {f["id"]: f["severity"] for f in register["findings"]}
+
+    def test_main_results_follow_step_4c(self):
+        folder = self.paper()
+        self.edit_verdict(folder, lambda v, c: (
+            c["T001"].update(status="unverifiable_blocked", blocker_code="missing_input"),
+            c["T007"].update(blocker_code="entrypoint_failed")))
+        out, reg = self.run_import(folder)
+        before = self.severities(reg)
+        self.assertIsNone(reg["main_results"])
+        self.assertEqual((before["RC-C-T002"], before["RC-C-BLOCKED-T004"], before["RC-C-BLOCKED-T001"],
+                          before["RC-C-BLOCKED-T007"]), ("P2", "P3", "P3", "P2"))
+        out, reg = self.run_import("--main", "T001,T002, T004,T007", folder)
+        after = self.severities(reg)
+        self.assertEqual((after["RC-C-T002"], after["RC-C-BLOCKED-T004"], after["RC-C-BLOCKED-T001"],
+                          after["RC-C-BLOCKED-T007"]), ("P1", "P1", "P0", "P0"))
+        self.assertEqual(after["RC-C-T012"], "P2")  # a secondary result
+        self.assertEqual(reg["checks"]["computational"]["main_results_not_checked"], ["T001", "T004", "T007"])
+        out, reg = self.run_import(folder)  # the list is kept
+        self.assertEqual(self.severities(reg), after)
+        with self.assertRaisesRegex(SystemExit, "T999"):
+            self.run_import("--main", "T999", folder)
+
+    def test_reversed_main_result_is_no_note(self):
+        folder = self.paper()
+        out, reg = self.run_import("--main", "T003,T013", folder)
+        found = self.by_title(reg, "Did not reproduce: Contrast A vs B")
+        self.assertEqual((found["severity"], found["targets"]), ("P1", ["T003"]))
+        self.assertIn("this is a main result", found["detail"])
+        # ReproCrowd itself noted that the code reverses T013
+        self.assertIn("T013", self.by_title(reg, "Sign convention differs")["targets"])
+
+    def test_every_blocker_code(self):
+        codes = ["no_author_code", "unsupported_language", "missing_runtime", "missing_dependency", "missing_input",
+                 "private_data", "license_restricted", "entrypoint_failed", "inaccessible_output",
+                 "isolation_unavailable", "rds_requires_sandbox", "unverified_extraction", "not_computed_by_code",
+                 *rc.TOOL_LIMITS, "code_from_the_future"]
+        special = {"no_author_code": "P1", "entrypoint_failed": "P2", "code_from_the_future": "P2",
+                   "missing_input": "P3", "private_data": "P3", "license_restricted": "P3",
+                   "inaccessible_output": "P3", "not_computed_by_code": "P3"}
+        for code in dict.fromkeys(codes):
+            with self.subTest(code=code):
+                folder = self.paper(name=code)
+                self.edit_verdict(folder, lambda v, c: c["T007"].update(blocker_code=code))
+                reg, _ = rc.build_register(rc.find_packages([folder]))
+                found = next(f for f in reg["findings"] if "T007" in f.get("targets", []))
+                self.assertEqual(found["severity"], special.get(code, "NOTE"))
+                self.assertEqual("not a problem with the submission" in found["detail"], code not in special)
+
+    def test_low_coverage_is_no_clean_verdict(self):
+        def reproduced(checked):
+            def change(v, c):
+                v.update(package_status="reproduced_original", total_targets=10, claims=[], counts={
+                    "verified": checked, "unverifiable_blocked": 10 - checked})
+            return change
+        for checked, severity in ((1, "P2"), (7, "P2"), (8, "NOTE"), (10, "NOTE")):
+            folder = self.paper(name=f"c{checked}")
+            self.edit_verdict(folder, reproduced(checked))
+            reg, _ = rc.build_register(rc.find_packages([folder]))
+            self.assertEqual(self.severities(reg)["RC-C-001"], severity, checked)
+
+    def test_import_again_keeps_ids_and_closures(self):
+        folder = self.paper()
+        out, reg = self.run_import(folder)
+        path = out / rc.CHECK_DIR / "risk_register.json"
+        closed = {"status": "rejected", "resolved_on": "2030-01-03", "resolved_by": "Editor", "resolution": "Recomputed."}
+        for f in reg["findings"]:
+            if f["id"] in ("RC-C-T002", "RC-C-T012"):
+                f.update(closed)
+            if f["id"] == "RC-C-SPEC-T005":
+                f["severity"] = "P3"
+        reg["findings"].append({"id": "MAN-1", "severity": "P2", "title": "By hand", "status": "open"})
+        write(path, reg)
+        # T002 now gives another number, T012 reproduces, the rest is unchanged
+        self.edit_verdict(folder, lambda v, c: (c["T002"].update(reason="Another reason."),
+                                                c["T012"].update(status="verified")))
+        printed = io.StringIO()
+        with redirect_stdout(printed):
+            out, reg = self.run_import(folder)
+        found = {f["id"]: f for f in reg["findings"]}
+        self.assertEqual(found["RC-C-T002"]["status"], "open")
+        self.assertEqual(found["RC-C-T002"]["earlier"][0]["resolution"], "Recomputed.")
+        self.assertEqual((found["RC-C-T012"]["status"], found["RC-C-T012"]["not_in_latest_import"]), ("rejected", True))
+        self.assertEqual(found["RC-C-SPEC-T005"]["severity"], "P3")
+        self.assertIn("MAN-1", found)
+        self.assertIn("RC-C-T002 was rejected and is open again", printed.getvalue())
+        self.assertEqual(len(found), len(reg["findings"]))
+
+    def test_versions_have_their_own_ids(self):
+        folder = self.paper()
+        first, _ = rc.build_register(rc.find_packages([folder]))
+        out = self.root / "results" / "001" / "v2"
+        with redirect_stdout(io.StringIO()):
+            rc.main([str(folder), str(out)])
+        second = json.loads((out / rc.CHECK_DIR / "risk_register.json").read_text(encoding="utf-8"))
+        self.assertFalse(set(self.severities(first)) & set(self.severities(second)))
+        self.assertIn("RC2-C-T002", self.severities(second))
+
+    def test_only_public_files_are_copied(self):
+        folder = self.paper()
+        oc = folder / "original_code"
+        private = ["evidence/run.log", "evidence/paper.json", "llm-calls/1/prompt.txt", "paper/annotated.pdf",
+                   "inputs/data.csv"]
+        for name in private + ["ports/model.R", "outputs/figures/T 2.pdf"]:
+            write(oc / name, "x")
+        links = private + ["ports/model.R", "outputs/figures/T%202.pdf", "outputs/figures/../../inputs/data.csv"]
+        write(oc / "report.html", " ".join(f'<a href="{name}">x</a>' for name in links))
+        out, reg = self.run_import(folder)
+        self.assertEqual(sorted(p.relative_to(out / rc.CHECK_DIR / "original_code").as_posix()
+                                for p in (out / rc.CHECK_DIR / "original_code").rglob("*") if p.is_file()),
+                         ["outputs/figures/T 2.pdf", "ports/model.R", "report.html"])
+        self.assertEqual(len([d for d in reg["dead_links"] if d.startswith("original_code")]), 6)
+        # without reports, the copies of the last import go away
+        out, reg = self.run_import("--no-reports", folder)
+        self.assertEqual([p.name for p in (out / rc.CHECK_DIR).rglob("*") if p.is_file()], ["risk_register.json"])
+
+    def test_descriptive_schema_1_7(self):
+        folder = self.paper()
+        path = folder / "original_code" / "descriptive.json"
+        desc = json.loads(path.read_text())
+        restated = {"dimension": "sample", "status": "differs", "paper_says": "All.", "code_does": "Fewer.",
+                    "shared_difference_id": 1, "paper_evidence": [{"quote": QUOTE}]}
+        desc["reported_analyses"][0].update(status="differs", differing_dimensions=["sample"], dimensions=[],
+                                            shared_dimensions=[restated])
+        desc["reported_analyses"][1].update(differing_dimensions=["parameter_model", "sample"],
+                                            shared_dimensions=[restated])
+        write(path, desc)
+        reg, _ = rc.build_register(rc.find_packages([folder]))
+        self.assertNotIn("RC-D-D01", self.severities(reg))
+        self.by_title(reg, "Paper and code differ (parameters/model): Robustness model")
+        self.by_title(reg, "Paper and code differ (sample), affecting 2 analyses")
+        self.assertNotIn(QUOTE, json.dumps(reg))
+
+    def test_release_check_asks_for_main_results(self):
+        folder = self.paper()
+        for args, expected in (((), 1), (("--main", "none"), 0)):
+            out, _ = self.run_import(*args, folder)
+            report = check_release.Report()
+            check_release.check_registers(out, report)
+            self.assertEqual(len([e for e in report.errors if "main results are not named" in e]), expected)
+            self.assertEqual(len(report.errors), expected, report.errors)
+
+    def test_reprocrowd_ids_are_no_participants(self):
+        ids = {"target_ids": ["T001"], "shared_difference_ids": [1, 2], "sub_call_ids": ["a1"], "applied_patch_ids": [1]}
+        self.assertEqual(list(check_release.person_ids(ids)), [])
+        self.assertEqual(list(check_release.person_ids({"participant_ids": [1, 2]})), [("participant_ids", 2)])
 
     def test_sign_only(self):
         cases = [("0.31", "-0.31  (-0.3104)", True), ("0.040", "1.884", False), ("0.45", "-0.46", False),

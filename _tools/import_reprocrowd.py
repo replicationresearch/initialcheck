@@ -20,30 +20,41 @@ and adds one-line results for the two reports to ``<out>/summaries.json``
 without overwriting lines an editor already wrote.
 
 The mapping is deterministic. ReproCrowd's own verdict and counts are reported
-as recorded ("Judged by AI" unless a person endorsed it); severities only
-order the findings for the editor (see ``SEVERITY``). A result whose only
-difference is its sign is a low-severity note, never a failure, when it is a
-contrast (ReproCrowd notes that the code prints it the other way round, or the
-result is described as "A vs B", a contrast or a difference). Any other
-sign-only difference stays a failure.
+as recorded ("Judged by AI" unless a person endorsed it). Severities follow
+CHECK_RUNBOOK.md Step 4c (see ``SEVERITY`` and ``MAIN_SEVERITY``). That table
+treats main results differently, and only a reader of the paper knows which
+results are main, so name them with ``--main``. ``check_release.py`` asks for it.
+
+A result whose only difference is its sign is a low-severity note, never a
+failure, when it is a contrast (ReproCrowd notes that the code prints it the
+other way round, or the result is described as "A vs B", a contrast or a
+difference). Any other sign-only difference stays a failure. So does a main
+result, unless ReproCrowd itself noted the reversed contrast: for a main result
+the direction is part of the finding.
+
+A repeated import keeps closed findings and edits as long as ReproCrowd reports
+the same thing (see ``carry_over``).
 
 Usage:
     python _tools/import_reprocrowd.py <reproduction-folder> results/<id>
-        [--recreation <standalone recreation package>] [--no-reports]
+        [--main T001,T004 | --main none] [--recreation <standalone recreation package>]
+        [--no-reports]
 """
 import argparse
 import datetime
+import hashlib
 import json
 import re
 import shutil
 import sys
 from pathlib import Path
+from urllib.parse import unquote
 
 CHECK_DIR = "ReproCrowd check"
 SOURCE = "ReproCrowd reproducibility"
 
-#: Severity of each kind of finding (P0-P3 as in REPRO_STANDARDS.md section 9;
-#: NOTE = context for the editor, not a problem with the submission).
+#: Severity of each kind of finding (CHECK_RUNBOOK.md Step 4c; NOTE = context for
+#: the editor, not a problem with the submission).
 SEVERITY = {
     "verdict_failed": "P1",           # Computational verdict: did not reproduce
     "verdict_partial": "P2",          # Computational verdict: partially reproduced
@@ -54,7 +65,10 @@ SEVERITY = {
     "rounding_tie": "P3",             # the output prints too few digits; only a boundary value rounds to the paper's
     "different_specification": "P2",  # code computes it differently from the paper
     "not_computed": "P3",             # the paper reports a value no script computes or prints
+    "no_author_code": "P1",           # the deposit holds no author code at all
     "author_blocker": "P3",           # missing input, private data, licence, inaccessible output
+    "entrypoint_failed": "P2",        # the script behind the result did not finish
+    "unknown_blocker": "P2",          # a blocker this script does not know: a person has to look
     "not_checked": "NOTE",            # tool limits: no mapping, precision, figures awaiting a person
     "sign_convention": "NOTE",        # sign convention differs
     "unstable_rerun": "P3",           # two runs of the same code gave different output
@@ -74,6 +88,15 @@ SEVERITY = {
     "data_correction": "P2",          # a data correction in the code that the paper does not describe
     "code_only": "P3",                # analyses or variants in the code that the paper does not report
 }
+#: The same kinds when they concern a main result (``--main``).
+MAIN_SEVERITY = {
+    "result_failed": "P1",            # a main result does not reproduce
+    "not_computed": "P1",             # the code for a main result is missing
+    "missing_data": "P0",             # the data for a main result are missing
+    "entrypoint_failed": "P0",        # shipped code for a main result does not run
+}
+#: A "reproduced" headline is P2 if fewer than this share of the selected results was checked.
+MIN_COVERAGE = 0.8
 SEVERITY_ORDER = ["P0", "P1", "P2", "P3", "NOTE"]
 
 PACKAGE_LABEL = {
@@ -91,7 +114,20 @@ PACKAGE_LABEL = {
 NOT_ASSESSED = {"blocked", "inconclusive", "stale_or_invalid"}
 #: Blockers a person declares because the code cannot show the value.
 AUTHOR_BLOCKERS = {"private_data", "license_restricted", "missing_input", "inaccessible_output"}
+MISSING_DATA = {"missing_input", "private_data", "license_restricted"}
+#: Limits of ReproCrowd or of the computer it ran on. Codes in none of these sets need a person.
+TOOL_LIMITS = {"no_mapping", "extraction_failed", "insufficient_precision", "unresolved_outcome", "bound_in_output",
+               "incomplete_table_extraction", "figure_pending_visual", "stale_or_invalid", "copied_from_workspace",
+               "unsupported_language", "missing_runtime", "missing_dependency", "isolation_unavailable",
+               "rds_requires_sandbox", "unverified_extraction"}
 BLOCKER_LABEL = {
+    "no_author_code": "the deposit has no author code",
+    "unsupported_language": "language not supported by ReproCrowd",
+    "missing_runtime": "software not installed on this computer",
+    "missing_dependency": "a package could not be installed",
+    "isolation_unavailable": "no OS sandbox available",
+    "rds_requires_sandbox": "R data file needs an OS sandbox",
+    "unverified_extraction": "value in the paper not verified",
     "not_computed_by_code": "not computed by the authors' code",
     "private_data": "needs private data",
     "license_restricted": "restricted by a licence",
@@ -105,7 +141,7 @@ BLOCKER_LABEL = {
     "incomplete_table_extraction": "table could not be read in full",
     "figure_pending_visual": "figure awaiting a person's visual check",
     "contrast_direction_unclear": "contrast direction unclear",
-    "entrypoint_failed": "the script that produces it failed",
+    "entrypoint_failed": "the script that produces it did not finish",
     "stale_or_invalid": "run records stale or invalid",
     "copied_from_workspace": "value copied from the workspace, not produced by the run",
 }
@@ -243,6 +279,11 @@ def is_contrast(row):
     return REVERSED_NOTE in str(row.get("note") or "") or bool(CONTRAST_WORDS.search(str(row.get("description") or "")))
 
 
+def noted_reversed(row):
+    """ReproCrowd itself recorded that the code prints this contrast the other way round."""
+    return REVERSED_NOTE in str((row or {}).get("note") or "")
+
+
 def sign_convention(rows, failed_ids):
     """Failed contrasts explained by their direction: the value itself is negated, or the two bounds of an
     interval are negated and swapped (paper [a, b], code [-b, -a]). Bounds pair only with a nearby target.
@@ -301,29 +342,95 @@ def plural(n, word, words=None):
     return f"{n} {word if n == 1 else (words or word + 's')}"
 
 
-class Register:
-    def __init__(self):
-        self.findings = []
-        self.counters = {}
+def stable_number(text):
+    """Four digits from a text, for items that ReproCrowd gives no ID."""
+    return f"{int(hashlib.sha256(str(text).encode()).hexdigest(), 16) % 10000:04d}"
 
-    def add(self, prefix, kind, category, title, detail, targets=None):
-        n = self.counters.get(prefix, 0) + 1
-        self.counters[prefix] = n
-        finding = {"id": f"{prefix}-{n:03d}", "severity": SEVERITY[kind], "category": category,
+
+def source_hash(finding):
+    """Changes when ReproCrowd reports something else, not when an editor edits the entry."""
+    parts = [finding.get(k) for k in ("severity", "title", "detail", "targets")]
+    return hashlib.sha256(json.dumps(parts, ensure_ascii=False).encode()).hexdigest()[:16]
+
+
+class Register:
+    """Findings with IDs made from what they are about, so that an ID never moves to another finding."""
+
+    def __init__(self, version=""):
+        self.findings = []
+        self.version = version  # "2" for a v2/ folder: IDs must differ between versions
+
+    def add(self, prefix, key, kind, category, title, detail, targets=None, main=False):
+        severity = MAIN_SEVERITY.get(kind, SEVERITY.get(kind)) if main else SEVERITY[kind]
+        fid = f"{prefix.replace('RC', 'RC' + self.version, 1)}-{re.sub(r'[^A-Z0-9]+', '-', str(key).upper()).strip('-')}"
+        used = {f["id"] for f in self.findings}
+        n, base = 1, fid
+        while fid in used:
+            n += 1
+            fid = f"{base}-{n}"
+        finding = {"id": fid, "severity": severity, "category": category,
                    "title": title, "status": "open", "detail": detail}
         if targets:
             finding["targets"] = list(targets)
+        if main:
+            finding["main_result"] = True
+        finding["source_hash"] = source_hash(finding)
         self.findings.append(finding)
         return finding
 
 
+CLOSURE = ("status", "resolved_on", "resolved_by", "resolution")
+
+
+def carry_over(old, new):
+    """Merge the findings of an earlier import into the new ones; return (findings, notes).
+
+    - ReproCrowd reports the same: the old entry stays as it is, with its closure and edits.
+    - ReproCrowd reports something else under the same ID: the new entry is open, and
+      an earlier closure moves to ``earlier``.
+    - ReproCrowd no longer reports it: the entry stays, marked ``not_in_latest_import``.
+      Step 4c forbids deleting it, and only a person or agent who looked may close it.
+      Open NOTEs are context and are dropped.
+    - Entries without ``source_hash`` were written by hand and stay.
+    """
+    merged, notes = [], []
+    before = {f.get("id"): f for f in old if isinstance(f, dict)}
+    for f in new:
+        prior = before.pop(f["id"], None)
+        if prior and prior.get("source_hash") == f["source_hash"]:
+            prior.pop("not_in_latest_import", None)
+            merged.append(prior)
+            continue
+        if prior:
+            earlier = list(prior.get("earlier") or [])
+            if str(prior.get("status") or "open").lower() != "open":
+                earlier.append({k: prior[k] for k in ("title", "severity", *CLOSURE) if k in prior})
+                notes.append(f"{f['id']} was {prior['status']} and is open again: ReproCrowd's result changed")
+            elif prior.get("source_hash") != source_hash(prior):
+                notes.append(f"{f['id']} was edited by hand and is replaced: ReproCrowd's result changed")
+            if earlier:
+                f["earlier"] = earlier
+        merged.append(f)
+    for fid, prior in before.items():
+        is_open = str(prior.get("status") or "open").lower() == "open"
+        if prior.get("source_hash"):
+            if is_open and prior.get("severity") == "NOTE":
+                continue
+            prior["not_in_latest_import"] = True
+            if is_open:
+                notes.append(f"{fid} is no longer reported. Check why, then close it with a reason (Step 4c)")
+        merged.append(prior)
+    return merged, notes
+
+
 # ---------------------------------------------------------------- Computational
 
-def map_computational(pkg, reg, checks):
+def map_computational(pkg, reg, checks, main=None):
+    main_ids = set(main or [])
     verdict = read_json(pkg / "verdict.json") if pkg else None
     if not verdict:
         why = "no Computational package" if not pkg else "the package has no verdict.json (the run did not finish)"
-        reg.add("RC-C", "verdict_not_assessed", "Computational", "Computational check: not assessed",
+        reg.add("RC-C", "001", "verdict_not_assessed", "Computational", "Computational check: not assessed",
                 f"No Computational verdict was recorded: {why}. Run or finish the check (CHECK_RUNBOOK.md Step 3) "
                 "or record the check as NOT CHECKED.")
         checks["computational"] = {"assessed": False, "summary": "Computational: not assessed (no verdict recorded)."}
@@ -331,6 +438,10 @@ def map_computational(pkg, reg, checks):
     comparison = read_json(pkg / "comparison.json") or {}
     rows = {r.get("target"): r for r in comparison.get("rows", []) if isinstance(r, dict)}
     claims = [c for c in verdict.get("claims", []) if isinstance(c, dict)]
+    unknown = sorted(main_ids - {c.get("target_id") for c in claims})
+    if unknown:
+        raise SystemExit(f"--main: {', '.join(unknown)} not among the results of this package "
+                         "(use the IDs in the report, e.g. T001)")
     status = verdict.get("package_status") or "inconclusive"
     label = PACKAGE_LABEL.get(status, status)
     judged = verdict.get("judged_by") or "Judged by AI"
@@ -342,6 +453,8 @@ def map_computational(pkg, reg, checks):
 
     failed_claims = [c for c in claims if c.get("status") == "failed_verification"]
     sign_ids = set(sign_convention(rows, [c.get("target_id") for c in failed_claims]))
+    # For a main result the wording alone does not excuse a reversed direction.
+    sign_ids -= {t for t in main_ids if not noted_reversed(rows.get(t))}
     sign_failed = [c for c in failed_claims if c.get("target_id") in sign_ids]
     unclear = [c for c in claims if c.get("blocker_code") == "contrast_direction_unclear"]
     soft = sign_failed + unclear
@@ -350,11 +463,18 @@ def map_computational(pkg, reg, checks):
     if status in NOT_ASSESSED:
         kind = "verdict_not_assessed"
     elif status == "failed_reproduction":
-        kind = "verdict_failed" if hard else "verdict_reproduced"
+        # Once the main results are named, their own findings carry the P1.
+        kind = ("verdict_partial" if main_ids else "verdict_failed") if hard else "verdict_reproduced"
     elif status == "partial_reproduction":
         kind = "verdict_partial" if hard or verdict.get("failed_required_scripts") else "verdict_reproduced"
     else:
         kind = "verdict_reproduced"
+    total = verdict.get("total_targets") or len(claims)
+    main_unchecked = sorted(c.get("target_id") for c in claims if c.get("target_id") in main_ids
+                            and c.get("status") in ("unverifiable_blocked", "different_specification"))
+    low_coverage = total and checked < MIN_COVERAGE * total
+    if kind == "verdict_reproduced" and (low_coverage or main_unchecked):
+        kind = "verdict_partial"
     headline = (f"{label} ({judged}): {reproduced} of {checked} checked results reproduced, "
                 f"{failed} did not, {unchecked} not checked")
     detail = [f"ReproCrowd's Computational verdict ({verdict.get('policy', 'reprocrowd-verdict')}): "
@@ -365,6 +485,10 @@ def map_computational(pkg, reg, checks):
               f"{counts.get('verified', 0)} reproduced exactly, {counts.get('verified_within_rounding', 0)} within "
               f"rounding, {failed} did not reproduce, {counts.get('different_specification', 0)} computed to a "
               f"different specification, {counts.get('unverifiable_blocked', 0)} could not be checked."]
+    if low_coverage:
+        detail.append(f"Only {checked} of {total} selected results were checked, so the verdict covers a part of the paper.")
+    if main_unchecked:
+        detail.append(f"Main results that were not checked: {', '.join(main_unchecked)}.")
     if sign_failed:
         detail.append(f"{plural(len(sign_failed), 'result')} counted as not reproduced "
                       f"{'differs' if len(sign_failed) == 1 else 'differ'} only in sign convention (the code prints "
@@ -377,28 +501,28 @@ def map_computational(pkg, reg, checks):
     if changed:
         detail.append("Results produced after changes to the authors' code (see the report's 'Code and changes'): "
                       + ", ".join(f"{v} {k.replace('_', ' ')}" for k, v in sorted(changed.items())) + ".")
-    reg.add("RC-C", kind, "Computational", "Computational: " + headline, "\n\n".join(detail))
+    reg.add("RC-C", "001", kind, "Computational", "Computational: " + headline, "\n\n".join(detail))
     checks["computational"] = {
         "assessed": status not in NOT_ASSESSED, "package_status": status, "label": label, "judged_by": judged,
         "counts": counts, "sign_convention_only": len(sign_failed), "contrast_direction_unclear": len(unclear),
-        "total_targets": verdict.get("total_targets"),
+        "total_targets": verdict.get("total_targets"), "main_results_not_checked": main_unchecked,
         "summary": f"Computational: {headline}" + (f" ({len(sign_failed)} of those {failed} only in sign convention)"
                                                    if sign_failed else "") + ".",
     }
 
     if verdict.get("failed_required_scripts") or verdict.get("run_complete") is False:
-        reg.add("RC-C", "script_failed", "Computational / execution",
+        reg.add("RC-C", "002", "entrypoint_failed" if main_ids else "script_failed", "Computational / execution",
                 f"{plural(verdict.get('failed_required_scripts') or 0, 'required script')} failed",
                 f"Of {verdict.get('required_scripts', '?')} required scripts, "
                 f"{verdict.get('failed_required_scripts', '?')} failed (run complete: {verdict.get('run_complete')}). "
                 "Results produced by a failed script are left unchecked. The report's 'Execution evidence' "
                 "names the script and its error.")
     if verdict.get("confined") is False:
-        reg.add("RC-C", "unconfined", "Computational / environment", "Authors' code ran without an OS sandbox",
+        reg.add("RC-C", "003", "unconfined", "Computational / environment", "Authors' code ran without an OS sandbox",
                 "ReproCrowd ran the authors' code without OS isolation (on Windows there is no sandbox yet). "
                 "The verdict is unaffected, but the run could read other files on the computer.")
     if verdict.get("claim_determinism_status") not in (None, "identical"):
-        reg.add("RC-C", "unstable_rerun", "Computational / repeat run",
+        reg.add("RC-C", "004", "unstable_rerun", "Computational / repeat run",
                 f"Repeat run: {verdict['claim_determinism_status']}",
                 "ReproCrowd runs the code twice. The two runs did not give identical results "
                 f"({verdict['claim_determinism_status']}); see the report for the affected results "
@@ -411,7 +535,7 @@ def map_computational(pkg, reg, checks):
     ties = [c for c in hard if is_tie(c)]
     if ties:
         ids = [c.get("target_id") for c in ties]
-        reg.add("RC-C", "rounding_tie", "Computational / rounding",
+        reg.add("RC-C", "005", "rounding_tie", "Computational / rounding",
                 f"Check rounding: {plural(len(ties), 'result')} the code prints with too few digits",
                 "The code prints these values with fewer digits than the paper. Each printed value may stand for a "
                 "range, and only the boundary of that range rounds to the paper's value, so ReproCrowd counts them as "
@@ -425,11 +549,13 @@ def map_computational(pkg, reg, checks):
         row = rows.get(tid)
         reason = (c.get("reason") or "").strip()
         if sign_only(row):
-            reason = ("Only the sign differs from the paper, and the result is not described as a contrast, so the "
+            why = ("this is a main result" if tid in main_ids and is_contrast(row)
+                   else "the result is not described as a contrast")
+            reason = (f"Only the sign differs from the paper, and {why}, so the "
                       "direction may be wrong. " + reason).strip()
-        reg.add("RC-C", "result_failed", "Computational / did not reproduce",
+        reg.add("RC-C", tid, "result_failed", "Computational / did not reproduce",
                 f"Did not reproduce: {(row or {}).get('description') or tid}",
-                result_line(tid, row) + ".\n\n" + reason, [tid])
+                result_line(tid, row) + ".\n\n" + reason, [tid], main=tid in main_ids)
 
     # One finding per distinct reason; "Same as T103: ..." joins T103's finding.
     groups, group_of = {}, {}
@@ -447,7 +573,7 @@ def map_computational(pkg, reg, checks):
         notes = [re.sub(r"^Computed differently from the paper:\s*", "", (c.get("reason") or "").strip())
                  for c in cs]
         extra = [n for n in dict.fromkeys(notes[1:]) if n and n != reason]
-        reg.add("RC-C", "different_specification", "Computational / different specification",
+        reg.add("RC-C", f"SPEC-{ids[0]}", "different_specification", "Computational / different specification",
                 f"Computed differently from the paper: {first_sentence(reason) or plural(len(cs), 'result')}",
                 (reason + "\n\n" if reason else "")
                 + ("\n".join(f"- {n}" for n in extra) + "\n\n" if extra else "")
@@ -465,7 +591,7 @@ def map_computational(pkg, reg, checks):
         if flipped:
             parts.append(f"ReproCrowd also matched {plural(len(flipped), 'result')} after reading the code's contrast "
                          "the other way round: " + ", ".join(flipped) + ".")
-        reg.add("RC-C", "sign_convention", "Computational / sign convention",
+        reg.add("RC-C", "006", "sign_convention", "Computational / sign convention",
                 f"Sign convention differs for {plural(len(soft) + len(flipped), 'result')}",
                 "\n\n".join(parts), soft_ids + flipped)
 
@@ -473,8 +599,8 @@ def map_computational(pkg, reg, checks):
     for c in claims:
         code = c.get("blocker_code")
         if c.get("status") == "unverifiable_blocked" and code and code != "contrast_direction_unclear":
-            blocked.setdefault(code, []).append(c)
-    for code, cs in blocked.items():
+            blocked.setdefault((code, c.get("target_id") in main_ids), []).append(c)
+    for (code, is_main), cs in blocked.items():
         ids = [c.get("target_id") for c in cs]
         if code == "not_computed_by_code":
             kind, category = "not_computed", "Computational / not computed by code"
@@ -487,13 +613,31 @@ def map_computational(pkg, reg, checks):
                     "(ReproCrowd's assistant; check before asking the authors).\n\n"
                     + "\n".join(f"- {r}" for r in reasons) + "\n\n" + listing([describe(t, rows.get(t)) for t in ids]))
         else:
-            kind = "author_blocker" if code in AUTHOR_BLOCKERS else "not_checked"
             category = "Computational / not checked"
-            body = (f"ReproCrowd could not check these results: {BLOCKER_LABEL.get(code, code)}."
-                    + ("" if kind == "author_blocker" else " This is a limit of the automated check, not a "
-                       "problem with the submission.") + "\n\n" + listing([describe(t, rows.get(t)) for t in ids]))
-        reg.add("RC-C", kind, category,
-                f"Not checked ({BLOCKER_LABEL.get(code, code)}): {plural(len(ids), 'result')}", body, ids)
+            body = f"ReproCrowd could not check these results: {BLOCKER_LABEL.get(code, code)}."
+            if code == "no_author_code":
+                kind = code
+                body += (" Check that the deposit really has no code and that all of it was added to ReproCrowd. If "
+                         "the data are missing too, treat both as one P0 (Step 4c).")
+            elif code == "entrypoint_failed":
+                kind = code
+                body += (" Read the error in the report's 'Execution evidence': the cause can be the authors' code or "
+                         "this run (a time limit, or missing software).")
+            elif is_main and code in MISSING_DATA:
+                kind = "missing_data"
+                body += (" This concerns a main result. For restricted data, lower it to P3 if the reason is documented "
+                         "and a synthetic dataset or an access route exists (Step 4c).")
+            elif code in AUTHOR_BLOCKERS:
+                kind = "author_blocker"
+            elif code in TOOL_LIMITS:
+                kind = "not_checked"
+                body += " This is a limit of the automated check, not a problem with the submission."
+            else:
+                kind = "unknown_blocker"
+                body += " This import does not know the reason, so a person has to look at it."
+            body += "\n\n" + listing([describe(t, rows.get(t)) for t in ids])
+        reg.add("RC-C", f"BLOCKED-{ids[0]}", kind, category,
+                f"Not checked ({BLOCKER_LABEL.get(code, code)}): {plural(len(ids), 'result')}", body, ids, main=is_main)
 
 
 # ---------------------------------------------------------------- Descriptive
@@ -502,7 +646,7 @@ def map_descriptive(pkg, reg, checks):
     desc = read_json(pkg / "descriptive.json") if pkg else None
     if not desc:
         checks["descriptive"] = {"assessed": False, "summary": "Descriptive: not run."}
-        reg.add("RC-D", "descriptive_summary", "Descriptive", "Descriptive check: not run",
+        reg.add("RC-D", "001", "descriptive_summary", "Descriptive", "Descriptive check: not run",
                 "No descriptive.json was recorded. Run it with `rc paper run <folder> --check descriptive`.")
         return
     counts = desc.get("counts") or {}
@@ -513,46 +657,51 @@ def map_descriptive(pkg, reg, checks):
               "Model: " + str((desc.get("provenance") or {}).get("model_used") or "not recorded") + "."]
     if coverage.get("complete") is False:
         detail.append("Coverage is incomplete (omitted scripts, paper sources or dropped items); see the report.")
-    reg.add("RC-D", "descriptive_summary", "Descriptive", "Descriptive (advisory): " + summary, "\n\n".join(detail))
+    reg.add("RC-D", "001", "descriptive_summary", "Descriptive", "Descriptive (advisory): " + summary, "\n\n".join(detail))
     checks["descriptive"] = {"assessed": bool(analyses), "counts": counts, "coverage_complete": coverage.get("complete"),
                              "summary": "Descriptive (advisory): " + summary}
 
-    for sd in desc.get("shared_differences", []):
+    shared = [sd for sd in desc.get("shared_differences", []) if isinstance(sd, dict)]
+    for sd in shared:
         dim = DIMENSION_LABEL.get(sd.get("dimension"), sd.get("dimension"))
-        reg.add("RC-D", "descriptive_shared", f"Descriptive / {dim}",
+        reg.add("RC-D", f"SHARED-{sd.get('id') or stable_number(sd.get('code_does'))}", "descriptive_shared", f"Descriptive / {dim}",
                 f"Paper and code differ ({dim}), affecting {plural(len(sd.get('affected_analyses') or []), 'analysis', 'analyses')}",
                 f"Paper: {sd.get('paper_says', '')}\n\nCode: {sd.get('code_does', '')}\n\nAffected analyses: "
                 + ", ".join(sd.get("affected_analyses") or []))
-    for status, kind, title in (
-            ("unclear", "descriptive_unclear", "Unclear whether the code matches the paper"),
-            ("not_found_in_code", "descriptive_not_found", "Reported analyses not found in the code")):
+    for key, status, kind, title in (
+            ("002", "unclear", "descriptive_unclear", "Unclear whether the code matches the paper"),
+            ("003", "not_found_in_code", "descriptive_not_found", "Reported analyses not found in the code")):
         group = [a for a in analyses if a.get("status") == status]
         if group:
-            reg.add("RC-D", kind, f"Descriptive / {status}", f"{title}: {plural(len(group), 'analysis', 'analyses')}",
+            reg.add("RC-D", key, kind, f"Descriptive / {status}", f"{title}: {plural(len(group), 'analysis', 'analyses')}",
                     listing([f"{a.get('id', '')} {a.get('title', '')}: {first_sentence(a.get('summary'), 300)}"
                              for a in group]))
     for a in analyses:
         if a.get("status") != "differs":
             continue
         dims = [d for d in a.get("dimensions", []) if isinstance(d, dict)]
+        in_shared = a.get("shared_dimensions") or any(a.get("id") in (sd.get("affected_analyses") or []) for sd in shared)
+        if in_shared and not any(d.get("status") == "differs" for d in dims):
+            continue  # since schema 1.7: differs only through a shared difference, which is listed above
         lines = [a.get("summary") or ""]
         for d in dims:
             if d.get("status") in ("differs", "unclear", "unverified"):
                 lines.append(f"{DIMENSION_LABEL.get(d.get('dimension'), d.get('dimension'))} ({d.get('status')}): "
                              f"Paper: {d.get('paper_says', '')} Code: {d.get('code_does', '')}"
                              + (f" Note: {d['note']}" if d.get("note") else ""))
-        dims_text = ", ".join(DIMENSION_LABEL.get(d, d) for d in a.get("differing_dimensions") or [])
-        reg.add("RC-D", "descriptive_differs", "Descriptive / differs",
+        differing = [d.get("dimension") for d in dims if d.get("status") == "differs"] or a.get("differing_dimensions") or []
+        dims_text = ", ".join(DIMENSION_LABEL.get(d, d) for d in dict.fromkeys(differing))
+        reg.add("RC-D", a.get("id") or stable_number(a.get("title")), "descriptive_differs", "Descriptive / differs",
                 f"Paper and code differ ({dims_text}): {a.get('title', '')}",
                 f"{a.get('id', '')}. " + "\n\n".join(x for x in lines if x))
     for dc in desc.get("data_corrections", []):
-        reg.add("RC-D", "data_correction", "Descriptive / data correction",
+        reg.add("RC-D", f"DATA-{stable_number(dc.get('description'))}", "data_correction", "Descriptive / data correction",
                 "Data correction in the code that the paper does not describe: " + first_sentence(dc.get("description")),
                 f"{dc.get('description', '')}\n\nQuestion for the authors: {dc.get('question', '')}\n\n"
                 f"In the paper: {dc.get('paper_disclosure', '')}")
     extras = [c for c in desc.get("code_only", []) if isinstance(c, dict) and c.get("kind") in ("analysis", "variant")]
     if extras:
-        reg.add("RC-D", "code_only", "Descriptive / unreported analyses",
+        reg.add("RC-D", "004", "code_only", "Descriptive / unreported analyses",
                 f"{plural(len(extras), 'analysis or variant', 'analyses or variants')} in the code that the paper does not report",
                 listing([f"{c.get('id', '')} {c.get('title', '')}: {first_sentence(c.get('description'), 240)}"
                          for c in extras]))
@@ -578,7 +727,7 @@ def map_recreation(pkg, reg, checks):
     attempts = (read_json(pkg / "attempts.json") or {}).get("attempts") if pkg else None
     if not attempts:
         why = "no Recreation package" if not pkg else "no attempts.json (the recreation has not run)"
-        reg.add("RC-R", "recreation_not_assessed", "Recreation", "Recreation: not assessed",
+        reg.add("RC-R", "001", "recreation_not_assessed", "Recreation", "Recreation: not assessed",
                 f"No Recreation result was recorded: {why}.")
         checks["recreation"] = {"assessed": False, "summary": "Recreation: not assessed."}
         return
@@ -621,7 +770,7 @@ def map_recreation(pkg, reg, checks):
                       "ReproCrowd; a labelling convention, not a failure).")
     if hard:
         detail.append("Not recovered in the latest run:\n" + listing([result_line(r.get("target"), r) for r in hard]))
-    reg.add("RC-R", kind, "Recreation", "Recreation: " + headline, "\n\n".join(detail))
+    reg.add("RC-R", "001", kind, "Recreation", "Recreation: " + headline, "\n\n".join(detail))
     checks["recreation"] = {
         "assessed": kind != "recreation_not_assessed", "blinding_status": blinding, "revisions": revisions,
         "first_attempt": first_text, "latest": last_text if revisions else first_text,
@@ -632,12 +781,12 @@ def map_recreation(pkg, reg, checks):
               "ambiguity": "Methods leave a choice open",
               "correction": "Recreation corrected its own coding error"}
     for a in attempts[1:]:
-        for ch in a.get("changes") or []:
+        for n, ch in enumerate(a.get("changes") or [], 1):
             basis = ch.get("basis")
             if basis not in kinds:
                 continue
             targets = ch.get("targets") or []
-            reg.add("RC-R", kinds[basis], f"Recreation / revision {a.get('number')} ({basis})",
+            reg.add("RC-R", f"REV{a.get('number')}-{n}", kinds[basis], f"Recreation / revision {a.get('number')} ({basis})",
                     f"{titles[basis]}: {first_sentence(ch.get('note'))}",
                     f"Revision {a.get('number')}, basis '{basis}'"
                     + (f", {plural(len(targets), 'result')} affected" if targets else "") + f".\n\n{ch.get('note', '')}",
@@ -647,6 +796,10 @@ def map_recreation(pkg, reg, checks):
 # ---------------------------------------------------------------- output
 
 MAX_LINKED_BYTES = 10 * 1024 * 1024
+#: Files a report may bring along. Everything in results/ is public, so run logs, prompts,
+#: paper passages, PDFs of the paper and data stay in the reproduction folder.
+PUBLIC_FILES = re.compile(r"(?:verdict|descriptive|evidence/execution)\.json"
+                          r"|outputs/figures/[^/]+\.(?:png|jpe?g|svg|gif|webp|pdf)|ports/.+\.(?:r|rmd|qmd|py)", re.I)
 
 
 def local_links(page):
@@ -655,9 +808,17 @@ def local_links(page):
     return sorted({l for l in links if not re.match(r"[a-z][a-z0-9+.-]*:", l, re.I) and not l.startswith("/")})
 
 
+def remove_copies(dest, copied):
+    """Delete what the last import copied, so that no file of an older run stays public."""
+    for name in copied or []:
+        path = (dest / str(name)).resolve()
+        if path.is_relative_to(dest.resolve()) and path.is_file():
+            path.unlink()
+
+
 def copy_reports(packages, dest):
-    """Copy each report and the package files it links to; return copied reports and links left dead."""
-    copied, dead = [], []
+    """Copy each report and the public files it links to; return reports, all copied files and dead links."""
+    reports, copied, dead = [], [], []
     for track in ("original_code", "recreation"):
         pkg = packages.get(track)
         if not pkg or not (pkg / "report.html").is_file():
@@ -665,24 +826,29 @@ def copy_reports(packages, dest):
         (dest / track).mkdir(parents=True, exist_ok=True)
         page = (pkg / "report.html").read_text(encoding="utf-8")
         shutil.copyfile(pkg / "report.html", dest / track / "report.html")
-        copied.append(f"{CHECK_DIR}/{track}/report.html")
+        reports.append(f"{CHECK_DIR}/{track}/report.html")
+        copied.append(f"{track}/report.html")
         for link in local_links(page):
             if link.startswith("../"):
                 continue  # the other report: checked below
-            src = (pkg / link).resolve()
-            if (not src.is_relative_to(pkg.resolve()) or not src.is_file()
+            name = unquote(link)
+            src = (pkg / name).resolve()
+            inside = src.is_relative_to(pkg.resolve()) and src.is_file()
+            if (not inside or not PUBLIC_FILES.fullmatch(src.relative_to(pkg.resolve()).as_posix())
                     or src.stat().st_size > MAX_LINKED_BYTES):
                 dead.append(f"{track}/report.html -> {link}")
                 continue
-            (dest / track / link).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(src, dest / track / link)
+            target = dest / track / src.relative_to(pkg.resolve())
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, target)
+            copied.append(target.relative_to(dest).as_posix())
     for track in ("original_code", "recreation"):
         other = "recreation" if track == "original_code" else "original_code"
         page = dest / track / "report.html"
         if page.is_file() and f"../{other}/report.html" in page.read_text(encoding="utf-8") \
                 and not (dest / other / "report.html").is_file():
             dead.append(f"{track}/report.html -> ../{other}/report.html")
-    return copied, dead
+    return reports, copied, dead
 
 
 def update_summaries(out_dir, lines):
@@ -700,14 +866,15 @@ def update_summaries(out_dir, lines):
     return kept
 
 
-def build_register(packages, package_name="", title=""):
-    reg, checks = Register(), {}
-    map_computational(packages.get("original_code"), reg, checks)
+def build_register(packages, package_name="", title="", main=None, version="", previous=None):
+    reg, checks = Register(version), {}
+    map_computational(packages.get("original_code"), reg, checks, main)
     map_descriptive(packages.get("original_code"), reg, checks)
     map_recreation(packages.get("recreation"), reg, checks)
-    reg.findings.sort(key=lambda f: SEVERITY_ORDER.index(f["severity"]))
-    counts = {s: sum(f["severity"] == s for f in reg.findings) for s in SEVERITY_ORDER}
-    counts["total"] = len(reg.findings)
+    findings, notes = carry_over((previous or {}).get("findings") or [], reg.findings)
+    findings.sort(key=lambda f: SEVERITY_ORDER.index(f["severity"]) if f.get("severity") in SEVERITY_ORDER else 0)
+    counts = {s: sum(f.get("severity") == s for f in findings) for s in SEVERITY_ORDER}
+    counts["total"] = len(findings)
     dates = []
     for pkg in packages.values():
         basis = ((read_json(pkg / "verdict.json") or {}).get("basis") or {})
@@ -723,16 +890,19 @@ def build_register(packages, package_name="", title=""):
         "judged_by": (verdict or {}).get("judged_by") or "Judged by AI",
         "rules": "ReproCrowd verdict, comparison, attempts and descriptive policies as recorded in each file; "
                  "severities from _tools/import_reprocrowd.py",
+        "main_results": main,
         "checks": checks,
-        "findings": reg.findings,
+        "findings": findings,
         "summary_counts": counts,
-    }
+    }, notes
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("source", help="reproduction folder (with paper.json) or a ReproCrowd package folder")
     ap.add_argument("out", help="the submission's result folder, results/<submission-id>")
+    ap.add_argument("--main", help="the main results of the paper as IDs from the report, e.g. T001,T004, or \"none\" if "
+                                   "no main result is among the selected ones (default: as in the last import)")
     ap.add_argument("--recreation", help="a standalone Recreation package, if it is not in the reproduction folder")
     ap.add_argument("--title", default="", help="paper title for the register")
     ap.add_argument("--no-reports", action="store_true",
@@ -749,9 +919,18 @@ def main(argv=None):
         out_dir = out_dir.parent
     dest = out_dir / CHECK_DIR
     dest.mkdir(parents=True, exist_ok=True)
-    register = build_register(packages, Path(args.source).resolve().name, args.title)
-    reports, dead = ([], []) if args.no_reports else copy_reports(packages, dest)
+    previous = read_json(dest / "risk_register.json") or {}
+    if args.main is None:
+        main_results = previous.get("main_results")
+    else:
+        main_results = [] if args.main.strip().lower() == "none" else sorted(set(re.findall(r"[^,\s]+", args.main)))
+    version = re.fullmatch(r"v(\d+)", out_dir.resolve().name, re.I)
+    register, notes = build_register(packages, Path(args.source).resolve().name, args.title, main_results,
+                                     version.group(1) if version else "", previous)
+    remove_copies(dest, previous.get("copied_files"))
+    reports, copied, dead = ([], [], []) if args.no_reports else copy_reports(packages, dest)
     register["reports"] = reports
+    register["copied_files"] = copied
     if dead:
         register["dead_links"] = dead
     (dest / "risk_register.json").write_text(json.dumps(register, indent=2, ensure_ascii=False) + "\n",
@@ -774,7 +953,11 @@ def main(argv=None):
         if k in checks:
             print("  " + checks[k]["summary"])
     for link in register.get("dead_links", []):
-        print(f"  warning: link not copied (missing, outside the package or over 10 MB): {link}")
+        print(f"  warning: link not copied (missing, over 10 MB, or not meant to be public): {link}")
+    for note in notes:
+        print(f"  note: {note}")
+    if main_results is None and checks.get("computational", {}).get("package_status"):
+        print("  to do: name the main results with --main (or --main none), so that Step 4c can be applied")
     for key in kept:
         print(f"  note: summaries.json keeps its existing line for {key}; it differs from the headline above "
               "(clear it to take the new one after a re-run)")

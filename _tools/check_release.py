@@ -74,7 +74,7 @@ CONFIDENTIAL_RE = re.compile(
 PERSON_ID_KEY_RE = re.compile(
     r"(?:participant|subject|respondent|prolific|mturk|worker|person)s?[ _-]?(?:id|ids|code|codes)$|(?:^|[ _-])p?ids$",
     re.IGNORECASE)
-OTHER_ID_KEY_RE = re.compile(r"finding|claim|table|figure|model|stud(?:y|ies)|paper|ref|section|doi|pmid|osf|row|item|check", re.IGNORECASE)
+OTHER_ID_KEY_RE = re.compile(r"finding|claim|target|shared_difference|call_id|patch|table|figure|model|stud(?:y|ies)|paper|ref|section|doi|pmid|osf|row|item|check", re.IGNORECASE)
 PERSON_ID_TEXT_RE = re.compile(
     r"(?<![\w-])(?:participant|subject|respondent|prolific|case)?[ _-]?IDs?\s*"
     r"(?:(?:={1,2}|:|#)\s*[\"'`]?\d{2,}|[\"'`]?\d{4,})(?![-/]?\d)", re.IGNORECASE)
@@ -368,6 +368,10 @@ def check_registers(folder: Path, report: Report) -> dict:
         if data is None:
             report.error(name, "is not valid JSON")
             continue
+        if isinstance(data, dict) and "main_results" in data and data["main_results"] is None:
+            computational = (data.get("checks") or {}).get("computational") or {}
+            if computational.get("package_status"):
+                report.error(name, "the main results are not named, import again with --main (Runbook Step 3b)")
         without_status = 0
         for entry in iter_register_entries(data):
             fid = str(entry.get("id") or "").strip()
