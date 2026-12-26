@@ -13,7 +13,7 @@ Runs, in one command:
 
 Configuration:
   Machine-specific paths (the metacheck source directory, the Python/R
-  executables, the ReproAI directory, and optional regcheck_api_key) live in
+  executables, the ReproCrowd `rc` command, and optional regcheck_api_key) live in
   `config.json` at the repo root (copy `config.example.json`). This script only
   needs `metacheck_dir`; the other paths are used by the other tools and the
   runbook. You can also set the R2_METACHECK_DIR environment variable instead.

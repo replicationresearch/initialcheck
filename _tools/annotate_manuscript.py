@@ -275,6 +275,7 @@ def load_findings(paths):
             validate_checklist(data, p)
         else:
             risks = data.get("findings") if isinstance(data, dict) else data
+            source = (data.get("source") if isinstance(data, dict) else None) or "ReproAI reproducibility"
             if not isinstance(risks, list):
                 raise ValueError(f"{p}: expected checklist rows or a list of findings")
             for f in risks:
@@ -293,7 +294,7 @@ def load_findings(paths):
                     "severity": (f.get("severity") or f.get("sev") or "").upper(),
                     "title": title,
                     "body": body,
-                    "source": "ReproAI reproducibility",
+                    "source": source,
                     "anchors": extract_quotes(*texts) + extract_refs(*texts),
                 })
             continue
@@ -359,12 +360,10 @@ def main():
             cand = out_dir / name
             if cand.exists():
                 findings_paths.append(str(cand))
-        # a ReproAI risk_register may live in a subfolder (e.g. "ReproAI check")
+        # risk registers live in subfolders ("ReproCrowd check", or "ReproAI check" in older results)
         if not any(p.endswith("risk_register.json") for p in findings_paths):
-            rr = sorted(p for p in out_dir.rglob("risk_register.json")
-                        if not re.fullmatch(r"v\d+", p.relative_to(out_dir).parts[0], re.I))
-            if rr:
-                findings_paths.append(str(rr[0]))
+            findings_paths += [str(p) for p in sorted(out_dir.rglob("risk_register.json"))
+                               if not re.fullmatch(r"v\d+", p.relative_to(out_dir).parts[0], re.I)]
 
     tree = ET.parse(str(xml_path))
     root = tree.getroot()

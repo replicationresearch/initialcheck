@@ -54,7 +54,8 @@ def load_summaries(out_dir, explicit):
         except Exception:
             return {}
     # starter template
-    template = {"metacheck_server_report.html": "", "REPROAI_REPORT.html": ""}
+    template = {"metacheck_server_report.html": "", "ReproCrowd check/original_code/report.html": "",
+                "ReproCrowd check/recreation/report.html": ""}
     p.write_text(json.dumps(template, indent=2, ensure_ascii=False), encoding="utf-8")
     return template
 
@@ -140,11 +141,12 @@ def main():
             ap.error("--manuscript must be an existing file inside the output folder")
     summ = load_summaries(out_dir, args.summaries)
     checks = report_files(out_dir)
-    # sort: metacheck server, metacheck local, chetameck, plagiarism, regcheck, reproai
+    # sort: metacheck server, metacheck local, chetameck, plagiarism, regcheck, reprocrowd, reproai (older results)
     order = ["metacheck_server_report", "metacheck_report", "metacheck_ref_consistency",
-             "chetameck_report", "plagiarism_report", "regcheck_report", "REPROAI_REPORT"]
+             "chetameck_report", "plagiarism_report", "regcheck_report",
+             "ReproCrowd check/original_code", "ReproCrowd check/recreation", "REPROAI_REPORT"]
     checks.sort(key=lambda c: next((i for i, k in enumerate(order)
-                                    if Path(c[0]).name.startswith(k)), 99))
+                                    if Path(c[0]).name.startswith(k) or c[0].startswith(k)), 99))
 
     a_tpl, b_tpl = email_templates(out_dir)
     secs = findings.get("outcomes", [])

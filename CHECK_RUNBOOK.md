@@ -22,8 +22,10 @@ For each submission we produce:
    shipped analysis script, and list any deviations (including choices made only
    in the code, e.g. `variance.equal = TRUE`, contrast adjustments, model
    specification, ad-hoc data-cleaning, unregistered exploratory analyses).
-5. **ReproAI reproducibility check** — does the shipped code/data reproduce the
-   paper's numbers?
+5. **ReproCrowd reproducibility check** — three checks: does the authors' code
+   reproduce the paper's numbers (Computational), does the code do what the
+   methods describe (Descriptive), and does a reading of the methods, applied to
+   the raw data, yield the results (Recreation)?
 6. **Completed Initial Editorial Assessment Form** (`Initial Checks _ R2.docx`).
   7. **Editorial assessment** + **author email** (send-back and AE-assignment),
      both labelled as written by an AI.
@@ -46,9 +48,9 @@ For each submission we produce:
 | Python 3.12 venv | `config.json` → `python` | Has GROBID, ChetaMeck, pymupdf, python-docx, requests. Copy `config.example.json` to `config.json` and set this. |
 | R + metacheck pkg | `config.json` → `rscript` | `metacheck` package installed (v0.4.1.8). |
 | [manuscriptchecker](https://github.com/replicationresearch/manuscriptchecker) source | `config.json` → `metacheck_dir` | Directory containing `pipeline.py` and `config.py`. |
-| ReproAI standards | `REPRO_STANDARDS.md` (this repo) | Rules for the reproducibility check. |
-| ReproAI tool | `config.json` → `reproai_dir` | The external ReproAI package (run the check there). |
-| Reusable scripts | `_tools\` | `run_checks.py`, `run_regcheck.py`, `check_links.py`, `fill_form.py`, `build_outcomes.py`, `annotate_manuscript.py`. |
+| ReproCrowd | desktop app, or `config.json` → `reprocrowd_rc` (the `rc` command) | [forrtproject/reprocrowd-app](https://github.com/forrtproject/reprocrowd-app); version: see Step 3. Needs a signed-in coding CLI (Claude Code, Codex, OpenCode or Antigravity) and the runtimes the submission uses (R, Python, Stata, …). |
+| Reproducibility standards | `REPRO_STANDARDS.md` (this repo) | Reference for manual follow-up on reproducibility findings, and the standard behind older ReproAI results. |
+| Reusable scripts | `_tools\` | `run_checks.py`, `run_regcheck.py`, `check_links.py`, `import_reprocrowd.py`, `fill_form.py`, `build_outcomes.py`, `annotate_manuscript.py`. |
 | Internet | required | GROBID (free server), OSF API, Zenodo, DOI resolution, Europe PMC / OpenAlex (for plagiarism), RegCheck.app. |
 | **Optional** (plagiarism) | — | An **API email** for the OpenAlex "polite pool" and a **folder of local PDFs/DOCX**. **Anyone can run without these** — the plagiarism check then runs online-only (open full texts). The agent should ask the host for them if a local comparison is wanted. |
 | **Optional** (RegCheck.app) | `config.json` → `regcheck_api_key` | A **RegCheck.app API key** (`rc_live_...` from your profile on <https://regcheck.app>; can also be set via `REGCHECK_API_KEY`). Used by `run_checks.py` / `run_regcheck.py` to automatically submit preregistered manuscripts to RegCheck.app. Without a key, the step skips gracefully. |
@@ -64,6 +66,7 @@ initialcheck\
     run_checks.py                  # metacheck (local/server) + ChetaMeck + plagiarism + regcheck driver
     run_regcheck.py                # automatic prereg detection + RegCheck.app API v1 client
     check_links.py                 # URL + prereg verifier
+    import_reprocrowd.py           # ReproCrowd results -> ReproCrowd check\ (reports + risk_register.json)
     fill_form.py                   # config-driven docx filler
     build_outcomes.py              # OUTCOMES.html generator
     annotate_manuscript.py         # ANNOTATED_manuscript.html generator
@@ -85,9 +88,10 @@ initialcheck\
       logo.png                     # R2 logo, copied automatically by build_outcomes.py
       metacheck_run\               # metacheck + ChetaMeck + plagiarism HTML/JSON/XML
       regcheck\                    # RegCheck HTML and JSON
-      ReproAI check\               # ReproAI report + JSON artifacts
+      ReproCrowd check\            # ReproCrowd reports + risk_register.json (Step 3)
+      ReproAI check\               # older submissions only: ReproAI report + JSON artifacts
   CHECK_RUNBOOK.md                 # this file
-  REPRO_STANDARDS.md               # reproducibility-check standards
+  REPRO_STANDARDS.md               # reproducibility standards (manual follow-up; older ReproAI results)
   AGENTS.md                        # short instructions for the coding agent
   config.example.json              # copy to config.json and fill in paths
   Initial Checks _ R2 (blank template).docx   # the blank editorial form
@@ -253,7 +257,7 @@ For the plagiarism report, a low overlap % (e.g. ~1%) is a normal, clean result.
   date with the authors' collection window and check any deviation note.
 
 ### Step 2b — Check licenses + data-use terms before using the data/code
-Before you re-run the authors' analysis (Step 3) or reimplement it, verify the
+Before ReproCrowd runs the authors' analysis (Step 3), verify the
 terms under which the data, code, and any third-party materials may be used.
 This is a quick read of the repository record / README / license file, not a
 full legal review.
@@ -289,53 +293,196 @@ full legal review.
   "Please check the shared data for identifying information". Give the editor the
   details in chat.
 
-### Step 3 — ReproAI reproducibility check
-The full check lives in the external ReproAI package (`config.json` → `reproai_dir`,
-e.g. `ReproAI\<Author>`). If a check already exists for the submission, copy
-`REPROAI_REPORT.html` and the `exec_check\out\*.json` into
-`results\<submission-id>\ReproAI check\`. If it does not exist, run a new check
-following `REPRO_STANDARDS.md` (this repo) — claim inventory → primitive-source
-trace → live execution → independent reimplementation → P0–P3 findings.
+### Step 3 — ReproCrowd reproducibility check
+[ReproCrowd](https://github.com/forrtproject/reprocrowd-app) runs three checks on
+the submission. Run all three. **Computational is the priority**: run it first
+and make sure it finishes before spending time on the other two.
 
-**Prefer a live R run when the packages are available.** The R version and
-packages (`emmeans`, `lme4`, `lmerTest`, `effectsize`, `tidyverse`, `patchwork`,
-`jsonlite`, `car`, `afex`) are recorded in `config.json`/the report header;
-install any missing ones with `install.packages(...)`. Run the author's analysis
-end-to-end from the raw data (work on a copy in `exec_check/`), verify the
-raw→clean pipeline regenerates the shipped processed file, and dump every
-statistic. This is stronger than a Python reimplementation alone, which can
-disagree with the author's exact tool (e.g. a standard Type II/III ANOVA vs
-`emmeans::joint_tests()`). If a Python-only reimplementation was used, note
-clearly that a live R run is the confirmatory step. **A match with the author's
-tool only shows that the number was copied correctly.** Whether the test itself
-is right is a separate question: check the unit of analysis and the error term
-(Step 4b) before you call a value correct.
+| Check | What it does | Where the result is |
+|---|---|---|
+| **Computational** | Runs the authors' own code on their data and compares every selected reported result with the output. Code ReproCrowd cannot run directly (e.g. Stata or SPSS without a licence) is translated, and the report discloses the translation and any repairs. | `original_code\report.html`, `original_code\verdict.json` |
+| **Descriptive** | Compares the methods the paper describes with the authors' scripts, dimension by dimension (variables, coding, test, parameters/model, inference, transformation, sample), and lists data corrections in the code that the paper does not mention. An advisory model assessment; it runs no code. | A section of `original_code\report.html`; `original_code\descriptive.json` |
+| **Recreation** | Rebuilds the analysis from the paper's methods and the shared raw data, without the authors' code. The first attempt is written blind (the reported results are hidden from it). Informed revisions then see the comparison and must give a reason for every change. The question is whether a consistent, justifiable reading of the methods yields the reported results. | `recreation\report.html`, `recreation\attempts.json` |
 
-**The initial check must go beyond "the code runs and the numbers recur."**
-Four failure modes are easy to miss because the script + clean file are mutually
-consistent, so the initial check must explicitly look for them (all defined in
-`REPRO_STANDARDS.md` §2–§3):
+**ReproCrowd version.** `<!-- VERSION PIN PLACEHOLDER -->` *Not pinned yet:
+the check needs a ReproCrowd build that includes changes still pending in
+ReproCrowd (revising a failed first Recreation attempt, among others). A release
+or commit will be named here once they are merged; releases may lag behind
+`main`.* The import step below records the version that wrote the results
+(`engine` in `risk_register.json`).
 
-1. **Raw→clean label/mapping swap (P0/P1).** When a package
-   ships both a raw export and a "clean" file, do **not** assume the clean
-   column/block labels are right. Re-derive the mapping by value, then verify the
-   *semantic* labels (condition/block/timepoint/item order) against **≥2
-   independent sources**: the authors' own syntax/RENAME, the questionnaire
-   instruction pages, the experimenter/log sheet, the randomiser output, and the
-   clean file's own internal consistency. A block labelled with the *opposite*
-   condition relative to the authors' own RENAME **and** to the clean file's own
-   other blocks is a P0/P1 even if every manuscript number reproduces.
-2. **"Runs-and-reproduces-but-semantically-wrong" model spec (P1/P2).**
-   Check **which** quantity each model is fed (e.g. a
-   PET/PEESE publication-bias regression fed the *unstandardized* `SE` instead of
-   the *standardized* effect-size SE). Re-derive the formula from the paper's
-   Methods and sanity-check the sign/magnitude against the paper's own conclusion.
-3. **Stale / version-mismatched artifacts (P3).** Compare the
-   shipped output files' dates against their source and the manuscript version; a
-   shipped `.html`/`.Qmd` older than a corrigendum or its own source is a finding.
-4. **Both sides reported with a method note.** No bare "cannot verify" — every
-   non-reproduced value gets the algorithm used, the numeric gap, and a judgment
-   (algorithm difference vs data/analysis issue vs version drift).
+**On Windows** there is no OS sandbox yet:
+- **Computational** runs the authors' code unattended in a temporary copy. The
+  code can still read other files on the computer, and the report says that the
+  run was not confined.
+- **Recreation** still runs, but without an OS file mask its blinding is
+  recorded as `unverified`: the agent worked in a copy without the results, but
+  could have opened the originals elsewhere on the computer. The first attempt
+  is therefore never called blinded on Windows. (On macOS and Linux the mask
+  is enforced and the status is `blinded` or `partial`.)
+
+**Setup (once).**
+1. Install the desktop app from the
+   [ReproCrowd releases](https://github.com/forrtproject/reprocrowd-app/releases)
+   (Windows `.exe`), or run the `rc` command-line tool from a checkout
+   (`uv run --project <reprocrowd-app>\backend rc ...`; set `reprocrowd_rc` in
+   `config.json` to the command you use).
+2. Sign in to one coding CLI that ReproCrowd supports (Claude Code, Codex,
+   OpenCode or Antigravity). ReproCrowd reuses that login and never asks for API
+   keys. Make sure `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `CODEX_API_KEY` and
+   `GEMINI_API_KEY` are **not** set in the environment you start it from, or
+   model calls are billed to that key instead of the subscription.
+3. Install the runtimes the submission needs (R, Python, Stata, …). ReproCrowd
+   installs missing R and Python packages itself into a per-package library.
+
+**Run it — desktop app.** Start a new paper from the manuscript file
+(**New from file**), tick all three checks under *What would you like to
+check?*, then add the authors' deposit with **Add scripts** and the data with
+**Add data**. In Computational and in Recreation, start the **Automated
+workflow** (step 1, below the input files) and give execution consent. For
+Descriptive, open the assessment, check the prompt and send it.
+
+**Run it — command line.** Start the service once in its own window (`rc serve`).
+Keep the reproduction folder outside the repo, under the git-ignored
+`submission_tmp\<submission-id>\`, and give it a name that is unique across
+submissions: ReproCrowd names the two packages after it (`r2-<submission-id>-original-code`
+and `r2-<submission-id>-recreation`).
+
+```
+rc paper create "submission_tmp\<submission-id>\r2-<submission-id>" ^
+    --check computational --check descriptive --check recreation
+rc paper fulltext "submission_tmp\<submission-id>\r2-<submission-id>" ^
+    "results\<submission-id>\manuscript.pdf"
+rc extract parse r2-<submission-id>-original-code <fulltext-id>
+rc extract parse r2-<submission-id>-recreation <fulltext-id>
+rc input add r2-<submission-id>-original-code ^
+    "submission_tmp\<submission-id>\<deposit with code and data>" --role code
+rc input add r2-<submission-id>-recreation ^
+    "submission_tmp\<submission-id>\<raw data>" --role data
+rc paper run "submission_tmp\<submission-id>\r2-<submission-id>" --check computational --allow-execution
+rc paper run "submission_tmp\<submission-id>\r2-<submission-id>" --check descriptive
+rc paper run "submission_tmp\<submission-id>\r2-<submission-id>" --check recreation --allow-execution
+rc paper show "submission_tmp\<submission-id>\r2-<submission-id>"
+```
+
+- `<fulltext-id>` is the name `rc paper fulltext` prints. `rc extract parse` reads
+  the PDF as plain text. With Docling or GROBID installed, add
+  `--convert docling` (or `grobid`) to `rc paper fulltext` instead: it then
+  parses both packages itself and keeps sections and tables.
+- The authors' deposit goes only to the authors'-code package (Computational and
+  Descriptive). Recreation never sees the authors' scripts: give it the **raw**
+  data it should start from. (`rc paper input` adds a file to both packages, or,
+  with `--role code`, to the authors'-code package only.)
+- `rc paper run` exits with code 3 when a check pauses for a decision (e.g. a
+  set-up question). See why with `rc paper show` or in the desktop app, resolve
+  it, and run the same command again: it reuses finished work.
+- `--allow-execution` lets ReproCrowd install packages and run the code, and lets
+  it apply its own repairs and translations without review. They are disclosed
+  in the report and lead to verdicts such as "Reproduced (with changes that may
+  affect results)".
+- Do not publish anything from ReproCrowd during the initial check (no Zenodo
+  deposits, pilot or package-database submissions).
+
+#### Step 3b — Import the results
+```
+<venv-python> _tools\import_reprocrowd.py ^
+    "submission_tmp\<submission-id>\r2-<submission-id>" ^
+    "results\<submission-id>" --main T001,T004
+```
+`--main` names the paper's **main results** with their IDs from the report: the
+results behind the claims in title, abstract and conclusion. Step 4c rates them
+more strictly than the rest. Use `--main none` if no main result is among the
+selected ones, and say so in the assessment. The release check fails until the main
+results are named. Later imports keep the list.
+
+This writes `results\<submission-id>\ReproCrowd check\`:
+- `original_code\report.html` (Computational + Descriptive) and
+  `recreation\report.html`, each with `verdict.json`, `descriptive.json`, the
+  execution evidence, figures and translated scripts it links to. Run logs,
+  prompts, copies of the paper and data stay local. Links to them are listed as
+  `dead_links` in the register. The folder names are kept so the two reports link
+  to each other.
+- `risk_register.json`: the results as findings (`P0`–`P3`, plus `NOTE` for
+  context that is not a problem with the submission). `annotate_manuscript.py`
+  shows them in the comment panel.
+- One-line results for both reports in `summaries.json` (lines an editor has
+  already written are kept). After a ReproCrowd re-run, clear the two
+  `ReproCrowd check/...` lines before importing again so they take the new
+  headlines; the import prints a note when a kept line differs.
+
+The reports are copied by default. They quote passages of the manuscript,
+which is fine because R2 requires a public preprint. `--no-reports` writes only
+the register and summaries, for the rare case where that does not hold, and
+removes the copies of an earlier import. A
+standalone Recreation package can be added with `--recreation <folder>`.
+
+**Importing again** (after a re-run) keeps the finding IDs: `RC-C-T053` is always
+result T053, and findings in a `v2\` folder start with `RC2-`. A finding that
+ReproCrowd reports unchanged keeps its status and your edits. If its content
+changed, it is open again and the old closure moves to `earlier`. A finding that is
+no longer reported stays, marked `not_in_latest_import`: check why, then close it
+with a reason (Step 4c).
+
+#### Step 3c — Read the results
+- **Computational verdict.** ReproCrowd's verdict (e.g. *Partially reproduced*)
+  is a substantive verdict labelled **Judged by AI**: it rests on model-made
+  decisions (which output holds which result, repairs, blockers) that no person
+  has reviewed. Report it as such ("ReproCrowd: Partially reproduced, Judged by
+  AI: 291 of 294 checked results reproduced"), not as inconclusive and not as
+  machine-confirmed. A person can endorse it after review (`rc endorse-verdict`),
+  which changes the label to *Judged by a person*.
+- **A match only shows that the number was copied correctly.** Whether the test
+  itself is right is a separate question: check the unit of analysis and the
+  error term (Step 4b) before you call a value correct.
+- **Did not reproduce.** Read each row's reason in the report before writing it
+  up. Separate an author error from a mapping artefact and from version drift
+  (code changed in the deposit after the manuscript was written: compare the
+  deposit's modification dates with the manuscript version). Give each
+  discrepancy a method note as in `REPRO_STANDARDS.md` §4.
+- **Sign conventions.** When the code prints a contrast the other way round from
+  the text (same size, opposite sign), mention it at most softly ("sign
+  convention differs"), never as a failure. The import files these as `NOTE`
+  only for contrasts: results ReproCrowd notes as printed the other way round,
+  or described as "A vs B", a contrast or a difference. Any other result whose
+  sign alone differs (e.g. a correlation) stays a "Did not reproduce" finding,
+  because the direction itself may be wrong. So does a main result (`--main`),
+  unless ReproCrowd itself noted the reversed contrast.
+- **Coverage.** ReproCrowd says "Reproduced" if every *checked* result matches. If
+  less than 80% of the selected results or not all main results were checked, the
+  headline is a `P2`. Name the numbers in the assessment.
+- **Computed differently** (e.g. 90% instead of 95% intervals) and **not computed
+  by the code** (often a power analysis done in another tool) are usually
+  REVISE or LATER items: ask the authors to align the code or share it.
+- **Descriptive** findings are advisory. Check each "differs" item and each data
+  correction against the scripts before it goes into the email.
+- **Recreation.** Report both outcomes: the first (blind) attempt and the result
+  after the informed revisions, with the blinding status. Each revision names its
+  basis: `ambiguity` (the methods leave a choice open: ask the authors to
+  specify it), `departure` (results were only recovered by departing from a
+  stated method: raise it with the authors) or `correction` (ReproCrowd fixed its
+  own coding error). Recreation starts from the raw data and does not compare the
+  shared processed files with the raw data.
+- **Check by hand what ReproCrowd does not check** (`REPRO_STANDARDS.md` §2–§3):
+  - *Raw→clean labels.* If the deposit has raw and processed files, compare the
+    condition, block and time-point labels with at least two independent sources
+    (the authors' syntax, the questionnaire, the log or randomiser output). A
+    swapped label is a P0 or P1 even if every number reproduces.
+  - *Quantity in the model.* Check that each central model gets the variable the
+    methods describe (e.g. a standardized effect with its own standard error).
+  - *Stale files.* Compare the dates of shipped outputs, code and manuscript.
+- **Severities.** The table in Step 4c decides. The import can apply it only if
+  you name the main results (`--main`, Step 3b). It cannot judge the reasons, so
+  read every P0 and P1 before you use it, and correct a severity in the register
+  if the table says otherwise. The mapping is the `SEVERITY` table in
+  `_tools\import_reprocrowd.py`.
+
+#### Older submissions: ReproAI
+Submissions checked before ReproCrowd have a `ReproAI check\` folder
+(`REPROAI_REPORT.html`, `risk_register.json`, R/Python scripts) produced by an
+agent following `REPRO_STANDARDS.md`. The tools still read those folders.
+`REPRO_STANDARDS.md` remains the reference for any manual follow-up on a
+ReproCrowd finding (claim-level method notes, raw→clean label checks, stale
+artefacts).
 
 ### Step 4 — Preregistration vs. reported-study comparison (if preregistered)
 For a preregistered study, compare the **OSF registration** (or the submitted
@@ -605,7 +752,8 @@ the plagiarism report but combines all checks into one document.
 ```
 
 - If `--findings` is omitted, the tool auto-discovers `findings.json` (in the
-  output folder) and `risk_register.json` (in the output folder or any subfolder).
+  output folder) and every `risk_register.json` in a subfolder (e.g.
+  `ReproCrowd check\`). Each card names its source (ReproCrowd or ReproAI).
   Pass `--findings file1.json file2.json` to override.
 - **How the highlights are placed:** for each finding it extracts quoted phrases
   (e.g. "We did not deviate from the preregistration in any way"), section
@@ -670,17 +818,20 @@ horizontal rules, and a Carlito/Calibri body font.
 | RegCheck.app preregistration comparison | `results\<submission-id>\regcheck\regcheck_report.html` |
 | RegCheck.app machine-readable output (JSON) | `results\<submission-id>\regcheck\regcheck_result.json` |
 | metacheck per-module summary (JSON) | `results\<submission-id>\metacheck_run\_pipeline_result.json` |
-| ReproAI reproducibility report | `results\<submission-id>\ReproAI check\REPROAI_REPORT.html` |
-| Reusable R / Python verification scripts | `results\<submission-id>\ReproAI check\*.R`, `*.py` (and `Synthetic data\*.R`, `*.py`) |
-| ReproAI findings (machine-readable) | `results\<submission-id>\ReproAI check\risk_register.json` |
+| ReproCrowd Computational + Descriptive report | `results\<submission-id>\ReproCrowd check\original_code\report.html` |
+| ReproCrowd Recreation report | `results\<submission-id>\ReproCrowd check\recreation\report.html` |
+| ReproCrowd Computational verdict (JSON) | `results\<submission-id>\ReproCrowd check\original_code\verdict.json` |
+| ReproCrowd findings (machine-readable) | `results\<submission-id>\ReproCrowd check\risk_register.json` |
+| Reusable R / Python scripts written during a check | `results\<submission-id>\` (e.g. `Synthetic data\*.R`, `*.py`; older results: `ReproAI check\*.R`, `*.py`) |
+| ReproAI report (older submissions) | `results\<submission-id>\ReproAI check\REPROAI_REPORT.html` |
 | Editorial assessment | `results\<submission-id>\Editorial_Assessment.md` |
 | Annotated manuscript (highlights + comments) | `results\<submission-id>\ANNOTATED_manuscript.html` |
 | Author email | `results\<submission-id>\Email_to_authors.txt` (from `_tools\Email_to_authors_template.txt`) |
 | Inputs to the form filler | `results\<submission-id>\findings.json` |
 | Editorial summary sections (outcomes) | `results\<submission-id>\findings.json` → `outcomes` key |
 | Check summaries for OUTCOMES.html | `results\<submission-id>\summaries.json` |
-| Full ReproAI package | `config.json` → `reproai_dir` |
-| ReproAI rules | `REPRO_STANDARDS.md` (this repo) |
+| ReproCrowd working folder (full packages) | `submission_tmp\<submission-id>\r2-<submission-id>\` (git-ignored) |
+| Reproducibility standards | `REPRO_STANDARDS.md` (this repo) |
 | Reusable scripts | `_tools\` |
 
 ---
@@ -714,14 +865,15 @@ These are the concrete bottlenecks hit on the first run, with fixes:
    engine versions, R version, and GROBID server used (the first run had to be
    reconstructed afterwards). Add these to the top of the assessment file.
 
-6. **Pre-load the ReproAI package location.** The ReproAI report already existed
-   for this submission; make `ReproAI\<Author>` the canonical home and reference
-   it from the output `INDEX.md` instead of copying large HTML files repeatedly
-   (or copy only `risk_register.json` and link to the full report).
+6. **Keep the ReproCrowd working folder.** The full packages (runs, logs, model
+   calls) stay in `submission_tmp\<submission-id>\r2-<submission-id>\`; only the reports
+   and `risk_register.json` are copied into the result folder (Step 3b). Keep the
+   working folder until the review is finished, so a revised submission can be
+   re-run from it.
 
 7. **Centralize the "what I did NOT check" list.** It is the same set for every
    submission (the Editorial Board's plagiarism screening, Problematic Paper
-   Screener, PubPeer, ReproCrowd bundle, original-study background numbers,
+   Screener, PubPeer, original-study background numbers,
    figure pixels). Put it in a `NOT_CHECKED.md` template so it is never forgotten.
    Note: the automated screen DOES run its own text-overlap/plagiarism check, so
    only the Board's Grammarly screening goes on the "not done" list.
@@ -753,15 +905,18 @@ These are the concrete bottlenecks hit on the first run, with fixes:
 - [ ] License / data-use terms checked (Step 2b) before using the authors'
       data/code; any AI-processing or redistribution restriction recorded in the
       assessment and flagged to the editor.
-- [ ] ReproAI report present in `ReproAI check\`, **alongside all custom R and
-      Python verification/reimplementation scripts (`*.R`, `*.py`)** written
-      during the check (parameterized via CLI arguments / relative paths with no
-      hardcoded local paths, so they are directly reusable from **Documents &
-      reports**).
-- [ ] The ReproAI check explicitly covered the four "code runs but wrong" failure
-      modes from Step 3 (raw→clean label swap, model-spec/quantity bug, stale
-      artifact, method note on every non-reproduced value), or stated clearly why
-      a given one did not apply to this package.
+- [ ] ReproCrowd run with all three checks; Computational finished with a
+      verdict (or the reason it could not, e.g. private data, is recorded).
+- [ ] `ReproCrowd check\` imported with `import_reprocrowd.py` (reports and
+      `risk_register.json`); the version used is recorded.
+- [ ] The assessment reports the Computational verdict with its label (*Judged
+      by AI*), both Recreation outcomes (first blind attempt and after
+      revisions, with the blinding status), and gives every non-reproduced value
+      that goes into the email a method note; sign-convention differences are
+      at most mentioned softly.
+- [ ] Any custom R or Python scripts written during the check are committed
+      (parameterized, no hardcoded local paths) so they show under **Documents &
+      reports**.
 - [ ] `findings.json` exists and every form row has a status.
 - [ ] `Initial Checks _ R2 (FILLED).docx` produced in the result folder; summary
       section present.

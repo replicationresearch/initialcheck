@@ -1,4 +1,17 @@
-# ReproAI Reproducibility-Check Standards (for Qwen / any auditor)
+# Reproducibility-Check Standards (ReproAI; manual follow-up)
+
+> **Status.** The initial check now uses **ReproCrowd** for reproducibility
+> (`CHECK_RUNBOOK.md` Step 3): its Computational check runs the authors' code and
+> compares every selected result, Descriptive compares the methods with the
+> scripts, and Recreation rebuilds the analysis from the methods and raw data.
+> These standards were written for the earlier agent-run ReproAI check. They
+> remain the reference for:
+> - reading the `ReproAI check/` folders of submissions checked before ReproCrowd;
+> - following up a ReproCrowd finding by hand, e.g. a method note for a result
+>   that did not reproduce (§4), conventions behind an apparent discrepancy
+>   (§3; a contrast printed with the opposite sign is a sign convention, not a
+>   failure), or the raw→clean label check that ReproCrowd does not perform (§2).
+
 
 Purpose: encode the audit discipline learned from earlier reproducibility reports, so every
 independent reproducibility check meets the same bar. Paste this at the start of a run, or
