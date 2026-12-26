@@ -1,5 +1,6 @@
 {
   "doi": "",
+  "preprint": {"doi": "", "license": "", "source": ""},
   "summary": [
     "One-paragraph summary of the submission, target study replicated/reproduced, sample/data, and scope fit.",
     "ReproCrowd summary: Computational verdict with its label (e.g. Partially reproduced, Judged by AI) and counts; Recreation first blind attempt and outcome after informed revisions, with blinding status; main Descriptive differences.",
@@ -8,6 +9,28 @@
     "Desk-stage signal: CLEARLY_WITHIN_SCOPE_FOR_REVIEW / WITHIN_SCOPE_MINOR_REVISION_BEFORE_REVIEW / WITHIN_SCOPE_BUT_SEND_BACK_FOR_DATA_AND_CODE / WITHIN_SCOPE_PENDING_DISCIPLINE_DECISION / BORDERLINE_SCOPE_OR_TRANSPARENCY."
   ],
   "outcomes": [
+    {
+      "title": "Replication core",
+      "items": [
+        "Original claim: which claim of which study is tested (citation, page).",
+        "Original result: test statistic, effect size, 95% CI and source (or: as cited in the manuscript).",
+        "Type and deviations from the original, and whether the authors report all of them.",
+        "Success criterion, and whether it was fixed before the results were known.",
+        "Sample size: justification and the effect size it is based on.",
+        "Independence: involvement of the original authors as stated in the manuscript.",
+        "Other replications, and whether the manuscript cites them."
+      ]
+    },
+    {
+      "title": "Analysis checks",
+      "items": [
+        "Unit of analysis: number of independent units compared with the error df of each central test.",
+        "Quantity in the model, labels from raw data to text, versions of the files.",
+        "Claims in title, abstract and conclusion, each with the test behind it.",
+        "Impossible values.",
+        "Open P0 and P1 findings from all registers, each with its ID (or: none)."
+      ]
+    },
     {
       "title": "Automated Manuscript Screening (MetaCheck, ChetaMeck & RegCheck.app)",
       "items": [

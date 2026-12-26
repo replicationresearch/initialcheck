@@ -36,7 +36,7 @@ Generated 2026-11-19 for the initial editorial assessment of
 | `ReproAI check\` | The ReproAI reproducibility assessment report (`REPROAI_REPORT.html`) and its machine-readable artifacts (risk_register / architecture_report / advisory_plan.json). |
 | `ANNOTATED_manuscript.html` | The manuscript with the findings highlighted inline and a comment panel. |
 | `findings.json` | The per-submission inputs for the form filler (status + comment for every row, plus the author summary). |
-| `Pre-Review Revision\` | The author's revision materials (accepted/tracked manuscript, cover letter, SPSS output `.spv` + HTML export `AUSGABE.htm`, G\*Power protocol, supplementary materials) — reviewed in §9. |
+| `Pre-Review Revision\` | The author's revision materials (SPSS output `.spv` + HTML export `AUSGABE.htm`, G\*Power protocol, supplementary materials) — reviewed in §9. |
 | `Synthetic data\` | A **synthetic** dataset (no real participant data; consent not obtained) built reproducibly (seed `20241208`) solely from the published/SPSS summary statistics so the author and reviewers can verify the analysis pipeline. Includes `SYNTHETIC_DATA_GENERATION.html` (method + target-vs-achieved), `synthetic_data.csv` (22 rows, 31 AQS items), `generate_synthetic.py`, `verify_synthetic.py`, `synthetic_data.R` (base R verification/re-analysis script), `synthetic_data_spss.sps`, and `synthetic_targets.py`. Reproduces all behavioural, descriptive, item/theme, and Cronbach's alpha results to SPSS printed precision, and matches the corrected Table 2 Spearman matrix closely. |
 
 ## How the checks were run
@@ -53,7 +53,7 @@ Generated 2026-11-19 for the initial editorial assessment of
   the internal consistency of the reported statistics, the correctness of the
   references (CrossRef), and the replication classification.
 - **References / URLs:** all 40 reference DOIs verified against CrossRef (correct);
-  8 have a malformed DOI prefix. The cover letter's preprint DOI
+  8 have a malformed DOI prefix. The preprint DOI given with the submission
   (10.5281/zenodo.24321381) returns HTTP 404 (broken).
 - **Manuscript text:** the accepted DOCX text was inspected; a stray/misplaced
   citation block opens the Participants section, and the demographics sentence has
@@ -70,7 +70,6 @@ Generated 2026-11-19 for the initial editorial assessment of
 - The original study's (Slaughter & Boh, 2001) individual-level data (not
   available); the Fisher's exact direction comparison was checked as a 2×2 table
   on the reported counts only.
-- The prior Infancy reviews (`Infancy reviews.pdf` is 0 bytes / empty).
 
 ## Reusable tooling & runbook
 

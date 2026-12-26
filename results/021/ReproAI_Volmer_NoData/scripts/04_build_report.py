@@ -1,5 +1,5 @@
-"""Builds ../../REPROAI_REPORT.html and ../../risk_register.json from the audit results (house style of
-ReproAI/R2 Van Caenegem/.../REPROAI_REPORT.html). Run: python -I 04_build_report.py"""
+"""Builds ../../REPROAI_REPORT.html and ../../risk_register.json from the audit results (ReproAI house style).
+Run: python -I 04_build_report.py"""
 import json, os, html, datetime
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.abspath(os.path.join(HERE, ".."))          # ReproAI_Volmer_NoData

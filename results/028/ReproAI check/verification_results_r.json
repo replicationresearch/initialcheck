@@ -11,8 +11,6 @@
     "bipoc_0_pct":       18.4397,
     "gender_0_n":            76,
     "gender_0_pct":       53.9007,
-    "gender_1_n":             1,
-    "gender_2_n":            64,
     "lgbtq_1_n":            28,
     "lgbtq_1_pct":       19.8582,
     "age_n":           139,
@@ -175,14 +173,8 @@
     "psqi_ge5_pct_valid":       68.8889,
     "psqi_ge5_pct_total":       65.9574,
     "hab_sleep_eff_gt100_n":            10,
-    "unmapped_sleep1_ids": [
-              73255,
-              74302
-    ],
-    "unmapped_sleep3_ids": [
-              73255,
-              74302
-    ]
+    "unmapped_sleep1_n":             2,
+    "unmapped_sleep3_n":             2
   },
   "table1_descriptives": {
     "passive_sm": {
@@ -949,27 +941,6 @@
     "valid_c5_n":           131,
     "c5_changed_n":            19,
     "c5_changed_pct":       14.5038,
-    "c5_changed_ids": [
-              71530,
-              71586,
-              71599,
-              71620,
-              72113,
-              72858,
-              72997,
-              73113,
-              73220,
-              73255,
-              73808,
-              74145,
-              74668,
-              74881,
-              75075,
-              75210,
-              75220,
-              76802,
-              79923
-    ],
     "shipped_psqi_sum": {
       "n":           135,
       "mean":      6.222222,
@@ -1606,28 +1577,15 @@
       "max":         22.68,
       "unique_2dec_values_n":            86
     },
-    "gender_cell_check": {
-      "gender_0_n":            76,
-      "gender_1_n":             1,
-      "gender_2_n":            64,
-      "singleton_gender_1_ids": [
-                73705
-      ]
+    "demographic_cell_check": {
+      "smallest_cell_below_5": true
     }
   },
   "sensitivity_complete_case": {
-    "partial_sum_ids": {
-      "phq_incomplete_ids": [
-                71920
-      ],
-      "ders_subscale_incomplete_ids": [
-                72761
-      ],
-      "burnout_incomplete_ids": [
-                72761,
-                74779,
-                75220
-      ]
+    "partial_sum_n": {
+      "phq_incomplete_n":             1,
+      "ders_subscale_incomplete_n":             1,
+      "burnout_incomplete_n":             3
     },
     "Table2_int_sx_complete": {
       "outcome": "int_sx",

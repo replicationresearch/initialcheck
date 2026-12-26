@@ -145,9 +145,9 @@ hr{border:none;border-top:2px solid var(--accent);margin:1.5rem 0}
 <h2>Checks summary</h2>
 <table><thead><tr><th>Check</th><th>Brief result</th></tr></thead><tbody><tr><td><a href="metacheck_run/chetameck_report_A-comment-on--A-Mother-s-Voice--Impacts-of-Spousal.html">ChetaMeck</a></td><td>ChetaMeck v0.6.3: 30 p-values (none imprecise); 6 references, all cited; 4 URLs; &#x27;no funding statement&#x27; false positive; no retractions or PubPeer comments.</td></tr><tr><td><a href="metacheck_run/metacheck_server_report.html">Metacheck (remote server)</a></td><td>Metacheck v0.4.4.40 (remote server): no imprecise p-values; no t/F tests detected (coefficient tables).</td></tr><tr><td><a href="metacheck_run/plagiarism_report_A-comment-on--A-Mother-s-Voice--Impacts-of-Spousal.html">Plagiarism / text overlap</a></td><td>Plagiarism / text-overlap (plagcheck v0.2.0): LOW. 4.4% across 35 sources (734 local PDFs + open full texts; 120 of 380 phrases searched); all outside the reference list; largest match 2.3% textbook boilerplate.</td></tr></tbody></table>
 <h2>Desk-stage signal</h2>
-<p><span class="badge">WITHIN_SCOPE_PENDING_DISCIPLINE_DECISION (EDITOR_DECISION_NEEDED: discipline/JCR referral; V1 PII handling).</span></p>
+<p><span class="badge">WITHIN_SCOPE_PENDING_DISCIPLINE_DECISION (EDITOR_DECISION_NEEDED: discipline/JCR referral; Table 5 depends on V1).</span></p>
 <h2>Results</h2>
-<ul><li>Revised v2 of a reproduction/robustness comment on BJZ24 (I4R). Of 12 requests: 5 done, 2 resolved by explanation, 5 partly/open (discipline, terminology, alpha wording, Dataverse citation details, V1 explanation).</li><li>No Stata available: no .do file executed. Revised .do differs in one line (variable names). Table 20 (untrimmed) independently re-estimated in Python: qualitatively reproduced (meat/fish effect not significant).</li><li>Table 5: not reproducible from public data (V2 lacks birthdate); V1 contained participant PII (cover letter).</li><li>References: 6, all with DOIs, none fabricated; Dataverse/Brodeur details to fix.</li><li>Checks: metacheck server, ChetaMeck, plagiarism (see reports).</li></ul>
+<ul><li>Revised v2 of a reproduction/robustness comment on BJZ24 (I4R). Of 12 requests: 5 done, 2 resolved by explanation, 5 partly/open (discipline, terminology, alpha wording, Dataverse citation details, V1 explanation).</li><li>No Stata available: no .do file executed. Revised .do differs in one line (variable names). Table 20 (untrimmed) independently re-estimated in Python: qualitatively reproduced (meat/fish effect not significant).</li><li>Table 5: not reproducible from public data (V2 lacks birthdate; V1 is no longer publicly available).</li><li>References: 6, all with DOIs, none fabricated; Dataverse/Brodeur details to fix.</li><li>Checks: metacheck server, ChetaMeck, plagiarism (see reports).</li></ul>
 <h2>Prereg vs reported comparison (key findings)</h2>
 <ul><li>Reproduction not preregistered (stated). BJZ24 AEA entry registered 2013-09-18, after trial start 2012-08-01; no pre-analysis plan; the manuscript&#x27;s phrase &#x27;did not find any discrepancies&#x27; is uninformative.</li><li>Robustness checks are exploratory; alpha not defined; q-values computed table-wise (explanation now in Section 3.1).</li></ul>
 
@@ -187,15 +187,10 @@ point-by-point reply. Most of our points are resolved. The following remain
    Data for: ...&quot;, https://doi.org/10.7910/DVN/QLRMBX, Harvard Dataverse, V2,
    UNF:6:iO0NzQv8lRa/+xl0fv7epg== [fileUNF]. Please also cite V1 (released
    24 Feb 2024; V2 was released 17 Apr 2026), where it was used.
-6. Version 1 of the data. Thank you for the explanation in your letter. Please
-   put the essential parts into the manuscript (not the PII itself): that V1
-   contained participant-identifying information, that the original authors
-   removed it on your request (V2), that you are not distributing V1, which
-   variable is absent in V2 (in our check: birthdate in child_level_mcm.dta,
-   needed for Table 5), when you accessed each version, and that Table 5 was
-   reproduced from V1 only (log files). We will not ask for V1. Please also
-   make sure V1 is stored securely and not shared with anyone else, including
-   in the OSF project.
+6. Version 1 of the data. The manuscript says that V1 is no longer publicly
+   available. Please also state when you accessed each version, which variable
+   is absent in V2 (in our check: birthdate in child_level_mcm.dta, needed for
+   Table 5), and that Table 5 was reproduced from V1 only.
 7. Conflicts of interest. The report is prepared for the Institute for
    Replication and the corresponding author is affiliated with it and coauthors
    Brodeur et al. (2026). Please declare this under Conflicts of Interest
@@ -228,8 +223,8 @@ Björkman Nyqvist et al. 2024, prepared for the Institute for Replication)?
   details, explanation of the removal of Dataverse V1 in the text).
 - Reproducibility: no Stata available, no .do file executed. The revised file
   differs from the earlier one in a single line (variable names). Table 5 is not
-  reproducible from public data (V2 lacks birthdate; V1 contained participant
-  PII, kept by the authors, not shared). An independent check of the untrimmed
+  reproducible from public data (V2 lacks birthdate; V1 is no longer publicly
+  available). An independent check of the untrimmed
   Table 20 agrees qualitatively: without trimming the effect on meat/fish
   spending is not significant (BJZ24 finding 4).
 - Preregistration: the AEA registry entry (2013-09-18) post-dates the trial

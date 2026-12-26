@@ -1,7 +1,7 @@
 # ReproAI re-check (claude): Veer & Fiala v2, comment on Björkman Nyqvist, Jayachandran & Zipfel (2024)
 
 **Engine:** Claude Sonnet 5.5 in Claude Code · **Date:** 2026-11-25 · **Prompter:** L. Röseler
-**Submitted v2:** manuscript dated 2026-10-29 (SocArXiv 7qgtj_v2), revised Stata file `mothersvoice reproduction and robustness - main results only_revised.do`, AEA registry PDF, cover letter.
+**Submitted v2:** manuscript dated 2026-10-29 (SocArXiv 7qgtj_v2), revised Stata file `mothersvoice reproduction and robustness - main results only_revised.do`, AEA registry PDF.
 **Previous check:** `ReproAI\R2 Veer\` (2026-10-12, v1): Python reimplementation of BJZ24 Tables 1–4, all reproduce exactly; Table 5 not reproducible (V2 data).
 **Mode:** static review + partial independent reimplementation. **No Stata is installed on this machine, so no `.do` file was executed.** The previous Python reimplementation (`ReproAI/reproduce/`) was reused for one new check (Table 20).
 
@@ -10,7 +10,7 @@
 | Severity | Count | Character |
 |---|---|---|
 | P0 | 0 | |
-| P1 | 1 | Table 5 (child health) cannot be reproduced from public data; V1 of the data (which allowed it) contained participant PII and is held privately by the authors |
+| P1 | 1 | Table 5 (child health) cannot be reproduced from public data; V1 of the data (which allowed it) is no longer publicly available |
 | P2 | 2 | Preregistration claim (registered after trial start); the headline Table-4 finding (WCommHN raises meat/fish spending) is not significant in the untrimmed specification (Table 20), while the wording in the abstract/Conclusion stays general |
 | P3 | 3 | Remaining abbreviated variable names in the second `.do` file; Dataverse and Nature reference details; terminology |
 
@@ -27,8 +27,8 @@
 
 * Dataverse versions (API): **V1 released 2024-02-24; V2 released 2026-04-17**; the V2 version note is empty.
 * Our v1 check (2026-10-12) found that V2 `child_level_mcm.dta` (22,308 rows) **has no `birthdate` column**; the code needs it for the birth-year/month construction in Table 5. This answers "which variable is absent".
-* The authors' cover letter states that V1 "leaked personally identifiable information (PII) of research participants", that the original authors removed it on the authors' request and issued V2, and that the authors keep V1 archived and will not distribute it. The manuscript only says V1 "is no longer publicly available" (Data, Materials and Code Availability; footnote 2).
-* **Consequence:** Table 5 reproduction rests on a dataset that cannot be shared and whose retention by the authors is itself a data-protection matter. Offering log files is reasonable, but R2 cannot verify them. Recommendation: do **not** request V1; state in the article that Table 5 was reproduced from V1 (log files only) and could not be reproduced from V2; handling editor to decide on the Code Works badge scope.
+* The manuscript says that V1 "is no longer publicly available" (Data, Materials and Code Availability; footnote 2) and gives no reason.
+* **Consequence:** Table 5 was reproduced from a data version that is no longer public, so R2 cannot verify it. Recommendation: state in the article that Table 5 was reproduced from V1 and could not be reproduced from V2; handling editor to decide on the Code Works badge scope.
 * Date of access of V1 and V2 by the authors: not stated.
 
 ## 3. v2 robustness tables: partial independent check (request 4)
@@ -44,14 +44,14 @@ Reading of the result: without trimming, the WCommHN effect on meat/fish spendin
 * Any `.do` file execution (no Stata). The revised file was only diffed and read.
 * v2 Tables 2–34 other than the directional Table 20 check (not reimplemented: sharpened q-values, imputation, irregular-observation removal).
 * BJZ24 Tables 1–4 were **not re-run** in this round; the October 2026 reproduction is carried over (the shipped data and all code lines other than line 1774 are unchanged).
-* V1 data, the PII, and the authors' Table 5 logs (not available).
+* V1 data and the Table 5 results based on it (not available).
 * The original paper's numbers beyond what the October check compared.
 
 ## 5. Findings
 
 | ID | Sev. | Finding |
 |---|---|---|
-| ADV-V2-001 | P1 | Table 5 not reproducible from public data; the V1 dataset contained PII. |
+| ADV-V2-001 | P1 | Table 5 not reproducible from public data; V1 is no longer public. |
 | ADV-V2-002 | P2 | AEA RCT registry: initial registration **2013-09-18**, trial start **2012-08-01** (registry PDF), i.e. registered after the start; the manuscript calls it a "pre-registration" and says no discrepancies were found though no analysis plan exists. |
 | ADV-V2-003 | P2 | Untrimmed specification (Table 20): WCommHN on meat/fish expenditure not significant. |
 | ADV-V2-004 | P3 | OSF archive still holds a `.do` file with abbreviated variable names (second file). |

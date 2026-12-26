@@ -23,10 +23,14 @@ by the tools.
 | Label | Form Symbol | Meaning |
 | :--- | :---: | :--- |
 | `MET` | ✅ | Criterion is already satisfied at initial check. |
-| `REVISE` | ⚠️ | Revise **before peer review** (pre-review / desk-stage author revision; Option A). |
-| `LATER` | ⏳ | Revise **during peer review** (flagged for Associate Editor & reviewers; Option B). |
+| `REVISE` | ⚠️ | Revise **before peer review** (pre-review / desk-stage author revision; Option A). The comment names what blocks the review. |
+| `LATER` | ⏳ | Revise **during peer review** (flagged for Associate Editor & reviewers; Option B). Reviewers can work without it. |
 | `NOT CHECKED` | ➖ | Optional manual Editorial Board check not run by the automated pipeline. |
 | `N/A` | ➖ | Not applicable to the submission's article type or study design. |
+
+Severity (P0 to P3), status and desk-stage signal follow fixed tables
+([`CHECK_RUNBOOK.md`](CHECK_RUNBOOK.md) Step 4c). An AI agent runs the check and
+writes the texts. The assessment and the emails say so, and the editors decide.
 
 The pipeline outputs a populated Word assessment form
 (`Initial Checks _ R2 (FILLED).docx`), a structured `Editorial_Assessment.md`,
@@ -53,7 +57,8 @@ landing report published via GitHub Pages.
 - `_tools/` — reusable Python scripts (`run_checks.py`, `run_regcheck.py`,
   `check_links.py`, `import_reprocrowd.py`, `fill_form.py`, `build_outcomes.py`, `annotate_manuscript.py`,
   `build_site.py`, `filter_ref_consistency.py`, `run_ref_consistency.py`) plus
-  `findings_template.json` and `NOT_CHECKED.md`.
+  `findings_template.json`, `NOT_CHECKED.md`, and `check_release.py`, which tests a
+  result folder before it is published.
 - `config.example.json` — machine-specific configuration template (copy to
   git-ignored `config.json`).
 - `results/<submission-id>/` — one self-contained folder per checked submission.
@@ -86,7 +91,9 @@ landing report published via GitHub Pages.
    on Windows (no OS sandbox; Recreation blinding recorded as unverified).
 4. Point your coding agent (or run the commands in `CHECK_RUNBOOK.md`) at a
    submission folder or preprint/repository URL. The check writes
-   `results/<submission-id>/` and pushes to `main`, triggering `.github/workflows/pages.yml`.
+   `results/<submission-id>/` and tests it with `_tools/check_release.py`. If the
+   prompt asks for publication, it pushes to `main`, which triggers
+   `.github/workflows/pages.yml`.
 
 ## Testing the tools
 

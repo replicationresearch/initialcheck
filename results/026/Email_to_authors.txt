@@ -27,9 +27,9 @@ We have completed our initial editorial checks (metacheck + ChetaMeck, a text-ov
 
 3. Formal CRediT statement. The manuscript's "Contribution Statement" uses CRediT role terms but is a single grouped sentence. Please convert it to a formal CRediT (Contributor Role Taxonomy) statement listing each author's specific role(s). (You may keep a further narrative contribution statement as a complement.)
 
-4. Cover letter — preprint DOI, reporting guidelines, badges. The cover letter cites 10.5281/zenodo.24470095 as "our preprint", but this is the full reproduction report; the manuscript preprint is at 10.5281/zenodo.24526241. Please cite the manuscript preprint DOI in the cover letter (and clarify the reproduction-report DOI separately). In addition, the cover letter should reference the reporting guideline(s) used (e.g. the FORRT / Röseler et al. reproduction template, which the manuscript says its structure is based on), and should list the badge(s) you are applying for. You currently mention "open data and open code"; you may also qualify for Open Materials, Code works and Reproductions (same data) badges (the Preregistered badge does not apply, as the reproduction was not preregistered).
+4. Preprint DOI, reporting guidelines, badges. The manuscript preprint is at 10.5281/zenodo.24526241; 10.5281/zenodo.24470095 is the full reproduction report. Please use the manuscript preprint DOI for the submission (and name the reproduction-report DOI separately). In addition, please name the reporting guideline(s) used (e.g. the FORRT / Röseler et al. reproduction template, which the manuscript says its structure is based on), and list the badge(s) you are applying for. You may qualify for Open Data, Open Code, Open Materials, Code works and Reproductions (same data) badges (the Preregistered badge does not apply, as the reproduction was not preregistered).
 
-5. Optional — results-blind peer review. For reproduction studies we allow authors to request results-blind peer review informally in the cover letter. If you would like this, please add the request.
+5. Optional — results-blind peer review. For reproduction studies we allow authors to request results-blind peer review informally. If you would like this, please tell us.
 
 6. Reproducibility instructions. Our guidelines require simple instructions on how to reproduce all results reported in the manuscript, with a link in the manuscript. Please add an explicit link in the manuscript to reproduction instructions (e.g. the repository README or a dedicated instructions page), in addition to the existing links to the GitHub repository and the full reproduction report.
 
@@ -78,7 +78,7 @@ Thank you for taking on this submission. Below is our initial editorial assessme
    - The reproduction was NOT preregistered; the manuscript discloses this explicitly in the Limitations (good). The original study's preregistrations are linked in the manuscript.
    - Data, materials and code are openly available and linked in the manuscript (OSF + GitHub + Zenodo).
    - Missing / to add: the 21-word transparency statement (or a derivative), a file-drawer statement, and a formal CRediT statement (the current "Contribution Statement" is a single grouped sentence).
-   - Cover letter: cites 10.5281/zenodo.24470095 (the full reproduction report) as "our preprint" instead of the manuscript preprint 10.5281/zenodo.24526241; mentions only the "open data and open code" badges; does not reference the reporting guideline(s); and does not include the (optional, reproductions-only) results-blind peer-review request.
+   - Preprint DOI, badges, reporting guideline: the manuscript preprint is 10.5281/zenodo.24526241 (10.5281/zenodo.24470095 is the full reproduction report); the badges applied for and the reporting guideline(s) still have to be listed. Results-blind peer review can be offered (reproductions only).
    - No explicit link to reproducibility instructions in the manuscript (only the GitHub repo and the reproduction report are linked).
    - No explicit ethics statement (no new data collected; the authors should state this).
    - No explicit statement of (no) connection to the original authors.
@@ -101,14 +101,13 @@ Thank you for taking on this submission. Below is our initial editorial assessme
 7. Points to pass on to reviewers
    - The substantive questions for review are the authors' three critical findings about the original paper: (1) no correction for multiple testing appears to have been applied; (2) the reported analyses for Studies 2 and 3 differ considerably from the preregistered ones, and the key multi-study omnibus analyses were not preregistered; (3) the reported effects supporting the original paper's main claims are very small (the me-likeness predictor accounts for ~0.1% of variance) and this is not made sufficiently clear in the original article.
    - The reproduction's own robustness checks largely support the original findings, but the authors note that alternative plotting of the data does not clearly reflect the reported median response-time pattern, and that the effect is statistically detectable but very small.
-   - The authors request that the original corresponding author (Jessica Brough) be invited to review (an earlier version of the reproduction report was sent to Dr. Brough in March 2026 by the Institute for Replication; no response was received), and suggest Ana Rita Sa Leite, Isabel Fraga Carou or Montserrat Comesaña as independent reviewers.
 
 8. Checks that were NOT performed (please label accordingly)
    - An automated text-overlap/plagiarism check WAS run: 0.0% overlap, green. The Editorial Board's own Grammarly screening, the Problematic Paper Screener, and PubPeer author screening were not run.
    - The ReproAI audit was a focused screen of the primary claims, not a full claim-by-claim audit; the original Study 1/2/4 models were not independently re-fit, and the raw-to-clean mapping for all five studies was not exhaustively traced.
    - Original-study preregistration dates vs data-collection timestamps were not exhaustively compared (the Study 3 passive preregistration, registered 2021-10-11, matches the manuscript).
 
-Overall, this is a transparent, well-executed computational reproduction that is clearly within scope. There are no desk-level blockers; the points to raise with the authors are compliance items (transparency/file-drawer/CRediT statements, cover letter DOIs/badges/reporting guidelines, an ethics statement, a reproducibility-instructions link) plus one minor reporting error in Table 5. We recommend proceeding to review.
+Overall, this is a transparent, well-executed computational reproduction that is clearly within scope. There are no desk-level blockers; the points to raise with the authors are compliance items (transparency/file-drawer/CRediT statements, preprint DOI/badges/reporting guidelines, an ethics statement, a reproducibility-instructions link) plus one minor reporting error in Table 5. We recommend proceeding to review.
 
 Best regards,
 [Editorial office]

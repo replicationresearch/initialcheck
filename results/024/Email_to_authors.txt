@@ -33,7 +33,7 @@ A few specific items remain unresolved before we can proceed. We would be gratef
 
 4. Negative Endurance alpha. The Endurance subscale shows Cronbach's alpha = -.414 because its two items correlate negatively (r = -.204, N = 21), which SPSS flags as violating reliability-model assumptions. Please add a brief note explaining this cause in the text or Table 2 note.
 
-5. "Open Code" badge and Zenodo record. Your revised preprint record (https://doi.org/10.5281/zenodo.24848860) resolves as a valid Zenodo Preprint (v2, CC BY 4.0), but its public metadata does not currently list the SPSS output or syntax files. Please confirm that the SPSS output and syntax files are directly downloadable from that Zenodo record as stated in the cover letter.
+5. "Open Code" badge and Zenodo record. Your revised preprint record (https://doi.org/10.5281/zenodo.24848860) resolves as a valid Zenodo Preprint (v2, CC BY 4.0), but its public metadata does not currently list the SPSS output or syntax files. Please confirm that the SPSS output and syntax files are directly downloadable from that Zenodo record as stated in the manuscript.
 
 6. Author Contributions (CRediT) statement. While the other declaration sections were added to the manuscript body, a CRediT / author-contribution statement is still absent from the manuscript itself (single author). Please add a brief single-author CRediT statement to the manuscript.
 
@@ -71,7 +71,7 @@ Thank you for taking on this submission. Below is our updated initial editorial 
    - AQS–search correlations are all non-significant (two-tailed Spearman's rho, corrected 2026-12-05).
 
 3. Reproducibility check after pre-review revision (2026-12-08/09)
-   - Resolved from Check 1: declaration sections (funding, COI, data availability, AI use) added to manuscript; preprint DOI fixed to 10.5281/zenodo.24848860 (resolves, v2, CC BY 4.0); correlations clarified and corrected as two-tailed Spearman's rho (NONPAR CORR /PRINT=SPEARMAN TWOTAIL); full retrospective G*Power protocol supplied (f = 0.35, alpha = .05, achieved power = .88; correlation sensitivity min |r| = .556 at N = 22); malformed reference DOI prefixes and copy-edits fixed; Supplementary Tables S1 & S2 and point-by-point response to prior Infancy reviews supplied.
+   - Resolved from Check 1: declaration sections (funding, COI, data availability, AI use) added to manuscript; preprint DOI fixed to 10.5281/zenodo.24848860 (resolves, v2, CC BY 4.0); correlations clarified and corrected as two-tailed Spearman's rho (NONPAR CORR /PRINT=SPEARMAN TWOTAIL); full retrospective G*Power protocol supplied (f = 0.35, alpha = .05, achieved power = .88; correlation sensitivity min |r| = .556 at N = 22); malformed reference DOI prefixes and copy-edits fixed; Supplementary Tables S1 & S2 supplied.
    - Verified against SPSS v30 output (AUSGABE.htm / SPSS output with syntax.spv): Wilcoxon, delay descriptives/quartiles, Fisher's exact, McNemar, Mann-Whitney order checks, and all 6 Cronbach's alphas (.653 / .298 / .501 / .619 / .615 / -.414) match SPSS.
    - Three Table 2 correlation errors found in the revised manuscript: Person delay x Sociability printed .626 (SPSS rho = .263, p = .238 — transcription error); Positive Affect x Proximity printed .62** (SPSS rho = -.618**, p = .002 — wrong sign); Endurance x Proximity printed .18 (SPSS rho = -.180, p = .435 — wrong sign).
    - Minor remaining administrative/reporting items: state N = 18 for Wilcoxon r = .55; note listwise N = 20 for Overall/Proximity/Sociability alphas; explain negative Endurance alpha (r = -.204); confirm SPSS code/output files are downloadable from Zenodo 10.5281/zenodo.24848860; add a single-author CRediT statement; confirm consistent use of "...corrected 2026-12-05.sav".
@@ -115,8 +115,7 @@ Please consider the following:
 
 1. Add the declaration sections to the manuscript. The funding, conflict-of-
    interest, data-availability, AI-use and author-contribution (CRediT)
-   statements are currently only in the cover letter. For our records they
-   should appear in the manuscript itself.
+   statements are missing from the manuscript. Please add them there.
 
 2. Clarify the correlation p-values in Table 2. The p-values for the AQS
    correlations appear to be one-tailed (e.g. Sociability r = .31 is reported
@@ -129,10 +128,10 @@ Please consider the following:
 
 3. Complete the power-analysis reporting. The G*Power analysis is reported
    without an alpha level or an effect-size metric. Please add these, and
-   make explicit (as you have done in the cover letter) that the analysis was
+   make explicit that the analysis was
    conducted retrospectively and was not used to determine the sample size.
 
-4. Fix the preprint DOI. The preprint you cite in the cover letter
+4. Fix the preprint DOI. The preprint DOI you gave us
    (10.5281/zenodo.24321381) does not resolve (HTTP 404). Please
    publish/correct the preprint or remove the reference to it.
 
@@ -150,11 +149,7 @@ Please consider the following:
    White-British" (missing space) and "At least one parent with a university
    degree in 64% of families" (ungrammatical).
 
-7. Prior reviews. The file "Infancy reviews.pdf" in the submission is empty
-   (0 bytes). If you intended to include the prior reviews for context, please
-   re-upload the file.
-
-8. Data and code availability. We note that the participant-level data cannot
+7. Data and code availability. We note that the participant-level data cannot
    be shared (parental consent was not obtained) and that no analysis code is
    available. This is a genuine constraint and you have been transparent about
    it. Please confirm in the manuscript's data-availability statement that the
@@ -226,8 +221,7 @@ proceed with full context.
      note stating "two-tailed".
    - P2 SHK-004: power analysis retrospective (disclosed) and incomplete
      (no alpha, no effect-size metric).
-   - P3 SHK-005: preprint DOI 10.5281/zenodo.24321381 broken (404) — cover
-     letter only.
+   - P3 SHK-005: preprint DOI 10.5281/zenodo.24321381 broken (404).
    - P3 SHK-006: 8 reference DOIs have a malformed DOI prefix.
    - P3 SHK-008: misplaced/duplicated citation block at the start of the
      Participants section (plus minor "was73%" copy-edit).
@@ -245,7 +239,7 @@ proceed with full context.
    - The study was an undergraduate project from 2011-2012, retrospectively
      framed as a replication; the power analysis is retrospective.
    - Sample is small (N = 22) and the AQS subscales have low/uneven internal
-     consistency (Cronbach's alphas added per the prior review), so the null
+     consistency (see the Cronbach's alphas), so the null
      correlations should be read as low-power.
 
 5. Checks that were NOT performed (please label accordingly)
@@ -254,8 +248,6 @@ proceed with full context.
      Screener, and PubPeer author screening were not run.
    - The data and code were not available, so no independent re-analysis of
      the results was performed; only the internal consistency was verified.
-   - The prior Infancy reviews could not be read (Infancy reviews.pdf is
-     0 bytes).
    - The ReproCrowd certification bundle was not produced; the ReproAI report
      is provided instead.
 
