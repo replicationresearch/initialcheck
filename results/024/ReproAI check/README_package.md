@@ -48,7 +48,7 @@ cannot be independently recomputed. What was verified:
 | SHK-002 | P1 | No analysis code (SPSS) |
 | SHK-003 | P2 | One-tailed correlation p-values (Table 2) |
 | SHK-004 | P2 | Retrospective + incomplete power analysis |
-| SHK-005 | P3 | Broken preprint DOI (cover letter; 10.5281/zenodo.24321381) |
+| SHK-005 | P3 | Broken preprint DOI (10.5281/zenodo.24321381) |
 | SHK-006 | P3 | Reference DOI formatting errors |
 | SHK-008 | P3 | Misplaced/duplicated citation block (Participants section) |
 

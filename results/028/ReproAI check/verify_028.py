@@ -236,8 +236,6 @@ def main() -> None:
         "bipoc_0_pct": round(float((df["BIPOC"] == 0).mean() * 100), 4),
         "gender_0_n": int((df["gender"] == 0).sum()),
         "gender_0_pct": round(float((df["gender"] == 0).mean() * 100), 4),
-        "gender_1_n": int((df["gender"] == 1).sum()),
-        "gender_2_n": int((df["gender"] == 2).sum()),
         "lgbtq_1_n": int((df["LGBTQ"] == 1).sum()),
         "lgbtq_1_pct": round(float((df["LGBTQ"] == 1).mean() * 100), 4),
         "age_n": int(df["age"].notna().sum()),
@@ -444,12 +442,12 @@ def main() -> None:
         "psqi_ge5_pct_valid": round(float((valid_psqi >= 5).mean() * 100), 4),
         "psqi_ge5_pct_total": round(float((valid_psqi >= 5).sum() / len(df) * 100), 4),
         "hab_sleep_eff_gt100_n": int((df["hab_sleep_eff"] > 100).sum()),
-        "unmapped_sleep1_ids": [
-            int(x) for x in df.loc[df["Sleep_1"].notna() & ~df["Sleep_1"].isin(list(range(16, 25))), "ID"]
-        ],
-        "unmapped_sleep3_ids": [
-            int(x) for x in df.loc[df["Sleep_3"].notna() & ~df["Sleep_3"].isin([1, 2, 3, 4, 5, 6, 7, 8, 9, 12]), "ID"]
-        ],
+        "unmapped_sleep1_n": int(
+            (df["Sleep_1"].notna() & ~df["Sleep_1"].isin(list(range(16, 25)))).sum()
+        ),
+        "unmapped_sleep3_n": int(
+            (df["Sleep_3"].notna() & ~df["Sleep_3"].isin([1, 2, 3, 4, 5, 6, 7, 8, 9, 12])).sum()
+        ),
     }
 
     t1_vars = [
@@ -514,7 +512,6 @@ def main() -> None:
         "valid_c5_n": int(both_c5.sum()),
         "c5_changed_n": int(changed_mask.sum()),
         "c5_changed_pct": round(float(changed_mask.sum() / both_c5.sum() * 100), 4),
-        "c5_changed_ids": [int(x) for x in df.loc[changed_mask, "ID"]],
         "shipped_psqi_sum": {
             "n": int(len(valid_psqi)),
             "mean": round(float(valid_psqi.mean()), 6),
@@ -678,7 +675,7 @@ def main() -> None:
             },
         }
 
-    # SMCSQ floor percentages, age quantiles, and gender == 1 uniqueness check
+    # SMCSQ floor percentages, age quantiles, and small demographic cells
     s_online = df["active_sm_online"].dropna()
     online_item_pct1 = {
         c: round(float((df[c].dropna() == 1).mean() * 100), 4) for c in online_cols
@@ -717,11 +714,9 @@ def main() -> None:
             "max": round(float(age_q[4]), 6),
             "unique_2dec_values_n": int(s_age.nunique()),
         },
-        "gender_cell_check": {
-            "gender_0_n": int((df["gender"] == 0).sum()),
-            "gender_1_n": int((df["gender"] == 1).sum()),
-            "gender_2_n": int((df["gender"] == 2).sum()),
-            "singleton_gender_1_ids": [int(x) for x in df.loc[df["gender"] == 1, "ID"]],
+        # Report only whether small cells exist, never which case they contain.
+        "demographic_cell_check": {
+            "smallest_cell_below_5": bool(df["gender"].value_counts().min() < 5),
         },
     }
 
@@ -734,16 +729,12 @@ def main() -> None:
     df_t6_cc = df[burn_complete]
 
     sensitivity_complete_case = {
-        "partial_sum_ids": {
-            "phq_incomplete_ids": [
-                int(x) for x in df.loc[~phq_complete & df["PHQ_sum"].notna(), "ID"]
-            ],
-            "ders_subscale_incomplete_ids": [
-                int(x) for x in df.loc[~ders_sub_complete & df["DERS_full_scale_sum"].notna(), "ID"]
-            ],
-            "burnout_incomplete_ids": [
-                int(x) for x in df.loc[~burn_complete & df["burnout_total_sum"].notna(), "ID"]
-            ],
+        "partial_sum_n": {
+            "phq_incomplete_n": int((~phq_complete & df["PHQ_sum"].notna()).sum()),
+            "ders_subscale_incomplete_n": int(
+                (~ders_sub_complete & df["DERS_full_scale_sum"].notna()).sum()
+            ),
+            "burnout_incomplete_n": int((~burn_complete & df["burnout_total_sum"].notna()).sum()),
         },
         "Table2_int_sx_complete": run_ols(df_t2_cc, "int_sx", x_cols),
         "Table4_DERS_complete": {

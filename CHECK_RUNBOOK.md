@@ -1,4 +1,4 @@
-# R2 Initial Editorial Check — Runbook (v1.0)
+# R2 Initial Editorial Check — Runbook (v2.0)
 
 This is the standard operating procedure for running the *Replication Research*
 (R2) initial editorial check on a new submission, so anyone can run it and know
@@ -25,7 +25,8 @@ For each submission we produce:
 5. **ReproAI reproducibility check** — does the shipped code/data reproduce the
    paper's numbers?
 6. **Completed Initial Editorial Assessment Form** (`Initial Checks _ R2.docx`).
-  7. **Editorial assessment** + **author email** (send-back or AE-assignment).
+  7. **Editorial assessment** + **author email** (send-back and AE-assignment),
+     both labelled as written by an AI.
   8. **`OUTCOMES.html`** — a single summary page linking to the manuscript, every
      check report, a one-line result for each, the desk-stage signal, the editorial
      summary sections (e.g. "Results" and "Prereg vs reported comparison"), and the
@@ -67,6 +68,7 @@ initialcheck\
     build_outcomes.py              # OUTCOMES.html generator
     annotate_manuscript.py         # ANNOTATED_manuscript.html generator
     build_site.py                  # rebuilds the browseable site from results/
+    check_release.py               # checks a result folder before it is published
     findings_template.json
     NOT_CHECKED.md                 # the "what I did NOT check" template
   results\
@@ -100,6 +102,23 @@ Work on a copy (in a git-ignored temp folder), then copy the finished outputs in
 ## 3. Step-by-step
 
 ### Step 0 — Prepare
+1. **May this submission be checked?** No check and no folder if it is declined,
+   withdrawn or desk-rejected. If it looks like a desk reject to you (for example
+   no replication, no reproduction and no replication method), stop and tell the
+   editor in chat.
+2. **Set confidential files aside:** cover and response letters, earlier reviews
+   and decisions, reviewer suggestions, OJS exports. Take the preprint link from
+   them if you need it, then leave them alone (AGENTS.md §4.1).
+3. **Look for tracked changes and comments** in the manuscript file. Such a file is
+   never published.
+4. **Check the tools:**
+   ```
+   <venv-python> _tools\check_release.py --preflight
+   ```
+   This prints which paths and keys are set, never their values. If a tool is
+   missing or fails later, the rows it covers are `NOT CHECKED` with the reason.
+   Do not guess what it would have found.
+
 Create `results\<submission-id>\`. Copy the blank template
 (`Initial Checks _ R2 (blank template).docx`, in the repo root) into it, and keep
 the original template untouched elsewhere. Work on a copy of the submission in a
@@ -249,9 +268,26 @@ full legal review.
 - **Do not proceed with a live run or reimplementation that would violate those
   terms.** If a restriction blocks a check, record that check as NOT CHECKED (or
   "would require permission") and say why in the assessment.
-- **Record the finding** in `Editorial_Assessment.md` (Section 1 or the checks
-  table) and in `findings.json` (a `rows` entry, e.g. `"Data License / Use
-  Terms"`), and flag any AI-use restriction to the handling editor.
+- **Record the finding** in `Editorial_Assessment.md` and in `findings.json` (an
+  `outcomes` section "Licences and data use"), and flag any AI-use restriction to
+  the handling editor.
+- **Look up the preprint licence and publish accordingly.** Take it from the
+  preprint server or the DOI record (Crossref, DataCite), not from memory, and
+  write it into `findings.json` → `preprint` (`doi`, `license`, `source`).
+
+  | Preprint licence | `manuscript.pdf` | `ANNOTATED_manuscript.html`, `metacheck_run\manuscript.xml` |
+  |---|---|---|
+  | CC0, CC BY, CC BY-SA, CC BY-NC, CC BY-NC-SA | publish | publish |
+  | CC BY-ND, CC BY-NC-ND | publish | keep local |
+  | none, unknown, all rights reserved, arXiv default licence | keep local | keep local |
+
+  "Keep local" means: leave the file in `submission_tmp\` and link the DOI. Do the
+  same with all three files if the submitted version differs from the public
+  preprint, and name both versions in the assessment.
+- **Look for personal details in the shared data:** names, email or IP addresses,
+  free text, exact dates or places, rare combinations. The public files only say
+  "Please check the shared data for identifying information". Give the editor the
+  details in chat.
 
 ### Step 3 — ReproAI reproducibility check
 The full check lives in the external ReproAI package (`config.json` → `reproai_dir`,
@@ -267,20 +303,20 @@ packages (`emmeans`, `lme4`, `lmerTest`, `effectsize`, `tidyverse`, `patchwork`,
 install any missing ones with `install.packages(...)`. Run the author's analysis
 end-to-end from the raw data (work on a copy in `exec_check/`), verify the
 raw→clean pipeline regenerates the shipped processed file, and dump every
-statistic (see the ReproAI package's worked examples, e.g. `R2 Kaicher\exec_check\run_and_dump.R`).
-This is
-far stronger than a Python reimplementation, which can disagree with the
-author's exact tool (e.g. a standard Type II/III ANOVA vs `emmeans::joint_tests()`
-— the Kaicher case, where Python gave F≈8.66/8.05 but the author's `joint_tests()`
-correctly gives 6.774/7.341). If a Python-only reimplementation was used, note
-clearly that a live R run is the confirmatory step.
+statistic. This is stronger than a Python reimplementation alone, which can
+disagree with the author's exact tool (e.g. a standard Type II/III ANOVA vs
+`emmeans::joint_tests()`). If a Python-only reimplementation was used, note
+clearly that a live R run is the confirmatory step. **A match with the author's
+tool only shows that the number was copied correctly.** Whether the test itself
+is right is a separate question: check the unit of analysis and the error term
+(Step 4b) before you call a value correct.
 
 **The initial check must go beyond "the code runs and the numbers recur."**
 Four failure modes are easy to miss because the script + clean file are mutually
 consistent, so the initial check must explicitly look for them (all defined in
 `REPRO_STANDARDS.md` §2–§3):
 
-1. **Raw→clean label/mapping swap (Leistner ADV-001, P0/P1).** When a package
+1. **Raw→clean label/mapping swap (P0/P1).** When a package
    ships both a raw export and a "clean" file, do **not** assume the clean
    column/block labels are right. Re-derive the mapping by value, then verify the
    *semantic* labels (condition/block/timepoint/item order) against **≥2
@@ -289,12 +325,12 @@ consistent, so the initial check must explicitly look for them (all defined in
    clean file's own internal consistency. A block labelled with the *opposite*
    condition relative to the authors' own RENAME **and** to the clean file's own
    other blocks is a P0/P1 even if every manuscript number reproduces.
-2. **"Runs-and-reproduces-but-semantically-wrong" model spec (van der Wel
-   run_pubbias.R, P1/P2).** Check **which** quantity each model is fed (e.g. a
+2. **"Runs-and-reproduces-but-semantically-wrong" model spec (P1/P2).**
+   Check **which** quantity each model is fed (e.g. a
    PET/PEESE publication-bias regression fed the *unstandardized* `SE` instead of
    the *standardized* effect-size SE). Re-derive the formula from the paper's
    Methods and sanity-check the sign/magnitude against the paper's own conclusion.
-3. **Stale / version-mismatched artifacts (van der Wel ADV-001, P3).** Compare the
+3. **Stale / version-mismatched artifacts (P3).** Compare the
    shipped output files' dates against their source and the manuscript version; a
    shipped `.html`/`.Qmd` older than a corrigendum or its own source is a finding.
 4. **Both sides reported with a method note.** No bare "cannot verify" — every
@@ -333,6 +369,139 @@ shipped analysis script.
    "Preregistration vs. reported study" section) and, if needed, in the author
    email.
 
+### Step 4b — What no tool checks for you
+Answer both lists in `findings.json` → `outcomes` (one section each) and in the
+assessment. Give a quote and a page for every answer. "Not stated in the
+manuscript" is a valid answer and often a finding.
+
+**Replication core** (every replication and reproduction)
+1. **Original claim:** which claim of which study is tested? Citation and page.
+2. **Original result:** test statistic, effect size and 95% CI, with the source.
+   If you did not open the original article, write "as cited in the manuscript".
+3. **Type and deviations:** close replication, conceptual replication or
+   reproduction? List every deviation in sample, materials, measures, design and
+   analysis. Do the authors report and justify all of them?
+4. **Success criterion:** when does the study count as a successful replication,
+   and was that fixed before the results were known?
+5. **Sample size:** how is it justified, and for which effect size?
+6. **Independence:** does the manuscript say whether authors of the original study
+   were involved?
+7. **Other replications:** which ones exist (FLoRA module of ChetaMeck, your own
+   search), and does the manuscript cite them?
+
+**Analysis checks** (also when the code runs and every number matches)
+1. **Unit of analysis.** Count the independent units (people, dyads, classes,
+   studies) and compare them with the error df of every central test. Repeated
+   measurements of a unit need a within-unit error term, cluster-robust standard
+   errors or a mixed model with random slopes for within-unit factors. If the
+   error df are far above the number of units, recompute the test with the right
+   error term and report both results. Example: 40 people rate 10 items in each of
+   2 conditions. A test with 798 error df treats all 800 ratings as independent.
+   The paired test has 39.
+2. **Quantity in the model.** Each model gets the variable the methods describe
+   (e.g. a standardized effect together with its own standard error).
+3. **Labels.** Conditions, groups and time points mean the same in raw data,
+   processed data, code and text.
+4. **Versions.** Output files, code and manuscript belong to the same version.
+5. **Claims against tests.** For every claim in title, abstract and conclusion,
+   name the test behind it. "No effect" needs an equivalence test, a Bayes factor
+   or a narrow CI, "stronger than" needs a direct comparison, and "replicated"
+   needs the success criterion from above.
+6. **Impossible values.** Means and percentages that do not fit N, group sizes that
+   do not add up, df that do not fit the model, SDs the scale does not allow.
+
+### Step 4c — Rate severity, status and signal
+These tables decide, not your overall impression. If a case does not fit, take the
+closest line and say so in the assessment.
+
+**1. Severity of a finding** (every register, whichever tool wrote it)
+
+| Severity | When |
+|---|---|
+| P0 | The data for a main result are missing (data and code both missing is one P0). Shipped code for a main result does not run. A main number cannot be true. |
+| P1 | The data are there, but the code for a main result is missing. A main result does not reproduce. A central test is wrong, for example because of the unit of analysis, even if the code reproduces it. |
+| P2 | A secondary result does not reproduce. Text and tables contradict each other. A method is described wrongly. |
+| P3 | Small problems such as paths, README, rounding, typos. Restricted data, if the reason is documented and a synthetic dataset or an access route exists. |
+| NOTE | Context that needs no action. |
+
+Every register entry has `id`, `severity`, `title`, `evidence` (or `detail`) and
+`status`. New entries are `"open"`, and an entry without a status counts as open.
+Close an entry only if you checked the fix yourself or the editor tells you to.
+Never delete it. Set `"status"` to `"resolved"` or `"rejected"` and add
+`"resolved_on"` (YYYY-MM-DD), `"resolved_by"` (agent and model, or the editor) and
+`"resolution"` (what you compared and what came out).
+
+Before you write the texts, collect the open P0 and P1 entries from **all**
+registers in the result folder, including earlier versions and checks by other
+models. Each of them is named with its ID in `findings.json` (`summary` or
+`outcomes`), in the assessment and in the email. If you think one is wrong,
+recompute it and close it as `"rejected"`. Never leave it out silently. No P0 or
+P1 may be open when the article is accepted.
+
+**2. Status of a form row**
+
+| Status | When |
+|---|---|
+| `MET` | The requirement is met. |
+| `REVISE` | The point blocks peer review for one of the reasons below. The comment ends with `Blocks review: <reason>`. |
+| `LATER` | The point should be improved, but reviewers can work without it. |
+| `NOT CHECKED` | The check did not run. The comment gives the reason. |
+| `N/A` | The row does not apply to this article type (table 4). |
+
+Reasons for `REVISE`, and no others:
+- a P0 or P1 finding is open;
+- a required statement or link is missing: ethics approval or exemption, informed
+  consent, conflicts of interest, funding, AI use, CRediT roles, 21-word
+  statement, data, code and materials in an archive with a DOI (or the reason why
+  not), public preprint, author names (open peer review), Social Impact &
+  Responsibility section;
+- a central result cannot be judged because the test statistic, df, effect size or
+  95% CI is missing, or a central comparison was never tested;
+- the authors do not disclose a deviation from the preregistration;
+- there is a privacy, licence or consent problem.
+
+Typical `LATER` points: *p*-value format and missing df outside the central
+results, additional robustness checks, single wrong references or DOIs, a Social
+Impact section that stays generic, wording.
+
+**3. Which row?** One problem goes into one row. Other rows only refer to it.
+
+| Problem | Row |
+|---|---|
+| Dead or mistyped link | URL Integrity |
+| Repository is private, request-only or shared through a view-only link | OSF / Repository Links |
+| Files without an archive and DOI (only GitHub, a personal website or OJS) | Data Repository Standards |
+| Data or codebook, code, materials missing or incomplete | Data Transparency, Analytic CodeTransparency, Materials Transparency |
+| Supplement missing, not cited or without DOI | Supplementary Materials |
+| No public preprint | Open Access Availability (Preprint) |
+| Masked manuscript, 21-word statement or reporting guideline missing | Peer Review Transparency |
+| Registration missing, too late or not linked | Study Registration |
+| Undisclosed deviation in the procedure, in the analysis | Study Protocol, Analysis Plan |
+| Test statistic, df, *p*-value, wrong error term | Statistical Reporting Issues |
+| Effect size or confidence interval | Effect Size Reporting |
+
+"Run through Problematic Paper Screener" and "Screen authors on Pubpeer" need a
+person. Set both to `NOT CHECKED`. Never publish search results about authors.
+
+**4. Rows that do not apply**
+
+| Article type | `N/A` | Needed instead |
+|---|---|---|
+| Stage 1 Registered Report | Data Transparency, Statistical Reporting Issues, Effect Size Reporting (except for pilot data) | code of the power analysis, complete analysis plan |
+| Methods or tool paper without human data | Ethical Approval, Study Registration, Study Protocol, Analysis Plan | versioned software with a licence |
+| Reproduction with public data | Ethical Approval, Materials Transparency | licence and source of the original data |
+| Replication with new data | none | complete replication core (Step 4b) |
+
+**5. Desk-stage signal.** The first line that applies wins.
+
+| | Condition | Signal | Recommend |
+|---|---|---|---|
+| 1 | Scope or discipline needs a decision by the Editor-in-Chief | `WITHIN_SCOPE_PENDING_DISCIPLINE_DECISION` | editor decides |
+| 2 | Data or code for a main result are missing or do not run | `WITHIN_SCOPE_BUT_SEND_BACK_FOR_DATA_AND_CODE` | Option A |
+| 3 | Another P0 or P1 is open, or an integrity or ethics problem is unsolved | `BORDERLINE_SCOPE_OR_TRANSPARENCY` | Option A |
+| 4 | At least one `REVISE` | `WITHIN_SCOPE_MINOR_REVISION_BEFORE_REVIEW` | Option A |
+| 5 | No `REVISE` | `CLEARLY_WITHIN_SCOPE_FOR_REVIEW` | Option B |
+
 ### Step 5 — Fill the editorial form
 1. Create `findings.json` in the result folder (copy `_tools\findings_template.json`
    and complete each of the 25 rows with a status and a nonempty comment).
@@ -350,34 +519,56 @@ shipped analysis script.
    edited in place.
 
 ### Step 6 — Editorial assessment + email
-Write `Editorial_Assessment.md` and `Email_to_authors.txt` from the findings,
-using `_tools\Email_to_authors_template.txt` as the canonical format (keep a
-short preamble line above the first `===...===` divider in `Email_to_authors.txt`
-so `build_site.py` parses both options cleanly). **Important — plain text only in
-`Email_to_authors.txt`:** editors copy and paste the email directly into OJS's
-email composer, which does not parse Markdown and renders grave accents (`` ` ``)
-as stray floating marks above adjacent letters; never use Markdown backticks
-(`` `...` ``), `**bold**`, or `*italic*` markers in `Email_to_authors.txt` (use
-standard double quotes `"..."` for filenames or verbatim quotes instead). The
-email has two variants:
-**A** send-back (numbered `REVISE` changes before open peer review, with no blank
-lines inside a numbered item and one blank line before the sign-off) and **B**
-assign-to-associate-editor (findings, `LATER` items for peer review, and checks
-not performed).
+**`Editorial_Assessment.md`** contains what the editor needs for a decision. Tool
+output stays in the linked reports. Parts, in this order:
+1. Header: title, submission ID, preprint DOI and licence, version checked, the
+   line `**Assessment date:** YYYY-MM-DD` (exactly this spelling, the site reads
+   it) and `**Checked by:** [coding agent], [model] (AI)`.
+2. AI use: "This assessment was written by an AI agent following the standardized
+   R2 initial check. AI makes mistakes. This is not the editorial decision, and no
+   person has confirmed the findings unless the sign-off below says so."
+3. Signal and the rule behind it (Step 4c), then every open P0 and P1 with its ID.
+4. What blocks peer review, then what can wait (`LATER`).
+5. Replication core, preregistration vs. reported study, reproducibility,
+   automated checks.
+6. What I did NOT check (`_tools\NOT_CHECKED.md`).
+7. The sign-off. Copy it as it is, only a person may fill it in:
+   ```
+   ## Editor sign-off
+   - Full manuscript read independently of this check: pending
+   - Decision made and email sent: pending
+   - Name and date: pending
+   ```
 
-**Required Option A opening style:** Open Option A with a warm, direct paragraph
-modeled on the following template (adjusting the final sentence if the list has
-only 1–2 brief items):
-
-> Thank you for submitting "[Manuscript Title]" to Replication Research. Your
-> [close replication / conceptual replication / computational reproduction /
-> close replication and extension] of [Target Author (Year)] fits the journal's
-> scope well. We have completed our initial editorial assessment (for details see
-> https://zenodo.org/records/18229852) and would like you to revise the following
-> points before we send it out for peer review. Please submit your revised
-> manuscript alongside a point-by-point response letter in the journal system and
-> update the preprint accordingly. I understand that this is quite a long list,
-> please do not hesitate to reach out if anything is unclear.
+**`Email_to_authors.txt`** is a filled copy of
+`_tools\Email_to_authors_template.txt`. Always write both options, **A** send-back
+to the authors and **B** briefing for the associate editor, and name the
+recommended one in the preamble above the first `===...===` divider
+(`build_site.py` needs the preamble and both option headings).
+- **AI use.** Keep the paragraph on AI use in both options and fill in agent,
+  model and date. R2 asks its authors to disclose AI use, so the journal does the
+  same.
+- **Option A** lists the `REVISE` points, most important first, at most 10 points
+  and about 900 words. Combine related points. Each point says what to change and
+  where (page or section), in words that are clear without knowing the tools.
+  Open P0 and P1 findings carry their ID. No blank lines inside a numbered item,
+  one blank line after the last one. Below the list, `LATER` points follow as
+  short lines without numbers, marked as not urgent.
+- **Nothing blocks the review?** Then Option A has no numbered list. Open it with:
+  Thank you for submitting "[Title]" to Replication Research. Our initial
+  editorial assessment (for details see [link]) found nothing that has to change
+  before peer review. The paragraph on AI use and the `LATER` points stay.
+- **Option B** gives the associate editor the findings, the `LATER` points for
+  reviewers and the checks that were not performed.
+- **Links.** Link the result page
+  `https://www.replicationresearch.org/initialcheck/<submission-id>/` and the
+  checklist page from the template. If the result will not be published, leave out
+  the first link. Zenodo record 18229852 is the old form v1.01, do not link it.
+- **Plain text only.** Editors paste the email directly into OJS's email composer,
+  which does not parse Markdown and renders grave accents (`` ` ``) as stray
+  marks above adjacent letters. Never use Markdown backticks (`` `...` ``),
+  `**bold**` or `*italic*` in `Email_to_authors.txt`. Use double quotes `"..."` for
+  filenames and verbatim quotes.
 
 Always verify and include these journal-wide R2 editorial standards when writing
 `findings.json`, `Editorial_Assessment.md`, and `Email_to_authors.txt`:
@@ -390,11 +581,11 @@ Always verify and include these journal-wide R2 editorial standards when writing
   include degrees of freedom (`df`), central effects include 95% confidence
   intervals, and comparative claims ("more relevant/stronger than") are tested
   via formal contrasts (e.g. Steiger's *Z*, Wald contrasts) rather than comparing
-  significance levels.
+  significance levels. Gaps in a central result are `REVISE`, all others `LATER`.
 - **Substantive *Social Impact & Responsibility*:** Do not mark `MET` solely
   because a heading exists; verify the subsection engages concrete policy/societal
   implications and sample representation/equity rather than reading like a
-  generic concluding paragraph.
+  generic concluding paragraph. No section is `REVISE`, a generic one `LATER`.
 - **Synthetic data option:** When participant consent or ethics terms prohibit
   public raw-data sharing, recommend or verify a synthetic dataset (e.g. via
   <https://www.replicationresearch.org/synth/>, stored under
@@ -583,15 +774,36 @@ These are the concrete bottlenecks hit on the first run, with fixes:
 - [ ] Everything is under `results\<submission-id>\`; the original submission is
       untouched (work was done on a copy).
 - [ ] "What I did NOT check" listed explicitly.
-- [ ] `manuscript.pdf` (the public preprint) is in the result folder.
+- [ ] `manuscript.pdf` (the public preprint) is in the result folder, if the
+      preprint licence allows it (Step 2b). The licence is recorded in
+      `findings.json` → `preprint`.
+- [ ] Replication core and analysis checks answered (Step 4b), above all the unit
+      of analysis of every central test.
+- [ ] Severity, status and signal follow the tables in Step 4c. Every `REVISE`
+      says what blocks the review.
+- [ ] Every open P0 and P1 from every register is named with its ID in
+      `findings.json`, the assessment and the email.
+- [ ] The assessment and both email options say that an AI wrote them. The editor
+      sign-off is still "pending".
+- [ ] No file contains anything from confidential sources (AGENTS.md §4.1).
+- [ ] `_tools\check_release.py <submission-id>` passes. Remaining warnings are in
+      your final reply.
 
 ---
 
 ## 7. Publishing the result + the browseable site
 
-After a check, the result folder is committed and pushed. On push, the GitHub
+Publish only if the editor's request asks for it, and only after
+`_tools\check_release.py <submission-id>` passes (AGENTS.md §3). The result folder
+is then committed and pushed. On push, the GitHub
 Action `.github/workflows/pages.yml` runs `_tools\build_site.py`, which scans
 `results\` and rebuilds the site.
+
+**If a submission is declined or withdrawn later,** the site does not notice on its
+own. When the editor tells you, delete `results\<submission-id>\`, set its
+`bucket` in `_tools\sheet_status_cache.json` to `declined` or `withdrawn`, and
+push. That file is public: only `bucket`, `stage_website` and `published_doi`, no
+names and no reasons.
 
 - Site index (lists every checked submission):
   `https://www.replicationresearch.org/initialcheck/`

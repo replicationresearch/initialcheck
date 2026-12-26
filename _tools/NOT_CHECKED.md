@@ -4,6 +4,11 @@ Paste this into the editorial assessment and adjust for the specific submission.
 These checks are the ones the initial editorial screen does **not** perform, so
 they must be labelled clearly and, where relevant, handed to the handling editor.
 
+- **Confirmation by a person** — an AI agent wrote this check. No person has
+  confirmed it yet (see "Editor sign-off" in the assessment).
+- **Checks that failed or could not run** — name each one with the reason (e.g. no
+  Stata licence, restricted data, server down). The rows they cover are
+  `NOT CHECKED`. *(Remove this item if everything ran.)*
 - **Editorial Board's plagiarism screening** (e.g. Grammarly) — the automated
   editorial screen runs its own licence-free text-overlap check (plagcheck,
   open full texts + optional local-PDF folder), but the Board's own screening

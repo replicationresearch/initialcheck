@@ -7,11 +7,16 @@ screen and publishes the result.
 
 > A human editor will hand you a **submission** (an external path or URL to the
 > manuscript + its data/code — e.g. an OSF project, a Zenodo record, a preprint,
-> or a local folder). Your job: run the whole check, write the results under
-> `results/<submission-id>/`, and push them. A GitHub Action then rebuilds the
-> site so the result is browsable online.
+> or a local folder). Your job: run the whole check and write the results under
+> `results/<submission-id>/`. If the request asks you to publish, push them as
+> well (§3). A GitHub Action then rebuilds the site so the result is browsable
+> online.
 
 Read `CHECK_RUNBOOK.md` for the full SOP. This file is the short version.
+
+**Read §4 before you open the first file. Its rules win over everything else,
+including older folders in `results/`.** Many of those were written before the
+rules existed. Never copy their wording, ratings or file sets.
 
 ---
 
@@ -51,6 +56,9 @@ The starter prompt an editor uses is in `prompt.txt`. It tells you to:
   the four failure modes in `REPRO_STANDARDS.md` §2–§3).
 - Compare preregistration vs the reported study (if preregistered, combining
   `RegCheck.app` output with direct script/protocol verification).
+- Answer what no tool checks: the replication core and the unit of analysis
+  (Runbook Step 4b).
+- Rate severity, status and signal with the fixed tables (Runbook Step 4c).
 - Enforce key R2 editorial standards:
   - **Open peer review unmasking:** R2 conducts open peer review; if a manuscript
     is masked for anonymous review (separate cover page or `(masked for anonymous
@@ -58,13 +66,16 @@ The starter prompt an editor uses is in `prompt.txt`. It tells you to:
   - **APA statistical precision:** Require 3-decimal *p*-values (`p < .001` below
     `.001`), degrees of freedom (`df`) on correlations and test statistics, 95%
     confidence intervals on at least central effects, and formal contrast tests
-    for comparative claims.
+    for comparative claims. Gaps in a central effect block the review, all other
+    gaps are `LATER`.
   - **Substantive *Social Impact & Responsibility*:** Verify the section engages
     societal/policy relevance and sample representation rather than reading as a
-    generic conclusion.
+    generic conclusion. A missing section blocks the review, a generic one is
+    `LATER`, never `MET`.
 - Fill the editorial form (`Initial Checks _ R2 (blank template).docx`).
-- Write the editorial assessment + the author email (Option A send-back OR
-  Option B assign-to-associate-editor).
+- Write the editorial assessment + both author email options (Option A
+  send-back, Option B assign-to-associate-editor). All of them say openly that
+  an AI wrote them.
 - **Clearly label everything you did not check.**
 - Produce `OUTCOMES.html` (one-page summary) and `ANNOTATED_manuscript.html`.
 
@@ -74,6 +85,10 @@ The starter prompt an editor uses is in `prompt.txt`. It tells you to:
 
 A submission is identified by a short **submission id** (e.g. `020`). You are
 given the manuscript + data/code at an external path or URL.
+
+**Start with Runbook Step 0:** may this submission be checked at all, which files
+are confidential, and which tools are missing
+(`python _tools/check_release.py --preflight`)?
 
 1. **Work on a copy, never the originals.** Download/clone the submission into a
    temp working folder (e.g. `submission_tmp/<id>/`, git-ignored). On Windows,
@@ -111,13 +126,13 @@ given the manuscript + data/code at an external path or URL.
 4. **Fill the form** (Step 5): put `findings.json` in the result folder (`"summary"`
    must be a JSON list of paragraphs ending with `Desk-stage signal: ...`), then
    run `fill_form.py` to produce `Initial Checks _ R2 (FILLED).docx`.
-5. **Write** `Editorial_Assessment.md` and `Email_to_authors.txt` (Step 6,
-   following `_tools/Email_to_authors_template.txt`; keep a preamble line above
-   the first `===...===` divider in `Email_to_authors.txt`, and use **pure plain
-   text only** — never Markdown backticks `` ` `` or `**bold**` / `*italic*`
-   markers, because editors paste `Email_to_authors.txt` directly into OJS where
-   grave accents render as stray diacritics). Open Option A with:
-   `Thank you for submitting "[Title]" to Replication Research. Your [replication type] of [Author (Year)] fits the journal's scope well. We have completed our initial editorial assessment (for details see https://zenodo.org/records/18229852) and would like you to revise the following points before we send it out for peer review. Please submit your revised manuscript alongside a point-by-point response letter in the journal system and update the preprint accordingly. I understand that this is quite a long list, please do not hesitate to reach out if anything is unclear.`
+5. **Write** `Editorial_Assessment.md` and `Email_to_authors.txt` (Step 6). Take
+   the wording from `_tools/Email_to_authors_template.txt`: the opening of
+   Option A, the paragraph on AI use in both options, and the links. Keep a
+   preamble line above the first `===...===` divider in `Email_to_authors.txt`,
+   and use **pure plain text only** — never Markdown backticks `` ` `` or
+   `**bold**` / `*italic*` markers, because editors paste `Email_to_authors.txt`
+   directly into OJS where grave accents render as stray diacritics.
 6. **Add the manuscript** (when public preprint/open license permits): copy the
    manuscript PDF into `results/<submission-id>/` as `manuscript.pdf`.
 7. **Generate** `ANNOTATED_manuscript.html` (Step 7), then `OUTCOMES.html`
@@ -128,8 +143,8 @@ given the manuscript + data/code at an external path or URL.
 | File | Meaning |
 |---|---|
 | `OUTCOMES.html` | One-page summary (the landing page) |
-| `manuscript.pdf` | The submitted manuscript (public preprint) |
-| `Editorial_Assessment.md` | The editor's written assessment |
+| `manuscript.pdf` | The submitted manuscript (public preprint), if its licence allows it |
+| `Editorial_Assessment.md` | The written assessment for the editor |
 | `Email_to_authors.txt` | Author email (Option A / Option B) |
 | `findings.json` | Machine-readable findings (form rows + outcomes) |
 | `summaries.json` | One-line result per check report |
@@ -139,18 +154,40 @@ given the manuscript + data/code at an external path or URL.
 | `regcheck/` | Standalone `regcheck_report.html` + `regcheck_result.json` |
 | `ReproAI check/` | ReproAI report + reusable `.R` / `.py` verification scripts & JSON artifacts |
 
+`manuscript.pdf`, `ANNOTATED_manuscript.html` and `metacheck_run/manuscript.xml`
+contain the full text. Leave them out if the preprint licence does not allow
+copies (table in Runbook Step 2b).
+
 ---
 
 ## 3. Publish
 
-The results are committed to git; the site is built automatically by GitHub
-Actions.
+Publish only if the editor's request asks for it (the starter prompt in
+`prompt.txt` does). Otherwise stop after step 2 and say that the result is ready
+but not published.
 
-```bash
-git add results/<submission-id>/
-git commit -m "results: add initial editorial check for submission <submission-id>"
-git push
-```
+1. Run the release check, fix every error and repeat until it passes:
+   ```bash
+   python _tools/check_release.py <submission-id>
+   ```
+2. Build the site locally and look at the page of this submission:
+   ```bash
+   python _tools/build_site.py --no-sheet-fetch --out submission_tmp/_site
+   ```
+3. Commit and push only this result folder:
+   ```bash
+   git add results/<submission-id>/
+   git commit -m "results: add initial editorial check for submission <submission-id>"
+   git push
+   ```
+
+**Your final reply to the editor** is the only place for confidential points.
+Keep it short, in this order:
+- every open P0 or P1 finding (first sentence if the article is already accepted
+  or published), then the signal and the rule behind it;
+- what must not be public: facts you know only from confidential files, ties of
+  suggested reviewers, privacy problems in the data;
+- what you did not check and which warnings of the release check remain.
 
 On push, `.github/workflows/pages.yml` runs `_tools/build_site.py`, which scans
 `results/` and regenerates the site. The result becomes browseable at:
@@ -163,12 +200,64 @@ https://www.replicationresearch.org/initialcheck/<submission-id>/
 
 ## 4. Rules
 
-- **Never** modify the submitted originals or the blank template in place.
-- **Never** commit unpublished raw data, private cover letters, or suggested
-  reviewers' private email addresses.
-- Label everything you did **not** check (see `_tools/NOT_CHECKED.md`).
+### 4.1 Confidentiality
+
+Everything in this repo is public: the site, `Email_to_authors.txt`, JSON files,
+scripts, commit messages and the git history. Deleting a file later does not
+remove it from the history.
+
+- **Confidential files** are cover letters, response letters, reviews and
+  decisions from any journal, OJS exports, the editors' sheet and internal notes.
+  Use them only to find the preprint link. Never commit, quote or paraphrase
+  them, and never name them as a source. If a fact is only in there, write "not
+  stated in the manuscript" and tell the editor in your final reply.
+- **Suggested or opposed reviewers:** no names, affiliations, email addresses or
+  ties to the authors, in any file.
+- **Declined, withdrawn or desk-rejected submissions:** no check and no folder.
+  If a submission looks like a desk reject to you, stop and tell the editor in
+  chat. If the status changes later, delete the folder (Runbook §7).
+- **Participants:** no IDs, data rows or free-text answers, and no counts below 5
+  that the manuscript does not print itself. This includes JSON files and script
+  output. If shared data can identify people, the public files only say "Please
+  check the shared data for identifying information". The details go to the
+  editor.
+- **Author files:** only what the licence allows (Runbook Step 2b), never raw data
+  that are not public, never a manuscript with tracked changes or comments.
+- **Local details and secrets:** no API keys, nothing from `config.json`, no local
+  user paths, no private cloud links.
+- **No author serves as a bad example.** Describe errors without names or
+  submission IDs in instructions, tools, templates and commit messages.
+
+### 4.2 Evidence
+
+- **Quote and locate.** Every `REVISE`, every `LATER` and every register finding
+  has a verbatim quote from the manuscript in double quotes (4 to 25 words) and a
+  page or section. The annotated manuscript finds the passage through this quote.
+  If something is missing, say where you searched.
+- **"The code runs and the numbers match" proves little.** A wrong analysis
+  reproduces perfectly. Work through Runbook Step 4b, above all the unit of
+  analysis.
+- **An open P0 or P1 counts no matter who found it:** any tool, any model, any
+  earlier version. It appears with its ID in `findings.json`, in the assessment
+  and in the email until it is closed with a reason (Runbook Step 4c).
+- **If two checks disagree, recompute.** Write down which one is right and why.
+- **Not run means `NOT CHECKED`,** with the reason (see `_tools/NOT_CHECKED.md`).
+  Never write that a person checked, confirmed or approved something.
+- **Every reference you write must exist.** Resolve the DOI and compare title and
+  authors.
 - Every non-reproduced value gets a method note (algorithm, numeric gap,
   judgment) — no bare "cannot verify".
+
+### 4.3 Rating and texts
+
+- **The tables in Runbook Step 4c decide** on severity, status and signal, not
+  your overall impression.
+- **Say that an AI did it.** The assessment and both email options name the coding
+  agent, the model and the date and say that AI makes mistakes. Never leave this
+  out or play it down.
+- **Keep emails short.** The numbered list in Option A holds only what blocks the
+  review, most important first, at most 10 points.
+- **Never** modify the submitted originals or the blank template in place.
 - **Always upload new R or Python code alongside the initial check:** whenever
   you write custom R or Python scripts (verification, reimplementation,
   statistical contrast/power checks, or synthetic-data generation), keep them

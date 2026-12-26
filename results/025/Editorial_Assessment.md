@@ -40,7 +40,7 @@
 | References | ✅ Met | 5 references; **all verified against CrossRef** and correct (authors, journal, volume/issue/pages): Ioannidis 2005 (PLoS Medicine 2(8):e124), Kreichman et al. 2025 (Visual Cognition 33(6):353–370), Masarwa et al. 2022 (PNAS 119(4):e2119614119), Simmons et al. 2011 (Psychological Science 22(11):1359–1366), Weidemann & Kahana 2016 (Royal Society Open Science 3(4):150670). ChetaMeck's ref_consistency "red" (5 refs / 5 cited / 4 orphan) and ref_accuracy "yellow" are **GROBID parsing artifacts** — no real reference problem found by hand. |
 | Statistical reporting | ✅ Met | No statistical tests or p-values reported (no empirical results). ChetaMeck: no t/F tests, no p-values (na/green). |
 | Effect size reporting | ✅ Met | None reported (no empirical results). |
-| URL integrity | ✅ Met | Preprint DOI in the cover letter (10.31234/osf.io/yrdc2_v2) resolves (HTTP 200 → osf.io/yrdc2_v2). All 5 reference DOIs resolve to the correct articles (publisher 403s are bot-blocking, not dead links). No URLs in the main text. |
+| URL integrity | ✅ Met | Preprint DOI (10.31234/osf.io/yrdc2_v2) resolves (HTTP 200 → osf.io/yrdc2_v2). All 5 reference DOIs resolve to the correct articles (publisher 403s are bot-blocking, not dead links). No URLs in the main text. |
 | Retractions | ✅ Met | None found (no retraction warnings). |
 | OSF / repository links | ✅ Met | Preprint hosted on OSF (osf.io/yrdc2_v2, DOI 10.31234/osf.io/yrdc2_v2) and resolves. No data/code repository (none expected). |
 | Supplementary materials | ➖ N/A | None. Figure 1 (p.5) and Box 1 (p.6) are in the manuscript, embedded as **images** (screenshots) — content not machine-readable. |

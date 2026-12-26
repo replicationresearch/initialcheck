@@ -7,6 +7,8 @@
 **Assessment date:** 2026-10-30
 **Assessor:** AI-assisted editorial screen (metacheck v0.4.1.11 remote server + ChetaMeck v0.6.3 + plagiarism/text-overlap check v0.2.0 + **live R run** of the author's analysis on R 4.6.1)
 
+> **Superseded files.** The e-mail templates (`Email_to_authors.txt`) and the filled Word form predate the live R run in §6. Where they say a live run was not possible, this assessment and `findings.json` are current: the live run reproduced every reported statistic.
+
 ---
 
 ## 1. What the manuscript does (desk-stage classification)
