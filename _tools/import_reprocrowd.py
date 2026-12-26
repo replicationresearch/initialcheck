@@ -24,6 +24,8 @@ as recorded ("Judged by AI" unless a person endorsed it). Severities follow
 CHECK_RUNBOOK.md Step 4c (see ``SEVERITY`` and ``MAIN_SEVERITY``). That table
 treats main results differently, and only a reader of the paper knows which
 results are main, so name them with ``--main``. ``check_release.py`` asks for it.
+ReproCrowd's interpretation, run with ``_tools/prompts/reprocrowd_interpretation.md``,
+suggests them. The import shows the suggestion but does not apply it.
 
 A result whose only difference is its sign is a low-severity note, never a
 failure, when it is a contrast (ReproCrowd notes that the code prints it the
@@ -95,8 +97,6 @@ MAIN_SEVERITY = {
     "missing_data": "P0",             # the data for a main result are missing
     "entrypoint_failed": "P0",        # shipped code for a main result does not run
 }
-#: A "reproduced" headline is P2 if fewer than this share of the selected results was checked.
-MIN_COVERAGE = 0.8
 SEVERITY_ORDER = ["P0", "P1", "P2", "P3", "NOTE"]
 
 PACKAGE_LABEL = {
@@ -197,6 +197,15 @@ def find_packages(sources):
             raise SystemExit(f"{src}: neither a reproduction folder (paper.json) nor a ReproCrowd package")
         found.setdefault(track, src)
     return found
+
+
+def suggested_main(pkg):
+    """The main results that ReproCrowd's interpretation names, or None if it names none (see _tools/prompts)."""
+    notes = ((read_json(pkg / "interpretation.json") or {}) if pkg else {}).get("scope_and_limitations") or []
+    for note in notes:
+        if str(note.get("topic") or "").strip().lower() == "main results":
+            return sorted(set(note.get("target_ids") or []))
+    return None
 
 
 def engine_version(packages):
@@ -472,8 +481,8 @@ def map_computational(pkg, reg, checks, main=None):
     total = verdict.get("total_targets") or len(claims)
     main_unchecked = sorted(c.get("target_id") for c in claims if c.get("target_id") in main_ids
                             and c.get("status") in ("unverifiable_blocked", "different_specification"))
-    low_coverage = total and checked < MIN_COVERAGE * total
-    if kind == "verdict_reproduced" and (low_coverage or main_unchecked):
+    no_main = main is not None and not main_ids  # --main none: the selected results miss the main ones
+    if kind == "verdict_reproduced" and (no_main or main_unchecked):
         kind = "verdict_partial"
     headline = (f"{label} ({judged}): {reproduced} of {checked} checked results reproduced, "
                 f"{failed} did not, {unchecked} not checked")
@@ -485,8 +494,10 @@ def map_computational(pkg, reg, checks, main=None):
               f"{counts.get('verified', 0)} reproduced exactly, {counts.get('verified_within_rounding', 0)} within "
               f"rounding, {failed} did not reproduce, {counts.get('different_specification', 0)} computed to a "
               f"different specification, {counts.get('unverifiable_blocked', 0)} could not be checked."]
-    if low_coverage:
-        detail.append(f"Only {checked} of {total} selected results were checked, so the verdict covers a part of the paper.")
+    if total and checked < total:
+        detail.append(f"{checked} of {total} selected results were checked, so the verdict covers a part of the paper.")
+    if no_main:
+        detail.append("No main result of the paper is among the selected results, so the verdict says nothing about them.")
     if main_unchecked:
         detail.append(f"Main results that were not checked: {', '.join(main_unchecked)}.")
     if sign_failed:
@@ -891,6 +902,7 @@ def build_register(packages, package_name="", title="", main=None, version="", p
         "rules": "ReproCrowd verdict, comparison, attempts and descriptive policies as recorded in each file; "
                  "severities from _tools/import_reprocrowd.py",
         "main_results": main,
+        "main_results_suggested": suggested_main(packages.get("original_code")),
         "checks": checks,
         "findings": findings,
         "summary_counts": counts,
@@ -958,6 +970,9 @@ def main(argv=None):
         print(f"  note: {note}")
     if main_results is None and checks.get("computational", {}).get("package_status"):
         print("  to do: name the main results with --main (or --main none), so that Step 4c can be applied")
+    suggested = register["main_results_suggested"]
+    if suggested is not None and suggested != main_results:
+        print(f"  ReproCrowd's interpretation suggests --main {','.join(suggested) or 'none'}; check it against the paper")
     for key in kept:
         print(f"  note: summaries.json keeps its existing line for {key}; it differs from the headline above "
               "(clear it to take the new one after a re-run)")

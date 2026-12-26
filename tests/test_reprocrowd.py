@@ -2,6 +2,7 @@
 import io
 import json
 from contextlib import redirect_stdout
+from pathlib import Path
 from unittest.mock import patch
 
 from lxml import html
@@ -353,17 +354,37 @@ class ReproCrowdTests(ToolTest):
                 self.assertEqual(found["severity"], special.get(code, "NOTE"))
                 self.assertEqual("not a problem with the submission" in found["detail"], code not in special)
 
-    def test_low_coverage_is_no_clean_verdict(self):
-        def reproduced(checked):
-            def change(v, c):
-                v.update(package_status="reproduced_original", total_targets=10, claims=[], counts={
-                    "verified": checked, "unverifiable_blocked": 10 - checked})
-            return change
-        for checked, severity in ((1, "P2"), (7, "P2"), (8, "NOTE"), (10, "NOTE")):
-            folder = self.paper(name=f"c{checked}")
-            self.edit_verdict(folder, reproduced(checked))
-            reg, _ = rc.build_register(rc.find_packages([folder]))
-            self.assertEqual(self.severities(reg)["RC-C-001"], severity, checked)
+    def test_reproduced_needs_checked_main_results(self):
+        # 1 of 200 results was checked, and it matched: ReproCrowd says "Reproduced"
+        claims = [{"target_id": f"T{n:03}", "status": "unverifiable_blocked" if n > 1 else "verified",
+                   "blocker_code": "unmapped" if n > 1 else None} for n in range(1, 201)]
+        folder = self.paper()
+        self.edit_verdict(folder, lambda v, c: v.update(
+            package_status="reproduced_original", total_targets=200, claims=claims, failed_required_scripts=0,
+            counts={"verified": 1, "unverifiable_blocked": 199}))
+        for main, severity in ((None, "NOTE"), (["T001"], "NOTE"), (["T001", "T002"], "P2"), ([], "P2")):
+            with self.subTest(main=main):
+                reg, _ = rc.build_register(rc.find_packages([folder]), main=main)
+                found = next(f for f in reg["findings"] if f["id"] == "RC-C-001")
+                self.assertEqual(found["severity"], severity)
+                self.assertIn("1 of 200 selected results were checked", found["detail"])
+
+    def test_interpretation_suggests_main_results(self):
+        folder = self.paper()
+        self.assertIsNone(self.run_import(folder)[1]["main_results_suggested"])
+        pkg = rc.find_packages([folder])["original_code"]
+        write(pkg / "interpretation.json", {"scope_and_limitations": [
+            {"topic": "Runtime", "target_ids": ["T009"]}, {"topic": "Main results", "target_ids": ["T002", "T001"]}]})
+        printed = io.StringIO()
+        with redirect_stdout(printed):
+            out, reg = self.run_import(folder)
+        self.assertIn("suggests --main T001,T002", printed.getvalue())
+        self.assertEqual((reg["main_results"], reg["main_results_suggested"]), (None, ["T001", "T002"]))  # not applied
+
+    def test_prompt_copy_fits_the_import(self):
+        text = (Path(rc.__file__).parent / "prompts" / "reprocrowd_interpretation.md").read_text(encoding="utf-8")
+        for part in ("$instructions", "$schema", "$context", "`topic` `Main results`"):
+            self.assertEqual(text.count(part), 1, part)
 
     def test_import_again_keeps_ids_and_closures(self):
         folder = self.paper()

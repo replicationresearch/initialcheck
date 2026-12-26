@@ -362,6 +362,8 @@ rc input add r2-<submission-id>-recreation ^
 rc paper run "submission_tmp\<submission-id>\r2-<submission-id>" --check computational --allow-execution
 rc paper run "submission_tmp\<submission-id>\r2-<submission-id>" --check descriptive
 rc paper run "submission_tmp\<submission-id>\r2-<submission-id>" --check recreation --allow-execution
+rc interpret run r2-<submission-id>-original-code ^
+    --prompt-file _tools\prompts\reprocrowd_interpretation.md
 rc paper show "submission_tmp\<submission-id>\r2-<submission-id>"
 ```
 
@@ -376,6 +378,13 @@ rc paper show "submission_tmp\<submission-id>\r2-<submission-id>"
 - `rc paper run` exits with code 3 when a check pauses for a decision (e.g. a
   set-up question). See why with `rc paper show` or in the desktop app, resolve
   it, and run the same command again: it reuses finished work.
+- `rc interpret run` asks a model which deviations matter for the paper's
+  conclusions and which results are its main results. It uses our copy of
+  ReproCrowd's prompt (`_tools\prompts\`). Run it after the three
+  checks, and again if Computational or Descriptive is repeated. The assessment is advisory and
+  becomes part of the report. The automated workflow never runs it. The desktop
+  app cannot take another prompt: run this command, or paste question 3 of our
+  prompt under **Additional instructions**.
 - `--allow-execution` lets ReproCrowd install packages and run the code, and lets
   it apply its own repairs and translations without review. They are disclosed
   in the report and lead to verdicts such as "Reproduced (with changes that may
@@ -391,7 +400,9 @@ rc paper show "submission_tmp\<submission-id>\r2-<submission-id>"
 ```
 `--main` names the paper's **main results** with their IDs from the report: the
 results behind the claims in title, abstract and conclusion. Step 4c rates them
-more strictly than the rest. Use `--main none` if no main result is among the
+more strictly than the rest. Import once without `--main`: this shows the ones that
+the interpretation (Step 3) suggests. Check them against the paper, correct the list
+and import again with `--main`. Use `--main none` if no main result is among the
 selected ones, and say so in the assessment. The release check fails until the main
 results are named. Later imports keep the list.
 
@@ -447,9 +458,10 @@ with a reason (Step 4c).
   sign alone differs (e.g. a correlation) stays a "Did not reproduce" finding,
   because the direction itself may be wrong. So does a main result (`--main`),
   unless ReproCrowd itself noted the reversed contrast.
-- **Coverage.** ReproCrowd says "Reproduced" if every *checked* result matches. If
-  less than 80% of the selected results or not all main results were checked, the
-  headline is a `P2`. Name the numbers in the assessment.
+- **Coverage.** ReproCrowd says "Reproduced" if every *checked* result matches,
+  however few those are. The headline is a `P2` if a main result was not checked or
+  none was selected (`--main none`). Always say how many of the selected results
+  were checked.
 - **Computed differently** (e.g. 90% instead of 95% intervals) and **not computed
   by the code** (often a power analysis done in another tool) are usually
   REVISE or LATER items: ask the authors to align the code or share it.
