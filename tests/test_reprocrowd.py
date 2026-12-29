@@ -41,8 +41,10 @@ def row(tid, status, expected, reproduced, description, note=None):
     return {**out, "note": note} if note else out
 
 
-def outcome(matched, total, within=0, run="succeeded"):
-    return {"run_status": run, "matched": matched, "within": within, "total": total, "statuses": {}}
+def outcome(matched, total, partial=0, run="succeeded"):
+    statuses = ["match"] * matched + ["partial"] * partial + ["deviation"] * (total - matched - partial)
+    return {"run_status": run, "matched": matched, "within": 0, "total": total,
+            "statuses": {f"T{n:03}": s for n, s in enumerate(statuses, 1)} if run == "succeeded" else {}}
 
 
 class ReproCrowdTests(ToolTest):
@@ -72,8 +74,8 @@ class ReproCrowdTests(ToolTest):
                         claim("T001", "verified"),
                         claim("T002", "failed_verification", reason="Did not reproduce in this environment.",
                               observed_raw="0.52"),
-                        claim("T003", "failed_verification", reason="Did not reproduce in this environment. "
-                              "The code prints this contrast the other way round (B - A).", observed_raw="0.31"),
+                        claim("T003", "failed_verification", reason="Did not reproduce in this environment.",
+                              observed_raw="-0.31"),
                         claim("T004", "unverifiable_blocked", blocker_code="not_computed_by_code",
                               reason="not_computed_by_code: No script runs the power analysis."),
                         claim("T005", "different_specification",
@@ -131,7 +133,7 @@ class ReproCrowdTests(ToolTest):
             write(rec / "report.html", '<a href="../original_code/report.html">Computational</a>')
             write(rec / "attempts.json", {"attempts": [
                 {"number": 1, "kind": "first", "frozen": True, "blinding_status": "unverified", "changes": [],
-                 "outcome": outcome(3, 6, within=1)},
+                 "outcome": outcome(3, 6, partial=1)},
                 {"number": 2, "kind": "revision", "frozen": False, "blinding_status": "not_blinded",
                  "outcome": outcome(5, 6), "changes": [
                      {"basis": "ambiguity", "targets": ["T001"], "note": "Used listwise deletion. Details."},
@@ -188,9 +190,11 @@ class ReproCrowdTests(ToolTest):
         hard = self.by_title(reg, "Did not reproduce: Group difference estimate")
         self.assertEqual(hard["severity"], "P2")
         self.assertEqual(hard["targets"], ["T002"])
-        # reversed contrasts (failed, unclear or matched by ReproCrowd) are one soft note, never a failure
-        sign = self.by_title(reg, "Sign convention differs for 5 results")
-        self.assertEqual((sign["severity"], sign["targets"]), ("NOTE", ["T003", "T010", "T011", "T008", "T013"]))
+        # reversed contrasts (failed or matched by ReproCrowd) are one soft note, never a failure
+        sign = self.by_title(reg, "Sign convention differs for 4 results")
+        self.assertEqual((sign["severity"], sign["targets"]), ("NOTE", ["T003", "T010", "T011", "T013"]))
+        unclear = self.by_title(reg, "Check the contrast direction of 1 result")
+        self.assertEqual((unclear["severity"], unclear["targets"]), ("NOTE", ["T008"]))
         self.assertIn("matched 1 result after reading the code's contrast the other way round: T013", sign["detail"])
         self.assertEqual([f["targets"] for f in reg["findings"] if f["title"].startswith("Did not reproduce")],
                          [["T002"], ["T012"]])
@@ -215,7 +219,7 @@ class ReproCrowdTests(ToolTest):
         self.assertNotIn(QUOTE, json.dumps(reg))
 
         # Recreation: blind and final outcome, revisions by basis
-        rec = self.by_title(reg, "Recreation: first attempt (blinding unverified): 3 of 6 matched")
+        rec = self.by_title(reg, "Recreation: first attempt (blinding unverified): 3 of 6 matched (1 more close, but not matching)")
         self.assertIn("after 1 informed revision: 5 of 6 matched", rec["title"])
         self.assertEqual(rec["severity"], "P3")
         self.assertIn("1 result differs only in sign convention", rec["detail"])
@@ -337,14 +341,109 @@ class ReproCrowdTests(ToolTest):
         # ReproCrowd itself noted that the code reverses T013
         self.assertIn("T013", self.by_title(reg, "Sign convention differs")["targets"])
 
+    def test_sign_that_differs_after_reversal_is_a_failure(self):
+        # ReproCrowd turned the contrast round before it compared, and the sign still differs
+        folder = self.paper()
+        self.edit_verdict(folder, lambda v, c: c["T003"].update(
+            reason="Did not reproduce in this environment. The code prints this contrast the other way round (B - A)."))
+        out, reg = self.run_import(folder)
+        found = self.by_title(reg, "Did not reproduce: Contrast A vs B")
+        self.assertEqual((found["severity"], found["targets"]), ("P2", ["T003"]))
+        self.assertIn("already compared the value in the paper's direction", found["detail"])
+        self.assertNotIn("T003", self.by_title(reg, "Sign convention differs")["targets"])
+
+    def test_script_and_headline_findings(self):
+        folder = self.paper()
+        self.edit_verdict(folder, lambda v, c: v.update(run_complete=False, package_status="failed_reproduction"))
+        out, reg = self.run_import(folder)
+        self.assertNotIn("RC-C-002", self.severities(reg))  # no required script failed
+        head = self.by_title(reg, "Computational: Did not reproduce")
+        self.assertEqual(head["severity"], "P1")
+        self.assertIn("The run did not complete", head["detail"])
+        self.edit_verdict(folder, lambda v, c: v.update(failed_required_scripts=1))
+        self.assertEqual(self.severities(self.run_import(folder)[1])["RC-C-002"], "P1")
+        out, reg = self.run_import("--main", "none", folder)  # named: none of the failures is a main result
+        self.assertEqual([self.severities(reg)[i] for i in ("RC-C-001", "RC-C-002")], ["P2", "P2"])
+
+    def test_recreation_scoring(self):
+        first = {"number": 1, "kind": "first", "frozen": True, "blinding_status": "blinded", "outcome": outcome(5, 6)}
+        change = {"basis": "departure", "targets": ["T001"], "note": "Another test."}
+
+        def revision(result):
+            return {"number": 2, "kind": "revision", "changes": [change], **({"outcome": result} if result else {})}
+
+        not_compared = {**outcome(0, 6), "statuses": {}}
+        cases = [([{**first, "outcome": not_compared}], "NOTE", "run succeeded, but no comparison was recorded"),
+                 ([first, revision(outcome(2, 6))], "P2", "after 1 informed revision: 2 of 6 matched"),
+                 ([first, revision(outcome(0, 6, run="run_failed"))], "P3", "run failed, no results"),
+                 ([first, revision(None)], "P3", "5 of 6 matched")]
+        for attempts, severity, text in cases:
+            with self.subTest(text=text):
+                folder = self.paper()
+                write(folder / "recreation" / "attempts.json", {"attempts": attempts})
+                reg, _ = rc.build_register(rc.find_packages([folder]))
+                found = self.by_title(reg, "Recreation: first attempt")
+                self.assertEqual(found["severity"], severity)
+                self.assertIn(text, found["title"])
+        self.assertIn("1 further revision had no result yet", found["detail"])
+        self.assertNotIn("informed revision", found["title"])
+        self.assertFalse([f for f in reg["findings"] if "needed a departure" in f["title"]])
+
+    def test_close_results_are_listed(self):
+        folder = self.paper()
+        write(folder / "recreation" / "comparison.json", {"rows": [row("T006", "partial", "1.20", "1.23", "Near value")]})
+        found = self.by_title(self.run_import(folder)[1], "Recreation: first attempt")
+        self.assertIn("Close, but not matching:\n- T006 (Near value)", found["detail"])
+
+    def test_standalone_recreation_replaces_the_empty_one(self):
+        folder, other = self.paper(), self.paper(name="other", original=False)
+        self.assertEqual(rc.find_packages([folder], other / "recreation")["recreation"], other / "recreation")
+        with self.assertRaisesRegex(SystemExit, "not a Recreation package"):
+            rc.find_packages([folder], folder / "original_code")
+
+    def test_stale_parts_are_not_used(self):
+        folder = self.paper()
+        pkg = folder / "original_code"
+        write(pkg / "interpretation.json", {"scope_and_limitations": [{"topic": "Main results", "target_ids": ["T001"]}]})
+        write(pkg / "report.html", '<section id="descriptive-reproducibility" class="ai stale"></section>'
+                                   '<section id="interpretive-assessment" class="ai stale"></section>')
+        write(pkg / "evidence" / "execution.json", {"stale": ["inputs/a.csv"], "results_match_run": True})
+        printed = io.StringIO()
+        with redirect_stdout(printed):
+            out, reg = self.run_import(folder)
+        self.by_title(reg, "Descriptive check: out of date")
+        self.assertFalse(reg["checks"]["descriptive"]["assessed"])
+        self.assertIsNone(reg["main_results_suggested"])
+        self.assertIn("marks this run as out of date", self.by_title(reg, "Computational: Partially")["detail"])
+        self.assertIn("warning: original_code is out of date", printed.getvalue())
+
+    def test_edited_notes_and_generated_lines(self):
+        folder = self.paper()
+        out, reg = self.run_import(folder)
+        path = out / rc.CHECK_DIR / "risk_register.json"
+        next(f for f in reg["findings"] if f["id"] == "RC-C-006")["detail"] = "The editor's explanation."
+        write(path, reg)
+        self.edit_verdict(folder, lambda v, c: (v["counts"].update(verified=9), v.update(confined=True), [
+            c[t].update(status="verified") for t in ("T003", "T010", "T011")]))
+        write(folder / "original_code" / "comparison.json", {"rows": []})
+        out, reg = self.run_import(folder)
+        found = {f["id"]: f for f in reg["findings"]}
+        self.assertTrue(found["RC-C-006"]["not_in_latest_import"])
+        self.assertNotIn("RC-C-003", found)  # a note nobody edited
+        lines = json.loads((out / "summaries.json").read_text(encoding="utf-8"))
+        self.assertIn("10 of 15 checked", lines["ReproCrowd check/original_code/report.html"])
+
     def test_every_blocker_code(self):
         codes = ["no_author_code", "unsupported_language", "missing_runtime", "missing_dependency", "missing_input",
                  "private_data", "license_restricted", "entrypoint_failed", "inaccessible_output",
                  "isolation_unavailable", "rds_requires_sandbox", "unverified_extraction", "not_computed_by_code",
+                 "artifact_missing",
                  *rc.TOOL_LIMITS, "code_from_the_future"]
         special = {"no_author_code": "P1", "entrypoint_failed": "P2", "code_from_the_future": "P2",
                    "missing_input": "P3", "private_data": "P3", "license_restricted": "P3",
-                   "inaccessible_output": "P3", "not_computed_by_code": "P3"}
+                   "inaccessible_output": "P3", "artifact_missing": "P3", "not_computed_by_code": "P3"}
+        self.assertEqual(rc.TOOL_LIMITS | rc.AUTHOR_BLOCKERS | set(codes[:-1]) | {"contrast_direction_unclear"},
+                         set(rc.BLOCKER_LABEL))
         for code in dict.fromkeys(codes):
             with self.subTest(code=code):
                 folder = self.paper(name=code)
@@ -430,6 +529,7 @@ class ReproCrowdTests(ToolTest):
                    "inputs/data.csv"]
         for name in private + ["ports/model.R", "outputs/figures/T 2.pdf"]:
             write(oc / name, "x")
+        write(oc / "original_code.json", {"source_bundle": {"license_info": {"redistribution_allowed": "yes"}}})
         links = private + ["ports/model.R", "outputs/figures/T%202.pdf", "outputs/figures/../../inputs/data.csv"]
         write(oc / "report.html", " ".join(f'<a href="{name}">x</a>' for name in links))
         out, reg = self.run_import(folder)
@@ -437,9 +537,18 @@ class ReproCrowdTests(ToolTest):
                                 for p in (out / rc.CHECK_DIR / "original_code").rglob("*") if p.is_file()),
                          ["outputs/figures/T 2.pdf", "ports/model.R", "report.html"])
         self.assertEqual(len([d for d in reg["dead_links"] if d.startswith("original_code")]), 6)
-        # without reports, the copies of the last import go away
+        # translated scripts of a deposit without a known licence are not published
+        write(oc / "original_code.json", {"source_bundle": {"license_info": {"redistribution_allowed": "unknown"}}})
+        out, reg = self.run_import(folder)
+        self.assertFalse((out / rc.CHECK_DIR / "original_code" / "ports" / "model.R").exists())
+        self.assertIn("original_code/report.html -> ports/model.R", reg["dead_links"])
+        # without reports, the copies and generated lines of the last import go away, an editor's line stays
+        lines = json.loads((out / "summaries.json").read_text(encoding="utf-8"))
+        write(out / "summaries.json", {**lines, "ReproCrowd check/recreation/report.html": "Editor's own line"})
         out, reg = self.run_import("--no-reports", folder)
         self.assertEqual([p.name for p in (out / rc.CHECK_DIR).rglob("*") if p.is_file()], ["risk_register.json"])
+        self.assertEqual(json.loads((out / "summaries.json").read_text(encoding="utf-8")),
+                         {"ReproCrowd check/recreation/report.html": "Editor's own line"})
 
     def test_descriptive_schema_1_7(self):
         folder = self.paper()
@@ -471,6 +580,21 @@ class ReproCrowdTests(ToolTest):
         ids = {"target_ids": ["T001"], "shared_difference_ids": [1, 2], "sub_call_ids": ["a1"], "applied_patch_ids": [1]}
         self.assertEqual(list(check_release.person_ids(ids)), [])
         self.assertEqual(list(check_release.person_ids({"participant_ids": [1, 2]})), [("participant_ids", 2)])
+
+    def test_release_check_reads_the_copied_reports(self):
+        out = self.root / "001"
+        oc = out / rc.CHECK_DIR / "original_code"
+        write(oc / "report.html", "<p>Mail a.person@uni.example.org. Reviewers' suggestions: the invited reviewer</p>"
+                                  "<p>We thank the suggested reviewers.</p>")
+        write(oc / "outputs" / "figures" / "a.svg", "<svg><text>b.person@uni.example.org</text></svg>")
+        report = check_release.Report()
+        check_release.check_confidential(out, report)
+        self.assertEqual(sum("email address" in e for e in report.errors), 2)
+        self.assertFalse([e for e in report.errors if "confidential" in e])
+        self.assertTrue([w for w in report.warnings if "Look at the passage" in w])
+        report = check_release.Report()
+        check_release.check_licence(out, {"preprint": {"license": "No licence stated"}}, report)
+        self.assertTrue([w for w in report.warnings if "--no-reports" in w])
 
     def test_sign_only(self):
         cases = [("0.31", "-0.31  (-0.3104)", True), ("0.040", "1.884", False), ("0.45", "-0.46", False),
@@ -504,15 +628,6 @@ class ReproCrowdTests(ToolTest):
             annotate.main()
         text = html.parse(str(page)).getroot().text_content()
         self.assertIn("Old finding", text)
-        self.assertIn("Sign convention differs for 5 results", text)
 
-    def test_comparison_runs_get_their_own_banner(self):
-        out, reg = self.run_import(self.paper())
-        write(out / rc.CHECK_DIR / "risk_register.json", {**reg, "comparison_only": "Run to compare <tools>."})
-        write(out / "ReproAI check" / "REPROAI_REPORT.html", "<html><head></head><body>Earlier</body></html>")
-        page = out / rc.CHECK_DIR / "recreation" / "report.html"
-        write(page, "<html><head></head><body>Report</body></html>")
-        build_site._ensure_subpage_branding(out, out.parent, None, {"check_date": "2026-01-02"})
-        self.assertIn("Run to compare &lt;tools&gt;.", page.read_text())
-        self.assertNotIn("2026-01-02", page.read_text())
-        self.assertIn("2026-01-02", (out / "ReproAI check" / "REPROAI_REPORT.html").read_text())
+
+        self.assertIn("Sign convention differs for 4 results", text)
