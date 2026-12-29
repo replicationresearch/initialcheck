@@ -121,8 +121,9 @@ are confidential, and which tools are missing
      "machine-confirmed"); report Recreation's first blind attempt and the
      outcome after informed revisions, with the blinding status; mention a
      contrast printed with the opposite sign only softly ("sign convention
-     differs"), never as a failure (the import does this for contrasts only; any
-     other sign-only difference stays a failure). On Windows, Computational runs
+     differs"), never as a failure (the import does this for contrasts only. A main
+     result, a value that still differs in sign after ReproCrowd turned the
+     contrast round, and any other sign-only difference stay failures). On Windows, Computational runs
      without an OS sandbox and Recreation's blinding is recorded as
      `unverified`. The import copies the reports by default (R2 requires a
      public preprint).

@@ -513,7 +513,7 @@ def _discover_code_scripts(path: Path, already_seen: set) -> list:
             continue
         if re.match(r"^v\d+$", rel_parts[0], re.IGNORECASE):
             continue
-        if "__pycache__" in rel_parts or p.name.startswith("_"):
+        if "__pycache__" in rel_parts or "ReproCrowd check" in rel_parts or p.name.startswith("_"):
             continue
         rel = p.relative_to(path).as_posix()
         if rel in already_seen:
@@ -1268,7 +1268,6 @@ def render_about(submissions, out_dir: Path, base: str, logo: str):
       </div>
       <p>The agent-run reproducibility check used for earlier submissions: authors&#39; code and independent R/Python reimplementations, with the verification scripts published with each report.</p>
     </div>
-  </div>
   </div>
 
   <h3 id="status-labels">Checklist status labels</h3>

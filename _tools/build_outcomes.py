@@ -229,7 +229,7 @@ def main():
         rel_parts = f.relative_to(out_dir).parts
         if not rel_parts or re.match(r"^v\d+$", rel_parts[0], re.IGNORECASE):
             continue
-        if "__pycache__" in rel_parts or f.name.startswith("_"):
+        if "__pycache__" in rel_parts or "ReproCrowd check" in rel_parts or f.name.startswith("_"):
             continue
         rel_posix = f.relative_to(out_dir).as_posix()
         if rel_posix in seen_docs:

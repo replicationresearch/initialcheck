@@ -57,7 +57,7 @@ Judge the central claims on the reported methods, independently of audience or t
 - In target_ids list every local target that reports a main result, whatever its outcome: reproduced, discrepant, blocked or unchecked. If the same main result is a target more than once, list each. In this one entry, use bare IDs only, leave out linked_check rows and cite only the paper as evidence.
 - Leave out descriptive statistics, manipulation checks, robustness checks and secondary analyses, unless the title, abstract or conclusion rests on them.
 - In summary name each main claim in one short sentence. Say which of them no local target reports. If no local target reports any, leave target_ids empty.
-- Set impact to material if a main result did not reproduce. Otherwise use undetermined if one was not checked or no local target reports it, and negligible if all reproduced. With methods_only always use undetermined.
+- Set impact to material if a main result did not reproduce. One that differs only because the output prints too few digits does not count as such. Otherwise use undetermined if one was not checked or no local target reports it, and negligible if all reproduced. With methods_only always use undetermined.
 - Choose main results by what the paper claims, never by how well they reproduced.
 
 ## Write for the report

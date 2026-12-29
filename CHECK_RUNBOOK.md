@@ -344,21 +344,22 @@ and give execution consent. For
 Descriptive, open the assessment, check the prompt and send it.
 
 **Run it — command line.** Start the service once in its own window (`rc serve`).
-Keep the reproduction folder outside the repo, under the git-ignored
-`submission_tmp\<submission-id>\`, and give it a name that is unique across
+Keep the reproduction folder in the git-ignored
+`submission_tmp\<submission-id>\`, never in `results\`, and give it a name that is unique across
 submissions: ReproCrowd names three packages after it: `r2-<submission-id>-extraction`
 (the results read from the paper, shared by the checks), `r2-<submission-id>-original-code`
-and `r2-<submission-id>-recreation`.
+and `r2-<submission-id>-recreation`. The commands are for the Windows command
+prompt; in PowerShell, end a line with a backtick instead of `^`, in bash with `\`.
 
 ```
 rc paper create "submission_tmp\<submission-id>\r2-<submission-id>" ^
     --check computational --check descriptive --check recreation
 rc paper fulltext "submission_tmp\<submission-id>\r2-<submission-id>" ^
-    "results\<submission-id>\manuscript.pdf"
+    "<path-to-manuscript.pdf>"
 rc extract parse r2-<submission-id>-extraction <fulltext-id>
 rc extract parse r2-<submission-id>-original-code <fulltext-id>
 rc extract parse r2-<submission-id>-recreation <fulltext-id>
-rc input add r2-<submission-id>-original-code ^
+rc paper input "submission_tmp\<submission-id>\r2-<submission-id>" ^
     "submission_tmp\<submission-id>\<deposit with code and data>" --role code
 rc input add r2-<submission-id>-recreation ^
     "submission_tmp\<submission-id>\<raw data>" --role data
@@ -374,10 +375,11 @@ rc paper show "submission_tmp\<submission-id>\r2-<submission-id>"
   the PDF as plain text. With Docling or GROBID installed, add
   `--convert docling` (or `grobid`) to `rc paper fulltext` instead: it then
   parses all packages itself and keeps sections and tables.
-- The authors' deposit goes only to the authors'-code package (Computational and
-  Descriptive). Recreation never sees the authors' scripts: give it the **raw**
-  data it should start from. (`rc paper input` adds a file to both packages, or,
-  with `--role code`, to the authors'-code package only.)
+- `rc paper input … --role code` gives the authors' deposit only to the
+  authors'-code package (Computational and Descriptive) and sorts its files into
+  code and data. Do not use `rc input add … --role code` for a folder: it would
+  label the data as code. Recreation never sees the authors' scripts: give it the **raw**
+  data it should start from.
 - `rc paper run` exits with code 3 when a check pauses for a decision (e.g. a
   set-up question). See why with `rc paper show` or in the desktop app, resolve
   it, and run the same command again: it reuses finished work.
@@ -396,6 +398,10 @@ rc paper show "submission_tmp\<submission-id>\r2-<submission-id>"
 - Do not publish anything from ReproCrowd during the initial check (no Zenodo
   deposits, pilot or package-database submissions).
 
+- `rc paper show` must say `"current": true` for both packages, and
+  `"descriptive_stale": false`, before you import. Otherwise `stale_reason` says
+  what changed: run that check again, or regenerate its report.
+
 #### Step 3b — Import the results
 ```
 <venv-python> _tools\import_reprocrowd.py ^
@@ -413,30 +419,36 @@ results are named. Later imports keep the list.
 This writes `results\<submission-id>\ReproCrowd check\`:
 - `original_code\report.html` (Computational + Descriptive) and
   `recreation\report.html`, each with `verdict.json`, `descriptive.json`, the
-  execution evidence, figures and translated scripts it links to. Run logs,
+  execution evidence and figures it links to. Translated or repaired author scripts
+  are copied only if the deposit's licence allows it. Run logs,
   prompts, copies of the paper and data stay local. Links to them are listed as
   `dead_links` in the register. The folder names are kept so the two reports link
   to each other.
 - `risk_register.json`: the results as findings (`P0`–`P3`, plus `NOTE` for
   context that is not a problem with the submission). `annotate_manuscript.py`
   shows them in the comment panel.
-- One-line results for both reports in `summaries.json` (lines an editor has
-  already written are kept). After a ReproCrowd re-run, clear the two
-  `ReproCrowd check/...` lines before importing again so they take the new
-  headlines; the import prints a note when a kept line differs.
+- One-line results for both reports in `summaries.json`. A later import updates
+  them. Lines an editor has written or changed are kept, and the import prints a
+  note when such a line differs from the new headline.
+
+**Look at the copies before you publish them.** Open both reports and every figure.
+The release check cannot see text in images: look for names, participant IDs,
+e-mail addresses and data of single people, also in script passages the report shows.
 
 The reports are copied by default. They quote passages of the manuscript,
 which is fine because R2 requires a public preprint. `--no-reports` writes only
-the register and summaries, for the rare case where that does not hold, and
-removes the copies of an earlier import. A
-standalone Recreation package can be added with `--recreation <folder>`.
+the register, for the rare case where that does not hold, and
+removes the copies and generated summary lines of an earlier import. A
+standalone Recreation package given with `--recreation <folder>` replaces the one
+in the reproduction folder.
 
 **Importing again** (after a re-run) keeps the finding IDs: `RC-C-T053` is always
 result T053, and findings in a `v2\` folder start with `RC2-`. A finding that
 ReproCrowd reports unchanged keeps its status and your edits. If its content
 changed, it is open again and the old closure moves to `earlier`. A finding that is
 no longer reported stays, marked `not_in_latest_import`: check why, then close it
-with a reason (Step 4c).
+with a reason (Step 4c). Only `NOTE`s that nobody edited disappear: they are context,
+not findings.
 
 #### Step 3c — Read the results
 - **Computational verdict.** ReproCrowd's verdict (e.g. *Partially reproduced*)
@@ -457,11 +469,13 @@ with a reason (Step 4c).
 - **Sign conventions.** When the code prints a contrast the other way round from
   the text (same size, opposite sign), mention it at most softly ("sign
   convention differs"), never as a failure. The import files these as `NOTE`
-  only for contrasts: results ReproCrowd notes as printed the other way round,
-  or described as "A vs B", a contrast or a difference. Any other result whose
-  sign alone differs (e.g. a correlation) stays a "Did not reproduce" finding,
-  because the direction itself may be wrong. So does a main result (`--main`),
-  unless ReproCrowd itself noted the reversed contrast.
+  only for contrasts: results described as "A vs B", a contrast or a difference,
+  and results that ReproCrowd matched after turning the contrast round. These stay
+  "Did not reproduce" findings, because the direction itself may be wrong: any
+  other result whose sign alone differs (e.g. a correlation), a main result
+  (`--main`), and a result whose sign still differs *after* ReproCrowd turned the
+  contrast round. If the paper does not state the direction, ReproCrowd leaves the
+  result unchecked, and the import asks you to check how the contrast is coded.
 - **Coverage.** ReproCrowd says "Reproduced" if every *checked* result matches,
   however few those are. The headline is a `P2` if a main result was not checked or
   none was selected (`--main none`). Always say how many of the selected results

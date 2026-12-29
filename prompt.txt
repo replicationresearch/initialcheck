@@ -21,7 +21,8 @@ run `rc interpret run` with our prompt, and check its suggestion against the pap
 Report the Computational verdict as ReproCrowd gives it, labelled "Judged by AI";
 report Recreation's first blind attempt and its outcome after informed
 revisions, with the blinding status; mention a contrast that the code prints
-with the opposite sign only softly ("sign convention differs"). Give every
+with the opposite sign only softly ("sign convention differs"), unless it is a
+main result or the import lists it as "Did not reproduce". Give every
 non-reproduced value you raise with the authors a method note
 (REPRO_STANDARDS.md §4).
 

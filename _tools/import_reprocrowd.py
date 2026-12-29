@@ -28,8 +28,7 @@ ReproCrowd's interpretation, run with ``_tools/prompts/reprocrowd_interpretation
 suggests them. The import shows the suggestion but does not apply it.
 
 A result whose only difference is its sign is a low-severity note, never a
-failure, when it is a contrast (ReproCrowd notes that the code prints it the
-other way round, or the result is described as "A vs B", a contrast or a
+failure, when it is a contrast (the result is described as "A vs B", a contrast or a
 difference). Any other sign-only difference stays a failure. So does a main
 result, unless ReproCrowd itself noted the reversed contrast: for a main result
 the direction is part of the finding.
@@ -73,6 +72,7 @@ SEVERITY = {
     "unknown_blocker": "P2",          # a blocker this script does not know: a person has to look
     "not_checked": "NOTE",            # tool limits: no mapping, precision, figures awaiting a person
     "sign_convention": "NOTE",        # sign convention differs
+    "direction_unclear": "NOTE",      # same size, opposite sign, and the paper does not say which way round
     "unstable_rerun": "P3",           # two runs of the same code gave different output
     "unconfined": "NOTE",             # ran without an OS sandbox (Windows)
     "recreation_all": "NOTE",
@@ -113,13 +113,19 @@ PACKAGE_LABEL = {
 }
 NOT_ASSESSED = {"blocked", "inconclusive", "stale_or_invalid"}
 #: Blockers a person declares because the code cannot show the value.
-AUTHOR_BLOCKERS = {"private_data", "license_restricted", "missing_input", "inaccessible_output"}
+AUTHOR_BLOCKERS = {"private_data", "license_restricted", "missing_input", "inaccessible_output", "artifact_missing"}
 MISSING_DATA = {"missing_input", "private_data", "license_restricted"}
 #: Limits of ReproCrowd or of the computer it ran on. Codes in none of these sets need a person.
 TOOL_LIMITS = {"no_mapping", "extraction_failed", "insufficient_precision", "unresolved_outcome", "bound_in_output",
                "incomplete_table_extraction", "figure_pending_visual", "stale_or_invalid", "copied_from_workspace",
                "unsupported_language", "missing_runtime", "missing_dependency", "isolation_unavailable",
-               "rds_requires_sandbox", "unverified_extraction"}
+               "rds_requires_sandbox", "unverified_extraction", "missing", "unparsable", "provenance_unknown",
+               "not_run", "not_configured", "no_enabled_entrypoint"}
+#: Why ReproCrowd's extraction of a value from the output failed: limits of the check as well.
+EXTRACTION_LIMITS = {"ambiguous_match", "artifact_hash_mismatch", "artifact_too_large", "extraction_interrupted",
+                     "extraction_timeout", "invalid_artifact", "invalid_artifact_path", "invalid_extracted_value",
+                     "invalid_figure", "invalid_predicate_operand", "invalid_selector", "missing_match"}
+TOOL_LIMITS |= EXTRACTION_LIMITS
 BLOCKER_LABEL = {
     "no_author_code": "the deposit has no author code",
     "unsupported_language": "language not supported by ReproCrowd",
@@ -144,6 +150,14 @@ BLOCKER_LABEL = {
     "entrypoint_failed": "the script that produces it did not finish",
     "stale_or_invalid": "run records stale or invalid",
     "copied_from_workspace": "value copied from the workspace, not produced by the run",
+    "artifact_missing": "the code did not write an expected output file",
+    "missing": "no value found in the output",
+    "unparsable": "the output could not be read as a value",
+    "provenance_unknown": "unknown which script produced it",
+    "not_run": "the code was not run",
+    "not_configured": "the code was not set up in ReproCrowd",
+    "no_enabled_entrypoint": "no script was enabled to run",
+    **{code: f"value could not be read from the output: {code.replace('_', ' ')}" for code in sorted(EXTRACTION_LIMITS)},
 }
 BLINDING_LABEL = {
     "blinded": "blinded",
@@ -181,8 +195,9 @@ def track_of(pkg):
     return None
 
 
-def find_packages(sources):
-    """Map track -> package folder from reproduction folders and/or package folders."""
+def find_packages(sources, recreation=None):
+    """Map track -> package folder from reproduction folders and/or package folders.
+    ``recreation`` is a standalone Recreation package and replaces the one in the reproduction folder."""
     found = {}
     for src in sources:
         src = Path(src)
@@ -196,12 +211,30 @@ def find_packages(sources):
         if not track:
             raise SystemExit(f"{src}: neither a reproduction folder (paper.json) nor a ReproCrowd package")
         found.setdefault(track, src)
+    if recreation:
+        if track_of(Path(recreation)) != "recreation":
+            raise SystemExit(f"--recreation: {recreation} is not a Recreation package")
+        found["recreation"] = Path(recreation)
     return found
+
+
+def stale_parts(pkg):
+    """What ReproCrowd marks as out of date: sections withdrawn from the report, and "results" if inputs or code
+    changed after the run. Interpretations and descriptive checks of older results stay on disk."""
+    page = pkg / "report.html"
+    parts = set(re.findall(r'<section id="([^"]+)" class="ai stale"',
+                           page.read_text(encoding="utf-8"))) if page.is_file() else set()
+    evidence = read_json(pkg / "evidence" / "execution.json") or {}
+    if evidence.get("stale") or evidence.get("added_since_run") or evidence.get("results_match_run") is False:
+        parts.add("results")
+    return parts
 
 
 def suggested_main(pkg):
     """The main results that ReproCrowd's interpretation names, or None if it names none (see _tools/prompts)."""
-    notes = ((read_json(pkg / "interpretation.json") or {}) if pkg else {}).get("scope_and_limitations") or []
+    if not pkg or "interpretive-assessment" in stale_parts(pkg):
+        return None
+    notes = (read_json(pkg / "interpretation.json") or {}).get("scope_and_limitations") or []
     for note in notes:
         if str(note.get("topic") or "").strip().lower() == "main results":
             # IDs of another package (a linked Recreation) carry a prefix; --main takes this package's own
@@ -283,24 +316,27 @@ CONTRAST_WORDS = re.compile(r"\bvs\b|\bversus\b|\bcontrasts?\b|\bdifferences?\b|
                             r"\brelative to\b|\bminus\b", re.I)
 
 
+BOUND_WORDS = re.compile(r"\b(?:lower|upper|bounds?|limits?|ci|intervals?)\b", re.I)
+
+
 def is_contrast(row):
-    """A result ReproCrowd or its description treats as a contrast between two groups or conditions."""
-    row = row or {}
-    return REVERSED_NOTE in str(row.get("note") or "") or bool(CONTRAST_WORDS.search(str(row.get("description") or "")))
+    """A result described as a contrast between two groups or conditions."""
+    return bool(CONTRAST_WORDS.search(str((row or {}).get("description") or "")))
 
 
-def noted_reversed(row):
-    """ReproCrowd itself recorded that the code prints this contrast the other way round."""
-    return REVERSED_NOTE in str((row or {}).get("note") or "")
+def noted_reversed(row, claim=None):
+    """ReproCrowd recorded that the code prints this contrast the other way round. It turned the value into the
+    paper's direction before it compared the two, so a sign that still differs is a real difference."""
+    return REVERSED_NOTE in f"{(row or {}).get('note') or ''} {(claim or {}).get('reason') or ''}"
 
 
 def sign_convention(rows, failed_ids):
     """Failed contrasts explained by their direction: the value itself is negated, or the two bounds of an
-    interval are negated and swapped (paper [a, b], code [-b, -a]). Bounds pair only with a nearby target.
+    interval are negated and swapped (paper [a, b], code [-b, -a]). Bounds pair only with a nearby bound.
     A sign-only difference in anything other than a contrast stays a failure."""
-    contrasts = [t for t in failed_ids if is_contrast(rows.get(t))]
+    contrasts = [t for t in failed_ids if is_contrast(rows.get(t)) and not noted_reversed(rows.get(t))]
     soft = [t for t in contrasts if sign_only(rows.get(t))]
-    rest = [t for t in contrasts if t not in soft]
+    rest = [t for t in contrasts if t not in soft and BOUND_WORDS.search(str(rows[t].get("description")))]
     for a in rest:
         if a in soft:
             continue
@@ -400,7 +436,7 @@ def carry_over(old, new):
       an earlier closure moves to ``earlier``.
     - ReproCrowd no longer reports it: the entry stays, marked ``not_in_latest_import``.
       Step 4c forbids deleting it, and only a person or agent who looked may close it.
-      Open NOTEs are context and are dropped.
+      Open NOTEs that nobody edited are context, not findings, and are dropped.
     - Entries without ``source_hash`` were written by hand and stay.
     """
     merged, notes = [], []
@@ -424,7 +460,7 @@ def carry_over(old, new):
     for fid, prior in before.items():
         is_open = str(prior.get("status") or "open").lower() == "open"
         if prior.get("source_hash"):
-            if is_open and prior.get("severity") == "NOTE":
+            if is_open and prior.get("severity") == "NOTE" and prior["source_hash"] == source_hash(prior):
                 continue
             prior["not_in_latest_import"] = True
             if is_open:
@@ -462,19 +498,19 @@ def map_computational(pkg, reg, checks, main=None):
     unchecked = counts.get("unverifiable_blocked", 0) + counts.get("different_specification", 0)
 
     failed_claims = [c for c in claims if c.get("status") == "failed_verification"]
-    sign_ids = set(sign_convention(rows, [c.get("target_id") for c in failed_claims]))
-    # For a main result the wording alone does not excuse a reversed direction.
-    sign_ids -= {t for t in main_ids if not noted_reversed(rows.get(t))}
+    reversed_ids = {c.get("target_id") for c in claims if noted_reversed(rows.get(c.get("target_id")), c)}
+    sign_ids = set(sign_convention(rows, [c.get("target_id") for c in failed_claims
+                                          if c.get("target_id") not in reversed_ids]))
+    sign_ids -= main_ids  # for a main result the wording alone does not excuse a reversed direction
     sign_failed = [c for c in failed_claims if c.get("target_id") in sign_ids]
     unclear = [c for c in claims if c.get("blocker_code") == "contrast_direction_unclear"]
-    soft = sign_failed + unclear
     hard = [c for c in failed_claims if c.get("target_id") not in sign_ids]
 
     if status in NOT_ASSESSED:
         kind = "verdict_not_assessed"
     elif status == "failed_reproduction":
         # Once the main results are named, their own findings carry the P1.
-        kind = ("verdict_partial" if main_ids else "verdict_failed") if hard else "verdict_reproduced"
+        kind = ("verdict_partial" if main is not None else "verdict_failed") if hard else "verdict_reproduced"
     elif status == "partial_reproduction":
         kind = "verdict_partial" if hard or verdict.get("failed_required_scripts") else "verdict_reproduced"
     else:
@@ -497,6 +533,11 @@ def map_computational(pkg, reg, checks, main=None):
               f"different specification, {counts.get('unverifiable_blocked', 0)} could not be checked."]
     if total and checked < total:
         detail.append(f"{checked} of {total} selected results were checked, so the verdict covers a part of the paper.")
+    if verdict.get("run_complete") is False:
+        detail.append("The run did not complete, so results of the steps that did not finish are unchecked.")
+    if "results" in stale_parts(pkg):
+        detail.append("ReproCrowd marks this run as out of date: inputs, code or results changed after it. "
+                      "Run the check again.")
     if no_main:
         detail.append("No main result of the paper is among the selected results, so the verdict says nothing about them.")
     if main_unchecked:
@@ -507,7 +548,7 @@ def map_computational(pkg, reg, checks, main=None):
                       "the contrast the other way round); they are listed as a note, not as failures.")
     if unclear:
         detail.append(f"{plural(len(unclear), 'result')} could not be checked because the contrast direction is "
-                      "unclear (same size, sign not stated); listed with the sign-convention note.")
+                      "unclear (same size, opposite sign, and the paper does not state the direction).")
     provenance = verdict.get("provenance_counts") or {}
     changed = {k: v for k, v in provenance.items() if k != "unmodified_author_code" and v}
     if changed:
@@ -522,8 +563,8 @@ def map_computational(pkg, reg, checks, main=None):
                                                    if sign_failed else "") + ".",
     }
 
-    if verdict.get("failed_required_scripts") or verdict.get("run_complete") is False:
-        reg.add("RC-C", "002", "entrypoint_failed" if main_ids else "script_failed", "Computational / execution",
+    if verdict.get("failed_required_scripts"):
+        reg.add("RC-C", "002", "entrypoint_failed" if main is not None else "script_failed", "Computational / execution",
                 f"{plural(verdict.get('failed_required_scripts') or 0, 'required script')} failed",
                 f"Of {verdict.get('required_scripts', '?')} required scripts, "
                 f"{verdict.get('failed_required_scripts', '?')} failed (run complete: {verdict.get('run_complete')}). "
@@ -560,7 +601,11 @@ def map_computational(pkg, reg, checks, main=None):
         tid = c.get("target_id")
         row = rows.get(tid)
         reason = (c.get("reason") or "").strip()
-        if sign_only(row):
+        if sign_only(row) and tid in reversed_ids:
+            reason = ("Only the sign differs from the paper. ReproCrowd already compared the value in the paper's "
+                      "direction, because the code prints this contrast the other way round. So the sign in the paper "
+                      "or ReproCrowd's reading of the direction may be wrong. " + reason).strip()
+        elif sign_only(row):
             why = ("this is a main result" if tid in main_ids and is_contrast(row)
                    else "the result is not described as a contrast")
             reason = (f"Only the sign differs from the paper, and {why}, so the "
@@ -591,21 +636,28 @@ def map_computational(pkg, reg, checks, main=None):
                 + ("\n".join(f"- {n}" for n in extra) + "\n\n" if extra else "")
                 + listing([result_line(t, rows.get(t)) for t in ids]), ids)
 
-    soft_ids = [c.get("target_id") for c in soft]
-    flipped = [t for t, r in rows.items() if r.get("status") in ("match", "within")
-               and REVERSED_NOTE in str(r.get("note") or "") and t not in soft_ids]
-    if soft or flipped:
+    soft_ids = [c.get("target_id") for c in sign_failed]
+    flipped = [t for t, r in rows.items() if r.get("status") in ("match", "rounding_match", "within")
+               and t in reversed_ids and t not in {c.get("target_id") for c in failed_claims}]
+    if soft_ids or flipped:
         parts = ["The code reports these contrasts the other way round from the paper (same size, opposite sign). "
                  "This is a labelling convention, not a failure; the authors may want to align the direction "
                  "with the text."]
-        if soft:
+        if soft_ids:
             parts.append(listing([result_line(t, rows.get(t)) for t in soft_ids]))
         if flipped:
             parts.append(f"ReproCrowd also matched {plural(len(flipped), 'result')} after reading the code's contrast "
                          "the other way round: " + ", ".join(flipped) + ".")
         reg.add("RC-C", "006", "sign_convention", "Computational / sign convention",
-                f"Sign convention differs for {plural(len(soft) + len(flipped), 'result')}",
+                f"Sign convention differs for {plural(len(soft_ids) + len(flipped), 'result')}",
                 "\n\n".join(parts), soft_ids + flipped)
+    if unclear:
+        ids = [c.get("target_id") for c in unclear]
+        reg.add("RC-C", "007", "direction_unclear", "Computational / contrast direction",
+                f"Check the contrast direction of {plural(len(ids), 'result')}",
+                "The code gives the same size with the opposite sign, and the paper does not state the direction. "
+                "ReproCrowd left these results unchecked. Check how the contrast is coded: it can be a labelling "
+                "convention or a wrong sign.\n\n" + listing([result_line(t, rows.get(t)) for t in ids]), ids)
 
     blocked = {}
     for c in claims:
@@ -656,6 +708,12 @@ def map_computational(pkg, reg, checks, main=None):
 
 def map_descriptive(pkg, reg, checks):
     desc = read_json(pkg / "descriptive.json") if pkg else None
+    if desc and "descriptive-reproducibility" in stale_parts(pkg):
+        checks["descriptive"] = {"assessed": False, "summary": "Descriptive: out of date, run it again."}
+        reg.add("RC-D", "001", "descriptive_summary", "Descriptive", "Descriptive check: out of date",
+                "Paper, code or results changed after the check, so ReproCrowd withdrew it from the report. "
+                "Run it again with `rc paper run <folder> --check descriptive`.")
+        return
     if not desc:
         checks["descriptive"] = {"assessed": False, "summary": "Descriptive: not run."}
         reg.add("RC-D", "001", "descriptive_summary", "Descriptive", "Descriptive check: not run",
@@ -664,9 +722,10 @@ def map_descriptive(pkg, reg, checks):
     counts = desc.get("counts") or {}
     analyses = [a for a in desc.get("reported_analyses", []) if isinstance(a, dict)]
     coverage = desc.get("coverage") or {}
+    provenance = desc.get("provenance") or {}
     summary = first_sentence(desc.get("summary"), 300)
     detail = [summary, desc.get("advisory_notice") or "Advisory model assessment.",
-              "Model: " + str((desc.get("provenance") or {}).get("model_used") or "not recorded") + "."]
+              "Model: " + str(provenance.get("model_used") or provenance.get("model") or "not recorded") + "."]
     if coverage.get("complete") is False:
         detail.append("Coverage is incomplete (omitted scripts, paper sources or dropped items); see the report.")
     reg.add("RC-D", "001", "descriptive_summary", "Descriptive", "Descriptive (advisory): " + summary, "\n\n".join(detail))
@@ -721,6 +780,10 @@ def map_descriptive(pkg, reg, checks):
 
 # ---------------------------------------------------------------- Recreation
 
+#: Close to the paper's value but no match ("within" in results of ReproCrowd versions before the pinned one).
+CLOSE = ("partial", "within")
+
+
 def outcome_text(attempt):
     o = attempt.get("outcome") or {}
     if not o or not attempt.get("frozen") and not o.get("run_status"):
@@ -728,10 +791,13 @@ def outcome_text(attempt):
     if o.get("run_status") != "succeeded":
         state = str(o.get("run_status") or "not recorded").replace("run_", "").replace("_", " ")
         return None, f"run {state}, no results"
-    total, matched, within = o.get("total") or 0, o.get("matched") or 0, o.get("within") or 0
+    total, matched, statuses = o.get("total") or 0, o.get("matched") or 0, o.get("statuses") or {}
+    if total and not statuses:  # a run whose results were not compared did not score 0
+        return None, "run succeeded, but no comparison was recorded"
     text = f"{matched} of {total} matched"
-    if within:
-        text += f" ({within} more close, within 5 units of the last digit)"
+    close = sum(s in CLOSE for s in statuses.values())
+    if close:
+        text += f" ({close} more close, but not matching)"
     return (matched, total), text
 
 
@@ -744,15 +810,18 @@ def map_recreation(pkg, reg, checks):
         checks["recreation"] = {"assessed": False, "summary": "Recreation: not assessed."}
         return
     comparison = read_json(pkg / "comparison.json") or {}
-    first, last = attempts[0], attempts[-1]
+    finished = [a for a in attempts if a.get("outcome")]
+    first, last = attempts[0], (finished or attempts)[-1]
     blinding = first.get("blinding_status") or "not_recorded"
     first_counts, first_text = outcome_text(first)
     last_counts, last_text = outcome_text(last)
-    revisions = len(attempts) - 1
+    revisions = sum(a is not first for a in finished)
+    pending = sum(a is not first for a in attempts) - revisions
     headline = f"first attempt ({BLINDING_SHORT.get(blinding, blinding)}): {first_text}"
     if revisions:
         headline += f"; after {plural(revisions, 'informed revision')}: {last_text}"
-    final = last_counts or (first_counts if not revisions else None)
+    # A failed revision takes nothing away from the last attempt that gave results.
+    final = next((c for c, _ in map(outcome_text, reversed(finished)) if c), None)
     if not final or not final[1]:
         kind = "recreation_not_assessed"
     elif final[0] == final[1]:
@@ -770,8 +839,16 @@ def map_recreation(pkg, reg, checks):
     ]
     if revisions:
         detail.append(f"Latest of {plural(revisions, 'informed revision')}: {last_text}.")
+    if final and not last_counts:
+        detail.append(f"The last attempt that gave results matched {final[0]} of {final[1]}.")
+    if pending:
+        detail.append(f"{plural(pending, 'further revision')} had no result yet at the time of the import.")
+    if "results" in stale_parts(pkg):
+        detail.append("ReproCrowd marks this run as out of date: inputs, code or results changed after it. "
+                      "Run the check again.")
     rows = [r for r in comparison.get("rows", []) if isinstance(r, dict)]
     misses = [r for r in rows if r.get("status") in ("deviation", "missing", "unparsable")]
+    close = [r for r in rows if r.get("status") in CLOSE]
     by_target = {r.get("target"): r for r in rows}
     soft_ids = set(sign_convention(by_target, [r.get("target") for r in misses if r.get("status") == "deviation"]))
     soft = [r for r in misses if r.get("target") in soft_ids]
@@ -781,7 +858,10 @@ def map_recreation(pkg, reg, checks):
                       "convention (counted as not matching by "
                       "ReproCrowd; a labelling convention, not a failure).")
     if hard:
-        detail.append("Not recovered in the latest run:\n" + listing([result_line(r.get("target"), r) for r in hard]))
+        detail.append("Not recovered in the latest comparison:\n"
+                      + listing([result_line(r.get("target"), r) for r in hard]))
+    if close:
+        detail.append("Close, but not matching:\n" + listing([result_line(r.get("target"), r) for r in close]))
     reg.add("RC-R", "001", kind, "Recreation", "Recreation: " + headline, "\n\n".join(detail))
     checks["recreation"] = {
         "assessed": kind != "recreation_not_assessed", "blinding_status": blinding, "revisions": revisions,
@@ -792,7 +872,7 @@ def map_recreation(pkg, reg, checks):
     titles = {"departure": "Recovering results needed a departure from the stated method",
               "ambiguity": "Methods leave a choice open",
               "correction": "Recreation corrected its own coding error"}
-    for a in attempts[1:]:
+    for a in (a for a in finished if a is not first):
         for n, ch in enumerate(a.get("changes") or [], 1):
             basis = ch.get("basis")
             if basis not in kinds:
@@ -828,6 +908,12 @@ def remove_copies(dest, copied):
             path.unlink()
 
 
+def may_share_code(pkg):
+    """Translated or repaired author scripts may be published only if the deposit's licence allows it."""
+    bundle = (read_json(pkg / "original_code.json") or {}).get("source_bundle") or {}
+    return (bundle.get("license_info") or {}).get("redistribution_allowed") == "yes"
+
+
 def copy_reports(packages, dest):
     """Copy each report and the public files it links to; return reports, all copied files and dead links."""
     reports, copied, dead = [], [], []
@@ -846,7 +932,8 @@ def copy_reports(packages, dest):
             name = unquote(link)
             src = (pkg / name).resolve()
             inside = src.is_relative_to(pkg.resolve()) and src.is_file()
-            if (not inside or not PUBLIC_FILES.fullmatch(src.relative_to(pkg.resolve()).as_posix())
+            port = inside and src.relative_to(pkg.resolve()).parts[0] == "ports"
+            if (not inside or port and not may_share_code(pkg) or not PUBLIC_FILES.fullmatch(src.relative_to(pkg.resolve()).as_posix())
                     or src.stat().st_size > MAX_LINKED_BYTES):
                 dead.append(f"{track}/report.html -> {link}")
                 continue
@@ -863,18 +950,24 @@ def copy_reports(packages, dest):
     return reports, copied, dead
 
 
-def update_summaries(out_dir, lines):
+def update_summaries(out_dir, lines, generated=None):
+    """Write the one-line results. Lines of the last import (``generated``) are replaced or, without a report,
+    removed. Lines that an editor wrote stay; their names are returned."""
     path = out_dir / "summaries.json"
     data = read_json(path) or {}
     if not isinstance(data, dict):
         raise SystemExit(f"{path}: expected an object of report -> one-line result")
-    kept = []
+    before, kept = dict(data), []
+    for key, line in (generated or {}).items():
+        if data.get(key) == line and key not in lines:
+            del data[key]
     for key, line in lines.items():
-        if not str(data.get(key) or "").strip():
+        if not str(data.get(key) or "").strip() or data[key] == (generated or {}).get(key):
             data[key] = line
         elif data[key] != line:
             kept.append(key)
-    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if data != before:
+        path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return kept
 
 
@@ -890,8 +983,9 @@ def build_register(packages, package_name="", title="", main=None, version="", p
     dates = []
     for pkg in packages.values():
         basis = ((read_json(pkg / "verdict.json") or {}).get("basis") or {})
-        if basis.get("created_at"):
-            dates.append(basis["created_at"][:10])
+        run = (read_json(pkg / "evidence" / "execution.json") or {}).get("run") or {}
+        if basis.get("created_at") or run.get("created_at"):
+            dates.append((basis.get("created_at") or run["created_at"])[:10])
     verdict = read_json(packages["original_code"] / "verdict.json") if packages.get("original_code") else None
     return {
         "package": package_name,
@@ -916,15 +1010,15 @@ def main(argv=None):
     ap.add_argument("out", help="the submission's result folder, results/<submission-id>")
     ap.add_argument("--main", help="the main results of the paper as IDs from the report, e.g. T001,T004, or \"none\" if "
                                    "no main result is among the selected ones (default: as in the last import)")
-    ap.add_argument("--recreation", help="a standalone Recreation package, if it is not in the reproduction folder")
+    ap.add_argument("--recreation", help="a standalone Recreation package, used instead of the one in the "
+                                         "reproduction folder")
     ap.add_argument("--title", default="", help="paper title for the register")
     ap.add_argument("--no-reports", action="store_true",
-                    help="write the register and summaries only; do not copy the reports (they quote the "
+                    help="write the register only, without reports and summaries (the reports quote the "
                          "manuscript, which R2 requires to be a public preprint)")
     args = ap.parse_args(argv)
 
-    sources = [args.source] + ([args.recreation] if args.recreation else [])
-    packages = find_packages(sources)
+    packages = find_packages([args.source], args.recreation)
     if not packages:
         raise SystemExit("No ReproCrowd package found.")
     out_dir = Path(args.out)
@@ -946,8 +1040,6 @@ def main(argv=None):
     register["copied_files"] = copied
     if dead:
         register["dead_links"] = dead
-    (dest / "risk_register.json").write_text(json.dumps(register, indent=2, ensure_ascii=False) + "\n",
-                                             encoding="utf-8")
     checks = register["checks"]
     lines = {}
     if f"{CHECK_DIR}/original_code/report.html" in reports:
@@ -955,10 +1047,10 @@ def main(argv=None):
             checks[k]["summary"] for k in ("computational", "descriptive") if k in checks)
     if f"{CHECK_DIR}/recreation/report.html" in reports:
         lines[f"{CHECK_DIR}/recreation/report.html"] = checks["recreation"]["summary"]
-    if lines:
-        kept = update_summaries(out_dir, lines)
-    else:
-        kept = []
+    kept = update_summaries(out_dir, lines, previous.get("generated_summaries"))
+    register["generated_summaries"] = lines
+    (dest / "risk_register.json").write_text(json.dumps(register, indent=2, ensure_ascii=False) + "\n",
+                                             encoding="utf-8")
     c = register["summary_counts"]
     print(f"Wrote {dest / 'risk_register.json'}: " + ", ".join(f"{c[s]} {s}" for s in SEVERITY_ORDER)
           + f"; reports copied: {len(reports)}")
@@ -966,7 +1058,10 @@ def main(argv=None):
         if k in checks:
             print("  " + checks[k]["summary"])
     for link in register.get("dead_links", []):
-        print(f"  warning: link not copied (missing, over 10 MB, or not meant to be public): {link}")
+        print(f"  warning: link not copied (missing, over 10 MB, or not to be published): {link}")
+    for track, pkg in packages.items():
+        if stale := stale_parts(pkg):
+            print(f"  warning: {track} is out of date ({', '.join(sorted(stale))}). Run it again before you use the results")
     for note in notes:
         print(f"  note: {note}")
     if main_results is None and checks.get("computational", {}).get("package_status"):
@@ -976,7 +1071,7 @@ def main(argv=None):
         print(f"  ReproCrowd's interpretation suggests --main {','.join(suggested) or 'none'}; check it against the paper")
     for key in kept:
         print(f"  note: summaries.json keeps its existing line for {key}; it differs from the headline above "
-              "(clear it to take the new one after a re-run)")
+              "(clear it to take the new one)")
     return 0
 
 
