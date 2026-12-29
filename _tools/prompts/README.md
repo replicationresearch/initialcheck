@@ -1,16 +1,17 @@
 # Prompts
 
 `reprocrowd_interpretation.md` is *Replication Research*'s copy of ReproCrowd's
-[interpretation prompt](https://github.com/forrtproject/reprocrowd-app/blob/main/backend/src/reprocrowd/prompts/interpretation.md),
-taken at `8968801`. CHECK_RUNBOOK.md Step 3 runs it.
+[interpretation prompt](https://github.com/forrtproject/reprocrowd-app/blob/main/backend/src/reprocrowd/prompts/interpretation.md)
+with its [brief for reviewers](https://github.com/forrtproject/reprocrowd-app/blob/main/backend/src/reprocrowd/prompts/interpretation_reviewers.md),
+both taken at `99690bbd`. CHECK_RUNBOOK.md Step 3 runs it.
 
-**Our addition:** question 3 asks for the paper's main results. The answer is a
-scope note with the topic `Main results`, which `_tools/import_reprocrowd.py`
-reads. Keep that topic and the placeholders `$instructions`, `$schema` and
+**Our addition:** the section "Name the main results". The answer is a scope note
+with the topic `Main results`, which `_tools/import_reprocrowd.py` reads. Keep that
+topic and the placeholders `$citation_sources`, `$instructions`, `$schema` and
 `$context`.
 
-When the ReproCrowd version changes (Step 3), compare our copy with the prompt of
-that version and take over what changed.
+When the ReproCrowd version changes (Step 3), compare our copy with the prompt and
+the brief of that version and take over what changed.
 
 ReproCrowd's prompt is under the MIT License:
 

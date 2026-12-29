@@ -304,12 +304,13 @@ and make sure it finishes before spending time on the other two.
 | **Descriptive** | Compares the methods the paper describes with the authors' scripts, dimension by dimension (variables, coding, test, parameters/model, inference, transformation, sample), and lists data corrections in the code that the paper does not mention. An advisory model assessment; it runs no code. | A section of `original_code\report.html`; `original_code\descriptive.json` |
 | **Recreation** | Rebuilds the analysis from the paper's methods and the shared raw data, without the authors' code. The first attempt is written blind (the reported results are hidden from it). Informed revisions then see the comparison and must give a reason for every change. The question is whether a consistent, justifiable reading of the methods yields the reported results. | `recreation\report.html`, `recreation\attempts.json` |
 
-**ReproCrowd version.** `<!-- VERSION PIN PLACEHOLDER -->` *Not pinned yet:
-the check needs a ReproCrowd build that includes changes still pending in
-ReproCrowd (revising a failed first Recreation attempt, among others). A release
-or commit will be named here once they are merged; releases may lag behind
-`main`.* The import step below records the version that wrote the results
-(`engine` in `risk_register.json`).
+**ReproCrowd version.** Use commit
+[`99690bbd`](https://github.com/forrtproject/reprocrowd-app/commit/99690bbd4a25657c8c3a6e2a96a8a2bca9b754b7)
+(version 0.2.0) from a checkout. The latest release (0.1.1) is too old, so the
+desktop app can be used only once 0.2.0 or later is released. Before moving to
+another version, compare its interpretation prompt with our copy
+(`_tools\prompts\README.md`) and import one test run. The import step below records
+the version that wrote the results (`engine` in `risk_register.json`).
 
 **On Windows** there is no OS sandbox yet:
 - **Computational** runs the authors' code unattended in a temporary copy. The
@@ -338,21 +339,23 @@ or commit will be named here once they are merged; releases may lag behind
 **Run it — desktop app.** Start a new paper from the manuscript file
 (**New from file**), tick all three checks under *What would you like to
 check?*, then add the authors' deposit with **Add scripts** and the data with
-**Add data**. In Computational and in Recreation, start the **Automated
-workflow** (step 1, below the input files) and give execution consent. For
+**Add data**. In Computational and in Recreation, choose **Full AI**, start it
+and give execution consent. For
 Descriptive, open the assessment, check the prompt and send it.
 
 **Run it — command line.** Start the service once in its own window (`rc serve`).
 Keep the reproduction folder outside the repo, under the git-ignored
 `submission_tmp\<submission-id>\`, and give it a name that is unique across
-submissions: ReproCrowd names the two packages after it (`r2-<submission-id>-original-code`
-and `r2-<submission-id>-recreation`).
+submissions: ReproCrowd names three packages after it: `r2-<submission-id>-extraction`
+(the results read from the paper, shared by the checks), `r2-<submission-id>-original-code`
+and `r2-<submission-id>-recreation`.
 
 ```
 rc paper create "submission_tmp\<submission-id>\r2-<submission-id>" ^
     --check computational --check descriptive --check recreation
 rc paper fulltext "submission_tmp\<submission-id>\r2-<submission-id>" ^
     "results\<submission-id>\manuscript.pdf"
+rc extract parse r2-<submission-id>-extraction <fulltext-id>
 rc extract parse r2-<submission-id>-original-code <fulltext-id>
 rc extract parse r2-<submission-id>-recreation <fulltext-id>
 rc input add r2-<submission-id>-original-code ^
@@ -370,7 +373,7 @@ rc paper show "submission_tmp\<submission-id>\r2-<submission-id>"
 - `<fulltext-id>` is the name `rc paper fulltext` prints. `rc extract parse` reads
   the PDF as plain text. With Docling or GROBID installed, add
   `--convert docling` (or `grobid`) to `rc paper fulltext` instead: it then
-  parses both packages itself and keeps sections and tables.
+  parses all packages itself and keeps sections and tables.
 - The authors' deposit goes only to the authors'-code package (Computational and
   Descriptive). Recreation never sees the authors' scripts: give it the **raw**
   data it should start from. (`rc paper input` adds a file to both packages, or,
@@ -381,10 +384,11 @@ rc paper show "submission_tmp\<submission-id>\r2-<submission-id>"
 - `rc interpret run` asks a model which deviations matter for the paper's
   conclusions and which results are its main results. It uses our copy of
   ReproCrowd's prompt (`_tools\prompts\`). Run it after the three
-  checks, and again if Computational or Descriptive is repeated. The assessment is advisory and
+  checks, and again if one of them is repeated. The assessment is advisory and
   becomes part of the report. The automated workflow never runs it. The desktop
-  app cannot take another prompt: run this command, or paste question 3 of our
-  prompt under **Additional instructions**.
+  app cannot take another prompt: run this command, or choose the audience
+  **Reviewers** there and paste "Name the main results" from our prompt under
+  **Additional instructions**.
 - `--allow-execution` lets ReproCrowd install packages and run the code, and lets
   it apply its own repairs and translations without review. They are disclosed
   in the report and lead to verdicts such as "Reproduced (with changes that may

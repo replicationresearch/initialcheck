@@ -374,7 +374,7 @@ class ReproCrowdTests(ToolTest):
         self.assertIsNone(self.run_import(folder)[1]["main_results_suggested"])
         pkg = rc.find_packages([folder])["original_code"]
         write(pkg / "interpretation.json", {"scope_and_limitations": [
-            {"topic": "Runtime", "target_ids": ["T009"]}, {"topic": "Main results", "target_ids": ["T002", "T001"]}]})
+            {"topic": "Runtime", "target_ids": ["T009"]}, {"topic": "Main results", "target_ids": ["T002", "T001", "p1-recreation:T003"]}]})
         printed = io.StringIO()
         with redirect_stdout(printed):
             out, reg = self.run_import(folder)
@@ -383,7 +383,7 @@ class ReproCrowdTests(ToolTest):
 
     def test_prompt_copy_fits_the_import(self):
         text = (Path(rc.__file__).parent / "prompts" / "reprocrowd_interpretation.md").read_text(encoding="utf-8")
-        for part in ("$instructions", "$schema", "$context", "`topic` `Main results`"):
+        for part in ("$citation_sources", "$instructions", "$schema", "$context", "the topic “Main results”"):
             self.assertEqual(text.count(part), 1, part)
 
     def test_import_again_keeps_ids_and_closures(self):

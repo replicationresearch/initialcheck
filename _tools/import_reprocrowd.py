@@ -204,7 +204,8 @@ def suggested_main(pkg):
     notes = ((read_json(pkg / "interpretation.json") or {}) if pkg else {}).get("scope_and_limitations") or []
     for note in notes:
         if str(note.get("topic") or "").strip().lower() == "main results":
-            return sorted(set(note.get("target_ids") or []))
+            # IDs of another package (a linked Recreation) carry a prefix; --main takes this package's own
+            return sorted({t for t in note.get("target_ids") or [] if re.fullmatch(r"T\d+", str(t))})
     return None
 
 

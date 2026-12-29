@@ -42,7 +42,7 @@ Dependencies (all external, documented in `CHECK_RUNBOOK.md` §1):
 - **metacheck** (R package / ScienceVerse server) + **ChetaMeck** (Python) + **PlagCheck** — via the metacheck venv.
 - **GROBID** (a free server, auto-detected) — for PDF parsing.
 - **RegCheck.app** ([Jamie Cummins et al.](https://github.com/JamieCummins/regcheck)) — API key in `config.json` (`regcheck_api_key`) or `REGCHECK_API_KEY` for automatic preregistration comparison (`_tools/run_regcheck.py`). If unset when running the check, tell the user clearly that setup is required and how it works (sign in at `https://regcheck.app/login` -> Profile -> `rc_live_...` -> `config.json` `"regcheck_api_key"`, or prompt via `request_secret` if supported).
-- **ReproCrowd** ([forrtproject/reprocrowd-app](https://github.com/forrtproject/reprocrowd-app)): the desktop app or the `rc` CLI, with a signed-in coding CLI (Claude Code, Codex, OpenCode or Antigravity) and the runtimes the submission needs. Its results are imported with `_tools/import_reprocrowd.py`. The version to use is in `CHECK_RUNBOOK.md` Step 3 (not pinned yet). `REPRO_STANDARDS.md` (this repo) is the reference for manual follow-up.
+- **ReproCrowd** ([forrtproject/reprocrowd-app](https://github.com/forrtproject/reprocrowd-app)): the desktop app or the `rc` CLI, with a signed-in coding CLI (Claude Code, Codex, OpenCode or Antigravity) and the runtimes the submission needs. Its results are imported with `_tools/import_reprocrowd.py`. The version to use is in `CHECK_RUNBOOK.md` Step 3. `REPRO_STANDARDS.md` (this repo) is the reference for manual follow-up.
 
 ---
 
