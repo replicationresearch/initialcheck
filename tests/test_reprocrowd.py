@@ -505,3 +505,14 @@ class ReproCrowdTests(ToolTest):
         text = html.parse(str(page)).getroot().text_content()
         self.assertIn("Old finding", text)
         self.assertIn("Sign convention differs for 5 results", text)
+
+    def test_comparison_runs_get_their_own_banner(self):
+        out, reg = self.run_import(self.paper())
+        write(out / rc.CHECK_DIR / "risk_register.json", {**reg, "comparison_only": "Run to compare <tools>."})
+        write(out / "ReproAI check" / "REPROAI_REPORT.html", "<html><head></head><body>Earlier</body></html>")
+        page = out / rc.CHECK_DIR / "recreation" / "report.html"
+        write(page, "<html><head></head><body>Report</body></html>")
+        build_site._ensure_subpage_branding(out, out.parent, None, {"check_date": "2026-01-02"})
+        self.assertIn("Run to compare &lt;tools&gt;.", page.read_text())
+        self.assertNotIn("2026-01-02", page.read_text())
+        self.assertIn("2026-01-02", (out / "ReproAI check" / "REPROAI_REPORT.html").read_text())

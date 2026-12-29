@@ -56,6 +56,7 @@ def inject(html_bytes: bytes) -> bytes:
 # ---------------------------------------------------------------------------
 RETRO_MARKER = "data-r2-retrospective"
 RETRO_TITLE = "Retrospective check: not part of the desk assessment"
+COMPARISON_TITLE = "Added for comparison: not part of the assessment"
 
 
 def retrospective_info(findings: dict) -> dict:
@@ -92,21 +93,31 @@ def retrospective_html(info: dict) -> str:
         "It was not carried out at the desk assessment, was not sent to the authors at that stage, and did "
         f"not inform the editorial decisions taken so far.{ver}"
     )
+    return _note_html(RETRO_TITLE, text)
+
+
+def comparison_html(text: str) -> str:
+    """Banner for a report that was added to compare tools, in place of the one above."""
+    return _note_html(COMPARISON_TITLE, html.escape(text))
+
+
+def _note_html(title: str, text: str) -> str:
     return (
         f'<div class="r2-retrospective" role="note" {RETRO_MARKER}="1" '
         'style="box-sizing:border-box;margin:12px auto;max-width:1100px;padding:10px 16px;'
         'background:#eef4fb;border:1px solid #9cc0e6;border-left:6px solid #2f6fb3;border-radius:4px;'
         'color:#102a43;font:14px/1.45 -apple-system,Segoe UI,Calibri,Carlito,Arial,sans-serif;">'
-        f'<strong style="display:block;margin-bottom:2px;">&#8634; {RETRO_TITLE}</strong>'
+        f'<strong style="display:block;margin-bottom:2px;">&#8634; {title}</strong>'
         f"{text}</div>"
     )
 
 
-def inject_retrospective(html_bytes: bytes, info: dict) -> bytes:
-    """Insert the retrospective banner after the AI disclaimer (or after <body>)."""
-    if not info or RETRO_MARKER.encode("utf-8") in html_bytes:
+def inject_retrospective(html_bytes: bytes, info: dict, comparison: str = "") -> bytes:
+    """Insert the retrospective (or comparison) banner after the AI disclaimer (or after <body>)."""
+    if not (info or comparison) or RETRO_MARKER.encode("utf-8") in html_bytes:
         return html_bytes
-    block = ("\n" + retrospective_html(info) + "\n").encode("utf-8")
+    banner = comparison_html(comparison) if comparison else retrospective_html(info)
+    block = ("\n" + banner + "\n").encode("utf-8")
     m = re.search(rb'<div class="r2-ai-disclaimer"[^>]*>.*?</div>', html_bytes, re.DOTALL)
     if not m:
         m = re.search(rb"<body\b[^>]*>", html_bytes, re.IGNORECASE)
