@@ -42,10 +42,10 @@
       "assessed": true,
       "blinding_status": "partial",
       "revisions": 2,
-      "first_attempt": "40 of 60 matched (6 more close, within 5 units of the last digit)",
-      "latest": "44 of 60 matched (8 more close, within 5 units of the last digit)",
+      "first_attempt": "40 of 60 matched (6 more close, but not matching)",
+      "latest": "44 of 60 matched (8 more close, but not matching)",
       "sign_convention_only": 0,
-      "summary": "Recreation: first attempt (partly blinded): 40 of 60 matched (6 more close, within 5 units of the last digit); after 2 informed revisions: 44 of 60 matched (8 more close, within 5 units of the last digit)."
+      "summary": "Recreation: first attempt (partly blinded): 40 of 60 matched (6 more close, but not matching); after 2 informed revisions: 44 of 60 matched (8 more close, but not matching)."
     }
   },
   "findings": [
@@ -55,8 +55,8 @@
       "category": "Computational",
       "title": "Computational: Partially reproduced (Judged by AI): 57 of 60 checked results reproduced, 3 did not, 9 not checked",
       "status": "open",
-      "detail": "ReproCrowd's Computational verdict (reprocrowd-verdict/4): Partially reproduced. At least half of the checked results reproduced.\n\nJudged by AI: the verdict rests on model-made decisions (mappings, repairs, blockers) that a person has not reviewed, unless it says Judged by a person.\n\nResults: 69 selected; 20 reproduced exactly, 37 within rounding, 3 did not reproduce, 0 computed to a different specification, 9 could not be checked.\n\n60 of 69 selected results were checked, so the verdict covers a part of the paper.\n\n2 results counted as not reproduced differ only in sign convention (the code prints the contrast the other way round); they are listed as a note, not as failures.\n\n2 results could not be checked because the contrast direction is unclear (same size, sign not stated); listed with the sign-convention note.\n\nResults produced after changes to the authors' code (see the report's 'Code and changes'): 64 translated.",
-      "source_hash": "f145e17785114752"
+      "detail": "ReproCrowd's Computational verdict (reprocrowd-verdict/4): Partially reproduced. At least half of the checked results reproduced.\n\nJudged by AI: the verdict rests on model-made decisions (mappings, repairs, blockers) that a person has not reviewed, unless it says Judged by a person.\n\nResults: 69 selected; 20 reproduced exactly, 37 within rounding, 3 did not reproduce, 0 computed to a different specification, 9 could not be checked.\n\n60 of 69 selected results were checked, so the verdict covers a part of the paper.\n\n2 results counted as not reproduced differ only in sign convention (the code prints the contrast the other way round); they are listed as a note, not as failures.\n\n2 results could not be checked because the contrast direction is unclear (same size, opposite sign, and the paper does not state the direction).\n\nResults produced after changes to the authors' code (see the report's 'Code and changes'): 64 translated.",
+      "source_hash": "1bc141224528df4f"
     },
     {
       "id": "RC-C-T029",
@@ -126,10 +126,10 @@
       "id": "RC-R-001",
       "severity": "P3",
       "category": "Recreation",
-      "title": "Recreation: first attempt (partly blinded): 40 of 60 matched (6 more close, within 5 units of the last digit); after 2 informed revisions: 44 of 60 matched (8 more close, within 5 units of the last digit)",
+      "title": "Recreation: first attempt (partly blinded): 40 of 60 matched (6 more close, but not matching); after 2 informed revisions: 44 of 60 matched (8 more close, but not matching)",
       "status": "open",
-      "detail": "Recreation rebuilds the analysis from the paper's methods and the shared data, without the authors' code. The first attempt is written blind (the reported results are hidden); informed revisions then see the comparison and must give a reason for each change. The question is whether a consistent, justifiable reading of the methods yields the reported results.\n\nFirst attempt: partly blinded (a hidden or short value was visible to the agent); 40 of 60 matched (6 more close, within 5 units of the last digit).\n\nLatest of 2 informed revisions: 44 of 60 matched (8 more close, within 5 units of the last digit).\n\nNot recovered in the latest run:\n- T010 (Difference between restricted-sample FE and FS dropout estimates (formal test)): paper 0.032, ReproCrowd 0.034  (0.03380229842882354)\n- T020 (Wald test p-value for difference in invitation probability (Abitur + some college) between the two employer samples): paper 0.005, ReproCrowd 0.003  (0.0033918469705287208)\n- T021 (Difference in estimated invitation probabilities between the two employer samples for German-named applicants): paper 11.5 percentage points, ReproCrowd 12.5  (0.12457921891343195)\n- T022 (Difference in estimated invitation probabilities between the two employer samples for Turkish-named applicants): paper 11.6 percentage points, ReproCrowd 12.4  (0.12395331968802929)\n- T024 (Table 1. Estimated invitation probabilities in the FE depending on the selected sample): paper 8 rows, ReproCrowd 0/16 numeric cells match\n- T026 (Contrast Abitur + some college vs Abitur only in the selected (both-experiment) employer sample): paper -1.4 percentage points, ReproCrowd -1.9  (-0.01895652936916531)\n- T027 (Difference between the two sample-specific education contrasts): paper 4.9 percentage points, ReproCrowd 5.4  (0.054282530833533404)\n- T029 (Table 2. Additional information on the selected occupations (new apprentices 2023, share with HEEQ, share with foreign origin)): paper 26 rows, ReproCrowd Not in the output: 0/75 numeric cells match",
-      "source_hash": "68f51cd5c46cdabc"
+      "detail": "Recreation rebuilds the analysis from the paper's methods and the shared data, without the authors' code. The first attempt is written blind (the reported results are hidden); informed revisions then see the comparison and must give a reason for each change. The question is whether a consistent, justifiable reading of the methods yields the reported results.\n\nFirst attempt: partly blinded (a hidden or short value was visible to the agent); 40 of 60 matched (6 more close, but not matching).\n\nLatest of 2 informed revisions: 44 of 60 matched (8 more close, but not matching).\n\nNot recovered in the latest comparison:\n- T010 (Difference between restricted-sample FE and FS dropout estimates (formal test)): paper 0.032, ReproCrowd 0.034  (0.03380229842882354)\n- T020 (Wald test p-value for difference in invitation probability (Abitur + some college) between the two employer samples): paper 0.005, ReproCrowd 0.003  (0.0033918469705287208)\n- T021 (Difference in estimated invitation probabilities between the two employer samples for German-named applicants): paper 11.5 percentage points, ReproCrowd 12.5  (0.12457921891343195)\n- T022 (Difference in estimated invitation probabilities between the two employer samples for Turkish-named applicants): paper 11.6 percentage points, ReproCrowd 12.4  (0.12395331968802929)\n- T024 (Table 1. Estimated invitation probabilities in the FE depending on the selected sample): paper 8 rows, ReproCrowd 0/16 numeric cells match\n- T026 (Contrast Abitur + some college vs Abitur only in the selected (both-experiment) employer sample): paper -1.4 percentage points, ReproCrowd -1.9  (-0.01895652936916531)\n- T027 (Difference between the two sample-specific education contrasts): paper 4.9 percentage points, ReproCrowd 5.4  (0.054282530833533404)\n- T029 (Table 2. Additional information on the selected occupations (new apprentices 2023, share with HEEQ, share with foreign origin)): paper 26 rows, ReproCrowd Not in the output: 0/75 numeric cells match\n\nClose, but not matching:\n- T006 (AME of higher education dropout in the FS): paper -0.050, ReproCrowd -0.052  (-0.052182100277799126)\n- T011 (p-value of the test of the difference between restricted-sample FE and FS dropout estimates): paper 0.490, ReproCrowd 0.470  (0.4699080490889097)\n- T013 (Discrepancy between FE and FS dropout estimates in the full sample): paper 0.078, ReproCrowd 0.080  (0.08008523149136781)\n- T014 (Reduction of the FE-FS dropout discrepancy when restricting the FE sample): paper 59 %, ReproCrowd 58  (57.792094997606384)\n- T015 (Estimated FE invitation probability for applicants with Abitur only among employers in the restricted sample (both experiments)): paper 64.6 %, ReproCrowd 65.5  (0.6551568050637638)\n- T016 (Estimated FE invitation probability for applicants with Abitur only among employers who participated only in the FE): paper 50.5 %, ReproCrowd 50.4  (0.5037326476826237)\n- T018 (Estimated FE invitation probability for applicants with Abitur + some college among employers in the restricted sample): paper 63.2 %, ReproCrowd 63.6  (0.6362002756945985)\n- T019 (Estimated FE invitation probability for applicants with Abitur + some college among employers who participated only in the FE): paper 54.0 %, ReproCrowd 53.9  (0.5390586491469918)",
+      "source_hash": "82edf9c134aa2782"
     },
     {
       "id": "RC-R-REV2-1",
@@ -186,16 +186,27 @@
       "id": "RC-C-006",
       "severity": "NOTE",
       "category": "Computational / sign convention",
-      "title": "Sign convention differs for 4 results",
+      "title": "Sign convention differs for 2 results",
       "status": "open",
-      "detail": "The code reports these contrasts the other way round from the paper (same size, opposite sign). This is a labelling convention, not a failure; the authors may want to align the direction with the text.\n\n- T010 (Difference between restricted-sample FE and FS dropout estimates): paper 0.032, ReproCrowd -0.032  (-0.0318632326283828)\n- T014 (Difference between FE and FS dropout estimates in the full sample): paper 0.078, ReproCrowd -0.078  (-0.0781461656909285)\n- T022 (Difference in FE invitation probability between the two employer subsamples for German-named applicants): paper 11.5 percentage points, ReproCrowd -11.5  (-0.114962537761728)\n- T023 (Difference in FE invitation probability between the two employer subsamples for Turkish-named applicants): paper 11.6 percentage points, ReproCrowd -11.6  (-0.115671969404038)",
+      "detail": "The code reports these contrasts the other way round from the paper (same size, opposite sign). This is a labelling convention, not a failure; the authors may want to align the direction with the text.\n\n- T010 (Difference between restricted-sample FE and FS dropout estimates): paper 0.032, ReproCrowd -0.032  (-0.0318632326283828)\n- T014 (Difference between FE and FS dropout estimates in the full sample): paper 0.078, ReproCrowd -0.078  (-0.0781461656909285)",
       "targets": [
         "T010",
-        "T014",
+        "T014"
+      ],
+      "source_hash": "6abe7070f670543c"
+    },
+    {
+      "id": "RC-C-007",
+      "severity": "NOTE",
+      "category": "Computational / contrast direction",
+      "title": "Check the contrast direction of 2 results",
+      "status": "open",
+      "detail": "The code gives the same size with the opposite sign, and the paper does not state the direction. ReproCrowd left these results unchecked. Check how the contrast is coded: it can be a labelling convention or a wrong sign.\n\n- T022 (Difference in FE invitation probability between the two employer subsamples for German-named applicants): paper 11.5 percentage points, ReproCrowd -11.5  (-0.114962537761728)\n- T023 (Difference in FE invitation probability between the two employer subsamples for Turkish-named applicants): paper 11.6 percentage points, ReproCrowd -11.6  (-0.115671969404038)",
+      "targets": [
         "T022",
         "T023"
       ],
-      "source_hash": "04d62a45b786bb7d"
+      "source_hash": "d861e40596d0ea23"
     },
     {
       "id": "RC-C-BLOCKED-T038",
@@ -242,8 +253,8 @@
     "P1": 0,
     "P2": 4,
     "P3": 6,
-    "NOTE": 4,
-    "total": 14
+    "NOTE": 5,
+    "total": 15
   },
   "reports": [
     "ReproCrowd check/original_code/report.html",
@@ -255,11 +266,6 @@
     "original_code/evidence/execution.json",
     "original_code/outputs/figures/T038.png",
     "original_code/outputs/figures/T062.png",
-    "original_code/ports/01_dataprep_significance.R",
-    "original_code/ports/02_descriptives.R",
-    "original_code/ports/03_models.R",
-    "original_code/ports/04_robustness.R",
-    "original_code/ports/reanalysis.R",
     "original_code/verdict.json",
     "recreation/report.html",
     "recreation/evidence/execution.json",
@@ -267,7 +273,16 @@
     "recreation/outputs/figures/T055.png"
   ],
   "dead_links": [
+    "original_code/report.html -> ports/01_dataprep_significance.R",
+    "original_code/report.html -> ports/02_descriptives.R",
+    "original_code/report.html -> ports/03_models.R",
+    "original_code/report.html -> ports/04_robustness.R",
+    "original_code/report.html -> ports/reanalysis.R",
     "recreation/report.html -> evidence/run.log"
   ],
+  "generated_summaries": {
+    "ReproCrowd check/original_code/report.html": "Computational: Partially reproduced (Judged by AI): 57 of 60 checked results reproduced, 3 did not, 9 not checked (2 of those 3 only in sign convention). Descriptive (advisory): The reanalysis results in the paper (restricted-sample FE-FS test, Table 1, Figures 1 and 2 with footnote 5) are all implemented in reanalysis.do.",
+    "ReproCrowd check/recreation/report.html": "Recreation: first attempt (partly blinded): 40 of 60 matched (6 more close, but not matching); after 2 informed revisions: 44 of 60 matched (8 more close, but not matching)."
+  },
   "comparison_only": "Run on 22 December 2026 to compare ReproCrowd with ReproAI; not part of the editorial assessment."
 }

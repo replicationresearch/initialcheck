@@ -43,10 +43,10 @@
       "assessed": true,
       "blinding_status": "partial",
       "revisions": 2,
-      "first_attempt": "59 of 200 matched (66 more close, within 5 units of the last digit)",
-      "latest": "194 of 200 matched (6 more close, within 5 units of the last digit)",
+      "first_attempt": "59 of 200 matched (66 more close, but not matching)",
+      "latest": "194 of 200 matched (6 more close, but not matching)",
       "sign_convention_only": 0,
-      "summary": "Recreation: first attempt (partly blinded): 59 of 200 matched (66 more close, within 5 units of the last digit); after 2 informed revisions: 194 of 200 matched (6 more close, within 5 units of the last digit)."
+      "summary": "Recreation: first attempt (partly blinded): 59 of 200 matched (66 more close, but not matching); after 2 informed revisions: 194 of 200 matched (6 more close, but not matching)."
     }
   },
   "findings": [
@@ -111,10 +111,10 @@
       "id": "RC-R-001",
       "severity": "P3",
       "category": "Recreation",
-      "title": "Recreation: first attempt (partly blinded): 59 of 200 matched (66 more close, within 5 units of the last digit); after 2 informed revisions: 194 of 200 matched (6 more close, within 5 units of the last digit)",
+      "title": "Recreation: first attempt (partly blinded): 59 of 200 matched (66 more close, but not matching); after 2 informed revisions: 194 of 200 matched (6 more close, but not matching)",
       "status": "open",
-      "detail": "Recreation rebuilds the analysis from the paper's methods and the shared data, without the authors' code. The first attempt is written blind (the reported results are hidden); informed revisions then see the comparison and must give a reason for each change. The question is whether a consistent, justifiable reading of the methods yields the reported results.\n\nFirst attempt: partly blinded (a hidden or short value was visible to the agent); 59 of 200 matched (66 more close, within 5 units of the last digit).\n\nLatest of 2 informed revisions: 194 of 200 matched (6 more close, within 5 units of the last digit).",
-      "source_hash": "ba20f80645d2d11f"
+      "detail": "Recreation rebuilds the analysis from the paper's methods and the shared data, without the authors' code. The first attempt is written blind (the reported results are hidden); informed revisions then see the comparison and must give a reason for each change. The question is whether a consistent, justifiable reading of the methods yields the reported results.\n\nFirst attempt: partly blinded (a hidden or short value was visible to the agent); 59 of 200 matched (66 more close, but not matching).\n\nLatest of 2 informed revisions: 194 of 200 matched (6 more close, but not matching).\n\nClose, but not matching:\n- T047 (Acceleration ANOVA: mental rotation direction × figure orientation, F): paper 2.30, ReproCrowd 2.29  (2.2949511808358585)\n- T088 (Phase ANOVA: rotational phase, partial eta squared): paper .66, ReproCrowd 0.65  (0.6546242005618715)\n- T100 (Phase ANOVA: mental rotation direction main effect, F): paper 0.50, ReproCrowd 0.49  (0.49467226710650164)\n- T104 (LMM (log RT): main effect of figure orientation, F): paper 68.58, ReproCrowd 68.60  (68.6037680651787)\n- T132 (Spatial compatibility ANOVA, acceleration: color cue × response hand, partial eta squared): paper .86, ReproCrowd 0.85  (0.8549764994837982)\n- T144 (Spatial compatibility ANOVA, acceleration: color cue × chair rotation direction, partial eta squared): paper .31, ReproCrowd 0.30  (0.3048433439177393)",
+      "source_hash": "5e3543fb4b9e8d0f"
     },
     {
       "id": "RC-R-REV2-1",
@@ -452,5 +452,9 @@
   "dead_links": [
     "recreation/report.html -> evidence/run.log"
   ],
+  "generated_summaries": {
+    "ReproCrowd check/original_code/report.html": "Computational: Reproduced (with changes that may affect results) (Judged by AI): 230 of 230 checked results reproduced, 0 did not, 8 not checked. Descriptive (advisory): Checked 16 reported analyses: 10 consistent, 1 not found in code, 5 unclear (1 shared difference; 5 additional code observations).",
+    "ReproCrowd check/recreation/report.html": "Recreation: first attempt (partly blinded): 59 of 200 matched (66 more close, but not matching); after 2 informed revisions: 194 of 200 matched (6 more close, but not matching)."
+  },
   "comparison_only": "Run on 22 December 2026 to compare ReproCrowd with ReproAI; not part of the editorial assessment."
 }

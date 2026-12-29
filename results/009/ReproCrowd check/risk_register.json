@@ -21,11 +21,11 @@
         "unverifiable_blocked": 16,
         "failed_verification": 11
       },
-      "sign_convention_only": 1,
+      "sign_convention_only": 0,
       "contrast_direction_unclear": 0,
       "total_targets": 125,
       "main_results_not_checked": [],
-      "summary": "Computational: Partially reproduced (Judged by AI): 86 of 97 checked results reproduced, 11 did not, 28 not checked (1 of those 11 only in sign convention)."
+      "summary": "Computational: Partially reproduced (Judged by AI): 86 of 97 checked results reproduced, 11 did not, 28 not checked."
     },
     "descriptive": {
       "assessed": true,
@@ -43,10 +43,10 @@
       "assessed": true,
       "blinding_status": "partial",
       "revisions": 0,
-      "first_attempt": "183 of 200 matched (8 more close, within 5 units of the last digit)",
-      "latest": "183 of 200 matched (8 more close, within 5 units of the last digit)",
+      "first_attempt": "183 of 200 matched (8 more close, but not matching)",
+      "latest": "183 of 200 matched (8 more close, but not matching)",
       "sign_convention_only": 1,
-      "summary": "Recreation: first attempt (partly blinded): 183 of 200 matched (8 more close, within 5 units of the last digit)."
+      "summary": "Recreation: first attempt (partly blinded): 183 of 200 matched (8 more close, but not matching)."
     }
   },
   "findings": [
@@ -56,8 +56,8 @@
       "category": "Computational",
       "title": "Computational: Partially reproduced (Judged by AI): 86 of 97 checked results reproduced, 11 did not, 28 not checked",
       "status": "open",
-      "detail": "ReproCrowd's Computational verdict (reprocrowd-verdict/4): Partially reproduced. At least half of the checked results reproduced.\n\nJudged by AI: the verdict rests on model-made decisions (mappings, repairs, blockers) that a person has not reviewed, unless it says Judged by a person.\n\nResults: 125 selected; 48 reproduced exactly, 38 within rounding, 11 did not reproduce, 12 computed to a different specification, 16 could not be checked.\n\n97 of 125 selected results were checked, so the verdict covers a part of the paper.\n\n1 result counted as not reproduced differs only in sign convention (the code prints the contrast the other way round); they are listed as a note, not as failures.",
-      "source_hash": "8dd5b171cfa9064c"
+      "detail": "ReproCrowd's Computational verdict (reprocrowd-verdict/4): Partially reproduced. At least half of the checked results reproduced.\n\nJudged by AI: the verdict rests on model-made decisions (mappings, repairs, blockers) that a person has not reviewed, unless it says Judged by a person.\n\nResults: 125 selected; 48 reproduced exactly, 38 within rounding, 11 did not reproduce, 12 computed to a different specification, 16 could not be checked.\n\n97 of 125 selected results were checked, so the verdict covers a part of the paper.",
+      "source_hash": "b8181f08f0d4b658"
     },
     {
       "id": "RC-C-T053",
@@ -118,6 +118,18 @@
         "T084"
       ],
       "source_hash": "cc3cec51f1ab93f1"
+    },
+    {
+      "id": "RC-C-T086",
+      "severity": "P2",
+      "category": "Computational / did not reproduce",
+      "title": "Did not reproduce: ANOVA with age covariate: Auditory Label vs No Label Cohen's d 95% CI lower bound",
+      "status": "open",
+      "detail": "T086 (ANOVA with age covariate: Auditory Label vs No Label Cohen's d 95% CI lower bound): paper 0.01, ReproCrowd -0.01  (-0.0096).\n\nOnly the sign differs from the paper. ReproCrowd already compared the value in the paper's direction, because the code prints this contrast the other way round. So the sign in the paper or ReproCrowd's reading of the direction may be wrong. Did not reproduce in this environment. The code prints this contrast the other way round (No_Label - Label_Auditory).",
+      "targets": [
+        "T086"
+      ],
+      "source_hash": "249952fe2735929c"
     },
     {
       "id": "RC-C-SPEC-T089",
@@ -377,20 +389,19 @@
       "id": "RC-R-001",
       "severity": "P3",
       "category": "Recreation",
-      "title": "Recreation: first attempt (partly blinded): 183 of 200 matched (8 more close, within 5 units of the last digit)",
+      "title": "Recreation: first attempt (partly blinded): 183 of 200 matched (8 more close, but not matching)",
       "status": "open",
-      "detail": "Recreation rebuilds the analysis from the paper's methods and the shared data, without the authors' code. The first attempt is written blind (the reported results are hidden); informed revisions then see the comparison and must give a reason for each change. The question is whether a consistent, justifiable reading of the methods yields the reported results.\n\nFirst attempt: partly blinded (a hidden or short value was visible to the agent); 183 of 200 matched (8 more close, within 5 units of the last digit).\n\n1 result differs only in sign convention (counted as not matching by ReproCrowd; a labelling convention, not a failure).\n\nNot recovered in the latest run:\n- T034 (Planned contrast Location vs No Label: p-value): paper .474, ReproCrowd 0.275  (0.27453517049670495)\n- T103 (Mixed logistic regression: Condition (Written Label) 95% CI upper bound): paper 0.07, ReproCrowd 0.06  (0.06018857843694725)\n- T154 (ANOVA with age covariate: Condition x Block interaction F statistic): paper 0.216, ReproCrowd 0.228  (0.2283346946754373)\n- T156 (ANOVA with age covariate: Auditory Label vs No Label contrast t statistic): paper 0.040, ReproCrowd 1.884  (1.8839700307592355)\n- T173 (Number of participants in younger group (as stated in text)): paper 38, ReproCrowd 40\n- T194 (Non-partial eta-squared of original Condition x Block interaction (authors' conversion)): paper ~ 0.066, ReproCrowd 0.058  (0.057752522324017154)\n- T195 (Non-partial Cohen's f of original Condition x Block interaction (authors' conversion)): paper ~ 0.264, ReproCrowd 0.248  (0.24757283310635617)\n- T196 (Partial Cohen's f of original Condition x Block interaction (authors' conversion)): paper ~ 0.87, ReproCrowd 0.27  (0.27435163058436723)",
-      "source_hash": "7a054741cf5c156e"
+      "detail": "Recreation rebuilds the analysis from the paper's methods and the shared data, without the authors' code. The first attempt is written blind (the reported results are hidden); informed revisions then see the comparison and must give a reason for each change. The question is whether a consistent, justifiable reading of the methods yields the reported results.\n\nFirst attempt: partly blinded (a hidden or short value was visible to the agent); 183 of 200 matched (8 more close, but not matching).\n\n1 result differs only in sign convention (counted as not matching by ReproCrowd; a labelling convention, not a failure).\n\nNot recovered in the latest comparison:\n- T034 (Planned contrast Location vs No Label: p-value): paper .474, ReproCrowd 0.275  (0.27453517049670495)\n- T103 (Mixed logistic regression: Condition (Written Label) 95% CI upper bound): paper 0.07, ReproCrowd 0.06  (0.06018857843694725)\n- T154 (ANOVA with age covariate: Condition x Block interaction F statistic): paper 0.216, ReproCrowd 0.228  (0.2283346946754373)\n- T156 (ANOVA with age covariate: Auditory Label vs No Label contrast t statistic): paper 0.040, ReproCrowd 1.884  (1.8839700307592355)\n- T173 (Number of participants in younger group (as stated in text)): paper 38, ReproCrowd 40\n- T194 (Non-partial eta-squared of original Condition x Block interaction (authors' conversion)): paper ~ 0.066, ReproCrowd 0.058  (0.057752522324017154)\n- T195 (Non-partial Cohen's f of original Condition x Block interaction (authors' conversion)): paper ~ 0.264, ReproCrowd 0.248  (0.24757283310635617)\n- T196 (Partial Cohen's f of original Condition x Block interaction (authors' conversion)): paper ~ 0.87, ReproCrowd 0.27  (0.27435163058436723)\n\nClose, but not matching:\n- T087 (Mixed logistic regression: Intercept 95% CI lower bound): paper 0.21, ReproCrowd 0.22  (0.21698017643891643)\n- T092 (Mixed logistic regression: Condition (No Label) 95% CI lower bound): paper -0.70, ReproCrowd -0.69  (-0.69344666796085)\n- T093 (Mixed logistic regression: Condition (No Label) 95% CI upper bound): paper 0.30, ReproCrowd 0.29  (0.2901732619163224)\n- T097 (Mixed logistic regression: Condition (Location) 95% CI lower bound): paper -0.84, ReproCrowd -0.83  (-0.8329631203933296)\n- T102 (Mixed logistic regression: Condition (Written Label) 95% CI lower bound): paper -0.93, ReproCrowd -0.92  (-0.9210393908865537)\n- T106 (Mixed logistic regression: Block z-value): paper 11.769, ReproCrowd 11.749  (11.74880257672071)\n- T143 (ANOVA with numeric Block: Condition x Block interaction partial eta-squared): paper 1.17e-3, ReproCrowd 0.00113  (0.0011256345010601015)\n- T197 (G*Power required sample size for 80% power): paper 24, ReproCrowd 23",
+      "source_hash": "6e91eafc38bdd84a"
     },
     {
       "id": "RC-C-006",
       "severity": "NOTE",
       "category": "Computational / sign convention",
-      "title": "Sign convention differs for 37 results",
+      "title": "Sign convention differs for 36 results",
       "status": "open",
-      "detail": "The code reports these contrasts the other way round from the paper (same size, opposite sign). This is a labelling convention, not a failure; the authors may want to align the direction with the text.\n\n- T086 (ANOVA with age covariate: Auditory Label vs No Label Cohen's d 95% CI lower bound): paper 0.01, ReproCrowd -0.01  (-0.0096)\n\nReproCrowd also matched 36 results after reading the code's contrast the other way round: T029, T030, T031, T034, T035, T036, T054, T055, T056, T057, T058, T059, T060, T061, T085, T087, T093, T094, T095, T096, T097, T098, T099, T100, T102, T103, T104, T105, T106, T107, T108, T109, T110, T111, T112, T113.",
+      "detail": "The code reports these contrasts the other way round from the paper (same size, opposite sign). This is a labelling convention, not a failure; the authors may want to align the direction with the text.\n\nReproCrowd also matched 36 results after reading the code's contrast the other way round: T029, T030, T031, T034, T035, T036, T054, T055, T056, T057, T058, T059, T060, T061, T085, T087, T093, T094, T095, T096, T097, T098, T099, T100, T102, T103, T104, T105, T106, T107, T108, T109, T110, T111, T112, T113.",
       "targets": [
-        "T086",
         "T029",
         "T030",
         "T031",
@@ -428,7 +439,7 @@
         "T112",
         "T113"
       ],
-      "source_hash": "88690771c2e88060"
+      "source_hash": "7b374d37f82cbb1b"
     },
     {
       "id": "RC-C-BLOCKED-T009",
@@ -470,10 +481,10 @@
   "summary_counts": {
     "P0": 0,
     "P1": 0,
-    "P2": 25,
+    "P2": 26,
     "P3": 6,
     "NOTE": 4,
-    "total": 35
+    "total": 36
   },
   "reports": [
     "ReproCrowd check/original_code/report.html",
@@ -494,5 +505,9 @@
   "dead_links": [
     "recreation/report.html -> evidence/run.log"
   ],
+  "generated_summaries": {
+    "ReproCrowd check/original_code/report.html": "Computational: Partially reproduced (Judged by AI): 86 of 97 checked results reproduced, 11 did not, 28 not checked. Descriptive (advisory): Checked 34 reported analyses: 17 consistent, 11 differ, 1 not found in code, 5 unclear (2 shared differences; 8 additional code observations).",
+    "ReproCrowd check/recreation/report.html": "Recreation: first attempt (partly blinded): 183 of 200 matched (8 more close, but not matching)."
+  },
   "comparison_only": "Run on 22 December 2026 to compare ReproCrowd with ReproAI; not part of the editorial assessment. The authors changed their code and data on OSF after the ReproAI checks (30 October and 2 November), so the two tools checked different versions."
 }
