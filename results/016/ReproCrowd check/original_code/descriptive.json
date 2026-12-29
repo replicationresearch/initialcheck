@@ -1,0 +1,3479 @@
+{
+  "schema_version": "1.6",
+  "policy": "reprocrowd-descriptive/5",
+  "taxonomy": "cummins-elson-devito-2026",
+  "advisory_notice": "Opt-in LLM-assisted descriptive reproducibility check comparing the paper's methods narrative against the authors' scripts in inputs/ along the seven dimensions of Cummins, Elson & DeVito (2026). Decision support for a human reviewer; does not alter comparison.json, verdict.json, or interpretation.json, and is not peer review or a certificate of scientific validity.",
+  "basis": {
+    "policy": "reprocrowd-descriptive/5",
+    "track": "original_code",
+    "paper_sha256": "sha256:e35b4b36fa6117029bbd96fd47b9d9855d2e57075b9ead50594891958bad0a07",
+    "code_sha256": "sha256:176f26ccb30e6dd60f3a01f0b66317bd925907f94dd0e1b418d871ebf1f00acd",
+    "code_quotes": "withheld",
+    "created_at": "2026-12-22T01:50:06Z"
+  },
+  "provenance": {
+    "llm_call_id": "descriptive-20261222T025006-63b8",
+    "sub_call_ids": [
+      "descriptive-20261222T025116-4961",
+      "descriptive-20261222T025116-93ac",
+      "descriptive-20261222T025116-4ac4",
+      "descriptive-20261222T025116-4297",
+      "descriptive-20261222T025116-9959",
+      "descriptive-20261222T025116-e385"
+    ],
+    "profile": "claude",
+    "model": "claude-opus-5-5",
+    "model_used": "claude-opus-5-5",
+    "effort": "high",
+    "vetting": {
+      "requested": "claude-opus-5-5",
+      "reported": "claude-opus-5-5",
+      "mismatch": false,
+      "effort": "high",
+      "status": "meets",
+      "list_version": "2026-12-20",
+      "benchmark": {
+        "source": "Artificial Analysis Intelligence Index",
+        "index_version": "5.1",
+        "extract_date": "2026-12-20",
+        "reference": "gpt-6.2-sol",
+        "reference_effort": "medium"
+      }
+    },
+    "template": "default",
+    "instructions": "",
+    "generated_at": "2026-12-22T01:55:05Z",
+    "duration_ms": 298752,
+    "context_sha256": "sha256:f5d0d278e9a5a4efef3211a7f8501b0720c08cb907bd39817ee6bb38513f6c4f"
+  },
+  "coverage": {
+    "paper_sources": [
+      "extractions/ex-016-manuscript-pdf.json"
+    ],
+    "paper_complete": true,
+    "scripts": [
+      {
+        "path": "inputs/016/data/Data Analysis R Script.R",
+        "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+        "language": "r",
+        "lines": 2369
+      },
+      {
+        "path": "inputs/016/additional materials/data analysis.sps",
+        "sha256": "sha256:3750c936cd9dfa1bd736c170425aadbbeedbe8beee007ad1f2d8d58943d8a82a",
+        "language": "spss",
+        "lines": 1825
+      },
+      {
+        "path": "inputs/016/data/SPSS syntax.sps",
+        "sha256": "sha256:9d30108d83f6e0ad45171cac9685e72f4d3335032a189bc462a668ff810b377d",
+        "language": "spss",
+        "lines": 765
+      }
+    ],
+    "omitted": [],
+    "dropped": [],
+    "dropped_questions": 0,
+    "repaired_citations": 0,
+    "omitted_citations": 0,
+    "complete": true,
+    "budgets": {
+      "paper": 400000,
+      "code": 250000,
+      "script": 250000
+    }
+  },
+  "summary": "Checked 24 reported analyses: 20 consistent, 1 differs, 1 not found in code, 2 unclear (1 shared difference; 11 additional code observations).\n\nThe consolidated R script closely follows the Method and Results:\n- residualization on the mean and squared mean within each condition and measure;\n- strict Baird-style components, with the target Agree_2 cells excluded;\n- standardization of overall raw composites against pooled T1+T2 for the ROC analyses and against all four conditions for the ANOVAs;\n- within-condition z-standardization of overall corrected composites;\n- the 132 content-matched items for correspondence;\n- repeated balanced allocations, participant-bootstrap AUCs, Youden statistics, the retest item-subset analysis and the indicator correlations.\n\nThe main cross-cutting issue is longstring. The paper says longstring used the exact administered sequence of the Mini-IPIP items and attention checks. The script instead uses a \"legacy\" order that it labels provisional and unverified. It also states that the mapping of the cleaned attention-check columns to the original items is unverified. This affects every longstring result (ROC, ITT, bootstrap, Youden and correlations) and possibly attention-check scoring.\n\nExtra code not described in the paper:\n- R: ROC analyses for an extra subgroup (participants adherent in all four conditions), an exact expected between-participant AUC, and a longstring-order sensitivity table.\n- R, exploratory tail: correlations among unkeyed domain means with Holm adjustment, adjective-pair mean correlations, within-role/target variability analyses, and raw SD stability.\n- A legacy SPSS script that uses linear-only residualization, population SD, a native-language filter and the exclusion of two specific cases. It also runs raw cross-measure correlations and adjective difference-score correlations, and contains evident cell-reference errors.",
+  "counts": {
+    "consistent": 20,
+    "differs": 1,
+    "not_found_in_code": 1,
+    "unclear": 2,
+    "shared_differences": 1
+  },
+  "shared_differences": [
+    {
+      "id": 1,
+      "dimension": "transformation",
+      "paper_says": "Longstring is the longest run of identical responses in the exact administered sequence of the 20 Mini-IPIP items and the five embedded attention checks. The fixed item order was what made this calculation possible.",
+      "code_does": "By default the script builds the longstring sequence from a 'legacy' column order. The code labels this order as historical, not a verified administration order, and states that the mapping of attention-check columns is unverified. The indicator is labelled 'order provisional'. Alternative orders are explored only in a separate sensitivity table.",
+      "affected_analyses": [
+        "D15",
+        "D16",
+        "D19",
+        "D20",
+        "D21",
+        "D24"
+      ],
+      "paper_evidence": [
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p16.s12",
+          "quote": "Longstring was the largest number of consecutive identical responses in the exact administered sequence of the 20 Mini-IPIP items and five embedded attention checks.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p10.s7",
+          "quote": "Fixed item order was necessary to calculate longstring from the administered response sequence.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 18,
+          "line_end": 23,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 934,
+          "line_end": 945,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 1043,
+          "line_end": 1043,
+          "verbatim": true
+        }
+      ]
+    }
+  ],
+  "reported_analyses": [
+    {
+      "id": "D01",
+      "title": "Preregistered power analyses for RQ1 and RQ2",
+      "paper_description": "A priori power analyses from the preregistration. For RQ1 (r = .40, two-sided alpha = .01, 80% power) the target was N = 68. For RQ2 (AUC = .80, alpha = .01, 80% power) it was N = 48.",
+      "status": "not_found_in_code",
+      "differing_dimensions": [],
+      "summary": "None of the supplied scripts (the R analysis script and two SPSS syntax files) contains a power calculation. These figures come from the preregistration and were presumably computed outside these scripts.",
+      "shared_difference_ids": [],
+      "dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p9.s9",
+          "quote": "The preregistered power analysis for RQ1 assumed r = .40, a two-sided α of .01, and 80% power, yielding a target of N = 68",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p9.s10",
+          "quote": "For RQ2, the preregistration indicated N = 48 for detecting an AUC of .80 at α = .01 and 80% power.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": []
+    },
+    {
+      "id": "D02",
+      "title": "Sample descriptives and adherence-confirmed sample sizes",
+      "paper_description": "For the analytic sample of N = 67: gender counts and age (range 18-72, M = 28.54, SD = 12.75). Also the number judged adherent in each condition (66, 66, 41, 45), in all four conditions (29), and in each pairwise comparison (n = 40, 45, 41, 44 for T1-OC, T1-CC, T2-OC, T2-CC).",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The R script computes age min/max/mean/SD and a gender frequency table on the 67-participant cleaned file. It counts adherent participants per condition from the 0/1 adherence flags, counts those adherent in all four conditions from the aggregate adherence variable (which it checks against the per-condition flags), and counts pairwise adherence-confirmed ns as adherence in both conditions. The hard-coded validation targets (N = 67, mean age 28.537, SD 12.752, 29 adherent in all four) match the paper. The legacy SPSS script uses an older native-speaker filter with case exclusions, but the R script is the consolidated analysis behind the reported numbers.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "Age and gender were recorded at the beginning of the session.",
+          "code_does": "Uses the Age_Beginning and Gender_Beginning.f columns.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p9.s7",
+              "quote": "At the beginning of the session, 45 participants identified as women (67.2%), 21 as men (31.3%), and one as diverse (1.5%).",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 285,
+              "line_end": 286,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "A comparison is adherence-confirmed only when the participant was judged adherent in both conditions involved; 29 participants were adherent in all four conditions.",
+          "code_does": "Pairwise masks require both per-condition flags to equal 1. All-four adherence is an aggregate score of 4, which the script checks against the sum of the four flags.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p12.s9",
+              "quote": "The adherence-confirmed analyses described later included a participant in a comparison only when the participant was judged to have adhered in both conditions involved in that comparison.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 471,
+              "line_end": 475,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 877,
+              "line_end": 895,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "The analytic sample is the 67 participants who completed all four conditions, out of 71 recruited.",
+          "code_does": "Reads the cleaned data file of 67 complete participants. A comment notes that the 71 recruited cannot be reconstructed from this file. The validation check expects 67 rows.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p9.s6",
+              "quote": "Sixtyseven completed all four experimental conditions and constituted the analytic sample.",
+              "verbatim": false
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 282,
+              "line_end": 295,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p9.s8",
+          "quote": "Participants were 18 to 72 years old (M = 28.54, SD = 12.75).",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p20.s11",
+          "quote": "The experimenter judged 66 of 67 participants adherent in T1, 66 adherent in T2, 41 adherent in OC, and 45 adherent in CC.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p21.s2",
+          "quote": "Requiring adherence in both conditions involved in a comparison resulted in adherence-confirmed samples of n = 40 for T1-OC, n = 45 for T1-CC, n = 41 for T2-OC, and n = 44 for T2-CC.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 285,
+          "line_end": 302,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 852,
+          "line_end": 901,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "title": "Construction of corrected response variability (residualization on mean and squared mean)",
+      "paper_description": "Per condition and measure, raw item-set SD was regressed across participants on mean and squared mean; the residual is corrected variability. Strict Baird-style: each component SD was residualized the same way and residuals averaged. Overall corrected composites standardize within condition and average; raw composites use T1+T2 pooled (ROC) or all-condition (ANOVA) references.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The R script matches the description. A residualize_sd helper fits a linear model of SD on mean plus mean squared and keeps the residuals. It is applied per condition and measure for item-set variability (Mini-IPIP not reverse-keyed) and per component for strict Baird-style variability: reverse-keyed Mini-IPIP traits, 12 role adjectives, 11 target adjectives with Agree_2 dropped, and the 20 neutral objects as a single component. Component residuals are then averaged. Corrected overall composites are z-standardized within each condition and averaged. Raw overall composites use a T1+T2 pooled reference for ROC and an all-conditions reference for ANOVA, both estimated on the full sample. An older SPSS script residualizes on the linear mean only, but the consolidated R script implements the reported quadratic specification.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "parameter_model",
+          "paper_says": "Raw SD is regressed on the response mean and its square, separately for each condition and measure (or component); residuals are the corrected scores.",
+          "code_does": "For each condition and domain, and for each strict component, fits an OLS model of SD on mean and mean squared and returns the residuals.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p14.s2",
+              "quote": "Separately within every condition and measure, raw item-set response variability was regressed across participants on the corresponding response mean and its squared value",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 228,
+              "line_end": 237,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Item-set Mini-IPIP keeps its original coding. Strict variability reverse-scores negatively keyed Mini-IPIP items and excludes target Agree_2. Corrected overall scores are z-standardized within condition. Raw overall scores use a T1+T2 pooled reference (ROC) or an all-condition reference (ANOVA), estimated on the full sample.",
+          "code_does": "Item-set Mini-IPIP is not reverse-keyed; the strict version reverse-keys it and drops target Agree_2. Component residuals are averaged. Corrected composites are z-scored within condition. Raw ROC composites use a T1+T2 pooled reference and ANOVA composites an all-condition reference, both on all participants.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p13.s6",
+              "quote": "Mini-IPIP responses retained their original coding for this calculation.",
+              "verbatim": true
+            },
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p15.s4",
+              "quote": "The variable labelled Agree_2 was excluded because its wording accidentally varied between “rechthaberisch” and “egoistisch” across questionnaire blocks.",
+              "verbatim": true
+            },
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p13.s8",
+              "quote": "For the ROC analyses, the reference distribution pooled observations from T1 and T2, as shown in Equation (2).",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 400,
+              "line_end": 422,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 995,
+              "line_end": 1004,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 773,
+              "line_end": 777,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p14.s2",
+          "quote": "Separately within every condition and measure, raw item-set response variability was regressed across participants on the corresponding response mean and its squared value",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p16.s1",
+          "quote": "Each component-specific standard deviation was corrected separately for its association with the corresponding component mean and squared mean",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p18.s13",
+          "quote": "Overall corrected item-set and strict Baird-style response variability were calculated by standardizing the four corrected response-variability values within each condition and averaging them with equal weights.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 228,
+          "line_end": 237,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 364,
+          "line_end": 377,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 380,
+          "line_end": 448,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 514,
+          "line_end": 519,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "title": "Table 2: Response correspondence between conditions (itemwise and personwise correlations)",
+      "paper_description": "For six condition pairs, using 132 content-matched items (the four target Agree_2 responses excluded): (a) the mean of the itemwise correlations, each computed across participants, and (b) the mean of the personwise profile correlations, each computed within a participant across the 132 items.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "profile_correspondence_table builds the 136-item profile (IPIP, objects, self, targets). It drops positions 94, 106, 118 and 130, which are the target Agree_2 cells, leaving 132 items. For each of the six condition pairs it computes Pearson correlations per item across participants and per participant across items, then takes the arithmetic means. Undefined (zero-variance) correlations are skipped. This matches the paper.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "Uses 132 content-matched substantive responses; the four public-target Agree_2 responses are removed from the 136.",
+          "code_does": "Builds the 136-column profile and removes the four target Agree_2 positions (6th adjective in each 12-adjective target block, starting after column 88).",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p18.s2",
+              "quote": "The four public-target Agree_2 responses were excluded from the original 136 substantive responses because their wording was not consistent across questionnaire blocks.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 340,
+              "line_end": 347,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 628,
+              "line_end": 631,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Itemwise correlations are taken across participants and personwise profile correlations within participants; each set is then averaged.",
+          "code_does": "Pearson correlations per item column and per participant row, each summarized by its arithmetic mean (medians and Fisher-z means are also exported).",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p18.s4",
+              "quote": "The mean of the 132 itemwise response correlations was then calculated for each pair of conditions.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 645,
+              "line_end": 668,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p21.s8",
+          "quote": "Table 2 Response Correspondence Between Conditions Conditions Mean itemwise response correlation Mean personwise response-profile correlation T1-T2 .75 .86",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p18.s3",
+          "quote": "For an itemwise response correlation, responses to one content-matched item were correlated across participants between two conditions.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p18.s5",
+          "quote": "For a personwise response-profile correlation, the 132 content-matched responses were correlated between two conditions separately within each participant.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 628,
+          "line_end": 631,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 633,
+          "line_end": 684,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "title": "Table 3 / H1: Cross-measure correlations of corrected item-set response variability in T1 and T2",
+      "paper_description": "The confirmatory H1 test: six Pearson correlations, with 95% CIs, among corrected item-set variability for the Mini-IPIP, self-descriptions, other-descriptions and neutral-object attitudes, computed separately in T1 and T2 (pairwise n = 65-67) and each evaluated at alpha = .01. Mean r = .40 in T1 and .45 in T2.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "cross_measure_table loops over T1 and T2 and the six domain pairs. It correlates the corrected item-set scores with pearson_summary, which runs cor.test (two-sided by default) on pairwise-complete cases and builds a Fisher-z 95% CI. The manifest records alpha = .01 for manuscript decisions, and the validation target for the T1 self-other correlation (.639) matches the reported .64. The legacy SPSS syntax ran an earlier version (linear-only residuals, adherent-in-all-four filter), but the consolidated R script implements the specification the paper reports.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "Corrected item-set variability for the four measures, within T1 and within T2.",
+          "code_does": "Correlates corrected new-style (item-set) scores for each pair of the four domains, within each truthful condition.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p18.s7",
+              "quote": "the six Pearson correlations among corrected item-set response variability for the Mini-IPIP, self-descriptions, other-descriptions, and neutral-object attitudes",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 482,
+              "line_end": 494,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Pearson correlations.",
+          "code_does": "Uses cor.test with method pearson.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p23.s2",
+              "quote": "Values are Pearson correlations with 95% confidence intervals.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 250,
+              "line_end": 250,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "inference",
+          "paper_says": "95% CIs are reported and significance is judged at the preregistered alpha of .01 (two-sided, per the power analysis).",
+          "code_does": "Computes a two-sided p-value and a Fisher-z 95% CI. The manifest records alpha = .01 for manuscript decisions.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p23.s4",
+              "quote": "Bold values met the preregistered α = .01 threshold.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 252,
+              "line_end": 258,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 2310,
+              "line_end": 2310,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "All participants with available scores; pairwise ns of 65-67.",
+          "code_does": "Uses all 67 participants with pairwise-complete finite scores for each correlation.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p23.s3",
+              "quote": "Pairwise ns ranged from 65 to 67.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 239,
+              "line_end": 241,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p18.s7",
+          "quote": "The confirmatory test of Hypothesis 1 comprised the six Pearson correlations among corrected item-set response variability for the Mini-IPIP, self-descriptions, other-descriptions, and neutral-object attitudes, calculated separately in T1 and T2.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p22.s2",
+          "quote": "At α = .01, three of the six correlations were significant in T1 and five were significant in T2.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 482,
+          "line_end": 512,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 579,
+          "line_end": 581,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "title": "Table 3: Cross-measure correlations of corrected strict Baird-style response variability in T1 and T2 (exploratory)",
+      "paper_description": "Six Pearson correlations with 95% CIs among corrected strict Baird-style variability for the Mini-IPIP, self-descriptions, other-descriptions and neutral-object attitudes, computed separately in T1 and T2. Means were r = .20 (T1) and .26 (T2). Only the self-other correlation met alpha = .01.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The R script runs the same cross-measure correlation function on the strict Baird-style metrics. For each condition it computes the six pairwise Pearson correlations of corrected scores, with Fisher-z 95% CIs and two-sided p-values. The strict metric is built as the paper describes. Mini-IPIP items are reverse-keyed and SDs are taken within each trait. Self-descriptions use per-adjective SDs across the four roles. Other-descriptions use per-adjective SDs across the four targets, with Agree_2 dropped (11 adjectives). Neutral objects use a single SD across all 20 objects. Each component SD is residualized on its mean and squared mean, and the residuals are averaged. Pairwise-complete cases are used. All assessed dimensions are consistent.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The correlated variables are corrected strict Baird-style variability scores for the four measures, within T1 and within T2.",
+          "code_does": "Correlates the corrected strict Baird-style scores for each pair of the four domains, separately in T1 and T2.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 486,
+              "line_end": 494,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Pearson correlations.",
+          "code_does": "Uses cor.test with method pearson.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 250,
+              "line_end": 250,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "inference",
+          "paper_says": "Results are reported with 95% CIs, and significance is judged against alpha = .01.",
+          "code_does": "Computes Fisher-z 95% CIs and two-sided p-values, and records alpha .01 in the manifest.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 252,
+              "line_end": 255,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Mini-IPIP items are reverse-scored and SDs are taken within each Big Five trait. Self-descriptions use per-adjective SDs across roles, and other-descriptions use 11 adjectives across targets (Agree_2 excluded). Neutral objects form one component. Each component SD is residualized on its mean and squared mean, and the residuals are averaged.",
+          "code_does": "Reverse-keys the IPIP and computes within-trait SDs. Computes per-adjective SDs across roles and across targets, using a target key that drops Agree_2. Computes one SD for attitudes. Each component is residualized with a quadratic lm and the residuals are averaged.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p16.s1",
+              "quote": "Each component-specific standard deviation was corrected separately for its association with the corresponding component mean and squared mean",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 228,
+              "line_end": 237,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 402,
+              "line_end": 422,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "All participants are included, with pairwise ns ranging from 65 to 67.",
+          "code_does": "Uses all 67 participants, with pairwise-complete finite values per correlation.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 240,
+              "line_end": 241,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p22.s8",
+          "quote": "The six cross-measure correlations averaged r = .20 in T1 and r = .26 in T2.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p22.s9",
+          "quote": "Only the correlation between self-descriptions and other-descriptions met α = .01 in either condition, r = .42 in T1 and r = .47 in T2.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p18.s8",
+          "quote": "Correlations for corrected strict Baird-style response variability are reported separately.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 482,
+          "line_end": 512,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 582,
+          "line_end": 584,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 400,
+          "line_end": 448,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "title": "Disattenuated cross-measure correlations",
+      "paper_description": "Each observed cross-measure correlation of corrected variability was divided by the square root of the product of the two measures' T1-T2 stability coefficients. This was done for both the item-set and the strict Baird-style operationalizations. Mean disattenuated correlations were .46/.52 (item-set) and .25/.32 (strict).",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The disattenuation function sets each domain's reliability to the T1-T2 Pearson correlation of its corrected scores. It then divides each observed T1 and T2 cross-measure correlation by the square root of the product of the two reliabilities. It is called for both operationalizations. The script writes per-correlation values; the means reported in the paper can be derived from those tables. The implementation matches the paper.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "Uses the observed T1 and T2 cross-measure correlations of corrected item-set and of corrected strict Baird-style variability.",
+          "code_does": "Uses the corrected cross-measure table for the truthful conditions, for each style.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 566,
+              "line_end": 566,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Each observed correlation is divided by the square root of the product of the two measures' T1-T2 stability coefficients.",
+          "code_does": "Sets the reliabilities to the T1-T2 correlations of corrected scores per domain and divides each observed r by the square root of their product.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 559,
+              "line_end": 573,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p18.s10",
+          "quote": "Disattenuated cross-measure correlations divided each observed cross-measure correlation by the square root of the product of the two corresponding T1-T2 stability coefficients.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p23.s7",
+          "quote": "For corrected item-set response variability, the mean disattenuated correlation was .46 in T1 and .52 in T2.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p23.s8",
+          "quote": "For corrected strict Baird-style response variability, the corresponding means were .25 and .32.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 558,
+          "line_end": 577,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 591,
+          "line_end": 596,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "title": "Correlation between overall corrected item-set and strict Baird-style response variability within each condition",
+      "paper_description": "Pearson correlations with 95% CIs between the overall corrected item-set composite and the overall corrected strict Baird-style composite in T1, T2, OC and CC (r = .77, .80, .82, .80; all p < .001). Overall composites are built by standardizing the four corrected scores within each condition and averaging them with equal weights.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "For each condition, the cross-operationalization block correlates the within-condition z-standardized, equal-weight composite of the corrected item-set scores with the corresponding strict Baird-style composite. It uses a Pearson test with Fisher-z 95% CIs. A deterministic check compares the overall results against values matching the reported .77/.80/.82/.80. The implementation matches the paper.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "Correlates overall corrected item-set variability with overall corrected strict Baird-style variability in each of the four conditions.",
+          "code_does": "Loops over all four conditions and correlates the two overall composites.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 610,
+              "line_end": 611,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Pearson correlations with 95% CIs and p-values.",
+          "code_does": "Uses pearson_summary, which runs cor.test (Pearson) and computes a Fisher-z 95% CI.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 616,
+              "line_end": 616,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "The overall composites standardize the four corrected scores within each condition and average them with equal weights.",
+          "code_does": "z-standardizes each domain's corrected score against its own condition distribution, then averages the available z-scores.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 514,
+              "line_end": 519,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p23.s10",
+          "quote": "Overall corrected item-set response variability correlated with overall corrected strict Baird-style response variability at r = .77, 95% CI [.65, .85], in T1",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p18.s13",
+          "quote": "Overall corrected item-set and strict Baird-style response variability were calculated by standardizing the four corrected response-variability values within each condition and averaging them with equal weights.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 610,
+          "line_end": 619,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 514,
+          "line_end": 519,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "title": "Table 4: T1-T2 stability of corrected response variability",
+      "paper_description": "T1-T2 Pearson correlations with 95% CIs for corrected item-set and corrected strict Baird-style variability, for each of the four measures and the overall equal-weight composite. Item-set ranged .82-.94 (overall .92); strict ranged .74-.93 (overall .83).",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "For each domain and for the overall within-condition z composite, the cross-condition table correlates corrected scores across condition pairs, including T1-T2. It is run for both the item-set and strict Baird-style metrics, using Pearson correlations with Fisher-z 95% CIs. This matches the paper's definition. A legacy SPSS script also correlates residuals across conditions, but it uses a linear-only correction and an adherence filter. The R script carries validation checks tied to the reported numbers and is treated as the implementing code.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "Corrected variability per measure, plus the overall composite, correlated between T1 and T2 for both operationalizations.",
+          "code_does": "For each domain and for Overall, correlates corrected values between the two conditions of each pair (including T1-T2), for both metrics.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 528,
+              "line_end": 540,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Pearson correlations with 95% confidence intervals.",
+          "code_does": "pearson_summary runs a Pearson cor.test and computes a Fisher-z 95% CI.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 250,
+              "line_end": 255,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "The overall value is an equal-weight composite of the four measures, standardized within each condition.",
+          "code_does": "The Overall score uses condition_composite, which z-standardizes within each condition and averages.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 530,
+              "line_end": 531,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p18.s9",
+          "quote": "T1-T2 stability was defined as the Pearson correlation of (item-set) corrected response variability between T1 and T2 within the same measure.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p24.s3",
+          "quote": "Table 4 T1-T2 Stability of Corrected Response Variability Measure Item-set Strict Baird-style Mini-IPIP .82 [.73, .89] .74 [.60, .83]",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p24.s5",
+          "quote": "The overall values are equal-weight composites of the four measures.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 521,
+          "line_end": 556,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 585,
+          "line_end": 590,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "title": "Cross-condition stability of overall corrected response variability between truthful and careless conditions",
+      "paper_description": "Pearson correlations of overall corrected item-set variability for T1-OC, T1-CC, T2-OC and T2-CC (.55, .65, .49, .65) and OC-CC (.72), plus the same pairs for overall corrected strict Baird-style variability (.49, .54, .39, .62; OC-CC .65).",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The cross-condition table includes the pairs T1-OC, T1-CC, T2-OC, T2-CC and OC-CC. It correlates the within-condition z-standardized overall composites of corrected variability, for both operationalizations, using Pearson correlations and all participants. The implementation matches the paper's description.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "Overall corrected item-set and strict Baird-style variability, correlated between truthful and careless conditions and between OC and CC.",
+          "code_does": "Correlates the Overall composite for each listed condition pair, for both metrics.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 522,
+              "line_end": 539,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Pearson correlations.",
+          "code_does": "Uses Pearson cor.test through pearson_summary.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 540,
+              "line_end": 540,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "The overall composite standardizes the four corrected scores within each condition and averages them with equal weights.",
+          "code_does": "condition_composite z-standardizes each domain within the condition and averages the available z-scores.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 514,
+              "line_end": 519,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p24.s8",
+          "quote": "For overall corrected item-set response variability, the correlations were r = .55 for T1-OC, r = .65 for T1-CC, r = .49 for T2-OC, and r = .65 for T2-CC.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p24.s12",
+          "quote": "OC and CC were also correlated for overall corrected item-set response variability, r = .72, and overall corrected strict Baird-style response variability, r = .65.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p18.s12",
+          "quote": "Cross-condition correlations involving OC and CC tested the preregistered exploratory expectation that response variability would not remain as stable between truthful and careless conditions.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 521,
+          "line_end": 556,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 585,
+          "line_end": 590,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D11",
+      "title": "Table 5: Repeated-measures ANOVA of overall raw item-set response variability across conditions (full and adherent samples)",
+      "paper_description": "Exploratory repeated-measures ANOVA of the overall raw item-set variability composite across T1, T2, OC and CC, with Greenhouse-Geisser correction and partial eta squared. It was run in the full sample and repeated in the 29 participants judged adherent in all four conditions. The composite averages the four measure SDs, each standardized against a reference pooled over all four conditions.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The R script implements this through condition_effect_table, raw_condition_arrays and a hand-coded rm_anova. Each measure's raw within-person SD is standardized against a reference pooled over all participants and all four conditions, then the available standardized scores are averaged. A one-way repeated-measures ANOVA is computed on complete cases, with Greenhouse-Geisser-adjusted df and p and partial eta squared. It is run for the full sample and for participants adherent in all four conditions. Standardization happens before the adherence subset is taken, as the paper states. No discrepancies were found.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "A repeated-measures ANOVA across the four conditions.",
+          "code_does": "Computes a one-way repeated-measures ANOVA by hand from the total, participant, condition and error sums of squares.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p19.s1",
+              "quote": "examined with repeated-measures ANOVAs",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 712,
+              "line_end": 728,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "inference",
+          "paper_says": "Greenhouse-Geisser-adjusted df and p values, with partial eta squared as the effect size.",
+          "code_does": "Estimates the Greenhouse-Geisser epsilon from the double-centred covariance matrix, scales both dfs by it, and computes the adjusted p. Partial eta squared is SS_condition / (SS_condition + SS_error).",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p19.s1",
+              "quote": "using Greenhouse–Geisser-adjusted degrees of freedom and p values",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 728,
+              "line_end": 738,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Raw within-person SDs (n−1) on unkeyed Mini-IPIP items are standardized per measure against a reference pooled over all four conditions. The available standardized scores are averaged with equal weights. Parameters come from the full sample and are kept for adherence-restricted analyses.",
+          "code_does": "Uses unkeyed IPIP and n−1 SDs. Standardizes each domain against the mean and SD pooled across all participants and all four conditions, then averages the finite standardized scores. This is done before subsetting by adherence.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p13.s9",
+              "quote": "For the repeated-measures ANOVAs, the reference distribution instead pooled observations from all four conditions.",
+              "verbatim": true
+            },
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p13.s10",
+              "quote": "Standardization parameters were estimated using the full analytic sample and retained for adherence-restricted analyses.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 773,
+              "line_end": 785,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 332,
+              "line_end": 332,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Participants with scores in all four conditions, in the full sample and again among participants adherent in all four conditions (n = 29).",
+          "code_does": "Runs the analysis for an intention-to-treat subset (everyone) and for an all-four-adherent subset (aggregate adherence equals 4), dropping incomplete rows within the ANOVA.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p19.s2",
+              "quote": "Each analysis included participants with available scores in all four conditions for the outcome being analysed.",
+              "verbatim": true
+            },
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p19.s3",
+              "quote": "These analyses were repeated among participants judged adherent in all four conditions.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 792,
+              "line_end": 797,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 699,
+              "line_end": 699,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p25.s1",
+          "quote": "Overall raw item-set response variability differed across the four conditions (Table 5), with higher variability in T1 and T2 than in OC and CC, F(1.48, 97.70) = 22.43, p < .001, partial η² = .254.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p25.s2",
+          "quote": "The condition effect remained significant among the 29 participants judged adherent in all four conditions, F(1.41, 39.42) = 12.48, p < .001, partial η² = .308.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p19.s1",
+          "quote": "Mean differences in overall raw response variability across T1, T2, OC, and CC were examined with repeated-measures ANOVAs using Greenhouse–Geisser-adjusted degrees of freedom and p values.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 790,
+          "line_end": 830,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 832,
+          "line_end": 834,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D12",
+      "title": "Table 5: Repeated-measures ANOVAs of measure-specific raw item-set response variability",
+      "paper_description": "Separate Greenhouse-Geisser-corrected repeated-measures ANOVAs across the four conditions for raw item-set SD on the Mini-IPIP, self-descriptions, other-descriptions and neutral-object attitudes. Condition means and partial eta squared are reported, with complete-case n of 61-67.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The same condition_effect_table / rm_anova pipeline loops over each domain's raw item-set SD array. The SDs are computed across all items in each measure: unkeyed Mini-IPIP (20 items), 48 self-descriptions, 48 other-descriptions including Agree_2, and 20 attitudes. The pipeline gives GG-adjusted F tests, partial eta squared and complete-case condition means. No discrepancies were found.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Repeated-measures ANOVA per measure across T1, T2, OC and CC.",
+          "code_does": "Applies the hand-coded one-way repeated-measures ANOVA to each domain's four-condition matrix.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 697,
+              "line_end": 728,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "inference",
+          "paper_says": "Greenhouse-Geisser-adjusted df and p values, plus partial eta squared.",
+          "code_does": "Computes the GG epsilon, adjusted df, adjusted p and partial eta squared.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p26.s4",
+              "quote": "Tests used Greenhouse-Geisser-adjusted degrees of freedom and p values.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 730,
+              "line_end": 738,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Raw item-set SD (n−1) across all items within each measure. Mini-IPIP keeps its original coding, and the four Agree_2 target ratings stay in the item-set calculation.",
+          "code_does": "Computes the row SD with n−1 over the full domain matrix, using unkeyed IPIP and the full 12-adjective key for both roles and targets.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p13.s4",
+              "quote": "Item-set response variability was therefore calculated across 20 Mini-IPIP items, 48 self-descriptions, 48 otherdescriptions, or 20 neutral-object attitudes.",
+              "verbatim": false
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 364,
+              "line_end": 371,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 329,
+              "line_end": 336,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Complete cases across the four conditions; Table 5 reports results regardless of adherence (n 61-67).",
+          "code_does": "The intention-to-treat subset includes all participants, and rows missing any condition are dropped per measure. Condition means come from the same complete cases.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p26.s5",
+              "quote": "Completecase ns ranged from 61 to 67.",
+              "verbatim": false
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 805,
+              "line_end": 810,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p25.s3",
+          "quote": "At α = .01, the measurespecific condition effects were significant for the Mini-IPIP, self-descriptions, and neutral-object attitudes, but not for other-descriptions, p = .020.",
+          "verbatim": false
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p25.s9",
+          "quote": "Item-set: Mini-IPIP 1.27 1.26 1.16 1.03 15.44 (1.68, 109.07) < .001 .192",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 760,
+          "line_end": 767,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 801,
+          "line_end": 810,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D13",
+      "title": "Table 5: Repeated-measures ANOVA of overall raw strict Baird-style response variability across conditions (full and adherent samples)",
+      "paper_description": "Greenhouse-Geisser-corrected repeated-measures ANOVA of the overall raw strict Baird-style composite across the four conditions. It was run in the full sample (F(1.90, 125.23) = 7.50) and in the subsample adherent in all four conditions (F(2.05, 57.50) = 3.10, p = .051).",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "Implemented through condition_effect_table applied to strict_baird_style_metrics. Strict raw SDs are computed within reverse-keyed Mini-IPIP traits, per adjective across roles (12 adjectives), per adjective across targets (11, excluding Agree_2), and across the 20 attitudes, then averaged within each measure. These are standardized against a reference pooled over all four conditions and averaged. The GG-corrected repeated-measures ANOVA is run for the full and all-four-adherent subsets. This is consistent with the paper.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Repeated-measures ANOVA across conditions.",
+          "code_does": "Hand-coded one-way repeated-measures ANOVA.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 712,
+              "line_end": 728,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "inference",
+          "paper_says": "GG-adjusted df and p, plus partial eta squared.",
+          "code_does": "Computes the GG epsilon-adjusted df and p, and partial eta squared.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 728,
+              "line_end": 738,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Component SDs: Mini-IPIP reverse-scored with SDs within each Big Five trait; per adjective across 4 roles; per 11 adjectives across 4 targets (Agree_2 excluded); attitudes as a single component. These are averaged per measure, standardized against a reference pooled over all four conditions for the ANOVAs, then averaged.",
+          "code_does": "Reverse-keys IPIP and takes SDs within the five traits. Self uses the full 12-adjective key and Others an 11-adjective key without Agree_2. Attitudes uses the cross-object SD. Components are row-averaged, and the overall score is z-standardized against all participants × conditions and then averaged.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p15.s9",
+              "quote": "the reference distribution pooled T1 and T2 for ROC analyses and all four conditions for repeated-measures ANOVAs.",
+              "verbatim": true
+            },
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p15.s4",
+              "quote": "The variable labelled Agree_2 was excluded because its wording accidentally varied between “rechthaberisch” and “egoistisch” across questionnaire blocks.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 402,
+              "line_end": 422,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 773,
+              "line_end": 785,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Full sample with complete data in all four conditions, plus the subsample adherent in all four conditions.",
+          "code_does": "Uses the intention-to-treat and all-four-adherent subsets (aggregate adherence == 4), keeping complete cases only.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p19.s3",
+              "quote": "These analyses were repeated among participants judged adherent in all four conditions.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 792,
+              "line_end": 797,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p25.s5",
+          "quote": "The overall value also differed across conditions, F(1.90, 125.23) = 7.50, p = .001, partial η² = .102, but it was highest in CC rather than in T1 or T2.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p25.s7",
+          "quote": "The overall condition effect did not meet α = .01 among the participants judged adherent in all four conditions, F(2.05, 57.50) = 3.10, p = .051, partial η² = .100.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 835,
+          "line_end": 837,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 400,
+          "line_end": 448,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D14",
+      "title": "Table 5: Repeated-measures ANOVAs of measure-specific raw strict Baird-style response variability",
+      "paper_description": "Separate GG-corrected repeated-measures ANOVAs across the four conditions for raw strict Baird-style SD on the Mini-IPIP, self-descriptions, other-descriptions and neutral-object attitudes (the last identical to item-set). Condition means and partial eta squared are reported.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The strict Baird-style raw arrays for each domain go through the same rm_anova loop. Mini-IPIP uses within-trait SDs after reverse keying, Self uses per-adjective SDs across roles, Others uses 11 adjectives across targets, and Attitudes uses the same cross-object SD as the item-set version. GG-adjusted tests, partial eta squared and complete-case means are output. This is consistent with the paper.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Repeated-measures ANOVA per measure.",
+          "code_does": "A one-way repeated-measures ANOVA per domain.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 697,
+              "line_end": 728,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "inference",
+          "paper_says": "GG-adjusted df and p values, plus partial eta squared.",
+          "code_does": "Computes the GG epsilon-adjusted df and p, and partial eta squared.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 730,
+              "line_end": 738,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Measure-level strict SD is the mean of the component SDs. For neutral-object attitudes, strict and item-set values are identical.",
+          "code_does": "Averages the component SDs within each measure. The attitudes strict SD is the same cross-object SD used in the item-set version.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p15.s6",
+              "quote": "For neutral-object attitudes, all 20 objects constituted a single component; consequently, item-set and strict Bairdstyle response variability were identical for this measure.",
+              "verbatim": false
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 419,
+              "line_end": 445,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Complete cases across four conditions, regardless of adherence, for Table 5.",
+          "code_does": "The intention-to-treat subset is used, with complete cases dropped within the ANOVA.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p19.s2",
+              "quote": "Each analysis included participants with available scores in all four conditions for the outcome being analysed.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 699,
+              "line_end": 699,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p25.s6",
+          "quote": "At α = .01, the measure-specific condition effects were significant for the Mini-IPIP, self-descriptions, and neutral-object attitudes, but once again not for other-descriptions.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p26.s1",
+          "quote": "Strict Baird-style: MiniIPIP 0.71 0.70 0.82 0.85 5.35 (1.66, 108.19) .009 .076",
+          "verbatim": false
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 801,
+          "line_end": 827,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 835,
+          "line_end": 837,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D15",
+      "title": "Figure 1 / Table 6, H2a: Adherence-confirmed between-participant ROC AUCs, truthful vs overtly careless (T1-OC, T2-OC)",
+      "paper_description": "Primary test of H2a. Between-participant ROC AUCs are averaged over 2,000 reproducible balanced allocations, among participants adherent in both compared conditions and with defined indicator scores. Indicators are oriented so that AUC > .50 means truthful, with longstring reversed. Reported AUCs: page time .88/.87, attention-check and fake-adjective accuracy .72-.74, longstring .57/.56 (allocation ranges include .50).",
+      "status": "unclear",
+      "differing_dimensions": [],
+      "summary": "between_allocation_results runs 2,000 seeded allocations. In each, floor(n/2) participants contribute their truthful record and the rest their careless record, after per-indicator eligibility and pairwise adherence masks are applied. The rank-based AUC is averaged across allocations, with 2.5/97.5% allocation quantiles for the Figure 1 ranges. Indicator orientation, page-time pages, fake-adjective and attention-check scoring match the paper. The one open point is the longstring sequence. The paper claims the exact administered sequence of Mini-IPIP items and attention checks, but the script uses a 'legacy' column order that it explicitly labels provisional and whose mapping to the administered order is unverified.",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "coding",
+          "paper_says": "Indicators are oriented so that values above .50 mean higher scores go with truthful responding; longstring is reversed.",
+          "code_does": "SCORE_SIGN multiplies longstring by −1 and all other indicators by +1, and truthful records are coded y = 1.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p19.s16",
+              "quote": "All indicators were oriented so that values above .50 indicated that higher oriented scores were associated with truthful responding.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1031,
+              "line_end": 1040,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Between-participant ROC AUC per indicator, averaged across allocations.",
+          "code_does": "Computes the rank-based (Mann-Whitney) AUC for each allocation and averages it across allocations.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p19.s4",
+              "quote": "The primary ROC analyses retained the preregistered between-participant comparison.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1063,
+              "line_end": 1080,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1338,
+              "line_end": 1338,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "parameter_model",
+          "paper_says": "2,000 reproducible balanced allocations; in each, about half the participants contribute the truthful record and the rest the careless record, with no participant contributing both.",
+          "code_does": "N_ALLOC defaults to 2000 with a fixed seed. Each allocation samples floor(n/2) participants for the truthful record and uses the careless record for the others.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p19.s5",
+              "quote": "In each allocation, approximately half of the eligible participants contributed their responses from the relevant truthful condition and the remaining participants contributed their responses from OC or CC.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1284,
+              "line_end": 1310,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 54,
+              "line_end": 58,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "inference",
+          "paper_says": "Mean AUCs are shown with allocation ranges (e.g. longstring's range includes .50).",
+          "code_does": "Reports 2.5% and 97.5% allocation quantiles of the AUC, plotted as ranges in Figure 1.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p26.s8",
+              "quote": "Longstring produced AUCs of .57 and .56, and its allocation ranges included .50.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1341,
+              "line_end": 1346,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "unclear",
+          "dimension": "transformation",
+          "paper_says": "Longstring is the longest run of identical responses in the exact administered sequence of the 20 Mini-IPIP items and five embedded attention checks. The first attention check is correct if left blank. Page time sums the four measure pages. Fake-adjective accuracy counts missing responses among the 16 presentations.",
+          "code_does": "Page time sums pages 2-5, fake-adjective accuracy counts NAs among 16, and attention-check column 1 is scored as blank-correct. Longstring interleaves attention_check columns 1-5 in a 'legacy' order that the script itself flags as provisional, with an unverified mapping. The raw import lists the embedded checks as suffixes 24, 21, 22, 23, 25.",
+          "note": "Undecided fact: whether the cleaned attention_check{cond}_1..5 columns correspond, in that order, to the administered embedded checks (raw suffixes 24, 21, 22, 23, 25). If they map instead to raw 21-25, the legacy order is not the administered sequence, which changes longstring values. It would also change which column is the 'leave blank' check in attention scoring.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p16.s12",
+              "quote": "Longstring was the largest number of consecutive identical responses in the exact administered sequence of the 20 Mini-IPIP items and five embedded attention checks.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 18,
+              "line_end": 23,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 928,
+              "line_end": 946,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/016/data/SPSS syntax.sps",
+              "sha256": "sha256:9d30108d83f6e0ad45171cac9685e72f4d3335032a189bc462a668ff810b377d",
+              "line_start": 15,
+              "line_end": 22,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 987,
+              "line_end": 993,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Primary analyses include participants judged adherent in both compared conditions and with defined indicator scores in both, with eligibility set per indicator before allocation.",
+          "code_does": "The adherence-confirmed mask requires adherence flag == 1 in both conditions. Eligibility per indicator requires finite scores in both conditions and is applied before allocation.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p19.s11",
+              "quote": "This restriction was applied before participant allocation and, for adherence-confirmed analyses, in addition to requiring adherence in both conditions.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1389,
+              "line_end": 1403,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1279,
+              "line_end": 1282,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p19.s7",
+          "quote": "The analysis summarized 2,000 reproducible balanced allocations rather than relying on one arbitrary allocation.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p26.s6",
+          "quote": "In the adherence-confirmed T1-OC and T2-OC comparisons, page time showed the strongest ability to distinguish truthful from overtly careless responding, with AUCs of .88 and .87.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p26.s10",
+          "quote": "Figure 1 showcases the mean AUCs from the preregistered between-participant design, implemented with repeated balanced allocations.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 1268,
+          "line_end": 1357,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 1412,
+          "line_end": 1459,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D16",
+      "title": "Figure 1 / Table 6, H2b: Adherence-confirmed between-participant ROC AUCs, truthful vs covertly careless (T1-CC, T2-CC)",
+      "paper_description": "H2b test: the repeated balanced between-participant allocation ROC procedure (2,000 allocations; about half of eligible participants contribute their truthful record and the rest their CC record) is applied to T1-CC and T2-CC among participants judged adherent in both conditions. Results are compared with OC. Page time AUC = .84; attention-check and fake-adjective accuracy .78-.79; longstring .65.",
+      "status": "unclear",
+      "differing_dimensions": [],
+      "summary": "The R script implements this analysis. For each truthful baseline it loops over OC and CC and applies a pair-specific adherence mask. It then runs 2,000 seeded allocations in which floor(n/2) eligible participants contribute their truthful record and the rest contribute their careless record. AUC and Youden-optimal metrics are computed for each allocation and averaged. Eligibility is set per indicator, and longstring is reversed. Page time sums pages 2-5, fake-adjective accuracy counts missing responses, and attention-check scoring follows the paper. One point is unresolved: the script uses a 'legacy' order to interleave the five attention checks into the longstring sequence, and its own comments say the mapping to the administered order is unverified. A plausible alternative order (suffix_inferred) is also coded. So it is unclear whether the reported longstring is based on the exact administered sequence.",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "coding",
+          "paper_says": "Indicators are oriented so that higher scores indicate truthful responding, with longstring reversed. The first attention check is correct when left blank, the other four when 1 is selected. A missing response to a fake adjective is scored correct.",
+          "code_does": "Sets the longstring sign to -1 and all other signs to +1. Scores attention_check column 1 as correct if missing and columns 2-5 as correct if equal to 1. Counts missing responses across the 16 fake-adjective columns.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p19.s17",
+              "quote": "Longstring was therefore reversed.",
+              "verbatim": true
+            },
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p16.s5",
+              "quote": "The first attention check was scored as correct when it was left blank, as instructed.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1031,
+              "line_end": 1035,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 977,
+              "line_end": 984,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 968,
+              "line_end": 970,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "ROC AUC across repeated balanced between-participant allocations. Sensitivity, specificity, PPV and NPV are taken at the Youden-optimal cutoff and averaged across allocations.",
+          "code_does": "Computes a rank-based AUC and Youden-optimal metrics for each allocation, then reports the mean AUC and mean sensitivity, specificity, PPV and NPV.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p20.s1",
+              "quote": "For each allocation and indicator, the cutoff that maximized the Youden index (sensitivity + specificity - 1) was selected.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1116,
+              "line_end": 1122,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1338,
+              "line_end": 1356,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "parameter_model",
+          "paper_says": "2,000 reproducible allocations. In each, about half of eligible participants contribute their truthful record and the rest their careless record, and no participant contributes both.",
+          "code_does": "Uses a default of 2,000 allocations with fixed seeds. Samples floor(n/2) participants without replacement for the truthful record and uses the careless record for everyone else.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p19.s5",
+              "quote": "In each allocation, approximately half of the eligible participants contributed their responses from the relevant truthful condition and the remaining participants contributed their responses from OC or CC.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 54,
+              "line_end": 54,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1302,
+              "line_end": 1310,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "unclear",
+          "dimension": "transformation",
+          "paper_says": "Longstring is the longest run of identical responses in the exact administered sequence of the 20 Mini-IPIP items and five embedded attention checks, with missing responses breaking a run. Page time is the sum of the four content pages.",
+          "code_does": "Page time sums the Time pages 2-5. The longstring function resets runs at missing values. It interleaves the attention checks in a default 'legacy' order that the script's own comments describe as not a verified administration order. An alternative order that permutes the checks is also coded.",
+          "note": "It is unknown whether attention_check columns 1-5 correspond to the administered positions (raw IV suffixes 24, 21, 22, 23, 25). If the cleaned columns keep the raw 21-25 numbering, the legacy order does not reproduce the administered sequence and the longstring values would differ.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p16.s12",
+              "quote": "Longstring was the largest number of consecutive identical responses in the exact administered sequence of the 20 Mini-IPIP items and five embedded attention checks.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 928,
+              "line_end": 945,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 18,
+              "line_end": 23,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/016/data/SPSS syntax.sps",
+              "sha256": "sha256:9d30108d83f6e0ad45171cac9685e72f4d3335032a189bc462a668ff810b377d",
+              "line_start": 15,
+              "line_end": 21,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Includes only participants judged adherent in both compared conditions who also have defined scores for the indicator in both conditions.",
+          "code_does": "The adherence-confirmed mask requires both adherence flags to equal 1. Eligibility for each indicator then requires finite scores in both records.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p12.s9",
+              "quote": "The adherence-confirmed analyses described later included a participant in a comparison only when the participant was judged to have adhered in both conditions involved in that comparison.",
+              "verbatim": true
+            },
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p19.s10",
+              "quote": "Participants were included only if they had defined scores for the indicator in both compared conditions.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1396,
+              "line_end": 1397,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1279,
+              "line_end": 1280,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p28.s3",
+          "quote": "Page time was slightly less accurate for CC than for OC, with adherence-confirmed AUCs of .84 for both truthful conditions.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p28.s4",
+          "quote": "In contrast, attention-check accuracy and fake-adjective accuracy produced higher AUCs for CC (.78-.79) than for OC (.72-.74).",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p19.s7",
+          "quote": "The analysis summarized 2,000 reproducible balanced allocations rather than relying on one arbitrary allocation.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 1268,
+          "line_end": 1324,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 1412,
+          "line_end": 1459,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D17",
+      "title": "Retest correspondence as a careless-responding indicator (adherence-confirmed AUCs)",
+      "paper_description": "Exploratory indicator: the within-person Pearson correlation of the 20 Mini-IPIP responses with a common truthful condition (T2 when the comparison uses T1, T1 when it uses T2). It is evaluated with the adherence-confirmed between-participant ROC procedure. AUCs were .76/.78 for the OC comparisons and .77 for both CC comparisons.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The indicator frame correlates each record's 20 Mini-IPIP responses with the anchor condition: T2 when the baseline is T1, and T1 when the baseline is T2. The same anchor is used for the truthful and the careless record. The indicator enters the same adherence-confirmed allocation ROC with a positive orientation. All of this matches the paper.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "Both records in a comparison are correlated with a common truthful condition: T2 for T1 comparisons and T1 for T2 comparisons.",
+          "code_does": "Sets the anchor to T2 when the baseline is T1 and to T1 otherwise, and uses that anchor for both the truthful and the careless indicator frames.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p17.s11",
+              "quote": "T2 was used as the common truthful condition when T1 was the truthful condition in the ROC comparison: T1 was correlated with T2, and OC or CC was also correlated with T2.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1413,
+              "line_end": 1419,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "coding",
+          "paper_says": "Indicators are oriented so that higher values indicate truthful responding.",
+          "code_does": "The retest sign is +1, so higher correspondence predicts a truthful record.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p19.s16",
+              "quote": "All indicators were oriented so that values above .50 indicated that higher oriented scores were associated with truthful responding.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1036,
+              "line_end": 1036,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Within-person Pearson correlation across all 20 Mini-IPIP items.",
+          "code_does": "Computes a row-wise Pearson correlation over the 20 Mini-IPIP columns. It returns NA when fewer than 3 items pair up or when either record has zero variance.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p17.s13",
+              "quote": "Retest correspondence was calculated using all 20 Mini-IPIP items",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 201,
+              "line_end": 217,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Adherence-confirmed comparisons. Participants need defined scores for the indicator in both conditions.",
+          "code_does": "Applies the pair-specific adherence mask, then requires finite retest scores in both records.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p19.s9",
+              "quote": "Eligibility was determined separately for each indicator and comparison.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1396,
+              "line_end": 1397,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1279,
+              "line_end": 1280,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p17.s9",
+          "quote": "Retest correspondence was the within-person Pearson correlation between responses to the same Mini-IPIP items in two conditions.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p27.s1",
+          "quote": "Retest correspondence, which was a preregistered exploratory indicator, produced AUCs of .76 and .78 in the adherence-confirmed OC comparisons.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p28.s6",
+          "quote": "Retest correspondence produced AUCs of .77 for both CC comparisons.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 1013,
+          "line_end": 1016,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 1412,
+          "line_end": 1419,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D18",
+      "title": "Raw response variability indicators as careless-responding indicators (ROC AUCs)",
+      "paper_description": "Exploratory adherence-confirmed ROC AUCs for three raw variability indicators: the raw Mini-IPIP SD, overall raw item-set variability, and overall raw strict Baird-style variability. Each measure is z-standardized against pooled T1+T2 data from the full sample, and the available z scores are averaged. Reported AUCs: item-set .69/.71 (OC) and .66 (CC); Mini-IPIP .60/.59 (OC); strict Baird .54/.57 (OC) and .37/.36 (CC).",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The indicator frame defines all three raw indicators. The Mini-IPIP indicator is the SD of the unkeyed 20 Mini-IPIP responses. The two overall indicators z-standardize each measure's raw SD against the pooled T1 and T2 values of all participants and average the available z scores. Indicators are computed on the full sample before the adherence mask is applied, so the reference parameters are kept for the restricted analyses. All three have a positive orientation, so the below-chance AUCs follow from higher strict variability in CC. Strict Baird metrics reverse-key the Mini-IPIP and drop target Agree_2. Everything matches the paper.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "Raw Mini-IPIP variability is the within-person SD across the 20 Mini-IPIP responses.",
+          "code_does": "Uses the row SD of the 20 Mini-IPIP columns without reverse keying.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p17.s15",
+              "quote": "Raw Mini-IPIP response variability was the within-person standard deviation across the 20 Mini-IPIP responses",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1017,
+              "line_end": 1018,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "coding",
+          "paper_says": "Indicators are oriented so that higher values indicate truthful responding, which is why the strict Baird AUC falls below .50 when CC variability is higher.",
+          "code_does": "All three variability indicators have sign +1.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p19.s16",
+              "quote": "All indicators were oriented so that values above .50 indicated that higher oriented scores were associated with truthful responding.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1037,
+              "line_end": 1039,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Raw SDs are standardized per measure using a T1+T2 pooled reference estimated on the full analytic sample and kept for adherence-restricted analyses. The overall score averages the available standardized scores. Strict Baird-style uses within-trait SDs of reverse-scored Mini-IPIP items and per-adjective SDs across roles and targets, excluding target Agree_2.",
+          "code_does": "z_standardize uses the pooled T1 and T2 raw values of all participants and row_mean_safe averages the available scores. Indicator frames are built for everyone before the mask is applied. Strict metrics reverse-key the Mini-IPIP and drop Agree_2 for targets.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p13.s8",
+              "quote": "For the ROC analyses, the reference distribution pooled observations from T1 and T2, as shown in Equation (2).",
+              "verbatim": true
+            },
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p13.s10",
+              "quote": "Standardization parameters were estimated using the full analytic sample and retained for adherence-restricted analyses.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1414,
+              "line_end": 1426,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 400,
+              "line_end": 408,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Adherence-confirmed comparisons, with per-indicator eligibility.",
+          "code_does": "Uses the adherence-confirmed mask and requires finite scores in both records.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p19.s11",
+              "quote": "This restriction was applied before participant allocation and, for adherence-confirmed analyses, in addition to requiring adherence in both conditions.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1396,
+              "line_end": 1397,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p27.s2",
+          "quote": "Overall raw item-set response variability produced AUCs of .69 and .71, whereas raw Mini-IPIP response variability produced AUCs of .60 and .59.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p28.s8",
+          "quote": "Overall raw strict Baird-style response variability produced AUCs below .50 (.37 and .36) because raw strict Baird-style response variability was higher, rather than lower, in CC.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 1017,
+          "line_end": 1026,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 995,
+          "line_end": 1004,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D19",
+      "title": "Intention-to-treat ROC analyses of careless-responding indicators",
+      "paper_description": "Secondary analysis: the same repeated-allocation between-participant ROC analyses for T1-OC, T1-CC, T2-OC and T2-CC, including all participants regardless of adherence. Retest correspondence had the highest mean AUCs. Adherence-confirmed AUCs were generally higher, especially for page time.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "comparison_masks defines an intention-to-treat mask that includes every participant. The ROC loop runs between_allocation_results for this subset with the same allocation procedure and indicators, and writes the results to the between-allocation summary table. This matches the paper. The script also runs an extra 'adherent in all four' subset, which the paper does not report for the ROC analyses but which does not contradict anything.",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Uses the same repeated balanced between-participant allocation ROC as the primary analysis.",
+          "code_does": "Calls the same between_allocation_results function with N_ALLOC allocations for each subset.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p19.s4",
+              "quote": "The primary ROC analyses retained the preregistered between-participant comparison.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1438,
+              "line_end": 1449,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Includes all participants regardless of adherence judgments, subject to defined indicator scores.",
+          "code_does": "The intention-to-treat mask is TRUE for every participant. Per-indicator finite-score eligibility still applies.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p12.s11",
+              "quote": "The intention-to-treat analyses included all participants irrespective of the adherence judgments.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1399,
+              "line_end": 1399,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1279,
+              "line_end": 1280,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p19.s14",
+          "quote": "Intention-to-treat analyses including all participants were secondary.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p28.s10",
+          "quote": "Adherence-confirmed AUCs were generally higher than the corresponding intention-totreat AUCs, particularly for page time.",
+          "verbatim": false
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 1398,
+          "line_end": 1402,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 1422,
+          "line_end": 1450,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D20",
+      "title": "Complementary within-person AUCs with bootstrap confidence intervals",
+      "paper_description": "AUCs computed from both condition records of each participant, with 95% CIs from 3,000 participant bootstrap resamples. Reported to give the same ordering of indicators as the between-participant analyses.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "paired_roc_results keeps both records of each eligible participant (truthful coded 1, careless coded 0) and computes a rank AUC. participant_bootstrap_auc resamples participants with replacement N_BOOT times (default 3,000), keeps the pairing, and takes the 2.5% and 97.5% percentiles as the CI. It runs for every comparison and subset. This matches the paper. The claim about the ordering of indicators is an interpretation of the results and was not checked.",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Within-person AUC using both records of each participant.",
+          "code_does": "Stacks the truthful and careless scores of each eligible participant and computes a rank-based AUC.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p19.s15",
+              "quote": "Complementary within-person AUCs were calculated from both records of each participant",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1226,
+              "line_end": 1235,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "inference",
+          "paper_says": "95% confidence intervals from 3,000 participant bootstraps.",
+          "code_does": "Uses a default of 3,000 bootstrap resamples of participants with the pairs kept together, and takes the 2.5% and 97.5% percentile interval.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p19.s15",
+              "quote": "with 95% confidence intervals based on 3,000 participant bootstraps.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 55,
+              "line_end": 55,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1205,
+              "line_end": 1215,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Participants with defined scores in both conditions, analysed under both the adherence-confirmed and the intention-to-treat subsets.",
+          "code_does": "Restricts to participants with finite scores in both records, and runs for each subset mask in the ROC loop.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p19.s10",
+              "quote": "Participants were included only if they had defined scores for the indicator in both compared conditions.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1197,
+              "line_end": 1199,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1429,
+              "line_end": 1437,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p19.s15",
+          "quote": "Complementary within-person AUCs were calculated from both records of each participant, with 95% confidence intervals based on 3,000 participant bootstraps.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p28.s12",
+          "quote": "The complementary within-person analyses produced the same ordering of the indicators.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 1218,
+          "line_end": 1252,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 1192,
+          "line_end": 1216,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D21",
+      "title": "Table 7: Sensitivity, specificity, PPV and NPV at the Youden-optimal cutoff",
+      "paper_description": "In each repeated balanced allocation, and for each indicator, the cutoff that maximized the Youden index was chosen. Sensitivity, specificity, PPV and NPV at that cutoff were averaged across allocations. Results are reported for the primary adherence-confirmed analyses in supplementary Table 7.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The code implements this as described. Inside the between-participant allocation loop (2,000 allocations by default), the youden_metrics helper builds an empirical ROC, computes J = sensitivity + specificity − 1, picks the cutoff with the highest J, and returns sensitivity, specificity, PPV and NPV at that cutoff. These values are then averaged across allocations. Adherence-confirmed subsets require adherence in both compared conditions, and eligibility is set separately for each indicator. Scores are oriented so that higher values mean truthful, with longstring reversed.",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "coding",
+          "paper_says": "Indicators are oriented so that higher scores indicate truthful responding, which means longstring is reversed.",
+          "code_does": "SCORE_SIGN is −1 for longstring and +1 for all other indicators. Scores are multiplied by this sign before the ROC and Youden computations.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1031,
+              "line_end": 1040,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "For each allocation and indicator, the cutoff is the one that maximizes the Youden index (sensitivity + specificity − 1).",
+          "code_does": "Computes the Youden J at every distinct threshold of the oriented score and selects the maximum. Ties are broken by specificity, then sensitivity.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1112,
+              "line_end": 1122,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "parameter_model",
+          "paper_says": "Results are summarized over 2,000 reproducible balanced allocations. About half of the eligible participants contribute their truthful record and the rest contribute their careless record. Metrics are averaged across allocations.",
+          "code_does": "Uses N_ALLOC = 2000 by default with a fixed seed. Each allocation takes floor(n/2) truthful records and n − floor(n/2) careless records, with one record per person. Sensitivity, specificity, PPV and NPV are averaged across allocations.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1284,
+              "line_end": 1310,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 54,
+              "line_end": 54,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Table 7 uses the primary adherence-confirmed analyses, which include only participants judged adherent in both compared conditions. Participants must also have defined indicator scores in both conditions.",
+          "code_does": "The adherence-confirmed mask requires adherence = 1 in both the baseline and careless conditions. Within each indicator, eligibility further requires finite scores in both records.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1389,
+              "line_end": 1403,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1279,
+              "line_end": 1282,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p20.s1",
+          "quote": "For each allocation and indicator, the cutoff that maximized the Youden index (sensitivity + specificity - 1) was selected.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p20.s2",
+          "quote": "Sensitivity, specificity, positive predictive value, and negative predictive value were calculated at that cutoff and then averaged across allocations.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p28.s13",
+          "quote": "Values for sensitivity, specificity, positive predictive value, and negative predictive value at the Youden-optimal cutoff are reported in Table 7 for the primary adherence-confirmed analyses in the supplement.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 1082,
+          "line_end": 1131,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 1301,
+          "line_end": 1317,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 1353,
+          "line_end": 1356,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D22",
+      "title": "Figure 2: ROC curves for one random adherence-confirmed allocation",
+      "paper_description": "A supplementary figure showing ROC curves for all careless-responding indicators, based on one random subsample (allocation) of the adherence-confirmed analyses.",
+      "status": "differs",
+      "differing_dimensions": [
+        "sample"
+      ],
+      "summary": "The only ROC-curve figure in the scripts plots ROC curves for all indicators across the four adherence-confirmed comparisons. However, each curve is the average of interpolated curves over all 2,000 balanced allocations, not the curve from one random allocation. The script names it 'Figure_1_Primary_Adherence_Mean_ROC_Curves'. The scripts contain no code that plots ROC curves from a single random allocation.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The figure covers all careless-responding indicators.",
+          "code_does": "Plots curves for all eight indicators listed in FIGURE_INDICATOR_ORDER, with one facet per comparison.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1648,
+              "line_end": 1657,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "differs",
+          "dimension": "sample",
+          "paper_says": "The figure shows the ROC analysis for one random subsample (a single allocation) of the adherence-confirmed data.",
+          "code_does": "Builds the plotted curves by averaging interpolated true-positive rates over all N_ALLOC allocations (2,000 by default) in the adherence-confirmed subset. No single random allocation is plotted anywhere in the supplied scripts.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-016-manuscript-pdf",
+              "passage": "sec1.p28.s14",
+              "quote": "Figure 2 in the supplement displays a ROC-analysis of one random subsample of adherence-confirmed analyses",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1359,
+              "line_end": 1364,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1876,
+              "line_end": 1876,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p28.s14",
+          "quote": "Figure 2 in the supplement displays a ROC-analysis of one random subsample of adherence-confirmed analyses for all careless responding indicators.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 1318,
+          "line_end": 1322,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 1359,
+          "line_end": 1364,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 1875,
+          "line_end": 1959,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D23",
+      "title": "Table 8: Retest-correspondence AUCs by number of repeated Mini-IPIP items",
+      "paper_description": "An exploratory analysis. Retest correspondence was computed from 1,000 random Mini-IPIP item subsets at each of 3, 5, 7 and 10 items, and once with all 20 items. AUCs used both condition records from participants with defined retest scores in both compared conditions and were averaged across subsets. Results are given for T1-OC, T1-CC, T2-OC and T2-CC in the adherence-confirmed analyses.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The retest_length_results function implements this as described. For item counts 3, 5, 7 and 10 it draws N_RETEST random subsets (1,000 by default) without replacement; for 20 items it runs once. In each subset it computes within-person Pearson correlations of the truthful and careless records against the other truthful condition. It then computes an AUC from both records of participants with finite retest scores in both, and averages across subsets. This is done separately by comparison and adherence subset. An expected between-participant AUC is also produced as an additional output.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "For each subset, the AUC is computed from both condition records, and AUCs are averaged across subsets.",
+          "code_does": "Uses a rank-based AUC on the stacked truthful and careless retest scores of eligible participants, then averages over iterations (mean_auc_paired).",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1538,
+              "line_end": 1547,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1561,
+              "line_end": 1561,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "parameter_model",
+          "paper_says": "Uses 1,000 random item subsets at 3, 5, 7 and 10 items, and a single calculation with all 20 items.",
+          "code_does": "Uses N_RETEST (1,000 by default) subsets drawn without replacement for the shorter lengths, and one iteration using items 1 to 20.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1507,
+              "line_end": 1524,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 56,
+              "line_end": 56,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Retest correspondence is the within-person Pearson correlation of Mini-IPIP responses with a common truthful condition: T2 when T1 is the baseline, and T1 when T2 is the baseline.",
+          "code_does": "Computes row-wise Pearson correlations between the selected items in the baseline or careless matrix and the anchor matrix. The anchor is T2 when the baseline is T1, and T1 otherwise.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1494,
+              "line_end": 1532,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Adherence-confirmed participants with defined retest scores in both compared conditions.",
+          "code_does": "Applies the adherence-confirmed mask from comparison_masks, then restricts to participants with finite retest scores in both records for each subset.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1500,
+              "line_end": 1535,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p20.s4",
+          "quote": "Exploratorily, retest correspondence was calculated using 1,000 random Mini-IPIP item subsets at each reduced length of 3, 5, 7, and 10 items, and using all 20 items.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p20.s5",
+          "quote": "For each subset, AUC was calculated using both condition records from participants with defined retest scores in both compared conditions.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p29.s4",
+          "quote": "Values are mean AUCs in the adherence-confirmed analyses.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 1487,
+          "line_end": 1584,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D24",
+      "title": "Correlations among oriented careless-responding indicators within each condition",
+      "paper_description": "Pearson correlations among the oriented careless-responding indicators, computed separately in T1, T2, OC and CC, with full matrices in the online supplement. Highlighted results include attention checks with retest correspondence (r = .79 in OC, .81 in CC) and page time with fake-adjective accuracy (.61 in OC, .48 in CC).",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "indicator_correlation_table implements this. For each condition it builds the indicator frame, multiplies each indicator by its orientation sign (longstring reversed), and computes pairwise Pearson correlations among all eight indicators using pearson_summary, with p-values and Fisher CIs. For OC and CC, retest correspondence uses T2 as the anchor; for T1 and T2, the other truthful condition is the anchor. All participants are included, using pairwise-complete data.",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The correlated indicators include attention-check accuracy, fake-adjective accuracy, longstring, page time, retest correspondence and raw Mini-IPIP response variability, among others.",
+          "code_does": "Correlates all eight indicators from indicator_frame: longstring, content-page time, fake-adjective accuracy, attention-check accuracy, retest correspondence, and three raw variability scores.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1006,
+              "line_end": 1028,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "coding",
+          "paper_says": "Indicators are oriented so that higher values indicate truthful responding, and longstring is reversed.",
+          "code_does": "Multiplies each indicator by SCORE_SIGN before correlating, with −1 for longstring and +1 for the others.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1611,
+              "line_end": 1615,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Pearson correlations, computed separately in each condition.",
+          "code_does": "Runs cor.test with the Pearson method inside pearson_summary for every pair of indicators, looping over T1, T2, OC and CC.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 250,
+              "line_end": 250,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/016/data/Data Analysis R Script.R",
+              "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+              "line_start": 1601,
+              "line_end": 1609,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p20.s8",
+          "quote": "Pearson correlations among the oriented careless-responding indicators were calculated separately in each condition.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-016-manuscript-pdf",
+          "passage": "sec1.p29.s9",
+          "quote": "The strongest correlations in the careless conditions were between attention-check accuracy and retest correspondence, r = .79 in OC and r = .81 in CC.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 1598,
+          "line_end": 1641,
+          "verbatim": true
+        }
+      ]
+    }
+  ],
+  "data_corrections": [
+    {
+      "description": "The legacy SPSS analysis script keeps only cases that report the native-language item as 1 at both time points. It also excludes two specific cases by their CASE number. It then applies the same rule again within the adherence filter. The paper mentions neither the native-language criterion nor exclusions of individual cases.",
+      "question": "Why were these two cases excluded by case number, and does the native-language filter define the 67-person analytic sample used in the R workbook?",
+      "paper_disclosure": "Not described in the supplied paper text.",
+      "code_evidence": [
+        {
+          "path": "inputs/016/additional materials/data analysis.sps",
+          "sha256": "sha256:3750c936cd9dfa1bd736c170425aadbbeedbe8beee007ad1f2d8d58943d8a82a",
+          "line_start": 4,
+          "line_end": 6,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/additional materials/data analysis.sps",
+          "sha256": "sha256:3750c936cd9dfa1bd736c170425aadbbeedbe8beee007ad1f2d8d58943d8a82a",
+          "line_start": 12,
+          "line_end": 13,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "description": "A comment in the R script states that the mapping from the cleaned attention-check columns to the original questionnaire items is unverified. A second comment offers an alternative 'suffix_inferred' mapping. Attention-check scoring assumes that cleaned column 1 is the 'leave blank' check, so an incorrect mapping would affect attention-check accuracy as well as longstring.",
+      "question": "How was the correspondence between the cleaned attention_check columns and the original IV items (21–25) established? In particular, was column 1 confirmed to be the 'leave blank' check?",
+      "paper_disclosure": "Not described in the supplied paper text.",
+      "code_evidence": [
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 22,
+          "line_end": 23,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 934,
+          "line_end": 936,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 977,
+          "line_end": 978,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "description": "Comments in the R script state that the cross-operationalization comparison was 'added in September, corrected here' and that the 'September key' was fixed. The script also hard-codes expected correlations as a check. This implies an earlier version used an incorrect key.",
+      "question": "What was wrong with the earlier (September) key for the cross-operationalization comparison, and did any values reported earlier or in the manuscript depend on it?",
+      "paper_disclosure": "Not described in the supplied paper text.",
+      "code_evidence": [
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 606,
+          "line_end": 606,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 2144,
+          "line_end": 2144,
+          "verbatim": true
+        }
+      ]
+    }
+  ],
+  "code_only": [
+    {
+      "id": "C01",
+      "title": "ROC and retest analyses also run for participants adherent in all four conditions",
+      "kind": "variant",
+      "dimension": "sample",
+      "description": "The comparison masks contain a third subset: participants judged adherent in all four conditions. Every between-participant ROC, participant-bootstrap and retest item-count analysis is run for this subset as well as for the intention-to-treat and pair-specific adherence-confirmed samples. The paper reports only the intention-to-treat and pair-specific adherence-confirmed ROC results.",
+      "code_evidence": [
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 1398,
+          "line_end": 1402,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 1422,
+          "line_end": 1424,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "title": "Exact expected between-participant AUC estimand",
+      "kind": "variant",
+      "dimension": "test",
+      "description": "Alongside the mean AUC over random allocations, the script computes the exact expected AUC over all balanced one-record-per-person allocations. This is the off-diagonal pairwise concordance. It is computed for every indicator and for each retest item subset. The paper does not describe this additional estimand.",
+      "code_evidence": [
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 1182,
+          "line_end": 1190,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 1339,
+          "line_end": 1339,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 1536,
+          "line_end": 1537,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "title": "Longstring-order sensitivity analysis",
+      "kind": "variant",
+      "dimension": "transformation",
+      "description": "The script recomputes longstring under three item orders: legacy, suffix-inferred and Mini-IPIP-only. For each order it reports the adherence-confirmed expected AUC and the correlation between reversed longstring and raw Mini-IPIP SD in the careless condition. The paper presents longstring as computed from one exact administered order and does not report this sensitivity check.",
+      "code_evidence": [
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 1970,
+          "line_end": 1986,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "title": "Correlations among unkeyed domain response means with Holm adjustment",
+      "kind": "analysis",
+      "description": "The script computes mean responses for each of the 16 domain-by-condition combinations, correlates all 120 pairs, and applies a Holm adjustment across the family. The paper does not report this analysis.",
+      "code_evidence": [
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 2033,
+          "line_end": 2044,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "title": "Cross-condition correlations of two-adjective trait means by role and target",
+      "kind": "analysis",
+      "description": "For each role and public target, the script averages the two adjectives of each trait. It then correlates these means between every pair of conditions and flags the non-equivalent target Agree item. The paper does not describe or report this analysis.",
+      "code_evidence": [
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 2050,
+          "line_end": 2064,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "title": "Within-role/target 12-adjective variability: stability, cross-correlations and eight-block composite",
+      "kind": "analysis",
+      "description": "Within each social role and public target, the script computes the raw and residualized SD across the 12 adjectives. It then estimates cross-condition stability for each block, cross-correlations among all role and target blocks within T1 and T2, and stability of an unstandardized eight-block composite. The Discussion briefly mentions role- and target-specific adjective blocks, but the Method describes no such analysis and no results are reported.",
+      "code_evidence": [
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 2069,
+          "line_end": 2076,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 2087,
+          "line_end": 2109,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "title": "Cross-condition stability of raw item-set SD",
+      "kind": "analysis",
+      "description": "For each measure, the script correlates raw (uncorrected) item-set SDs between all six condition pairs. The paper reports stability only for corrected variability.",
+      "code_evidence": [
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 2112,
+          "line_end": 2119,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "title": "Measure-level cross-operationalization correlations",
+      "kind": "variant",
+      "description": "The paper reports only overall item-set versus strict Baird-style correlations. The script also correlates the two corrected operationalizations separately for each measure within each condition.",
+      "code_evidence": [
+        {
+          "path": "inputs/016/data/Data Analysis R Script.R",
+          "sha256": "sha256:0507d9505e31f6aa7229f98a1b9e90cf152fb96416a5b47066e71a09f4facdb7",
+          "line_start": 610,
+          "line_end": 618,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "title": "Legacy SPSS corrected-variability pipeline with a different specification",
+      "kind": "variant",
+      "dimension": "parameter_model",
+      "description": "The older SPSS script computes variability as the square root of the mean squared deviation, which is a population SD rather than the paper's I−1 denominator. It residualizes on the response mean only, with no squared term. It then runs the four-measure correlations in T1 and T2, both with all cases and with an all-four-adherence filter. The script contains evident cell-reference errors:\n- T1 deviation terms appear inside the T2, CC and OC self-description SDs.\n- One friend item is listed twice in the self-description means.\n- One deviation is doubled rather than squared.\n- The residual names for the neutral-object OC and CC models are swapped relative to the order in which the regressions were run.",
+      "code_evidence": [
+        {
+          "path": "inputs/016/additional materials/data analysis.sps",
+          "sha256": "sha256:3750c936cd9dfa1bd736c170425aadbbeedbe8beee007ad1f2d8d58943d8a82a",
+          "line_start": 46,
+          "line_end": 47,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/additional materials/data analysis.sps",
+          "sha256": "sha256:3750c936cd9dfa1bd736c170425aadbbeedbe8beee007ad1f2d8d58943d8a82a",
+          "line_start": 1596,
+          "line_end": 1603,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/additional materials/data analysis.sps",
+          "sha256": "sha256:3750c936cd9dfa1bd736c170425aadbbeedbe8beee007ad1f2d8d58943d8a82a",
+          "line_start": 428,
+          "line_end": 428,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/additional materials/data analysis.sps",
+          "sha256": "sha256:3750c936cd9dfa1bd736c170425aadbbeedbe8beee007ad1f2d8d58943d8a82a",
+          "line_start": 302,
+          "line_end": 302,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/additional materials/data analysis.sps",
+          "sha256": "sha256:3750c936cd9dfa1bd736c170425aadbbeedbe8beee007ad1f2d8d58943d8a82a",
+          "line_start": 666,
+          "line_end": 666,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/additional materials/data analysis.sps",
+          "sha256": "sha256:3750c936cd9dfa1bd736c170425aadbbeedbe8beee007ad1f2d8d58943d8a82a",
+          "line_start": 1756,
+          "line_end": 1757,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/additional materials/data analysis.sps",
+          "sha256": "sha256:3750c936cd9dfa1bd736c170425aadbbeedbe8beee007ad1f2d8d58943d8a82a",
+          "line_start": 1810,
+          "line_end": 1813,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "title": "Legacy SPSS raw (uncorrected) cross-measure and cross-condition correlations",
+      "kind": "analysis",
+      "description": "The SPSS script correlates raw variability indices across the four measures in T1 and T2 ('Hypothesencheck unkorrigiert') and across the four conditions within each measure. The paper mentions preregistered raw-variability analyses but reports no raw cross-measure correlations.",
+      "code_evidence": [
+        {
+          "path": "inputs/016/additional materials/data analysis.sps",
+          "sha256": "sha256:3750c936cd9dfa1bd736c170425aadbbeedbe8beee007ad1f2d8d58943d8a82a",
+          "line_start": 1582,
+          "line_end": 1591,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/additional materials/data analysis.sps",
+          "sha256": "sha256:3750c936cd9dfa1bd736c170425aadbbeedbe8beee007ad1f2d8d58943d8a82a",
+          "line_start": 1289,
+          "line_end": 1292,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C11",
+      "title": "Legacy SPSS adjective-pair difference-score 'reliability' correlations",
+      "kind": "analysis",
+      "description": "For each trait, role and target, the SPSS script computes difference scores between the two adjectives of that trait. It then correlates these differences across the four conditions as a 'reliability check'. The paper does not describe this analysis.",
+      "code_evidence": [
+        {
+          "path": "inputs/016/additional materials/data analysis.sps",
+          "sha256": "sha256:3750c936cd9dfa1bd736c170425aadbbeedbe8beee007ad1f2d8d58943d8a82a",
+          "line_start": 829,
+          "line_end": 834,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/016/additional materials/data analysis.sps",
+          "sha256": "sha256:3750c936cd9dfa1bd736c170425aadbbeedbe8beee007ad1f2d8d58943d8a82a",
+          "line_start": 1322,
+          "line_end": 1325,
+          "verbatim": true
+        }
+      ]
+    }
+  ]
+}

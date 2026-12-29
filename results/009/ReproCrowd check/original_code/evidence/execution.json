@@ -1,0 +1,2328 @@
+{
+  "schema_version": "1",
+  "track": "original_code",
+  "run": {
+    "id": "job-20261222-023237-37b5",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": "2026-12-22T01:32:37.385748+00:00",
+    "finished_at": "2026-12-22T01:39:13+00:00",
+    "command": "Original code",
+    "template": null,
+    "code_context": "macos_sandbox_exec",
+    "assistants": [
+      {
+        "id": "job-20261222-021850-dc02",
+        "code_context": "macos_sandbox_exec"
+      }
+    ]
+  },
+  "stale": [],
+  "added_since_run": [],
+  "stale_hashes": {},
+  "results_match_run": true,
+  "determinism": {
+    "runs": 2,
+    "status": "identical",
+    "differences": [],
+    "summary": "113 extracted claims match exactly."
+  },
+  "isolation": {
+    "network_denied_by": "sandbox",
+    "clean_home": true,
+    "tz": "UTC",
+    "locale": "C.UTF-8",
+    "runtime_caches": [],
+    "platform": "darwin",
+    "backend": "macos_sandbox_exec",
+    "confined": true,
+    "fs_write_confined": true,
+    "home_read_denied": true,
+    "localhost_allowed": false,
+    "override_unconfined": false,
+    "requested_policy": "sandboxed",
+    "residual_risks": [
+      "Host files outside the explicit read denials remain readable.",
+      "Explicitly allowed libraries are readable and can load native code.",
+      "Process-group cleanup cannot attribute a reparented child in a new session."
+    ]
+  },
+  "code_origin": "authors_code",
+  "targets": [
+    {
+      "target": "T001",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p5.s1"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T002",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p5.s1"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T003",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p5.s1"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T004",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p5.s1"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T005",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p5.s2"
+        }
+      ],
+      "step_evidence": "not_extracted",
+      "level": "process"
+    },
+    {
+      "target": "T006",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p5.s3"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T007",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p5.s3"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T008",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p10.s13"
+        }
+      ],
+      "step_evidence": "not_extracted",
+      "level": "process"
+    },
+    {
+      "target": "T009",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p10.s14"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extraction_failed",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code",
+      "error_code": "insufficient_precision"
+    },
+    {
+      "target": "T010",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p11.s1"
+        },
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p13.s8"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T011",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p11.s1"
+        },
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p13.s8"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T012",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p13.s8"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T013",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p11.s1"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T014",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p11.s1"
+        },
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p13.s8"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T015",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p11.s1"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T016",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p13.s8"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T017",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p11.s1"
+        },
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p13.s8"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T018",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p11.s1"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T019",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p11.s1"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T020",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p11.s1"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T021",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p11.s3"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T022",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p11.s3"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T023",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p11.s3"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T024",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p11.s3"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T025",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p11.s3"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T026",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p11.s3"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T027",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p11.s10"
+        },
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p14.s4"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T028",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p11.s10"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T029",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p11.s10"
+        },
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p14.s4"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T030",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p11.s10"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T031",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p11.s10"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T032",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p11.s10"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T033",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p11.s10"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T034",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p11.s10"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T035",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p11.s10"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T036",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p11.s10"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T037",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p11.s11"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T038",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p11.s11"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T039",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p14.s2"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T040",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p11.s13"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T041",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p11.s13"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T042",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p11.s13"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T043",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p12.s1"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T044",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p12.s4"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T045",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p14.s2"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T046",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p12.s4"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T047",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p14.s2"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T048",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p12.s4"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T049",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p12.s4"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T050",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p12.s5"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T051",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p12.s5"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T052",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p12.s5"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T053",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p12.s5"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T054",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p14.s4"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T055",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p14.s4"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T056",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p14.s4"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T057",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p14.s4"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T058",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p14.s4"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T059",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p14.s4"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T060",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p14.s4"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T061",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p14.s4"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T062",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p14.s5"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T063",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p14.s5"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T064",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p14.s5"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T065",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p14.s5"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T066",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p14.s9"
+        },
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p15.s5"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T067",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p14.s9"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T068",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p14.s9"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T069",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p14.s9"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T070",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p15.s1"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T071",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p15.s5"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T072",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p15.s9"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T073",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p15.s9"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T074",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p15.s9"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T075",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p15.s9"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T076",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p15.s9"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T077",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p15.s9"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T078",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p15.s9"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T079",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p15.s9"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T080",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p15.s9"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T081",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p15.s9"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T082",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p15.s9"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T083",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p16.s2"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T084",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p16.s2"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T085",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p16.s2"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T086",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p16.s2"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T087",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p16.s2"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T088",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p16.s3"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T089",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p16.s3"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T090",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p16.s3"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T091",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p16.s3"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T092",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p16.s4"
+        }
+      ],
+      "step_evidence": "not_extracted",
+      "level": "process"
+    },
+    {
+      "target": "T093",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p16.s5"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T094",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p16.s5"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T095",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p16.s5"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T096",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p16.s5"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T097",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p16.s6"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T098",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p16.s6"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T099",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p16.s6"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T100",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p16.s6"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T101",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p17.s4"
+        }
+      ],
+      "step_evidence": "not_extracted",
+      "level": "process"
+    },
+    {
+      "target": "T102",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p17.s4"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T103",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p17.s4"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T104",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p17.s4"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T105",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p17.s4"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T106",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p17.s5"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T107",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p17.s5"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T108",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p17.s5"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T109",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p17.s5"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T110",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p17.s5"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T111",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p17.s5"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T112",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p17.s5"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T113",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p17.s5"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T114",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p17.s6"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T115",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p18.s2"
+        }
+      ],
+      "step_evidence": "not_extracted",
+      "level": "process"
+    },
+    {
+      "target": "T116",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p18.s3"
+        }
+      ],
+      "step_evidence": "not_extracted",
+      "level": "process"
+    },
+    {
+      "target": "T117",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p18.s3"
+        }
+      ],
+      "step_evidence": "not_extracted",
+      "level": "process"
+    },
+    {
+      "target": "T118",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p18.s3"
+        }
+      ],
+      "step_evidence": "not_extracted",
+      "level": "process"
+    },
+    {
+      "target": "T119",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p18.s3"
+        }
+      ],
+      "step_evidence": "not_extracted",
+      "level": "process"
+    },
+    {
+      "target": "T120",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p21.s6"
+        }
+      ],
+      "step_evidence": "not_extracted",
+      "level": "process"
+    },
+    {
+      "target": "T121",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p11.s4"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Rplots.pdf",
+      "artifact_sha256": "sha256:ed55c3c37cc7ae392f40475afbf2ffdef9cbdd454d7cfb8efe264ec7272e16a7",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T122",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p12.s7"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Rplots.pdf",
+      "artifact_sha256": "sha256:ed55c3c37cc7ae392f40475afbf2ffdef9cbdd454d7cfb8efe264ec7272e16a7",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T123",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p17.s1"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Rplots.pdf",
+      "artifact_sha256": "sha256:ed55c3c37cc7ae392f40475afbf2ffdef9cbdd454d7cfb8efe264ec7272e16a7",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T124",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p18.s1"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Rplots.pdf",
+      "artifact_sha256": "sha256:ed55c3c37cc7ae392f40475afbf2ffdef9cbdd454d7cfb8efe264ec7272e16a7",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T125",
+      "refs": [
+        {
+          "extraction": "ex-009-manuscript-pdf",
+          "id": "sec1.p21.s13"
+        }
+      ],
+      "step_evidence": "not_extracted",
+      "level": "process"
+    }
+  ],
+  "log_truncated": false,
+  "log_sha256": "sha256:d6ea5cfe5ad3299eb05bdda5a013de8242f1e22bbbcf4c658ac4535baa5b46b4",
+  "launch_basis": {
+    "inputs/009.zip": "sha256:b2996672098334399c0a6004b36bb2a8e51beeaf80d74cd16b207391ef71fcaf",
+    "inputs/009/README.txt": "sha256:e925775b273f930dbc60b22478f5ff150af5125f46d5a510f945840263fe4079",
+    "inputs/009/Replication Report Pre-registration.qmd": "sha256:574c67173d022b1797a0309b5fef559baf8054a5fc4dcb9da98b059c3908243f",
+    "inputs/009/data/Full Sample/all_participants.csv": "sha256:0284b424214d69220d61c99b0075ba500c2ddcda6b029c419a1846e45679f15a",
+    "inputs/009/data/Full Sample/all_participants_codebook.csv": "sha256:efb3e447d93aa69709e634c3aa6899ce93296c5ce841da08beed9c10e836122f",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelAuditory_2025-12-01_18h17.33.005_processed-anon.csv": "sha256:24ae64612feb6680e91265142f6ed2fa2f821fa7636c766cab0f5505128b71ee",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelAuditory_2025-12-01_19h00.21.817_processed-anon.csv": "sha256:d11f10a24eb7eb136a9906a2ea9c81f5c8be04486467b50c30b45cc7928cc3e4",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelAuditory_2025-12-01_19h07.12.566_processed-anon.csv": "sha256:89dcf738e3cc9fe926e3386969e90c7c6641d45fae5fe274839233a583f211d1",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelAuditory_2025-12-01_20h15.50.984_processed-anon.csv": "sha256:fbef40a0862e7531e3fd7d5d33ab784556dfc935eac124958013af936940df65",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelAuditory_2025-12-01_20h22.52.083_processed-anon.csv": "sha256:ed00982a19d0d55592f6a352f60d5b793492241bfed19c6a5c92c27d42381d2d",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelAuditory_2025-12-01_20h44.48.881_processed-anon.csv": "sha256:b4fef2ebd6f13cbef81c7e0b190c4339ca213e80b53599c22a62e9478539ac35",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelAuditory_2025-12-01_20h57.25.157_processed-anon.csv": "sha256:466b814ab15debbf740a946bb908a261b7dfc2e291fea60df72fd3661b8be185",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelAuditory_2025-12-01_21h05.57.198_processed-anon.csv": "sha256:4141f43c362c92d9f92b0fb0bd1208b651a056d4314321b4852a6d2788791bac",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelAuditory_2025-12-01_21h16.51.792_processed-anon.csv": "sha256:aed216890343320a60231c3640e6582a3fdd2432b8e954a3ddd940b3c1c62ec8",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelAuditory_2025-12-01_21h30.07.431_processed-anon.csv": "sha256:7806d30c803c304242d4d44026d26949dca568fdb5ab24de0bd0019bfc4f404e",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelAuditory_2025-12-01_21h30.11.746_processed-anon.csv": "sha256:7ec9c6be46d4ab3f41bb587a7854e4fe6a7337d6d1727457efd7cd32cfe7d817",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelAuditory_2025-12-01_21h34.05.132_processed-anon.csv": "sha256:3140551d458b3233ad464b68d0362eacaba46daca12adb132176690d935cbd0b",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelAuditory_2025-12-01_22h10.27.133_processed-anon.csv": "sha256:7936d07e4371eb313a2660a183cbdca4853fa0bbaa5418c1eaff2ef488d25d24",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelAuditory_2025-12-01_22h23.03.116_processed-anon.csv": "sha256:2802fd2efe6ddf9243c17e8580e544d5d192ce4f3e7064b611f925dd1073157f",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelAuditory_2025-12-01_22h24.48.433_processed-anon.csv": "sha256:eb2716d102189e6c9c7adf0cac23563d35d02885eea31526e3d52e549b216c4a",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelAuditory_2025-12-01_22h56.03.288_processed-anon.csv": "sha256:6cd6ed973f55e2c51d46d5860d1c29f90df08f8ef1eba37668e7a2f5aeb8303b",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelAuditory_2025-12-01_23h09.18.251_processed-anon.csv": "sha256:254eeabccb550baeb06ed4597310d3b14752b279c5a1e63514cd33eca1c0d569",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelAuditory_2025-12-02_00h16.28.511_processed-anon.csv": "sha256:43558dc650cf3597b765bcc537752d9149ad41656bc33461f90479e29fe4bd30",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelAuditory_2025-12-02_12h42.11.236_processed-anon.csv": "sha256:d8bd3de18e2d2f5bf8d05a10c78388ea203e5c98dfedd04a4d287102a10666b1",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelWritten_2025-12-01_18h46.26.976_processed-anon.csv": "sha256:62a0708d0386fdd8d674c2f49550dd3f5ec07c187b20544d5b6cba51710466e9",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelWritten_2025-12-01_19h55.35.633_processed-anon.csv": "sha256:144ee43640ca8f95cf38fdebc8210a5a2c11091090820001c7ba3678b87abbe1",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelWritten_2025-12-01_19h56.14.308_processed-anon.csv": "sha256:054ce649c9faa8e093a88f9b69903d0b8fdd67b6083fd7c02e3759152a2bb718",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelWritten_2025-12-01_20h17.05.132_processed-anon.csv": "sha256:f8989a4bf9f6df3b31ebb6ef5b7bec3b0f497af803b0d978bd951740598f4444",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelWritten_2025-12-01_20h23.20.227_processed-anon.csv": "sha256:acd3f16a693ff65f0bcaf75d8a5a7eb7affcb3868594d3b48920f4b5c272d30e",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelWritten_2025-12-01_20h30.01.124_processed-anon.csv": "sha256:599b2acac526e97e746fbd939fd389976e2d220fa0d1ee5259305f090227115f",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelWritten_2025-12-01_20h35.04.314_processed-anon.csv": "sha256:7ce2c4d63a77b3c355489665dd52d94ea92a46f5257850acc74ad1fea7f0517f",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelWritten_2025-12-01_21h12.40.347_processed-anon.csv": "sha256:436232f71b25a097038814305a1c0efda3133a9048fa4adc33041f2ff2de673e",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelWritten_2025-12-01_21h14.06.322_processed-anon.csv": "sha256:7fcad18df7830f3ff9637cc26750c9819870b463629bc245291ec4c56b484dc6",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelWritten_2025-12-01_21h17.06.382_processed-anon.csv": "sha256:4d8b6e1c2675cf09ec4ce5fdf7ab034539571532f8707a3d2f73f4f596619b93",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelWritten_2025-12-01_21h33.16.649_processed-anon.csv": "sha256:28b215cce9b319c59446094e609cd90f38b73e71b7c41edcb9ece78a2ef9e2c5",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelWritten_2025-12-01_21h40.01.162_processed-anon.csv": "sha256:f61ab0c21f045d9b52db6db1cddd4de514ac8daa74bf93d70792fe89b389b8f4",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelWritten_2025-12-01_21h45.28.346_processed-anon.csv": "sha256:72834ce5b5563e014f242a4c5635908e52b31a57ddf5693f47d0ab67e1a64ff5",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelWritten_2025-12-01_21h50.57.591_processed-anon.csv": "sha256:b4c98f66ed620dc80c66790f3cacb30db653da4b45087f0ff5b8b5f90a326baf",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelWritten_2025-12-01_22h34.46.654_processed-anon.csv": "sha256:c26fc9a241aaf25040cb5699446c9262f70b248f421983565cc373ff63b0025b",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelWritten_2025-12-01_22h35.00.048_processed-anon.csv": "sha256:450691d4336b6cd58f4f1c9e14bf033d5c8863f1d7bf5e54d238aeb5c8df1953",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelWritten_2025-12-01_22h38.11.093_processed-anon.csv": "sha256:3f7f7393f2ab3f248cbab7c5ddfcf56ac51a8c0d26f5aac540b7316052ffba43",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelWritten_2025-12-01_22h56.51.323_processed-anon.csv": "sha256:e8ce33210cae82b780ccecaa9e112597e586f8b516572bcee2978bdfd3f4fc75",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_LabelWritten_2025-12-01_23h15.29.976_processed-anon.csv": "sha256:1ee893ac06c5b79a1c67a2b08d2db35df57a30105ce5bd79966d26c5818e08cd",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_Location_2025-12-01_18h19.52.724_processed-anon.csv": "sha256:1fde783866a37dcc2b6f4c28fabc776f33462a10b25cfcebf1dfc120a677e668",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_Location_2025-12-01_18h25.41.280_processed-anon.csv": "sha256:f79390008d620265ab7931ff5e45eb9a29ad1a6749d2294474884332f51645e3",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_Location_2025-12-01_19h33.17.309_processed-anon.csv": "sha256:571350d0cf9cdd1383db118f6b2d7c5069285af435822afb04aec44aa55801d0",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_Location_2025-12-01_19h34.43.045_processed-anon.csv": "sha256:d6799727d42954d60980c74eb431d48248f0a872c8db6c9fe46043856704c9e7",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_Location_2025-12-01_20h06.48.454_processed-anon.csv": "sha256:c52184a21567bcf77d1790626bf821108ac057fa328b3febc6f3629caef3dcf3",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_Location_2025-12-01_20h31.46.604_processed-anon.csv": "sha256:8e790433a769b261912ce19be821922841b21a390dbc9b428e3cc7bc992e232c",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_Location_2025-12-01_20h36.58.991_processed-anon.csv": "sha256:f453564fd64d2d9d7678f9bd53e2229931fc2bca3712c82054e571d246aaae4a",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_Location_2025-12-01_21h23.54.787_processed-anon.csv": "sha256:3313f9307cf413af044de6d519be5bdd90832511991304c3ee65dc724fe38005",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_Location_2025-12-01_21h42.16.452_processed-anon.csv": "sha256:ff4b40a83205500f4b5eda7d9e85d26ca7e73fb32e839cc48051248a05588b37",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_Location_2025-12-01_21h43.02.347_processed-anon.csv": "sha256:bca6f58b17d28c496a663b2c04a2faf3e8e0efded5d898e8d1fe9e64b571374f",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_Location_2025-12-01_21h44.48.943_processed-anon.csv": "sha256:941df91bbbf233856e628863539a2d234beb44cf1ccfe89b406687e7ef8afc60",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_Location_2025-12-01_22h20.11.822_processed-anon.csv": "sha256:3804d56b6cf42f34ca4850e9a040cbd5437accad78da8535027cf8a160e7dc75",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_Location_2025-12-01_22h34.04.940_processed-anon.csv": "sha256:b053474500de0e314a84f71a7126902a9655656f7f14b22f54de50663706d4b6",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_Location_2025-12-01_22h41.22.207_processed-anon.csv": "sha256:b44d2bb41efe95a9160585157841f13cc849b3a66dafedaf489db7d55dcbdadb",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_Location_2025-12-01_22h48.36.322_processed-anon.csv": "sha256:2320eba9122726ccec6935dcc0e23da3f4a1883befaab278fc8c6376f7ab9771",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_Location_2025-12-01_22h58.36.688_processed-anon.csv": "sha256:7a33e26b3f5aae7bc009028d7ab2ace463a15506495454bc6fa950911c37cfa4",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_Location_2025-12-01_23h05.54.458_processed-anon.csv": "sha256:85a611c7a28cac61c8b28948028a9b366c629387800a11df167c7cf6265d070e",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_Location_2025-12-01_23h16.10.886_processed-anon.csv": "sha256:dac9f39c25aadc5e36f1753eb2a3dac0348fb6fbf04f94d9ee47ff3885212522",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_Location_2025-12-02_00h19.20.977_processed-anon.csv": "sha256:9b0c538634db0f967349eb75706f19a136ec0b835ade248a9c2a408ed784e552",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_NoLabel_2025-12-01_18h20.06.249_processed-anon.csv": "sha256:1ae2f26a5bcffb1bdd589318680bab85b9934b3237d99e5281d02a4fad60dd0d",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_NoLabel_2025-12-01_18h21.10.586_processed-anon.csv": "sha256:bc3b6b8e7b9a727f6b949ada6496a7d30136717b21eaaa73744de2bfc2c95606",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_NoLabel_2025-12-01_19h21.10.186_processed-anon.csv": "sha256:0ca2ba8341337be31edb75040ca10b88cca690e5ff9636c51728438c1469eb4e",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_NoLabel_2025-12-01_19h46.30.194_processed-anon.csv": "sha256:0d838e61b4559863997f108679cdbf3a08ceb8a2de64805f87932215c4dcc38b",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_NoLabel_2025-12-01_20h19.06.315_processed-anon.csv": "sha256:016a02dc8bc073555321304846b05b099d8ececfeb3c5f5496ef2a2b6e76a6c5",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_NoLabel_2025-12-01_20h20.32.438_processed-anon.csv": "sha256:f6e427ea26fba6c6c843aab178a5ca4486a09456c4354748d147aef97ab03909",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_NoLabel_2025-12-01_20h20.59.915_processed-anon.csv": "sha256:b85b55f4f8923a530a370ef280db0a9ad3be5fbfb3fed3464d49f2aaf74d1470",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_NoLabel_2025-12-01_20h23.36.100_processed-anon.csv": "sha256:368d57501ef378b9904e64f88df62c4ec1f8542cc1d5289a10e26e43a20f4cac",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_NoLabel_2025-12-01_20h24.12.472_processed-anon.csv": "sha256:99ffb60a5bcbbe3f0dae1184238d39d85f52202e3117a38d11f903139ad7649e",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_NoLabel_2025-12-01_21h19.35.332_processed-anon.csv": "sha256:eec5c5fcac53a39a1a72fbf8cb79ab90709017993ea8d3e4f722f47e9a2f392c",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_NoLabel_2025-12-01_21h20.03.679_processed-anon.csv": "sha256:3852aa151e8d9b6dd12b91ff5b06774aa60f91fe076051106c845bc75bb05af4",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_NoLabel_2025-12-01_21h20.27.955_processed-anon.csv": "sha256:9b78e3d24083617e6666241c25b412f29a15c0262af694a8b66b8cf7fd743690",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_NoLabel_2025-12-01_21h20.31.596_processed-anon.csv": "sha256:34af3ecdd3eb1e5ab79c801bcb900e11208dc2d93f545b4b6f389d15c264efeb",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_NoLabel_2025-12-01_21h20.49.046_processed-anon.csv": "sha256:a9fccd0391c2294457a37aede166d29325bb29d97b3196145ebd9bbecff20bd7",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_NoLabel_2025-12-01_21h21.02.824_processed-anon.csv": "sha256:3a320f5d02b205cf180f9dc952d73c7f2f0e980801f67f1c738511c89f47c8e6",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_NoLabel_2025-12-01_21h21.23.296_processed-anon.csv": "sha256:dac4714c6e130a3839e7315b4c8324c2d126db5d8ec1f15d8906427c4db1d595",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_NoLabel_2025-12-01_21h27.43.522_processed-anon.csv": "sha256:4c15f1373c34720ce5451221c2483b595630bb811751e8f72941fe67cc08d0c1",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_NoLabel_2025-12-01_21h35.46.429_processed-anon.csv": "sha256:08237e98affc7c1d5c4053a6dddfa39787e0369c190b7bc6052733779b7d3568",
+    "inputs/009/data/Full Sample/processed data/undefined_Category_Training_NoLabel_2025-12-01_23h42.51.177_processed-anon.csv": "sha256:645ef378115a9075bb69a2448af6d6ca8d8a60b48e13536ebb8398116136aff7",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelAuditory_2025-12-01_18h17.33.005-anon.csv": "sha256:fc29e5524d4169b7e278de566bc34a12a93a0c4378850c19407ec4811e9f5ab1",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelAuditory_2025-12-01_19h00.21.817-anon.csv": "sha256:1dac6a55fe542131277f8fdca003c17a392a167c35b124f20abd730f9ab271cc",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelAuditory_2025-12-01_19h07.12.566-anon.csv": "sha256:cb23632bf30d2d1ccd541630fe30f2745d8b913da7000c2d662ee8f389857337",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelAuditory_2025-12-01_20h15.50.984-anon.csv": "sha256:5a09f6f3f563d325f618c5d7af7aa81640b862596ee7e7bad0b826a3a858a1f3",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelAuditory_2025-12-01_20h22.52.083-anon.csv": "sha256:d12af6b3ef5c86bd66bc3b4a5186072899f13433e8613cb00c39917f5ce2e463",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelAuditory_2025-12-01_20h44.48.881-anon.csv": "sha256:ac2e6020b7b37890eb7dc080f7ff4061c5888a6b6bceaa3b19227f8f055bb3b5",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelAuditory_2025-12-01_20h57.25.157-anon.csv": "sha256:c05620a11feec61e0e06be205cf44eb883c55d7ccba840feb3f3b700ce86cb46",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelAuditory_2025-12-01_21h05.57.198-anon.csv": "sha256:cb2c94215fc990f4cd4b3177748c1f094ed243b7c89130895f26667b620f7cab",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelAuditory_2025-12-01_21h16.51.792-anon.csv": "sha256:f9b0eddd46b64b6df0f623883274c61da26de541e5edec33349697dfc8f8693f",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelAuditory_2025-12-01_21h30.07.431-anon.csv": "sha256:5960fb11fe98f8008aee8af4244b7dc089d0762709acdac42597a3ccf353f9c5",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelAuditory_2025-12-01_21h30.11.746-anon.csv": "sha256:26e8de103948251f1ee7d1c1c96bf292ecbd8a9b217ab80c5aa0d4556d9f675b",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelAuditory_2025-12-01_21h34.05.132-anon.csv": "sha256:743a724e0a21d2b1c2d8ddac1c4e8338179e643d824f3a786d7a5a0f3ca063b0",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelAuditory_2025-12-01_22h10.27.133-anon.csv": "sha256:05f3d40547887048e6b68981244474f204e72138431b11c04a0fb0738207aff8",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelAuditory_2025-12-01_22h23.03.116-anon.csv": "sha256:1389929e3a227f6df0c4c98db0b8fd77339114addce99d135efc35691bb48c54",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelAuditory_2025-12-01_22h24.48.433-anon.csv": "sha256:417132e2d749f082efaa83f9946f25625422962a87ce22ddc96ae7108562557f",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelAuditory_2025-12-01_22h56.03.288-anon.csv": "sha256:88276e5e4a0ee076ad5b64084a7f9c43ee38d84f355d0f8f3d58515fa5022d0b",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelAuditory_2025-12-01_23h09.18.251-anon.csv": "sha256:74c29804446defd8cbb23d61a4f1b4bc5d47111b6bffaea942199394eaeb3d9e",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelAuditory_2025-12-02_00h16.28.511-anon.csv": "sha256:adf7cf6dacaaf4598dd5b10f850fcaaaa65e8925fc0ab1ecca1421fc17a0335d",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelAuditory_2025-12-02_12h42.11.236-anon.csv": "sha256:c6cbf4924f674981eafe7b82ba64fc6661466781c0108bdf342e3bdcf4f13e42",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelWritten_2025-12-01_18h46.26.976-anon.csv": "sha256:3bef5aade813b30e7fb236549f0ea19793abfdcbc134a3e748d41d74f8ea7e54",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelWritten_2025-12-01_19h55.35.633-anon.csv": "sha256:d5e4052f8bb8161749fe48949eff3eceb833939d8697fd298dccc9b41e78df82",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelWritten_2025-12-01_19h56.14.308-anon.csv": "sha256:dbceaa16e76ba2729fe9e9a608b6990d4240d54d9c19d9f43e12e0f8be91c327",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelWritten_2025-12-01_20h17.05.132-anon.csv": "sha256:5245670bd257b93558a51f67f2866d281802c66c60c2ace259883634624a86f1",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelWritten_2025-12-01_20h23.20.227-anon.csv": "sha256:ed4a167d1820b87f35f0502f76aefec994c4d53c2c281bc7a0888a9641f2173f",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelWritten_2025-12-01_20h30.01.124-anon.csv": "sha256:69822215b991925f0f9f321de561603d808e0a3b8443a5ca683121ccf99b81d9",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelWritten_2025-12-01_20h35.04.314-anon.csv": "sha256:3587a276bcdfd07b096047d38b9e4f53efd680a1923c9b8c3f42adeb21827411",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelWritten_2025-12-01_21h12.40.347-anon.csv": "sha256:fcc4314c59d3531f35a361645eac1de615991db4e93b30612ba3bbafed91ed3f",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelWritten_2025-12-01_21h14.06.322-anon.csv": "sha256:9d0b818af17f12b9a587800b6476030556b66f75f4b4af8c5c53eeb47ab40f9f",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelWritten_2025-12-01_21h17.06.382-anon.csv": "sha256:d89cff8de811766593699c246050d2ba644f997ecef7cd9af2129d79eb866143",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelWritten_2025-12-01_21h33.16.649-anon.csv": "sha256:a3393e0bd503ba410cc6638d9a3eca2e61699fae03552d75440df15bd79680b4",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelWritten_2025-12-01_21h40.01.162-anon.csv": "sha256:0e562b96442a9fb8c62be0cd95a32be6378575a0be8c3a2f01afe7aee1d13728",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelWritten_2025-12-01_21h45.28.346-anon.csv": "sha256:95b73296aaeea04bcb2b4dd79e8153e700d38f1221dabcd05d0a4ae9e2835a56",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelWritten_2025-12-01_21h50.57.591-anon.csv": "sha256:31c3057a4cbb31b43f5ec490f64ee87f114803f18fc16c7112d11edf69db3795",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelWritten_2025-12-01_22h34.46.654-anon.csv": "sha256:0327a648e34a31b3098790117ac7beb95f2f1c6f2d99497ee8e811c27240f46c",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelWritten_2025-12-01_22h35.00.048-anon.csv": "sha256:de03bcea61a966a7ecfa6c57c4fbe32a0d9adf0d1309f8602dc1d5539f5c78de",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelWritten_2025-12-01_22h38.11.093-anon.csv": "sha256:148ef4bd4e3eb543668d3d38c2b9232f215214dbfd879c3987e3635bc4e1d9c1",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelWritten_2025-12-01_22h56.51.323-anon.csv": "sha256:0c956593dbdaee5ed3b34b4b07f3dbd9bdb7c3e4e4465a29494900ffc8317f29",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_LabelWritten_2025-12-01_23h15.29.976-anon.csv": "sha256:f28b5adb804fe161f12dde515443aa66dd77aef642a8b0fce8d3805c75472a17",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_Location_2025-12-01_18h19.52.724-anon.csv": "sha256:25f953927e464759f2d05ae541ae2db46f1277e0c5cfa2f8a7dafedd7982abda",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_Location_2025-12-01_18h25.41.280-anon.csv": "sha256:89a6a6ade7a29712ab98fd56e0bdbcbfe1b2373183000618fe206221c752fd9c",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_Location_2025-12-01_19h33.17.309-anon.csv": "sha256:2e2f3118d552f540bbcebd0ccf649e1430e1e162b4963c3f032d0618f5952227",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_Location_2025-12-01_19h34.43.045-anon.csv": "sha256:db7c9f71875097b592ef33b6fe56570ab1b78be76df17b963e724a89d3d74af7",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_Location_2025-12-01_20h06.48.454-anon.csv": "sha256:4cbf679cf712569849aa600c58e6de0034ada155f2df3fc87bc55cdd6ee3577d",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_Location_2025-12-01_20h31.46.604-anon.csv": "sha256:65f28d005d18da02ec570c31334cc2ce626731f83ae20ee122d49e787be87cb3",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_Location_2025-12-01_20h36.58.991-anon.csv": "sha256:015cc2b37d0a37b9c2506e1b55e7792e3cfadea3340ab047dacdcace5001ec34",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_Location_2025-12-01_21h23.54.787-anon.csv": "sha256:edc55e58d2e51264544211dc5e7a34fcc0b3ba52c613d8daa938380b98c38acd",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_Location_2025-12-01_21h42.16.452-anon.csv": "sha256:5e6cb1c7a29612ca4cd11fe25049b199c24f1c85e05413252bcab7f23a3e9df2",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_Location_2025-12-01_21h43.02.347-anon.csv": "sha256:91aa355527860b875bf891488a53b092f15b2f9da80cc7e467072c770b7e997b",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_Location_2025-12-01_21h44.48.943-anon.csv": "sha256:0e3f4585e1b9cb00d7fa764e566157753c682e6ee60b9b9093d8615b5bfd32c6",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_Location_2025-12-01_22h20.11.822-anon.csv": "sha256:f6078f0b7f1e0210ae3d62c0d2b1413102f5a2ada488b15bc4b8cbaff455507a",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_Location_2025-12-01_22h34.04.940-anon.csv": "sha256:679376e1c0cca30b6fefa7645a068099acc0031998381fe5d7b8a1c9819273cb",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_Location_2025-12-01_22h41.22.207-anon.csv": "sha256:39d2f46225739ec3e3c44f5cfe5f27ba67d238ad5834d7f18c8cf0ba8f402ef1",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_Location_2025-12-01_22h48.36.322-anon.csv": "sha256:5991fe0f2886f92906f3838ec0f10447b5e875d87eef25c0c32c600ed5a85e1b",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_Location_2025-12-01_22h58.36.688-anon.csv": "sha256:f23d2f5ebef4c9034b78deaec54f8838eb2f82815de592eca681ccc37415b1c8",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_Location_2025-12-01_23h05.54.458-anon.csv": "sha256:3b443d345b4a8e4acaf306e19640deb12e54692ae5451a7db184c7ab8f070fe6",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_Location_2025-12-01_23h16.10.886-anon.csv": "sha256:eab22ad6c8498568dd0811fb6724f5f8ae616645beb525f722bedc4cd5babef3",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_Location_2025-12-02_00h19.20.977-anon.csv": "sha256:262f1836a72af434e2ca0bcffcf2c2d3396a4a21a7e3881e05cce94a6d849213",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_NoLabel_2025-12-01_18h20.06.249-anon.csv": "sha256:19e886adf2f42c333d2924d341ca00e4c87706002c05708ebc52b05e1f27f1e8",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_NoLabel_2025-12-01_18h21.10.586-anon.csv": "sha256:453655655159053a617debd5758a9421db6e7f9c45fd819df126d344aff3f710",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_NoLabel_2025-12-01_19h21.10.186-anon.csv": "sha256:24c679f92a7a65d2b62fdb3a83760a26e61487c760cc47425053657bd3909daa",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_NoLabel_2025-12-01_19h46.30.194-anon.csv": "sha256:e02d06acd8eeba40aca7afd8743a7e3dbedb1fe96496af0c9e49172418c82568",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_NoLabel_2025-12-01_20h19.06.315-anon.csv": "sha256:9ce8e44416ea60b66d39732a3cba442ac8f3017f22d4cd214b22077dd0fdcaf5",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_NoLabel_2025-12-01_20h20.32.438-anon.csv": "sha256:f2ebdd079e83bbaf2eb99b2cfce36f337ee1d274284776ae4446abe34fe2cf90",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_NoLabel_2025-12-01_20h20.59.915-anon.csv": "sha256:f2a004d1d22d7e10209eacc96c3aa7753330b39af0b4713ef6b47b4eb79d8940",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_NoLabel_2025-12-01_20h23.36.100-anon.csv": "sha256:a8b4b5a9ba071f138aa5b8eb1af05f4ced9dbd6fed4fcb1d6c101e6b80358bf3",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_NoLabel_2025-12-01_20h24.12.472-anon.csv": "sha256:9297b14f9213b379894ec4a2caf89f3c8e6d33807ed90525788bcb8e7118d6b6",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_NoLabel_2025-12-01_21h19.35.332-anon.csv": "sha256:8ef12a0328b3e718c97aa930e30910bf61fcb88d9d78559f0a4299281eaf8967",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_NoLabel_2025-12-01_21h20.03.679-anon.csv": "sha256:ce302e191d791d09a93c268cfbaa6c4f28f971e91c29c881a74fe2fbf71ec827",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_NoLabel_2025-12-01_21h20.27.955-anon.csv": "sha256:d2512a60c0a53692449f74bd4f23a4ecfe8b8a377e9d3b6942603fa3f786ca90",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_NoLabel_2025-12-01_21h20.31.596-anon.csv": "sha256:50de783009bec3e7174915771ea22966d00441f86e75566d1a1c212cb4438217",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_NoLabel_2025-12-01_21h20.49.046-anon.csv": "sha256:4bf44a3722476df36c68abee7c3bb248c6273fad2016b38555a38db967afde0e",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_NoLabel_2025-12-01_21h21.02.824-anon.csv": "sha256:9bea0b4725218b8e472631de1915aa8903321610961134bc907af4e1ffb2c86d",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_NoLabel_2025-12-01_21h21.23.296-anon.csv": "sha256:31fda22ff4e691cb0d5968f3a59a996dbfe50a13e4e3e72a2b398dc9c894e74d",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_NoLabel_2025-12-01_21h27.43.522-anon.csv": "sha256:c3c54596529624d43fa99e958980351f02b17d9f6e0efd1b2b82ba75b23c7832",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_NoLabel_2025-12-01_21h35.46.429-anon.csv": "sha256:a6ea2f119ad687d9d60ff657956759feec3f3353368ae1e9cbbe78e05bc20a04",
+    "inputs/009/data/Full Sample/raw data/undefined_Category_Training_NoLabel_2025-12-01_23h42.51.177-anon.csv": "sha256:c7a7ac7c94e178b4447dc851b1ea94504ef12cc62f1aebb206693303dc04912b",
+    "inputs/009/data/Full Sample/verification_scores.csv": "sha256:51a78879b62a37acbd3010f8a1aa00cc43788e7ce8bee90fab41a5b292537301",
+    "inputs/009/data/Pilot B/processed_data/all_participants.csv": "sha256:a5fd10dc22131753518b736e1438302588dc475168b57722df351ae53338aa08",
+    "inputs/009/data/Pilot B/processed_data/undefined_Category_Training_LabelAuditory_2025-11-21_16h35.37.789_processed-anon.csv": "sha256:b4720987a86208f298777872706cb7e071fdf028cf4896dc242697215453270b",
+    "inputs/009/data/Pilot B/processed_data/undefined_Category_Training_LabelWritten_2025-11-21_15h54.59.928_processed-anon.csv": "sha256:dbdfe7ff1fbd34167a6b5de04d5b4f5f9ef71c662b0dec543f9b882e493ec39c",
+    "inputs/009/data/Pilot B/processed_data/undefined_Category_Training_LabelWritten_2025-11-21_18h52.19.047_processed-anon.csv": "sha256:a21c25358908060e3d5a4df1be09cc0103f7baaf87df5cc85537bcedb664d6b8",
+    "inputs/009/data/Pilot B/processed_data/undefined_Category_Training_Location_2025-11-21_16h29.45.416_processed-anon.csv": "sha256:3d30e24f8416e80adabcc7795ca6797bfe27bf9ed824292ffc1a6aa7e0864c9c",
+    "inputs/009/data/Pilot B/processed_data/undefined_Category_Training_Location_2025-11-21_17h01.47.689_processed-anon.csv": "sha256:372a8f45b6546fb3560a5c45002bcda80d3eeb6b72aba09841a06e1103a9e65d",
+    "inputs/009/data/Pilot B/processed_data/undefined_Category_Training_NoLabel_2025-11-21_14h24.53.723_processed-anon.csv": "sha256:2460c9d4fd2f896d2508cd09a20fc4273694d17b1fb161140be93688dcc60e43",
+    "inputs/009/data/Pilot B/processed_data/undefined_Category_Training_NoLabel_2025-11-21_18h35.39.428_processed-anon.csv": "sha256:bae5d764253efe04d2e96fe2f90b9c181018f141475b9ce4042beb94f7ac7ead",
+    "inputs/009/data/Pilot B/raw_data/undefined_Category_Training_LabelAuditory_2025-11-21_16h35.37.789-anon.csv": "sha256:0ad0e72c95a8aa34fe9670d84ab1d6c25b998522fc621e1457e694472db6c94d",
+    "inputs/009/data/Pilot B/raw_data/undefined_Category_Training_LabelWritten_2025-11-21_15h54.59.928-anon.csv": "sha256:6ae36bbf733f019b2d8e8545f40a9821d682cbfa7d176020417d85b5bf0ea80c",
+    "inputs/009/data/Pilot B/raw_data/undefined_Category_Training_LabelWritten_2025-11-21_18h52.19.047-anon.csv": "sha256:14cf1e2fa33ebaa59a5d9086506de6e966852bad29461434690e5dd0c2211454",
+    "inputs/009/data/Pilot B/raw_data/undefined_Category_Training_Location_2025-11-21_16h29.45.416-anon.csv": "sha256:45ac0f9644ffde08667a4f4a7e822b8e30855c7f687f3636a360c9ccbf94b9f7",
+    "inputs/009/data/Pilot B/raw_data/undefined_Category_Training_Location_2025-11-21_17h01.47.689-anon.csv": "sha256:95f61800fb3e085aa9495592b961a51b12b416f197c046c62be7c03f770f3af3",
+    "inputs/009/data/Pilot B/raw_data/undefined_Category_Training_NoLabel_2025-11-21_14h24.53.723-anon.csv": "sha256:ffce76a15a584de5c5e75f76b55920e3746a7ae175c8c66b24ab44dd0a125419",
+    "inputs/009/data/Pilot B/raw_data/undefined_Category_Training_NoLabel_2025-11-21_18h35.39.428-anon.csv": "sha256:02d4e330144d67026706ae0b14e5184d79239669eb5070fea6febace13198305",
+    "inputs/009/final_analyses.R": "sha256:064dbfaae06486e1dbcfed1e49c94f8346d962a5ee6a4d00672fbc6b402eb622",
+    "inputs/009/final_analyses_revisions.R": "sha256:7e44739f664b7bd66720b558b702be3ab5f5d93dd04ab7cf408da1b5a3d2d125",
+    "inputs/009/get_original_CIs.R": "sha256:36015ee7adc5721ec520f0659a7ecce61f17b33cd79be8d0bdcd2906fd234bb7",
+    "inputs/009/power_protocol.rtf": "sha256:7475caa747cb0ab05d127a3df413ffb328184735906ae017a3ac8e3eccb60d8e",
+    "inputs/009/replication_project.Rproj": "sha256:3a81ccc25a62f1a31c7d3404389935ced50831abea5e848408745ad1a1bf6126",
+    "original_code.json": "launch2-sha256:671b513c2ed54d39b72be7b24d7cd6e3c9cd814d5be269ec029e61de1b4f3f19",
+    "results_schema.json": "launch-sha256:5e8d329498f81b6ca232bf808a7cdc6513f592433fefc90bf5c7374ef7a78b39"
+  },
+  "verdict_summary": {
+    "policy": "reprocrowd-verdict/4",
+    "package_status": "partial_reproduction",
+    "reason": "At least half of the checked results reproduced.",
+    "total_targets": 125,
+    "counts": {
+      "verified": 48,
+      "verified_within_rounding": 38,
+      "different_specification": 12,
+      "unverifiable_blocked": 16,
+      "failed_verification": 11
+    },
+    "figures_pending_visual": 4,
+    "judged_by": "Judged by AI",
+    "confined": true,
+    "headline": "Partially reproduced · Judged by AI · 86 of 97 checked results reproduced · 11 did not reproduce · 28 not checked (including 12 computed differently)",
+    "run_complete": true,
+    "required_scripts": 3,
+    "failed_required_scripts": 0
+  },
+  "environment_snapshot": {
+    "os": "Darwin",
+    "platform": "macOS-26.7-arm64-arm-64bit-Mach-O",
+    "python_version": "3.14.6",
+    "r_version": "R version 4.6.1 (2026-06-24)",
+    "pandoc_available": true,
+    "stata_cli_available": false,
+    "renv_lock_detected": false,
+    "renv_note": "R starts with --vanilla, which skips automatic renv activation.",
+    "installed_libraries": {
+      "r": {
+        "codebookr": "0.1.9",
+        "effectsize": "1.0.3",
+        "emmeans": "2.0.4",
+        "lme4": "2.1-0",
+        "lmerTest": "3.2-1",
+        "patchwork": "1.3.2",
+        "tidyverse": "2.0.0"
+      },
+      "python": {}
+    },
+    "dependency_install_scope": "isolated",
+    "isolated_libraries": {
+      "r": {
+        "codebookr": "0.1.9",
+        "flextable": "0.10.5",
+        "fontBitstreamVera": "0.1.1",
+        "fontLiberation": "0.1.0",
+        "fontquiver": "0.2.1",
+        "gdtools": "0.6.0",
+        "officer": "0.7.9"
+      }
+    },
+    "r_github_packages": {}
+  },
+  "applied_patches": [],
+  "entrypoints": [
+    {
+      "id": "E02",
+      "path": "inputs/009/final_analyses.R",
+      "staged_path": "final_analyses.R",
+      "runner": "r_script",
+      "status": "succeeded",
+      "exit_code": 0,
+      "duration_ms": 5328,
+      "sentinel_ok": true,
+      "log_path": "jobs/job-20261222-023237-37b5/logs/run2_E02.log",
+      "artifacts": {
+        "stdout.log": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+        "Rplots.pdf": "sha256:f73899ac648b30a3a4475e9e5ddb13e036b0a7b9161362fc7758c8950e046b49"
+      },
+      "copied_from_workspace": [],
+      "provenance": "unmodified_author_code",
+      "applied_patch_ids": []
+    },
+    {
+      "id": "E03",
+      "path": "inputs/009/final_analyses_revisions.R",
+      "staged_path": "final_analyses_revisions.R",
+      "runner": "r_script",
+      "status": "succeeded",
+      "exit_code": 0,
+      "duration_ms": 381123,
+      "sentinel_ok": true,
+      "log_path": "jobs/job-20261222-023237-37b5/logs/run2_E03.log",
+      "artifacts": {
+        "stdout.log": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+        "Rplots.pdf": "sha256:ed55c3c37cc7ae392f40475afbf2ffdef9cbdd454d7cfb8efe264ec7272e16a7"
+      },
+      "copied_from_workspace": [],
+      "provenance": "unmodified_author_code",
+      "applied_patch_ids": []
+    },
+    {
+      "id": "E04",
+      "path": "inputs/009/get_original_CIs.R",
+      "staged_path": "get_original_CIs.R",
+      "runner": "r_script",
+      "status": "succeeded",
+      "exit_code": 0,
+      "duration_ms": 792,
+      "sentinel_ok": true,
+      "log_path": "jobs/job-20261222-023237-37b5/logs/run2_E04.log",
+      "artifacts": {
+        "stdout.log": "sha256:d59d520cd7cef53edce0d84299b6568031d0f233231ca965ca9fde2d7ec5a471"
+      },
+      "copied_from_workspace": [],
+      "provenance": "unmodified_author_code",
+      "applied_patch_ids": []
+    }
+  ],
+  "claim_determinism": {
+    "runs": 2,
+    "status": "identical",
+    "differences": [],
+    "summary": "113 extracted claims match exactly."
+  }
+}

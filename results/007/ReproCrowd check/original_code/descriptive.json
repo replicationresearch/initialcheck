@@ -1,0 +1,834 @@
+{
+  "schema_version": "1.5",
+  "policy": "reprocrowd-descriptive/5",
+  "taxonomy": "cummins-elson-devito-2026",
+  "advisory_notice": "Opt-in LLM-assisted descriptive reproducibility check comparing the paper's methods narrative against the authors' scripts in inputs/ along the seven dimensions of Cummins, Elson & DeVito (2026). Decision support for a human reviewer; does not alter comparison.json, verdict.json, or interpretation.json, and is not peer review or a certificate of scientific validity.",
+  "basis": {
+    "policy": "reprocrowd-descriptive/5",
+    "track": "original_code",
+    "paper_sha256": "sha256:cf271f688a1daf593dfe3df9eeee36444be0ed355324620093c864ed1a482eb6",
+    "code_sha256": "sha256:cd7f9658d8b852c2e2ef232ced73668fd0d897bcc4a122d35e22f29454141c61",
+    "code_quotes": "withheld",
+    "created_at": "2026-12-21T23:48:55Z"
+  },
+  "provenance": {
+    "llm_call_id": "descriptive-20261222T004855-03e3",
+    "profile": "claude",
+    "model": "claude-opus-5-5",
+    "model_used": "claude-opus-5-5",
+    "effort": "high",
+    "vetting": {
+      "requested": "claude-opus-5-5",
+      "reported": "claude-opus-5-5",
+      "mismatch": false,
+      "effort": "high",
+      "status": "meets",
+      "list_version": "2026-12-20",
+      "benchmark": {
+        "source": "Artificial Analysis Intelligence Index",
+        "index_version": "5.1",
+        "extract_date": "2026-12-20",
+        "reference": "gpt-6.2-sol",
+        "reference_effort": "medium"
+      }
+    },
+    "template": "default",
+    "instructions": "",
+    "generated_at": "2026-12-21T23:52:38Z",
+    "duration_ms": 223159,
+    "context_sha256": "sha256:962e7e37eada382075e9e7714a26f48edb248431264559b36cfed6dca258e594"
+  },
+  "coverage": {
+    "paper_sources": [
+      "extractions/ex-007-manuscript-pdf.json"
+    ],
+    "paper_complete": true,
+    "scripts": [
+      {
+        "path": "inputs/007/01_code/00_master.do",
+        "sha256": "sha256:3ebdbccbd45ba0f6198de5e8b74e40cce6b72eac882055e5214219a5039f14d9",
+        "language": "stata",
+        "lines": 35
+      },
+      {
+        "path": "inputs/007/01_code/01_dataprep_significance.do",
+        "sha256": "sha256:f796260d99ba05ee27cd60f55ec5be763c44291936897ce1268c0b58af2fcc58",
+        "language": "stata",
+        "lines": 61
+      },
+      {
+        "path": "inputs/007/01_code/02_descriptives.do",
+        "sha256": "sha256:c1a0552f0821837709ddfe5ffa7416747723d9406daf7016094c12882ddc6a74",
+        "language": "stata",
+        "lines": 65
+      },
+      {
+        "path": "inputs/007/01_code/03_models.do",
+        "sha256": "sha256:dc2c3d64edb28425553af344948c64b4fb44b1e9bde1cf8026415302a13f34c6",
+        "language": "stata",
+        "lines": 835
+      },
+      {
+        "path": "inputs/007/01_code/04_robustness.do",
+        "sha256": "sha256:165c928588183d450e84fc7dbe3966880ea99e6fdcdc4e5e97aae283d8e928c2",
+        "language": "stata",
+        "lines": 421
+      },
+      {
+        "path": "inputs/007/01_code/reanalysis.do",
+        "sha256": "sha256:dacfb62ebec01f3243d73537c816203a5ed50cf65c24205403e49b962ff9bbce",
+        "language": "stata",
+        "lines": 392
+      }
+    ],
+    "omitted": [],
+    "dropped": [],
+    "dropped_questions": 0,
+    "repaired_citations": 0,
+    "omitted_citations": 0,
+    "complete": true,
+    "budgets": {
+      "paper": 400000,
+      "code": 250000,
+      "script": 250000
+    }
+  },
+  "summary": "The reanalysis results in the paper (restricted-sample FE-FS test, Table 1, Figures 1 and 2 with footnote 5) are all implemented in reanalysis.do. The other scripts in the package (00_master.do to 04_robustness.do) are the original study's replication code. Only the pooled data preparation from that code feeds the reanalysis.\n\n- Restricted-sample test: matches the paper. It is a pooled linear probability model with the education × experiment interaction tested by a Wald test, run on the 480 employers who took part in both experiments. The 59% reduction is computed as described. The code also adds FS-only covariates (applicant SES and achievement). The paper does not mention them, and they produce the reported 0.032 / p = 0.490 rather than the 0.034 / p = 0.470 of the original Table S7 specification, which is run as an unreported sensitivity check.\n- Table 1: matches the paper. The FE sample is split by participation in the FS, predicted probabilities come from margins, Δ is computed as o − b, and the Wald tests are as reported.\n- Table 2: comes from external official statistics. No script produces it.\n- Figures 1 and 2: the focal three-way interaction, the covariate set, employer-clustered standard errors, per-field marginal effects and Wald equality tests all match. However, the published equation enters the covariates only as main effects (θ′C). The code interacts every covariate (and, in Figure 2, education) with the experiment indicator. The reported F(25, 3001) degrees of freedom match the code's model, not the equation, so the equation describes the model incompletely.\n\nNo data corrections were found.",
+  "counts": {
+    "consistent": 3,
+    "differs": 2,
+    "not_found_in_code": 1,
+    "unclear": 0
+  },
+  "shared_differences": [],
+  "reported_analyses": [
+    {
+      "id": "D01",
+      "title": "Restricted-sample formal test of the FE-FS difference in the dropout effect (incl. 59% reduction)",
+      "paper_description": "Formal Wald test of the difference between FE and FS dropout estimates, with the FE sample restricted to employers who took part in both experiments (n = 480). Difference 0.032, p = 0.490. Compared with the full-sample discrepancy of 0.078, this is a 59% reduction. The FE full and restricted estimates and the FS estimate are quoted from the original study.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "Implemented in a pooled linear probability model. Every covariate is interacted with the experiment indicator, the sample is restricted to employers flagged as FS participants (480 IDs), standard errors are clustered by employer, and a Wald test is run on the education × experiment interaction. Separate FE and FS fits reproduce the quoted estimates. The 59% reduction is computed from the full-sample and restricted pooled interaction terms. Test, sample and inference match the paper. Undisclosed extras are listed under code-only items: FS-only covariates (applicant SES and achievement) in the pooled model, and a sensitivity re-run without them.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "A formal statistical test of the difference between the FE and FS dropout estimates.",
+          "code_does": "Fits a pooled linear probability model with the education × experiment interaction and runs a Wald test of whether that interaction is zero.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-007-manuscript-pdf",
+              "passage": "sec1.p4.s8",
+              "quote": "Conducting this test yields a difference of 0.032 with a p-value of 0.490",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/007/01_code/reanalysis.do",
+              "sha256": "sha256:dacfb62ebec01f3243d73537c816203a5ed50cf65c24205403e49b962ff9bbce",
+              "line_start": 167,
+              "line_end": 169,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "inference",
+          "paper_says": "The difference is judged against conventional significance thresholds using its p-value.",
+          "code_does": "Stores the Wald F statistic and p-value of the interaction test and prints them.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-007-manuscript-pdf",
+              "passage": "sec1.p4.s8",
+              "quote": "well above conventional thresholds of statistical significance",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/007/01_code/reanalysis.do",
+              "sha256": "sha256:dacfb62ebec01f3243d73537c816203a5ed50cf65c24205403e49b962ff9bbce",
+              "line_start": 169,
+              "line_end": 173,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "The FE sample is restricted to the employers who also took part in the FS (n = 480).",
+          "code_does": "Builds a participation flag from the unique employer IDs in the FS data (480 employers), merges it onto the pooled data and keeps only flagged observations.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-007-manuscript-pdf",
+              "passage": "sec1.p4.s9",
+              "quote": "As expected given the substantial reduction in sample size (n = 480)",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/007/01_code/reanalysis.do",
+              "sha256": "sha256:dacfb62ebec01f3243d73537c816203a5ed50cf65c24205403e49b962ff9bbce",
+              "line_start": 79,
+              "line_end": 84,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/007/01_code/reanalysis.do",
+              "sha256": "sha256:dacfb62ebec01f3243d73537c816203a5ed50cf65c24205403e49b962ff9bbce",
+              "line_start": 160,
+              "line_end": 160,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-007-manuscript-pdf",
+          "passage": "sec1.p3.s17",
+          "quote": "First, we formally compare the FE and FS estimates in the sample restricted to employers who participated in both experiments.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-007-manuscript-pdf",
+          "passage": "sec1.p4.s8",
+          "quote": "Conducting this test yields a difference of 0.032 with a p-value of 0.490, well above conventional thresholds of statistical significance.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-007-manuscript-pdf",
+          "passage": "sec1.p4.s10",
+          "quote": "in the full sample, the FE and FS estimates differ by 0.078 (0.028 − (−0.050)), whereas in the restricted sample this discrepancy shrinks to 0.032 (−0.018 − (−0.050)), which constitutes a reduction of 59% ((0.078 − 0.032) / 0.078).",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/007/01_code/reanalysis.do",
+          "sha256": "sha256:dacfb62ebec01f3243d73537c816203a5ed50cf65c24205403e49b962ff9bbce",
+          "line_start": 100,
+          "line_end": 120,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/007/01_code/reanalysis.do",
+          "sha256": "sha256:dacfb62ebec01f3243d73537c816203a5ed50cf65c24205403e49b962ff9bbce",
+          "line_start": 153,
+          "line_end": 173,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/007/01_code/reanalysis.do",
+          "sha256": "sha256:dacfb62ebec01f3243d73537c816203a5ed50cf65c24205403e49b962ff9bbce",
+          "line_start": 196,
+          "line_end": 196,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "title": "Table 1 (education rows): FE invitation probabilities for FE-only vs both-experiment employers",
+      "paper_description": "Predicted invitation probabilities in the FE for applicants with Abitur only and with Abitur plus some college. These are compared between employers who took part only in the FE (o) and those who took part in both experiments (b), with Wald tests. Footnote 3 gives the within-sample contrasts.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The FE data are split with a participation flag. A linear probability model interacting education with the flag is fitted with robust SEs. Margins give predicted probabilities for each education level within each subsample, and the o − b difference is tested with a Wald test. Lincom computes the footnote 3 contrasts. Everything matches the paper.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "coding",
+          "paper_says": "Table 1 reports the difference as o minus b.",
+          "code_does": "Puts the similar = 0 subsample in the first at-value and computes the difference as first minus second, i.e. o − b.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-007-manuscript-pdf",
+              "passage": "sec1.p5.s12",
+              "quote": "Abitur only 0.505 (0.014) 0.646 (0.031) −0.141 16.87 (p < 0.001)",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/007/01_code/reanalysis.do",
+              "sha256": "sha256:dacfb62ebec01f3243d73537c816203a5ed50cf65c24205403e49b962ff9bbce",
+              "line_start": 252,
+              "line_end": 252,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Wald tests of equal predicted probabilities across the two subsamples.",
+          "code_does": "Tests equality of the two posted margins and records the test statistic and p-value.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-007-manuscript-pdf",
+              "passage": "sec1.p4.s18",
+              "quote": "For applicants with Abitur plus some college, the corresponding probabilities are 63.2% and 54.0%, respectively (p = 0.005).",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/007/01_code/reanalysis.do",
+              "sha256": "sha256:dacfb62ebec01f3243d73537c816203a5ed50cf65c24205403e49b962ff9bbce",
+              "line_start": 253,
+              "line_end": 255,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Only FE data are used, split into employers who took part only in the FE and employers who took part in both experiments.",
+          "code_does": "Loads the FE data, merges the FS participation flag, and sets the flag to 0 for employers not in the FS.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-007-manuscript-pdf",
+              "passage": "sec1.p4.s13",
+              "quote": "comparing the employers retained in the restricted FE sample with those excluded because they did not participate in the FS.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/007/01_code/reanalysis.do",
+              "sha256": "sha256:dacfb62ebec01f3243d73537c816203a5ed50cf65c24205403e49b962ff9bbce",
+              "line_start": 226,
+              "line_end": 232,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-007-manuscript-pdf",
+          "passage": "sec1.p4.s15",
+          "quote": "We therefore contrasted the predicted invitation probabilities (PP) for the two disjunct FE samples.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-007-manuscript-pdf",
+          "passage": "sec1.p4.s17",
+          "quote": "For applicants with an Abitur only, for example, the estimated invitation probability is 64.6% among employers included in the restricted sample, compared with 50.5% among employers excluded because they did not participate in the FS (Wald test: p < 0.001).",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/007/01_code/reanalysis.do",
+          "sha256": "sha256:dacfb62ebec01f3243d73537c816203a5ed50cf65c24205403e49b962ff9bbce",
+          "line_start": 242,
+          "line_end": 257,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/007/01_code/reanalysis.do",
+          "sha256": "sha256:dacfb62ebec01f3243d73537c816203a5ed50cf65c24205403e49b962ff9bbce",
+          "line_start": 261,
+          "line_end": 264,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "title": "Table 1 (ethnic background rows): FE invitation probabilities for FE-only vs both-experiment employers",
+      "paper_description": "Predicted FE invitation probabilities for German- and Turkish-named applicants in the FE-only and both-experiment employer subsamples, with Wald tests. Footnote 3 gives the Turkish–German contrasts within each subsample.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "A separate FE linear probability model interacts migration background with the participation flag (robust SEs). Margins by name group within each subsample, o − b Wald tests and the footnote 3 lincom contrasts match the paper.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "coding",
+          "paper_says": "The difference is reported as o minus b.",
+          "code_does": "Computes the difference as the similar = 0 margin minus the similar = 1 margin.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-007-manuscript-pdf",
+              "passage": "sec1.p5.s8",
+              "quote": "Employers who participated only in the FE (o) Employers who participated in both experiments (b) Δo – b Wald test",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/007/01_code/reanalysis.do",
+              "sha256": "sha256:dacfb62ebec01f3243d73537c816203a5ed50cf65c24205403e49b962ff9bbce",
+              "line_start": 277,
+              "line_end": 277,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Wald tests of equal predicted probabilities between the subsamples.",
+          "code_does": "Tests equality of the two posted margins for each name group.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-007-manuscript-pdf",
+              "passage": "sec1.p5.s1",
+              "quote": "and 11.6 percentage points, respectively (both p < 0.001).",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/007/01_code/reanalysis.do",
+              "sha256": "sha256:dacfb62ebec01f3243d73537c816203a5ed50cf65c24205403e49b962ff9bbce",
+              "line_start": 278,
+              "line_end": 280,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-007-manuscript-pdf",
+          "passage": "sec1.p5.s12",
+          "quote": "German name 0.558 (0.014) 0.673 (0.030) −0.115 12.08 (p < 0.001) Turkish name 0.488 (0.014) 0.603 (0.031) −0.116 11.41 (p < 0.001)",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-007-manuscript-pdf",
+          "passage": "sec1.p5.s18",
+          "quote": "For ethnic background, the contrast between Turkish- and German-named applicants is virtually identical across both samples at −7.0 percentage points",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/007/01_code/reanalysis.do",
+          "sha256": "sha256:dacfb62ebec01f3243d73537c816203a5ed50cf65c24205403e49b962ff9bbce",
+          "line_start": 267,
+          "line_end": 282,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/007/01_code/reanalysis.do",
+          "sha256": "sha256:dacfb62ebec01f3243d73537c816203a5ed50cf65c24205403e49b962ff9bbce",
+          "line_start": 286,
+          "line_end": 291,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "title": "Table 2: Official apprenticeship statistics by occupation and occupational field",
+      "paper_description": "Number of new apprentices in 2023 and the shares holding a higher education entrance qualification or of foreign origin, for the 21 occupations, aggregated to the four occupational fields. Based on BIBB data (Kroll, Schmidt and Uhly 2025).",
+      "status": "not_found_in_code",
+      "differing_dimensions": [],
+      "summary": "No supplied script reads or aggregates the external BIBB apprenticeship statistics. Table 2 has no implementation in the package.",
+      "shared_difference_ids": [],
+      "dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-007-manuscript-pdf",
+          "passage": "sec1.p6.s16",
+          "quote": "To examine this issue, Table 2 reports official statistics on newly concluded apprenticeship contracts for the 21 occupations included in the original study, aggregated according to the four occupational fields analysed by Forster and Neugebauer (2024).",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": []
+    },
+    {
+      "id": "D05",
+      "title": "Figure 1: Dropout effect by experiment and occupational field (incl. footnote 5 model fit)",
+      "paper_description": "Pooled linear probability model with education × occupational field × experiment terms. Covariates are applicant gender, survey wave and migration background, and SEs are clustered by employer. The figure plots average marginal effects of dropout vs Abitur only, with 95% CIs, by field and experiment. Wald tests compare FE and FS within each field. Footnote 5 reports F(25, 3001) = 5.61, adjusted R² = 0.019.",
+      "status": "differs",
+      "differing_dimensions": [
+        "parameter_model"
+      ],
+      "summary": "The code fits the pooled model with the full three-way education × field × experiment interaction and clusters by employer ID. It computes the dropout effect by experiment within each field and runs per-field Wald equality tests. A marginsplot gives the 95% CIs, and model fit is displayed for footnote 5. The covariate set matches the paper. Unlike the published equation, migration, gender and wave are each interacted with the experiment indicator. The reported F(25, 3001) degrees of freedom match this extended model rather than the equation. Marginal effects are computed at covariate means; in this linear model they equal average marginal effects.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "Outcome is the binary invitation. The focal variable is education, moderated by occupational field and experiment. Covariates are applicant gender, survey wave and the non-focal characteristic (migration background).",
+          "code_does": "Regresses pooled invitation on education, field and experiment, plus migration background, applicant gender and wave. The FS-only SES and achievement variables are not included.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-007-manuscript-pdf",
+              "passage": "sec1.p9.s15",
+              "quote": "Ci represents the remaining covariates included in the respective model, namely applicant gender and survey wave as well as the respective non-focal applicant characteristic.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/007/01_code/reanalysis.do",
+              "sha256": "sha256:dacfb62ebec01f3243d73537c816203a5ed50cf65c24205403e49b962ff9bbce",
+              "line_start": 314,
+              "line_end": 319,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Linear probability model; the figure shows marginal effects of dropout relative to Abitur only.",
+          "code_does": "Fits an OLS linear probability model and computes the discrete change for the dropout level against the Abitur base, by experiment and field.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-007-manuscript-pdf",
+              "passage": "sec1.p10.s7",
+              "quote": "Figure 1 presents the estimated average marginal effects of higher education dropout relative to applicants holding only an Abitur, separately for the FE and the FS across the four occupational fields.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/007/01_code/reanalysis.do",
+              "sha256": "sha256:dacfb62ebec01f3243d73537c816203a5ed50cf65c24205403e49b962ff9bbce",
+              "line_start": 329,
+              "line_end": 331,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "differs",
+          "dimension": "parameter_model",
+          "paper_says": "The model equation includes the full X × O × E interaction structure. The covariates enter only as main effects (θ′C), with no interaction with the experiment. SEs are clustered at the employer level.",
+          "code_does": "Includes the three-way interaction and clusters SEs by employer ID. It also interacts migration background, applicant gender and wave with the experiment indicator, which adds covariate-by-design terms that are not in the equation.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-007-manuscript-pdf",
+              "passage": "sec1.p9.s14",
+              "quote": "Ŷi = β1Xi + β2Oi + β3(Xi × Oi) + γ1Ei + γ2(Xi × Ei) + γ3(Oi × Ei) + γ4(Xi × Oi × Ei) + θ′Ci",
+              "verbatim": true
+            },
+            {
+              "extraction": "ex-007-manuscript-pdf",
+              "passage": "sec1.p9.s18",
+              "quote": "Standard errors are clustered at the employer level.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/007/01_code/reanalysis.do",
+              "sha256": "sha256:dacfb62ebec01f3243d73537c816203a5ed50cf65c24205403e49b962ff9bbce",
+              "line_start": 314,
+              "line_end": 319,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "inference",
+          "paper_says": "95% confidence intervals; Wald tests of equal FE and FS effects within each occupational field.",
+          "code_does": "Runs a Wald test of equal FE and FS marginal effects within each field and plots the margins with the default 95% CIs.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-007-manuscript-pdf",
+              "passage": "sec1.p10.s4",
+              "quote": "p-values are from Wald tests of equal FE and FS effects within each occupational field.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/007/01_code/reanalysis.do",
+              "sha256": "sha256:dacfb62ebec01f3243d73537c816203a5ed50cf65c24205403e49b962ff9bbce",
+              "line_start": 333,
+              "line_end": 338,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-007-manuscript-pdf",
+          "passage": "sec1.p9.s14",
+          "quote": "Ŷi = β1Xi + β2Oi + β3(Xi × Oi) + γ1Ei + γ2(Xi × Ei) + γ3(Oi × Ei) + γ4(Xi × Oi × Ei) + θ′Ci",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-007-manuscript-pdf",
+          "passage": "sec1.p10.s4",
+          "quote": "Note: Points show average marginal effects with 95% confidence intervals; p-values are from Wald tests of equal FE and FS effects within each occupational field.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-007-manuscript-pdf",
+          "passage": "sec1.p9.s19",
+          "quote": "The model underlying the estimates in Figure 1 explains only a small share of the variance in the binary invitation outcome (F(25, 3001) = 5.61, p < 0.001, R²adj = 0.019).",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/007/01_code/reanalysis.do",
+          "sha256": "sha256:dacfb62ebec01f3243d73537c816203a5ed50cf65c24205403e49b962ff9bbce",
+          "line_start": 314,
+          "line_end": 319,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/007/01_code/reanalysis.do",
+          "sha256": "sha256:dacfb62ebec01f3243d73537c816203a5ed50cf65c24205403e49b962ff9bbce",
+          "line_start": 325,
+          "line_end": 327,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/007/01_code/reanalysis.do",
+          "sha256": "sha256:dacfb62ebec01f3243d73537c816203a5ed50cf65c24205403e49b962ff9bbce",
+          "line_start": 329,
+          "line_end": 338,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "title": "Figure 2: Ethnic-background effect by experiment and occupational field",
+      "paper_description": "The same linear probability model as Figure 1, with migration background as the focal characteristic, interacted with occupational field and experiment. Covariates are applicant gender, wave and education, with employer-clustered SEs. The figure shows average marginal effects with 95% CIs and per-field Wald tests of equal FE and FS effects.",
+      "status": "differs",
+      "differing_dimensions": [
+        "parameter_model"
+      ],
+      "summary": "The code fits the pooled model with the migration × field × experiment interaction, clustered by employer. It computes the Turkish vs German name effect by experiment within each field and runs per-field Wald equality tests. The covariate set, test and inference match the paper. As with Figure 1, education, gender and wave are each interacted with the experiment indicator, which the published equation does not include.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The focal variable is migration background. Covariates are applicant gender, survey wave and the non-focal characteristic (education).",
+          "code_does": "Includes education, applicant gender and wave as covariates alongside the focal migration × field × experiment terms.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-007-manuscript-pdf",
+              "passage": "sec1.p9.s15",
+              "quote": "Ci represents the remaining covariates included in the respective model, namely applicant gender and survey wave as well as the respective non-focal applicant characteristic.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/007/01_code/reanalysis.do",
+              "sha256": "sha256:dacfb62ebec01f3243d73537c816203a5ed50cf65c24205403e49b962ff9bbce",
+              "line_start": 354,
+              "line_end": 359,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "differs",
+          "dimension": "parameter_model",
+          "paper_says": "The equation enters covariates only as main effects (θ′C), with no interaction with the experiment. SEs are clustered by employer.",
+          "code_does": "Clusters by employer ID but also interacts education, applicant gender and wave with the experiment indicator, which adds terms not in the equation.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-007-manuscript-pdf",
+              "passage": "sec1.p9.s14",
+              "quote": "Ŷi = β1Xi + β2Oi + β3(Xi × Oi) + γ1Ei + γ2(Xi × Ei) + γ3(Oi × Ei) + γ4(Xi × Oi × Ei) + θ′Ci",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/007/01_code/reanalysis.do",
+              "sha256": "sha256:dacfb62ebec01f3243d73537c816203a5ed50cf65c24205403e49b962ff9bbce",
+              "line_start": 354,
+              "line_end": 359,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "inference",
+          "paper_says": "95% CIs and per-field Wald tests of equal FE and FS effects.",
+          "code_does": "Runs Wald tests comparing the FE and FS migration effects within each field and plots the margins with 95% CIs.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-007-manuscript-pdf",
+              "passage": "sec1.p13.s7",
+              "quote": "p-values are from Wald tests of equal FE and FS effects within each occupational field.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/007/01_code/reanalysis.do",
+              "sha256": "sha256:dacfb62ebec01f3243d73537c816203a5ed50cf65c24205403e49b962ff9bbce",
+              "line_start": 371,
+              "line_end": 376,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-007-manuscript-pdf",
+          "passage": "sec1.p13.s7",
+          "quote": "Note: Points show average marginal effects with 95% confidence intervals; p-values are from Wald tests of equal FE and FS effects within each occupational field.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-007-manuscript-pdf",
+          "passage": "sec1.p13.s13",
+          "quote": "The Wald tests do not reject equality of the FE and FS estimates within any occupational field.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/007/01_code/reanalysis.do",
+          "sha256": "sha256:dacfb62ebec01f3243d73537c816203a5ed50cf65c24205403e49b962ff9bbce",
+          "line_start": 354,
+          "line_end": 359,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/007/01_code/reanalysis.do",
+          "sha256": "sha256:dacfb62ebec01f3243d73537c816203a5ed50cf65c24205403e49b962ff9bbce",
+          "line_start": 367,
+          "line_end": 376,
+          "verbatim": true
+        }
+      ]
+    }
+  ],
+  "data_corrections": [],
+  "code_only": [
+    {
+      "id": "C01",
+      "title": "FS-only covariates (applicant SES and school achievement) added to the pooled FE-FS test",
+      "kind": "step",
+      "dimension": "variable",
+      "description": "Before the restricted and full-sample pooled tests, the code creates SES and achievement variables for FS observations only, with FE observations set to the base category, and adds them to the model. The paper does not mention these covariates. The code comment says this specification produces the reported 0.032 / p = 0.490.",
+      "code_evidence": [
+        {
+          "path": "inputs/007/01_code/reanalysis.do",
+          "sha256": "sha256:dacfb62ebec01f3243d73537c816203a5ed50cf65c24205403e49b962ff9bbce",
+          "line_start": 147,
+          "line_end": 150,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/007/01_code/reanalysis.do",
+          "sha256": "sha256:dacfb62ebec01f3243d73537c816203a5ed50cf65c24205403e49b962ff9bbce",
+          "line_start": 159,
+          "line_end": 160,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "title": "Sensitivity re-run of the restricted test with the original Table S7 specification",
+      "kind": "variant",
+      "dimension": "parameter_model",
+      "description": "Re-estimates the restricted-sample pooled test without the FS-only covariates, following the original study's Table S7 specification. According to the code comment this gives a difference of 0.034 with p = 0.470. The paper does not report this variant.",
+      "code_evidence": [
+        {
+          "path": "inputs/007/01_code/reanalysis.do",
+          "sha256": "sha256:dacfb62ebec01f3243d73537c816203a5ed50cf65c24205403e49b962ff9bbce",
+          "line_start": 211,
+          "line_end": 219,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "title": "Full-sample pooled Wald test of the FE-FS dropout difference",
+      "kind": "variant",
+      "dimension": "inference",
+      "description": "Fits the same pooled model on the full sample and runs a Wald test of the interaction. The paper uses only the size of the full-sample difference (0.078, derived arithmetically from the published estimates) and does not report this test.",
+      "code_evidence": [
+        {
+          "path": "inputs/007/01_code/reanalysis.do",
+          "sha256": "sha256:dacfb62ebec01f3243d73537c816203a5ed50cf65c24205403e49b962ff9bbce",
+          "line_start": 176,
+          "line_end": 192,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "title": "Original study's main and hypothesis models (03_models.do)",
+      "kind": "analysis",
+      "description": "The package includes the original study's model script. It covers the H1 FE/FS models and pooled significance test (Table S7) and the H2/H3 subgroup analyses by social desirability, response time and survey attitudes (Tables S8–S10, Figures 3–6, S1–S3). The reanalysis paper does not report these results as its own and only quotes some published estimates.",
+      "code_evidence": [
+        {
+          "path": "inputs/007/01_code/03_models.do",
+          "sha256": "sha256:dc2c3d64edb28425553af344948c64b4fb44b1e9bde1cf8026415302a13f34c6",
+          "line_start": 209,
+          "line_end": 215,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/007/01_code/03_models.do",
+          "sha256": "sha256:dc2c3d64edb28425553af344948c64b4fb44b1e9bde1cf8026415302a13f34c6",
+          "line_start": 282,
+          "line_end": 288,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "title": "Original study's robustness checks (04_robustness.do)",
+      "kind": "analysis",
+      "description": "The original robustness checks (Tables S11–S19) are included and run by the master script: first vignette only, responsible recruiters, realistic profiles, intermediate SES/achievement, alternative outcome codings, FE restricted to FS respondents, logit and random-effects models. The reanalysis paper only summarises these verbally from the original publication.",
+      "code_evidence": [
+        {
+          "path": "inputs/007/01_code/04_robustness.do",
+          "sha256": "sha256:165c928588183d450e84fc7dbe3966880ea99e6fdcdc4e5e97aae283d8e928c2",
+          "line_start": 303,
+          "line_end": 317,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "title": "Original study's descriptive statistics and correlation tables (02_descriptives.do)",
+      "kind": "analysis",
+      "description": "Produces the original study's sample descriptives and the correlation matrices of vignette attributes (Tables 2, S5 and S6 of the original study). The reanalysis paper does not report them.",
+      "code_evidence": [
+        {
+          "path": "inputs/007/01_code/02_descriptives.do",
+          "sha256": "sha256:c1a0552f0821837709ddfe5ffa7416747723d9406daf7016094c12882ddc6a74",
+          "line_start": 53,
+          "line_end": 54,
+          "verbatim": true
+        }
+      ]
+    }
+  ]
+}
