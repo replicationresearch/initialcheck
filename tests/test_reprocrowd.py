@@ -291,6 +291,16 @@ class ReproCrowdTests(ToolTest):
         self.assertEqual(severity(), "P3")
         self.assertEqual(severity("--main", "none"), "P2")
 
+    def test_results_read_from_the_heading_row_stop_the_import(self):
+        folder = self.paper()
+        mapping = {"target_id": "T002", "kind": "csv_cell", "selector": {"row": 1, "col": "mean"}}
+        write(folder / "original_code" / "original_code.json", {"mappings": [mapping]})
+        self.run_import(folder)
+        mapping["selector"]["row"] = 0
+        write(folder / "original_code" / "original_code.json", {"mappings": [mapping]})
+        with self.assertRaisesRegex(SystemExit, "heading row"):
+            self.run_import(folder)
+
     def test_failed_scripts_are_named_with_their_error(self):
         folder = self.paper()
         self.edit(folder, "verdict.json", lambda d: d.update(required_scripts=2, failed_required_scripts=1))

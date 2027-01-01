@@ -389,8 +389,14 @@ rc paper show "submission_tmp\<submission-id>\r2-<submission-id>"
   interpretation: `rc automation discard r2-<submission-id>-original-code`, then
   `rc automation start r2-<submission-id>-original-code --allow-execution`. Ask the authors
   only about errors that remain and come from their code.
-- If Recreation pauses with `verbatim_overlap` on a step such as `L01`, a long data file name
-  repeats words of the paper. Start that submission again with a short file name.
+- If the import stops because results were read from the heading row of an output table,
+  ReproCrowd compared many results with the wrong row. Give the check a second pass.
+- If a check pauses with `verbatim_overlap`, the description of a result or step repeats 12 or
+  more words of the paper. List the affected ones with `rc target verbatim <package>` or
+  `rc action verbatim <package>`, reword them without changing their meaning
+  (`rc target edit <package> T001 --set "description=…"`, `rc action edit <package> A01 --set
+  "summary=…"`), and run the check again. Steps such as `L01` cannot be edited: there, a long
+  data file name repeats the paper's words, so start again with a short file name.
 - Keep your own ReproCrowd configuration file (if you use one) in a folder that does not contain
   the ReproCrowd checkout. Scripts may not read that folder, so otherwise every script fails with
   `Operation not permitted`.

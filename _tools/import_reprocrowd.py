@@ -314,6 +314,14 @@ def target_number(tid):
 ROUNDING_TIE = "differs at the precision the output prints"
 
 
+def read_from_heading(pkg):
+    """Results mapped to row 0 of a CSV/TSV file by column name: row 0 is the heading, so the row count is off by one."""
+    mappings = (read_json(pkg / "original_code.json") or {}).get("mappings") or []
+    return sorted(m.get("target_id") for m in mappings if isinstance(m, dict) and m.get("kind") in ("csv_cell", "tsv_cell")
+                  and (m.get("selector") or {}).get("row") == 0 and isinstance(m["selector"].get("col"), str)
+                  and m.get("target_id"))
+
+
 def last_digit(row, claim):
     """True if the code's value is less than one unit of the paper's last printed decimal away, as when a value was cut
     off instead of rounded or a limit ("< 1.71" for 1.7103) was rounded. Whole numbers never count: 19 is not 20."""
@@ -505,6 +513,12 @@ def map_computational(pkg, reg, checks, main=None):
     if unknown:
         raise SystemExit(f"--main: {', '.join(unknown)} not among the results of this package "
                          "(use the IDs in the report, e.g. T001)")
+    misread = read_from_heading(pkg)
+    if misread:
+        raise SystemExit(f"{plural(len(misread), 'result')} ({', '.join(misread[:5])}{', ...' if len(misread) > 5 else ''}) "
+                         "read from the heading row of an output table. ReproCrowd's assistant probably counted rows "
+                         "without the heading, so other results come from the wrong row too and the verdict is not "
+                         "usable. Give the Computational check a second pass (CHECK_RUNBOOK.md Step 3) and import again.")
     status = verdict.get("package_status") or "inconclusive"
     label = PACKAGE_LABEL.get(status, status)
     judged = verdict.get("judged_by") or "Judged by AI"
