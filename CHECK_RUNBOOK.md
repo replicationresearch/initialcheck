@@ -305,7 +305,7 @@ and make sure it finishes before spending time on the other two.
 | **Recreation** | Rebuilds the analysis from the paper's methods and the shared raw data, without the authors' code. The first attempt is written blind (the reported results are hidden from it). Informed revisions then see the comparison and must give a reason for every change. The question is whether a consistent, justifiable reading of the methods yields the reported results. | `recreation\report.html`, `recreation\attempts.json` |
 
 **ReproCrowd version.** Use commit
-[`99690bbd`](https://github.com/forrtproject/reprocrowd-app/commit/99690bbd4a25657c8c3a6e2a96a8a2bca9b754b7)
+[`bd74f81c`](https://github.com/forrtproject/reprocrowd-app/commit/bd74f81c2516afd83e72dad5ad488f69768ee02e)
 (version 0.2.0) from a checkout. The latest release (0.1.1) is too old, so the
 desktop app can be used only once 0.2.0 or later is released. Before moving to
 another version, compare its interpretation prompt with our copy
@@ -383,6 +383,17 @@ rc paper show "submission_tmp\<submission-id>\r2-<submission-id>"
 - `rc paper run` exits with code 3 when a check pauses for a decision (e.g. a
   set-up question). See why with `rc paper show` or in the desktop app, resolve
   it, and run the same command again: it reuses finished work.
+- **If required scripts failed**, read the error in the report first. ReproCrowd stops
+  after three repair attempts, so a package it installed too late can leave every result
+  unchecked. Give it a second pass with three more attempts, then repeat Descriptive and the
+  interpretation: `rc automation discard r2-<submission-id>-original-code`, then
+  `rc automation start r2-<submission-id>-original-code --allow-execution`. Ask the authors
+  only about errors that remain and come from their code.
+- If Recreation pauses with `verbatim_overlap` on a step such as `L01`, a long data file name
+  repeats words of the paper. Start that submission again with a short file name.
+- Keep your own ReproCrowd configuration file (if you use one) in a folder that does not contain
+  the ReproCrowd checkout. Scripts may not read that folder, so otherwise every script fails with
+  `Operation not permitted`.
 - `rc interpret run` asks a model which deviations matter for the paper's
   conclusions and which results are its main results. It uses our copy of
   ReproCrowd's prompt (`_tools\prompts\`). Run it after the three

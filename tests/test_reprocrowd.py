@@ -255,6 +255,42 @@ class ReproCrowdTests(ToolTest):
         self.assertEqual([f["targets"] for f in reg["findings"] if f["title"].startswith("Did not reproduce")],
                          [["T012"]])
 
+    def edit(self, folder, name, change):
+        path = folder / "original_code" / name
+        data = json.loads(path.read_text())
+        change(data)
+        write(path, data)
+
+    def test_last_digit_differences_are_low(self):
+        """Cut-off digits and rounded limits are P3; real differences, whole numbers and main results are not."""
+        cases = {"T101": ("6.3", "6.367"), "T102": ("< 1.71", "1.7103"), "T103": ("52.8 %", "52.9"),
+                 "T104": ("19", "19.6"), "T105": ("-0.21", "-0.1"), "T106": ("0.085", "0.0855"), "T107": ("0.45", "n/a")}
+        folder = self.paper()
+        self.edit(folder, "verdict.json", lambda d: d["claims"].extend(
+            claim(t, "failed_verification", reason="Did not reproduce.", observed_raw=raw) for t, (_, raw) in cases.items()))
+        self.edit(folder, "comparison.json", lambda d: d["rows"].extend(
+            row(t, "deviation", paper, raw, "Some estimate") for t, (paper, raw) in cases.items()))
+        out, reg = self.run_import(folder)
+        near = self.by_title(reg, "Check rounding: 3 results less than one unit of the last digit off")
+        self.assertEqual((near["severity"], near["targets"]), ("P3", ["T101", "T102", "T106"]))
+        single = [f["targets"][0] for f in reg["findings"] if f["title"].startswith("Did not reproduce")]
+        self.assertTrue({"T103", "T104", "T105", "T107"} <= set(single))
+        out, reg = self.run_import(folder, "--main", "T101")
+        main = next(f for f in reg["findings"] if f.get("targets") == ["T101"])
+        self.assertEqual(main["severity"], "P1")
+
+    def test_failed_scripts_are_named_with_their_error(self):
+        folder = self.paper()
+        self.edit(folder, "verdict.json", lambda d: d.update(required_scripts=2, failed_required_scripts=1))
+        self.edit(folder, "evidence/execution.json", lambda d: d.update(entrypoints=[
+            {"id": "E01", "path": "inputs/a/main.R", "status": "succeeded"},
+            {"id": "E02", "path": "inputs/a/tables.R", "status": "failed", "error": "there is no package called 'x'"}]))
+        out, reg = self.run_import(folder)
+        found = self.by_title(reg, "1 required script failed")
+        text = json.dumps(found)
+        self.assertIn("tables.R: there is no package called 'x'", text)
+        self.assertNotIn("main.R", text)
+
     def test_every_package_status(self):
         expected = {"failed_reproduction": "P1", "partial_reproduction": "P2", "blocked": "P2",
                     "inconclusive": "P2", "stale_or_invalid": "P2"}

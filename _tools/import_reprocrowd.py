@@ -63,6 +63,7 @@ SEVERITY = {
     "verdict_not_assessed": "P2",     # no verdict, blocked, inconclusive, stale: the priority check is missing
     "script_failed": "P1",            # a required author script failed
     "result_failed": "P2",            # a reported result did not reproduce
+    "last_digit": "P3",               # less than one unit of the last printed decimal away from the paper's value
     "rounding_tie": "P3",             # the output prints too few digits; only a boundary value rounds to the paper's
     "different_specification": "P2",  # code computes it differently from the paper
     "not_computed": "P3",             # the paper reports a value no script computes or prints
@@ -310,6 +311,21 @@ def target_number(tid):
 
 #: ReproCrowd's reason when a value printed to fewer digits could match only at a rounding boundary.
 ROUNDING_TIE = "differs at the precision the output prints"
+
+
+def last_digit(row, claim):
+    """True if the code's value is less than one unit of the paper's last printed decimal away, as when a value was cut
+    off instead of rounded or a limit ("< 1.71" for 1.7103) was rounded. Whole numbers never count: 19 is not 20."""
+    paper = re.fullmatch(r"\s*[<>≤≥=]*\s*([-−]?\d*\.(\d+))\s*%?\s*", str((row or {}).get("expected_text") or ""))
+    try:
+        code = float(str(claim.get("observed_raw")).strip().rstrip("%"))
+    except ValueError:
+        return False
+    if not paper:
+        return False
+    return abs(code - float(paper.group(1).replace("−", "-"))) < 10 ** -len(paper.group(2)) * (1 - 1e-6)
+
+
 #: ReproCrowd's note when the code prints a contrast the other way round from the paper.
 REVERSED_NOTE = "prints this contrast the other way round"
 CONTRAST_WORDS = re.compile(r"\bvs\b|\bversus\b|\bcontrasts?\b|\bdifferences?\b|\bcompared (?:with|to)\b|"
@@ -564,12 +580,17 @@ def map_computational(pkg, reg, checks, main=None):
     }
 
     if verdict.get("failed_required_scripts"):
+        entrypoints = (read_json(pkg / "evidence" / "execution.json") or {}).get("entrypoints") or []
+        errors = [f"{Path(str(e.get('path'))).name}: {e.get('error') or e.get('status')}" for e in entrypoints
+                  if isinstance(e, dict) and e.get("status") not in (None, "succeeded")]
         reg.add("RC-C", "002", "entrypoint_failed" if main is not None else "script_failed", "Computational / execution",
                 f"{plural(verdict.get('failed_required_scripts') or 0, 'required script')} failed",
                 f"Of {verdict.get('required_scripts', '?')} required scripts, "
                 f"{verdict.get('failed_required_scripts', '?')} failed (run complete: {verdict.get('run_complete')}). "
-                "Results produced by a failed script are left unchecked. The report's 'Execution evidence' "
-                "names the script and its error.")
+                "Results produced by a failed script are left unchecked. The cause can be the authors' code or this "
+                "run, e.g. an R package that was missing here: read the error before you ask the authors, and give "
+                "ReproCrowd a second pass (CHECK_RUNBOOK.md Step 3)."
+                + ("\n\n" + listing(errors) if errors else ""))
     if verdict.get("confined") is False:
         reg.add("RC-C", "003", "unconfined", "Computational / environment", "Authors' code ran without an OS sandbox",
                 "ReproCrowd ran the authors' code without OS isolation (on Windows there is no sandbox yet). "
@@ -595,8 +616,18 @@ def map_computational(pkg, reg, checks, main=None):
                 "not reproduced. A small point to clarify or fix: ask the authors to check the rounding or to print "
                 "more digits.\n\n" + listing([result_line(t, rows.get(t)) for t in ids]), ids)
 
+    near = [c for c in hard if not is_tie(c) and c.get("target_id") not in main_ids
+            and last_digit(rows.get(c.get("target_id")), c)]
+    if near:
+        ids = [c.get("target_id") for c in near]
+        reg.add("RC-C", "008", "last_digit", "Computational / rounding",
+                f"Check rounding: {plural(len(near), 'result')} less than one unit of the last digit off",
+                "The code's value is less than one unit of the paper's last printed digit away. It may have been cut off "
+                "instead of rounded, or a limit such as '< 1.71' rounded. ReproCrowd counts these results as not "
+                "reproduced.\n\n" + listing([result_line(t, rows.get(t)) for t in ids]), ids)
+
     for c in hard:
-        if is_tie(c):
+        if is_tie(c) or c in near:
             continue
         tid = c.get("target_id")
         row = rows.get(tid)
