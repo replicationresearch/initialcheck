@@ -50,7 +50,7 @@ OLD_FORM_RECORD = "18229852"  # Zenodo record of form v1.01
 MAX_POINTS = 10
 MAX_WORDS = 1000
 
-TEXT_SUFFIXES = {".md", ".txt", ".json", ".html", ".htm", ".xml", ".csv", ".tsv", ".log",
+TEXT_SUFFIXES = {".md", ".txt", ".json", ".html", ".htm", ".svg", ".xml", ".csv", ".tsv", ".log",
                  ".r", ".rmd", ".qmd", ".py", ".sps", ".do", ".yml", ".yaml"}
 
 # ---------------------------------------------------------------------------
@@ -74,7 +74,7 @@ CONFIDENTIAL_RE = re.compile(
 PERSON_ID_KEY_RE = re.compile(
     r"(?:participant|subject|respondent|prolific|mturk|worker|person)s?[ _-]?(?:id|ids|code|codes)$|(?:^|[ _-])p?ids$",
     re.IGNORECASE)
-OTHER_ID_KEY_RE = re.compile(r"finding|claim|table|figure|model|stud(?:y|ies)|paper|ref|section|doi|pmid|osf|row|item|check", re.IGNORECASE)
+OTHER_ID_KEY_RE = re.compile(r"finding|claim|target|shared_difference|call_id|patch|table|figure|model|stud(?:y|ies)|paper|ref|section|doi|pmid|osf|row|item|check", re.IGNORECASE)
 PERSON_ID_TEXT_RE = re.compile(
     r"(?<![\w-])(?:participant|subject|respondent|prolific|case)?[ _-]?IDs?\s*"
     r"(?:(?:={1,2}|:|#)\s*[\"'`]?\d{2,}|[\"'`]?\d{4,})(?![-/]?\d)", re.IGNORECASE)
@@ -174,6 +174,11 @@ def is_written_by_agent(name: str) -> bool:
     return "manuscript" not in file.lower()
 
 
+def is_reprocrowd_report(name: str) -> bool:
+    """Copied from ReproCrowd as it is: it quotes the manuscript, and nobody edits it."""
+    return "ReproCrowd check/" in name and not name.endswith("risk_register.json")
+
+
 def person_ids(obj):
     """Yield (key, count) for lists of participant IDs in a JSON value."""
     if isinstance(obj, dict):
@@ -221,6 +226,7 @@ def check_confidential(folder: Path, report: Report, manuscript: str = ""):
         else:
             continue
         own = is_written_by_agent(name)
+        copied = is_reprocrowd_report(name)
         built = path.name in BUILT_FILES
 
         for pattern, message in ((KEY_RE, "contains an API key"), (LOCAL_PATH_RE, "contains a local user path")):
@@ -237,6 +243,9 @@ def check_confidential(folder: Path, report: Report, manuscript: str = ""):
             found = [m.group(0) for m in CONFIDENTIAL_RE.finditer(text)]
             if found and all(normalise(m) in manuscript for m in found):
                 report.warn(name, f"mentions {sample(found)}. The manuscript does too, check that only the study is meant")
+            elif found and copied:
+                report.warn(name, f"mentions {sample(found)}. Look at the passage: a quote from the manuscript may stay, "
+                                  "anything known only from confidential files must not be published")
             elif found and built:
                 report.error(name, f"mentions confidential files ({sample(found)}), correct the sources and build it again")
             elif found:
@@ -244,11 +253,14 @@ def check_confidential(folder: Path, report: Report, manuscript: str = ""):
                                    "what you know only from there goes to the editor in chat")
             if OLD_FORM_RECORD in text and not built:
                 report.error(name, f"links the outdated form (Zenodo record {OLD_FORM_RECORD})")
-            if suffix in (".md", ".txt", ".json"):
+            if copied or suffix in (".md", ".txt", ".json"):
                 found = [m for m in EMAIL_RE.finditer(text) if m.group(0).lower() not in PUBLIC_EMAILS]
-                if found:
+                if found and copied:
+                    report.error(name, f"contains {len(found)} email address(es). Remove them from the copy, "
+                                       "or import again with --no-reports")
+                elif found:
                     report.error(name, f"contains {len(found)} email address(es)")
-            plain = re.sub(r"<[^>]+>", "", text) if suffix == ".html" else text
+            plain = re.sub(r"<[^>]+>", "", text) if suffix in (".html", ".svg") else text
             found = [m for m in PERSON_ID_TEXT_RE.finditer(plain)
                      if not OTHER_ID_WORD_RE.search(plain[max(0, m.start() - 25):m.start()])]
             if found:
@@ -294,7 +306,10 @@ def check_licence(root: Path, findings: dict, report: Report):
         report.error("findings.json", f"licence \"{licence}\" does not allow copies, remove {', '.join(copies + derived)}")
     elif kind == "nd" and derived:
         report.error("findings.json", f"licence \"{licence}\" does not allow edited versions, remove {', '.join(derived)}")
-    elif kind == "unclear":
+    if kind == "closed" and any((root / "ReproCrowd check").glob("*/report.html")):
+        report.warn("findings.json", f"licence \"{licence}\" does not allow copies, and the ReproCrowd reports quote the "
+                                     "manuscript. Short quotes may stay, otherwise import again with --no-reports")
+    if kind == "unclear":
         report.warn("findings.json", f"licence \"{licence}\" is not known to this script, check whether it allows copies")
 
 
@@ -368,6 +383,10 @@ def check_registers(folder: Path, report: Report) -> dict:
         if data is None:
             report.error(name, "is not valid JSON")
             continue
+        if isinstance(data, dict) and "main_results" in data and data["main_results"] is None:
+            computational = (data.get("checks") or {}).get("computational") or {}
+            if computational.get("package_status"):
+                report.error(name, "the main results are not named, import again with --main (Runbook Step 3b)")
         without_status = 0
         for entry in iter_register_entries(data):
             fid = str(entry.get("id") or "").strip()
