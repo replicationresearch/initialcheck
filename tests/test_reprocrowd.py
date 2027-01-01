@@ -279,6 +279,18 @@ class ReproCrowdTests(ToolTest):
         main = next(f for f in reg["findings"] if f.get("targets") == ["T101"])
         self.assertEqual(main["severity"], "P1")
 
+    def test_verdict_is_low_when_only_rounding_fails(self):
+        def only_rounding(d):
+            for c in d["claims"]:
+                if c["target_id"] in ("T002", "T012"):
+                    c["reason"] = "Differs at the precision the output prints: only the tie could round to the paper's value."
+        folder = self.paper()
+        self.edit(folder, "verdict.json", only_rounding)
+        severity = lambda *args: next(f["severity"] for f in self.run_import(folder, *args)[1]["findings"]
+                                      if f["id"] == "RC-C-001")
+        self.assertEqual(severity(), "P3")
+        self.assertEqual(severity("--main", "none"), "P2")
+
     def test_failed_scripts_are_named_with_their_error(self):
         folder = self.paper()
         self.edit(folder, "verdict.json", lambda d: d.update(required_scripts=2, failed_required_scripts=1))

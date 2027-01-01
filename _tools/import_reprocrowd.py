@@ -59,6 +59,7 @@ SOURCE = "ReproCrowd reproducibility"
 SEVERITY = {
     "verdict_failed": "P1",           # Computational verdict: did not reproduce
     "verdict_partial": "P2",          # Computational verdict: partially reproduced
+    "verdict_rounding": "P3",         # partially reproduced, but every failure is a small rounding difference
     "verdict_reproduced": "NOTE",
     "verdict_not_assessed": "P2",     # no verdict, blocked, inconclusive, stale: the priority check is missing
     "script_failed": "P1",            # a required author script failed
@@ -522,20 +523,31 @@ def map_computational(pkg, reg, checks, main=None):
     unclear = [c for c in claims if c.get("blocker_code") == "contrast_direction_unclear"]
     hard = [c for c in failed_claims if c.get("target_id") not in sign_ids]
 
+    def is_tie(c):
+        text = f"{c.get('reason') or ''} {(rows.get(c.get('target_id')) or {}).get('note') or ''}".lower()
+        return ROUNDING_TIE in text
+
+    ties = [c for c in hard if is_tie(c)]
+    near = [c for c in hard if not is_tie(c) and c.get("target_id") not in main_ids
+            and last_digit(rows.get(c.get("target_id")), c)]
+
     if status in NOT_ASSESSED:
         kind = "verdict_not_assessed"
     elif status == "failed_reproduction":
         # Once the main results are named, their own findings carry the P1.
         kind = ("verdict_partial" if main is not None else "verdict_failed") if hard else "verdict_reproduced"
     elif status == "partial_reproduction":
-        kind = "verdict_partial" if hard or verdict.get("failed_required_scripts") else "verdict_reproduced"
+        if verdict.get("failed_required_scripts") or len(hard) > len(ties) + len(near):
+            kind = "verdict_partial"
+        else:
+            kind = "verdict_rounding" if hard else "verdict_reproduced"
     else:
         kind = "verdict_reproduced"
     total = verdict.get("total_targets") or len(claims)
     main_unchecked = sorted(c.get("target_id") for c in claims if c.get("target_id") in main_ids
                             and c.get("status") in ("unverifiable_blocked", "different_specification"))
     no_main = main is not None and not main_ids  # --main none: the selected results miss the main ones
-    if kind == "verdict_reproduced" and (no_main or main_unchecked):
+    if kind in ("verdict_reproduced", "verdict_rounding") and (no_main or main_unchecked):
         kind = "verdict_partial"
     headline = (f"{label} ({judged}): {reproduced} of {checked} checked results reproduced, "
                 f"{failed} did not, {unchecked} not checked")
@@ -602,11 +614,6 @@ def map_computational(pkg, reg, checks, main=None):
                 f"({verdict['claim_determinism_status']}); see the report for the affected results "
                 "(unseeded randomness or figures that change between runs).")
 
-    def is_tie(c):
-        text = f"{c.get('reason') or ''} {(rows.get(c.get('target_id')) or {}).get('note') or ''}".lower()
-        return ROUNDING_TIE in text
-
-    ties = [c for c in hard if is_tie(c)]
     if ties:
         ids = [c.get("target_id") for c in ties]
         reg.add("RC-C", "005", "rounding_tie", "Computational / rounding",
@@ -616,8 +623,6 @@ def map_computational(pkg, reg, checks, main=None):
                 "not reproduced. A small point to clarify or fix: ask the authors to check the rounding or to print "
                 "more digits.\n\n" + listing([result_line(t, rows.get(t)) for t in ids]), ids)
 
-    near = [c for c in hard if not is_tie(c) and c.get("target_id") not in main_ids
-            and last_digit(rows.get(c.get("target_id")), c)]
     if near:
         ids = [c.get("target_id") for c in near]
         reg.add("RC-C", "008", "last_digit", "Computational / rounding",
