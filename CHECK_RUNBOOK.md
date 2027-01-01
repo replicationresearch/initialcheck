@@ -394,6 +394,11 @@ rc paper show "submission_tmp\<submission-id>\r2-<submission-id>"
 - Keep your own ReproCrowd configuration file (if you use one) in a folder that does not contain
   the ReproCrowd checkout. Scripts may not read that folder, so otherwise every script fails with
   `Operation not permitted`.
+- Quarto and R Markdown documents do not see packages in your personal R library, even when
+  ReproCrowd reports them as installed. Start ReproCrowd with the environment variable `R_LIBS`
+  set to that library (`Rscript -e ".libPaths()"` shows it). If a document still stops at a
+  missing package, install it with `rc install-deps <package>-original-code --r <name>` and give
+  the check a second pass.
 - `rc interpret run` asks a model which deviations matter for the paper's
   conclusions and which results are its main results. It uses our copy of
   ReproCrowd's prompt (`_tools\prompts\`). Run it after the three
