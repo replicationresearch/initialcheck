@@ -394,6 +394,10 @@ rc paper show "submission_tmp\<submission-id>\r2-<submission-id>"
   installed), then give the check a second pass.
 - If the import stops because results were read from the heading row of an output table,
   ReproCrowd compared many results with the wrong row. Give the check a second pass.
+- If a script stops because it cannot find an image that the authors did share, ReproCrowd set the
+  image aside as an old result. Save the settings (`rc original-code get <package> > spec.json`),
+  take the image out of `quarantine_preexisting`, load them again (`rc original-code set <package>
+  spec.json`) and give the check a second pass.
 - If a check pauses with `verbatim_overlap`, the description of a result or step repeats 12 or
   more words of the paper. List the affected ones with `rc target verbatim <package>` or
   `rc action verbatim <package>`, reword them without changing their meaning
