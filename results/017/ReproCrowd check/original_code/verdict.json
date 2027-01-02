@@ -1,0 +1,219 @@
+{
+  "schema_version": "2.2",
+  "policy": "reprocrowd-verdict/4",
+  "track": "original_code",
+  "run_complete": true,
+  "required_scripts": 2,
+  "failed_required_scripts": 2,
+  "ai_blockers": [],
+  "package_status": "blocked",
+  "reason": "Every reported result is blocked. 2 of 2 required scripts failed. E01 (ports/mothersvoice_main_appendix.R) failed in run 1. Driver exited with status 1.",
+  "basis": {
+    "policy": "reprocrowd-verdict/4",
+    "compare_policy": "reprocrowd-compare/12",
+    "results_schema_sha256": "sha256:671ff6eba706ad8278d3b364ee29048b5014a5611bced7002d1dcb500c0a0d47",
+    "target_set_sha256": "sha256:41c83e056ef0bab8b585e647a44c71d7b5705044e8d7f295acdd44ebe0f989c3",
+    "original_code_sha256": "sha256:453a4adfee3fe6ae4763ba6a338b80cba487f73c786f902fe732c96ff071ec79",
+    "attempt_job_id": "job-20270101-233243-e46b",
+    "created_at": "2027-01-01T23:33:46Z"
+  },
+  "total_targets": 12,
+  "disabled_targets": [],
+  "counts": {
+    "verified": 0,
+    "verified_within_rounding": 0,
+    "different_specification": 0,
+    "unverifiable_blocked": 12,
+    "failed_verification": 0
+  },
+  "figures_pending_visual": 0,
+  "provenance_counts": {},
+  "blockers": [
+    {
+      "code": "entrypoint_failed",
+      "detail": "Driver exited with status 1.",
+      "entrypoint": "E01",
+      "target_ids": [
+        "T001"
+      ],
+      "origin": "backend"
+    },
+    {
+      "code": "entrypoint_failed",
+      "detail": "Driver exited with status 1.",
+      "entrypoint": "E02",
+      "target_ids": [
+        "T003",
+        "T005",
+        "T007",
+        "T008",
+        "T009"
+      ],
+      "origin": "backend"
+    }
+  ],
+  "suggested_blockers": [
+    {
+      "code": "missing_input",
+      "detail": "Both do-files read Data/Analysis/womens_mens_mcm.dta (and Table 4 reads Data/Analysis/child_level_mcm.dta), but the package in inputs/017 contains only the two .do files and no data at all. The R translations stop with 'Input data not found' until these analysis datasets are supplied. They are processed analysis files; no shared script rebuilds them from raw observations.",
+      "target_ids": [
+        "T001",
+        "T002",
+        "T003",
+        "T004",
+        "T005",
+        "T006",
+        "T007",
+        "T008",
+        "T009",
+        "T010",
+        "T012"
+      ],
+      "origin": "assistant"
+    },
+    {
+      "code": "not_computed_by_code",
+      "detail": "The birth-weight q-values with 5th-95th percentile trimming come from Table 5 iteration z=5 (trim '5-95trim') of the robustness do-file, but the authors switch Table 5 off (`local table_5 = 0`, line 130) because it 'can no longer be reproduced with the dataset from version 2 of the replication package' (birthdate-based age variables are missing). The code as supplied never produces this value.",
+      "target_ids": [
+        "T011"
+      ],
+      "origin": "assistant"
+    }
+  ],
+  "confined": true,
+  "claim_determinism_status": "failed",
+  "claims": [
+    {
+      "target_id": "T001",
+      "type": "number",
+      "status": "unverifiable_blocked",
+      "reason": "entrypoint_failed: E01 (ports/mothersvoice_main_appendix.R) failed. Driver exited with status 1. Suggested by the assistant, not reviewed: missing_input (Both do-files read Data/Analysis/womens_mens_mcm.dta (and Table 4 reads Data/Analysis/child_level_mcm.dta), but the package in inputs/017 contains only the two .do files and no data at all. The R translations stop with 'Input data not found' until these analysis datasets are supplied. They are processed analysis files; no shared script rebuilds them from raw observations.).",
+      "bound_satisfied": false,
+      "entrypoint": "E01",
+      "artifact_relpath": "Output/Tables/table_A2a.csv",
+      "copied_from_workspace": false,
+      "blocker_code": "entrypoint_failed",
+      "suggested_blocker": "missing_input"
+    },
+    {
+      "target_id": "T002",
+      "type": "number",
+      "status": "unverifiable_blocked",
+      "reason": "entrypoint_failed: E01 (ports/mothersvoice_main_appendix.R) failed. Driver exited with status 1. Suggested by the assistant, not reviewed: missing_input (Both do-files read Data/Analysis/womens_mens_mcm.dta (and Table 4 reads Data/Analysis/child_level_mcm.dta), but the package in inputs/017 contains only the two .do files and no data at all. The R translations stop with 'Input data not found' until these analysis datasets are supplied. They are processed analysis files; no shared script rebuilds them from raw observations.).",
+      "bound_satisfied": false,
+      "copied_from_workspace": false,
+      "blocker_code": "entrypoint_failed",
+      "suggested_blocker": "missing_input"
+    },
+    {
+      "target_id": "T003",
+      "type": "number",
+      "status": "unverifiable_blocked",
+      "reason": "entrypoint_failed: E02 (ports/mothersvoice_robustness.R) failed. Driver exited with status 1. Suggested by the assistant, not reviewed: missing_input (Both do-files read Data/Analysis/womens_mens_mcm.dta (and Table 4 reads Data/Analysis/child_level_mcm.dta), but the package in inputs/017 contains only the two .do files and no data at all. The R translations stop with 'Input data not found' until these analysis datasets are supplied. They are processed analysis files; no shared script rebuilds them from raw observations.).",
+      "bound_satisfied": false,
+      "entrypoint": "E02",
+      "artifact_relpath": "stdout.log",
+      "copied_from_workspace": false,
+      "blocker_code": "entrypoint_failed",
+      "suggested_blocker": "missing_input"
+    },
+    {
+      "target_id": "T004",
+      "type": "categorical",
+      "status": "unverifiable_blocked",
+      "reason": "entrypoint_failed: E01 (ports/mothersvoice_main_appendix.R) failed. Driver exited with status 1. Suggested by the assistant, not reviewed: missing_input (Both do-files read Data/Analysis/womens_mens_mcm.dta (and Table 4 reads Data/Analysis/child_level_mcm.dta), but the package in inputs/017 contains only the two .do files and no data at all. The R translations stop with 'Input data not found' until these analysis datasets are supplied. They are processed analysis files; no shared script rebuilds them from raw observations.).",
+      "bound_satisfied": false,
+      "copied_from_workspace": false,
+      "blocker_code": "entrypoint_failed",
+      "suggested_blocker": "missing_input"
+    },
+    {
+      "target_id": "T005",
+      "type": "categorical",
+      "status": "unverifiable_blocked",
+      "reason": "entrypoint_failed: E02 (ports/mothersvoice_robustness.R) failed. Driver exited with status 1. Suggested by the assistant, not reviewed: missing_input (Both do-files read Data/Analysis/womens_mens_mcm.dta (and Table 4 reads Data/Analysis/child_level_mcm.dta), but the package in inputs/017 contains only the two .do files and no data at all. The R translations stop with 'Input data not found' until these analysis datasets are supplied. They are processed analysis files; no shared script rebuilds them from raw observations.).",
+      "bound_satisfied": false,
+      "entrypoint": "E02",
+      "artifact_relpath": "Output/Tables/robust_table_1.1.csv",
+      "copied_from_workspace": false,
+      "blocker_code": "entrypoint_failed",
+      "suggested_blocker": "missing_input"
+    },
+    {
+      "target_id": "T006",
+      "type": "number",
+      "status": "unverifiable_blocked",
+      "reason": "entrypoint_failed: E01 (ports/mothersvoice_main_appendix.R) failed. Driver exited with status 1. Suggested by the assistant, not reviewed: missing_input (Both do-files read Data/Analysis/womens_mens_mcm.dta (and Table 4 reads Data/Analysis/child_level_mcm.dta), but the package in inputs/017 contains only the two .do files and no data at all. The R translations stop with 'Input data not found' until these analysis datasets are supplied. They are processed analysis files; no shared script rebuilds them from raw observations.).",
+      "bound_satisfied": false,
+      "copied_from_workspace": false,
+      "blocker_code": "entrypoint_failed",
+      "suggested_blocker": "missing_input"
+    },
+    {
+      "target_id": "T007",
+      "type": "number",
+      "status": "unverifiable_blocked",
+      "reason": "entrypoint_failed: E02 (ports/mothersvoice_robustness.R) failed. Driver exited with status 1. Suggested by the assistant, not reviewed: missing_input (Both do-files read Data/Analysis/womens_mens_mcm.dta (and Table 4 reads Data/Analysis/child_level_mcm.dta), but the package in inputs/017 contains only the two .do files and no data at all. The R translations stop with 'Input data not found' until these analysis datasets are supplied. They are processed analysis files; no shared script rebuilds them from raw observations.).",
+      "bound_satisfied": false,
+      "entrypoint": "E02",
+      "artifact_relpath": "Output/Tables/robust_drops.csv",
+      "copied_from_workspace": false,
+      "blocker_code": "entrypoint_failed",
+      "suggested_blocker": "missing_input"
+    },
+    {
+      "target_id": "T008",
+      "type": "number",
+      "status": "unverifiable_blocked",
+      "reason": "entrypoint_failed: E02 (ports/mothersvoice_robustness.R) failed. Driver exited with status 1. Suggested by the assistant, not reviewed: missing_input (Both do-files read Data/Analysis/womens_mens_mcm.dta (and Table 4 reads Data/Analysis/child_level_mcm.dta), but the package in inputs/017 contains only the two .do files and no data at all. The R translations stop with 'Input data not found' until these analysis datasets are supplied. They are processed analysis files; no shared script rebuilds them from raw observations.).",
+      "bound_satisfied": false,
+      "entrypoint": "E02",
+      "artifact_relpath": "Output/Tables/robust_drops.csv",
+      "copied_from_workspace": false,
+      "blocker_code": "entrypoint_failed",
+      "suggested_blocker": "missing_input"
+    },
+    {
+      "target_id": "T009",
+      "type": "number",
+      "status": "unverifiable_blocked",
+      "reason": "entrypoint_failed: E02 (ports/mothersvoice_robustness.R) failed. Driver exited with status 1. Suggested by the assistant, not reviewed: missing_input (Both do-files read Data/Analysis/womens_mens_mcm.dta (and Table 4 reads Data/Analysis/child_level_mcm.dta), but the package in inputs/017 contains only the two .do files and no data at all. The R translations stop with 'Input data not found' until these analysis datasets are supplied. They are processed analysis files; no shared script rebuilds them from raw observations.).",
+      "bound_satisfied": false,
+      "entrypoint": "E02",
+      "artifact_relpath": "Output/Tables/robust_table_3.4.csv",
+      "copied_from_workspace": false,
+      "blocker_code": "entrypoint_failed",
+      "suggested_blocker": "missing_input"
+    },
+    {
+      "target_id": "T010",
+      "type": "number",
+      "status": "unverifiable_blocked",
+      "reason": "entrypoint_failed: E01 (ports/mothersvoice_main_appendix.R) failed. Driver exited with status 1. Suggested by the assistant, not reviewed: missing_input (Both do-files read Data/Analysis/womens_mens_mcm.dta (and Table 4 reads Data/Analysis/child_level_mcm.dta), but the package in inputs/017 contains only the two .do files and no data at all. The R translations stop with 'Input data not found' until these analysis datasets are supplied. They are processed analysis files; no shared script rebuilds them from raw observations.).",
+      "bound_satisfied": false,
+      "copied_from_workspace": false,
+      "blocker_code": "entrypoint_failed",
+      "suggested_blocker": "missing_input"
+    },
+    {
+      "target_id": "T011",
+      "type": "number",
+      "status": "unverifiable_blocked",
+      "reason": "entrypoint_failed: E01 (ports/mothersvoice_main_appendix.R) failed. Driver exited with status 1. Suggested by the assistant, not reviewed: not_computed_by_code (The birth-weight q-values with 5th-95th percentile trimming come from Table 5 iteration z=5 (trim '5-95trim') of the robustness do-file, but the authors switch Table 5 off (`local table_5 = 0`, line 130) because it 'can no longer be reproduced with the dataset from version 2 of the replication package' (birthdate-based age variables are missing). The code as supplied never produces this value.).",
+      "bound_satisfied": false,
+      "copied_from_workspace": false,
+      "blocker_code": "entrypoint_failed",
+      "suggested_blocker": "not_computed_by_code"
+    },
+    {
+      "target_id": "T012",
+      "type": "categorical",
+      "status": "unverifiable_blocked",
+      "reason": "entrypoint_failed: E01 (ports/mothersvoice_main_appendix.R) failed. Driver exited with status 1. Suggested by the assistant, not reviewed: missing_input (Both do-files read Data/Analysis/womens_mens_mcm.dta (and Table 4 reads Data/Analysis/child_level_mcm.dta), but the package in inputs/017 contains only the two .do files and no data at all. The R translations stop with 'Input data not found' until these analysis datasets are supplied. They are processed analysis files; no shared script rebuilds them from raw observations.).",
+      "bound_satisfied": false,
+      "copied_from_workspace": false,
+      "blocker_code": "entrypoint_failed",
+      "suggested_blocker": "missing_input"
+    }
+  ]
+}

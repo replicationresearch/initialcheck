@@ -1,0 +1,2294 @@
+{
+  "schema_version": "1.7",
+  "policy": "reprocrowd-descriptive/6",
+  "taxonomy": "cummins-elson-devito-2026",
+  "advisory_notice": "Opt-in LLM-assisted descriptive reproducibility check comparing the paper's methods narrative against the authors' scripts in inputs/ along the seven dimensions of Cummins, Elson & DeVito (2026). Decision support for a human reviewer; does not alter comparison.json, verdict.json, or interpretation.json, and is not peer review or a certificate of scientific validity.",
+  "basis": {
+    "policy": "reprocrowd-descriptive/6",
+    "track": "original_code",
+    "paper_sha256": "sha256:f0fcc0be6dcefa81b3a85d8620988eae3705b04d41224ab88fa17f091548ac7b",
+    "code_sha256": "sha256:b04422e271359063c7efc3a2be3b9c27f62f195127061dfab2c87b8994ba5a81",
+    "code_quotes": "withheld",
+    "created_at": "2027-01-01T22:43:57Z"
+  },
+  "provenance": {
+    "llm_call_id": "descriptive-20270101T224357-4e98",
+    "sub_call_ids": [
+      "descriptive-20270101T224444-0447",
+      "descriptive-20270101T224444-9d57",
+      "descriptive-20270101T224444-0f18",
+      "descriptive-20270101T224444-0210",
+      "descriptive-20270101T224444-8278",
+      "descriptive-20270101T224444-121f",
+      "descriptive-20270101T224628-71c6"
+    ],
+    "profile": "claude",
+    "model": "claude-opus-5-5",
+    "model_used": "claude-opus-5-5",
+    "effort": "high",
+    "vetting": {
+      "requested": "claude-opus-5-5",
+      "reported": "claude-opus-5-5",
+      "mismatch": false,
+      "effort": "high",
+      "status": "meets",
+      "list_version": "2026-12-20",
+      "benchmark": {
+        "source": "Artificial Analysis Intelligence Index",
+        "index_version": "5.1",
+        "extract_date": "2026-12-20",
+        "reference": "gpt-6.2-sol",
+        "reference_effort": "medium"
+      }
+    },
+    "template": "default",
+    "instructions": "",
+    "generated_at": "2027-01-01T22:46:33Z",
+    "duration_ms": 156208,
+    "context_sha256": "sha256:289fbf8a52454a5dabaad240097e8f5de11da7d9a16c881f9a293698395db75e"
+  },
+  "coverage": {
+    "paper_sources": [
+      "extractions/ex-003-pdf.json"
+    ],
+    "paper_complete": true,
+    "scripts": [
+      {
+        "path": "inputs/003/replication.do",
+        "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+        "language": "stata",
+        "lines": 835
+      }
+    ],
+    "omitted": [],
+    "dropped": [
+      "Analysis 14, test unverified. The quote could not be verified at the cited code location."
+    ],
+    "dropped_questions": 0,
+    "repaired_citations": 0,
+    "omitted_citations": 1,
+    "complete": false,
+    "budgets": {
+      "paper": 400000,
+      "code": 250000,
+      "script": 250000
+    }
+  },
+  "summary": "Only verified findings are shown.",
+  "counts": {
+    "consistent": 3,
+    "differs": 11,
+    "not_found_in_code": 1,
+    "unclear": 0,
+    "shared_differences": 3
+  },
+  "shared_differences": [
+    {
+      "id": 1,
+      "dimension": "parameter_model",
+      "paper_says": "The checks of the original models redo Bol and van de Werfhorst's analyses with the same data and a WLS estimator, the authors' original approach.",
+      "code_does": "Each check weights countries by 1 over the standard error of the dependent variable, not 1 over its variance, and passes these as Stata probability weights. That yields robust (Huber-White) standard errors rather than classical WLS ones. The same setup is used in the leave-one-out versions.",
+      "affected_analyses": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05"
+      ],
+      "paper_evidence": [
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p7.s5",
+          "quote": "Bol and van de Werfhorst employed a WLS estimator and, by doing so they assumed that the entire residual of the second stage equation is heteroscedastic.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p7.s9",
+          "quote": "I first verify the initial results by investigating “whether the same results are obtained by doing the same analyses on the same data”",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 9,
+          "line_end": 14,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 24,
+          "line_end": 27,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 145,
+          "line_end": 150,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 159,
+          "line_end": 162,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "dimension": "parameter_model",
+      "paper_says": "The ED models use the FGLS estimator with known sampling-error variance proposed by Lewis and Linzer (2005).",
+      "code_does": "Each FGLS model sets the weight to 1 over the square root of (sampling variance plus estimated residual variance) and passes it as a Stata probability weight. That amounts to inverse-standard-deviation weighting with robust standard errors, not inverse-variance weighting with model-based FGLS standard errors.",
+      "affected_analyses": [
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "D14",
+        "D15"
+      ],
+      "paper_evidence": [
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p10.s10",
+          "quote": "8 To be precise, the FGLS estimator computed here is the version with known sampling error variance (Lewis and Linzer 2005).",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p7.s7",
+          "quote": "To properly account for both components of the residual, Lewis and Linzer (2005) have proposed the FGLS estimator.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 201,
+          "line_end": 203,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 233,
+          "line_end": 235,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 265,
+          "line_end": 267,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 301,
+          "line_end": 303,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 396,
+          "line_end": 398,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 631,
+          "line_end": 633,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "dimension": "parameter_model",
+      "paper_says": "The tracking-only ED models (M1b, and the robustness versions of M1a and M1b) are estimated by Lewis and Linzer's FGLS. In that method the extra residual variance comes from the OLS residuals of the model being estimated.",
+      "code_does": "For these tracking-only models the extra residual variance is computed from the residuals of a larger OLS model. That model also includes vocational enrolment and specificity, and political orientation for the newer-index M1b. The correction term and the final weighted regression use tracking alone.",
+      "affected_analyses": [
+        "D11",
+        "D13",
+        "D14",
+        "D15"
+      ],
+      "paper_evidence": [
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p10.s10",
+          "quote": "8 To be precise, the FGLS estimator computed here is the version with known sampling error variance (Lewis and Linzer 2005).",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p9.s6",
+          "quote": "To account for this, Table 4 reports the estimates of M1 twice (M1a and M1b).",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 211,
+          "line_end": 225,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 279,
+          "line_end": 293,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 311,
+          "line_end": 325,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 374,
+          "line_end": 388,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 406,
+          "line_end": 420,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 577,
+          "line_end": 591,
+          "verbatim": true
+        }
+      ]
+    }
+  ],
+  "reported_analyses": [
+    {
+      "id": "D01",
+      "title": "Table 2, Model 3: check of the original reduced OE model (WLS)",
+      "paper_description": "Reruns Bol and van de Werfhorst's reduced country-level model. The outcome is OE, the country-specific effect of father's education on years of education. It is regressed on the index of tracking, vocational enrolment and vocational specificity using WLS on 23 countries. Reported: tracking 0.02 (SE 0.01), R2 0.11.",
+      "status": "differs",
+      "differing_dimensions": [
+        "parameter_model"
+      ],
+      "summary": "The script fits this model as a weighted linear regression of the OE coefficient on tracking, vocational enrolment and vocational specificity. Each country is weighted by the inverse of the standard error of its OE estimate, which matches the paper's WLS check. The weights enter as probability weights, so the standard errors are robust. The paper does not say how the weights or standard errors were set, so this is not a contradiction. The 23-country sample comes from listwise deletion on the loaded dataset, and it matches the country list used in the leave-one-out loop.",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The outcome is OE. The predictors are the index of tracking, vocational enrolment and vocational specificity.",
+          "code_does": "Regresses the OE coefficient on tracking, vocational enrolment and specificity.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p3.s10",
+              "quote": "the reduced model (M3 2 ) including the index of tracking, vocational enrolment and vocational specificity",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 12,
+              "line_end": 12,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "A linear model estimated by WLS.",
+          "code_does": "Fits a linear regression weighted by the inverse of the OE standard error.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p17.s3",
+              "quote": "Original models Linear, WLS Linear, WLS",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 9,
+              "line_end": 12,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "23 countries, listed under Table 2.",
+          "code_does": "Uses every country with data available for this model, i.e. listwise deletion. The leave-one-out loop lists the same 23 countries.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p18.s2",
+              "quote": "N 23 19 23 19",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 23,
+              "line_end": 23,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p3.s10",
+          "quote": "As for OE, they implemented two model specifications: the reduced model (M3 2 ) including the index of tracking, vocational enrolment and vocational specificity",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p17.s3",
+          "quote": "Original models Linear, WLS Linear, WLS",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p7.s12",
+          "quote": "The sizes of the effect decline from 0.03 to 0.02 (reduced model) and from 0.06 to 0.04 (full model).",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 8,
+          "line_end": 13,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "title": "Table 2, Model 4: check of the original full OE model (WLS)",
+      "paper_description": "Reruns the original full OE model, which adds GDP per capita, government spending on education and the percentage of public schools to Model 3. It is estimated by WLS on 19 countries, after Finland, France, Slovakia and Turkey drop out for missing data. Reported: tracking 0.04 (SE 0.03), R2 0.37.",
+      "status": "differs",
+      "differing_dimensions": [
+        "parameter_model"
+      ],
+      "summary": "The script runs the same inverse-SE weighted linear regression of OE, adding GDP, education spending and the share of public schools. This matches the paper's full model. The 19-country sample follows from listwise deletion on those covariates, which agrees with the paper's note about missing data.",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "Model 3's predictors plus GDP per capita, government education spending and the percentage of public schools.",
+          "code_does": "Adds gdp, edusp and public to tracking, vocational enrolment and specificity.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p3.s10",
+              "quote": "the full model (M4) that added GDP per capita, government",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 14,
+              "line_end": 14,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "A linear model estimated by WLS.",
+          "code_does": "Fits a linear regression weighted by the inverse of the OE standard error.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p17.s3",
+              "quote": "Original models Linear, WLS Linear, WLS",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 9,
+              "line_end": 14,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "19 countries, with Finland, France, Slovakia and Turkey excluded because of missing covariates.",
+          "code_does": "Listwise deletion on the covariates in the model removes countries with missing values.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p18.s2",
+              "quote": "Finland (missing on public), France (missing on public)",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 14,
+              "line_end": 14,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p3.s10",
+          "quote": "the full model (M4) that added GDP per capita, government",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p4.s1",
+          "quote": "4 spending in education and percentage of public schools.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p7.s11",
+          "quote": "According to Table 2, tracking does not statistically significantly affect social background inequality in educational attainment (OE).",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 14,
+          "line_end": 15,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "title": "Table 3, Model 5: check of the original reduced ED model (WLS)",
+      "paper_description": "Reruns the original reduced model for ED, the country-specific effect of years of education on ISEI (ISSP 2008). ED is regressed on the index of tracking, vocational enrolment and vocational specificity using WLS on 23 countries. Reported: tracking 0.39* (SE 0.16), R2 0.27.",
+      "status": "differs",
+      "differing_dimensions": [
+        "parameter_model"
+      ],
+      "summary": "The script fits a linear regression of the ED coefficient on tracking, vocational enrolment and specificity. Each country is weighted by the inverse of the standard error of its ED estimate, which matches the paper's WLS check. The sample is every country with available data, and the leave-one-out loop lists the same 23 countries as the paper.",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The outcome is ED. The predictors are the index of tracking, vocational enrolment and vocational specificity.",
+          "code_does": "Regresses the ED coefficient on tracking, vocational enrolment and specificity.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p4.s2",
+              "quote": "While the previous first model specification is replicated for ED (M5)",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 148,
+              "line_end": 148,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "A linear model estimated by WLS.",
+          "code_does": "Fits a linear regression weighted by the inverse of the ED standard error.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p17.s3",
+              "quote": "Original models Linear, WLS Linear, WLS",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 145,
+              "line_end": 148,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "23 countries, listed under Table 3.",
+          "code_does": "Uses every country with data for this model. The leave-one-out loop lists the same 23 countries.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p19.s2",
+              "quote": "N 23 22 23 22",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 158,
+              "line_end": 158,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p4.s2",
+          "quote": "While the previous first model specification is replicated for ED (M5)",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p19.s2",
+          "quote": "DV: ED Original findings Independent verification Model 5 (Tab 3 p.301) Model 6 (Tab 3 p.301) Model 5 Model 6 Index of tracking 0.39 ** 0.48** 0.39* 0.40*",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 144,
+          "line_end": 149,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "title": "Table 3, Model 6: check of the original full ED model (WLS)",
+      "paper_description": "Reruns the original full ED model (M6): tracking, vocational enrolment and vocational specificity plus GDP per capita, government spending on education, employment protection legislation and unemployment rate. Estimated by WLS on 22 countries, with Turkey excluded for missing education spending. Reported: tracking 0.40* (SE 0.18), employment protection -0.63***, R2 0.58.",
+      "status": "differs",
+      "differing_dimensions": [
+        "parameter_model"
+      ],
+      "summary": "The script fits the full ED model as a weighted regression of the ED coefficient on tracking, vocational enrolment, specificity, GDP, education spending, employment protection and unemployment. Each country is weighted by the inverse of the standard error of its ED estimate. Stata's listwise deletion drops Turkey because its education spending is missing, which gives the 22 countries reported. Significance stars use the thresholds in the table note. The paper does not say exactly which weight or standard-error type it used.",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The outcome is ED. The predictors are tracking, vocational enrolment, vocational specificity, GDP per capita, government education spending, employment protection and the unemployment rate.",
+          "code_does": "Regresses the ED coefficient on tracking, vocational, specificity, gdp, edusp, epl and unempl.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p4.s2",
+              "quote": "the full model specification for this outcome (M6) also conditioned on GDP per capita, government spending in education, employment protection legislation and unemployment rate.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 150,
+              "line_end": 150,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Linear weighted least squares, as in the original article.",
+          "code_does": "Runs a linear regression weighted by the inverse of the standard error of each country's ED estimate.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p17.s3",
+              "quote": "Original models Linear, WLS Linear, WLS",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 145,
+              "line_end": 150,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "inference",
+          "paper_says": "Stars mark p < 0.05, p < 0.01 and p < 0.001.",
+          "code_does": "The esttab output uses star thresholds of 0.05, 0.01 and 0.001.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p19.s2",
+              "quote": "* p < 0.05, ** p < 0.01, *** p < 0.001",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 153,
+              "line_end": 153,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "22 countries; Turkey is excluded because education spending is missing.",
+          "code_does": "Uses the full dataset, and listwise deletion on the covariates drops countries with missing values, such as Turkey on education spending.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p19.s2",
+              "quote": "N 23 22 23 22",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 150,
+              "line_end": 150,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p4.s2",
+          "quote": "the full model specification for this outcome (M6) also conditioned on GDP per capita, government spending in education, employment protection legislation and unemployment rate.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p8.s1",
+          "quote": "instead shows that besides a slightly smaller effect size in M6 (from 0.48 to 0.40), the current independent verification confirms the original results.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p19.s2",
+          "quote": "Turkey (missing on govern educ spend), United Kingdom, USA.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 144,
+          "line_end": 153,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "title": "Leave-one-country-out robustness of the original models M3–M6",
+      "paper_description": "Re-estimates the original WLS models M3 and M4 (OE) and M5 and M6 (ED), dropping one country at a time, and reports which exclusions change the significance of tracking.",
+      "status": "differs",
+      "differing_dimensions": [
+        "parameter_model"
+      ],
+      "summary": "Two loops drop each country in turn and refit the original weighted models. The OE loop covers the 23 OE countries and fits both the reduced and full OE specifications. The ED loop covers the 23 ED countries and fits both the reduced and full ED specifications. Specifications, weights and country lists match the main verification models and the countries named in the paper.",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "Uses the original specifications: M3 and M5 contain tracking, vocational enrolment and specificity; M4 adds GDP, education spending and % public schools; M6 adds GDP, education spending, employment protection and unemployment.",
+          "code_does": "The loops fit exactly these four specifications for the OE and ED outcomes.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p3.s10",
+              "quote": "the reduced model (M3 2 ) including the index of tracking, vocational enrolment and vocational specificity, and the full model (M4) that added GDP per capita, government",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 25,
+              "line_end": 26,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 160,
+              "line_end": 161,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Robustness of the original WLS models.",
+          "code_does": "Uses the same inverse-SE weighted regressions as the verification models.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p17.s3",
+              "quote": "Original models Linear, WLS Linear, WLS",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 25,
+              "line_end": 25,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Each country in the OE and ED samples is excluded one at a time.",
+          "code_does": "Loops over the 23 OE countries and the 23 ED countries, excluding one country per fit.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p8.s2",
+              "quote": "when either France (OE, M3), Spain (OE, M4), Denmark, Germany (ED, M5 and M6) Austria, Belgium, Finland, France, Korea, Poland and Spain (ED, M6) is excluded",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 23,
+              "line_end": 23,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 158,
+              "line_end": 158,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p8.s2",
+          "quote": "Robustness checks show that when either France (OE, M3), Spain (OE, M4), Denmark, Germany (ED, M5 and M6) Austria, Belgium, Finland, France, Korea, Poland and Spain (ED, M6) is excluded, results do not hold.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 22,
+          "line_end": 27,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 157,
+          "line_end": 162,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "title": "Figure 2: political orientation of policy makers from ParlGov",
+      "paper_description": "Builds a country-level measure of policy makers' political orientation from ParlGov data for 1900–1935. Each party's seat share is multiplied by its left-right position, the products are averaged within each cabinet, and the cabinet values are then averaged within each country. The figure plots both steps.",
+      "status": "not_found_in_code",
+      "differing_dimensions": [],
+      "summary": "The supplied script does not build this measure or produce the figure. It loads a prepared country-level dataset and uses the ready-made variables pol (and pol_r). None of the ParlGov processing appears: no seat-share weighting, cabinet averaging, country averaging, 1900–1935 restriction or plotting. That step may have been done in a script not included in the package.",
+      "shared_difference_ids": [],
+      "dimensions": [],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p5.s7",
+          "quote": "I multiply these two measures and take the average within each cabinet (see Panel A, Figure 2) and then the mean over cabinets within each country (see Panel B, Figure 2).",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p5.s10",
+          "quote": "Therefore, I use the data from the ParlGov database between 1900 and 1935.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": []
+    },
+    {
+      "id": "D07",
+      "title": "Table 4, OE M1: OLS with Efron standard errors, tracking only",
+      "paper_description": "OE regressed on the index of tracking alone across 23 countries, using OLS with Efron heteroscedasticity-consistent standard errors instead of FGLS. Reported: tracking β=0.02 (SE 0.01), 95% CI [-0.006, 0.055], not significant; R2 0.11.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The script runs an OLS regression of the OE coefficient on tracking alone with HC3 standard errors. HC3 is the jackknife-type estimator usually called Efron standard errors in Lewis & Linzer and Long & Ervin. The regression has no weights, so it is not WLS or FGLS, and no sample filter beyond missing data. The outcome, predictor, estimator, SE type and default 95% intervals all match the paper. A code comment calls these Huber-White errors, but the command actually requests HC3.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The outcome is OE and the only predictor is the index of tracking.",
+          "code_does": "Regresses the OE coefficient (oe2_coef) on tracking alone.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p4.s10",
+              "quote": "M1 that only includes the index of tracking",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 31,
+              "line_end": 31,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Linear OLS, not FGLS or WLS.",
+          "code_does": "Runs an unweighted linear regression with reg.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p8.s7",
+              "quote": "I did not employ the FGLS estimator here",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 31,
+              "line_end": 31,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "parameter_model",
+          "paper_says": "Efron heteroscedasticity-consistent standard errors.",
+          "code_does": "Uses HC3 robust standard errors, the jackknife-type estimator known as Efron SEs.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p8.s10",
+              "quote": "I estimate linear OLS models by computing Efron heteroscedastic standard errors.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 31,
+              "line_end": 31,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "inference",
+          "paper_says": "Reports 95% confidence intervals and significance at p<0.05, 0.01 and 0.001.",
+          "code_does": "Uses Stata's default 95% intervals; the esttab call sets star thresholds of 0.05, 0.01 and 0.001.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p9.s2",
+              "quote": "M1: β =0.02 95% C.I.=[-0.006 and 0.055]",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 38,
+              "line_end": 38,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "23 countries with OE data.",
+          "code_does": "Uses every country with a non-missing OE coefficient and applies no other filter.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p20.s1",
+              "quote": "OE: Austria, Belgium, Czech Republic, Denmark, Finland, France, Germany, Greece, Hungary, Ireland, Israel, Italy, Luxembourg, Netherlands, Norway, Poland, Slovakia, Slovenia, Spain, Sweden, Switzerland, Turkey, United Kingdom.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 31,
+              "line_end": 31,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p8.s10",
+          "quote": "As a consequence, I estimate linear OLS models by computing Efron heteroscedastic standard errors.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p8.s12",
+          "quote": "the regression coefficients of tracking in M1 and M2 are of a similar size of the original estimate but not statistically significant (M1: β=0.02 S.E.=0.01 and M2: β=0.03 S.E.=0.02).",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 31,
+          "line_end": 32,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "title": "Table 4, OE M2: OLS with Efron standard errors, tracking plus confounders",
+      "paper_description": "OE regressed on tracking, vocational enrolment, vocational specificity and political orientation of policy makers, using OLS with Efron standard errors across 23 countries. Reported: tracking β=0.03 (SE 0.02), not significant; political orientation 0.01 (0.05); R2 0.14.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The script runs an OLS regression of the OE coefficient on tracking, vocational enrolment, specificity and the political orientation variable (pol) with HC3 standard errors. This matches the described M2. Another model using an alternative political measure (pol_r) is also run, but it is extra and does not replace M2.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "Predictors are tracking, vocational enrolment, vocational specificity and political orientation of policy makers.",
+          "code_does": "Includes tracking, vocational, specificity and pol as predictors of oe2_coef.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p5.s1",
+              "quote": "vocational enrolment and specificity (which jointly measure vocational orientation) and political ideology of policy makers.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 33,
+              "line_end": 33,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Linear OLS.",
+          "code_does": "Runs an unweighted linear regression.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p8.s10",
+              "quote": "I estimate linear OLS models by computing Efron heteroscedastic standard errors.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 33,
+              "line_end": 33,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "parameter_model",
+          "paper_says": "Efron heteroscedasticity-consistent standard errors.",
+          "code_does": "Uses HC3 robust standard errors.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p8.s10",
+              "quote": "I estimate linear OLS models by computing Efron heteroscedastic standard errors.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 33,
+              "line_end": 33,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "The same 23 OE countries as M1.",
+          "code_does": "Drops countries missing any model variable and applies no other filter. All 23 OE countries appear in the political orientation data shown in the paper's Figure 2.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p20.s1",
+              "quote": "N 23 23 23 18 18",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 33,
+              "line_end": 33,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p5.s1",
+          "quote": "vocational enrolment and specificity (which jointly measure vocational orientation) and political ideology of policy makers.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p20.s1",
+          "quote": "Table 4: Linear regression models: OLS with Efron standard errors (OE) and FGLS (ED)",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 33,
+          "line_end": 34,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "title": "FGLS diagnostic for ED: expected R2 if sampling error were the only error",
+      "paper_description": "To justify FGLS over WLS for ED, the expected R2 is computed as 1 minus the average sampling variance divided by the cross-country variance of ED: 1 − 0.14/0.55 = 0.74, in 18 countries. This is compared with the 0.40 R2 of an OLS model including vocational enrolment, specificity and political ideology.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "This diagnostic exists in the script but sits inside a block comment, so it does not run as written. The code keeps countries with political orientation data, takes the squared ED standard errors as sampling variances and averages them (comment: .14). It takes the variance of the ED coefficient (comment: .549), computes 1 minus their ratio (comment: .74), and fits an OLS model with robust SEs (comment: R2 39.60). That OLS model includes tracking alongside vocational enrolment, specificity and pol, which matches M2 as the paper describes it. The paper's R2 sentence does not mention tracking, but its wording does not exclude it. An unused alternative variance variable is also created.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The comparison OLS model, M2, includes vocational enrolment, specificity and political ideology.",
+          "code_does": "The OLS model includes tracking, vocational, specificity and pol, matching M2.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p9.s13",
+              "quote": "This means that the R2 that we would expect (by estimating M2) is 0.74.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 132,
+              "line_end": 133,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "A linear OLS regression supplies the actual R2.",
+          "code_does": "Runs an unweighted linear regression and stores its R2.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p9.s14",
+              "quote": "The R2 of the linear OLS regression model including vocational enrolment, specificity and political ideology is 0.40",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 132,
+              "line_end": 133,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Expected R2 is 1 minus the average sampling variance over the cross-country variance of the dependent variable.",
+          "code_does": "Squares the ED standard errors to get sampling variances, averages them, divides by the sample variance of the ED coefficients, and subtracts the ratio from 1.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p9.s11",
+              "quote": "This R2 is approximated as one minus the average sampling variance of the dependent variable over the observed variance of the dependent variable across countries.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 122,
+              "line_end": 129,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "The 18-country analytical sample with political orientation data.",
+          "code_does": "Drops countries missing pol. Summary statistics use only countries with non-missing ED values, which leaves the 18 that have both.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p9.s12",
+              "quote": "The average estimated sampling variance in the analytical sample of 18 countries is 0.14",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 116,
+              "line_end": 118,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p9.s11",
+          "quote": "This R2 is approximated as one minus the average sampling variance of the dependent variable over the observed variance of the dependent variable across countries.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p9.s12",
+          "quote": "The average estimated sampling variance in the analytical sample of 18 countries is 0.14 while the cross-country variance of educational gradient in occupational attainment is 0.55.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p9.s14",
+          "quote": "The R2 of the linear OLS regression model including vocational enrolment, specificity and political ideology is 0.40 (model available upon request).",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 117,
+          "line_end": 141,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "title": "Table 4, ED M1a: FGLS, tracking only, 23 countries",
+      "paper_description": "ED (the effect of education on ISEI) is regressed on the index of tracking alone across all 23 ED countries. The estimator is FGLS with known sampling-error variance (Lewis and Linzer 2005). Reported: tracking 0.30* (SE 0.13), constant 2.85, R2 0.21.",
+      "status": "differs",
+      "differing_dimensions": [
+        "parameter_model"
+      ],
+      "summary": "The script contains a matching block (lines 176-205). It regresses ed3_coef on tracking on every case with data. It estimates the residual variance sigma^2 with the Lewis-Linzer formula: residual sum of squares minus the summed sampling variances plus a trace correction, divided by N-k. The outcome, predictor, sample and star thresholds all match the paper. The difference is in the final weighting step. The code weights each country by 1/sqrt(omega_i^2 + sigma^2) and passes this as a Stata probability weight. Lewis-Linzer FGLS instead weights by the inverse of the total error variance, 1/(omega_i^2 + sigma^2), and uses model-based standard errors. A probability weight also gives robust sandwich standard errors. So the model as coded is not the FGLS estimator the paper cites.",
+      "shared_difference_ids": [
+        2
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The outcome is ED and the only predictor is the index of tracking.",
+          "code_does": "Regresses ed3_coef (the ED coefficient) on tracking alone.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p4.s10",
+              "quote": "M1 that only includes the index of tracking",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 203,
+              "line_end": 203,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "A linear regression estimated by FGLS.",
+          "code_does": "Fits a weighted linear regression whose weights come from a two-step estimate of the residual variance.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p9.s8",
+              "quote": "All the estimates of ED reported in Table 4 are estimated by employing FGLS estimator.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 174,
+              "line_end": 174,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "inference",
+          "paper_says": "Significance stars at p < 0.05, 0.01 and 0.001.",
+          "code_does": "The output table uses stars at 0.05, 0.01 and 0.001.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p20.s1",
+              "quote": "* p < 0.05, ** p < 0.01, *** p < 0.001",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 205,
+              "line_end": 205,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "The full ED sample of 23 countries.",
+          "code_does": "Keeps every country with non-missing ED and tracking values. There is no political-orientation filter.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p20.s2",
+              "quote": "ED: M1a=Austria, Belgium, Canada, Chile, Czech Republic, Denmark, Finland, France, Germany, Ireland, Japan, Korea, Netherlands, Norway, Poland, Slovakia, Slovenia, Spain, Sweden, Switzerland, Turkey, United Kingdom, USA.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 179,
+              "line_end": 181,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [
+        {
+          "status": "differs",
+          "dimension": "parameter_model",
+          "paper_says": "Lewis-Linzer FGLS with known sampling-error variance. This estimator weights each observation by the inverse of its total error variance, omega_i^2 + sigma^2.",
+          "code_does": "Estimates sigma^2 with the Lewis-Linzer formula but weights by the inverse square root of omega_i^2 + sigma^2, i.e. the inverse SD rather than the inverse variance. The weights enter as probability weights, so the standard errors are robust sandwich errors rather than FGLS model-based errors.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p10.s10",
+              "quote": "To be precise, the FGLS estimator computed here is the version with known sampling error variance (Lewis and Linzer 2005).",
+              "verbatim": true
+            },
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p7.s7",
+              "quote": "To properly account for both components of the residual, Lewis and Linzer (2005) have proposed the FGLS estimator.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 199,
+              "line_end": 203,
+              "verbatim": true
+            }
+          ],
+          "shared_difference_id": 2
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p9.s6",
+          "quote": "To account for this, Table 4 reports the estimates of M1 twice (M1a and M1b).",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p10.s10",
+          "quote": "To be precise, the FGLS estimator computed here is the version with known sampling error variance (Lewis and Linzer 2005).",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p20.s1",
+          "quote": "M1a M1b M2 Index of tracking 0.02 (0.01) 0.03 (0.02) 0.30* (0.13) 0.37* (0.15) 0.30 (0.20)",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 176,
+          "line_end": 205,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D11",
+      "title": "Table 4, ED M1b: FGLS, tracking only, 18 countries",
+      "paper_description": "ED is regressed on the index of tracking alone using FGLS with known sampling variance. The sample is 18 countries: Canada, Chile, Japan, Korea and the USA are dropped because political orientation is missing. Reported: tracking 0.37* (SE 0.15), constant 2.72, R2 0.28.",
+      "status": "differs",
+      "differing_dimensions": [
+        "parameter_model"
+      ],
+      "summary": "The script contains a matching block (lines 207-237). It restricts the sample to countries with non-missing political orientation, vocational enrolment and vocational specificity, then fits ed3_coef on tracking with FGLS-type weights. The outcome, predictor and sample match the paper. There are two problems with the estimator. First, the residuals used to estimate sigma^2 come from a regression that also includes vocational enrolment and specificity, while the trace term and degrees of freedom use a two-column X matrix (tracking plus a constant). The variance estimate therefore does not belong to the fitted model. Second, as in M1a, the weights are inverse SDs rather than inverse variances and enter as probability weights, which gives robust standard errors.",
+      "shared_difference_ids": [
+        2,
+        3
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The outcome is ED and the only predictor is the index of tracking.",
+          "code_does": "The final regression has ed3_coef as the outcome and tracking as the only predictor.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p4.s10",
+              "quote": "M1 that only includes the index of tracking",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 235,
+              "line_end": 235,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "A linear regression estimated by FGLS.",
+          "code_does": "Fits a weighted linear regression with weights from a two-step variance estimate.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p9.s8",
+              "quote": "All the estimates of ED reported in Table 4 are estimated by employing FGLS estimator.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 233,
+              "line_end": 235,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "differs",
+          "dimension": "parameter_model",
+          "paper_says": "Lewis-Linzer FGLS with known sampling-error variance for the tracking-only model, weighting by the inverse total error variance.",
+          "code_does": "Takes sigma^2 from the residuals of a regression on tracking, vocational enrolment and specificity, but computes the trace term and N-k from a tracking-plus-constant X with k=2. It then weights by the inverse square root of omega_i^2 + sigma^2 as a probability weight, which gives robust standard errors.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p10.s10",
+              "quote": "To be precise, the FGLS estimator computed here is the version with known sampling error variance (Lewis and Linzer 2005).",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 211,
+              "line_end": 214,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 225,
+              "line_end": 235,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "inference",
+          "paper_says": "Significance stars at p < 0.05, 0.01 and 0.001.",
+          "code_does": "The output table uses stars at 0.05, 0.01 and 0.001.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p20.s1",
+              "quote": "* p < 0.05, ** p < 0.01, *** p < 0.001",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 237,
+              "line_end": 237,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "18 countries, dropping the five with missing political orientation.",
+          "code_does": "Keeps the estimation sample of a regression run only on countries with non-missing political orientation, which gives the M2 sample.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p9.s4",
+              "quote": "the indicator of political orientation of policy makers is only available for 18 of these countries",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 211,
+              "line_end": 213,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p9.s5",
+          "quote": "Specifically, the five countries excluded are: Canada, Chile, Japan, Korea, and the USA.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p20.s3",
+          "quote": "(Excluded from M1b and M2 because missing on political orientation)",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 207,
+          "line_end": 237,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D12",
+      "title": "Table 4, ED M2: FGLS, tracking plus confounders, 18 countries",
+      "paper_description": "ED is regressed on the index of tracking, vocational enrolment, vocational specificity and political orientation using FGLS on 18 countries. Reported: tracking 0.30 (SE 0.20), not significant; vocational enrolment 0.42; political orientation 0.49; constant 2.24; R2 0.38. Table 1 labels this model M2a.",
+      "status": "differs",
+      "differing_dimensions": [
+        "parameter_model"
+      ],
+      "summary": "The script contains a matching block (lines 239-269). It drops cases with missing values on any of the four predictors, which gives the 18 countries with political orientation. It estimates sigma^2 from the residuals of the same four-predictor model using the Lewis-Linzer formula, then fits the weighted regression. The predictors, sample and star thresholds match the paper. The weighting step differs: each country is weighted by the inverse square root of omega_i^2 + sigma^2 rather than the inverse variance, and the weights enter as probability weights, which gives robust standard errors. This departs from the Lewis-Linzer FGLS estimator the paper cites.",
+      "shared_difference_ids": [
+        2
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The outcome is ED. The predictors are tracking, vocational enrolment, vocational specificity and political orientation of policy makers.",
+          "code_does": "Regresses ed3_coef on tracking, vocational, specificity and pol.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p5.s1",
+              "quote": "vocational enrolment and specificity (which jointly measure vocational orientation) and political ideology of policy makers.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 267,
+              "line_end": 267,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "A linear regression estimated by FGLS.",
+          "code_does": "Fits a weighted linear regression with weights from a two-step variance estimate.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p9.s8",
+              "quote": "All the estimates of ED reported in Table 4 are estimated by employing FGLS estimator.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 265,
+              "line_end": 267,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "inference",
+          "paper_says": "Significance stars at p < 0.05, 0.01 and 0.001; tracking is reported as not significant.",
+          "code_does": "The output table uses stars at 0.05, 0.01 and 0.001.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p20.s1",
+              "quote": "* p < 0.05, ** p < 0.01, *** p < 0.001",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 269,
+              "line_end": 269,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "18 countries; Canada, Chile, Japan, Korea and the USA are dropped for missing political orientation.",
+          "code_does": "Uses listwise deletion on the four-predictor model, so countries without pol are dropped.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p20.s3",
+              "quote": "(Excluded from M1b and M2 because missing on political orientation)",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 243,
+              "line_end": 245,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [
+        {
+          "status": "differs",
+          "dimension": "parameter_model",
+          "paper_says": "Lewis-Linzer FGLS with known sampling-error variance. Observations are weighted by the inverse of the total error variance, omega_i^2 + sigma^2.",
+          "code_does": "Estimates sigma^2 correctly from the same model's residuals, but weights by the inverse square root of omega_i^2 + sigma^2 (inverse SD, not inverse variance). The weights enter as probability weights, so the standard errors are robust sandwich errors rather than FGLS model-based errors.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p10.s10",
+              "quote": "To be precise, the FGLS estimator computed here is the version with known sampling error variance (Lewis and Linzer 2005).",
+              "verbatim": true
+            },
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p7.s7",
+              "quote": "To properly account for both components of the residual, Lewis and Linzer (2005) have proposed the FGLS estimator.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 263,
+              "line_end": 267,
+              "verbatim": true
+            }
+          ],
+          "shared_difference_id": 2
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p10.s5",
+          "quote": "as soon as policy orientation of policy makers and vocational orientation are added to the model specification (see M2), the size of the tracking coefficient shrinks and loses its statistical significance.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p17.s3",
+          "quote": "Replication models Linear, OLS with Efron Standard Errors Linear, FGLS Replication findings Not SS (M1a) 0.03 (0.02) Positive Not SS (M2a) 0.30 (0.20)",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 239,
+          "line_end": 269,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D13",
+      "title": "Robustness: Table 4 models using the latest version of the tracking index",
+      "paper_description": "Re-estimates the Table 4 models (OE M1/M2 with OLS and Efron SEs; ED M1a/M1b/M2 with FGLS) using Bol's latest tracking index (bw-educsysdata-v4), which covers more countries. Models are available on request. Results are reported as consistent, with a slightly larger tracking effect (β = 0.32).",
+      "status": "differs",
+      "differing_dimensions": [
+        "parameter_model"
+      ],
+      "summary": "The script re-runs the Table 4 specifications with a variable named boltracking in place of tracking. For OE it fits OLS with HC3 standard errors for M1 (tracking only) and M2 (adding vocational enrolment, specificity and political orientation). It also fits an extra model using the alternative political measure pol_r. For ED it runs the same known-variance FGLS routine for M1a (all countries), M1b (countries with political orientation) and M2 (full model). The specifications, estimators and samples match the paper's description. The script cannot confirm that boltracking comes from the v4 spreadsheet, but its name and its use as a drop-in replacement for tracking fit the paper's description.",
+      "shared_difference_ids": [
+        2,
+        3
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The Table 4 models are re-estimated with Bol's latest tracking index replacing the 2013 index. The covariates stay the same.",
+          "code_does": "boltracking replaces tracking in every OE and ED Table 4 specification. The covariates (vocational enrolment, specificity and political orientation) are unchanged.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p10.s7",
+              "quote": "I also employ the latest version of the index of tracking that was built by Bol",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 88,
+              "line_end": 88,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 633,
+              "line_end": 633,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "OE models use OLS with Efron heteroscedasticity-robust SEs. ED models use FGLS with known sampling error variance.",
+          "code_does": "OE uses OLS with HC3 (jackknife-type, Efron) SEs. ED uses a manual Lewis–Linzer FGLS with weights equal to 1/sqrt(omega^2 + sigma^2).",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p8.s10",
+              "quote": "As a consequence, I estimate linear OLS models by computing Efron heteroscedastic standard errors.",
+              "verbatim": true
+            },
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p9.s8",
+              "quote": "All the estimates of ED reported in Table 4 are estimated by employing FGLS estimator.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 86,
+              "line_end": 86,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 628,
+              "line_end": 633,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Same samples as Table 4: 23 countries for OE and ED M1a, and 18 countries with political orientation for ED M1b and M2.",
+          "code_does": "ED M1a uses every country with the DV and the index. ED M1b and M2 are restricted to countries with non-missing political orientation, selected through the full-model regression. OE uses listwise deletion within each model.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p9.s4",
+              "quote": "the indicator of political orientation of policy makers is only available for 18 of these countries",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 577,
+              "line_end": 579,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p10.s7",
+          "quote": "As additional robustness checks, I also employ the latest version of the index of tracking that was built by Bol as it includes more countries than the ones in the 2013 article.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p10.s9",
+          "quote": "All these additional models (available upon request) report consistent results (with the index of tracking having a slightly bigger effect size now β = 0.32).",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 86,
+          "line_end": 93,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 541,
+          "line_end": 571,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 573,
+          "line_end": 635,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D14",
+      "title": "Robustness: Table 4 models, dropping one country at a time",
+      "paper_description": "Re-estimates the Table 4 models (OE M1 and M2; ED M1a, M1b and M2), dropping one country at a time. Results are reported as sensitive to dropping France, or Switzerland (M2 only), for OE. For ED they are sensitive to dropping several countries for M1a, Austria, the Czech Republic or Norway for M1b, and the Netherlands or Turkey for M2.",
+      "status": "differs",
+      "differing_dimensions": [
+        "parameter_model"
+      ],
+      "summary": "Some evidence could not be verified. See the individual dimensions.",
+      "shared_difference_ids": [
+        2,
+        3
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "M1 contains tracking only. M2 adds vocational enrolment, specificity and political orientation.",
+          "code_does": "The loops fit a tracking-only model and a model with tracking, vocational, specificity and pol, for both outcomes.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 46,
+              "line_end": 46,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "unverified",
+          "dimension": "test",
+          "paper_says": "—",
+          "code_does": "—",
+          "note": "The quote could not be verified at the cited code location.",
+          "paper_evidence": [],
+          "code_evidence": []
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Each Table 4 model is re-run with one country excluded at a time.",
+          "code_does": "It loops over the 23 OE countries, the 23 ED countries (M1a) and the 18 ED countries with political orientation (M1b and M2). Each iteration excludes one country.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p10.s10",
+              "quote": "The final set of sensitivity checks are run by excluding a country at the time",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 43,
+              "line_end": 45,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 306,
+              "line_end": 311,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p10.s10",
+          "quote": "The final set of sensitivity checks are run by excluding a country at the time",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p11.s3",
+          "quote": "Respectively, the country at stake is either France and Switzerland-only M2- for OE and Austria, Belgium, Czech Republic, Denmark, Germany, Norway, Slovakia, Spain (M1a), Austria, Czech Republic, Norway (M1b), Netherlands and Turkey (M2) for ED.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 40,
+          "line_end": 48,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 271,
+          "line_end": 304,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 306,
+          "line_end": 367,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D15",
+      "title": "Robustness: Table 4 models without decentralized education systems",
+      "paper_description": "Re-estimates the Table 4 models without countries that have decentralized education systems (Belgium, Germany, Switzerland, the UK and the USA, where they are in the sample). Findings are reported to hold, except for ED model M1a.",
+      "status": "differs",
+      "differing_dimensions": [
+        "parameter_model"
+      ],
+      "summary": "For OE the script drops Belgium, Germany, Switzerland and the UK (the USA is not in the OE sample) and fits OLS with HC3 SEs for M1 and M2. For ED it drops all five countries and fits FGLS for M1a (all remaining countries), M1b (restricted to non-missing political orientation) and M2. This matches the paper's description.",
+      "shared_difference_ids": [
+        2,
+        3
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The Table 4 specifications are used: M1 contains tracking only, and M2 adds vocational enrolment, specificity and political orientation.",
+          "code_does": "It fits a tracking-only model and a model with tracking, vocational, specificity and pol, for both outcomes.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 54,
+              "line_end": 54,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "The Table 4 estimators are used: OLS with Efron SEs for OE and FGLS for ED.",
+          "code_does": "OE uses OLS with HC3 SEs. ED uses the manual known-variance FGLS weighting.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 393,
+              "line_end": 398,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Belgium, Germany, Switzerland, the UK and the USA are excluded wherever they are in the analytical sample.",
+          "code_does": "OE excludes Belgium, Germany, Switzerland and the UK (the USA is absent from OE). All three ED models exclude the same four plus the USA. M1b and M2 also require non-missing political orientation.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-003-pdf",
+              "passage": "sec1.p10.s10",
+              "quote": "by excluding countries whose education system is decentralized (i.e., Belgium, Germany, Switzerland, the UK",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 52,
+              "line_end": 54,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/003/replication.do",
+              "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+              "line_start": 406,
+              "line_end": 406,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p10.s10",
+          "quote": "by excluding countries whose education system is decentralized (i.e., Belgium, Germany, Switzerland, the UK",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p11.s1",
+          "quote": "and the USA-when included in the analytical sample).",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "passage": "sec1.p11.s4",
+          "quote": "In the latter test instead, findings hold except for the ED analysis, M1a model.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 50,
+          "line_end": 56,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 369,
+          "line_end": 401,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 434,
+          "line_end": 464,
+          "verbatim": true
+        }
+      ]
+    }
+  ],
+  "data_corrections": [],
+  "code_only": [
+    {
+      "id": "C01",
+      "title": "Alternative political-orientation measure covering 1970–2000 (pol_r)",
+      "kind": "variant",
+      "dimension": "variable",
+      "description": "The paper builds political orientation from ParlGov for 1900–1935 only. The script also fits the OE M2 model with an alternative variable, pol_r, which the script labels 1970–2000. It does this with both the original and the newer tracking index. For ED it fits FGLS models (tracking only on the restricted sample, and the full M2) with pol_r, again with both indices. The paper mentions no later-period measure and no results from it.",
+      "code_evidence": [
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 35,
+          "line_end": 36,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 90,
+          "line_end": 91,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 709,
+          "line_end": 714,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 770,
+          "line_end": 770,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 833,
+          "line_end": 833,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "title": "Newer tracking index applied to the checks of the original WLS models",
+      "kind": "variant",
+      "dimension": "variable",
+      "description": "The paper says the latest version of Bol's tracking index was used as a robustness check on the Table 4 models. The script also reruns the original WLS check models (OE M3/M4 and ED M5/M6) with this index. These results are not described in the paper.",
+      "code_evidence": [
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 78,
+          "line_end": 81,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 166,
+          "line_end": 169,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "title": "Negative estimates of the extra residual variance set to zero in FGLS",
+      "kind": "step",
+      "dimension": "parameter_model",
+      "description": "In every FGLS model the estimated residual variance beyond sampling error is set to zero whenever the formula gives a negative value. The weights then rest on the sampling variances alone. The paper does not mention this rule.",
+      "code_evidence": [
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 199,
+          "line_end": 200,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/003/replication.do",
+          "sha256": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+          "line_start": 263,
+          "line_end": 264,
+          "verbatim": true
+        }
+      ]
+    }
+  ]
+}

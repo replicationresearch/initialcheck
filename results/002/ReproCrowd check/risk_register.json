@@ -1,0 +1,203 @@
+{
+  "package": "r2-002",
+  "title": "",
+  "audit_date": "2027-01-01",
+  "engine": "ReproCrowd 0.2.0",
+  "source": "ReproCrowd reproducibility",
+  "judged_by": "Judged by AI",
+  "rules": "ReproCrowd verdict, comparison, attempts and descriptive policies as recorded in each file; severities from _tools/import_reprocrowd.py",
+  "main_results": null,
+  "main_results_suggested": [
+    "T015",
+    "T016",
+    "T017",
+    "T018",
+    "T025",
+    "T026",
+    "T027",
+    "T028"
+  ],
+  "checks": {
+    "computational": {
+      "assessed": true,
+      "package_status": "reproduced_original",
+      "label": "Reproduced (unmodified author code)",
+      "judged_by": "Judged by AI",
+      "counts": {
+        "verified": 9,
+        "verified_within_rounding": 1,
+        "different_specification": 0,
+        "unverifiable_blocked": 18,
+        "failed_verification": 0
+      },
+      "sign_convention_only": 0,
+      "contrast_direction_unclear": 0,
+      "total_targets": 28,
+      "main_results_not_checked": [],
+      "summary": "Computational: Reproduced (unmodified author code) (Judged by AI): 10 of 10 checked results reproduced, 0 did not, 18 not checked."
+    },
+    "descriptive": {
+      "assessed": true,
+      "counts": {
+        "consistent": 7,
+        "differs": 2,
+        "not_found_in_code": 0,
+        "unclear": 0,
+        "shared_differences": 2
+      },
+      "coverage_complete": true,
+      "summary": "Descriptive (advisory): 2 discrepancies affecting 2 of 9 analyses (2 shared by several analyses, 0 specific to one analysis); 7 consistent (4 additional code observations)."
+    },
+    "recreation": {
+      "assessed": true,
+      "blinding_status": "partial",
+      "revisions": 0,
+      "first_attempt": "15 of 25 matched",
+      "latest": "15 of 25 matched",
+      "sign_convention_only": 0,
+      "summary": "Recreation: first attempt (partly blinded): 15 of 25 matched."
+    }
+  },
+  "findings": [
+    {
+      "id": "RC-D-SHARED-1",
+      "severity": "P2",
+      "category": "Descriptive / inference",
+      "title": "Paper and code differ (inference), affecting 2 analyses",
+      "status": "open",
+      "detail": "Paper: A multiverse result counts as statistically significant when its confidence interval excludes zero. The paper reports that no interval excluded zero in either study.\n\nCode: The multiverse script labels a specification 'Significant' only when the lower confidence limit is above zero. An interval lying entirely below zero would be labelled non-significant. This label sets the point colours in both the original and the replication specification curves.\n\nAffected analyses: D08, D09",
+      "source_hash": "f4a420868b94a638"
+    },
+    {
+      "id": "RC-D-SHARED-2",
+      "severity": "P2",
+      "category": "Descriptive / inference",
+      "title": "Paper and code differ (inference), affecting 2 analyses",
+      "status": "open",
+      "detail": "Paper: The captions of Figures 2 and 3 say the error bars show 95% confidence intervals.\n\nCode: For the Bonferroni specifications, the scripts compute g intervals with alpha = 0.0167, which gives 98.33% intervals. The multiverse script plots these alongside the 95% intervals, so about half of the non-pooled error bars in each figure are 98.33% intervals, not 95%.\n\nAffected analyses: D08, D09",
+      "source_hash": "5e350ad58d779182"
+    },
+    {
+      "id": "RC-C-BLOCKED-T014",
+      "severity": "P3",
+      "category": "Computational / not computed by code",
+      "title": "Not checked (not computed by the authors' code): 1 result",
+      "status": "open",
+      "detail": "The paper reports these values, but no shared script computes or prints them (ReproCrowd's assistant; check before asking the authors).\n\n- None of the indexed outputs contains a familywise false-positive rate (1 - 0.95^3) for three independent outcomes. The analysis tables report only per-outcome t-tests, Hedges' g, and Holm/Bonferroni-adjusted p values.\n\n- T014 (Maximum familywise false positive rate for a disjoint claim across three independent outcomes at alpha = 5%)",
+      "targets": [
+        "T014"
+      ],
+      "source_hash": "f09a66451b1dae5b"
+    },
+    {
+      "id": "RC-D-004",
+      "severity": "P3",
+      "category": "Descriptive / unreported analyses",
+      "title": "3 analyses or variants in the code that the paper does not report",
+      "status": "open",
+      "detail": "- C01 Pairwise z-tests comparing Hedges' g between outcome measures: In all four analysis scripts (2013 and 2015, with and without corrections), the code estimates a standard error for each outcome's Hedges' g from its interval width.\n- C03 Foody et al. (2013) anxiety trajectories plotted beside the negative-control studies: The comparison script builds a second panel.\n- C04 Median, minimum and maximum Hedges' g summary for each multiverse: For both the original study and the replication, the multiverse script tabulates the median, minimum and maximum Hedges' g across all specifications.",
+      "source_hash": "cf114c5b91c48895"
+    },
+    {
+      "id": "RC-R-001",
+      "severity": "P3",
+      "category": "Recreation",
+      "title": "Recreation: first attempt (partly blinded): 15 of 25 matched",
+      "status": "open",
+      "detail": "Recreation rebuilds the analysis from the paper's methods and the shared data, without the authors' code. The first attempt is written blind (the reported results are hidden); informed revisions then see the comparison and must give a reason for each change. The question is whether a consistent, justifiable reading of the methods yields the reported results.\n\nFirst attempt: partly blinded (a hidden or short value was visible to the agent); 15 of 25 matched.\n\nNot recovered in the latest comparison:\n- T001 (Hedges' g for spontaneous recovery of anxiety (post-induction vs post-delay) in the no-intervention condition of Rachman et al. (1996)): paper 3.24, ReproCrowd —\n- T002 (Lower bound of the 95% CI for Hedges' g, spontaneous recovery, Rachman et al. (1996)): paper 2.51, ReproCrowd —\n- T003 (Upper bound of the 95% CI for Hedges' g, spontaneous recovery, Rachman et al. (1996)): paper 3.97, ReproCrowd —\n- T004 (Hedges' g for spontaneous recovery of anxiety (post-induction vs post-delay) in the no-intervention condition of van den Hout et al. (2002)): paper 1.17, ReproCrowd —\n- T005 (Lower bound of the 95% CI for Hedges' g, spontaneous recovery, van den Hout et al. (2002)): paper 0.69, ReproCrowd —\n- T006 (Upper bound of the 95% CI for Hedges' g, spontaneous recovery, van den Hout et al. (2002)): paper 1.64, ReproCrowd —\n- T007 (Figure 1: Mean anxiety VAS with 95% CIs at baseline, post-induction and post-delay in no-intervention control conditions of Rachman et al. (1996) and van den Hout et al. (2002)): paper (figure), ReproCrowd —\n- T011 (Foody et al. (2015) 6x2 RM-ANOVA interaction p value for discomfort): paper .94, ReproCrowd 0.88\n- T012 (Foody et al. (2015) 6x2 RM-ANOVA interaction p value for anxiety): paper .67, ReproCrowd 0.47\n- T013 (Foody et al. (2015) 6x2 RM-ANOVA interaction p value for stress): paper .47, ReproCrowd 0.06\n- T022 (Maximum discrepancy between post-intervention means extracted from plots and those computed from baseline plus reported change scores (0-100 scale)): paper < 0.6, ReproCrowd 1.2024529131953 (unrounded)",
+      "source_hash": "d97c3bdfe3780ee5"
+    },
+    {
+      "id": "RC-C-001",
+      "severity": "NOTE",
+      "category": "Computational",
+      "title": "Computational: Reproduced (unmodified author code) (Judged by AI): 10 of 10 checked results reproduced, 0 did not, 18 not checked",
+      "status": "open",
+      "detail": "ReproCrowd's Computational verdict (reprocrowd-verdict/4): Reproduced (unmodified author code). All checked results reproduced.\n\nJudged by AI: the verdict rests on model-made decisions (mappings, repairs, blockers) that a person has not reviewed, unless it says Judged by a person.\n\nResults: 28 selected; 9 reproduced exactly, 1 within rounding, 0 did not reproduce, 0 computed to a different specification, 18 could not be checked.\n\n10 of 28 selected results were checked, so the verdict covers a part of the paper.",
+      "source_hash": "e1aad5c6a7d75f8f"
+    },
+    {
+      "id": "RC-C-BLOCKED-T001",
+      "severity": "NOTE",
+      "category": "Computational / not checked",
+      "title": "Not checked (no mapping to the code's output): 14 results",
+      "status": "open",
+      "detail": "ReproCrowd could not check these results: no mapping to the code's output. This is a limit of the automated check, not a problem with the submission.\n\n- T001 (Hedges' g for spontaneous recovery of anxiety (post-induction vs post-delay) in the no-intervention condition of Rachman et al. (1996))\n- T002 (Lower bound of the 95% CI for Hedges' g, spontaneous recovery, Rachman et al. (1996))\n- T003 (Upper bound of the 95% CI for Hedges' g, spontaneous recovery, Rachman et al. (1996))\n- T004 (Hedges' g for spontaneous recovery of anxiety (post-induction vs post-delay) in the no-intervention condition of van den Hout et al. (2002))\n- T005 (Lower bound of the 95% CI for Hedges' g, spontaneous recovery, van den Hout et al. (2002))\n- T006 (Upper bound of the 95% CI for Hedges' g, spontaneous recovery, van den Hout et al. (2002))\n- T008 (Original Foody et al. (2013) RM-ANOVA time x condition interaction p value for stress)\n- T009 (Original Foody et al. (2013) RM-ANOVA time x condition interaction p value for discomfort)\n- T010 (Original Foody et al. (2013) RM-ANOVA time x condition interaction p value for anxiety)\n- T011 (Foody et al. (2015) 6x2 RM-ANOVA interaction p value for discomfort)\n- T012 (Foody et al. (2015) 6x2 RM-ANOVA interaction p value for anxiety)\n- T013 (Foody et al. (2015) 6x2 RM-ANOVA interaction p value for stress)\n- T022 (Maximum discrepancy between post-intervention means extracted from plots and those computed from baseline plus reported change scores (0-100 scale))\n- T023 (Number of analytic-choice specifications in the multiverse analysis)",
+      "targets": [
+        "T001",
+        "T002",
+        "T003",
+        "T004",
+        "T005",
+        "T006",
+        "T008",
+        "T009",
+        "T010",
+        "T011",
+        "T012",
+        "T013",
+        "T022",
+        "T023"
+      ],
+      "source_hash": "38f36db10ffe9ae4"
+    },
+    {
+      "id": "RC-C-BLOCKED-T007",
+      "severity": "NOTE",
+      "category": "Computational / not checked",
+      "title": "Not checked (figure awaiting a person's visual check): 3 results",
+      "status": "open",
+      "detail": "ReproCrowd could not check these results: figure awaiting a person's visual check. This is a limit of the automated check, not a problem with the submission.\n\n- T007 (Figure 1: Mean anxiety VAS with 95% CIs at baseline, post-induction and post-delay in no-intervention control conditions of Rachman et al. (1996) and van den Hout et al. (2002))\n- T025 (Figure 2: Multiverse plot of Hedges' g (95% CIs) for hierarchy vs distinction at post-intervention, original study (Foody et al., 2013))\n- T026 (Figure 3: Multiverse plot of Hedges' g (95% CIs) for hierarchy vs distinction at post-intervention, direct replication (Foody et al., 2015))",
+      "targets": [
+        "T007",
+        "T025",
+        "T026"
+      ],
+      "source_hash": "e9699f9bce2e145d"
+    },
+    {
+      "id": "RC-D-001",
+      "severity": "NOTE",
+      "category": "Descriptive",
+      "title": "Descriptive (advisory): 2 discrepancies affecting 2 of 9 analyses (2 shared by several analyses, 0 specific to one analysis); 7 consistent (4 additional code observations).",
+      "status": "open",
+      "detail": "2 discrepancies affecting 2 of 9 analyses (2 shared by several analyses, 0 specific to one analysis); 7 consistent (4 additional code observations).\n\nOpt-in LLM-assisted descriptive reproducibility check comparing the paper's methods narrative against the authors' scripts in inputs/ along the seven dimensions of Cummins, Elson & DeVito (2026). Decision support for a human reviewer; does not alter comparison.json, verdict.json, or interpretation.json, and is not peer review or a certificate of scientific validity.\n\nModel: claude-opus-5-5.",
+      "source_hash": "17274aa8818670f0"
+    }
+  ],
+  "summary_counts": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 2,
+    "P3": 3,
+    "NOTE": 4,
+    "total": 9
+  },
+  "reports": [
+    "ReproCrowd check/original_code/report.html",
+    "ReproCrowd check/recreation/report.html"
+  ],
+  "copied_files": [
+    "original_code/report.html",
+    "original_code/descriptive.json",
+    "original_code/evidence/execution.json",
+    "original_code/outputs/figures/T007.pdf",
+    "original_code/outputs/figures/T025.pdf",
+    "original_code/outputs/figures/T026.pdf",
+    "original_code/verdict.json",
+    "recreation/report.html",
+    "recreation/evidence/execution.json",
+    "recreation/outputs/figures/T025.png",
+    "recreation/outputs/figures/T026.png"
+  ],
+  "dead_links": [
+    "original_code/report.html -> interpretation.json",
+    "original_code/report.html -> llm-calls/interpretation-20270101T210909-a578/prompt.txt",
+    "recreation/report.html -> evidence/run.log"
+  ],
+  "generated_summaries": {
+    "ReproCrowd check/original_code/report.html": "Computational: Reproduced (unmodified author code) (Judged by AI): 10 of 10 checked results reproduced, 0 did not, 18 not checked. Descriptive (advisory): 2 discrepancies affecting 2 of 9 analyses (2 shared by several analyses, 0 specific to one analysis); 7 consistent (4 additional code observations).",
+    "ReproCrowd check/recreation/report.html": "Recreation: first attempt (partly blinded): 15 of 25 matched."
+  },
+  "comparison_only": "Run on 1–2 January 2027 to compare ReproCrowd with ReproAI; not part of the editorial assessment."
+}

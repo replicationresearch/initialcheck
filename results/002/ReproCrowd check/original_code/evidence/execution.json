@@ -1,0 +1,796 @@
+{
+  "schema_version": "1",
+  "track": "original_code",
+  "run": {
+    "id": "job-20270101-205842-1880",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": "2027-01-01T20:58:42.700552+00:00",
+    "finished_at": "2027-01-01T20:58:43+00:00",
+    "command": "Re-extract from job-20270101-205605-3e28",
+    "template": null,
+    "code_context": "macos_sandbox_exec",
+    "assistants": [
+      {
+        "id": "job-20270101-205302-ed00",
+        "code_context": "macos_sandbox_exec"
+      },
+      {
+        "id": "job-20270101-205606-f5d2",
+        "code_context": "macos_sandbox_exec"
+      }
+    ]
+  },
+  "stale": [],
+  "added_since_run": [],
+  "stale_hashes": {},
+  "results_match_run": true,
+  "determinism": {
+    "runs": 2,
+    "status": "identical",
+    "differences": [],
+    "summary": "13 extracted claims match exactly."
+  },
+  "isolation": {
+    "network_denied_by": "sandbox",
+    "clean_home": true,
+    "tz": "UTC",
+    "locale": "C.UTF-8",
+    "runtime_caches": [],
+    "platform": "darwin",
+    "backend": "macos_sandbox_exec",
+    "confined": true,
+    "fs_write_confined": true,
+    "home_read_denied": true,
+    "localhost_allowed": false,
+    "override_unconfined": false,
+    "requested_policy": "sandboxed",
+    "residual_risks": [
+      "Host files outside the explicit read denials remain readable.",
+      "Explicitly allowed libraries are readable and can load native code.",
+      "Process-group cleanup cannot attribute a reparented child in a new session."
+    ]
+  },
+  "code_origin": "authors_code",
+  "targets": [
+    {
+      "target": "T001",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p10.s10"
+        }
+      ],
+      "step_evidence": "not_extracted",
+      "level": "process"
+    },
+    {
+      "target": "T002",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p10.s10"
+        }
+      ],
+      "step_evidence": "not_extracted",
+      "level": "process"
+    },
+    {
+      "target": "T003",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p10.s10"
+        }
+      ],
+      "step_evidence": "not_extracted",
+      "level": "process"
+    },
+    {
+      "target": "T004",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p10.s10"
+        }
+      ],
+      "step_evidence": "not_extracted",
+      "level": "process"
+    },
+    {
+      "target": "T005",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p10.s10"
+        }
+      ],
+      "step_evidence": "not_extracted",
+      "level": "process"
+    },
+    {
+      "target": "T006",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p10.s10"
+        }
+      ],
+      "step_evidence": "not_extracted",
+      "level": "process"
+    },
+    {
+      "target": "T007",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p10.s12"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p10.s13"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p10.s14"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "code/comparisons with previous publications/analysis/plots/recreated compared to negative controls.pdf",
+      "artifact_sha256": "sha256:526ff9c6d97c2e096dbc52b5fe77e7f677c8b2ea5ee5fa0cbd25a7ef5399559d",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T008",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s8"
+        }
+      ],
+      "step_evidence": "not_extracted",
+      "level": "process"
+    },
+    {
+      "target": "T009",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s8"
+        }
+      ],
+      "step_evidence": "not_extracted",
+      "level": "process"
+    },
+    {
+      "target": "T010",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s8"
+        }
+      ],
+      "step_evidence": "not_extracted",
+      "level": "process"
+    },
+    {
+      "target": "T011",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s9"
+        }
+      ],
+      "step_evidence": "not_extracted",
+      "level": "process"
+    },
+    {
+      "target": "T012",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s9"
+        }
+      ],
+      "step_evidence": "not_extracted",
+      "level": "process"
+    },
+    {
+      "target": "T013",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s9"
+        }
+      ],
+      "step_evidence": "not_extracted",
+      "level": "process"
+    },
+    {
+      "target": "T014",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s18"
+        }
+      ],
+      "step_evidence": "not_extracted",
+      "level": "process"
+    },
+    {
+      "target": "T015",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s20"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "code/foody et al 2013 publication/analysis/analysis_no_corrections.html",
+      "artifact_sha256": "sha256:dbf2d4223adf4b4a9c9183438f5719e92b2cacc9192908a0ea7287f85eb64ec7",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T016",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s20"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "code/foody et al 2013 publication/analysis/analysis_no_corrections.html",
+      "artifact_sha256": "sha256:dbf2d4223adf4b4a9c9183438f5719e92b2cacc9192908a0ea7287f85eb64ec7",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T017",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s20"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "code/foody et al 2013 publication/analysis/analysis_no_corrections.html",
+      "artifact_sha256": "sha256:dbf2d4223adf4b4a9c9183438f5719e92b2cacc9192908a0ea7287f85eb64ec7",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T018",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s20"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s22"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "code/foody et al 2013 publication/analysis/analysis_no_corrections.html",
+      "artifact_sha256": "sha256:dbf2d4223adf4b4a9c9183438f5719e92b2cacc9192908a0ea7287f85eb64ec7",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T019",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p5.s15"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p16.s6"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "code/foody et al 2013 publication/analysis/tables/table_1.csv",
+      "artifact_sha256": "sha256:2200f1a282d3997d7ca7b1e442e719cfbffa3180d27e2989f576e00e713d8831",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T020",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p5.s19"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p16.s8"
+        }
+      ],
+      "step": "E06",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "code/foody et al 2015 publication/analysis/tables/table_1.csv",
+      "artifact_sha256": "sha256:6079455fcb0c6610e7ee9fbde68b82974d3718ba553c810d6b823779c4285293",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T021",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s6"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "code/foody et al 2013 publication/analysis/analysis_no_corrections.html",
+      "artifact_sha256": "sha256:dbf2d4223adf4b4a9c9183438f5719e92b2cacc9192908a0ea7287f85eb64ec7",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T022",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p16.s13"
+        }
+      ],
+      "step_evidence": "not_extracted",
+      "level": "process"
+    },
+    {
+      "target": "T023",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p23.s3"
+        }
+      ],
+      "step_evidence": "not_extracted",
+      "level": "process"
+    },
+    {
+      "target": "T024",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p23.s7"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "code/foody et al 2013 publication/analysis/tables/table_3.csv",
+      "artifact_sha256": "sha256:dda40e38a13bd1c222134b60b0a92f9d7d6942991b368795a80ecf7750d5b8ec",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T025",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p18.s1"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p18.s2"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p18.s3"
+        }
+      ],
+      "step": "E08",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "code/multiverse/plots/p_multiverse_original.pdf",
+      "artifact_sha256": "sha256:c10fe3557cb96f5f20fc26dfcead52dc9dae38435aecc6e8d34a580de071d21b",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T026",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p19.s1"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p19.s2"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p19.s3"
+        }
+      ],
+      "step": "E08",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "code/multiverse/plots/p_multiverse_replication.pdf",
+      "artifact_sha256": "sha256:d213e74c9b8b2d8288a690749f9978338fe81b4768e65160e6cef9423e9c8271",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T027",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p23.s9"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p24.s1"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p24.s3"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "code/foody et al 2013 publication/analysis/tables/table_1.csv",
+      "artifact_sha256": "sha256:2200f1a282d3997d7ca7b1e442e719cfbffa3180d27e2989f576e00e713d8831",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T028",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p24.s2"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p24.s3"
+        }
+      ],
+      "step": "E06",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "code/foody et al 2015 publication/analysis/tables/table_1.csv",
+      "artifact_sha256": "sha256:6079455fcb0c6610e7ee9fbde68b82974d3718ba553c810d6b823779c4285293",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    }
+  ],
+  "log_truncated": false,
+  "log_sha256": "sha256:fea12c9765d6251ca64f76da77620e2d725cdd1e4ab7365445cbc855f0d93cf9",
+  "launch_basis": {
+    "inputs/002/README.md": "sha256:37a7e32b019fb5a87da11dcb3835cd581d4a13b6ef4a975faa279700e494d544",
+    "inputs/002/code/comparisons with previous publications/analysis/analysis.Rmd": "sha256:1253c25037d2d03d2895c25db8e4009272938470c56f0ac6727289c3c42f96db",
+    "inputs/002/code/comparisons with previous publications/analysis/analysis.html": "sha256:e7e03d597c9d3915f5d43953527e46bdfc9e96a42422ab67aa640b859a781afc",
+    "inputs/002/code/comparisons with previous publications/analysis/plots/recreated compared to negative controls.pdf": "sha256:b7b69b4811a34d264d4a0f4740018ccc31286d2987d2eb067a332c128c0f9d74",
+    "inputs/002/code/foody et al 2013 publication/analysis/analysis_bonferroni_corrections.Rmd": "sha256:3cfb07f197ae26f3914d7636760529a367b95b0d993b652e39752f729b98c78e",
+    "inputs/002/code/foody et al 2013 publication/analysis/analysis_bonferroni_corrections.html": "sha256:7206528bd6b729bfb39e53b8c7e287719b32c2de4b669935c02f9ec3e2ab3228",
+    "inputs/002/code/foody et al 2013 publication/analysis/analysis_no_corrections.Rmd": "sha256:ef53022635fcbb637b669e0ed4ab983af7ad38e6f92add2d107c936f0a499b76",
+    "inputs/002/code/foody et al 2013 publication/analysis/analysis_no_corrections.html": "sha256:00b918217ce5430f688bcd374d26c61579e4347e89fd1bcadaa5ec17c3465867",
+    "inputs/002/code/foody et al 2013 publication/analysis/plots/effect size comparisons bonferroni.pdf": "sha256:d703080b732adac3d0472bd4ddc8e8827020bdac5a2af918bfdfeb4f93b67dc5",
+    "inputs/002/code/foody et al 2013 publication/analysis/plots/effect size comparisons morris bonferroni.pdf": "sha256:e2be72d112912857ffbd8e1ffc10f4301f6c13393582f4beebe32ae607c18775",
+    "inputs/002/code/foody et al 2013 publication/analysis/plots/effect size comparisons morris.pdf": "sha256:a11a861c94a2b5c5c9b3723b1468f6c2d46b9acf3f46cb0f255a9b4d107a3b57",
+    "inputs/002/code/foody et al 2013 publication/analysis/plots/effect size comparisons.pdf": "sha256:ede88bf7e5643526e1d3bdd6175bca6c4a35349524e51b5d86c7514be64e2ebb",
+    "inputs/002/code/foody et al 2013 publication/analysis/tables/table_1.csv": "sha256:2200f1a282d3997d7ca7b1e442e719cfbffa3180d27e2989f576e00e713d8831",
+    "inputs/002/code/foody et al 2013 publication/analysis/tables/table_1_bonferroni.csv": "sha256:7c007361995c149813253be3fcc52a48a9f3c3ed37c8c8c87899c6083f8a737e",
+    "inputs/002/code/foody et al 2013 publication/analysis/tables/table_2.csv": "sha256:342aabb4879f252d09e83fb7c17bf5f49f5ee03a9a5c4c73ade698f46c34b54d",
+    "inputs/002/code/foody et al 2013 publication/analysis/tables/table_3.csv": "sha256:dda40e38a13bd1c222134b60b0a92f9d7d6942991b368795a80ecf7750d5b8ec",
+    "inputs/002/code/foody et al 2013 publication/analysis/tables/table_3_bonferroni.csv": "sha256:6fbef41bd86b265acbf52dfdf8284109f231781a706a062f231291580bd8f02f",
+    "inputs/002/code/foody et al 2013 publication/processing/processing.Rmd": "sha256:bb4b9517a0f92556f9ef6e95d112fe2860ba0ced32b912178d74d7bc0405174b",
+    "inputs/002/code/foody et al 2013 publication/processing/processing.html": "sha256:a269ff6a1b74455b10f20536af41dea54e99ed611e3b0efbe344d5c3dc2ef759",
+    "inputs/002/code/foody et al 2015 publication/analysis/analysis_bonferroni_corrections.Rmd": "sha256:bb0ecaea558d421d840870f464fddffe6935295060960e99d4178eaafb66069c",
+    "inputs/002/code/foody et al 2015 publication/analysis/analysis_bonferroni_corrections.html": "sha256:62b8845b67acba02001379da4c3319e112c4bd099fe534d93df7b9388a18ff3f",
+    "inputs/002/code/foody et al 2015 publication/analysis/analysis_no_corrections.Rmd": "sha256:f943b675d641c5a842b5a313472fa48486f712da3625b203742edd9fc95b06bc",
+    "inputs/002/code/foody et al 2015 publication/analysis/analysis_no_corrections.html": "sha256:2e0c309dd898a6d329723b308bf30b85a7cf5a3f775ae193a7531775d2bd4c1b",
+    "inputs/002/code/foody et al 2015 publication/analysis/plots/effect size comparisons bonferroni.pdf": "sha256:d8d75938a2cbcd71df1825a178170ee312b9894fa411238800d8e7019757751d",
+    "inputs/002/code/foody et al 2015 publication/analysis/plots/effect size comparisons morris bonferroni.pdf": "sha256:1e76186c2a94c919590b5301db912801f1d25fe5240a2ea71ef270ba46813cac",
+    "inputs/002/code/foody et al 2015 publication/analysis/plots/effect size comparisons morris.pdf": "sha256:ed0e0871071dbd2a98d64e54ba3c445c45124c5b1149898b0ec5eff3c9370f25",
+    "inputs/002/code/foody et al 2015 publication/analysis/plots/effect size comparisons.pdf": "sha256:01c927fa26e7278c6cb8c5477958be8749483e3355bc9af0436b71ef5b3faf76",
+    "inputs/002/code/foody et al 2015 publication/analysis/tables/table_1.csv": "sha256:6079455fcb0c6610e7ee9fbde68b82974d3718ba553c810d6b823779c4285293",
+    "inputs/002/code/foody et al 2015 publication/analysis/tables/table_1_bonferroni.csv": "sha256:f2c3e0eb4aa1a9156b0dfe941c0e4b117b5c3a4c380a46df971d114468fae684",
+    "inputs/002/code/foody et al 2015 publication/analysis/tables/table_2.csv": "sha256:b869987a0028713c0358c7b8bf7ed689a0128f63293016c054d8afb08b4e490c",
+    "inputs/002/code/foody et al 2015 publication/analysis/tables/table_3.csv": "sha256:8569c998c5c696f1cf20a6999b38d972391e366ef4f83feed420c8708c1ada55",
+    "inputs/002/code/foody et al 2015 publication/analysis/tables/table_3_bonferroni.csv": "sha256:94e143e721e5d1f0d1aad6d02e159cbc9f4b5386671d6f29ab0fe6b938991097",
+    "inputs/002/code/foody et al 2015 publication/processing/processing.Rmd": "sha256:1f952164763fd70d74d2e06fe7128d61088cc54aaa012c3f7383be21ea230e1f",
+    "inputs/002/code/foody et al 2015 publication/processing/processing.html": "sha256:f7825560f7d9eac0a884fde2320dd04163448706ef50141ea6f5bfc1e7bbd906",
+    "inputs/002/code/multiverse/multiverse.Rmd": "sha256:cb614985fbfe4919be0976e0d40aeebc8e384b9d0cdf6eb48cb740c190760714",
+    "inputs/002/code/multiverse/multiverse.html": "sha256:657ac310f8dab45d219b3fd84c5a4c9e565773ec717a1f609c06d128d20a70a7",
+    "inputs/002/code/multiverse/plots/p_multiverse_original.pdf": "sha256:df2d9e3894ec29e02dd3fd6896dbf20df6bd3fa33092ae9c5ff1acb50faddb78",
+    "inputs/002/code/multiverse/plots/p_multiverse_replication.pdf": "sha256:dbb080aabc0a332d2a1ff96d762e6e4b7dc081a56482fcfb692e1479325ba2d4",
+    "inputs/002/communication/decision tree.key": "sha256:bfa90f4e985895ec7a465411a3c2fc9bc4894e6f66bdacad769bd8a127b18567",
+    "inputs/002/communication/decision tree.png": "sha256:131ff99e02b9b34eb096ce398b5ae3cbe213775d77a0617838d8a8935ef06d20",
+    "inputs/002/communication/preprint/Hussey - 2026 - a critical reanalysis of Foody et al. 2013.docx": "sha256:cf03421f210fc29b36a56d629192d67d509930acac9dca5422ab3dcd7f535840",
+    "inputs/002/communication/preprint/Hussey - 2026 - a critical reanalysis of Foody et al. 2013.pdf": "sha256:d7932a8239737d38dd7cafc0f872da82441b8713e5be8d325e5925811ade237d",
+    "inputs/002/communication/preprint/supplementary materials I - RM-ANOVA results from Foody et al. 2013, 2015.docx": "sha256:338835c89ef23f5f31e3e8bad53aaa9cc9719e012a165fb0eaf2a47ec60db9bb",
+    "inputs/002/communication/preprint/supplementary materials II - how is foody et al cited.docx": "sha256:6765cc2680562ed1eeb90113a14eb8aa5bff1bfe5f09946f8712c860ed62acbb",
+    "inputs/002/communication/preprint/supplementary materials.docx": "sha256:86473e239d6718c21746a4479068adb9315534bad92a09cd5f40f305e6eea2a4",
+    "inputs/002/communication/preprint/supplementary materials.pdf": "sha256:eb8bca2ac78cbb7145a20a9e3ca7201d4e6c4040d5f33b4e426dd766fc7182f2",
+    "inputs/002/communication/replication research revise and resubmit/Hussey - 2026 - a critical reanalysis of Foody et al. 2013 - with tracked changes.docx": "sha256:0c3f4155f42006160fdafb3002295fefa52b7c5ad011cf99a2d154dd104f1864",
+    "inputs/002/communication/replication research revise and resubmit/response letter.docx": "sha256:55168ecbb79382df323cca05e778f5653614fece481874f4e013b5e8b19fefc7",
+    "inputs/002/communication/replication research submission/cover letter.docx": "sha256:1604ee0517c97ae8ad3bde10715f6b3bc17cec12c2465cd60e06c9f23c8821b1",
+    "inputs/002/communication/replication research submission/cover letter.pdf": "sha256:67471ad74f128e6cb706eb27dbeeb9805b65524af3e549a42bc2561f6a6c69ef",
+    "inputs/002/data/extracted/foody et al 2013 publication/data_extracted_all.csv": "sha256:ecb7401f2632e0088a27d8533932e0f50b6a63e694f1273fc025eeb7a9054fca",
+    "inputs/002/data/extracted/foody et al 2013 publication/notes.txt": "sha256:591b556078b2d9dc24c93a8b2304e0b8bee0daf6f67c3293aa3a5206a217c223",
+    "inputs/002/data/extracted/foody et al 2013 publication/statistical_results.xlsx": "sha256:b049b34cc8ac99761a01a7d98ca572aa041a8e5ae7e580b696ec6df17ce54e73",
+    "inputs/002/data/extracted/foody et al 2013 publication/summary statistics extracted from text.csv": "sha256:f3c9b62e15ab003273eee7e679c2573d22b97984f1ef7b4f4ce13a49cfa41a5e",
+    "inputs/002/data/extracted/foody et al 2013 publication/summary stats extracted from plots/anxiety.csv": "sha256:2b2e4beb4810732a73a6bdc6a8528b5a09602def419a609360e5eae5f914704a",
+    "inputs/002/data/extracted/foody et al 2013 publication/summary stats extracted from plots/anxiety.tar": "sha256:da326523b9b829904de36f5c74d92958a422b4ae9cb231cee73259cebfa0545f",
+    "inputs/002/data/extracted/foody et al 2013 publication/summary stats extracted from plots/discomfort.csv": "sha256:7e2fd9c0474ff4dc41f049191cfa6534353a86ea438b0d3facb822b0fa45eed0",
+    "inputs/002/data/extracted/foody et al 2013 publication/summary stats extracted from plots/discomfort.tar": "sha256:969c2b95b13703bbef837eb9e9bf927762e1aef386e74790f176671630d0265b",
+    "inputs/002/data/extracted/foody et al 2013 publication/summary stats extracted from plots/notes.txt": "sha256:f94b55ff64c263b2b216587b2674031628ff83f210ca4f34317b4bfab98d098b",
+    "inputs/002/data/extracted/foody et al 2013 publication/summary stats extracted from plots/stress.csv": "sha256:1dfeb3275f29a2e6b3b83d078be1a475f6d9e4775da443f4496f6e87be4d6f7a",
+    "inputs/002/data/extracted/foody et al 2013 publication/summary stats extracted from plots/stress.tar": "sha256:7ba05b90faab9d99c47b42f26b6d499ef8de56e15f8ad2b2348847f388071262",
+    "inputs/002/data/extracted/foody et al 2015 publication/data_extracted.xlsx": "sha256:2221118caeaaea227aa27ca8f83ecdfce793da10dbf509679b9f49bb5b63fc3a",
+    "inputs/002/data/processed/foody et al 2013 publication/data_processed.csv": "sha256:b47a4ceb786e40681346f3c67508523132828b661711bf22601218789c876b53",
+    "inputs/002/data/processed/foody et al 2015 publication/data_processed.csv": "sha256:138cdee2f478304eb07dd80f9e432bd160433ff66f3e62e914e289da03ebcb48",
+    "inputs/002/data/raw/foody et al 2013 publication/Foody et al. - 2013 - An Empirical Investigation of Hierarchical versus .pdf": "sha256:7ce1710253a1434ca0ed28c1ce2998ce09f0df80fbd97ad2943f03fe3f05094c",
+    "inputs/002/data/raw/foody et al 2013 publication/anxiety.png": "sha256:4a439190995d694401c776bb8ae6788363d8944deecf11ce24f86fcb9f102856",
+    "inputs/002/data/raw/foody et al 2013 publication/discomfort.png": "sha256:6fc706846f421dfcbea0739ae5fe73f699dbbfc025f6032c37a3b2b2de533755",
+    "inputs/002/data/raw/foody et al 2013 publication/stress.png": "sha256:328ef9fbc8603c00873cf6f3349a4e964f89ea51095c40db00cb0c29d4afd7f6",
+    "original_code.json": "launch2-sha256:418d96a4e0764a9d01b4f471be43f5fe33785a61f571376f4adc28801f9ec847",
+    "results_schema.json": "launch-sha256:455e5853a09309064ff81ef58dce1fabdb0c4b3b7f7a9a40f16a9f5fafd79b3e"
+  },
+  "verdict_summary": {
+    "policy": "reprocrowd-verdict/4",
+    "package_status": "reproduced_original",
+    "reason": "All checked results reproduced.",
+    "total_targets": 28,
+    "counts": {
+      "verified": 9,
+      "verified_within_rounding": 1,
+      "different_specification": 0,
+      "unverifiable_blocked": 18,
+      "failed_verification": 0
+    },
+    "figures_pending_visual": 3,
+    "judged_by": "Judged by AI",
+    "confined": true,
+    "headline": "Reproduced (unmodified author code) · Judged by AI · 10 of 10 checked results reproduced · 0 did not reproduce · 18 not checked",
+    "run_complete": true,
+    "required_scripts": 8,
+    "failed_required_scripts": 0
+  },
+  "environment_snapshot": {
+    "os": "Darwin",
+    "platform": "macOS-26.7-arm64-arm-64bit-Mach-O",
+    "python_version": "3.14.6",
+    "r_version": "R version 4.6.1 (2026-06-24)",
+    "pandoc_available": true,
+    "stata_cli_available": false,
+    "renv_lock_detected": false,
+    "renv_note": "R starts with --vanilla, which skips automatic renv activation.",
+    "installed_libraries": {
+      "r": {
+        "cowplot": "1.2.0",
+        "dplyr": "1.2.1",
+        "forcats": "1.0.1",
+        "ggplot2": "4.0.3",
+        "ggstance": "0.3.7",
+        "ggtext": "0.2.0",
+        "janitor": "2.2.1",
+        "kableExtra": "1.4.1",
+        "knitr": "1.51",
+        "patchwork": "1.3.2",
+        "psych": "2.6.5",
+        "pwr": "1.3-0",
+        "readr": "2.2.0",
+        "readxl": "1.5.0",
+        "scales": "1.4.0",
+        "scrutiny": "1.0.0",
+        "statcheck": "1.5.0",
+        "stringr": "1.6.0",
+        "tidyr": "1.3.2",
+        "tidyverse": "2.0.0"
+      },
+      "python": {}
+    },
+    "dependency_install_scope": "isolated",
+    "isolated_libraries": {
+      "r": {
+        "ggstance": "0.3.7",
+        "ggtext": "0.2.0",
+        "gridtext": "0.1.6",
+        "janitor": "2.2.1",
+        "png": "0.1-9",
+        "roundwork": "0.2.0",
+        "scrutiny": "1.0.0",
+        "snakecase": "0.11.1"
+      }
+    },
+    "r_github_packages": {}
+  },
+  "applied_patches": [],
+  "entrypoints": [
+    {
+      "id": "E02",
+      "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_bonferroni_corrections.Rmd",
+      "staged_path": "code/foody et al 2013 publication/analysis/analysis_bonferroni_corrections.Rmd",
+      "runner": "r_markdown",
+      "status": "succeeded",
+      "exit_code": 0,
+      "duration_ms": 3296,
+      "sentinel_ok": true,
+      "log_path": "jobs/job-20270101-205842-1880/logs/run2_E02.log",
+      "artifacts": {
+        "stdout.log": "sha256:04001d97e2062c2e183617023af8c779670dba878b6d11132b26987a4f85cd61",
+        "code/foody et al 2013 publication/analysis/analysis_bonferroni_corrections.html": "sha256:845b9f09e1ccb799dc26668d9b719fadd07e8aefe45b867ac92a3a1108ef59fe",
+        "code/foody et al 2013 publication/analysis/plots/effect size comparisons bonferroni.pdf": "sha256:ab33f6075686cbe9edb6171485b0d7c1bf85ba8bb1396807cc339622c011c450",
+        "code/foody et al 2013 publication/analysis/plots/effect size comparisons morris bonferroni.pdf": "sha256:9c636dcffba5ccf7dfd263bec753d18f4e039b30bef4864598392366ecb91a9b",
+        "code/foody et al 2013 publication/analysis/tables/table_1_bonferroni.csv": "sha256:7c007361995c149813253be3fcc52a48a9f3c3ed37c8c8c87899c6083f8a737e",
+        "code/foody et al 2013 publication/analysis/tables/table_3_bonferroni.csv": "sha256:6fbef41bd86b265acbf52dfdf8284109f231781a706a062f231291580bd8f02f"
+      },
+      "copied_from_workspace": [],
+      "provenance": "unmodified_author_code",
+      "applied_patch_ids": []
+    },
+    {
+      "id": "E03",
+      "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_no_corrections.Rmd",
+      "staged_path": "code/foody et al 2013 publication/analysis/analysis_no_corrections.Rmd",
+      "runner": "r_markdown",
+      "status": "succeeded",
+      "exit_code": 0,
+      "duration_ms": 3064,
+      "sentinel_ok": true,
+      "log_path": "jobs/job-20270101-205842-1880/logs/run2_E03.log",
+      "artifacts": {
+        "stdout.log": "sha256:d5f6be7ee0dfe56f36a37f38b15cc0b2f616f2f5d17adb6e7b9f3f4e5081ae72",
+        "code/foody et al 2013 publication/analysis/analysis_no_corrections.html": "sha256:dbf2d4223adf4b4a9c9183438f5719e92b2cacc9192908a0ea7287f85eb64ec7",
+        "code/foody et al 2013 publication/analysis/plots/effect size comparisons morris.pdf": "sha256:8b2620584b7c4926e924243d7aefbcad9b5bdb9b8b7205e9aa364c0a67223a72",
+        "code/foody et al 2013 publication/analysis/plots/effect size comparisons.pdf": "sha256:6ce3533ce6805aca0697a325d0e0db4bc60316824698cb7f9c0040af014d14f3",
+        "code/foody et al 2013 publication/analysis/tables/table_1.csv": "sha256:2200f1a282d3997d7ca7b1e442e719cfbffa3180d27e2989f576e00e713d8831",
+        "code/foody et al 2013 publication/analysis/tables/table_2.csv": "sha256:342aabb4879f252d09e83fb7c17bf5f49f5ee03a9a5c4c73ade698f46c34b54d",
+        "code/foody et al 2013 publication/analysis/tables/table_3.csv": "sha256:dda40e38a13bd1c222134b60b0a92f9d7d6942991b368795a80ecf7750d5b8ec"
+      },
+      "copied_from_workspace": [],
+      "provenance": "unmodified_author_code",
+      "applied_patch_ids": []
+    },
+    {
+      "id": "E04",
+      "path": "inputs/002/code/foody et al 2013 publication/processing/processing.Rmd",
+      "staged_path": "code/foody et al 2013 publication/processing/processing.Rmd",
+      "runner": "r_markdown",
+      "status": "succeeded",
+      "exit_code": 0,
+      "duration_ms": 1531,
+      "sentinel_ok": true,
+      "log_path": "jobs/job-20270101-205842-1880/logs/run2_E04.log",
+      "artifacts": {
+        "stdout.log": "sha256:5c51aa08be83f10ac4799b0bfc1ca39ee4e23f25d1d7510b7dfb64f6d1af2212",
+        "code/foody et al 2013 publication/processing/processing.html": "sha256:66b3ec5f0d33807546f5e2dd0fea7f8372ecbbe154535d52a4a8764573f40e9f",
+        "data/extracted/foody et al 2013 publication/data_extracted_all.csv": "sha256:ecb7401f2632e0088a27d8533932e0f50b6a63e694f1273fc025eeb7a9054fca"
+      },
+      "copied_from_workspace": [],
+      "provenance": "unmodified_author_code",
+      "applied_patch_ids": []
+    },
+    {
+      "id": "E01",
+      "path": "inputs/002/code/comparisons with previous publications/analysis/analysis.Rmd",
+      "staged_path": "code/comparisons with previous publications/analysis/analysis.Rmd",
+      "runner": "r_markdown",
+      "status": "succeeded",
+      "exit_code": 0,
+      "duration_ms": 2647,
+      "sentinel_ok": true,
+      "log_path": "jobs/job-20270101-205842-1880/logs/run2_E01.log",
+      "artifacts": {
+        "stdout.log": "sha256:a6972378fc85403829adc93e09f4e6d1c88cf94b05ba13c2c95bd46887bd8d3e",
+        "code/comparisons with previous publications/analysis/analysis.html": "sha256:6f55e574aa9c795747ab63cfa5fc80268b422c5f3c923c8014cb8e50aa8b17e6",
+        "code/comparisons with previous publications/analysis/plots/recreated compared to negative controls.pdf": "sha256:526ff9c6d97c2e096dbc52b5fe77e7f677c8b2ea5ee5fa0cbd25a7ef5399559d"
+      },
+      "copied_from_workspace": [],
+      "provenance": "unmodified_author_code",
+      "applied_patch_ids": []
+    },
+    {
+      "id": "E05",
+      "path": "inputs/002/code/foody et al 2015 publication/analysis/analysis_bonferroni_corrections.Rmd",
+      "staged_path": "code/foody et al 2015 publication/analysis/analysis_bonferroni_corrections.Rmd",
+      "runner": "r_markdown",
+      "status": "succeeded",
+      "exit_code": 0,
+      "duration_ms": 3367,
+      "sentinel_ok": true,
+      "log_path": "jobs/job-20270101-205842-1880/logs/run2_E05.log",
+      "artifacts": {
+        "stdout.log": "sha256:9afee6ceba0152b40b940f0e16b37ae417adee925cc41a9bf4f4efc846568603",
+        "code/foody et al 2015 publication/analysis/analysis_bonferroni_corrections.html": "sha256:3aae92b78b744a885064431d165f50c175827184dce66386436bf6de9fa93a97",
+        "code/foody et al 2015 publication/analysis/plots/effect size comparisons bonferroni.pdf": "sha256:76c9543bbf637e06463a626177ef9bb6bba733a28d5c19ceef5458663e1ac50e",
+        "code/foody et al 2015 publication/analysis/plots/effect size comparisons morris bonferroni.pdf": "sha256:3e8bf7eb114fc5dce82fec773df800fac11cac3886028302d9f7d5e6e77abb4e",
+        "code/foody et al 2015 publication/analysis/tables/table_1_bonferroni.csv": "sha256:f2c3e0eb4aa1a9156b0dfe941c0e4b117b5c3a4c380a46df971d114468fae684",
+        "code/foody et al 2015 publication/analysis/tables/table_3_bonferroni.csv": "sha256:94e143e721e5d1f0d1aad6d02e159cbc9f4b5386671d6f29ab0fe6b938991097"
+      },
+      "copied_from_workspace": [],
+      "provenance": "unmodified_author_code",
+      "applied_patch_ids": []
+    },
+    {
+      "id": "E06",
+      "path": "inputs/002/code/foody et al 2015 publication/analysis/analysis_no_corrections.Rmd",
+      "staged_path": "code/foody et al 2015 publication/analysis/analysis_no_corrections.Rmd",
+      "runner": "r_markdown",
+      "status": "succeeded",
+      "exit_code": 0,
+      "duration_ms": 3817,
+      "sentinel_ok": true,
+      "log_path": "jobs/job-20270101-205842-1880/logs/run2_E06.log",
+      "artifacts": {
+        "stdout.log": "sha256:85ce32ac2081230282d02c2421f8fd7f40978b50fd47b5afa868e282ed82bcd9",
+        "code/foody et al 2015 publication/analysis/analysis_no_corrections.html": "sha256:5958e253bd261a0d4ef35eebb96bd3f61ab6c49f76ea155a0f8edaaa1d67f341",
+        "code/foody et al 2015 publication/analysis/plots/effect size comparisons morris.pdf": "sha256:09a3c7797f3439c02bc2943b0876878be1726a58dc6b0e2401424b2ab913ec88",
+        "code/foody et al 2015 publication/analysis/plots/effect size comparisons.pdf": "sha256:4c2121d023a482da40bee068064de8a7ca6260f76770e58824713448801c344a",
+        "code/foody et al 2015 publication/analysis/tables/table_1.csv": "sha256:6079455fcb0c6610e7ee9fbde68b82974d3718ba553c810d6b823779c4285293",
+        "code/foody et al 2015 publication/analysis/tables/table_2.csv": "sha256:b869987a0028713c0358c7b8bf7ed689a0128f63293016c054d8afb08b4e490c",
+        "code/foody et al 2015 publication/analysis/tables/table_3.csv": "sha256:8569c998c5c696f1cf20a6999b38d972391e366ef4f83feed420c8708c1ada55"
+      },
+      "copied_from_workspace": [],
+      "provenance": "unmodified_author_code",
+      "applied_patch_ids": []
+    },
+    {
+      "id": "E07",
+      "path": "inputs/002/code/foody et al 2015 publication/processing/processing.Rmd",
+      "staged_path": "code/foody et al 2015 publication/processing/processing.Rmd",
+      "runner": "r_markdown",
+      "status": "succeeded",
+      "exit_code": 0,
+      "duration_ms": 1311,
+      "sentinel_ok": true,
+      "log_path": "jobs/job-20270101-205842-1880/logs/run2_E07.log",
+      "artifacts": {
+        "stdout.log": "sha256:94641d4b3334d97c5e0dabd41dd6913bc44e7b29c61b4f23a0be2046602839a8",
+        "code/foody et al 2015 publication/processing/processing.html": "sha256:1f91e7c3a5d64ec6812773f777e27e8c49e91d9810b564c0fe214721619c005c"
+      },
+      "copied_from_workspace": [],
+      "provenance": "unmodified_author_code",
+      "applied_patch_ids": []
+    },
+    {
+      "id": "E08",
+      "path": "inputs/002/code/multiverse/multiverse.Rmd",
+      "staged_path": "code/multiverse/multiverse.Rmd",
+      "runner": "r_markdown",
+      "status": "succeeded",
+      "exit_code": 0,
+      "duration_ms": 3836,
+      "sentinel_ok": true,
+      "log_path": "jobs/job-20270101-205842-1880/logs/run2_E08.log",
+      "artifacts": {
+        "stdout.log": "sha256:12e421847363c08fe2f149dd34615f07b2e9cde66fd98f7b49f8d1b5937cad08",
+        "code/multiverse/multiverse.html": "sha256:db599e1fe3bbd231de6c1340221b3b6eabcef490cb6511f4dfda2d74c954fcea",
+        "code/multiverse/plots/p_multiverse_original.pdf": "sha256:c10fe3557cb96f5f20fc26dfcead52dc9dae38435aecc6e8d34a580de071d21b",
+        "code/multiverse/plots/p_multiverse_replication.pdf": "sha256:d213e74c9b8b2d8288a690749f9978338fe81b4768e65160e6cef9423e9c8271"
+      },
+      "copied_from_workspace": [],
+      "provenance": "unmodified_author_code",
+      "applied_patch_ids": []
+    }
+  ],
+  "claim_determinism": {
+    "runs": 2,
+    "status": "identical",
+    "differences": [],
+    "summary": "13 extracted claims match exactly."
+  }
+}

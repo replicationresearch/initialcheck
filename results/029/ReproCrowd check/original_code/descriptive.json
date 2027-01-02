@@ -1,24 +1,25 @@
 {
-  "schema_version": "1.6",
-  "policy": "reprocrowd-descriptive/5",
+  "schema_version": "1.7",
+  "policy": "reprocrowd-descriptive/6",
   "taxonomy": "cummins-elson-devito-2026",
   "advisory_notice": "Opt-in LLM-assisted descriptive reproducibility check comparing the paper's methods narrative against the authors' scripts in inputs/ along the seven dimensions of Cummins, Elson & DeVito (2026). Decision support for a human reviewer; does not alter comparison.json, verdict.json, or interpretation.json, and is not peer review or a certificate of scientific validity.",
   "basis": {
-    "policy": "reprocrowd-descriptive/5",
+    "policy": "reprocrowd-descriptive/6",
     "track": "original_code",
-    "paper_sha256": "sha256:6c2ce9255248974d9075348b265a835419a27e3ccaa1bdba97539e64d033ddf7",
+    "paper_sha256": "sha256:7e6e347c7ee6310d23b4f4e11bd6cec011895d790da84aff518160ac683eec3b",
     "code_sha256": "sha256:6f75048b6b447f34e2783ce4a7325264e3f126e45d9a44a07591c4f39798776c",
     "code_quotes": "withheld",
-    "created_at": "2026-12-22T01:40:22Z"
+    "created_at": "2027-01-01T23:14:57Z"
   },
   "provenance": {
-    "llm_call_id": "descriptive-20261222T024022-6d3c",
+    "llm_call_id": "descriptive-20270101T231457-dbf3",
     "sub_call_ids": [
-      "descriptive-20261222T024151-b56c",
-      "descriptive-20261222T024151-f387",
-      "descriptive-20261222T024151-432b",
-      "descriptive-20261222T024151-6d6f",
-      "descriptive-20261222T024151-f7d5"
+      "descriptive-20270101T231636-6d67",
+      "descriptive-20270101T231636-3564",
+      "descriptive-20270101T231636-8a0b",
+      "descriptive-20270101T231636-67af",
+      "descriptive-20270101T231636-da5b",
+      "descriptive-20270101T231758-e7a8"
     ],
     "profile": "claude",
     "model": "claude-opus-5-5",
@@ -41,13 +42,13 @@
     },
     "template": "default",
     "instructions": "",
-    "generated_at": "2026-12-22T01:43:37Z",
-    "duration_ms": 195087,
-    "context_sha256": "sha256:e5922dacf9cf41ceea644155c79883e39069a8752a24ef12721b17a2d2aa058b"
+    "generated_at": "2027-01-01T23:18:03Z",
+    "duration_ms": 185387,
+    "context_sha256": "sha256:1957f6bddcbf09440fe768fafc1694ea0bdfb92a63f309b0d307ee4f5767ca9c"
   },
   "coverage": {
     "paper_sources": [
-      "extractions/ex-029-manuscript-pdf.json"
+      "extractions/ex-manuscript-pdf.json"
     ],
     "paper_complete": true,
     "scripts": [
@@ -73,7 +74,7 @@
     "omitted": [],
     "dropped": [],
     "dropped_questions": 0,
-    "repaired_citations": 1,
+    "repaired_citations": 2,
     "omitted_citations": 0,
     "complete": true,
     "budgets": {
@@ -82,28 +83,28 @@
       "script": 250000
     }
   },
-  "summary": "Checked 16 reported analyses: 10 consistent, 1 not found in code, 5 unclear (1 shared difference; 5 additional code observations).\n\nThe analysis code in analysis_real_data.Rmd, with its upstream processing.Rmd, closely follows the paper's structure. It contains the separate acceleration and deceleration 2 × 2 × 3 repeated measures ANOVAs, the preregistered 2 × 2 × 2 ANOVA across phases, the log-RT linear mixed-effects model with its emmeans contrasts by phase, the two spatial compatibility ANOVAs (90° stimuli excluded), the descriptive statistics and the figures overlaid with digitised data from the original study. Factor names, the exclusion of 0° trials, error and no-response trials, and the cell-mean aggregation match what the paper describes.\n\n- Shared difference in the outlier rule. The paper says it excluded RTs that exceeded the participant's mean by more than 2 SD, which reads as an upper cut-off only. The processing code flags RTs more than 2 SD away from the mean in either direction, so unusually fast responses are dropped too. This flag affects every RT-based analysis, the figures, Table 7 and the reported 0° mean RT.\n- Unreported model details. The paper never states the mixed model's random-effects structure: the code gives each participant a random intercept and a random slope for figure orientation. The paper also does not state that sum-to-zero contrasts were set before the Type III tests.\n- Unreported processing. The scoring of the OSIQ survey reverse-codes one spatial item and averages each subscale over the available items; neither step is described.\n- Extra code. There is an intraclass correlation (ICC) from a null model, a frequency table of education level, and a separate preregistration script. That script simulates data for 18 participants from the original study's means and runs the planned ANOVAs on them. Neither the simulation nor its results appear in the paper.\n\nA comment in the processing script also says the raw correctness column is wrong, and the script recomputes it. That is listed separately as a data-correction question.",
+  "summary": "1 discrepancy affecting 13 of 16 analyses (1 shared by several analyses, 0 specific to one analysis); 2 consistent; 1 not found in code (4 additional code observations).\n\nOverall, the real-data scripts line up closely with the analyses the paper reports. Processing.Rmd builds the trial-level file and the exclusion flags, and recomputes correctness and the color-cue position. Analysis_real_data.Rmd then runs, in the paper's order: the descriptives, the two phase-specific 2×2×3 repeated-measures ANOVAs, Figure 4, the preregistered 2×2×2 ANOVA with phase, Figure 5, the log-RT mixed model with its emmeans contrasts, the two spatial-compatibility ANOVAs with the Table 7 means, and the combined QQ-plot figure. Factor structures, effect-size options and data subsets match the paper's descriptions.\n\nOne difference runs through almost everything:\n- Outlier rule: the paper describes dropping RTs that exceed the participant's mean by more than 2 SD, which reads as slow responses only. The code flags any RT more than 2 SD from the mean in either direction, so unusually fast responses are dropped too. Every aggregated ANOVA, figure, descriptive table and the trial-level mixed model uses this flag.\n- Where the mean and SD come from: they are computed per participant, pooled over both phases, and include error and no-response trials. This fits the paper's 'all trials except 0°' wording, but the paper does not say it explicitly.\n\nExtra code the paper does not describe:\n- The OSIQ subscale scores reverse-code one spatial item and average whatever items are present (missing answers are skipped).\n- The random-effects structure of the mixed model, a by-participant random intercept plus a random slope for figure orientation, is only visible in the code.\n- The preregistration folder has a separate script that simulates data for 18 participants with faux and runs the planned ANOVAs on it. It is not presented as a result in the paper.\n\nData-handling note: the processing script says the raw correctness column is wrong and rebuilds correctness by comparing the button pressed with the colored hand. This is covered separately as a question for the authors.",
   "counts": {
-    "consistent": 10,
-    "differs": 0,
+    "consistent": 2,
+    "differs": 13,
     "not_found_in_code": 1,
-    "unclear": 5,
+    "unclear": 0,
     "shared_differences": 1
   },
   "shared_differences": [
     {
       "id": 1,
       "dimension": "sample",
-      "paper_says": "RTs that exceed the participant's mean by more than 2 standard deviations are excluded. The criterion is computed from all trials except 0° stimuli. The wording describes an upper cut-off only.",
-      "code_does": "For each participant, the code computes the mean and SD of RT over all non-0° trials. It flags a trial as an outlier when its absolute distance from the mean exceeds 2 SD, so very fast responses are excluded as well as very slow ones. The flag then sets the exclusion variable used by every downstream RT analysis and also the 0° RT summary.",
+      "paper_says": "RTs are excluded when they exceed the participant's mean by more than 2 standard deviations. This describes trimming slow responses only, with the criterion computed over all trials except 0° stimuli.",
+      "code_does": "Flags a trial as an outlier when its absolute distance from the participant's mean is more than 2 SD, so both very slow and very fast RTs are excluded. The mean and SD pool both phases and include error and no-response trials. Every downstream analysis uses this flag.",
       "affected_analyses": [
-        "D03",
         "D04",
         "D05",
         "D06",
         "D07",
         "D08",
         "D09",
+        "D10",
         "D11",
         "D12",
         "D13",
@@ -113,15 +114,15 @@
       ],
       "paper_evidence": [
         {
-          "extraction": "ex-029-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "passage": "sec1.p5.s5",
           "quote": "Additionally, reaction times exceeding the participant’s mean by more than 2 standard deviations were excluded from the analysis.",
           "verbatim": true
         },
         {
-          "extraction": "ex-029-manuscript-pdf",
-          "passage": "sec1.p8.s5",
-          "quote": "RTs exceeding the participant’s mean by more than 2 SD",
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p6.s22",
+          "quote": "In this study, the exclusion of trials with reaction times exceeding the participant’s mean by more than 2 standard deviations was applied based on all trials, except for the 0° stimuli.",
           "verbatim": true
         }
       ],
@@ -151,7 +152,7 @@
           "path": "inputs/029/real data/code/analysis_real_data.Rmd",
           "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
           "line_start": 170,
-          "line_end": 172,
+          "line_end": 171,
           "verbatim": true
         }
       ]
@@ -160,21 +161,48 @@
   "reported_analyses": [
     {
       "id": "D01",
-      "title": "Participant demographics (age, sex)",
-      "paper_description": "Descriptive statistics for the sample of 20 students: counts by sex, and mean, SD and range of age.",
+      "title": "A priori power analysis for sample size",
+      "paper_description": "Sample size was set with MorePower 6.0, using the original interaction effect (partial eta squared = .31), power of .80 and alpha of .05, giving N = 20.",
+      "status": "not_found_in_code",
+      "differing_dimensions": [],
+      "summary": "The paper says the power analysis was run in the standalone program MorePower 6.0. None of the supplied R scripts contain a power or sample-size calculation. The preregistration simulation script generates data for 18 simulated participants but computes no power. This is expected, because the calculation was done outside R.",
+      "shared_difference_ids": [],
+      "dimensions": [],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p2.s25",
+          "quote": "The chosen sample size was computed using MorePower 6.0 (Campbell & Thompson, 2012) based on the observed interaction effect (η 2 p = .31) in the study by van Elk and Blanke (2014), yielding a power of .80 with a significance level of .05.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p9.s7",
+          "quote": "Sample size was determined using MorePower 6.0 (Campbell & Thompson, 2012) based on the effect size reported in the original study (η 2 p = 0.31), a power of .80, and the preregistered analysis plan.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": []
+    },
+    {
+      "id": "D02",
+      "title": "Participant demographics",
+      "paper_description": "Description of the 20 students: counts by sex (16 female, 4 male), mean age 22, age SD 2 and age range 19–25.",
       "status": "consistent",
       "differing_dimensions": [],
-      "summary": "The analysis script summarises the survey data. It computes mean, SD, max and min of age, rounded to whole numbers, and counts participants by gender. This matches the reported demographics: mean, SD and range of age, and the female/male counts for all 20 participants.",
+      "summary": "The analysis script counts the participants in the survey data. It computes the mean, SD, maximum and minimum of age, rounded to whole numbers, and counts participants by gender. This matches the demographics the paper reports for the full sample.",
       "shared_difference_ids": [],
       "dimensions": [
         {
           "status": "consistent",
           "dimension": "variable",
-          "paper_says": "Reports counts by sex and the mean, SD and range of age.",
-          "code_does": "Computes the mean, SD, minimum and maximum of age, and counts participants by gender.",
+          "paper_says": "Reports sex counts, plus the mean, SD and range of age.",
+          "code_does": "Computes the mean, SD, maximum and minimum of age, and counts participants by gender.",
           "paper_evidence": [
             {
-              "extraction": "ex-029-manuscript-pdf",
+              "extraction": "ex-manuscript-pdf",
               "passage": "sec1.p2.s24",
               "quote": "16 female, 4 male, mean age = 22 years, SD = 2, range = 19–25",
               "verbatim": true
@@ -194,10 +222,10 @@
           "status": "consistent",
           "dimension": "sample",
           "paper_says": "All 20 participants are described.",
-          "code_does": "Uses the full processed survey dataset, with no filtering.",
+          "code_does": "Uses every row of the processed survey data, with no filtering, and counts the sample size.",
           "paper_evidence": [
             {
-              "extraction": "ex-029-manuscript-pdf",
+              "extraction": "ex-manuscript-pdf",
               "passage": "sec1.p2.s24",
               "quote": "Twenty undergraduate psychology students",
               "verbatim": true
@@ -214,12 +242,13 @@
           ]
         }
       ],
+      "shared_dimensions": [],
       "evidence_unverified": false,
       "paper_evidence": [
         {
-          "extraction": "ex-029-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "passage": "sec1.p2.s24",
-          "quote": "Twenty undergraduate psychology students (16 female, 4 male, mean age = 22 years, SD = 2, range = 19–25)",
+          "quote": "Twenty undergraduate psychology students (16 female, 4 male, mean age = 22 years, SD = 2, range = 19–25) from the University of Bern participated",
           "verbatim": true
         }
       ],
@@ -227,60 +256,31 @@
         {
           "path": "inputs/029/real data/code/analysis_real_data.Rmd",
           "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-          "line_start": 76,
-          "line_end": 82,
-          "verbatim": true
-        },
-        {
-          "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-          "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-          "line_start": 91,
-          "line_end": 96,
+          "line_start": 66,
+          "line_end": 100,
           "verbatim": true
         }
       ]
     },
     {
-      "id": "D02",
-      "title": "A priori power analysis (MorePower 6.0)",
-      "paper_description": "Sample size computed in MorePower 6.0 from the original study's interaction effect (partial eta squared = .31), with power .80 and alpha .05.",
-      "status": "not_found_in_code",
-      "differing_dimensions": [],
-      "summary": "The power analysis was run in the standalone MorePower 6.0 software. None of the supplied R scripts implements it, so it cannot be compared with code.",
-      "shared_difference_ids": [],
-      "dimensions": [],
-      "evidence_unverified": false,
-      "paper_evidence": [
-        {
-          "extraction": "ex-029-manuscript-pdf",
-          "passage": "sec1.p9.s7",
-          "quote": "Sample size was determined using MorePower 6.0 (Campbell & Thompson, 2012) based on the effect size reported in the original study (η 2 p = 0.31), a power of .80, and the preregistered analysis plan.",
-          "verbatim": true
-        }
-      ],
-      "code_evidence": []
-    },
-    {
       "id": "D03",
-      "title": "Acceleration phase: 2 × 2 × 3 repeated measures ANOVA on RT (Table A1)",
-      "paper_description": "Repeated-measures ANOVA on participant cell-mean RTs in the acceleration phase: chair rotation direction × mental rotation direction × figure orientation. It excludes 0° stimuli, errors, misses and RT outliers beyond 2 SD of the participant mean. Reported results include F, p, partial and generalized eta squared, and sphericity-corrected df.",
-      "status": "unclear",
+      "title": "Questionnaire descriptives (self-rotation strategy use and OSIQ subscales)",
+      "paper_description": "Mean and SD of the self-reported percentage of trials in which participants mentally rotated their own body (73.10%, SD 24.22), and of the OSIQ object (3.37, SD 0.39) and spatial (2.64, SD 0.54) imagery subscales.",
+      "status": "consistent",
       "differing_dimensions": [],
-      "summary": "The script averages RTs per participant × chair direction × mental direction × orientation × phase. It keeps only acceleration rows and runs a rstatix anova_test with the three within-subject factors, once with generalized and once with partial eta squared. get_anova_table applies an automatic sphericity correction, which fits the fractional df reported. Exclusions match the paper: 0° stimuli, incorrect and no-response trials, and outliers, with the outlier criterion computed on all non-0° trials. One point is unclear: the code removes RTs that deviate from the mean by more than 2 SD in either direction, while the paper says RTs exceeding the mean by more than 2 SD.",
-      "shared_difference_ids": [
-        1
-      ],
+      "summary": "The processing script reverse-codes one negatively worded spatial item. It then computes each participant's subscale score as the mean of the spatial items and the mean of the object items. The analysis script reports the mean and SD, to two decimals, of the strategy-use percentage and both subscale scores. This matches the paper.",
+      "shared_difference_ids": [],
       "dimensions": [
         {
           "status": "consistent",
           "dimension": "variable",
-          "paper_says": "The DV is RT. The within factors are chair rotation direction, mental rotation direction and figure orientation (45/90/135).",
-          "code_does": "Uses rt as the DV, with chair_rotation_direction, mental_rotation_direction and figure_orientation as within factors and id as the subject identifier.",
+          "paper_says": "Reports the mean and SD of self-reported strategy use, of the OSIQ object subscale and of the OSIQ spatial subscale.",
+          "code_does": "Summarises the strategy-use percentage, the object subscale score and the spatial subscale score with their mean and SD.",
           "paper_evidence": [
             {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p5.s8",
-              "quote": "2 (chair rotation direction: CW vs. CCW) x 2 (mental rotation direction: CW vs. CCW) x 3 (figure orientation: 45°, 90°, 135°)",
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p9.s11",
+              "quote": "The mean estimated percentage of trials in which participants mentally rotated their own body to align with the figure’s orientation was 73.10% (SD = 24.22).",
               "verbatim": true
             }
           ],
@@ -288,54 +288,8 @@
             {
               "path": "inputs/029/real data/code/analysis_real_data.Rmd",
               "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 345,
-              "line_end": 346,
-              "verbatim": true
-            }
-          ]
-        },
-        {
-          "status": "consistent",
-          "dimension": "test",
-          "paper_says": "Repeated-measures ANOVA computed with the rstatix package.",
-          "code_does": "Uses rstatix anova_test with within-subject factors, reported through get_anova_table, which applies an automatic sphericity correction.",
-          "paper_evidence": [
-            {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p2.s23",
-              "quote": "Repeated measures ANOVAs were computed with the rstatix package",
-              "verbatim": true
-            }
-          ],
-          "code_evidence": [
-            {
-              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 344,
-              "line_end": 350,
-              "verbatim": true
-            }
-          ]
-        },
-        {
-          "status": "consistent",
-          "dimension": "parameter_model",
-          "paper_says": "Full factorial three-way repeated-measures model, reporting partial and generalized eta squared with sphericity-corrected df.",
-          "code_does": "Fits the full three-way within-subject model twice, once with generalized and once with partial eta squared. get_anova_table's default automatic sphericity correction yields the corrected df.",
-          "paper_evidence": [
-            {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p9.s16",
-              "quote": "F(1.41, 26.85) = 90.89, p < .001, η 2 p = .83, η 2 g = .18.",
-              "verbatim": true
-            }
-          ],
-          "code_evidence": [
-            {
-              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 344,
-              "line_end": 367,
+              "line_start": 121,
+              "line_end": 124,
               "verbatim": true
             }
           ]
@@ -343,13 +297,106 @@
         {
           "status": "consistent",
           "dimension": "transformation",
-          "paper_says": "Mean RT per participant for each combination of chair direction, orientation, mental direction and phase.",
-          "code_does": "Averages trial RTs by id, chair direction, mental direction, orientation and phase, then keeps the acceleration rows.",
+          "paper_says": "Subscale scores are mean scores ranging from 1 to 5.",
+          "code_does": "Reverse-codes item spatial14 on the 1–5 scale and averages the items within each subscale for each participant.",
           "paper_evidence": [
             {
-              "extraction": "ex-029-manuscript-pdf",
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p5.s1",
+              "quote": "Scores range from 1 (= very low imagery ability) to 5 (= very high imagery ability).",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/029/real data/code/processing.Rmd",
+              "sha256": "sha256:ffbc2b42f8f2bba986452548fa2bfe5f1c6c75657de21283801404e53eab91c1",
+              "line_start": 242,
+              "line_end": 249,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p6.s7",
+          "quote": "the mean percentage of trials in which participants reported using the strategy of mentally rotating their own body to align with the figure’s orientation and the mean scores on the object and spatial subscales of the OSIQ were calculated.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p9.s12",
+          "quote": "The average score on the object imagery abilities subscale was 3.37 (SD = 0.39) and on the spatial imagery abilities subscale 2.64 (SD = 0.54).",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/029/real data/code/analysis_real_data.Rmd",
+          "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
+          "line_start": 121,
+          "line_end": 148,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/029/real data/code/processing.Rmd",
+          "sha256": "sha256:ffbc2b42f8f2bba986452548fa2bfe5f1c6c75657de21283801404e53eab91c1",
+          "line_start": 242,
+          "line_end": 249,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "title": "Trial exclusions, error rates and mean RT for 0° stimuli",
+      "paper_description": "Trials were excluded for 0° stimuli, errors, no response, and RTs exceeding the participant's mean by more than 2 SD (mean and SD computed over all trials except 0°). The paper reports errors in 2.72% of trials, no response in 0.16%, and a mean RT of 551 ms (SD 158) for 0° stimuli. Participant-level cell means were then computed by chair direction, orientation, mental rotation direction and phase.",
+      "status": "differs",
+      "differing_dimensions": [
+        "sample"
+      ],
+      "summary": "The processing script computes each participant's mean and SD over all non-0° trials and flags outliers. It then excludes incorrect trials, no-response trials, outliers and 0° trials. The analysis script reports error and no-response percentages over all trials, and the mean and SD of correct, non-outlier RTs by orientation, which covers the 0° value. It then averages RTs per participant by chair direction, mental rotation direction, orientation and phase. Most of this matches the paper. One difference: the outlier rule flags RTs more than 2 SD away from the mean in either direction, so it also removes very fast responses. The paper describes excluding only RTs that exceed the mean by more than 2 SD.",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "Reports the error rate and no-response rate over all trials, and the mean and SD of RT for 0° stimuli.",
+          "code_does": "Tabulates the percentage of correct, incorrect and no-response trials across all trials. It reports the mean and SD of RT by figure orientation, which includes 0°, for correct trials without outliers.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p9.s13",
+              "quote": "Errors were made in 2.72% of all trials and in 0.16% of all trials no response button was pressed.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
+              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
+              "line_start": 154,
+              "line_end": 158,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "For each participant, RTs are averaged by chair rotation direction, figure orientation, mental rotation direction and rotational phase.",
+          "code_does": "After exclusions, averages RT by participant, chair rotation direction, mental rotation direction, figure orientation and phase.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
               "passage": "sec1.p5.s7",
-              "quote": "For each participant, the mean reaction time was calculated grouped by chair rotation direction (CW vs. CCW), figure orientation (45°, 90°, 135°), mental rotation direction (CW vs. CCW) and rotational phase",
+              "quote": "For each participant, the mean reaction time was calculated grouped by chair rotation direction (CW vs. CCW), figure orientation (45°, 90°, 135°), mental rotation direction (CW vs. CCW) and rotational phase (acceleration vs. deceleration).",
               "verbatim": true
             }
           ],
@@ -360,31 +407,198 @@
               "line_start": 186,
               "line_end": 190,
               "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [
+        {
+          "status": "differs",
+          "dimension": "sample",
+          "paper_says": "Excludes 0° trials, error trials, no-response trials, and RTs exceeding the participant's mean by more than 2 SD. The mean and SD come from all of that participant's trials except 0°.",
+          "code_does": "Computes the mean and SD per participant over non-0° trials, as stated. However, it flags a trial as an outlier whenever the absolute distance from the mean exceeds 2 SD. This also excludes unusually fast responses below the mean minus 2 SD, which goes beyond the stated rule for slow responses. Error, no-response and 0° exclusions are implemented as stated.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p5.s5",
+              "quote": "Additionally, reaction times exceeding the participant’s mean by more than 2 standard deviations were excluded from the analysis.",
+              "verbatim": true
             },
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p6.s22",
+              "quote": "the exclusion of trials with reaction times exceeding the participant’s mean by more than 2 standard deviations was applied based on all trials, except for the 0° stimuli.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/029/real data/code/processing.Rmd",
+              "sha256": "sha256:ffbc2b42f8f2bba986452548fa2bfe5f1c6c75657de21283801404e53eab91c1",
+              "line_start": 108,
+              "line_end": 111,
+              "verbatim": true
+            }
+          ],
+          "shared_difference_id": 1
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p5.s4",
+          "quote": "Reaction times for 0° stimuli were excluded, as these trials did not require mental rotation.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p5.s5",
+          "quote": "Additionally, reaction times exceeding the participant’s mean by more than 2 standard deviations were excluded from the analysis.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p9.s13",
+          "quote": "Errors were made in 2.72% of all trials and in 0.16% of all trials no response button was pressed.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p9.s15",
+          "quote": "The mean reaction time for 0° stimuli was 551 ms (SD = 158).",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/029/real data/code/processing.Rmd",
+          "sha256": "sha256:ffbc2b42f8f2bba986452548fa2bfe5f1c6c75657de21283801404e53eab91c1",
+          "line_start": 108,
+          "line_end": 111,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/029/real data/code/processing.Rmd",
+          "sha256": "sha256:ffbc2b42f8f2bba986452548fa2bfe5f1c6c75657de21283801404e53eab91c1",
+          "line_start": 184,
+          "line_end": 191,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/029/real data/code/analysis_real_data.Rmd",
+          "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
+          "line_start": 154,
+          "line_end": 177,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/029/real data/code/analysis_real_data.Rmd",
+          "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
+          "line_start": 186,
+          "line_end": 190,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "title": "Table A1: 2×2×3 repeated-measures ANOVA on RT during acceleration",
+      "paper_description": "Repeated-measures ANOVA (rstatix) on participant mean RTs from the acceleration phase. Factors are chair rotation direction, mental rotation direction and figure orientation (45/90/135°). The orientation main effect is reported with sphericity-corrected df. The key result is the chair × mental direction interaction, F(1,19) = 13.86, p = .001, partial eta squared .42. Partial and generalized eta squared are reported.",
+      "status": "differs",
+      "differing_dimensions": [
+        "sample"
+      ],
+      "summary": "The code matches the paper on the outcome, the three within-subject factors, the test and the aggregation. It subsets acceleration-phase participant cell means and runs rstatix anova_test twice, once for generalized and once for partial eta squared. get_anova_table applies sphericity correction automatically, which fits the fractional df reported for orientation. One upstream difference: the outlier rule in processing.Rmd is two-sided (it drops RTs more than 2 SD above or below the participant mean), while the paper describes excluding only RTs that exceed the mean by more than 2 SD.",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "Outcome is RT. Within-subject factors are chair rotation direction, mental rotation direction and figure orientation.",
+          "code_does": "Uses rt as the dependent variable, id as the subject identifier, and the same three factors as within-subject factors.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p5.s8",
+              "quote": "2 (chair rotation direction: CW vs. CCW) x 2 (mental rotation direction: CW vs. CCW) x 3 (figure orientation: 45°, 90°, 135°) repeated measures ANOVA",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
             {
               "path": "inputs/029/real data/code/analysis_real_data.Rmd",
               "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 201,
-              "line_end": 203,
+              "line_start": 359,
+              "line_end": 363,
               "verbatim": true
             }
           ]
         },
         {
-          "status": "unclear",
-          "dimension": "sample",
-          "paper_says": "0° trials, error trials and no-response trials are excluded. RTs exceeding the participant's mean by more than 2 SD are also excluded, with mean and SD computed on all trials except 0°.",
-          "code_does": "Excludes incorrect, no-response, 0° and outlier trials. Mean and SD come from all non-0° trials of the participant. A trial counts as an outlier if its absolute deviation from the mean exceeds 2 SD, so unusually fast RTs are removed as well as slow ones.",
-          "note": "It is unresolved whether the paper's 'exceeding the participant's mean by more than 2 SD' means a slow-only cutoff, which the two-sided absolute-deviation rule would contradict, or any deviation beyond 2 SD, which would match. The paper's intended direction of the cutoff decides this.",
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Repeated-measures ANOVA computed with rstatix. The orientation effect has sphericity-corrected df.",
+          "code_does": "Runs rstatix anova_test with three within-subject factors. get_anova_table's default automatic correction applies Greenhouse-Geisser when sphericity is violated.",
           "paper_evidence": [
             {
-              "extraction": "ex-029-manuscript-pdf",
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p2.s23",
+              "quote": "Repeated measures ANOVAs were computed with the rstatix package (Kassambara, 2026)",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
+              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
+              "line_start": 359,
+              "line_end": 365,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "RTs are averaged per participant for each combination of chair direction, orientation, mental direction and phase.",
+          "code_does": "Computes mean RT grouped by id, chair direction, mental direction, figure orientation and phase, then keeps the acceleration cells.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p5.s7",
+              "quote": "For each participant, the mean reaction time was calculated grouped by chair rotation direction (CW vs. CCW), figure orientation (45°, 90°, 135°), mental rotation direction (CW vs. CCW) and rotational phase (acceleration vs. deceleration).",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
+              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
+              "line_start": 186,
+              "line_end": 190,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [
+        {
+          "status": "differs",
+          "dimension": "sample",
+          "paper_says": "Excludes 0° trials, error trials, no-response trials, and RTs exceeding the participant's mean by more than 2 SD (mean and SD computed from all non-0° trials).",
+          "code_does": "Excludes 0°, incorrect and no-response trials. The outlier rule is two-sided: it also drops RTs more than 2 SD below the participant mean, not just those exceeding it.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
               "passage": "sec1.p5.s5",
-              "quote": "reaction times exceeding the participant’s mean by more than 2 standard deviations were excluded from the analysis.",
+              "quote": "Additionally, reaction times exceeding the participant’s mean by more than 2 standard deviations were excluded from the analysis.",
               "verbatim": true
             },
             {
-              "extraction": "ex-029-manuscript-pdf",
+              "extraction": "ex-manuscript-pdf",
               "passage": "sec1.p6.s22",
               "quote": "the exclusion of trials with reaction times exceeding the participant’s mean by more than 2 standard deviations was applied based on all trials, except for the 0° stimuli.",
               "verbatim": true
@@ -405,21 +619,28 @@
               "line_end": 191,
               "verbatim": true
             }
-          ]
+          ],
+          "shared_difference_id": 1
         }
       ],
       "evidence_unverified": false,
       "paper_evidence": [
         {
-          "extraction": "ex-029-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "passage": "sec1.p5.s8",
           "quote": "Reaction times were analyzed using a 2 (chair rotation direction: CW vs. CCW) x 2 (mental rotation direction: CW vs. CCW) x 3 (figure orientation: 45°, 90°, 135°) repeated measures ANOVA.",
           "verbatim": true
         },
         {
-          "extraction": "ex-029-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "passage": "sec1.p9.s16",
-          "quote": "significant main effect of figure orientation, F(1.41, 26.85) = 90.89, p < .001, η 2 p = .83, η 2 g = .18.",
+          "quote": "The analysis of reaction times for all participants during the acceleration phase revealed a significant main effect of figure orientation, F(1.41, 26.85) = 90.89, p < .001, η 2 p = .83, η 2 g = .18.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p10.s1",
+          "quote": "direction and mental rotation direction, F(1, 19) = 13.86, p = .001, η 2 p = .42, η 2 g = .01.",
           "verbatim": true
         }
       ],
@@ -427,8 +648,8 @@
         {
           "path": "inputs/029/real data/code/analysis_real_data.Rmd",
           "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-          "line_start": 186,
-          "line_end": 190,
+          "line_start": 201,
+          "line_end": 203,
           "verbatim": true
         },
         {
@@ -448,12 +669,14 @@
       ]
     },
     {
-      "id": "D04",
-      "title": "Deceleration phase: 2 × 2 × 3 repeated measures ANOVA on RT (Table A2)",
-      "paper_description": "The same chair direction × mental direction × figure orientation repeated-measures ANOVA on deceleration-phase cell-mean RTs. Reported effects: orientation and chair direction main effects, a non-significant chair × mental interaction, and chair × orientation and mental × orientation interactions.",
-      "status": "unclear",
-      "differing_dimensions": [],
-      "summary": "The script keeps the deceleration rows of the participant cell-mean data and runs the same rstatix three-factor within-subject ANOVA, with generalized and partial eta squared and automatic sphericity correction. This matches the reported design. Follow-up means are computed for the significant effects. The upstream outlier rule has the same ambiguity as in the acceleration analysis: two-sided in the code, described as 'exceeding' the mean in the paper.",
+      "id": "D06",
+      "title": "Table A2: 2×2×3 repeated-measures ANOVA on RT during deceleration",
+      "paper_description": "The same 2×2×3 repeated-measures ANOVA as Table A1, run on deceleration-phase participant mean RTs. Reported effects: orientation main effect, chair direction main effect, a non-significant chair × mental direction interaction (F = 0.01, p = .938), and chair × orientation and mental × orientation interactions. Partial and generalized eta squared are reported.",
+      "status": "differs",
+      "differing_dimensions": [
+        "sample"
+      ],
+      "summary": "The code subsets deceleration-phase participant cell means and runs the same rstatix repeated-measures ANOVA with both effect-size types. It also computes the follow-up descriptive means. This matches the paper. The same upstream two-sided outlier rule applies here, which differs from the one-sided wording in the paper.",
       "shared_difference_ids": [
         1
       ],
@@ -461,34 +684,11 @@
         {
           "status": "consistent",
           "dimension": "variable",
-          "paper_says": "DV RT; factors chair rotation direction, mental rotation direction and figure orientation.",
-          "code_does": "DV rt; within factors chair_rotation_direction, mental_rotation_direction and figure_orientation; subject id.",
+          "paper_says": "Outcome is RT. Within-subject factors are chair rotation direction, mental rotation direction and figure orientation.",
+          "code_does": "Uses rt as the dependent variable with the same three within-subject factors.",
           "paper_evidence": [
             {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p5.s8",
-              "quote": "2 (chair rotation direction: CW vs. CCW) x 2 (mental rotation direction: CW vs. CCW) x 3 (figure orientation: 45°, 90°, 135°) repeated measures ANOVA.",
-              "verbatim": true
-            }
-          ],
-          "code_evidence": [
-            {
-              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 530,
-              "line_end": 531,
-              "verbatim": true
-            }
-          ]
-        },
-        {
-          "status": "consistent",
-          "dimension": "test",
-          "paper_says": "Repeated-measures ANOVA (rstatix), run separately for the deceleration phase.",
-          "code_does": "Runs rstatix anova_test on the deceleration subset, reported via get_anova_table with automatic sphericity correction.",
-          "paper_evidence": [
-            {
-              "extraction": "ex-029-manuscript-pdf",
+              "extraction": "ex-manuscript-pdf",
               "passage": "sec1.p20.s2",
               "quote": "Table A2 Summary of 2 (chair rotation direction: CW vs. CCW) × 2 (mental rotation direction: CW vs. CCW) × 3 (figure orientation: 45°, 90°, 135°) repeated measures ANOVA during deceleration",
               "verbatim": true
@@ -498,22 +698,22 @@
             {
               "path": "inputs/029/real data/code/analysis_real_data.Rmd",
               "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 529,
-              "line_end": 535,
+              "line_start": 545,
+              "line_end": 549,
               "verbatim": true
             }
           ]
         },
         {
           "status": "consistent",
-          "dimension": "parameter_model",
-          "paper_says": "Full three-way within-subject model, reporting partial and generalized eta squared, with a sphericity-corrected df for the three-way interaction (29.46).",
-          "code_does": "Fits the full factorial within model twice, once with generalized and once with partial eta squared. The default automatic sphericity correction is applied in get_anova_table.",
+          "dimension": "test",
+          "paper_says": "Repeated-measures ANOVA computed with rstatix.",
+          "code_does": "Runs rstatix anova_test with three within-subject factors; get_anova_table applies sphericity correction automatically.",
           "paper_evidence": [
             {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p20.s2",
-              "quote": "Chair rotation direction × Mental rotation direction × Figure orientation 29.46 1.77 .192 .09 .00",
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p2.s23",
+              "quote": "Repeated measures ANOVAs were computed with the rstatix package (Kassambara, 2026)",
               "verbatim": true
             }
           ],
@@ -530,13 +730,13 @@
         {
           "status": "consistent",
           "dimension": "transformation",
-          "paper_says": "Participant-level mean RT per cell, including phase.",
-          "code_does": "Averages RTs by id × chair direction × mental direction × orientation × phase, then keeps the deceleration rows.",
+          "paper_says": "RTs are averaged per participant for each cell, and the deceleration cells are analysed.",
+          "code_does": "Computes participant cell means by chair direction, mental direction, orientation and phase, then keeps the deceleration cells.",
           "paper_evidence": [
             {
-              "extraction": "ex-029-manuscript-pdf",
+              "extraction": "ex-manuscript-pdf",
               "passage": "sec1.p5.s7",
-              "quote": "For each participant, the mean reaction time was calculated grouped by chair rotation direction (CW vs. CCW), figure orientation (45°, 90°, 135°), mental rotation direction (CW vs. CCW) and rotational phase",
+              "quote": "For each participant, the mean reaction time was calculated grouped by chair rotation direction (CW vs. CCW), figure orientation (45°, 90°, 135°), mental rotation direction (CW vs. CCW) and rotational phase (acceleration vs. deceleration).",
               "verbatim": true
             }
           ],
@@ -549,18 +749,19 @@
               "verbatim": true
             }
           ]
-        },
+        }
+      ],
+      "shared_dimensions": [
         {
-          "status": "unclear",
+          "status": "differs",
           "dimension": "sample",
-          "paper_says": "0° trials, errors and misses are excluded, plus RTs exceeding the participant's mean by more than 2 SD, computed on all non-0° trials.",
-          "code_does": "Excludes incorrect, no-response, 0° and outlier trials. Outliers are any RT whose absolute deviation from the participant's non-0° mean exceeds 2 SD, so fast and slow RTs are both removed.",
-          "note": "The paper does not say whether 'exceeding the participant's mean by more than 2 SD' means slow RTs only, which would contradict the code's two-sided rule, or deviations in either direction, which would match it.",
+          "paper_says": "Excludes 0° trials, error and no-response trials, and RTs exceeding the participant's mean by more than 2 SD.",
+          "code_does": "Uses a two-sided rule: RTs more than 2 SD below the participant mean are excluded as well as those above it.",
           "paper_evidence": [
             {
-              "extraction": "ex-029-manuscript-pdf",
+              "extraction": "ex-manuscript-pdf",
               "passage": "sec1.p5.s5",
-              "quote": "reaction times exceeding the participant’s mean by more than 2 standard deviations were excluded from the analysis.",
+              "quote": "Additionally, reaction times exceeding the participant’s mean by more than 2 standard deviations were excluded from the analysis.",
               "verbatim": true
             }
           ],
@@ -579,19 +780,20 @@
               "line_end": 191,
               "verbatim": true
             }
-          ]
+          ],
+          "shared_difference_id": 1
         }
       ],
       "evidence_unverified": false,
       "paper_evidence": [
         {
-          "extraction": "ex-029-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "passage": "sec1.p5.s9",
           "quote": "This analysis was conducted separately for reaction times during the acceleration phase and for reaction times during the deceleration phase.",
           "verbatim": true
         },
         {
-          "extraction": "ex-029-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "passage": "sec1.p10.s9",
           "quote": "The interaction between chair rotation direction and mental rotation direction was not significant, F(1, 19) = 0.01, p = .938, η 2 p = .00, η 2 g = .00",
           "verbatim": true
@@ -622,411 +824,14 @@
       ]
     },
     {
-      "id": "D05",
-      "title": "Direct comparison of phases: 2 × 2 × 2 repeated measures ANOVA (Table A3)",
-      "paper_description": "Preregistered repeated measures ANOVA on participant mean RT with chair rotation direction × mental rotation direction × rotational phase (acceleration/deceleration). It tests whether the chair × mental rotation interaction differs between phases and reports partial and generalized eta squared.",
-      "status": "unclear",
-      "differing_dimensions": [],
-      "summary": "Found in the analysis script. Participant cell means (by chair direction, mental direction, orientation and phase) are averaged over figure orientation. A three-factor within-subject ANOVA (rstatix anova_test) is then run with chair rotation direction, mental rotation direction and phase, giving both generalized and partial eta squared. The cell means behind the reported effects are also computed. Factors, test and effect sizes match the paper. The trial exclusions match too: 0° trials, errors, no-response trials and per-participant 2 SD outliers based on all non-0° trials. One point is open: the code drops outliers on both sides of the mean (absolute deviation), while the paper only mentions RTs exceeding the mean.",
-      "shared_difference_ids": [
-        1
-      ],
-      "dimensions": [
-        {
-          "status": "consistent",
-          "dimension": "variable",
-          "paper_says": "The outcome is RT. The factors are chair rotation direction, mental rotation direction and rotational phase.",
-          "code_does": "Uses rt as the dependent variable, with chair_rotation_direction, mental_rotation_direction and phase as within-subject factors.",
-          "paper_evidence": [
-            {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p21.s1",
-              "quote": "Table A3 Summary of 2 (chair rotation direction: CW vs. CCW) × 2 (mental rotation direction: CW vs. CCW) × 2 (rotational phase: acceleration vs. deceleration) repeated measures ANOVA",
-              "verbatim": true
-            }
-          ],
-          "code_evidence": [
-            {
-              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 777,
-              "line_end": 781,
-              "verbatim": true
-            }
-          ]
-        },
-        {
-          "status": "consistent",
-          "dimension": "test",
-          "paper_says": "Repeated measures ANOVA, computed with rstatix.",
-          "code_does": "Runs rstatix anova_test with all three factors as within-subject factors and id as the subject identifier.",
-          "paper_evidence": [
-            {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p2.s23",
-              "quote": "Repeated measures ANOVAs were computed with the rstatix package (Kassambara, 2026)",
-              "verbatim": true
-            }
-          ],
-          "code_evidence": [
-            {
-              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 791,
-              "line_end": 795,
-              "verbatim": true
-            }
-          ]
-        },
-        {
-          "status": "consistent",
-          "dimension": "inference",
-          "paper_says": "Reports F, p, partial eta squared and generalized eta squared.",
-          "code_does": "Runs the ANOVA twice, once with generalized and once with partial eta squared.",
-          "paper_evidence": [
-            {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p11.s4",
-              "quote": "F(1, 19) = 5.40, p = .031, η 2 p = .22, η 2 g = .00",
-              "verbatim": true
-            }
-          ],
-          "code_evidence": [
-            {
-              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 777,
-              "line_end": 800,
-              "verbatim": true
-            }
-          ]
-        },
-        {
-          "status": "consistent",
-          "dimension": "transformation",
-          "paper_says": "Mean RT is computed per participant for each chair direction, orientation, mental direction and phase cell.",
-          "code_does": "Computes per-participant cell means including orientation, then averages them over orientation to get chair × mental × phase cells.",
-          "paper_evidence": [
-            {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p5.s7",
-              "quote": "For each participant, the mean reaction time was calculated grouped by chair rotation direction (CW vs. CCW), figure orientation (45°, 90°, 135°), mental rotation direction (CW vs. CCW) and rotational phase (acceleration vs. deceleration).",
-              "verbatim": true
-            }
-          ],
-          "code_evidence": [
-            {
-              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 186,
-              "line_end": 190,
-              "verbatim": true
-            }
-          ]
-        },
-        {
-          "status": "unclear",
-          "dimension": "sample",
-          "paper_says": "Excludes 0° trials, error and no-response trials, and RTs exceeding the participant's mean by more than 2 SD, with mean and SD based on all trials except 0°.",
-          "code_does": "Removes 0° trials, incorrect and no-response trials, and outliers. Outliers are trials whose absolute deviation from the participant's mean (over non-0° trials) is more than 2 SD, so unusually fast trials are dropped as well as slow ones.",
-          "note": "It is unclear whether the paper's wording means one-sided trimming (slow RTs only) or loose phrasing for two-sided trimming. If only slow RTs were meant to be excluded, the code's two-sided rule differs.",
-          "paper_evidence": [
-            {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p5.s5",
-              "quote": "Additionally, reaction times exceeding the participant’s mean by more than 2 standard deviations were excluded from the analysis.",
-              "verbatim": true
-            }
-          ],
-          "code_evidence": [
-            {
-              "path": "inputs/029/real data/code/processing.Rmd",
-              "sha256": "sha256:ffbc2b42f8f2bba986452548fa2bfe5f1c6c75657de21283801404e53eab91c1",
-              "line_start": 108,
-              "line_end": 111,
-              "verbatim": true
-            },
-            {
-              "path": "inputs/029/real data/code/processing.Rmd",
-              "sha256": "sha256:ffbc2b42f8f2bba986452548fa2bfe5f1c6c75657de21283801404e53eab91c1",
-              "line_start": 184,
-              "line_end": 191,
-              "verbatim": true
-            }
-          ]
-        }
-      ],
-      "evidence_unverified": false,
-      "paper_evidence": [
-        {
-          "extraction": "ex-029-manuscript-pdf",
-          "passage": "sec1.p5.s10",
-          "quote": "Further, a 2 (chair rotation direction: CW vs. CCW) x 2 (mental rotation direction: CW vs. CCW) x 2 (rotational phase: acceleration vs. deceleration) repeated measures ANOVA was conducted.",
-          "verbatim": true
-        },
-        {
-          "extraction": "ex-029-manuscript-pdf",
-          "passage": "sec1.p11.s4",
-          "quote": "a three-way interaction was observed between chair rotation direction, mental rotation direction, and rotational phase, F(1, 19) = 5.40, p = .031, η 2 p = .22, η 2 g = .00",
-          "verbatim": true
-        }
-      ],
-      "code_evidence": [
-        {
-          "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-          "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-          "line_start": 724,
-          "line_end": 730,
-          "verbatim": true
-        },
-        {
-          "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-          "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-          "line_start": 777,
-          "line_end": 800,
-          "verbatim": true
-        }
-      ]
-    },
-    {
-      "id": "D06",
-      "title": "Robustness check: linear mixed-effects model on log RT (Table A4)",
-      "paper_description": "Exploratory lme4 linear mixed-effects model on trial-level log RTs with figure orientation × congruency × phase, using Type III F tests with Kenward-Roger df and partial eta squared. Post-hoc contrasts compare congruent vs. incongruent trials within each phase.",
-      "status": "unclear",
-      "differing_dimensions": [],
-      "summary": "Found in the analysis script. Congruency is coded as chair direction equal to mental direction. An lmer model is fitted on log(rt) using all non-excluded trials, with full orientation × congruency × phase fixed effects, a by-participant random intercept and a random orientation slope, and sum-to-zero contrasts. Type III F tests come from Anova(type = 3, test.statistic = \"F\"), which uses Kenward-Roger df for lmer models. Partial eta squared comes from eta_squared, and congruency-within-phase contrasts from emmeans. All of this matches the paper. The only open point is the shared two-sided outlier rule in the upstream trial exclusions.",
-      "shared_difference_ids": [
-        1
-      ],
-      "dimensions": [
-        {
-          "status": "consistent",
-          "dimension": "variable",
-          "paper_says": "The outcome is log RT. Predictors are figure orientation, congruency and phase, with congruency used as a single factor rather than the chair × mental interaction.",
-          "code_does": "Uses log(rt) as the outcome with figure_orientation, congruency and phase as predictors.",
-          "paper_evidence": [
-            {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p5.s16",
-              "quote": "congruency (chair rotation direction matching the implied mental body rotation direction) was entered as a single factor",
-              "verbatim": true
-            }
-          ],
-          "code_evidence": [
-            {
-              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 1002,
-              "line_end": 1002,
-              "verbatim": true
-            }
-          ]
-        },
-        {
-          "status": "consistent",
-          "dimension": "coding",
-          "paper_says": "A trial is congruent when the chair rotation direction matches the implied mental body rotation direction.",
-          "code_does": "Labels a trial congruent when chair_rotation_direction equals mental_rotation_direction (both coded CW/CCW), otherwise incongruent. Sum contrasts are set for the Type III tests.",
-          "paper_evidence": [
-            {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p5.s16",
-              "quote": "congruency (chair rotation direction matching the implied mental body rotation direction)",
-              "verbatim": true
-            }
-          ],
-          "code_evidence": [
-            {
-              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 975,
-              "line_end": 981,
-              "verbatim": true
-            }
-          ]
-        },
-        {
-          "status": "consistent",
-          "dimension": "test",
-          "paper_says": "Linear mixed-effects model fitted with lme4.",
-          "code_does": "Fits the model with lmer (lme4, with lmerTest loaded).",
-          "paper_evidence": [
-            {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p2.s23",
-              "quote": "the linear mixed-effects model was fitted with lme4 (Bates et al., 2015)",
-              "verbatim": true
-            }
-          ],
-          "code_evidence": [
-            {
-              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 1001,
-              "line_end": 1004,
-              "verbatim": true
-            }
-          ]
-        },
-        {
-          "status": "consistent",
-          "dimension": "parameter_model",
-          "paper_says": "Full 3 × 2 × 2 model of orientation, congruency and phase, including all interactions. Random-effects structure is not stated.",
-          "code_does": "Includes the full three-way factorial fixed effects plus a by-participant random intercept and random orientation slope.",
-          "paper_evidence": [
-            {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p21.s2",
-              "quote": "Figure orientation x Congruency x Phase 2, 8978.8 0.03 .975 <.001",
-              "verbatim": true
-            }
-          ],
-          "code_evidence": [
-            {
-              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 1001,
-              "line_end": 1004,
-              "verbatim": true
-            }
-          ]
-        },
-        {
-          "status": "consistent",
-          "dimension": "inference",
-          "paper_says": "Type III F tests with Kenward-Roger df, partial eta squared, and post-hoc congruency contrasts within each phase reported with z statistics.",
-          "code_does": "Calls car-style Anova with type 3 and F statistics (Kenward-Roger df for lmer models), computes partial eta squared, and runs emmeans pairwise congruency contrasts within phase.",
-          "paper_evidence": [
-            {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p21.s3",
-              "quote": "Type III tests with Kenward-Roger degrees of freedom.",
-              "verbatim": true
-            },
-            {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p11.s10",
-              "quote": "Post-hoc contrasts showed that response times were significantly shorter for congruent than for incongruent trials in the acceleration phase",
-              "verbatim": true
-            }
-          ],
-          "code_evidence": [
-            {
-              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 1008,
-              "line_end": 1008,
-              "verbatim": true
-            },
-            {
-              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 1017,
-              "line_end": 1017,
-              "verbatim": true
-            }
-          ]
-        },
-        {
-          "status": "consistent",
-          "dimension": "transformation",
-          "paper_says": "RTs are log-transformed.",
-          "code_does": "Uses log(rt) as the outcome.",
-          "paper_evidence": [
-            {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p5.s15",
-              "quote": "log-transformed response times made the model residuals closer to a normal distribution than in the ANOVAs",
-              "verbatim": true
-            }
-          ],
-          "code_evidence": [
-            {
-              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 1002,
-              "line_end": 1002,
-              "verbatim": true
-            }
-          ]
-        },
-        {
-          "status": "unclear",
-          "dimension": "sample",
-          "paper_says": "Uses all valid trials, after the standard exclusions (0°, errors, no response, RTs exceeding the participant's mean by more than 2 SD).",
-          "code_does": "Uses all trial-level rows not flagged for exclusion. The outlier flag drops trials deviating more than 2 SD in either direction from the participant's non-0° mean.",
-          "note": "Whether the paper's outlier rule is one-sided (slow RTs only) or two-sided decides whether the code's absolute-deviation rule matches.",
-          "paper_evidence": [
-            {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p5.s14",
-              "quote": "the linear mixed-effects model can incorporate all valid trials instead of participant-level cell means",
-              "verbatim": true
-            },
-            {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p5.s5",
-              "quote": "Additionally, reaction times exceeding the participant’s mean by more than 2 standard deviations were excluded from the analysis.",
-              "verbatim": true
-            }
-          ],
-          "code_evidence": [
-            {
-              "path": "inputs/029/real data/code/processing.Rmd",
-              "sha256": "sha256:ffbc2b42f8f2bba986452548fa2bfe5f1c6c75657de21283801404e53eab91c1",
-              "line_start": 108,
-              "line_end": 111,
-              "verbatim": true
-            },
-            {
-              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 53,
-              "line_end": 54,
-              "verbatim": true
-            }
-          ]
-        }
-      ],
-      "evidence_unverified": false,
-      "paper_evidence": [
-        {
-          "extraction": "ex-029-manuscript-pdf",
-          "passage": "sec1.p5.s13",
-          "quote": "we additionally analyzed the data with a linear mixed-effects model including congruency as a predictor and log-transformed response times as the dependent variable.",
-          "verbatim": true
-        },
-        {
-          "extraction": "ex-029-manuscript-pdf",
-          "passage": "sec1.p21.s2",
-          "quote": "Table A4 Summary of the 3 (figure orientation) × 2 (congruency: congruent vs. incongruent) × 2 (phase: acceleration vs. deceleration) linear mixed-effects model on log-transformed reaction times",
-          "verbatim": true
-        }
-      ],
-      "code_evidence": [
-        {
-          "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-          "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-          "line_start": 997,
-          "line_end": 1008,
-          "verbatim": true
-        },
-        {
-          "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-          "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-          "line_start": 1013,
-          "line_end": 1017,
-          "verbatim": true
-        }
-      ]
-    },
-    {
       "id": "D07",
-      "title": "Residual normality diagnostics: QQ-plots for ANOVAs vs. mixed model (Appendix B)",
-      "paper_description": "QQ-plots of model residuals against standard normal quantiles, with 95% confidence bands, for the ANOVAs and the log-RT linear mixed-effects model. They are used to show that the mixed-model residuals are closer to normal.",
-      "status": "consistent",
-      "differing_dimensions": [],
-      "summary": "Found in the analysis script. Residuals are taken from afex refits of the acceleration, deceleration and combined-phase ANOVAs and from the mixed model. Each set is plotted with ggpubr ggqqplot, which draws a normal reference line and a confidence band (95% by default), and the four panels are arranged and saved as one figure. This matches the Appendix B description.",
+      "title": "Figure 4: Mean RTs by signed figure orientation and chair direction per phase, present vs original study",
+      "paper_description": "Plot of mean RTs by signed figure orientation, with CW and CCW chair rotations shown separately for the acceleration and deceleration panels. Error bars are standard errors. Original-study values were digitized with WebPlotDigitizer and shown as dashed lines; circles mark CW and triangles mark CCW chair rotations.",
+      "status": "differs",
+      "differing_dimensions": [
+        "sample"
+      ],
+      "summary": "The code builds a faceted plot by phase from participant cell means. Orientation is given a negative sign when the implied mental rotation is CCW. Error bars are SE (SD/sqrt(n)) across participants. Hard-coded digitized values from van Elk and Blanke are overlaid with dashed lines, and shapes 16/17 give circles and triangles. This matches the figure description. The same upstream two-sided outlier exclusion applies.",
       "shared_difference_ids": [
         1
       ],
@@ -1034,619 +839,11 @@
         {
           "status": "consistent",
           "dimension": "variable",
-          "paper_says": "Plots residuals of the ANOVA models and of the linear mixed-effects model.",
-          "code_does": "Plots residuals from the acceleration, deceleration and combined-phase ANOVAs (afex refits) and from the lmer model on log RT.",
+          "paper_says": "Plots mean RT against figure orientation, split by chair rotation direction and phase, with the original-study data overlaid.",
+          "code_does": "Plots the mean of participant cell-mean RTs against signed orientation, grouped by chair direction and study, faceted by phase.",
           "paper_evidence": [
             {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p23.s1",
-              "quote": "Appendix B QQ-Plots of Model Residuals in the Present Study",
-              "verbatim": true
-            }
-          ],
-          "code_evidence": [
-            {
-              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 1432,
-              "line_end": 1442,
-              "verbatim": true
-            }
-          ]
-        },
-        {
-          "status": "consistent",
-          "dimension": "test",
-          "paper_says": "Normal QQ-plots of residuals with a theoretical line and a 95% confidence band.",
-          "code_does": "Uses ggqqplot, which plots sample against normal quantiles with a reference line and a 95% confidence band by default.",
-          "paper_evidence": [
-            {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p23.s2",
-              "quote": "The x-axis shows the theoretical quantiles of a standard normal distribution and the y-axis shows the observed quantiles of the model residuals.",
-              "verbatim": true
-            }
-          ],
-          "code_evidence": [
-            {
-              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 1441,
-              "line_end": 1442,
-              "verbatim": true
-            }
-          ]
-        }
-      ],
-      "evidence_unverified": false,
-      "paper_evidence": [
-        {
-          "extraction": "ex-029-manuscript-pdf",
-          "passage": "sec1.p11.s12",
-          "quote": "Compared to the ANOVAs, the residuals of the linear mixed-effects model were more closely normally distributed, as shown by the QQ-plots (see Appendix B).",
-          "verbatim": true
-        },
-        {
-          "extraction": "ex-029-manuscript-pdf",
-          "passage": "sec1.p23.s3",
-          "quote": "Points show the residuals, the solid line the theoretical normal distribution, and the shaded band the 95% confidence interval.",
-          "verbatim": true
-        }
-      ],
-      "code_evidence": [
-        {
-          "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-          "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-          "line_start": 1432,
-          "line_end": 1448,
-          "verbatim": true
-        },
-        {
-          "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-          "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-          "line_start": 374,
-          "line_end": 379,
-          "verbatim": true
-        }
-      ]
-    },
-    {
-      "id": "D08",
-      "title": "Spatial compatibility control: acceleration phase 2 × 2 × 2 repeated measures ANOVA (Table A5)",
-      "paper_description": "Exploratory repeated measures ANOVA on acceleration-phase RT with color cue position (left/right) × response hand (left/right) × chair rotation direction (CW/CCW), with 90° stimuli excluded. Reports F, p, partial and generalized eta squared, plus cell means, SDs and SEs.",
-      "status": "unclear",
-      "differing_dimensions": [],
-      "summary": "Found in the analysis script. 90° trials are filtered out, and per-participant means are computed by color cue, colored hand, chair direction and phase. The acceleration subset is analysed with an rstatix within-subject ANOVA, giving generalized and partial eta squared, and the cell means/SE and interaction means/SD are computed. Response hand is represented by colored_hand. Because only correct trials remain, this equals the pressed button. Color cue is derived by figure orientation (45° keeps the side, 135° flips it). Everything matches except the shared outlier-rule question.",
-      "shared_difference_ids": [
-        1
-      ],
-      "dimensions": [
-        {
-          "status": "consistent",
-          "dimension": "variable",
-          "paper_says": "Factors are color cue position, response hand and chair rotation direction. The outcome is RT.",
-          "code_does": "Uses color_cue, colored_hand (equal to the response button on correct trials) and chair_rotation_direction as within-subject factors, with rt as the outcome.",
-          "paper_evidence": [
-            {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p6.s6",
-              "quote": "2 (color cue position: left vs. right) × 2 (response hand: left vs. right) × 2 (chair rotation direction: CW vs. CCW)",
-              "verbatim": true
-            }
-          ],
-          "code_evidence": [
-            {
-              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 1133,
-              "line_end": 1133,
-              "verbatim": true
-            },
-            {
-              "path": "inputs/029/real data/code/processing.Rmd",
-              "sha256": "sha256:ffbc2b42f8f2bba986452548fa2bfe5f1c6c75657de21283801404e53eab91c1",
-              "line_start": 102,
-              "line_end": 103,
-              "verbatim": true
-            }
-          ]
-        },
-        {
-          "status": "consistent",
-          "dimension": "coding",
-          "paper_says": "Each stimulus is categorized by whether the figure's colored hand appeared on the left or right side of the VR display.",
-          "code_does": "Builds color_cue from orientation and colored hand: at 0° and 45° the cue side equals the colored hand, at 135° it is reversed, and at 90° it follows mental rotation direction (90° is excluded from this analysis anyway).",
-          "paper_evidence": [
-            {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p6.s4",
-              "quote": "we assessed spatial compatibility effects by categorizing each stimulus based on whether the colored hand of the figure appeared on the left or right side of the VR display.",
-              "verbatim": true
-            }
-          ],
-          "code_evidence": [
-            {
-              "path": "inputs/029/real data/code/processing.Rmd",
-              "sha256": "sha256:ffbc2b42f8f2bba986452548fa2bfe5f1c6c75657de21283801404e53eab91c1",
-              "line_start": 198,
-              "line_end": 206,
-              "verbatim": true
-            }
-          ]
-        },
-        {
-          "status": "consistent",
-          "dimension": "test",
-          "paper_says": "Repeated measures ANOVA, run separately for the acceleration phase.",
-          "code_does": "Runs rstatix anova_test with three within-subject factors on acceleration-phase participant means.",
-          "paper_evidence": [
-            {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p11.s13",
-              "quote": "reaction times were analyzed separately for the acceleration and deceleration phases using a 2 (color cue position: left vs. right) × 2 (response hand: left vs. right) × 2 (chair rotation direction: CW vs. CCW) repeated-measures ANOVA.",
-              "verbatim": true
-            }
-          ],
-          "code_evidence": [
-            {
-              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 1131,
-              "line_end": 1135,
-              "verbatim": true
-            }
-          ]
-        },
-        {
-          "status": "consistent",
-          "dimension": "inference",
-          "paper_says": "Reports F, p, partial and generalized eta squared.",
-          "code_does": "Computes the ANOVA table with both generalized and partial eta squared.",
-          "paper_evidence": [
-            {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p11.s18",
-              "quote": "a significant interaction between color cue and chair rotation direction, F(1, 19) = 8.33, p = .009, η 2 p = .31, η 2 g = .01, was found.",
-              "verbatim": true
-            }
-          ],
-          "code_evidence": [
-            {
-              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 1116,
-              "line_end": 1135,
-              "verbatim": true
-            }
-          ]
-        },
-        {
-          "status": "unclear",
-          "dimension": "sample",
-          "paper_says": "Excludes 90° stimuli, plus the general exclusions (0°, errors, no response, RTs exceeding the participant's mean by more than 2 SD). Uses acceleration-phase trials only.",
-          "code_does": "Filters out 90° trials from the non-excluded data and keeps the acceleration phase. The upstream outlier flag drops trials deviating more than 2 SD in either direction from the participant's non-0° mean.",
-          "note": "The 90° and phase restrictions match. Whether the outlier exclusion matches depends on whether the paper's 'exceeding the mean by more than 2 SD' means one-sided (slow only) trimming rather than the code's two-sided rule.",
-          "paper_evidence": [
-            {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p6.s5",
-              "quote": "90° stimuli were excluded because their side could not be classified clearly by spatial position (see Figure 1).",
-              "verbatim": true
-            },
-            {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p5.s5",
-              "quote": "Additionally, reaction times exceeding the participant’s mean by more than 2 standard deviations were excluded from the analysis.",
-              "verbatim": true
-            }
-          ],
-          "code_evidence": [
-            {
-              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 1052,
-              "line_end": 1053,
-              "verbatim": true
-            },
-            {
-              "path": "inputs/029/real data/code/processing.Rmd",
-              "sha256": "sha256:ffbc2b42f8f2bba986452548fa2bfe5f1c6c75657de21283801404e53eab91c1",
-              "line_start": 108,
-              "line_end": 111,
-              "verbatim": true
-            }
-          ]
-        }
-      ],
-      "evidence_unverified": false,
-      "paper_evidence": [
-        {
-          "extraction": "ex-029-manuscript-pdf",
-          "passage": "sec1.p6.s6",
-          "quote": "Reaction times were then analyzed separately for the acceleration and deceleration phase using a 2 (color cue position: left vs. right) × 2 (response hand: left vs. right) × 2 (chair rotation direction: CW vs. CCW) repeated measures ANOVA.",
-          "verbatim": true
-        },
-        {
-          "extraction": "ex-029-manuscript-pdf",
-          "passage": "sec1.p11.s15",
-          "quote": "For reaction times during the acceleration phase, a significant interaction between color cue and response hand, F(1, 19) = 112.01, p < .001, η 2 p = .86, η 2 g = .23",
-          "verbatim": true
-        }
-      ],
-      "code_evidence": [
-        {
-          "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-          "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-          "line_start": 1052,
-          "line_end": 1060,
-          "verbatim": true
-        },
-        {
-          "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-          "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-          "line_start": 1116,
-          "line_end": 1135,
-          "verbatim": true
-        },
-        {
-          "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-          "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-          "line_start": 1226,
-          "line_end": 1242,
-          "verbatim": true
-        }
-      ]
-    },
-    {
-      "id": "D09",
-      "title": "Spatial compatibility control: deceleration phase 2 × 2 × 2 repeated measures ANOVA (Table A6)",
-      "paper_description": "A 2 (color cue position: left/right) × 2 (response hand: left/right) × 2 (chair rotation direction: CW/CCW) repeated measures ANOVA on deceleration-phase reaction times. 90° stimuli are excluded. The paper reports a chair direction main effect, a color cue × response hand interaction and a three-way interaction, with cell means and SEs in Table 7.",
-      "status": "consistent",
-      "differing_dimensions": [],
-      "summary": "The code matches the paper's description. It averages valid trials per participant by color cue, colored hand, chair direction and phase after dropping 90° stimuli, then keeps the deceleration phase. It then runs a three-factor within-subject rstatix anova_test, once with generalized and once with partial eta squared. The paper's 'response hand' is coded as the figure's colored hand. Only correct trials are analysed, and correctness is defined as the response button matching the colored hand, so the two are the same. Color cue position comes from orientation and colored hand: it is mirrored for 135° figures. Cell means/SEs and the means behind follow-up comparisons are computed as reported.",
-      "shared_difference_ids": [
-        1
-      ],
-      "dimensions": [
-        {
-          "status": "consistent",
-          "dimension": "variable",
-          "paper_says": "The factors are color cue position, response hand and chair rotation direction. The outcome is reaction time.",
-          "code_does": "Uses color_cue, colored_hand and chair_rotation_direction as within-subject factors, with rt as the outcome. Only correct trials are kept, and correctness requires the response button to equal the colored hand, so colored_hand is the response hand.",
-          "paper_evidence": [],
-          "code_evidence": [
-            {
-              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 1296,
-              "line_end": 1300,
-              "verbatim": true
-            },
-            {
-              "path": "inputs/029/real data/code/processing.Rmd",
-              "sha256": "sha256:ffbc2b42f8f2bba986452548fa2bfe5f1c6c75657de21283801404e53eab91c1",
-              "line_start": 102,
-              "line_end": 103,
-              "verbatim": true
-            }
-          ]
-        },
-        {
-          "status": "consistent",
-          "dimension": "coding",
-          "paper_says": "Each stimulus is categorized by whether the figure's colored hand appeared on the left or right side of the VR display.",
-          "code_does": "Builds color_cue from figure orientation and colored hand. At 0° and 45° it keeps the colored hand's side. At 135° it mirrors the side. At 90° it uses the rotation direction, but those trials are dropped.",
-          "paper_evidence": [],
-          "code_evidence": [
-            {
-              "path": "inputs/029/real data/code/processing.Rmd",
-              "sha256": "sha256:ffbc2b42f8f2bba986452548fa2bfe5f1c6c75657de21283801404e53eab91c1",
-              "line_start": 198,
-              "line_end": 206,
-              "verbatim": true
-            }
-          ]
-        },
-        {
-          "status": "consistent",
-          "dimension": "test",
-          "paper_says": "Repeated measures ANOVA, computed with the rstatix package.",
-          "code_does": "Runs rstatix anova_test with three within-subject factors and participant id as the subject identifier.",
-          "paper_evidence": [
-            {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p2.s23",
-              "quote": "Repeated measures ANOVAs were computed with the rstatix package (Kassambara, 2026)",
-              "verbatim": true
-            }
-          ],
-          "code_evidence": [
-            {
-              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 1311,
-              "line_end": 1315,
-              "verbatim": true
-            }
-          ]
-        },
-        {
-          "status": "consistent",
-          "dimension": "transformation",
-          "paper_says": "Reaction times are averaged into participant-level cell means before the ANOVA.",
-          "code_does": "Averages RT per participant and condition cell before running the ANOVA.",
-          "paper_evidence": [],
-          "code_evidence": [
-            {
-              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 1054,
-              "line_end": 1055,
-              "verbatim": true
-            }
-          ]
-        },
-        {
-          "status": "consistent",
-          "dimension": "sample",
-          "paper_says": "Deceleration-phase trials only. 90° stimuli are excluded, along with 0° stimuli, error and no-response trials, and RT outliers beyond 2 SD.",
-          "code_does": "Starts from trials flagged as not excluded (errors, no responses, outliers and 0° removed), drops 90° stimuli and keeps phase 'dec'.",
-          "paper_evidence": [],
-          "code_evidence": [
-            {
-              "path": "inputs/029/real data/code/processing.Rmd",
-              "sha256": "sha256:ffbc2b42f8f2bba986452548fa2bfe5f1c6c75657de21283801404e53eab91c1",
-              "line_start": 184,
-              "line_end": 191,
-              "verbatim": true
-            },
-            {
-              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 1052,
-              "line_end": 1064,
-              "verbatim": true
-            }
-          ]
-        }
-      ],
-      "evidence_unverified": false,
-      "paper_evidence": [
-        {
-          "extraction": "ex-029-manuscript-pdf",
-          "passage": "sec1.p6.s6",
-          "quote": "Reaction times were then analyzed separately for the acceleration and deceleration phase using a 2 (color cue position: left vs. right) × 2 (response hand: left vs. right) × 2 (chair rotation direction: CW vs. CCW) repeated measures ANOVA.",
-          "verbatim": true
-        },
-        {
-          "extraction": "ex-029-manuscript-pdf",
-          "passage": "sec1.p14.s3",
-          "quote": "For reaction times during the deceleration phase, a main effect of chair rotation direction, F(1, 19) = 51.85, p < .001, η 2 p = .73, η 2 g = .12",
-          "verbatim": true
-        },
-        {
-          "extraction": "ex-029-manuscript-pdf",
-          "passage": "sec1.p14.s7",
-          "quote": "a three-way interaction between color cue, response hand and chair rotation direction, F(1, 19) = 12.01, p = .003, η 2 p = .39, η 2 g = .01, was found",
-          "verbatim": true
-        }
-      ],
-      "code_evidence": [
-        {
-          "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-          "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-          "line_start": 1052,
-          "line_end": 1064,
-          "verbatim": true
-        },
-        {
-          "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-          "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-          "line_start": 1296,
-          "line_end": 1319,
-          "verbatim": true
-        },
-        {
-          "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-          "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-          "line_start": 1410,
-          "line_end": 1426,
-          "verbatim": true
-        }
-      ]
-    },
-    {
-      "id": "D10",
-      "title": "Questionnaire descriptives: self-reported strategy use and OSIQ subscales",
-      "paper_description": "Mean and SD of participants' estimated percentage of trials in which they used mental self-rotation, and of the OSIQ object and spatial imagery subscale scores (range 1–5).",
-      "status": "consistent",
-      "differing_dimensions": [],
-      "summary": "The code computes the mean and SD of percent_strategy_used, scale_object and scale_spatial across all survey participants. The subscale scores are row means of the object and spatial items, computed after reverse-coding one negatively worded spatial item. The paper does not mention the reverse-coding, but it is a standard scoring step and does not contradict any stated claim.",
-      "shared_difference_ids": [],
-      "dimensions": [
-        {
-          "status": "consistent",
-          "dimension": "variable",
-          "paper_says": "Reports the self-reported percentage of strategy use and the OSIQ object and spatial subscale scores.",
-          "code_does": "Summarises percent_strategy_used, scale_object and scale_spatial with the mean and SD.",
-          "paper_evidence": [],
-          "code_evidence": [
-            {
-              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 132,
-              "line_end": 144,
-              "verbatim": true
-            }
-          ]
-        },
-        {
-          "status": "consistent",
-          "dimension": "transformation",
-          "paper_says": "Subscale scores range from 1 (very low) to 5 (very high) imagery ability, which implies mean item scores.",
-          "code_does": "Reverse-codes item spatial14 (6 minus the score) and averages the items within each subscale per participant, giving scores on the 1–5 scale.",
-          "paper_evidence": [],
-          "code_evidence": [
-            {
-              "path": "inputs/029/real data/code/processing.Rmd",
-              "sha256": "sha256:ffbc2b42f8f2bba986452548fa2bfe5f1c6c75657de21283801404e53eab91c1",
-              "line_start": 242,
-              "line_end": 249,
-              "verbatim": true
-            }
-          ]
-        }
-      ],
-      "evidence_unverified": false,
-      "paper_evidence": [
-        {
-          "extraction": "ex-029-manuscript-pdf",
-          "passage": "sec1.p6.s7",
-          "quote": "the mean percentage of trials in which participants reported using the strategy of mentally rotating their own body to align with the figure’s orientation and the mean scores on the object and spatial subscales of the OSIQ were calculated.",
-          "verbatim": true
-        },
-        {
-          "extraction": "ex-029-manuscript-pdf",
-          "passage": "sec1.p9.s12",
-          "quote": "The average score on the object imagery abilities subscale was 3.37 (SD = 0.39) and on the spatial imagery abilities subscale 2.64 (SD = 0.54).",
-          "verbatim": true
-        }
-      ],
-      "code_evidence": [
-        {
-          "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-          "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-          "line_start": 121,
-          "line_end": 148,
-          "verbatim": true
-        },
-        {
-          "path": "inputs/029/real data/code/processing.Rmd",
-          "sha256": "sha256:ffbc2b42f8f2bba986452548fa2bfe5f1c6c75657de21283801404e53eab91c1",
-          "line_start": 242,
-          "line_end": 249,
-          "verbatim": true
-        }
-      ]
-    },
-    {
-      "id": "D11",
-      "title": "Error rates, missed responses and mean RT for 0° stimuli",
-      "paper_description": "Percentage of all trials answered incorrectly (2.72%), percentage with no response (0.16%), and the mean and SD of RT for the 0° stimuli (551 ms, SD = 158).",
-      "status": "consistent",
-      "differing_dimensions": [],
-      "summary": "The code reports the percentage in each correctness category (correct, incorrect, no response) over the full unexcluded trial set, which matches 'of all trials'. Correctness is recomputed during processing by comparing the response button with the colored hand. The 0° mean RT comes from a trial-level table of means and SDs by figure orientation, using correct, non-outlier trials from both phases. This is in line with the paper's general rule that error trials are excluded. The paper does not give a filter for the 0° mean specifically.",
-      "shared_difference_ids": [
-        1
-      ],
-      "dimensions": [
-        {
-          "status": "consistent",
-          "dimension": "coding",
-          "paper_says": "A trial counts as an error when the wrong button was pressed and as a miss when no response button was pressed.",
-          "code_does": "Codes correctness as 'no resp' when the button code is O, 'correct' when the button matches the colored hand, and 'incorrect' otherwise.",
-          "paper_evidence": [],
-          "code_evidence": [
-            {
-              "path": "inputs/029/real data/code/processing.Rmd",
-              "sha256": "sha256:ffbc2b42f8f2bba986452548fa2bfe5f1c6c75657de21283801404e53eab91c1",
-              "line_start": 102,
-              "line_end": 103,
-              "verbatim": true
-            }
-          ]
-        },
-        {
-          "status": "consistent",
-          "dimension": "sample",
-          "paper_says": "Error and no-response percentages are based on all trials. The 0° RT mean is reported for 0° stimuli. The general rules exclude error trials and RT outliers.",
-          "code_does": "Computes correctness percentages on the full trial set, including 0° trials. Computes the 0° mean RT from correct, non-outlier trials pooled across participants and phases.",
-          "paper_evidence": [],
-          "code_evidence": [
-            {
-              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 154,
-              "line_end": 156,
-              "verbatim": true
-            },
-            {
-              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 170,
-              "line_end": 172,
-              "verbatim": true
-            }
-          ]
-        }
-      ],
-      "evidence_unverified": false,
-      "paper_evidence": [
-        {
-          "extraction": "ex-029-manuscript-pdf",
-          "passage": "sec1.p9.s13",
-          "quote": "Errors were made in 2.72% of all trials and in 0.16% of all trials no response button was pressed.",
-          "verbatim": true
-        },
-        {
-          "extraction": "ex-029-manuscript-pdf",
-          "passage": "sec1.p9.s15",
-          "quote": "The mean reaction time for 0° stimuli was 551 ms (SD = 158).",
-          "verbatim": true
-        }
-      ],
-      "code_evidence": [
-        {
-          "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-          "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-          "line_start": 154,
-          "line_end": 162,
-          "verbatim": true
-        },
-        {
-          "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-          "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-          "line_start": 170,
-          "line_end": 177,
-          "verbatim": true
-        }
-      ]
-    },
-    {
-      "id": "D12",
-      "title": "Figure 4: Mean RT by figure orientation, chair direction and phase (present vs. original study)",
-      "paper_description": "Mean RTs with SE error bars by signed figure orientation (negative = CCW mental rotation, positive = CW), with separate lines for CW and CCW chair rotation and separate panels for acceleration and deceleration. Original-study values digitized with WebPlotDigitizer are overlaid as dashed lines. Circles mark CW chair rotations and triangles CCW.",
-      "status": "consistent",
-      "differing_dimensions": [],
-      "summary": "The code builds signed orientations (prefixing '-' when the mental rotation is CCW) from participant-level cell means. It computes the mean and SE (SD/√n) across participants per chair direction, orientation and phase, and facets the plot by phase. It overlays hard-coded original-study means as dashed lines. Shapes 16 and 17 give circles for CW and triangles for CCW, and present-study lines are solid. All of this matches the figure note.",
-      "shared_difference_ids": [
-        1
-      ],
-      "dimensions": [
-        {
-          "status": "consistent",
-          "dimension": "variable",
-          "paper_says": "Original-study data are overlaid, read off the original graph with WebPlotDigitizer.",
-          "code_does": "Hard-codes the digitized van Elk & Blanke means and draws them as dashed lines next to the present-study data.",
-          "paper_evidence": [],
-          "code_evidence": [
-            {
-              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 629,
-              "line_end": 633,
-              "verbatim": true
-            }
-          ]
-        },
-        {
-          "status": "consistent",
-          "dimension": "coding",
-          "paper_says": "Negative orientations correspond to CCW mental rotation and positive orientations to CW mental rotation.",
-          "code_does": "Adds a minus sign to the orientation when the mental rotation direction is CCW and orders the levels from -135 to 135.",
-          "paper_evidence": [
-            {
-              "extraction": "ex-029-manuscript-pdf",
+              "extraction": "ex-manuscript-pdf",
               "passage": "sec1.p12.s5",
               "quote": "Stimuli with a negative orientation required a CCW mental rotation, whereas stimuli with a positive orientation required a CW mental rotation.",
               "verbatim": true
@@ -1665,9 +862,16 @@
         {
           "status": "consistent",
           "dimension": "transformation",
-          "paper_says": "The figure shows mean RTs with standard-error bars.",
-          "code_does": "Averages participant cell means and computes the SE as SD/√n per chair direction × orientation × phase.",
-          "paper_evidence": [],
+          "paper_says": "Error bars are standard errors, and original-study values were digitized from the published graph.",
+          "code_does": "Computes SE as SD/sqrt(n) over participant means per cell and uses hard-coded digitized original values.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p12.s3",
+              "quote": "Error bars indicate standard errors.",
+              "verbatim": true
+            }
+          ],
           "code_evidence": [
             {
               "path": "inputs/029/real data/code/analysis_real_data.Rmd",
@@ -1677,40 +881,50 @@
               "verbatim": true
             }
           ]
-        },
+        }
+      ],
+      "shared_dimensions": [
         {
-          "status": "consistent",
+          "status": "differs",
           "dimension": "sample",
-          "paper_says": "Valid trials after the standard exclusions (0°, errors, no responses, outliers), split by acceleration and deceleration phase.",
-          "code_does": "Uses participant-level means computed from the excluded-trial dataset and facets the plot by phase.",
-          "paper_evidence": [],
-          "code_evidence": [
+          "paper_says": "RTs exceeding the participant's mean by more than 2 SD are excluded, along with 0°, error and no-response trials.",
+          "code_does": "The plotted data come from the exclusion-filtered dataset, whose outlier rule is two-sided.",
+          "paper_evidence": [
             {
-              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 186,
-              "line_end": 190,
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p5.s5",
+              "quote": "Additionally, reaction times exceeding the participant’s mean by more than 2 standard deviations were excluded from the analysis.",
               "verbatim": true
             }
-          ]
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/029/real data/code/processing.Rmd",
+              "sha256": "sha256:ffbc2b42f8f2bba986452548fa2bfe5f1c6c75657de21283801404e53eab91c1",
+              "line_start": 108,
+              "line_end": 111,
+              "verbatim": true
+            }
+          ],
+          "shared_difference_id": 1
         }
       ],
       "evidence_unverified": false,
       "paper_evidence": [
         {
-          "extraction": "ex-029-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "passage": "sec1.p12.s1",
           "quote": "Figure 4 Mean Reaction Times in the Mental Self-Rotation Task During Acceleration and Deceleration Phase in the Present and Original Study",
           "verbatim": true
         },
         {
-          "extraction": "ex-029-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "passage": "sec1.p12.s3",
           "quote": "Error bars indicate standard errors.",
           "verbatim": true
         },
         {
-          "extraction": "ex-029-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "passage": "sec1.p12.s4",
           "quote": "Solid lines represent data from the present study and dashed lines data from the original study (extracted from the graph with WebPlotDigitizer; Marin et al., 2017).",
           "verbatim": true
@@ -1734,12 +948,14 @@
       ]
     },
     {
-      "id": "D13",
-      "title": "Figure 5: Mean RT by chair direction, mental direction and phase",
-      "paper_description": "Plot of mean reaction times with standard-error bars for chair rotation direction × mental rotation direction, faceted by acceleration and deceleration phase. Gray lines show original-study values digitized with WebPlotDigitizer and averaged across figure orientations within each mental rotation direction.",
-      "status": "consistent",
-      "differing_dimensions": [],
-      "summary": "The figure is built from participant-level cell means that have already been averaged over figure orientation. Group means and standard errors (sd/sqrt(n)) are plotted with mental rotation direction on the x-axis, separated by chair rotation direction and faceted by phase. The van Elk & Blanke values were hard-coded after digitizing and are averaged within each mental rotation direction, which matches the figure note. Valid trials are defined by the shared exclusion flag (errors, no response, outliers and 0° stimuli removed). This all matches the paper.",
+      "id": "D08",
+      "title": "Table A3: 2×2×2 repeated-measures ANOVA with rotational phase",
+      "paper_description": "Preregistered repeated-measures ANOVA on RT with factors chair rotation direction, mental rotation direction and rotational phase, testing whether the congruency interaction differs between phases. Reported: main effects of chair direction and phase, chair × mental interaction, chair × phase interaction, and the three-way interaction F(1,19) = 5.40, p = .031, partial eta squared .22.",
+      "status": "differs",
+      "differing_dimensions": [
+        "sample"
+      ],
+      "summary": "The code averages participant cell means over figure orientation, then runs rstatix anova_test with within-subject factors chair direction, mental direction and phase. It reports both generalized and partial eta squared and computes descriptive means for the significant effects. The preregistration simulation script contains the same model. This matches the paper. The only discrepancy is the upstream two-sided outlier rule.",
       "shared_difference_ids": [
         1
       ],
@@ -1747,13 +963,13 @@
         {
           "status": "consistent",
           "dimension": "variable",
-          "paper_says": "Mean reaction time by chair rotation direction and mental rotation direction, shown separately for each rotational phase.",
-          "code_does": "Plots mean RT with mental rotation direction on the x-axis, chair rotation direction as the grouping condition, and one facet per phase.",
+          "paper_says": "Outcome is RT. Factors are chair rotation direction, mental rotation direction and rotational phase.",
+          "code_does": "Uses rt as the dependent variable with within-subject factors chair direction, mental direction and phase.",
           "paper_evidence": [
             {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p13.s1",
-              "quote": "Mean Reaction Times Across Acceleration and Deceleration Phase for Both Chair and Mental Rotation Directions",
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p5.s10",
+              "quote": "2 (chair rotation direction: CW vs. CCW) x 2 (mental rotation direction: CW vs. CCW) x 2 (rotational phase: acceleration vs. deceleration) repeated measures ANOVA",
               "verbatim": true
             }
           ],
@@ -1761,8 +977,31 @@
             {
               "path": "inputs/029/real data/code/analysis_real_data.Rmd",
               "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 869,
-              "line_end": 872,
+              "line_start": 791,
+              "line_end": 795,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Repeated-measures ANOVA using rstatix.",
+          "code_does": "Runs rstatix anova_test with three two-level within-subject factors.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p2.s23",
+              "quote": "Repeated measures ANOVAs were computed with the rstatix package (Kassambara, 2026)",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
+              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
+              "line_start": 791,
+              "line_end": 797,
               "verbatim": true
             }
           ]
@@ -1770,47 +1009,17 @@
         {
           "status": "consistent",
           "dimension": "transformation",
-          "paper_says": "Original-study values are averaged across figure orientations within each mental rotation direction. Error bars are standard errors.",
-          "code_does": "Assigns digitized original values to CW or CCW by the sign of the orientation and averages them. Present-study SE is computed as sd/sqrt(n) across participant means.",
+          "paper_says": "Participant mean RTs by condition are analysed, with figure orientation collapsed for this analysis.",
+          "code_does": "Averages each participant's orientation-specific cell means to give one mean per chair direction × mental direction × phase cell.",
           "paper_evidence": [
             {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p13.s3",
-              "quote": "averaged across figure orientations within each mental rotation direction.",
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p5.s7",
+              "quote": "For each participant, the mean reaction time was calculated grouped by chair rotation direction (CW vs. CCW), figure orientation (45°, 90°, 135°), mental rotation direction (CW vs. CCW) and rotational phase (acceleration vs. deceleration).",
               "verbatim": true
             }
           ],
           "code_evidence": [
-            {
-              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 819,
-              "line_end": 834,
-              "verbatim": true
-            }
-          ]
-        },
-        {
-          "status": "consistent",
-          "dimension": "sample",
-          "paper_says": "Trials with 0° stimuli, errors, no response, or reaction times more than 2 SD above the participant mean are excluded.",
-          "code_does": "Uses data filtered on the exclusion flag, which marks incorrect, no-response, outlier and 0° trials, and then aggregates per participant.",
-          "paper_evidence": [
-            {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p5.s4",
-              "quote": "Reaction times for 0° stimuli were excluded, as these trials did not require mental rotation.",
-              "verbatim": true
-            }
-          ],
-          "code_evidence": [
-            {
-              "path": "inputs/029/real data/code/processing.Rmd",
-              "sha256": "sha256:ffbc2b42f8f2bba986452548fa2bfe5f1c6c75657de21283801404e53eab91c1",
-              "line_start": 184,
-              "line_end": 191,
-              "verbatim": true
-            },
             {
               "path": "inputs/029/real data/code/analysis_real_data.Rmd",
               "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
@@ -1821,22 +1030,157 @@
           ]
         }
       ],
+      "shared_dimensions": [
+        {
+          "status": "differs",
+          "dimension": "sample",
+          "paper_says": "RTs exceeding the participant's mean by more than 2 SD are excluded, along with 0°, error and no-response trials.",
+          "code_does": "Uses the exclusion-filtered data, where the outlier rule also removes RTs more than 2 SD below the mean.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p5.s5",
+              "quote": "Additionally, reaction times exceeding the participant’s mean by more than 2 standard deviations were excluded from the analysis.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/029/real data/code/processing.Rmd",
+              "sha256": "sha256:ffbc2b42f8f2bba986452548fa2bfe5f1c6c75657de21283801404e53eab91c1",
+              "line_start": 108,
+              "line_end": 111,
+              "verbatim": true
+            }
+          ],
+          "shared_difference_id": 1
+        }
+      ],
       "evidence_unverified": false,
       "paper_evidence": [
         {
-          "extraction": "ex-029-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p5.s10",
+          "quote": "Further, a 2 (chair rotation direction: CW vs. CCW) x 2 (mental rotation direction: CW vs. CCW) x 2 (rotational phase: acceleration vs. deceleration) repeated measures ANOVA was conducted.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p11.s4",
+          "quote": "a three-way interaction was observed between chair rotation direction, mental rotation direction, and rotational phase, F(1, 19) = 5.40, p = .031, η 2 p = .22, η 2 g = .00",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/029/real data/code/analysis_real_data.Rmd",
+          "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
+          "line_start": 724,
+          "line_end": 730,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/029/real data/code/analysis_real_data.Rmd",
+          "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
+          "line_start": 777,
+          "line_end": 799,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/029/simulated data for preregistration/code/analysis.Rmd",
+          "sha256": "sha256:0bdc1bce29cd1294a00f7fe6a31a065c909517702af0c938122d211c39748b53",
+          "line_start": 285,
+          "line_end": 290,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "title": "Figure 5: Mean RTs across phases by chair and mental rotation direction",
+      "paper_description": "Plot of mean RTs by phase, chair rotation direction and mental rotation direction, with standard-error bars. Original-study values were digitized, averaged across figure orientations within each mental rotation direction and shown in gray.",
+      "status": "differs",
+      "differing_dimensions": [
+        "sample"
+      ],
+      "summary": "The code first averages each participant's cell means across figure orientation. It then computes the group mean and SE (sd/sqrt(n)) for each combination of chair direction, mental direction and phase, and plots them in panels by phase. The digitized van Elk values are averaged across orientations within each mental rotation direction and drawn in grey in the colour version. This matches the paper's description.",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "Mean RT is plotted against mental rotation direction, split by chair rotation direction, in separate panels for each phase.",
+          "code_does": "The plot puts mental rotation direction on the x axis and RT on the y axis, groups by chair-direction condition, and facets by phase.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
+              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
+              "line_start": 869,
+              "line_end": 894,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "inference",
+          "paper_says": "Error bars show standard errors.",
+          "code_does": "The error bars are mean ± sd/sqrt(n) across participants.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
+              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
+              "line_start": 827,
+              "line_end": 834,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Original-study values are averaged across figure orientations within each mental rotation direction. Present-study means are shown by chair direction, mental direction and phase.",
+          "code_does": "The code averages the digitized van Elk values by chair direction, mental direction (taken from the sign of the orientation) and phase. Present-study participant means are collapsed across orientation before the group means are taken.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p13.s3",
+              "quote": "averaged across figure orientations within each mental rotation direction",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
+              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
+              "line_start": 819,
+              "line_end": 824,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
           "passage": "sec1.p13.s1",
           "quote": "Figure 5 Mean Reaction Times Across Acceleration and Deceleration Phase for Both Chair and Mental Rotation Directions",
           "verbatim": true
         },
         {
-          "extraction": "ex-029-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "passage": "sec1.p13.s3",
           "quote": "Gray lines represent data from the original study, extracted from the graph with WebPlotDigitizer (Marin et al., 2017), averaged across figure orientations within each mental rotation direction.",
           "verbatim": true
         },
         {
-          "extraction": "ex-029-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "passage": "sec1.p13.s4",
           "quote": "Error bars indicate standard errors.",
           "verbatim": true
@@ -1854,18 +1198,20 @@
           "path": "inputs/029/real data/code/analysis_real_data.Rmd",
           "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
           "line_start": 869,
-          "line_end": 894,
+          "line_end": 923,
           "verbatim": true
         }
       ]
     },
     {
-      "id": "D14",
-      "title": "Mixed model post-hoc contrast: congruent vs. incongruent in acceleration phase",
-      "paper_description": "Post-hoc contrast from the linear mixed model on log RT, comparing congruent with incongruent trials within the acceleration phase (ΔMlog = −0.022, SE = 0.006, z = −3.92, p < .001).",
-      "status": "consistent",
-      "differing_dimensions": [],
-      "summary": "The code fits a trial-level lmer model on log(rt) with the figure orientation × congruency × phase interaction, sum contrasts, and per-participant random intercepts and figure-orientation slopes. It then calls emmeans with pairwise comparisons of congruency within each phase. Congruency is coded as chair direction equal to mental rotation direction. Contrasts are on the log scale, which matches the reported ΔMlog. With about 9,000 trials, emmeans by default switches to asymptotic degrees of freedom and so reports z statistics, which matches the paper. No contradictions found.",
+      "id": "D10",
+      "title": "Table A4: Linear mixed-effects model on log RT (robustness check)",
+      "paper_description": "Exploratory lme4 linear mixed model on trial-level log-transformed RTs, with fixed effects figure orientation (3) × congruency (2) × phase (2). Type III F tests use Kenward-Roger df, and partial eta squared is reported. The model uses all valid trials.",
+      "status": "differs",
+      "differing_dimensions": [
+        "sample"
+      ],
+      "summary": "The code fits lmer(log(rt) ~ figure_orientation * congruency * phase + (1 + figure_orientation | id)) on trial-level data after exclusions, using sum contrasts. Type III F tests come from Anova(type = 3, test.statistic = \"F\"), which uses Kenward-Roger df for lmer models, and partial eta squared comes from effectsize. Congruency is coded as chair direction equal to mental direction. The paper does not state the random-effects structure, so the random orientation slope does not contradict it. All stated elements match.",
       "shared_difference_ids": [
         1
       ],
@@ -1873,16 +1219,25 @@
         {
           "status": "consistent",
           "dimension": "variable",
-          "paper_says": "Congruency (chair rotation direction matching the implied mental rotation direction) is the predictor, and log reaction time is the outcome.",
-          "code_does": "Builds congruency as congruent when chair direction equals mental rotation direction, otherwise incongruent. Outcome is log(rt).",
-          "paper_evidence": [
+          "paper_says": "The outcome is log RT. The predictors are figure orientation, congruency and phase.",
+          "code_does": "The outcome is log(rt). The predictors are figure_orientation, congruency and phase.",
+          "paper_evidence": [],
+          "code_evidence": [
             {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p5.s16",
-              "quote": "congruency (chair rotation direction matching the implied mental body rotation direction) was entered as a single factor",
+              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
+              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
+              "line_start": 1002,
+              "line_end": 1002,
               "verbatim": true
             }
-          ],
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "coding",
+          "paper_says": "A trial is congruent when the chair rotation direction matches the implied mental body rotation direction.",
+          "code_does": "Congruency is 'congruent' when chair_rotation_direction equals mental_rotation_direction and 'incongruent' otherwise.",
+          "paper_evidence": [],
           "code_evidence": [
             {
               "path": "inputs/029/real data/code/analysis_real_data.Rmd",
@@ -1896,13 +1251,13 @@
         {
           "status": "consistent",
           "dimension": "test",
-          "paper_says": "Post-hoc contrast of congruent vs. incongruent trials within the acceleration phase, taken from the linear mixed-effects model.",
-          "code_does": "Uses emmeans pairwise contrasts of congruency conditioned on phase from the lmer model.",
+          "paper_says": "A linear mixed-effects model fitted with lme4, tested with Type III F tests using Kenward-Roger df.",
+          "code_does": "The model is fitted with lmer and tested with car-style Anova using Type III F tests, which default to Kenward-Roger df for lmer models.",
           "paper_evidence": [
             {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p11.s10",
-              "quote": "Post-hoc contrasts showed that response times were significantly shorter for congruent than for incongruent trials in the acceleration phase",
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p21.s3",
+              "quote": "Type III tests with Kenward-Roger degrees of freedom.",
               "verbatim": true
             }
           ],
@@ -1910,8 +1265,8 @@
             {
               "path": "inputs/029/real data/code/analysis_real_data.Rmd",
               "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 1017,
-              "line_end": 1017,
+              "line_start": 1001,
+              "line_end": 1008,
               "verbatim": true
             }
           ]
@@ -1919,16 +1274,9 @@
         {
           "status": "consistent",
           "dimension": "parameter_model",
-          "paper_says": "A 3 (figure orientation) × 2 (congruency) × 2 (phase) linear mixed-effects model on log RT.",
-          "code_does": "Fits lmer with the full three-way interaction of figure orientation, congruency and phase, plus random intercepts and figure-orientation slopes by participant.",
-          "paper_evidence": [
-            {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p21.s2",
-              "quote": "Summary of the 3 (figure orientation) × 2 (congruency: congruent vs. incongruent) × 2 (phase: acceleration vs. deceleration) linear mixed-effects model on log-transformed reaction times",
-              "verbatim": true
-            }
-          ],
+          "paper_says": "A full 3 × 2 × 2 factorial model including all interactions. The random effects are not specified.",
+          "code_does": "All fixed-effect interactions are included, with a by-participant random intercept and a random slope for figure orientation. Sum-to-zero contrasts are set for the Type III tests.",
+          "paper_evidence": [],
           "code_evidence": [
             {
               "path": "inputs/029/real data/code/analysis_real_data.Rmd",
@@ -1941,17 +1289,26 @@
         },
         {
           "status": "consistent",
-          "dimension": "transformation",
-          "paper_says": "Response times are log-transformed.",
-          "code_does": "Uses log(rt) as the model outcome. Contrasts are therefore differences on the log scale.",
-          "paper_evidence": [
+          "dimension": "inference",
+          "paper_says": "F tests with p-values and partial eta squared are reported.",
+          "code_does": "Type III F tests are run and partial eta squared is computed with effectsize::eta_squared(partial = TRUE).",
+          "paper_evidence": [],
+          "code_evidence": [
             {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p5.s13",
-              "quote": "log-transformed response times as the dependent variable",
+              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
+              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
+              "line_start": 1013,
+              "line_end": 1013,
               "verbatim": true
             }
-          ],
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Response times are log-transformed.",
+          "code_does": "log(rt) is used as the outcome.",
+          "paper_evidence": [],
           "code_evidence": [
             {
               "path": "inputs/029/real data/code/analysis_real_data.Rmd",
@@ -1965,17 +1322,24 @@
         {
           "status": "consistent",
           "dimension": "sample",
-          "paper_says": "All valid trials are used at trial level, not participant-level cell means.",
-          "code_does": "Fits the model on trial-level data after excluding trials with errors, no response, outlier RTs or 0° stimuli.",
-          "paper_evidence": [
-            {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p5.s14",
-              "quote": "the linear mixed-effects model can incorporate all valid trials instead of participant-level cell means",
-              "verbatim": true
-            }
-          ],
+          "paper_says": "All valid trials are used, not cell means. Errors, no-response trials, 0° stimuli and RTs more than 2 SD from the participant's mean (computed on all non-0° trials) are excluded.",
+          "code_does": "The model uses trial-level data filtered on the exclusion flag. The flag covers incorrect and no-response trials, outliers based on each participant's mean and SD over non-0° trials, and 0° stimuli.",
+          "paper_evidence": [],
           "code_evidence": [
+            {
+              "path": "inputs/029/real data/code/processing.Rmd",
+              "sha256": "sha256:ffbc2b42f8f2bba986452548fa2bfe5f1c6c75657de21283801404e53eab91c1",
+              "line_start": 108,
+              "line_end": 111,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/029/real data/code/processing.Rmd",
+              "sha256": "sha256:ffbc2b42f8f2bba986452548fa2bfe5f1c6c75657de21283801404e53eab91c1",
+              "line_start": 184,
+              "line_end": 191,
+              "verbatim": true
+            },
             {
               "path": "inputs/029/real data/code/analysis_real_data.Rmd",
               "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
@@ -1986,12 +1350,25 @@
           ]
         }
       ],
+      "shared_dimensions": [],
       "evidence_unverified": false,
       "paper_evidence": [
         {
-          "extraction": "ex-029-manuscript-pdf",
-          "passage": "sec1.p11.s10",
-          "quote": "Post-hoc contrasts showed that response times were significantly shorter for congruent than for incongruent trials in the acceleration phase, ∆Mlog = −0.022, SE = 0.006, z = −3.92, p < .001",
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p5.s13",
+          "quote": "we additionally analyzed the data with a linear mixed-effects model including congruency as a predictor and log-transformed response times as the dependent variable.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p21.s2",
+          "quote": "Table A4 Summary of the 3 (figure orientation) × 2 (congruency: congruent vs. incongruent) × 2 (phase: acceleration vs. deceleration) linear mixed-effects model on log-transformed reaction times",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p21.s3",
+          "quote": "Type III tests with Kenward-Roger degrees of freedom.",
           "verbatim": true
         }
       ],
@@ -1999,66 +1376,47 @@
         {
           "path": "inputs/029/real data/code/analysis_real_data.Rmd",
           "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-          "line_start": 1001,
-          "line_end": 1004,
-          "verbatim": true
-        },
-        {
-          "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-          "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-          "line_start": 1017,
-          "line_end": 1017,
+          "line_start": 997,
+          "line_end": 1013,
           "verbatim": true
         }
       ]
     },
     {
-      "id": "D15",
-      "title": "Mixed model post-hoc contrast: congruent vs. incongruent in deceleration phase",
-      "paper_description": "Post-hoc contrast from the linear mixed model on log RT, comparing congruent with incongruent trials within the deceleration phase (ΔMlog = −0.003, SE = 0.006, z = −0.47, p = .640).",
-      "status": "consistent",
-      "differing_dimensions": [],
-      "summary": "The deceleration contrast comes from the same emmeans call (pairwise congruency within phase) on the trial-level log-RT lmer model. It is the deceleration half of that output. Variable coding, the log transformation, model structure and sample all match the paper.",
+      "id": "D11",
+      "title": "LMM post-hoc contrast: congruent vs incongruent in acceleration phase",
+      "paper_description": "Post-hoc contrast from the log-RT mixed model comparing congruent with incongruent trials in the acceleration phase (ΔMlog = −0.022, SE = 0.006, z = −3.92, p < .001).",
+      "status": "differs",
+      "differing_dimensions": [
+        "sample"
+      ],
+      "summary": "emmeans computes pairwise congruency contrasts within each phase on the log scale from the same mixed model, averaged over figure orientation. The acceleration-phase contrast corresponds to this result. With more than 3000 observations, emmeans uses asymptotic df, which fits the reported z statistic. The congruent-minus-incongruent direction matches the factor level order. Everything matches.",
       "shared_difference_ids": [
         1
       ],
       "dimensions": [
         {
           "status": "consistent",
-          "dimension": "variable",
-          "paper_says": "Congruency is defined as chair direction matching the implied mental rotation direction. Outcome is log RT.",
-          "code_does": "Congruency is derived from equality of chair and mental rotation direction. Outcome is log(rt).",
-          "paper_evidence": [
-            {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p5.s16",
-              "quote": "congruency (chair rotation direction matching the implied mental body rotation direction) was entered as a single factor",
-              "verbatim": true
-            }
-          ],
+          "dimension": "test",
+          "paper_says": "A post-hoc contrast of congruent vs incongruent trials within the acceleration phase, derived from the mixed model.",
+          "code_does": "emmeans pairwise contrasts of congruency conditional on phase, computed from the fitted lmer model.",
+          "paper_evidence": [],
           "code_evidence": [
             {
               "path": "inputs/029/real data/code/analysis_real_data.Rmd",
               "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 975,
-              "line_end": 981,
+              "line_start": 1017,
+              "line_end": 1017,
               "verbatim": true
             }
           ]
         },
         {
           "status": "consistent",
-          "dimension": "test",
-          "paper_says": "Post-hoc contrast of congruent vs. incongruent trials within the deceleration phase.",
-          "code_does": "Uses emmeans pairwise congruency contrasts by phase. The deceleration contrast is one of the outputs.",
-          "paper_evidence": [
-            {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p11.s10",
-              "quote": "but not in the deceleration phase, ∆Mlog = −0.003, SE = 0.006, z = −0.47, p = .640.",
-              "verbatim": true
-            }
-          ],
+          "dimension": "inference",
+          "paper_says": "z statistic with an unadjusted p-value. Each phase has only one comparison.",
+          "code_does": "Each phase has a single pairwise contrast, so no multiplicity adjustment applies. With this many observations emmeans uses asymptotic (z) inference.",
+          "paper_evidence": [],
           "code_evidence": [
             {
               "path": "inputs/029/real data/code/analysis_real_data.Rmd",
@@ -2072,16 +1430,9 @@
         {
           "status": "consistent",
           "dimension": "transformation",
-          "paper_says": "Response times are log-transformed.",
-          "code_does": "Uses log(rt) as the model outcome.",
-          "paper_evidence": [
-            {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p5.s13",
-              "quote": "log-transformed response times as the dependent variable",
-              "verbatim": true
-            }
-          ],
+          "paper_says": "The difference is expressed on the log scale (ΔMlog).",
+          "code_does": "emmeans reports contrasts on the model's log(rt) scale by default.",
+          "paper_evidence": [],
           "code_evidence": [
             {
               "path": "inputs/029/real data/code/analysis_real_data.Rmd",
@@ -2091,35 +1442,95 @@
               "verbatim": true
             }
           ]
-        },
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p11.s10",
+          "quote": "Post-hoc contrasts showed that response times were significantly shorter for congruent than for incongruent trials in the acceleration phase, ∆Mlog = −0.022, SE = 0.006, z = −3.92, p < .001",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/029/real data/code/analysis_real_data.Rmd",
+          "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
+          "line_start": 1017,
+          "line_end": 1017,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D12",
+      "title": "LMM post-hoc contrast: congruent vs incongruent in deceleration phase",
+      "paper_description": "Post-hoc contrast from the log-RT mixed model comparing congruent with incongruent trials in the deceleration phase (ΔMlog = −0.003, SE = 0.006, z = −0.47, p = .640).",
+      "status": "differs",
+      "differing_dimensions": [
+        "sample"
+      ],
+      "summary": "The same emmeans call that conditions on phase produces the deceleration-phase congruent-vs-incongruent contrast on the log scale from the mixed model. Everything matches.",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
         {
           "status": "consistent",
-          "dimension": "sample",
-          "paper_says": "All valid trials are used.",
-          "code_does": "Trial-level data after the shared exclusions.",
-          "paper_evidence": [
-            {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p5.s14",
-              "quote": "the linear mixed-effects model can incorporate all valid trials instead of participant-level cell means",
-              "verbatim": true
-            }
-          ],
+          "dimension": "test",
+          "paper_says": "A post-hoc contrast of congruent vs incongruent trials within the deceleration phase, derived from the mixed model.",
+          "code_does": "emmeans pairwise contrasts of congruency conditional on phase; the deceleration level gives this contrast.",
+          "paper_evidence": [],
           "code_evidence": [
             {
               "path": "inputs/029/real data/code/analysis_real_data.Rmd",
               "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 53,
-              "line_end": 54,
+              "line_start": 1017,
+              "line_end": 1017,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "inference",
+          "paper_says": "z statistic with an unadjusted p-value for a single within-phase comparison.",
+          "code_does": "A single pairwise contrast per phase, so no adjustment is needed; asymptotic inference is used for large samples.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
+              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
+              "line_start": 1017,
+              "line_end": 1017,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "The difference is expressed on the log scale (ΔMlog).",
+          "code_does": "The contrasts are on the log(rt) scale of the model.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
+              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
+              "line_start": 1002,
+              "line_end": 1002,
               "verbatim": true
             }
           ]
         }
       ],
+      "shared_dimensions": [],
       "evidence_unverified": false,
       "paper_evidence": [
         {
-          "extraction": "ex-029-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "passage": "sec1.p11.s10",
           "quote": "but not in the deceleration phase, ∆Mlog = −0.003, SE = 0.006, z = −0.47, p = .640.",
           "verbatim": true
@@ -2132,23 +1543,18 @@
           "line_start": 1017,
           "line_end": 1017,
           "verbatim": true
-        },
-        {
-          "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-          "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-          "line_start": 1001,
-          "line_end": 1004,
-          "verbatim": true
         }
       ]
     },
     {
-      "id": "D16",
-      "title": "Table 7: Mean RTs (SE) by chair direction, phase, response hand and color cue position",
-      "paper_description": "Descriptive table of mean RTs (ms) with standard errors for every combination of chair rotation direction, rotational phase, response hand and color cue position. It belongs to the spatial compatibility analysis, which excludes 90° stimuli.",
-      "status": "consistent",
-      "differing_dimensions": [],
-      "summary": "The code first averages RTs per participant by color cue, colored hand, chair direction and phase, excluding 90° stimuli. It then splits by phase and computes mean and SE per color cue × colored hand × chair direction cell with get_summary_stats(type = 'mean_se'). Only correct trials are kept, so the colored hand equals the response hand. Color cue side is derived from orientation and colored hand: 45° keeps the side, 135° flips it. This matches the paper's description of Table 7.",
+      "id": "D13",
+      "title": "Appendix B: QQ-plots of residuals (ANOVAs vs LMM)",
+      "paper_description": "QQ-plots of model residuals with a 95% confidence band compare the residuals of the repeated-measures ANOVAs with those of the mixed model on log RTs. The mixed-model residuals are reported to be closer to normal.",
+      "status": "differs",
+      "differing_dimensions": [
+        "sample"
+      ],
+      "summary": "The script pulls residuals from afex refits of the acceleration, deceleration and combined-phase ANOVAs, and from the log-RT mixed model. It draws a ggqqplot for each and arranges the four panels into one saved figure. ggqqplot adds a 95% confidence band by default. This matches the paper's description of Appendix B.",
       "shared_difference_ids": [
         1
       ],
@@ -2156,13 +1562,13 @@
         {
           "status": "consistent",
           "dimension": "variable",
-          "paper_says": "Mean RT broken down by chair rotation direction, phase, response hand and color cue position, with standard errors.",
-          "code_does": "Computes mean and SE grouped by color cue, colored hand (which equals the response hand on correct trials) and chair direction, separately for the acceleration and deceleration datasets.",
+          "paper_says": "The plots show residuals from the ANOVAs and from the linear mixed-effects model.",
+          "code_does": "It plots residuals from the three main ANOVAs (acceleration, deceleration, combined phases) and from the mixed model.",
           "paper_evidence": [
             {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p13.s5",
-              "quote": "categorized by chair rotation direction (CW, CCW), rotational phase (acceleration, deceleration), response hand (left, right), and color cue position (left, right).",
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p11.s12",
+              "quote": "Compared to the ANOVAs, the residuals of the linear mixed-effects model were more closely normally distributed",
               "verbatim": true
             }
           ],
@@ -2170,8 +1576,124 @@
             {
               "path": "inputs/029/real data/code/analysis_real_data.Rmd",
               "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-              "line_start": 1226,
-              "line_end": 1228,
+              "line_start": 1432,
+              "line_end": 1442,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Normal QQ-plots, with the theoretical normal line and a 95% confidence band.",
+          "code_does": "It uses ggpubr's ggqqplot, which draws the reference line and, by default, a 95% confidence band.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p23.s3",
+              "quote": "Points show the residuals, the solid line the theoretical normal distribution, and the shaded band the 95% confidence interval.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
+              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
+              "line_start": 1441,
+              "line_end": 1442,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "The mixed-model residuals come from a model fitted to log-transformed RTs.",
+          "code_does": "The mixed model is fitted to log(rt), and its residuals are plotted.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p5.s15",
+              "quote": "Second, log-transformed response times made the model residuals closer to a normal distribution than in the ANOVAs (see Appendix B).",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
+              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
+              "line_start": 1001,
+              "line_end": 1004,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p11.s12",
+          "quote": "Compared to the ANOVAs, the residuals of the linear mixed-effects model were more closely normally distributed, as shown by the QQ-plots (see Appendix B).",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p23.s3",
+          "quote": "Points show the residuals, the solid line the theoretical normal distribution, and the shaded band the 95% confidence interval.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/029/real data/code/analysis_real_data.Rmd",
+          "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
+          "line_start": 1432,
+          "line_end": 1448,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/029/real data/code/analysis_real_data.Rmd",
+          "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
+          "line_start": 374,
+          "line_end": 381,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/029/real data/code/analysis_real_data.Rmd",
+          "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
+          "line_start": 1030,
+          "line_end": 1031,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D14",
+      "title": "Table A5: Spatial compatibility 2×2×2 repeated-measures ANOVA during acceleration",
+      "paper_description": "Exploratory repeated-measures ANOVA on acceleration-phase RTs, with 90° stimuli excluded. Factors are color cue position, response hand and chair rotation direction. Both partial and generalized eta squared are reported.",
+      "status": "differs",
+      "differing_dimensions": [
+        "sample"
+      ],
+      "summary": "The code drops 90° trials and keeps only valid trials (correct responses, non-outliers, no 0° stimuli). It averages RTs per participant by color cue, colored hand and chair direction, keeps the acceleration phase, and runs an rstatix repeated-measures ANOVA twice, once for generalized and once for partial eta squared. Because only correct trials remain, the colored hand equals the response hand. Color cue position is derived from orientation and colored hand, with the side flipped at 135°. Everything matches the paper.",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "RT is the outcome. The within-subject factors are color cue position, response hand and chair rotation direction.",
+          "code_does": "RT is the dependent variable, with color_cue, colored_hand and chair_rotation_direction as within factors. Only correct trials are kept, so colored_hand equals the response hand.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
+              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
+              "line_start": 1116,
+              "line_end": 1120,
               "verbatim": true
             }
           ]
@@ -2180,15 +1702,8 @@
           "status": "consistent",
           "dimension": "coding",
           "paper_says": "Each stimulus is classified by whether the colored hand appeared on the left or right side of the VR display.",
-          "code_does": "Color cue is set to the colored-hand side for 0° and 45° stimuli and to the opposite side for 135° stimuli. 90° stimuli are coded by rotation direction but are filtered out later.",
-          "paper_evidence": [
-            {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p6.s4",
-              "quote": "we assessed spatial compatibility effects by categorizing each stimulus based on whether the colored hand of the figure appeared on the left or right side of the VR display.",
-              "verbatim": true
-            }
-          ],
+          "code_does": "color_cue follows the colored hand at 45° and is flipped at 135°. The 90° coding exists but those trials are excluded.",
+          "paper_evidence": [],
           "code_evidence": [
             {
               "path": "inputs/029/real data/code/processing.Rmd",
@@ -2201,34 +1716,57 @@
         },
         {
           "status": "consistent",
-          "dimension": "sample",
-          "paper_says": "90° stimuli are excluded because their side cannot be classified clearly. The standard trial exclusions also apply.",
-          "code_does": "Removes 90° stimuli from the already-excluded trial data (errors, no response, outliers and 0° trials removed).",
-          "paper_evidence": [
-            {
-              "extraction": "ex-029-manuscript-pdf",
-              "passage": "sec1.p6.s5",
-              "quote": "90° stimuli were excluded because their side could not be classified clearly by spatial position (see Figure 1).",
-              "verbatim": true
-            }
-          ],
+          "dimension": "test",
+          "paper_says": "A 2×2×2 repeated-measures ANOVA, fitted with rstatix, reporting partial and generalized eta squared.",
+          "code_does": "It runs rstatix anova_test with three within factors, once requesting 'ges' and once requesting 'pes'.",
+          "paper_evidence": [],
           "code_evidence": [
             {
               "path": "inputs/029/real data/code/analysis_real_data.Rmd",
               "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
+              "line_start": 1131,
+              "line_end": 1135,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Acceleration-phase trials only, with 90° stimuli excluded, on top of the general exclusions (0°, errors, no response, RT outliers).",
+          "code_does": "It starts from the exclusion-filtered data, drops 90°, and subsets to the acceleration phase.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
+              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
+              "line_start": 53,
+              "line_end": 54,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
+              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
               "line_start": 1052,
-              "line_end": 1053,
+              "line_end": 1060,
               "verbatim": true
             }
           ]
         }
       ],
+      "shared_dimensions": [],
       "evidence_unverified": false,
       "paper_evidence": [
         {
-          "extraction": "ex-029-manuscript-pdf",
-          "passage": "sec1.p13.s5",
-          "quote": "Table 7 Mean reaction times (ms) with standard errors in parentheses, categorized by chair rotation direction (CW, CCW), rotational phase (acceleration, deceleration), response hand (left, right), and color cue position (left, right).",
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p6.s6",
+          "quote": "Reaction times were then analyzed separately for the acceleration and deceleration phase using a 2 (color cue position: left vs. right) × 2 (response hand: left vs. right) × 2 (chair rotation direction: CW vs. CCW) repeated measures ANOVA.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p11.s15",
+          "quote": "For reaction times during the acceleration phase, a significant interaction between color cue and response hand, F(1, 19) = 112.01, p < .001, η 2 p = .86, η 2 g = .23, was observed",
           "verbatim": true
         }
       ],
@@ -2237,9 +1775,170 @@
           "path": "inputs/029/real data/code/analysis_real_data.Rmd",
           "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
           "line_start": 1052,
+          "line_end": 1060,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/029/real data/code/analysis_real_data.Rmd",
+          "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
+          "line_start": 1116,
+          "line_end": 1139,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D15",
+      "title": "Table A6: Spatial compatibility 2×2×2 repeated-measures ANOVA during deceleration",
+      "paper_description": "The same color cue × response hand × chair rotation direction repeated-measures ANOVA, run on deceleration-phase RTs with 90° stimuli excluded. Reported: chair direction main effect, cue × hand interaction, and three-way interaction.",
+      "status": "differs",
+      "differing_dimensions": [
+        "sample"
+      ],
+      "summary": "The code builds the same participant-level data (90° excluded, valid trials only), subsets to the deceleration phase, and runs the rstatix repeated-measures ANOVA with color_cue, colored_hand and chair_rotation_direction as within factors. It reports both ges and pes. This matches the paper.",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "RT is the outcome, with color cue position, response hand and chair rotation direction as factors.",
+          "code_does": "RT is the dependent variable, with color_cue, colored_hand (equal to response hand on correct trials) and chair_rotation_direction as within factors.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
+              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
+              "line_start": 1311,
+              "line_end": 1315,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "A 2×2×2 repeated-measures ANOVA reporting partial and generalized eta squared.",
+          "code_does": "It runs rstatix anova_test with three within factors, once for ges and once for pes.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
+              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
+              "line_start": 1296,
+              "line_end": 1300,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Deceleration-phase trials with 90° stimuli excluded, on top of the general exclusions.",
+          "code_does": "It uses the exclusion-filtered data, drops 90°, and subsets to the deceleration phase.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
+              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
+              "line_start": 1052,
+              "line_end": 1064,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p14.s3",
+          "quote": "For reaction times during the deceleration phase, a main effect of chair rotation direction, F(1, 19) = 51.85, p < .001, η 2 p = .73, η 2 g = .12",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p14.s7",
+          "quote": "Finally, a three-way interaction between color cue, response hand and chair rotation direction, F(1, 19) = 12.01, p = .003, η 2 p = .39, η 2 g = .01, was found",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/029/real data/code/analysis_real_data.Rmd",
+          "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
+          "line_start": 1062,
           "line_end": 1064,
           "verbatim": true
         },
+        {
+          "path": "inputs/029/real data/code/analysis_real_data.Rmd",
+          "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
+          "line_start": 1296,
+          "line_end": 1319,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D16",
+      "title": "Table 7: Mean RTs (SE) by chair direction, phase, response hand and color cue position",
+      "paper_description": "Descriptive table of mean RTs (ms), with standard errors, for each combination of chair rotation direction, rotational phase, response hand and color cue position, using the spatial compatibility data (90° stimuli excluded).",
+      "status": "differs",
+      "differing_dimensions": [
+        "sample"
+      ],
+      "summary": "For each phase, the code calls get_summary_stats with type mean_se on the participant-level spatial compatibility data, grouped by color cue, colored hand and chair rotation direction. 90° stimuli are already excluded from this data. The output gives the cells of Table 7, and the grouping and statistics match the caption.",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "Mean RT and its SE for each chair direction × phase × response hand × color cue cell.",
+          "code_does": "It gives the mean and SE of RT grouped by color_cue, colored_hand and chair_rotation_direction, computed separately for the acceleration and deceleration data.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
+              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
+              "line_start": 1226,
+              "line_end": 1228,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "The spatial compatibility analysis excludes 90° stimuli, on top of the general trial exclusions.",
+          "code_does": "The summarized data is built from exclusion-filtered trials with 90° removed.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/029/real data/code/analysis_real_data.Rmd",
+              "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
+              "line_start": 1052,
+              "line_end": 1056,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p13.s5",
+          "quote": "Table 7 Mean reaction times (ms) with standard errors in parentheses, categorized by chair rotation direction (CW, CCW), rotational phase (acceleration, deceleration), response hand (left, right), and color cue position (left, right).",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
         {
           "path": "inputs/029/real data/code/analysis_real_data.Rmd",
           "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
@@ -2259,8 +1958,8 @@
   ],
   "data_corrections": [
     {
-      "description": "A comment in the processing script says the correctness column in the raw chair data is wrong. The script does not use that column: it recomputes correctness by comparing the pressed button with the coloured hand of the stimulus, and codes trials without a button press as no response. An earlier block builds a check variable that compares a recomputed response with the raw response column, but that check is not used afterwards. The paper does not mention this fault or the recomputation.",
-      "question": "What was wrong with the logged correctness column in the raw data? How many trials did the recomputation reclassify, and could the paper briefly mention the correction?",
+      "description": "A comment in the processing script says the correctness column in the raw data is wrong. The script ignores that column and rebuilds correctness by comparing the pressed button with the colored hand, coding unpressed trials as no response. The reported error and no-response rates, and the error-trial exclusions, all rest on this rebuilt variable. An earlier block also computes a response check against the raw column, but its result is never used.",
+      "question": "Was the raw correctness column wrong because of a logging fault in the experiment software? How many trials differ between the raw and recomputed coding, and could this be noted in the paper?",
       "paper_disclosure": "Not described in the supplied paper text.",
       "code_evidence": [
         {
@@ -2283,38 +1982,48 @@
   "code_only": [
     {
       "id": "C01",
-      "title": "Preregistration simulation: ANOVAs on data simulated from the original study's means",
-      "kind": "analysis",
-      "description": "A separate script simulates data for 18 participants with faux::sim_design. The cell means come from the original study, with a fixed SD of 20 and a correlation of 0.5 between conditions. It then runs the acceleration and deceleration 2 × 2 × 3 ANOVAs and the 2 × 2 × 2 ANOVA across phases on these simulated data, with plots and assumption checks. The paper mentions a preregistration and a preregistered analysis script but does not describe this simulation or its results. The script also contains a commented-out outlier rule that is not executed.",
+      "title": "Reverse-coding of an OSIQ spatial item and scale means that skip missing items",
+      "kind": "step",
+      "dimension": "transformation",
+      "description": "Before the OSIQ subscale scores are computed, one negatively worded spatial item (spatial14) is reverse-coded as 6 minus the response. Each subscale score is then the row mean of the items present, with missing items skipped. The paper reports the subscale means and SDs but does not describe the reverse-coding or how missing items were handled.",
       "code_evidence": [
         {
-          "path": "inputs/029/simulated data for preregistration/code/analysis.Rmd",
-          "sha256": "sha256:0bdc1bce29cd1294a00f7fe6a31a065c909517702af0c938122d211c39748b53",
-          "line_start": 41,
-          "line_end": 58,
+          "path": "inputs/029/real data/code/processing.Rmd",
+          "sha256": "sha256:ffbc2b42f8f2bba986452548fa2bfe5f1c6c75657de21283801404e53eab91c1",
+          "line_start": 242,
+          "line_end": 243,
           "verbatim": true
         },
         {
-          "path": "inputs/029/simulated data for preregistration/code/analysis.Rmd",
-          "sha256": "sha256:0bdc1bce29cd1294a00f7fe6a31a065c909517702af0c938122d211c39748b53",
-          "line_start": 177,
-          "line_end": 182,
-          "verbatim": true
-        },
-        {
-          "path": "inputs/029/simulated data for preregistration/code/analysis.Rmd",
-          "sha256": "sha256:0bdc1bce29cd1294a00f7fe6a31a065c909517702af0c938122d211c39748b53",
-          "line_start": 285,
-          "line_end": 290,
+          "path": "inputs/029/real data/code/processing.Rmd",
+          "sha256": "sha256:ffbc2b42f8f2bba986452548fa2bfe5f1c6c75657de21283801404e53eab91c1",
+          "line_start": 247,
+          "line_end": 249,
           "verbatim": true
         }
       ]
     },
     {
       "id": "C02",
-      "title": "Intraclass correlation from a null mixed model of log RT",
+      "title": "Random-effects structure of the log-RT mixed model",
+      "kind": "step",
+      "dimension": "parameter_model",
+      "description": "The robustness mixed model uses sum-to-zero contrasts, a by-participant random intercept and a random slope for figure orientation. The paper names the fixed effects and the Kenward-Roger Type III tests but says nothing about random effects or contrast coding.",
+      "code_evidence": [
+        {
+          "path": "inputs/029/real data/code/analysis_real_data.Rmd",
+          "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
+          "line_start": 998,
+          "line_end": 1004,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "title": "Intercept-only mixed model for the ICC",
       "kind": "analysis",
-      "description": "The code fits an intercept-only mixed model of log RT with a random intercept per participant and computes the intraclass correlation (ICC). The paper does not report this ICC.",
+      "description": "An intercept-only mixed model of log RT with a random participant intercept is fitted, and its intraclass correlation is computed. The paper does not report the ICC.",
       "code_evidence": [
         {
           "path": "inputs/029/real data/code/analysis_real_data.Rmd",
@@ -2326,48 +2035,23 @@
       ]
     },
     {
-      "id": "C03",
-      "title": "Education level frequency table",
-      "kind": "analysis",
-      "description": "The code tabulates participants' highest educational qualification as counts and percentages. The paper says this information was collected but does not report the distribution.",
-      "code_evidence": [
-        {
-          "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-          "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-          "line_start": 104,
-          "line_end": 108,
-          "verbatim": true
-        }
-      ]
-    },
-    {
       "id": "C04",
-      "title": "Reverse-coding of an OSIQ spatial item and scale means over available items",
-      "kind": "step",
-      "dimension": "transformation",
-      "description": "Before computing the OSIQ subscale scores, the script reverse-codes one negatively worded item on the spatial scale (6 minus the response). Each subscale score is the mean of the available items, with missing items ignored. The paper reports the subscale means and SDs but describes neither the reverse-coding nor how missing items were handled.",
+      "title": "Simulated-data analysis written for the preregistration",
+      "kind": "analysis",
+      "description": "A separate script simulates repeated-measures RT data for 18 participants with faux, using cell means apparently taken from the original study. It then runs the two phase-specific 2×2×3 ANOVAs and the 2×2×2 ANOVA with phase on the simulated data. The paper mentions preregistered scripts but does not present this simulation or its results.",
       "code_evidence": [
         {
-          "path": "inputs/029/real data/code/processing.Rmd",
-          "sha256": "sha256:ffbc2b42f8f2bba986452548fa2bfe5f1c6c75657de21283801404e53eab91c1",
-          "line_start": 242,
-          "line_end": 249,
+          "path": "inputs/029/simulated data for preregistration/code/analysis.Rmd",
+          "sha256": "sha256:0bdc1bce29cd1294a00f7fe6a31a065c909517702af0c938122d211c39748b53",
+          "line_start": 41,
+          "line_end": 58,
           "verbatim": true
-        }
-      ]
-    },
-    {
-      "id": "C05",
-      "title": "Mixed-model specification: by-participant random slopes for figure orientation and sum-to-zero contrasts",
-      "kind": "step",
-      "dimension": "parameter_model",
-      "description": "The log-RT mixed model gives each participant a random intercept and a random slope for figure orientation. Sum-to-zero contrasts are set globally before fitting, and the reported Type III tests depend on this choice. The paper gives the fixed effects and the Type III / Kenward-Roger tests but does not state the random-effects structure or the contrast coding.",
-      "code_evidence": [
+        },
         {
-          "path": "inputs/029/real data/code/analysis_real_data.Rmd",
-          "sha256": "sha256:8b513c85094ae183f591fa57a9d377b28dac60bd07b64adeee2af03b00681b6c",
-          "line_start": 998,
-          "line_end": 1004,
+          "path": "inputs/029/simulated data for preregistration/code/analysis.Rmd",
+          "sha256": "sha256:0bdc1bce29cd1294a00f7fe6a31a065c909517702af0c938122d211c39748b53",
+          "line_start": 285,
+          "line_end": 290,
           "verbatim": true
         }
       ]

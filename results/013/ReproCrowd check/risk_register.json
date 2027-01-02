@@ -1,0 +1,312 @@
+{
+  "package": "r2-013",
+  "title": "",
+  "audit_date": "2027-01-01",
+  "engine": "ReproCrowd 0.2.0",
+  "source": "ReproCrowd reproducibility",
+  "judged_by": "Judged by AI",
+  "rules": "ReproCrowd verdict, comparison, attempts and descriptive policies as recorded in each file; severities from _tools/import_reprocrowd.py",
+  "main_results": null,
+  "main_results_suggested": [
+    "T012",
+    "T014",
+    "T016",
+    "T017",
+    "T018",
+    "T019",
+    "T020",
+    "T021",
+    "T075",
+    "T076",
+    "T078",
+    "T079",
+    "T080",
+    "T082"
+  ],
+  "checks": {
+    "computational": {
+      "assessed": true,
+      "package_status": "partial_reproduction",
+      "label": "Partially reproduced",
+      "judged_by": "Judged by AI",
+      "counts": {
+        "verified": 8,
+        "verified_within_rounding": 56,
+        "different_specification": 0,
+        "unverifiable_blocked": 12,
+        "failed_verification": 7
+      },
+      "sign_convention_only": 0,
+      "contrast_direction_unclear": 0,
+      "total_targets": 83,
+      "main_results_not_checked": [],
+      "summary": "Computational: Partially reproduced (Judged by AI): 64 of 71 checked results reproduced, 7 did not, 12 not checked."
+    },
+    "descriptive": {
+      "assessed": true,
+      "counts": {
+        "consistent": 9,
+        "differs": 3,
+        "not_found_in_code": 4,
+        "unclear": 1,
+        "shared_differences": 1
+      },
+      "coverage_complete": true,
+      "summary": "Descriptive (advisory): 2 discrepancies affecting 3 of 17 analyses (1 shared by several analyses, 1 specific to one analysis); 9 consistent; 4 not found in code; 1 unclear (2 additional code observations)."
+    },
+    "recreation": {
+      "assessed": true,
+      "blinding_status": "partial",
+      "revisions": 1,
+      "first_attempt": "78 of 82 matched",
+      "latest": "80 of 82 matched",
+      "sign_convention_only": 0,
+      "summary": "Recreation: first attempt (partly blinded): 78 of 82 matched; after 1 informed revision: 80 of 82 matched."
+    }
+  },
+  "findings": [
+    {
+      "id": "RC-C-001",
+      "severity": "P2",
+      "category": "Computational",
+      "title": "Computational: Partially reproduced (Judged by AI): 64 of 71 checked results reproduced, 7 did not, 12 not checked",
+      "status": "open",
+      "detail": "ReproCrowd's Computational verdict (reprocrowd-verdict/4): Partially reproduced. At least half of the checked results reproduced.\n\nJudged by AI: the verdict rests on model-made decisions (mappings, repairs, blockers) that a person has not reviewed, unless it says Judged by a person.\n\nResults: 83 selected; 8 reproduced exactly, 56 within rounding, 7 did not reproduce, 0 computed to a different specification, 12 could not be checked.\n\n71 of 83 selected results were checked, so the verdict covers a part of the paper.\n\nResults produced after changes to the authors' code (see the report's 'Code and changes'): 3 approved change, 69 translated with approved change.",
+      "source_hash": "db05b2a4566409f4"
+    },
+    {
+      "id": "RC-C-T004",
+      "severity": "P2",
+      "category": "Computational / did not reproduce",
+      "title": "Did not reproduce: SRT learning score of outlier participant excluded (first)",
+      "status": "open",
+      "detail": "T004 (SRT learning score of outlier participant excluded (first)): paper -486.5, ReproCrowd -472.9  (-472.8576106).\n\nDid not reproduce in this environment.",
+      "targets": [
+        "T004"
+      ],
+      "source_hash": "84ea42b6fad22954"
+    },
+    {
+      "id": "RC-C-T005",
+      "severity": "P2",
+      "category": "Computational / did not reproduce",
+      "title": "Did not reproduce: SRT learning score of outlier participant excluded (second)",
+      "status": "open",
+      "detail": "T005 (SRT learning score of outlier participant excluded (second)): paper -472.9, ReproCrowd -486.5  (-486.454685).\n\nDid not reproduce in this environment.",
+      "targets": [
+        "T005"
+      ],
+      "source_hash": "248ac8eddf4e34d2"
+    },
+    {
+      "id": "RC-C-T018",
+      "severity": "P2",
+      "category": "Computational / did not reproduce",
+      "title": "Did not reproduce: Cohen's d for SRT learning score difference between conditions (as reported in Results)",
+      "status": "open",
+      "detail": "T018 (Cohen's d for SRT learning score difference between conditions (as reported in Results)): paper -0.21, ReproCrowd -0.10  (-0.1).\n\nDid not reproduce in this environment.",
+      "targets": [
+        "T018"
+      ],
+      "source_hash": "be8cf0a9d292e747"
+    },
+    {
+      "id": "RC-C-T020",
+      "severity": "P2",
+      "category": "Computational / did not reproduce",
+      "title": "Did not reproduce: Lower bound of 95% CI of replication effect size d",
+      "status": "open",
+      "detail": "T020 (Lower bound of 95% CI of replication effect size d): paper -.10, ReproCrowd -0.33.\n\nDid not reproduce in this environment.",
+      "targets": [
+        "T020"
+      ],
+      "source_hash": "bfbe592c3b651f78"
+    },
+    {
+      "id": "RC-C-T021",
+      "severity": "P2",
+      "category": "Computational / did not reproduce",
+      "title": "Did not reproduce: Upper bound of 95% CI of replication effect size d",
+      "status": "open",
+      "detail": "T021 (Upper bound of 95% CI of replication effect size d): paper .52, ReproCrowd 0.12.\n\nDid not reproduce in this environment.",
+      "targets": [
+        "T021"
+      ],
+      "source_hash": "20a84c702159e0bb"
+    },
+    {
+      "id": "RC-D-SHARED-1",
+      "severity": "P2",
+      "category": "Descriptive / parameters/model",
+      "title": "Paper and code differ (parameters/model), affecting 2 analyses",
+      "status": "open",
+      "detail": "Paper: The preregistered additional analysis is described as a 2 (condition) × 2 (test block type: fixed vs random) mixed ANOVA on response times, with block type as a two-level within-subjects factor.\n\nCode: The GLM uses three separate within-subject levels (random block 1, fixed block, random block 2) with polynomial contrasts. The omnibus block and interaction tests therefore have 2 numerator df. The random-vs-fixed follow-up comes from a contrast within this three-level model, not from a two-level factor.\n\nAffected analyses: D16, D17",
+      "source_hash": "909712bde6a34e65"
+    },
+    {
+      "id": "RC-D-D06",
+      "severity": "P2",
+      "category": "Descriptive / differs",
+      "title": "Paper and code differ (inference): Primary analysis: independent-samples t-test on SRT learning score (goal priming vs control; Table 3)",
+      "status": "open",
+      "detail": "D06. The SPSS syntax computes the learning score as the fixed-block mean minus the mean of the two random-block means, filters to the retained 158 cases and runs an independent-samples t-test by Condition. It does the same for a median-based index. This all matches the paper. The RPP audit R script repeats the test with pooled variance on the reversed-sign difference (random minus fixed), which only flips the sign. However, its effect size step computes d as t divided by the square root of the total N (158) and passes group sizes of 158 each. The paper's d = 0.21 and its CI fit 79 per group, so this effect size and CI step contradicts the reported sample structure. The SPSS syntax does not compute d or its CI at all.\n\ninference (differs): Paper: Two-tailed test at alpha = .05. The effect size d = 0.21 has a 95% CI of (-.10, .52), for an independent-groups comparison of 79 vs 79. Code: The SPSS t-test gives two-tailed p-values with 95% CIs but no d. The only effect size code (the R audit) computes d as t divided by the square root of the total N (158) and passes group sizes of 158 and 158 to des(). For 79 per group, that halves d and narrows its CI, so it would not give the reported d or CI.",
+      "source_hash": "c469655cf4a1e9fc"
+    },
+    {
+      "id": "RC-C-008",
+      "severity": "P3",
+      "category": "Computational / rounding",
+      "title": "Check rounding: 2 results less than one unit of the last digit off",
+      "status": "open",
+      "detail": "The code's value is less than one unit of the paper's last printed digit away. It may have been cut off instead of rounded, or a limit such as '< 1.71' rounded. ReproCrowd counts these results as not reproduced.\n\n- T025 (Upper bound of t statistics comparing accuracy between groups for each of the three blocks, ts(156)): paper < 1.71, ReproCrowd 1.71033783153924 (unrounded)\n- T026 (Upper bound of t statistics comparing random-block mean/median RTs between goal priming and control, ts(156)): paper < 1.25, ReproCrowd 1.2500729508597 (unrounded)",
+      "targets": [
+        "T025",
+        "T026"
+      ],
+      "source_hash": "1e7a77b6ee25e3ae"
+    },
+    {
+      "id": "RC-C-BLOCKED-T008",
+      "severity": "P3",
+      "category": "Computational / not computed by code",
+      "title": "Not checked (not computed by the authors' code): 11 results",
+      "status": "open",
+      "detail": "The paper reports these values, but no shared script computes or prints them (ReproCrowd's assistant; check before asking the authors).\n\n- Neither the SPSS syntax nor RPP_edcr7.R summarises sex or age (no FREQUENCIES/DESCRIPTIVES on sex, age or birth), so the percentage/number female and the mean/SD age of participants with demographic data are never output.\n- The code only runs per-block t-tests on R1Correct, R2Correct and FSCorrect. It never computes each participant's total number correct out of 150, so the SD of that total is neither output nor derivable from the per-block group means and SDs (the between-block covariances are missing).\n- The SPSS T-TEST commands have no effect-size option, so no Cohen's d is printed for learning, the motivation items, or the explicit-knowledge measures. RPP_edcr7.R computes an effect size only for learning, and it uses a different estimator (t/sqrt(N) passed to compute.es::des with n1 = n2 = N). The d reported in the Results cannot be obtained from the printed t, df or means/SDs through a linear combination.\n\n- T008 (Percentage female among participants who provided gender and age data)\n- T009 (Number of female participants among those who provided gender and age data)\n- T010 (Mean age of participants who provided gender and age data)\n- T011 (SD of age of participants who provided gender and age data)\n- T024 (SD of number of correct trials out of 150)\n- T033 (Cohen's d for motivation to perform accurately)\n- T040 (Cohen's d for motivation to perform quickly)\n- T047 (Cohen's d for motivation to generally succeed)\n- T054 (Cohen's d for motivation to learn the fixed sequence)\n- T061 (Cohen's d for verbal description accuracy)\n- T068 (Cohen's d for graphic prediction score)",
+      "targets": [
+        "T008",
+        "T009",
+        "T010",
+        "T011",
+        "T024",
+        "T033",
+        "T040",
+        "T047",
+        "T054",
+        "T061",
+        "T068"
+      ],
+      "source_hash": "5db7d3da3aed5a39"
+    },
+    {
+      "id": "RC-D-002",
+      "severity": "P3",
+      "category": "Descriptive / unclear",
+      "title": "Unclear whether the code matches the paper: 1 analysis",
+      "status": "open",
+      "detail": "- D08 Random-block response times compared between conditions (mean and median RTs): The SPSS syntax runs four independent-samples t-tests by Condition on the filtered sample: mean and median RT for each random block separately.",
+      "source_hash": "c40eaae6cb4a526a"
+    },
+    {
+      "id": "RC-D-003",
+      "severity": "P3",
+      "category": "Descriptive / not_found_in_code",
+      "title": "Reported analyses not found in the code: 4 analyses",
+      "status": "open",
+      "detail": "- D01 A priori power analysis for the primary independent-samples t-test: Neither supplied script contains a power or sample-size calculation.\n- D02 Power analysis for the condition × block type repeated-measures ANOVA interaction: No script computes power for the repeated-measures ANOVA interaction.\n- D04 Sample demographics (gender and age): Neither supplied script computes gender frequencies or age descriptives.\n- D15 Table 3: recomputed original-study p-value and effect-size 95% CI: Neither supplied script recomputes the original study's p-value from t and df, or builds a confidence interval for the original d from the reported means, SDs and ns.",
+      "source_hash": "d78188b6ce05fd70"
+    },
+    {
+      "id": "RC-D-004",
+      "severity": "P3",
+      "category": "Descriptive / unreported analyses",
+      "title": "1 analysis or variant in the code that the paper does not report",
+      "status": "open",
+      "detail": "- C01 t-test on the median-based learning index (results not reported): The syntax computes a learning index from median response times (fixed-block median minus the average of the two random-block medians).",
+      "source_hash": "e31442ceeb051032"
+    },
+    {
+      "id": "RC-R-001",
+      "severity": "P3",
+      "category": "Recreation",
+      "title": "Recreation: first attempt (partly blinded): 78 of 82 matched; after 1 informed revision: 80 of 82 matched",
+      "status": "open",
+      "detail": "Recreation rebuilds the analysis from the paper's methods and the shared data, without the authors' code. The first attempt is written blind (the reported results are hidden); informed revisions then see the comparison and must give a reason for each change. The question is whether a consistent, justifiable reading of the methods yields the reported results.\n\nFirst attempt: partly blinded (a hidden or short value was visible to the agent); 78 of 82 matched.\n\nLatest of 1 informed revision: 80 of 82 matched.\n\nNot recovered in the latest comparison:\n- T025 (Upper bound of t statistics comparing accuracy between groups for each of the three blocks, ts(156)): paper < 1.71, ReproCrowd 1.71033783153924 (unrounded)\n- T026 (Upper bound of t statistics comparing random-block mean/median RTs between goal priming and control, ts(156)): paper < 1.25, ReproCrowd 1.2500729508597 (unrounded)",
+      "source_hash": "f1364450104b33c6"
+    },
+    {
+      "id": "RC-R-REV2-1",
+      "severity": "P3",
+      "category": "Recreation / revision 2 (ambiguity)",
+      "title": "Methods leave a choice open: The first/second outlier scores are now ordered by extremity (largest |z| from the screening mean first), not by condition with goal primin…",
+      "status": "open",
+      "detail": "Revision 2, basis 'ambiguity', 2 results affected.\n\nThe first/second outlier scores are now ordered by extremity (largest |z| from the screening mean first), not by condition with goal priming first. The paper lists the two scores without attributing them to conditions, so condition order is not implied. Both values were already reproduced exactly (-486.45 and -472.86), only in swapped positions.",
+      "targets": [
+        "T004",
+        "T005"
+      ],
+      "source_hash": "c6946abbe6d6b82b"
+    },
+    {
+      "id": "RC-C-006",
+      "severity": "NOTE",
+      "category": "Computational / sign convention",
+      "title": "Sign convention differs for 7 results",
+      "status": "open",
+      "detail": "The code reports these contrasts the other way round from the paper (same size, opposite sign). This is a labelling convention, not a failure; the authors may want to align the direction with the text.\n\nReproCrowd also matched 7 results after reading the code's contrast the other way round: T016, T031, T038, T045, T052, T059, T066.",
+      "targets": [
+        "T016",
+        "T031",
+        "T038",
+        "T045",
+        "T052",
+        "T059",
+        "T066"
+      ],
+      "source_hash": "8b0cc3fce07144f0"
+    },
+    {
+      "id": "RC-C-BLOCKED-T083",
+      "severity": "NOTE",
+      "category": "Computational / not checked",
+      "title": "Not checked (figure awaiting a person's visual check): 1 result",
+      "status": "open",
+      "detail": "ReproCrowd could not check these results: figure awaiting a person's visual check. This is a limit of the automated check, not a problem with the submission.\n\n- T083 (Figure 1: Mean response times of goal-priming and control groups in the three test blocks (random, fixed, random))",
+      "targets": [
+        "T083"
+      ],
+      "source_hash": "3e730dddf6f67040"
+    },
+    {
+      "id": "RC-D-001",
+      "severity": "NOTE",
+      "category": "Descriptive",
+      "title": "Descriptive (advisory): 2 discrepancies affecting 3 of 17 analyses (1 shared by several analyses, 1 specific to one analysis); 9 consistent; 4 not found in code; 1 unclear (2 additional code observations).",
+      "status": "open",
+      "detail": "2 discrepancies affecting 3 of 17 analyses (1 shared by several analyses, 1 specific to one analysis); 9 consistent; 4 not found in code; 1 unclear (2 additional code observations).\n\nOpt-in LLM-assisted descriptive reproducibility check comparing the paper's methods narrative against the authors' scripts in inputs/ along the seven dimensions of Cummins, Elson & DeVito (2026). Decision support for a human reviewer; does not alter comparison.json, verdict.json, or interpretation.json, and is not peer review or a certificate of scientific validity.\n\nModel: claude-opus-5-5.",
+      "source_hash": "cacb9932af1a22c2"
+    }
+  ],
+  "summary_counts": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 8,
+    "P3": 7,
+    "NOTE": 3,
+    "total": 18
+  },
+  "reports": [
+    "ReproCrowd check/original_code/report.html",
+    "ReproCrowd check/recreation/report.html"
+  ],
+  "copied_files": [
+    "original_code/report.html",
+    "original_code/descriptive.json",
+    "original_code/evidence/execution.json",
+    "original_code/outputs/figures/T083.png",
+    "original_code/verdict.json",
+    "recreation/report.html",
+    "recreation/evidence/execution.json",
+    "recreation/outputs/figures/T083.png"
+  ],
+  "dead_links": [
+    "original_code/report.html -> interpretation.json",
+    "original_code/report.html -> llm-calls/interpretation-20270101T210718-5ff3/prompt.txt",
+    "original_code/report.html -> ports/eitam_replication_spss_port.R",
+    "recreation/report.html -> evidence/run.log"
+  ],
+  "generated_summaries": {
+    "ReproCrowd check/original_code/report.html": "Computational: Partially reproduced (Judged by AI): 64 of 71 checked results reproduced, 7 did not, 12 not checked. Descriptive (advisory): 2 discrepancies affecting 3 of 17 analyses (1 shared by several analyses, 1 specific to one analysis); 9 consistent; 4 not found in code; 1 unclear (2 additional code observations).",
+    "ReproCrowd check/recreation/report.html": "Recreation: first attempt (partly blinded): 78 of 82 matched; after 1 informed revision: 80 of 82 matched."
+  },
+  "comparison_only": "Run on 1–2 January 2027 to compare ReproCrowd with ReproAI; not part of the editorial assessment."
+}

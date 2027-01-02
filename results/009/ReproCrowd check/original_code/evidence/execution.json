@@ -2,17 +2,21 @@
   "schema_version": "1",
   "track": "original_code",
   "run": {
-    "id": "job-20261222-023237-37b5",
+    "id": "job-20270101-232734-8f5f",
     "status": "succeeded",
     "exit_code": 0,
-    "created_at": "2026-12-22T01:32:37.385748+00:00",
-    "finished_at": "2026-12-22T01:39:13+00:00",
-    "command": "Original code",
+    "created_at": "2027-01-01T23:27:34.474344+00:00",
+    "finished_at": "2027-01-01T23:27:35+00:00",
+    "command": "Re-extract from job-20270101-232307-c47a",
     "template": null,
     "code_context": "macos_sandbox_exec",
     "assistants": [
       {
-        "id": "job-20261222-021850-dc02",
+        "id": "job-20270101-230617-88a2",
+        "code_context": "macos_sandbox_exec"
+      },
+      {
+        "id": "job-20270101-232309-9768",
         "code_context": "macos_sandbox_exec"
       }
     ]
@@ -25,7 +29,7 @@
     "runs": 2,
     "status": "identical",
     "differences": [],
-    "summary": "113 extracted claims match exactly."
+    "summary": "164 extracted claims match exactly."
   },
   "isolation": {
     "network_denied_by": "sandbox",
@@ -53,7 +57,7 @@
       "target": "T001",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p5.s1"
         }
       ],
@@ -69,7 +73,7 @@
       "target": "T002",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p5.s1"
         }
       ],
@@ -85,7 +89,7 @@
       "target": "T003",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p5.s1"
         }
       ],
@@ -101,7 +105,7 @@
       "target": "T004",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p5.s1"
         }
       ],
@@ -117,7 +121,7 @@
       "target": "T005",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p5.s2"
         }
       ],
@@ -128,7 +132,7 @@
       "target": "T006",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p5.s3"
         }
       ],
@@ -144,7 +148,7 @@
       "target": "T007",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p5.s3"
         }
       ],
@@ -160,8 +164,8 @@
       "target": "T008",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p10.s13"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p10.s8"
         }
       ],
       "step_evidence": "not_extracted",
@@ -171,64 +175,44 @@
       "target": "T009",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p10.s14"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p10.s8"
         }
       ],
-      "step": "E03",
-      "step_evidence": "extraction_failed",
-      "level": "process",
-      "artifact_relpath": "stdout.log",
-      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
-      "copied_from_workspace": false,
-      "provenance": "unmodified_author_code",
-      "error_code": "insufficient_precision"
+      "step_evidence": "not_extracted",
+      "level": "process"
     },
     {
       "target": "T010",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p11.s1"
-        },
-        {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p13.s8"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p10.s8"
         }
       ],
-      "step": "E03",
-      "step_evidence": "extracted",
-      "level": "process",
-      "artifact_relpath": "stdout.log",
-      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
-      "copied_from_workspace": false,
-      "provenance": "unmodified_author_code"
+      "step_evidence": "not_extracted",
+      "level": "process"
     },
     {
       "target": "T011",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p11.s1"
-        },
-        {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p13.s8"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p10.s13"
         }
       ],
-      "step": "E03",
-      "step_evidence": "extracted",
-      "level": "process",
-      "artifact_relpath": "stdout.log",
-      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
-      "copied_from_workspace": false,
-      "provenance": "unmodified_author_code"
+      "step_evidence": "not_extracted",
+      "level": "process"
     },
     {
       "target": "T012",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p11.s1"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p13.s8"
         }
       ],
@@ -244,8 +228,12 @@
       "target": "T013",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p11.s1"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p13.s8"
         }
       ],
       "step": "E03",
@@ -260,11 +248,11 @@
       "target": "T014",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p11.s1"
         },
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p13.s8"
         }
       ],
@@ -280,7 +268,7 @@
       "target": "T015",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p11.s1"
         }
       ],
@@ -296,7 +284,11 @@
       "target": "T016",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p11.s1"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p13.s8"
         }
       ],
@@ -312,12 +304,8 @@
       "target": "T017",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p11.s1"
-        },
-        {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p13.s8"
         }
       ],
       "step": "E03",
@@ -332,8 +320,8 @@
       "target": "T018",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p11.s1"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p13.s8"
         }
       ],
       "step": "E03",
@@ -348,8 +336,12 @@
       "target": "T019",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p11.s1"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p13.s8"
         }
       ],
       "step": "E03",
@@ -364,8 +356,12 @@
       "target": "T020",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p11.s1"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p13.s8"
         }
       ],
       "step": "E03",
@@ -380,8 +376,12 @@
       "target": "T021",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p11.s3"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p11.s1"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p13.s8"
         }
       ],
       "step": "E03",
@@ -396,8 +396,8 @@
       "target": "T022",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p11.s3"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p11.s1"
         }
       ],
       "step": "E03",
@@ -412,7 +412,7 @@
       "target": "T023",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p11.s3"
         }
       ],
@@ -428,7 +428,7 @@
       "target": "T024",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p11.s3"
         }
       ],
@@ -444,7 +444,7 @@
       "target": "T025",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p11.s3"
         }
       ],
@@ -460,7 +460,7 @@
       "target": "T026",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p11.s3"
         }
       ],
@@ -476,12 +476,8 @@
       "target": "T027",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p11.s10"
-        },
-        {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p14.s4"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p11.s3"
         }
       ],
       "step": "E03",
@@ -496,8 +492,16 @@
       "target": "T028",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p11.s10"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s1"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s4"
         }
       ],
       "step": "E03",
@@ -512,12 +516,12 @@
       "target": "T029",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p11.s10"
         },
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p14.s4"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s1"
         }
       ],
       "step": "E03",
@@ -532,15 +536,23 @@
       "target": "T030",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p11.s10"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s1"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s4"
         }
       ],
-      "step": "E03",
+      "step": "E02",
       "step_evidence": "extracted",
       "level": "process",
       "artifact_relpath": "stdout.log",
-      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
       "copied_from_workspace": false,
       "provenance": "unmodified_author_code"
     },
@@ -548,15 +560,19 @@
       "target": "T031",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p11.s10"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s1"
         }
       ],
-      "step": "E03",
+      "step": "E02",
       "step_evidence": "extracted",
       "level": "process",
       "artifact_relpath": "stdout.log",
-      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
       "copied_from_workspace": false,
       "provenance": "unmodified_author_code"
     },
@@ -564,15 +580,19 @@
       "target": "T032",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p11.s10"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s1"
         }
       ],
-      "step": "E03",
+      "step": "E02",
       "step_evidence": "extracted",
       "level": "process",
       "artifact_relpath": "stdout.log",
-      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
       "copied_from_workspace": false,
       "provenance": "unmodified_author_code"
     },
@@ -580,8 +600,12 @@
       "target": "T033",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p11.s10"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s2"
         }
       ],
       "step": "E03",
@@ -596,8 +620,12 @@
       "target": "T034",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p11.s10"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s2"
         }
       ],
       "step": "E03",
@@ -612,8 +640,12 @@
       "target": "T035",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p11.s10"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s2"
         }
       ],
       "step": "E03",
@@ -628,8 +660,12 @@
       "target": "T036",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p11.s10"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s2"
         }
       ],
       "step": "E03",
@@ -644,8 +680,12 @@
       "target": "T037",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p11.s11"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p11.s10"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s2"
         }
       ],
       "step": "E03",
@@ -660,8 +700,12 @@
       "target": "T038",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p11.s11"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s2"
         }
       ],
       "step": "E03",
@@ -676,7 +720,11 @@
       "target": "T039",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p11.s11"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p14.s2"
         }
       ],
@@ -692,8 +740,12 @@
       "target": "T040",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p11.s13"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p11.s11"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s2"
         }
       ],
       "step": "E03",
@@ -708,8 +760,12 @@
       "target": "T041",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p11.s13"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s2"
         }
       ],
       "step": "E03",
@@ -724,8 +780,12 @@
       "target": "T042",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p11.s13"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s2"
         }
       ],
       "step": "E03",
@@ -740,8 +800,12 @@
       "target": "T043",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p12.s1"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p11.s13"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s2"
         }
       ],
       "step": "E03",
@@ -756,8 +820,12 @@
       "target": "T044",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p12.s4"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p11.s13"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s1"
         }
       ],
       "step": "E03",
@@ -772,7 +840,11 @@
       "target": "T045",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s1"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p14.s2"
         }
       ],
@@ -788,7 +860,7 @@
       "target": "T046",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p12.s4"
         }
       ],
@@ -804,7 +876,7 @@
       "target": "T047",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p14.s2"
         }
       ],
@@ -820,7 +892,7 @@
       "target": "T048",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p12.s4"
         }
       ],
@@ -836,8 +908,8 @@
       "target": "T049",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p12.s4"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s2"
         }
       ],
       "step": "E03",
@@ -852,8 +924,12 @@
       "target": "T050",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p12.s5"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s4"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s2"
         }
       ],
       "step": "E03",
@@ -868,8 +944,12 @@
       "target": "T051",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p12.s5"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s4"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s2"
         }
       ],
       "step": "E03",
@@ -884,8 +964,12 @@
       "target": "T052",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p12.s5"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s2"
         }
       ],
       "step": "E03",
@@ -900,8 +984,12 @@
       "target": "T053",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p12.s5"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s2"
         }
       ],
       "step": "E03",
@@ -916,8 +1004,12 @@
       "target": "T054",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p14.s4"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s5"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s2"
         }
       ],
       "step": "E03",
@@ -932,8 +1024,12 @@
       "target": "T055",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p14.s4"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s5"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s2"
         }
       ],
       "step": "E03",
@@ -948,8 +1044,12 @@
       "target": "T056",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p14.s4"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s5"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s2"
         }
       ],
       "step": "E03",
@@ -964,7 +1064,7 @@
       "target": "T057",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p14.s4"
         }
       ],
@@ -980,7 +1080,7 @@
       "target": "T058",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p14.s4"
         }
       ],
@@ -996,7 +1096,7 @@
       "target": "T059",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p14.s4"
         }
       ],
@@ -1012,7 +1112,7 @@
       "target": "T060",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p14.s4"
         }
       ],
@@ -1028,15 +1128,15 @@
       "target": "T061",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p14.s4"
         }
       ],
-      "step": "E03",
+      "step": "E02",
       "step_evidence": "extracted",
       "level": "process",
       "artifact_relpath": "stdout.log",
-      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
       "copied_from_workspace": false,
       "provenance": "unmodified_author_code"
     },
@@ -1044,15 +1144,15 @@
       "target": "T062",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p14.s5"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s4"
         }
       ],
-      "step": "E03",
+      "step": "E02",
       "step_evidence": "extracted",
       "level": "process",
       "artifact_relpath": "stdout.log",
-      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
       "copied_from_workspace": false,
       "provenance": "unmodified_author_code"
     },
@@ -1060,15 +1160,15 @@
       "target": "T063",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p14.s5"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s4"
         }
       ],
-      "step": "E03",
+      "step": "E02",
       "step_evidence": "extracted",
       "level": "process",
       "artifact_relpath": "stdout.log",
-      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
       "copied_from_workspace": false,
       "provenance": "unmodified_author_code"
     },
@@ -1076,15 +1176,15 @@
       "target": "T064",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p14.s5"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s4"
         }
       ],
-      "step": "E03",
+      "step": "E02",
       "step_evidence": "extracted",
       "level": "process",
       "artifact_relpath": "stdout.log",
-      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
       "copied_from_workspace": false,
       "provenance": "unmodified_author_code"
     },
@@ -1092,7 +1192,7 @@
       "target": "T065",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p14.s5"
         }
       ],
@@ -1108,12 +1208,8 @@
       "target": "T066",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p14.s9"
-        },
-        {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p15.s5"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s5"
         }
       ],
       "step": "E03",
@@ -1128,8 +1224,8 @@
       "target": "T067",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p14.s9"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s5"
         }
       ],
       "step": "E03",
@@ -1144,8 +1240,8 @@
       "target": "T068",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p14.s9"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s5"
         }
       ],
       "step": "E03",
@@ -1160,8 +1256,8 @@
       "target": "T069",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p14.s9"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s5"
         }
       ],
       "step": "E03",
@@ -1176,8 +1272,8 @@
       "target": "T070",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p15.s1"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s5"
         }
       ],
       "step": "E03",
@@ -1192,8 +1288,8 @@
       "target": "T071",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p15.s5"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s5"
         }
       ],
       "step": "E03",
@@ -1208,8 +1304,8 @@
       "target": "T072",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p15.s9"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s5"
         }
       ],
       "step": "E03",
@@ -1224,8 +1320,12 @@
       "target": "T073",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p15.s9"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s9"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s5"
         }
       ],
       "step": "E03",
@@ -1240,8 +1340,12 @@
       "target": "T074",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p15.s9"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s9"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s5"
         }
       ],
       "step": "E03",
@@ -1256,8 +1360,12 @@
       "target": "T075",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p15.s9"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s9"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s5"
         }
       ],
       "step": "E03",
@@ -1272,8 +1380,12 @@
       "target": "T076",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p15.s9"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s9"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s5"
         }
       ],
       "step": "E03",
@@ -1288,8 +1400,12 @@
       "target": "T077",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p15.s9"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s1"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s5"
         }
       ],
       "step": "E03",
@@ -1304,8 +1420,8 @@
       "target": "T078",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p15.s9"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s5"
         }
       ],
       "step": "E03",
@@ -1320,8 +1436,8 @@
       "target": "T079",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p15.s9"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s5"
         }
       ],
       "step": "E03",
@@ -1336,8 +1452,8 @@
       "target": "T080",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p15.s9"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s5"
         }
       ],
       "step": "E03",
@@ -1352,8 +1468,8 @@
       "target": "T081",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p15.s9"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s5"
         }
       ],
       "step": "E03",
@@ -1368,8 +1484,8 @@
       "target": "T082",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p15.s9"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s5"
         }
       ],
       "step": "E03",
@@ -1384,15 +1500,15 @@
       "target": "T083",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p16.s2"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s5"
         }
       ],
-      "step": "E02",
+      "step": "E03",
       "step_evidence": "extracted",
       "level": "process",
       "artifact_relpath": "stdout.log",
-      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
       "copied_from_workspace": false,
       "provenance": "unmodified_author_code"
     },
@@ -1400,15 +1516,15 @@
       "target": "T084",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p16.s2"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s5"
         }
       ],
-      "step": "E02",
+      "step": "E03",
       "step_evidence": "extracted",
       "level": "process",
       "artifact_relpath": "stdout.log",
-      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
       "copied_from_workspace": false,
       "provenance": "unmodified_author_code"
     },
@@ -1416,15 +1532,15 @@
       "target": "T085",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p16.s2"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s5"
         }
       ],
-      "step": "E02",
+      "step": "E03",
       "step_evidence": "extracted",
       "level": "process",
       "artifact_relpath": "stdout.log",
-      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
       "copied_from_workspace": false,
       "provenance": "unmodified_author_code"
     },
@@ -1432,15 +1548,15 @@
       "target": "T086",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p16.s2"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s5"
         }
       ],
-      "step": "E02",
+      "step": "E03",
       "step_evidence": "extracted",
       "level": "process",
       "artifact_relpath": "stdout.log",
-      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
       "copied_from_workspace": false,
       "provenance": "unmodified_author_code"
     },
@@ -1448,15 +1564,15 @@
       "target": "T087",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p16.s2"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s5"
         }
       ],
-      "step": "E02",
+      "step": "E03",
       "step_evidence": "extracted",
       "level": "process",
       "artifact_relpath": "stdout.log",
-      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
       "copied_from_workspace": false,
       "provenance": "unmodified_author_code"
     },
@@ -1464,15 +1580,15 @@
       "target": "T088",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p16.s3"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s5"
         }
       ],
-      "step": "E02",
+      "step": "E03",
       "step_evidence": "extracted",
       "level": "process",
       "artifact_relpath": "stdout.log",
-      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
       "copied_from_workspace": false,
       "provenance": "unmodified_author_code"
     },
@@ -1480,8 +1596,8 @@
       "target": "T089",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p16.s3"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s5"
         }
       ],
       "step": "E03",
@@ -1496,8 +1612,8 @@
       "target": "T090",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p16.s3"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s5"
         }
       ],
       "step": "E03",
@@ -1512,8 +1628,8 @@
       "target": "T091",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p16.s3"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s5"
         }
       ],
       "step": "E03",
@@ -1528,26 +1644,31 @@
       "target": "T092",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p16.s4"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s5"
         }
       ],
-      "step_evidence": "not_extracted",
-      "level": "process"
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
     },
     {
       "target": "T093",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p16.s5"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s5"
         }
       ],
-      "step": "E02",
+      "step": "E03",
       "step_evidence": "extracted",
       "level": "process",
       "artifact_relpath": "stdout.log",
-      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
       "copied_from_workspace": false,
       "provenance": "unmodified_author_code"
     },
@@ -1555,15 +1676,15 @@
       "target": "T094",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p16.s5"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s5"
         }
       ],
-      "step": "E02",
+      "step": "E03",
       "step_evidence": "extracted",
       "level": "process",
       "artifact_relpath": "stdout.log",
-      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
       "copied_from_workspace": false,
       "provenance": "unmodified_author_code"
     },
@@ -1571,15 +1692,15 @@
       "target": "T095",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p16.s5"
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s5"
         }
       ],
-      "step": "E02",
+      "step": "E03",
       "step_evidence": "extracted",
       "level": "process",
       "artifact_relpath": "stdout.log",
-      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
       "copied_from_workspace": false,
       "provenance": "unmodified_author_code"
     },
@@ -1587,7 +1708,786 @@
       "target": "T096",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s5"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T097",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s5"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T098",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s5"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T099",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s5"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T100",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s5"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T101",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s8"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T102",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s8"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T103",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s8"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T104",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s8"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T105",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s8"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T106",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s8"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T107",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s8"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T108",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s8"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T109",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s8"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T110",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s8"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T111",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s8"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T112",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s8"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T113",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s8"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T114",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s8"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T115",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s8"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T116",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s8"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T117",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s8"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T118",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s8"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T119",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s8"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T120",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s8"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T121",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s8"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T122",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s9"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T123",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s9"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T124",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s9"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T125",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s9"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T126",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s9"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T127",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s9"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T128",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s9"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T129",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s9"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T130",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s9"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T131",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s9"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T132",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s9"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T133",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s9"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T134",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p16.s2"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T135",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p16.s2"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T136",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p16.s2"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T137",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p16.s2"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T138",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p16.s2"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T139",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p16.s2"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T140",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p16.s3"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T141",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p16.s3"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T142",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p16.s3"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T143",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p16.s3"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T144",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p16.s4"
+        }
+      ],
+      "step_evidence": "not_extracted",
+      "level": "process"
+    },
+    {
+      "target": "T145",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p16.s5"
         }
       ],
@@ -1600,10 +2500,58 @@
       "provenance": "unmodified_author_code"
     },
     {
-      "target": "T097",
+      "target": "T146",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p16.s5"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T147",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p16.s5"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T148",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p16.s5"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T149",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p16.s6"
         }
       ],
@@ -1616,10 +2564,10 @@
       "provenance": "unmodified_author_code"
     },
     {
-      "target": "T098",
+      "target": "T150",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p16.s6"
         }
       ],
@@ -1632,10 +2580,10 @@
       "provenance": "unmodified_author_code"
     },
     {
-      "target": "T099",
+      "target": "T151",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p16.s6"
         }
       ],
@@ -1648,10 +2596,10 @@
       "provenance": "unmodified_author_code"
     },
     {
-      "target": "T100",
+      "target": "T152",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p16.s6"
         }
       ],
@@ -1664,10 +2612,10 @@
       "provenance": "unmodified_author_code"
     },
     {
-      "target": "T101",
+      "target": "T153",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p17.s4"
         }
       ],
@@ -1675,10 +2623,10 @@
       "level": "process"
     },
     {
-      "target": "T102",
+      "target": "T154",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p17.s4"
         }
       ],
@@ -1691,10 +2639,10 @@
       "provenance": "unmodified_author_code"
     },
     {
-      "target": "T103",
+      "target": "T155",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p17.s4"
         }
       ],
@@ -1707,10 +2655,10 @@
       "provenance": "unmodified_author_code"
     },
     {
-      "target": "T104",
+      "target": "T156",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p17.s4"
         }
       ],
@@ -1723,10 +2671,10 @@
       "provenance": "unmodified_author_code"
     },
     {
-      "target": "T105",
+      "target": "T157",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p17.s4"
         }
       ],
@@ -1739,10 +2687,10 @@
       "provenance": "unmodified_author_code"
     },
     {
-      "target": "T106",
+      "target": "T158",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p17.s5"
         }
       ],
@@ -1755,10 +2703,10 @@
       "provenance": "unmodified_author_code"
     },
     {
-      "target": "T107",
+      "target": "T159",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p17.s5"
         }
       ],
@@ -1771,10 +2719,10 @@
       "provenance": "unmodified_author_code"
     },
     {
-      "target": "T108",
+      "target": "T160",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p17.s5"
         }
       ],
@@ -1787,10 +2735,10 @@
       "provenance": "unmodified_author_code"
     },
     {
-      "target": "T109",
+      "target": "T161",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p17.s5"
         }
       ],
@@ -1803,10 +2751,10 @@
       "provenance": "unmodified_author_code"
     },
     {
-      "target": "T110",
+      "target": "T162",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p17.s5"
         }
       ],
@@ -1819,10 +2767,10 @@
       "provenance": "unmodified_author_code"
     },
     {
-      "target": "T111",
+      "target": "T163",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p17.s5"
         }
       ],
@@ -1835,10 +2783,10 @@
       "provenance": "unmodified_author_code"
     },
     {
-      "target": "T112",
+      "target": "T164",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p17.s5"
         }
       ],
@@ -1851,10 +2799,10 @@
       "provenance": "unmodified_author_code"
     },
     {
-      "target": "T113",
+      "target": "T165",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p17.s5"
         }
       ],
@@ -1867,10 +2815,10 @@
       "provenance": "unmodified_author_code"
     },
     {
-      "target": "T114",
+      "target": "T166",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p17.s6"
         }
       ],
@@ -1883,10 +2831,26 @@
       "provenance": "unmodified_author_code"
     },
     {
-      "target": "T115",
+      "target": "T167",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p17.s6"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T168",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p18.s2"
         }
       ],
@@ -1894,10 +2858,10 @@
       "level": "process"
     },
     {
-      "target": "T116",
+      "target": "T169",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p18.s3"
         }
       ],
@@ -1905,10 +2869,10 @@
       "level": "process"
     },
     {
-      "target": "T117",
+      "target": "T170",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p18.s3"
         }
       ],
@@ -1916,10 +2880,10 @@
       "level": "process"
     },
     {
-      "target": "T118",
+      "target": "T171",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p18.s3"
         }
       ],
@@ -1927,10 +2891,10 @@
       "level": "process"
     },
     {
-      "target": "T119",
+      "target": "T172",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p18.s3"
         }
       ],
@@ -1938,10 +2902,10 @@
       "level": "process"
     },
     {
-      "target": "T120",
+      "target": "T173",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p21.s6"
         }
       ],
@@ -1949,85 +2913,108 @@
       "level": "process"
     },
     {
-      "target": "T121",
+      "target": "T174",
       "refs": [
         {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p11.s4"
-        }
-      ],
-      "step": "E03",
-      "step_evidence": "extracted",
-      "level": "process",
-      "artifact_relpath": "Rplots.pdf",
-      "artifact_sha256": "sha256:ed55c3c37cc7ae392f40475afbf2ffdef9cbdd454d7cfb8efe264ec7272e16a7",
-      "copied_from_workspace": false,
-      "provenance": "unmodified_author_code"
-    },
-    {
-      "target": "T122",
-      "refs": [
-        {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p12.s7"
-        }
-      ],
-      "step": "E03",
-      "step_evidence": "extracted",
-      "level": "process",
-      "artifact_relpath": "Rplots.pdf",
-      "artifact_sha256": "sha256:ed55c3c37cc7ae392f40475afbf2ffdef9cbdd454d7cfb8efe264ec7272e16a7",
-      "copied_from_workspace": false,
-      "provenance": "unmodified_author_code"
-    },
-    {
-      "target": "T123",
-      "refs": [
-        {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p17.s1"
-        }
-      ],
-      "step": "E03",
-      "step_evidence": "extracted",
-      "level": "process",
-      "artifact_relpath": "Rplots.pdf",
-      "artifact_sha256": "sha256:ed55c3c37cc7ae392f40475afbf2ffdef9cbdd454d7cfb8efe264ec7272e16a7",
-      "copied_from_workspace": false,
-      "provenance": "unmodified_author_code"
-    },
-    {
-      "target": "T124",
-      "refs": [
-        {
-          "extraction": "ex-009-manuscript-pdf",
-          "id": "sec1.p18.s1"
-        }
-      ],
-      "step": "E03",
-      "step_evidence": "extracted",
-      "level": "process",
-      "artifact_relpath": "Rplots.pdf",
-      "artifact_sha256": "sha256:ed55c3c37cc7ae392f40475afbf2ffdef9cbdd454d7cfb8efe264ec7272e16a7",
-      "copied_from_workspace": false,
-      "provenance": "unmodified_author_code"
-    },
-    {
-      "target": "T125",
-      "refs": [
-        {
-          "extraction": "ex-009-manuscript-pdf",
+          "extraction": "ex-manuscript-pdf",
           "id": "sec1.p21.s13"
         }
       ],
       "step_evidence": "not_extracted",
       "level": "process"
+    },
+    {
+      "target": "T175",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p11.s4"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p11.s5"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Rplots.pdf",
+      "artifact_sha256": "sha256:d59a1a3afe1f63b8d56951554a40fc0d9cc99e3be17b865247a54b15f3f761ea",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T176",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s7"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s8"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s9"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s10"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Rplots.pdf",
+      "artifact_sha256": "sha256:d59a1a3afe1f63b8d56951554a40fc0d9cc99e3be17b865247a54b15f3f761ea",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T177",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p17.s1"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p17.s2"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Rplots.pdf",
+      "artifact_sha256": "sha256:d59a1a3afe1f63b8d56951554a40fc0d9cc99e3be17b865247a54b15f3f761ea",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
+    },
+    {
+      "target": "T178",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p18.s1"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p18.s2"
+        }
+      ],
+      "step": "E03",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Rplots.pdf",
+      "artifact_sha256": "sha256:d59a1a3afe1f63b8d56951554a40fc0d9cc99e3be17b865247a54b15f3f761ea",
+      "copied_from_workspace": false,
+      "provenance": "unmodified_author_code"
     }
   ],
   "log_truncated": false,
-  "log_sha256": "sha256:d6ea5cfe5ad3299eb05bdda5a013de8242f1e22bbbcf4c658ac4535baa5b46b4",
+  "log_sha256": "sha256:f256b4e7a2e3ef91b1b8a63541f305ba1e6f231cb02f83c63aa8f7c2b0a1a608",
   "launch_basis": {
-    "inputs/009.zip": "sha256:b2996672098334399c0a6004b36bb2a8e51beeaf80d74cd16b207391ef71fcaf",
     "inputs/009/README.txt": "sha256:e925775b273f930dbc60b22478f5ff150af5125f46d5a510f945840263fe4079",
     "inputs/009/Replication Report Pre-registration.qmd": "sha256:574c67173d022b1797a0309b5fef559baf8054a5fc4dcb9da98b059c3908243f",
     "inputs/009/data/Full Sample/all_participants.csv": "sha256:0284b424214d69220d61c99b0075ba500c2ddcda6b029c419a1846e45679f15a",
@@ -2205,25 +3192,25 @@
     "inputs/009/get_original_CIs.R": "sha256:36015ee7adc5721ec520f0659a7ecce61f17b33cd79be8d0bdcd2906fd234bb7",
     "inputs/009/power_protocol.rtf": "sha256:7475caa747cb0ab05d127a3df413ffb328184735906ae017a3ac8e3eccb60d8e",
     "inputs/009/replication_project.Rproj": "sha256:3a81ccc25a62f1a31c7d3404389935ced50831abea5e848408745ad1a1bf6126",
-    "original_code.json": "launch2-sha256:671b513c2ed54d39b72be7b24d7cd6e3c9cd814d5be269ec029e61de1b4f3f19",
-    "results_schema.json": "launch-sha256:5e8d329498f81b6ca232bf808a7cdc6513f592433fefc90bf5c7374ef7a78b39"
+    "original_code.json": "launch2-sha256:6496f51ab095bda5d3f7a916df14b44196734cd0f1a06510dc350cf4fc4bb1d8",
+    "results_schema.json": "launch-sha256:5fe8f12cf992dd6b1f314c1da926c0b2d192f9a854c483812f1a9e57b39e9126"
   },
   "verdict_summary": {
     "policy": "reprocrowd-verdict/4",
     "package_status": "partial_reproduction",
     "reason": "At least half of the checked results reproduced.",
-    "total_targets": 125,
+    "total_targets": 178,
     "counts": {
-      "verified": 48,
-      "verified_within_rounding": 38,
-      "different_specification": 12,
-      "unverifiable_blocked": 16,
-      "failed_verification": 11
+      "verified": 63,
+      "verified_within_rounding": 72,
+      "different_specification": 11,
+      "unverifiable_blocked": 18,
+      "failed_verification": 14
     },
     "figures_pending_visual": 4,
     "judged_by": "Judged by AI",
     "confined": true,
-    "headline": "Partially reproduced · Judged by AI · 86 of 97 checked results reproduced · 11 did not reproduce · 28 not checked (including 12 computed differently)",
+    "headline": "Partially reproduced · Judged by AI · 135 of 149 checked results reproduced · 14 did not reproduce · 29 not checked (including 11 computed differently)",
     "run_complete": true,
     "required_scripts": 3,
     "failed_required_scripts": 0
@@ -2257,7 +3244,7 @@
         "fontBitstreamVera": "0.1.1",
         "fontLiberation": "0.1.0",
         "fontquiver": "0.2.1",
-        "gdtools": "0.6.0",
+        "gdtools": "0.6.1",
         "officer": "0.7.9"
       }
     },
@@ -2272,12 +3259,12 @@
       "runner": "r_script",
       "status": "succeeded",
       "exit_code": 0,
-      "duration_ms": 5328,
+      "duration_ms": 7605,
       "sentinel_ok": true,
-      "log_path": "jobs/job-20261222-023237-37b5/logs/run2_E02.log",
+      "log_path": "jobs/job-20270101-232734-8f5f/logs/run2_E02.log",
       "artifacts": {
         "stdout.log": "sha256:1a8e3014334abe539ef1061e7db7e22898d517d9d7bf42c6b19f07c8fc71b525",
-        "Rplots.pdf": "sha256:f73899ac648b30a3a4475e9e5ddb13e036b0a7b9161362fc7758c8950e046b49"
+        "Rplots.pdf": "sha256:dd4ee7cf943401881f79a264e236e1f817c8472e5f9f0dc9711c730c74e60dfc"
       },
       "copied_from_workspace": [],
       "provenance": "unmodified_author_code",
@@ -2290,12 +3277,12 @@
       "runner": "r_script",
       "status": "succeeded",
       "exit_code": 0,
-      "duration_ms": 381123,
+      "duration_ms": 428555,
       "sentinel_ok": true,
-      "log_path": "jobs/job-20261222-023237-37b5/logs/run2_E03.log",
+      "log_path": "jobs/job-20270101-232734-8f5f/logs/run2_E03.log",
       "artifacts": {
         "stdout.log": "sha256:4232c9bd6b78153a11a07ab5149aec63a7513265cb79eca010ea36a936c3ab92",
-        "Rplots.pdf": "sha256:ed55c3c37cc7ae392f40475afbf2ffdef9cbdd454d7cfb8efe264ec7272e16a7"
+        "Rplots.pdf": "sha256:d59a1a3afe1f63b8d56951554a40fc0d9cc99e3be17b865247a54b15f3f761ea"
       },
       "copied_from_workspace": [],
       "provenance": "unmodified_author_code",
@@ -2308,9 +3295,9 @@
       "runner": "r_script",
       "status": "succeeded",
       "exit_code": 0,
-      "duration_ms": 792,
+      "duration_ms": 856,
       "sentinel_ok": true,
-      "log_path": "jobs/job-20261222-023237-37b5/logs/run2_E04.log",
+      "log_path": "jobs/job-20270101-232734-8f5f/logs/run2_E04.log",
       "artifacts": {
         "stdout.log": "sha256:d59d520cd7cef53edce0d84299b6568031d0f233231ca965ca9fde2d7ec5a471"
       },
@@ -2323,6 +3310,6 @@
     "runs": 2,
     "status": "identical",
     "differences": [],
-    "summary": "113 extracted claims match exactly."
+    "summary": "164 extracted claims match exactly."
   }
 }

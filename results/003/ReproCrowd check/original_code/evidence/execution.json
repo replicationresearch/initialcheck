@@ -1,0 +1,1355 @@
+{
+  "schema_version": "1",
+  "track": "original_code",
+  "run": {
+    "id": "job-20270101-224321-f401",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": "2027-01-01T22:43:21.622801+00:00",
+    "finished_at": "2027-01-01T22:43:22+00:00",
+    "command": "Original code",
+    "template": null,
+    "code_context": "macos_sandbox_exec",
+    "assistants": [
+      {
+        "id": "job-20270101-223752-9ac8",
+        "code_context": "macos_sandbox_exec"
+      }
+    ]
+  },
+  "stale": [],
+  "added_since_run": [],
+  "stale_hashes": {},
+  "results_match_run": true,
+  "determinism": {
+    "runs": 2,
+    "status": "identical",
+    "differences": [],
+    "summary": "72 extracted claims match exactly."
+  },
+  "isolation": {
+    "network_denied_by": "sandbox",
+    "clean_home": true,
+    "tz": "UTC",
+    "locale": "C.UTF-8",
+    "runtime_caches": [],
+    "platform": "darwin",
+    "backend": "macos_sandbox_exec",
+    "confined": true,
+    "fs_write_confined": true,
+    "home_read_denied": true,
+    "localhost_allowed": false,
+    "override_unconfined": false,
+    "requested_policy": "sandboxed",
+    "residual_risks": [
+      "Host files outside the explicit read denials remain readable.",
+      "Explicitly allowed libraries are readable and can load native code.",
+      "Process-group cleanup cannot attribute a reparented child in a new session."
+    ]
+  },
+  "code_origin": "authors_code",
+  "targets": [
+    {
+      "target": "T001",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p7.s12"
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p18.s2"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T002",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p7.s12"
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p18.s2"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T003",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p7.s11"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T004",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p18.s2"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T005",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p18.s2"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T006",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p18.s2"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T007",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p18.s2"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T008",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p18.s2"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T009",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p18.s2"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T010",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p18.s2"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T011",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p18.s2"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T012",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p18.s2"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T013",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p18.s2"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T014",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p19.s2"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T015",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p19.s2"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T016",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p8.s1"
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p19.s2"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T017",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p19.s2"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T018",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p8.s1"
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p19.s2"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T019",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p19.s2"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T020",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p19.s2"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T021",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p19.s2"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T022",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p19.s2"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T023",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p19.s2"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T024",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p19.s2"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T025",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p19.s2"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T026",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p19.s2"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T027",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p19.s2"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T028",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p19.s2"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T029",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p19.s2"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T030",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p19.s2"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T031",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p8.s12"
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p20.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T032",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p8.s12"
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p20.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T033",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p8.s12"
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p20.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T034",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p8.s12"
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p20.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T035",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p8.s12"
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p9.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T036",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p9.s2"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T037",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p9.s2"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T038",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p9.s2"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T039",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p9.s2"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T040",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p20.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T041",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p20.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T042",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p20.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T043",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p20.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T044",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p20.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T045",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p20.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T046",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p9.s4"
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p20.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T047",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p9.s12"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T048",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p9.s12"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T049",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p9.s13"
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p9.s15"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T050",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p9.s14"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T051",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p10.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T052",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p10.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T053",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p10.s2"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T054",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p20.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T055",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p20.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T056",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p20.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T057",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p20.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T058",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p10.s4"
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p20.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T059",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p10.s6"
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p20.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T060",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p20.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T061",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p10.s5"
+        },
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p20.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T062",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p20.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T063",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p20.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T064",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p20.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T065",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p20.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T066",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p20.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T067",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p20.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T068",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p20.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T069",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p20.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T070",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p20.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T071",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p20.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T072",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p20.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+      "copied_from_workspace": false,
+      "provenance": "translated"
+    },
+    {
+      "target": "T073",
+      "refs": [
+        {
+          "extraction": "ex-003-pdf",
+          "id": "sec1.p10.s9"
+        }
+      ],
+      "step_evidence": "not_extracted",
+      "level": "process"
+    }
+  ],
+  "log_truncated": false,
+  "log_sha256": "sha256:2fe3b04ce3fe8cc8b54bc5282ab3ac6fe9a1dd671d1ae52e1fc5ec3b95978725",
+  "launch_basis": {
+    "REPRODUCTION-NOTES.txt": "sha256:8f52f359c70d78d22c65c65d4dbd8a588cc451fdf7292490da0814d3d551064d",
+    "inputs/003/Bol&vanDEwerf.dta": "sha256:52e41473304095d4bdd46ea782bef3943613de231bf21fd5f7e112013bfee10b",
+    "inputs/003/README.log": "sha256:2d8fafd8bd521ff884e2449a7a46f9f4d76387328e8a7bb20dc69240c519fa8f",
+    "inputs/003/replication.do": "sha256:f0543dcde72aa8c64d912af52fb8b8c2d25830353bf9f0d5778a69b7a238b74c",
+    "original_code.json": "launch2-sha256:e02e935a83993a62e4a76ec59b8a9c68a1c433e69321a0964cb5997f67e404de",
+    "ports/replication.R": "sha256:e09f63f3aabe61af440426139edd30f38adb6443d9c48a6199efd06968a19f0b",
+    "results_schema.json": "launch-sha256:0d2988a8d87c6ab23216ee6daac179cc0c9a0d79cff2b6debf93c292b14766f8"
+  },
+  "verdict_summary": {
+    "policy": "reprocrowd-verdict/4",
+    "package_status": "partial_reproduction",
+    "reason": "At least half of the checked results reproduced.",
+    "total_targets": 73,
+    "counts": {
+      "verified": 10,
+      "verified_within_rounding": 60,
+      "different_specification": 0,
+      "unverifiable_blocked": 1,
+      "failed_verification": 2
+    },
+    "figures_pending_visual": 0,
+    "judged_by": "Judged by AI",
+    "confined": true,
+    "headline": "Partially reproduced · Judged by AI · 70 of 72 checked results reproduced · 2 did not reproduce · 1 not checked",
+    "run_complete": true,
+    "required_scripts": 1,
+    "failed_required_scripts": 0
+  },
+  "environment_snapshot": {
+    "os": "Darwin",
+    "platform": "macOS-26.7-arm64-arm-64bit-Mach-O",
+    "python_version": "3.14.6",
+    "r_version": "R version 4.6.1 (2026-06-24)",
+    "pandoc_available": true,
+    "stata_cli_available": false,
+    "renv_lock_detected": false,
+    "renv_note": "R starts with --vanilla, which skips automatic renv activation.",
+    "installed_libraries": {
+      "r": {
+        "haven": "2.5.5",
+        "stats": "4.6.1"
+      },
+      "python": {}
+    },
+    "dependency_install_scope": "isolated",
+    "isolated_libraries": {},
+    "r_github_packages": {}
+  },
+  "applied_patches": [],
+  "entrypoints": [
+    {
+      "id": "E01",
+      "path": "ports/replication.R",
+      "staged_path": "ports/replication.R",
+      "runner": "r_script",
+      "status": "succeeded",
+      "exit_code": 0,
+      "duration_ms": 694,
+      "sentinel_ok": true,
+      "log_path": "jobs/job-20270101-224321-f401/logs/run2_E01.log",
+      "artifacts": {
+        "stdout.log": "sha256:55acd5aa5868814d6315771ea6d0bc6f89da0033a27b173b82f7223824c66e9a",
+        "loo_ED_new.csv": "sha256:dddddad2edb5136cc1278f5917289cbe7adbbc22296e4a856ea847bce58ef799",
+        "loo_ED_ver.csv": "sha256:2c01605a3f2a05e65a298f38038df89052a9d8a8a81756e29317a4376c178064",
+        "loo_OE_new.csv": "sha256:3822fd7f2989880db825ecdffbe632555d7552ba6b10a0c115ad98ecdf3005ee",
+        "loo_OE_ver.csv": "sha256:2dec4a938518950c9d3decdba19af7f2530dcb86baceadf2d04afa22d5019014",
+        "results_models.csv": "sha256:abb79f77035350c0e8ffff6d869598d2c1a996c4d98125783a6f5eee8ba580dc",
+        "results_stats.csv": "sha256:219e2fc81611ea5a0572698968e9de8b9905544221129810de9ea77b1943cf59"
+      },
+      "copied_from_workspace": [],
+      "provenance": "translated",
+      "applied_patch_ids": []
+    }
+  ],
+  "claim_determinism": {
+    "runs": 2,
+    "status": "identical",
+    "differences": [],
+    "summary": "72 extracted claims match exactly."
+  }
+}

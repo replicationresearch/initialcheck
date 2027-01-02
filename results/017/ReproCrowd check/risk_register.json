@@ -1,0 +1,201 @@
+{
+  "package": "r2-017",
+  "title": "",
+  "audit_date": "2027-01-01",
+  "engine": "ReproCrowd 0.2.0",
+  "source": "ReproCrowd reproducibility",
+  "judged_by": "Judged by AI",
+  "rules": "ReproCrowd verdict, comparison, attempts and descriptive policies as recorded in each file; severities from _tools/import_reprocrowd.py",
+  "main_results": null,
+  "main_results_suggested": [
+    "T004",
+    "T012"
+  ],
+  "checks": {
+    "computational": {
+      "assessed": false,
+      "package_status": "blocked",
+      "label": "Blocked",
+      "judged_by": "Judged by AI",
+      "counts": {
+        "verified": 0,
+        "verified_within_rounding": 0,
+        "different_specification": 0,
+        "unverifiable_blocked": 12,
+        "failed_verification": 0
+      },
+      "sign_convention_only": 0,
+      "contrast_direction_unclear": 0,
+      "total_targets": 12,
+      "main_results_not_checked": [],
+      "summary": "Computational: Blocked (Judged by AI): 0 of 0 checked results reproduced, 0 did not, 12 not checked."
+    },
+    "descriptive": {
+      "assessed": true,
+      "counts": {
+        "consistent": 8,
+        "differs": 26,
+        "not_found_in_code": 0,
+        "unclear": 0,
+        "shared_differences": 3
+      },
+      "coverage_complete": false,
+      "summary": "Descriptive (advisory): 4 discrepancies affecting 26 of 34 analyses (3 shared by several analyses, 1 specific to one analysis); 8 consistent (5 additional code observations)."
+    },
+    "recreation": {
+      "assessed": false,
+      "summary": "Recreation: not assessed."
+    }
+  },
+  "findings": [
+    {
+      "id": "RC-C-002",
+      "severity": "NOTE",
+      "category": "Computational / execution",
+      "title": "2 required scripts failed",
+      "status": "open",
+      "detail": "The data are not public, so the scripts could not run here. This is not a problem with the code.\n\nOf 2 required scripts, 2 failed (run complete: True). Results produced by a failed script are left unchecked. The cause can be the authors' code or this run, e.g. an R package that was missing here: read the error before you ask the authors, and give ReproCrowd a second pass (CHECK_RUNBOOK.md Step 3).\n\n- mothersvoice_main_appendix.R: Driver exited with status 1.\n- mothersvoice_robustness.R: Driver exited with status 1.",
+      "source_hash": "dbbf25c37245660a"
+    },
+    {
+      "id": "RC-C-001",
+      "severity": "P2",
+      "category": "Computational",
+      "title": "Computational: Blocked (Judged by AI): 0 of 0 checked results reproduced, 0 did not, 12 not checked",
+      "status": "open",
+      "detail": "ReproCrowd's Computational verdict (reprocrowd-verdict/4): Blocked. Every reported result is blocked. 2 of 2 required scripts failed. E01 (ports/mothersvoice_main_appendix.R) failed in run 1. Driver exited with status 1.\n\nJudged by AI: the verdict rests on model-made decisions (mappings, repairs, blockers) that a person has not reviewed, unless it says Judged by a person.\n\nResults: 12 selected; 0 reproduced exactly, 0 within rounding, 0 did not reproduce, 0 computed to a different specification, 12 could not be checked.\n\n0 of 12 selected results were checked, so the verdict covers a part of the paper.",
+      "source_hash": "1d74b55e07fb6d77"
+    },
+    {
+      "id": "RC-C-BLOCKED-T001",
+      "severity": "P2",
+      "category": "Computational / not checked",
+      "title": "Not checked (the script that produces it did not finish): 12 results",
+      "status": "open",
+      "detail": "ReproCrowd could not check these results: the script that produces it did not finish. Read the error in the report's 'Execution evidence': the cause can be the authors' code or this run (a time limit, or missing software).\n\n- T001\n- T002\n- T003\n- T004\n- T005\n- T006\n- T007\n- T008\n- T009\n- T010\n- T011\n- T012",
+      "targets": [
+        "T001",
+        "T002",
+        "T003",
+        "T004",
+        "T005",
+        "T006",
+        "T007",
+        "T008",
+        "T009",
+        "T010",
+        "T011",
+        "T012"
+      ],
+      "source_hash": "3631f9851c50434a"
+    },
+    {
+      "id": "RC-D-SHARED-1",
+      "severity": "P2",
+      "category": "Descriptive / sample",
+      "title": "Paper and code differ (sample), affecting 16 analyses",
+      "status": "open",
+      "detail": "Paper: The paper removes a small set of inconsistent cases: mothers reporting more biological children in the household than alive, parents disagreeing about having a young child, and missing or mismatched dates. This removes around 45 observations in total.\n\nCode: The filters do not exclude missing values. Stata treats missing as very large, so a missing husband's under-2 count or a missing in-household child count counts as 'inconsistent' and the household is dropped. The same block repeats for every Table 1–4 dataset from iteration 3 onward.\n\nAffected analyses: D04, D05, D06, D09, D10, D11, D14, D15, D18, D19, D20, D21, D22, D23, D24, D25",
+      "source_hash": "70bec8233fe271bd"
+    },
+    {
+      "id": "RC-D-SHARED-2",
+      "severity": "P2",
+      "category": "Descriptive / transformation",
+      "title": "Paper and code differ (transformation), affecting 9 analyses",
+      "status": "open",
+      "detail": "Paper: From the imputation step onward, ASTE indices are built after replacing a partly missing component with the mean of that variable in the same treatment group (Kling et al. 2007). This applies to all ASTE outcomes in Tables 1–4.\n\nCode: For Table 4 Panel A, imputation runs only on the beverage, protein and carbohydrate lists, for both women's and children's variables. The fruit & vegetable components (green, pumpkin, other fruit) are never imputed, so the fruit & veg ASTE is still the average of the non-missing components in every imputed variant.\n\nAffected analyses: D17, D18, D19, D20, D21, D22, D23, D24, D25",
+      "source_hash": "7bb1f5e8ae6ca82d"
+    },
+    {
+      "id": "RC-D-SHARED-3",
+      "severity": "P2",
+      "category": "Descriptive / sample",
+      "title": "Paper and code differ (sample), affecting 9 analyses",
+      "status": "open",
+      "detail": "Paper: For weight-for-age and height-for-age, the sample is children aged 23 months or less at the start of the programmes who were 42 months or younger at endline.\n\nCode: Both growth regressions restrict only on age at the start of the intervention (23 months or less). The script has no explicit condition on endline age of 42 months or less, though it may already be built into the child-level data. The same specification is reused in every Table 5 trimming variant.\n\nAffected analyses: D26, D27, D28, D29, D30, D31, D32, D33, D34",
+      "source_hash": "cd77ecb160626ce4"
+    },
+    {
+      "id": "RC-D-D06",
+      "severity": "P2",
+      "category": "Descriptive / differs",
+      "title": "Paper and code differ (coding): Table 6: BJZ24 Table 1 outcomes with recoded relationship-improvement variables (table-specific change)",
+      "status": "open",
+      "detail": "D06. Iteration z=5 of the Table 1 block implements Table 6. It recodes components 1–5 as improvement minus worsening for respondents who reported no overall improvement, for both women and men. It keeps the drops of irregular observations, the group-mean imputation and the removal of baseline controls. Regressions use reghdfe with a stratum fixed effect, district dummies and village clustering, and sharpened BKY q-values are computed over all tests in the table. One mismatch: at z=5 the 6th component (presumably 'share more information') is reset to 0 for non-improvers only for men. The women's 6th component is left missing for those respondents and then gets the treatment-group mean. That contradicts the paper's claim that the same procedure is applied to men and women, and that this component keeps its original 0/1 coding.\n\ncoding (differs): Paper: Each relationship-improvement component becomes 1 if improved, 0 if unchanged and -1 if worsened. 'Share more information' has no worsening counterpart and keeps its original coding (1 if improved, otherwise 0). The same procedure applies to men's responses. Code: For components 1–5 the code uses improve minus worse (or minus worse when improve is missing) for respondents with no overall improvement, for both sexes. For the 6th component, it resets the value to 0 for non-improvers only for men. The women's 6th component is not reset at z=5, so it stays missing for non-improvers and is later filled with the treatment-group mean.",
+      "source_hash": "c20140634a64c318"
+    },
+    {
+      "id": "RC-D-DATA-9859",
+      "severity": "P2",
+      "category": "Descriptive / data correction",
+      "title": "Data correction in the code that the paper does not describe: Before computing per-capita expenditure, the endline number of adults is set to missing when it equals 18.",
+      "status": "open",
+      "detail": "Before computing per-capita expenditure, the endline number of adults is set to missing when it equals 18. The comment calls this a plausible outlier that the original authors removed.\n\nQuestion for the authors: Why was an adult count of 18 treated as an error and set to missing? Was this correction documented in the original paper or data notes?\n\nIn the paper: Not described in the supplied paper text.",
+      "source_hash": "8e175ca212a0d2b0"
+    },
+    {
+      "id": "RC-D-DATA-8041",
+      "severity": "P2",
+      "category": "Descriptive / data correction",
+      "title": "Data correction in the code that the paper does not describe: When endline age is missing or coded 999, it is recomputed from the anthropometry date and the birth date.",
+      "status": "open",
+      "detail": "When endline age is missing or coded 999, it is recomputed from the anthropometry date and the birth date. Endline ages more than 30 months above baseline age are then set to missing. Because endline age is used as a fixed effect, this changes which children enter the growth models.\n\nQuestion for the authors: What data problems led to recomputing endline child age and to setting ages more than 30 months above baseline age to missing? How many children were affected?\n\nIn the paper: Not described in the supplied paper text.",
+      "source_hash": "0ecd7ba7c300d45a"
+    },
+    {
+      "id": "RC-C-004",
+      "severity": "P3",
+      "category": "Computational / repeat run",
+      "title": "Repeat run: failed",
+      "status": "open",
+      "detail": "ReproCrowd runs the code twice. The two runs did not give identical results (failed); see the report for the affected results (unseeded randomness or figures that change between runs).",
+      "source_hash": "45316b39943ddcb1"
+    },
+    {
+      "id": "RC-D-001",
+      "severity": "NOTE",
+      "category": "Descriptive",
+      "title": "Descriptive (advisory): 4 discrepancies affecting 26 of 34 analyses (3 shared by several analyses, 1 specific to one analysis); 8 consistent (5 additional code observations).",
+      "status": "open",
+      "detail": "4 discrepancies affecting 26 of 34 analyses (3 shared by several analyses, 1 specific to one analysis); 8 consistent (5 additional code observations).\n\nOpt-in LLM-assisted descriptive reproducibility check comparing the paper's methods narrative against the authors' scripts in inputs/ along the seven dimensions of Cummins, Elson & DeVito (2026). Decision support for a human reviewer; does not alter comparison.json, verdict.json, or interpretation.json, and is not peer review or a certificate of scientific validity.\n\nModel: claude-opus-5-5.\n\nCoverage is incomplete (omitted scripts, paper sources or dropped items); see the report.",
+      "source_hash": "481850988f819e57"
+    },
+    {
+      "id": "RC-R-001",
+      "severity": "NOTE",
+      "category": "Recreation",
+      "title": "Recreation: not assessed",
+      "status": "open",
+      "detail": "No Recreation result was recorded: no attempts.json (the recreation has not run).",
+      "source_hash": "bfa5c6bd96ba7a7e"
+    }
+  ],
+  "summary_counts": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 8,
+    "P3": 1,
+    "NOTE": 3,
+    "total": 12
+  },
+  "reports": [
+    "ReproCrowd check/original_code/report.html"
+  ],
+  "copied_files": [
+    "original_code/report.html",
+    "original_code/descriptive.json",
+    "original_code/evidence/execution.json",
+    "original_code/verdict.json"
+  ],
+  "dead_links": [
+    "original_code/report.html -> interpretation.json",
+    "original_code/report.html -> llm-calls/interpretation-20270101T234052-2659/prompt.txt",
+    "original_code/report.html -> ports/mothersvoice_main_appendix.R",
+    "original_code/report.html -> ports/mothersvoice_robustness.R"
+  ],
+  "generated_summaries": {
+    "ReproCrowd check/original_code/report.html": "Computational: Blocked (Judged by AI): 0 of 0 checked results reproduced, 0 did not, 12 not checked. Descriptive (advisory): 4 discrepancies affecting 26 of 34 analyses (3 shared by several analyses, 1 specific to one analysis); 8 consistent (5 additional code observations)."
+  },
+  "comparison_only": "Run on 1–2 January 2027 to compare ReproCrowd with ReproAI; not part of the editorial assessment. The data are not public, so the code could not be run; only its match with the paper was checked."
+}

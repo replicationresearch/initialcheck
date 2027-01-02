@@ -1,0 +1,1560 @@
+{
+  "schema_version": "1.7",
+  "policy": "reprocrowd-descriptive/6",
+  "taxonomy": "cummins-elson-devito-2026",
+  "advisory_notice": "Opt-in LLM-assisted descriptive reproducibility check comparing the paper's methods narrative against the authors' scripts in inputs/ along the seven dimensions of Cummins, Elson & DeVito (2026). Decision support for a human reviewer; does not alter comparison.json, verdict.json, or interpretation.json, and is not peer review or a certificate of scientific validity.",
+  "basis": {
+    "policy": "reprocrowd-descriptive/6",
+    "track": "original_code",
+    "paper_sha256": "sha256:4446ea678a11624947f1e0be92ac1a6fbd54ea8086d3809a07984c7fea37600a",
+    "code_sha256": "sha256:4eceb0599ca329a94e545a6c0be20d8a7b4c61f82b4fc1054f2fef06a79a7a2f",
+    "code_quotes": "withheld",
+    "created_at": "2027-01-01T20:58:47Z"
+  },
+  "provenance": {
+    "llm_call_id": "descriptive-20270101T205847-4287",
+    "sub_call_ids": [
+      "descriptive-20270101T205948-91fd",
+      "descriptive-20270101T205948-bfa6",
+      "descriptive-20270101T205948-4dde",
+      "descriptive-20270101T205948-4676",
+      "descriptive-20270101T210128-c9bb"
+    ],
+    "profile": "claude",
+    "model": "claude-opus-5-5",
+    "model_used": "claude-opus-5-5",
+    "effort": "high",
+    "vetting": {
+      "requested": "claude-opus-5-5",
+      "reported": "claude-opus-5-5",
+      "mismatch": false,
+      "effort": "high",
+      "status": "meets",
+      "list_version": "2026-12-20",
+      "benchmark": {
+        "source": "Artificial Analysis Intelligence Index",
+        "index_version": "5.1",
+        "extract_date": "2026-12-20",
+        "reference": "gpt-6.2-sol",
+        "reference_effort": "medium"
+      }
+    },
+    "template": "default",
+    "instructions": "",
+    "generated_at": "2027-01-01T21:01:31Z",
+    "duration_ms": 164424,
+    "context_sha256": "sha256:123e467d88d1326d226d0fa1b010b33a62f9f5bd32705a6b255ed99fb5d2e649"
+  },
+  "coverage": {
+    "paper_sources": [
+      "extractions/ex-manuscript-pdf.json"
+    ],
+    "paper_complete": true,
+    "scripts": [
+      {
+        "path": "inputs/002/code/comparisons with previous publications/analysis/analysis.Rmd",
+        "sha256": "sha256:1253c25037d2d03d2895c25db8e4009272938470c56f0ac6727289c3c42f96db",
+        "language": "r_markdown",
+        "lines": 253
+      },
+      {
+        "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_bonferroni_corrections.Rmd",
+        "sha256": "sha256:3cfb07f197ae26f3914d7636760529a367b95b0d993b652e39752f729b98c78e",
+        "language": "r_markdown",
+        "lines": 452
+      },
+      {
+        "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_no_corrections.Rmd",
+        "sha256": "sha256:ef53022635fcbb637b669e0ed4ab983af7ad38e6f92add2d107c936f0a499b76",
+        "language": "r_markdown",
+        "lines": 550
+      },
+      {
+        "path": "inputs/002/code/foody et al 2013 publication/processing/processing.Rmd",
+        "sha256": "sha256:bb4b9517a0f92556f9ef6e95d112fe2860ba0ced32b912178d74d7bc0405174b",
+        "language": "r_markdown",
+        "lines": 160
+      },
+      {
+        "path": "inputs/002/code/foody et al 2015 publication/analysis/analysis_bonferroni_corrections.Rmd",
+        "sha256": "sha256:bb0ecaea558d421d840870f464fddffe6935295060960e99d4178eaafb66069c",
+        "language": "r_markdown",
+        "lines": 479
+      },
+      {
+        "path": "inputs/002/code/foody et al 2015 publication/analysis/analysis_no_corrections.Rmd",
+        "sha256": "sha256:f943b675d641c5a842b5a313472fa48486f712da3625b203742edd9fc95b06bc",
+        "language": "r_markdown",
+        "lines": 498
+      },
+      {
+        "path": "inputs/002/code/foody et al 2015 publication/processing/processing.Rmd",
+        "sha256": "sha256:1f952164763fd70d74d2e06fe7128d61088cc54aaa012c3f7383be21ea230e1f",
+        "language": "r_markdown",
+        "lines": 96
+      },
+      {
+        "path": "inputs/002/code/multiverse/multiverse.Rmd",
+        "sha256": "sha256:cb614985fbfe4919be0976e0d40aeebc8e384b9d0cdf6eb48cb740c190760714",
+        "language": "r_markdown",
+        "lines": 344
+      }
+    ],
+    "omitted": [],
+    "dropped": [],
+    "dropped_questions": 0,
+    "repaired_citations": 0,
+    "omitted_citations": 1,
+    "complete": true,
+    "budgets": {
+      "paper": 400000,
+      "code": 250000,
+      "script": 250000
+    }
+  },
+  "summary": "2 discrepancies affecting 2 of 9 analyses (2 shared by several analyses, 0 specific to one analysis); 7 consistent (4 additional code observations).\n\nOverall, the scripts match the paper's reanalysis closely. Summary statistics are pulled from Foody et al. (2013) and (2015). Welch's t-tests and Hedges' g follow the paper's equations. The pooled distress outcome uses the stated SD-pooling formula. Bonferroni intervals are 98.33%, and the pooled outcome is left out of the Bonferroni set, giving 14 specifications per study as described for Figures 2 and 3. The baseline correction subtracts baseline g from post-intervention g, as stated. The 2015 processing keeps only the self conditions and the first cycle, with n = 12 per group.\n\nTwo differences affect both multiverse figures:\n- A specification is marked significant only when the lower confidence limit is above zero, so an interval entirely below zero would be labelled non-significant. The paper's rule is any interval that excludes zero.\n- Both captions say the error bars are 95% intervals, but the code plots 98.33% Bonferroni intervals for half of the non-pooled specifications. The methods section does describe the 98.33% intervals, so the captions are what is out of line.\n\nCode that the paper does not describe:\n- Pairwise z-tests comparing Hedges' g between outcome measures, in all four analysis scripts.\n- Intervals for the baseline-corrected g that are just the post-intervention interval shifted by the baseline g, ignoring baseline uncertainty.\n- An extra panel of Foody et al. (2013) anxiety trajectories beside the negative-control studies.\n- Median, minimum and maximum g tables for each multiverse.\n\nSmaller single-analysis points are covered elsewhere. The 2013 no-corrections script adjusts t-test p values with Holm, while the paper says Bonferroni. A code comment gives the Rachman et al. delay as 20 minutes, while the paper says two minutes. A code note says the two mean-extraction methods agree within 1.2%, while the paper says ±0.6. No undocumented data corrections were found.",
+  "counts": {
+    "consistent": 7,
+    "differs": 2,
+    "not_found_in_code": 0,
+    "unclear": 0,
+    "shared_differences": 2
+  },
+  "shared_differences": [
+    {
+      "id": 1,
+      "dimension": "inference",
+      "paper_says": "A multiverse result counts as statistically significant when its confidence interval excludes zero. The paper reports that no interval excluded zero in either study.",
+      "code_does": "The multiverse script labels a specification 'Significant' only when the lower confidence limit is above zero. An interval lying entirely below zero would be labelled non-significant. This label sets the point colours in both the original and the replication specification curves.",
+      "affected_analyses": [
+        "D08",
+        "D09"
+      ],
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p23.s9",
+          "quote": "statistically significant results (via the exclusion of the",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p24.s3",
+          "quote": "specifically the failure of all Confidence Intervals to exclude the zero point, no significant differences were found",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/002/code/multiverse/multiverse.Rmd",
+          "sha256": "sha256:cb614985fbfe4919be0976e0d40aeebc8e384b9d0cdf6eb48cb740c190760714",
+          "line_start": 128,
+          "line_end": 128,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/002/code/multiverse/multiverse.Rmd",
+          "sha256": "sha256:cb614985fbfe4919be0976e0d40aeebc8e384b9d0cdf6eb48cb740c190760714",
+          "line_start": 144,
+          "line_end": 144,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/002/code/multiverse/multiverse.Rmd",
+          "sha256": "sha256:cb614985fbfe4919be0976e0d40aeebc8e384b9d0cdf6eb48cb740c190760714",
+          "line_start": 245,
+          "line_end": 245,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "dimension": "inference",
+      "paper_says": "The captions of Figures 2 and 3 say the error bars show 95% confidence intervals.",
+      "code_does": "For the Bonferroni specifications, the scripts compute g intervals with alpha = 0.0167, which gives 98.33% intervals. The multiverse script plots these alongside the 95% intervals, so about half of the non-pooled error bars in each figure are 98.33% intervals, not 95%.",
+      "affected_analyses": [
+        "D08",
+        "D09"
+      ],
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p18.s3",
+          "quote": "Error bars represent 95% Confidence Intervals.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p19.s3",
+          "quote": "Error bars represent 95% Confidence Intervals.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_bonferroni_corrections.Rmd",
+          "sha256": "sha256:3cfb07f197ae26f3914d7636760529a367b95b0d993b652e39752f729b98c78e",
+          "line_start": 164,
+          "line_end": 164,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/002/code/foody et al 2015 publication/analysis/analysis_bonferroni_corrections.Rmd",
+          "sha256": "sha256:bb0ecaea558d421d840870f464fddffe6935295060960e99d4178eaafb66069c",
+          "line_start": 214,
+          "line_end": 214,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/002/code/multiverse/multiverse.Rmd",
+          "sha256": "sha256:cb614985fbfe4919be0976e0d40aeebc8e384b9d0cdf6eb48cb740c190760714",
+          "line_start": 73,
+          "line_end": 79,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/002/code/multiverse/multiverse.Rmd",
+          "sha256": "sha256:cb614985fbfe4919be0976e0d40aeebc8e384b9d0cdf6eb48cb740c190760714",
+          "line_start": 147,
+          "line_end": 147,
+          "verbatim": true
+        }
+      ]
+    }
+  ],
+  "reported_analyses": [
+    {
+      "id": "D01",
+      "title": "Figure 1: Natural recovery of anxiety in no-intervention control conditions (Rachman et al., 1996; van den Hout et al., 2002)",
+      "paper_description": "Means, SDs and ns were taken from the no-intervention control conditions of two earlier distress-induction studies. Figure 1 plots mean Anxiety VAS scores with 95% CIs at baseline, post-induction and post-delay. The paper also reports Hedges' g with 95% CI for recovery from post-induction to post-delay: Rachman g = 3.24 [2.51, 3.97]; van den Hout g = 1.17 [0.69, 1.64].",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The comparisons script hard-codes the extracted Anxiety VAS summary statistics from the no-instruction conditions of both studies. It computes SE as SD/sqrt(n) and plots means with ±1.96·SE intervals across the three time points, which matches the paper's description of Figure 1. The paper also reports Hedges' g values with 95% CIs for the post-induction to post-delay recovery. No supplied script computes these. Their derivation is not visible in the package, though it is not contradicted. A code comment says the Rachman delay was a 20-minute follow-up. The paper says both studies used a two-minute delay. This is a descriptive inconsistency in prose and comments, not in the executed analysis. The script also draws a second panel for the Foody et al. (2013) conditions next to the negative-control panel.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "Anxiety VAS scores at baseline, post-induction and post-delay.",
+          "code_does": "Uses anxiety VAS means and SDs for the Baseline, Postinduction and Postdelay time points, and plots them with Anxiety VAS on the y-axis.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/002/code/comparisons with previous publications/analysis/analysis.Rmd",
+              "sha256": "sha256:1253c25037d2d03d2895c25db8e4009272938470c56f0ac6727289c3c42f96db",
+              "line_start": 198,
+              "line_end": 209,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "inference",
+          "paper_says": "Error bars are 95% confidence intervals.",
+          "code_does": "Error bars are the mean ± 1.96 × SE, where SE = SD/sqrt(n), which is a normal-approximation 95% CI.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/002/code/comparisons with previous publications/analysis/analysis.Rmd",
+              "sha256": "sha256:1253c25037d2d03d2895c25db8e4009272938470c56f0ac6727289c3c42f96db",
+              "line_start": 138,
+              "line_end": 138,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/002/code/comparisons with previous publications/analysis/analysis.Rmd",
+              "sha256": "sha256:1253c25037d2d03d2895c25db8e4009272938470c56f0ac6727289c3c42f96db",
+              "line_start": 202,
+              "line_end": 202,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Only the no-intervention control conditions of the two studies are used.",
+          "code_does": "Enters only the no-instruction conditions (Rachman Condition 2 and the van den Hout no-instruction groups), flags them as no-instruction, and filters on that flag.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/002/code/comparisons with previous publications/analysis/analysis.Rmd",
+              "sha256": "sha256:1253c25037d2d03d2895c25db8e4009272938470c56f0ac6727289c3c42f96db",
+              "line_start": 194,
+              "line_end": 196,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p10.s10",
+          "quote": "Both studies demonstrated that mood returned to baseline after a short delay (two minutes) in the absence of any intervention (Rachman et al., 1996: Hedges’ 𝑔! = 3.24, 95% CI [2.51, 3.97]; van den Hout et al., 2002: 𝑔! = 1.17, 95% CI [0.69, 1.64]).",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p10.s11",
+          "quote": "I extracted the summary statistics from Rachman et al. (1996) and van den Hout et al. (2002) and present them in Figure 1.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p10.s14",
+          "quote": "Points represent means, error bars represent 95% Confidence Intervals.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/002/code/comparisons with previous publications/analysis/analysis.Rmd",
+          "sha256": "sha256:1253c25037d2d03d2895c25db8e4009272938470c56f0ac6727289c3c42f96db",
+          "line_start": 132,
+          "line_end": 158,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/002/code/comparisons with previous publications/analysis/analysis.Rmd",
+          "sha256": "sha256:1253c25037d2d03d2895c25db8e4009272938470c56f0ac6727289c3c42f96db",
+          "line_start": 194,
+          "line_end": 212,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "title": "Holm correction of Foody et al. (2013) RM-ANOVA interaction p values",
+      "paper_description": "Holm correction (R's p.adjust) applied to the three reported interaction p values (discomfort .45, anxiety .33, stress .04), giving adjusted p = .66, .66 and .12.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The no-corrections analysis script calls p.adjust with method \"holm\" on the three reported p values (.45, .33, .04). This is exactly the procedure the paper describes. It yields .66, .66 and .12, matching the reported adjusted values.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "Input p values are discomfort .45, anxiety .33 and stress .04.",
+          "code_does": "Uses the input vector .45, .33, .04, which matches the reported discomfort, anxiety and stress p values.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_no_corrections.Rmd",
+              "sha256": "sha256:ef53022635fcbb637b669e0ed4ab983af7ad38e6f92add2d107c936f0a499b76",
+              "line_start": 161,
+              "line_end": 161,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "inference",
+          "paper_says": "Holm familywise correction via R's p.adjust across the three interaction p values.",
+          "code_does": "Applies p.adjust with method \"holm\" to the three p values together and rounds the results up to three decimals.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_no_corrections.Rmd",
+              "sha256": "sha256:ef53022635fcbb637b669e0ed4ab983af7ad38e6f92add2d107c936f0a499b76",
+              "line_start": 161,
+              "line_end": 162,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p12.s20",
+          "quote": "Applying even a relatively liberal correction method such as Holm corrections (implemented using R’s p.adjust function) to Foody et al.’s (2013) interaction effects produces three non-significant adjusted p values (i.e., discomfort: padj = .66, anxiety: padj = .66, stress: padj = .12).",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p12.s8",
+          "quote": "They reported that the interaction effects were significant for stress (“p = .04”) but not discomfort (“p = .45”) or anxiety (“p = .33”; pp. 381-382).",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_no_corrections.Rmd",
+          "sha256": "sha256:ef53022635fcbb637b669e0ed4ab983af7ad38e6f92add2d107c936f0a499b76",
+          "line_start": 161,
+          "line_end": 162,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "title": "Sensitivity power analysis for Foody et al. (2013) sample size",
+      "paper_description": "With n = 18 per group and a two-sided test, the study has 80% power to detect Cohen's d = 0.96 between groups at the post time point.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The script runs pwr.t.test for a two-sample, two-sided test with n = 18 per group, alpha = .05 and power = .80, solving for d. This matches the paper's description of the sensitivity power analysis.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Power for a between-groups comparison of two independent groups.",
+          "code_does": "Uses a two-sample t-test power calculation.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_no_corrections.Rmd",
+              "sha256": "sha256:ef53022635fcbb637b669e0ed4ab983af7ad38e6f92add2d107c936f0a499b76",
+              "line_start": 145,
+              "line_end": 148,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "inference",
+          "paper_says": "Two-sided test with 80% power; conventional alpha implied.",
+          "code_does": "Sets a two-sided alternative, power = 0.80 and sig.level = 0.05.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_no_corrections.Rmd",
+              "sha256": "sha256:ef53022635fcbb637b669e0ed4ab983af7ad38e6f92add2d107c936f0a499b76",
+              "line_start": 146,
+              "line_end": 149,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "18 participants per group.",
+          "code_does": "Sets n = 18 per group.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_no_corrections.Rmd",
+              "sha256": "sha256:ef53022635fcbb637b669e0ed4ab983af7ad38e6f92add2d107c936f0a499b76",
+              "line_start": 145,
+              "line_end": 145,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p15.s6",
+          "quote": "18 participants per group and a two-sided test would provide 80% power to detect Cohen’s d = 0.96 between the groups at the post time point.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_no_corrections.Rmd",
+          "sha256": "sha256:ef53022635fcbb637b669e0ed4ab983af7ad38e6f92add2d107c936f0a499b76",
+          "line_start": 143,
+          "line_end": 149,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "title": "Extraction and validation of summary statistics (means and SDs) from Foody et al. (2013, 2015)",
+      "paper_description": "For Foody et al. (2013), post-intervention means were taken from Figures 1-3 with WebPlotDigitizer and checked against baseline means plus the change scores reported in the text. The plot-extracted means were then used. SDs were recomputed from the SE intervals and n (SD = interval width / 2 × √n). For Foody et al. (2015), means and SDs for the self-distinction and self-hierarchy conditions (n = 12 each), first cycle only, were taken from Table 2.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The 2013 processing script joins the plot-extracted means with the text-reported change scores. It recomputes post-intervention means as baseline plus the two change scores and summarises how far these differ from the plot means. It keeps the plot means for analysis and computes SDs as half the interval width times √n, treating the intervals as SEs as the paper states. An alternative SD that treats the intervals as 95% CIs is also computed, but the downstream analyses do not use it. The 2015 processing script reads the Table 2 extraction, keeps only the self-focused conditions, sets n = 12 and drops second-cycle time points. All of this matches the paper. The size of the discrepancy (±0.6) depends on the data and is not judged here.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "The 2013 SDs are recomputed from the SE intervals in the figures as interval width / 2 × √n. Plot-extracted means are cross-checked against baseline plus change scores, and the plot means are used.",
+          "code_does": "Computes SD as half the plot interval width times √n (the SEM assumption). Recomputes post-intervention means from the baseline plot mean plus the change scores and compares them with the plot means. Writes the plot means and the SEM-based SDs to the processed file.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p16.s15",
+              "quote": "Standard Deviations for Foody et al. (2013) were recalculated from the Standard Error intervals reported in their Figures 1 to 3 and their sample sizes using Equation 2.",
+              "verbatim": true
+            },
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p16.s14",
+              "quote": "I employed the estimates extracted from the plots for the reanalyses.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/002/code/foody et al 2013 publication/processing/processing.Rmd",
+              "sha256": "sha256:bb4b9517a0f92556f9ef6e95d112fe2860ba0ced32b912178d74d7bc0405174b",
+              "line_start": 120,
+              "line_end": 126,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/002/code/foody et al 2013 publication/processing/processing.Rmd",
+              "sha256": "sha256:bb4b9517a0f92556f9ef6e95d112fe2860ba0ced32b912178d74d7bc0405174b",
+              "line_start": 138,
+              "line_end": 147,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "From the 2015 study, only the self-distinction and self-hierarchy conditions (n = 12 each) and the first induction/intervention cycle are extracted. The 2013 study has n = 18 per group.",
+          "code_does": "The 2015 processing keeps only the self-prefixed columns, sets n to 12 and drops time points labelled with cycle 2. The 2013 processing keeps only self conditions from the plot data and uses the n reported in the text.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p16.s4",
+              "quote": "The two additional conditions included in Foody et al. (2015: i.e., object-distinction and object-hierarchy) were not extracted",
+              "verbatim": true
+            },
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p16.s5",
+              "quote": "I examined only the first phase of distress induction and intervention that replicated what was done in Foody et al. (2013).",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/002/code/foody et al 2015 publication/processing/processing.Rmd",
+              "sha256": "sha256:1f952164763fd70d74d2e06fe7128d61088cc54aaa012c3f7383be21ea230e1f",
+              "line_start": 48,
+              "line_end": 60,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/002/code/foody et al 2013 publication/processing/processing.Rmd",
+              "sha256": "sha256:bb4b9517a0f92556f9ef6e95d112fe2860ba0ced32b912178d74d7bc0405174b",
+              "line_start": 68,
+              "line_end": 69,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p16.s12",
+          "quote": "Means for the post intervention time point were therefore calculated in two different ways to validate them against one another: using the mean for that time point extracted from the plots using WebPlotDigitizer",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p16.s15",
+          "quote": "Standard Deviations for Foody et al. (2013) were recalculated from the Standard Error intervals reported in their Figures 1 to 3 and their sample sizes using Equation 2.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p16.s16",
+          "quote": "Data extraction was much simpler for Foody et al. (2015) as all means and SDs were reported in Table 2.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/002/code/foody et al 2013 publication/processing/processing.Rmd",
+          "sha256": "sha256:bb4b9517a0f92556f9ef6e95d112fe2860ba0ced32b912178d74d7bc0405174b",
+          "line_start": 84,
+          "line_end": 87,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/002/code/foody et al 2013 publication/processing/processing.Rmd",
+          "sha256": "sha256:bb4b9517a0f92556f9ef6e95d112fe2860ba0ced32b912178d74d7bc0405174b",
+          "line_start": 120,
+          "line_end": 126,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/002/code/foody et al 2015 publication/processing/processing.Rmd",
+          "sha256": "sha256:1f952164763fd70d74d2e06fe7128d61088cc54aaa012c3f7383be21ea230e1f",
+          "line_start": 46,
+          "line_end": 62,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "title": "Welch's t-tests and Hedges' g comparing hierarchy vs distinction at post-intervention for each outcome",
+      "paper_description": "For each outcome (anxiety, discomfort and stress VAS) in both studies: two-sided Welch's t-tests from summary statistics comparing hierarchy vs distinction at post-intervention (Equations 3-5), with Hedges' g (Equation 6; positive means a larger reduction in the hierarchy condition). Both uncorrected and Bonferroni-corrected p values are reported, with 95% and 98.33% CIs for g.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "A shared helper function computes the Welch SE, Welch-Satterthwaite df, t, two-sided p, and Cohen's d with the small-sample correction to give Hedges' g. It is applied to the post-intervention rows for each outcome, with distinction entered as group 1 and hierarchy as group 2. Positive g therefore means lower distress under hierarchy. The uncorrected scripts produce 95% CIs. The Bonferroni scripts use alpha = .0167 (98.33% CIs) and Bonferroni-adjusted p values. The 2013 uncorrected script also reports Holm-adjusted p values for the t-tests; this is extra and the paper does not mention it. Everything matches the paper.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "Outcomes are the anxiety, discomfort and stress VAS at post-intervention; the predictor is condition (hierarchy vs distinction).",
+          "code_does": "Filters to the post-intervention time point and runs the test separately for each outcome, comparing the distinction and hierarchy conditions.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p13.s5",
+              "quote": "compare distress between the two groups at the post intervention time point",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_no_corrections.Rmd",
+              "sha256": "sha256:ef53022635fcbb637b669e0ed4ab983af7ad38e6f92add2d107c936f0a499b76",
+              "line_start": 124,
+              "line_end": 125,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "coding",
+          "paper_says": "Positive values mean greater reductions in distress in the hierarchy condition than in the distinction condition.",
+          "code_does": "Enters distinction as m1 and hierarchy as m2, so positive g means lower post-intervention distress under hierarchy.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p17.s3",
+              "quote": "Positive values represent greater reductions in distress in the hierarchical condition then the distinction condition.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/002/code/foody et al 2015 publication/analysis/analysis_no_corrections.Rmd",
+              "sha256": "sha256:f943b675d641c5a842b5a313472fa48486f712da3625b203742edd9fc95b06bc",
+              "line_start": 188,
+              "line_end": 193,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Independent Welch's t-tests computed from means, SDs and ns.",
+          "code_does": "With unequal variances assumed by default, the helper computes the SE as sqrt(sd1²/n1 + sd2²/n2), the Welch-Satterthwaite df, and t.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p17.s1",
+              "quote": "The means, Standard Deviations, and sample sizes were then used to calculate independent Welch’s t-tests.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_no_corrections.Rmd",
+              "sha256": "sha256:ef53022635fcbb637b669e0ed4ab983af7ad38e6f92add2d107c936f0a499b76",
+              "line_start": 66,
+              "line_end": 76,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "parameter_model",
+          "paper_says": "Hedges' g = mean difference divided by the square root of the averaged variances, times the correction 1 − 3/(4(n1+n2−2)−1).",
+          "code_does": "Computes d from the root-mean-square SD and multiplies it by the same small-sample correction factor.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p17.s2",
+              "quote": "Hedges’ g effect size, a version of Cohen’s d with a bias correction for small sample sizes, was calculated using Equation 6.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_no_corrections.Rmd",
+              "sha256": "sha256:ef53022635fcbb637b669e0ed4ab983af7ad38e6f92add2d107c936f0a499b76",
+              "line_start": 77,
+              "line_end": 81,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "inference",
+          "paper_says": "Two-sided tests. Both uncorrected and Bonferroni-corrected p values. 95% and 98.33% CIs for g.",
+          "code_does": "Computes a two-sided p from t and df. The uncorrected scripts use alpha .05 for the g CIs; the Bonferroni scripts use alpha .0167 (98.33%) and Bonferroni-adjusted p values. The 2013 uncorrected script additionally reports Holm-adjusted p values.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p17.s6",
+              "quote": "For Hedges’ g effect sizes, I calculated both 95% Confidence Intervals and 98.33% Confidence Intervals",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_no_corrections.Rmd",
+              "sha256": "sha256:ef53022635fcbb637b669e0ed4ab983af7ad38e6f92add2d107c936f0a499b76",
+              "line_start": 97,
+              "line_end": 99,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_bonferroni_corrections.Rmd",
+              "sha256": "sha256:3cfb07f197ae26f3914d7636760529a367b95b0d993b652e39752f729b98c78e",
+              "line_start": 164,
+              "line_end": 167,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "n = 18 per group (2013); n = 12 per group in the self conditions (2015).",
+          "code_does": "Uses the group ns carried through from the processing scripts (18 from the text for 2013; 12 for 2015).",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p16.s8",
+              "quote": "“self distinction (N =12); self hierarchy (N =12)” (Foody et al., 2015, p.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/002/code/foody et al 2015 publication/analysis/analysis_no_corrections.Rmd",
+              "sha256": "sha256:f943b675d641c5a842b5a313472fa48486f712da3625b203742edd9fc95b06bc",
+              "line_start": 192,
+              "line_end": 193,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p13.s5",
+          "quote": "Specifically, I aimed to compare distress between the two groups at the post intervention time point using independent Welch’s ttests with Hedges’ g standardized effect sizes",
+          "verbatim": false
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p17.s5",
+          "quote": "I therefore calculated both p values (using t and df) and Bonferroni-corrected p values.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p17.s6",
+          "quote": "For Hedges’ g effect sizes, I calculated both 95% Confidence Intervals and 98.33% Confidence Intervals, which correspond to the correct Bonferroni adjustment for three outcome variables",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_no_corrections.Rmd",
+          "sha256": "sha256:ef53022635fcbb637b669e0ed4ab983af7ad38e6f92add2d107c936f0a499b76",
+          "line_start": 63,
+          "line_end": 102,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_no_corrections.Rmd",
+          "sha256": "sha256:ef53022635fcbb637b669e0ed4ab983af7ad38e6f92add2d107c936f0a499b76",
+          "line_start": 192,
+          "line_end": 208,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_bonferroni_corrections.Rmd",
+          "sha256": "sha256:3cfb07f197ae26f3914d7636760529a367b95b0d993b652e39752f729b98c78e",
+          "line_start": 152,
+          "line_end": 171,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/002/code/foody et al 2015 publication/analysis/analysis_no_corrections.Rmd",
+          "sha256": "sha256:f943b675d641c5a842b5a313472fa48486f712da3625b203742edd9fc95b06bc",
+          "line_start": 183,
+          "line_end": 198,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/002/code/foody et al 2015 publication/analysis/analysis_bonferroni_corrections.Rmd",
+          "sha256": "sha256:bb0ecaea558d421d840870f464fddffe6935295060960e99d4178eaafb66069c",
+          "line_start": 203,
+          "line_end": 221,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "title": "Welch's t-tests and Hedges' g on a pooled distress outcome",
+      "paper_description": "A pooled distress outcome formed by averaging the three outcome means within each condition and pooling the SDs as sqrt((SD1²+SD2²+SD3²)/3) (Equation 7). Welch's t-tests and Hedges' g with 95% CIs only (no Bonferroni adjustment) compare hierarchy vs distinction, in both the original study and the replication.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The uncorrected scripts for both studies add a 'Distress (pooled)' row. It averages the three post-intervention outcome means per condition, pools the SDs as the root of the mean squared SD, and passes these to the same Welch t-test/Hedges' g helper with the default alpha of .05 (95% CI). The Bonferroni scripts deliberately leave out the pooled outcome. This matches the paper.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Welch's t-test and Hedges' g on the pooled outcome.",
+          "code_does": "Calls the same Welch t-test/Hedges' g helper on the pooled means and SDs.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p17.s13",
+              "quote": "These were used to calculate a further set of Welch’s t-tests and effect sizes",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/002/code/foody et al 2015 publication/analysis/analysis_no_corrections.Rmd",
+              "sha256": "sha256:f943b675d641c5a842b5a313472fa48486f712da3625b203742edd9fc95b06bc",
+              "line_start": 276,
+              "line_end": 291,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "inference",
+          "paper_says": "No Bonferroni-adjusted CI for the pooled outcome, because it is a single test.",
+          "code_does": "Uses the default alpha of .05 (95% CI). The pooled outcome is explicitly excluded from the Bonferroni scripts and from the multiverse Bonferroni inputs.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p17.s13",
+              "quote": "Note that because the pooled effect size provides a single test of the hypothesis, no Bonferroni-adjusted version of the Confidence Intervals was corrected.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_no_corrections.Rmd",
+              "sha256": "sha256:ef53022635fcbb637b669e0ed4ab983af7ad38e6f92add2d107c936f0a499b76",
+              "line_start": 359,
+              "line_end": 363,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/002/code/multiverse/multiverse.Rmd",
+              "sha256": "sha256:cb614985fbfe4919be0976e0d40aeebc8e384b9d0cdf6eb48cb740c190760714",
+              "line_start": 80,
+              "line_end": 81,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Pooled mean = average of the three outcome means per condition; pooled SD = sqrt((SD1²+SD2²+SD3²)/3).",
+          "code_does": "Takes the mean of the discomfort, anxiety and stress means per condition, and the square root of the sum of the three squared SDs divided by 3.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p17.s12",
+              "quote": "I therefore calculated pooled means for each condition by averaging them, and pooled Standard Deviations using the following formula.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_no_corrections.Rmd",
+              "sha256": "sha256:ef53022635fcbb637b669e0ed4ab983af7ad38e6f92add2d107c936f0a499b76",
+              "line_start": 287,
+              "line_end": 298,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/002/code/foody et al 2015 publication/analysis/analysis_no_corrections.Rmd",
+              "sha256": "sha256:f943b675d641c5a842b5a313472fa48486f712da3625b203742edd9fc95b06bc",
+              "line_start": 277,
+              "line_end": 288,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Computed for both the original study and the replication.",
+          "code_does": "The pooled row is computed in both the 2013 and the 2015 uncorrected scripts, with the common per-group n.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p17.s13",
+              "quote": "for both the original study and the replication",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_no_corrections.Rmd",
+              "sha256": "sha256:ef53022635fcbb637b669e0ed4ab983af7ad38e6f92add2d107c936f0a499b76",
+              "line_start": 299,
+              "line_end": 300,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/002/code/foody et al 2015 publication/analysis/analysis_no_corrections.Rmd",
+              "sha256": "sha256:f943b675d641c5a842b5a313472fa48486f712da3625b203742edd9fc95b06bc",
+              "line_start": 289,
+              "line_end": 290,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p17.s12",
+          "quote": "I therefore calculated pooled means for each condition by averaging them, and pooled Standard Deviations using the following formula.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p17.s13",
+          "quote": "These were used to calculate a further set of Welch’s t-tests and effect sizes for both the original study and the replication using Equation 7.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_no_corrections.Rmd",
+          "sha256": "sha256:ef53022635fcbb637b669e0ed4ab983af7ad38e6f92add2d107c936f0a499b76",
+          "line_start": 283,
+          "line_end": 302,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/002/code/foody et al 2015 publication/analysis/analysis_no_corrections.Rmd",
+          "sha256": "sha256:f943b675d641c5a842b5a313472fa48486f712da3625b203742edd9fc95b06bc",
+          "line_start": 273,
+          "line_end": 292,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "title": "Baseline-corrected Hedges' g (Morris correction)",
+      "paper_description": "Baseline differences between conditions are controlled by subtracting baseline Hedges' g from post-intervention Hedges' g, following Morris (2008). Both the uncorrected and the baseline-corrected g enter the multiverse.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "All four analysis scripts (2013 and 2015, with and without Bonferroni) compute Hedges' g between distinction and hierarchy at baseline. They then subtract it from the post-intervention g, which is what the paper's formula describes. The baseline g uses the same SD derivation as the post-intervention g. The no-corrections scripts also include the pooled distress composite. The corrected CI is the post-intervention CI shifted by the baseline g. The paper gives no CI method for the corrected estimate, so this is not a contradiction. The resulting tables_3 files are read into the multiverse with control_for_baseline set to TRUE. No discrepancies found.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "Baseline scores are used to control for pre-existing group differences in each outcome.",
+          "code_does": "Uses the baseline timepoint means and SDs for the same outcomes and conditions as the post-intervention comparison.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/002/code/foody et al 2015 publication/analysis/analysis_no_corrections.Rmd",
+              "sha256": "sha256:f943b675d641c5a842b5a313472fa48486f712da3625b203742edd9fc95b06bc",
+              "line_start": 127,
+              "line_end": 128,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "parameter_model",
+          "paper_says": "Both the uncorrected and the baseline-corrected g are entered into the multiverse.",
+          "code_does": "The multiverse reads table_1 and table_2 as control_for_baseline FALSE, and table_3 and table_3_bonferroni as control_for_baseline TRUE.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/002/code/multiverse/multiverse.Rmd",
+              "sha256": "sha256:cb614985fbfe4919be0976e0d40aeebc8e384b9d0cdf6eb48cb740c190760714",
+              "line_start": 50,
+              "line_end": 88,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Corrected g is post-intervention Hedges' g minus baseline Hedges' g.",
+          "code_does": "Computes baseline g from the baseline means and SDs with the same t-test/effect-size helper, then subtracts it from post-intervention g for each outcome, including the pooled composite where relevant.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p22.s2",
+              "quote": "it was nonetheless possible to use Morris corrections (Morris, 2008) to control for these differences",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_no_corrections.Rmd",
+              "sha256": "sha256:ef53022635fcbb637b669e0ed4ab983af7ad38e6f92add2d107c936f0a499b76",
+              "line_start": 444,
+              "line_end": 461,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_no_corrections.Rmd",
+              "sha256": "sha256:ef53022635fcbb637b669e0ed4ab983af7ad38e6f92add2d107c936f0a499b76",
+              "line_start": 499,
+              "line_end": 499,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p22.s2",
+          "quote": "it was nonetheless possible to use Morris corrections (Morris, 2008) to control for these differences",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p22.s3",
+          "quote": "Both Hedges’ g (not correcting for baseline scores) and Hedges’ 𝑔.)//+.0+, (corrected for baseline scores) were entered into the multiverse analysis in order to assess the robustness of conclusions to this analytic choice.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_no_corrections.Rmd",
+          "sha256": "sha256:ef53022635fcbb637b669e0ed4ab983af7ad38e6f92add2d107c936f0a499b76",
+          "line_start": 494,
+          "line_end": 504,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/002/code/foody et al 2015 publication/analysis/analysis_no_corrections.Rmd",
+          "sha256": "sha256:f943b675d641c5a842b5a313472fa48486f712da3625b203742edd9fc95b06bc",
+          "line_start": 442,
+          "line_end": 452,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_bonferroni_corrections.Rmd",
+          "sha256": "sha256:3cfb07f197ae26f3914d7636760529a367b95b0d993b652e39752f729b98c78e",
+          "line_start": 396,
+          "line_end": 406,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/002/code/foody et al 2015 publication/analysis/analysis_bonferroni_corrections.Rmd",
+          "sha256": "sha256:bb0ecaea558d421d840870f464fddffe6935295060960e99d4178eaafb66069c",
+          "line_start": 423,
+          "line_end": 433,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/002/code/multiverse/multiverse.Rmd",
+          "sha256": "sha256:cb614985fbfe4919be0976e0d40aeebc8e384b9d0cdf6eb48cb740c190760714",
+          "line_start": 66,
+          "line_end": 72,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "title": "Figure 2: Multiverse of hierarchy vs distinction effect, original study (Foody et al., 2013)",
+      "paper_description": "A specification curve of post-intervention Hedges' g (hierarchy vs distinction) over 14 specifications. These cross 4 outcomes with baseline control (yes/no) and a 95% vs 98.33% Bonferroni CI, with no Bonferroni version for the pooled outcome. Specifications are sorted from lowest to highest g. A result counts as significant if its CI excludes zero. No CI does.",
+      "status": "differs",
+      "differing_dimensions": [
+        "inference"
+      ],
+      "summary": "The multiverse script combines five 2013 tables into exactly 14 specifications: 3 outcomes uncorrected, pooled uncorrected, 4 baseline-corrected, 3 Bonferroni and 3 Bonferroni baseline-corrected. It sorts them by g and plots estimates with CIs above an analytic-choice panel. The upstream pieces match the paper: Welch t-tests from summary statistics, Hedges' g with the small-sample correction, SDs from the SE intervals (width/2 × √n), the pooled SD formula, and 98.33% CIs for the Bonferroni rows. One difference: the paper defines significance as the CI excluding zero, but the code only labels a specification significant when the lower CI bound is above zero. A CI lying wholly below zero would be coloured non-significant. Note also that the Figure 2 caption says 95% CIs, while the text and code use 98.33% for the Bonferroni rows.",
+      "shared_difference_ids": [
+        1,
+        2
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "coding",
+          "paper_says": "Positive g means a greater reduction in distress in the hierarchy condition; g = (M1 − M2)/pooled SD.",
+          "code_does": "Sets m1 to distinction and m2 to hierarchy, so g is positive when the hierarchy mean at post-intervention is lower.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_no_corrections.Rmd",
+              "sha256": "sha256:ef53022635fcbb637b669e0ed4ab983af7ad38e6f92add2d107c936f0a499b76",
+              "line_start": 198,
+              "line_end": 203,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Groups are compared at post-intervention with Welch's t-tests and Hedges' g computed from summary statistics.",
+          "code_does": "Uses a helper with Welch SE and Welch–Satterthwaite df. Hedges' g is d times the small-sample correction factor.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_no_corrections.Rmd",
+              "sha256": "sha256:ef53022635fcbb637b669e0ed4ab983af7ad38e6f92add2d107c936f0a499b76",
+              "line_start": 66,
+              "line_end": 81,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "parameter_model",
+          "paper_says": "There are 14 specifications: 4 outcomes × baseline control × Bonferroni, with Bonferroni never applied to the pooled outcome.",
+          "code_does": "Reads table_1 (3 outcomes), table_2 (pooled), table_3 (4 baseline-corrected), table_1_bonferroni (3) and table_3_bonferroni (3). No pooled Bonferroni table is read. This gives 14 rows.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/002/code/multiverse/multiverse.Rmd",
+              "sha256": "sha256:cb614985fbfe4919be0976e0d40aeebc8e384b9d0cdf6eb48cb740c190760714",
+              "line_start": 73,
+              "line_end": 88,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "SDs come from the SE intervals (interval width/2 × √n). The pooled outcome uses averaged means and SD = sqrt((SD1²+SD2²+SD3²)/3). Means are taken from the plots.",
+          "code_does": "sd_assuming_sem is width/2 times √n. The mean reported in the plot is used. The pooled mean is the average of the three means, and the pooled SD is the root of the average of the squared SDs.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/002/code/foody et al 2013 publication/processing/processing.Rmd",
+              "sha256": "sha256:bb4b9517a0f92556f9ef6e95d112fe2860ba0ced32b912178d74d7bc0405174b",
+              "line_start": 120,
+              "line_end": 126,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_no_corrections.Rmd",
+              "sha256": "sha256:ef53022635fcbb637b669e0ed4ab983af7ad38e6f92add2d107c936f0a499b76",
+              "line_start": 293,
+              "line_end": 295,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "The original study has 18 participants per group, self-based distinction vs hierarchy conditions.",
+          "code_does": "Keeps only the 'self' rows from the plot-extracted data and uses the n reported in the text. The analysis checks that a single common n applies.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/002/code/foody et al 2013 publication/processing/processing.Rmd",
+              "sha256": "sha256:bb4b9517a0f92556f9ef6e95d112fe2860ba0ced32b912178d74d7bc0405174b",
+              "line_start": 68,
+              "line_end": 69,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [
+        {
+          "status": "differs",
+          "dimension": "inference",
+          "paper_says": "Specifications use 95% CIs, or 98.33% CIs when Bonferroni applies. A result is significant when its CI excludes zero.",
+          "code_does": "CI widths match: alpha 0.05 vs 0.0167. But the significance label is set only when the lower CI bound is above zero. A CI entirely below zero would not count as significant, which is a one-directional rule rather than exclusion of zero.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p23.s9",
+              "quote": "In this case, it demonstrates that statistically significant results (via the exclusion of the",
+              "verbatim": true
+            },
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p17.s6",
+              "quote": "For Hedges’ g effect sizes, I calculated both 95% Confidence Intervals and 98.33% Confidence Intervals",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/002/code/multiverse/multiverse.Rmd",
+              "sha256": "sha256:cb614985fbfe4919be0976e0d40aeebc8e384b9d0cdf6eb48cb740c190760714",
+              "line_start": 128,
+              "line_end": 128,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_bonferroni_corrections.Rmd",
+              "sha256": "sha256:3cfb07f197ae26f3914d7636760529a367b95b0d993b652e39752f729b98c78e",
+              "line_start": 158,
+              "line_end": 164,
+              "verbatim": true
+            }
+          ],
+          "shared_difference_id": 1
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p23.s3",
+          "quote": "This produces 14 different sets of analytic choices: 4 outcomes * 2 baseline control * 2 familywise error corrections, where the familywise corrections are never applied to the pooled outcome given that a single pooled outcome involves only one test and does not need to be corrected.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p23.s5",
+          "quote": "The upper panel presents the distribution of Hedges’ g effect sizes arranged from lowest to highest values.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p23.s9",
+          "quote": "In this case, it demonstrates that statistically significant results (via the exclusion of the",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/002/code/multiverse/multiverse.Rmd",
+          "sha256": "sha256:cb614985fbfe4919be0976e0d40aeebc8e384b9d0cdf6eb48cb740c190760714",
+          "line_start": 50,
+          "line_end": 128,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/002/code/multiverse/multiverse.Rmd",
+          "sha256": "sha256:cb614985fbfe4919be0976e0d40aeebc8e384b9d0cdf6eb48cb740c190760714",
+          "line_start": 138,
+          "line_end": 217,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_no_corrections.Rmd",
+          "sha256": "sha256:ef53022635fcbb637b669e0ed4ab983af7ad38e6f92add2d107c936f0a499b76",
+          "line_start": 192,
+          "line_end": 224,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "title": "Figure 3: Multiverse of hierarchy vs distinction effect, replication (Foody et al., 2015, self conditions, first cycle)",
+      "paper_description": "The same 14-specification multiverse of post-intervention Hedges' g, applied to the self-distinction vs self-hierarchy conditions (n = 12 each) from the first induction/intervention cycle of Foody et al. (2015). No CI excludes zero.",
+      "status": "differs",
+      "differing_dimensions": [
+        "inference"
+      ],
+      "summary": "The 2015 processing script keeps only the self-target columns and drops second-cycle timepoints, with n = 12. The 2015 analysis scripts compute Welch t-tests and Hedges' g from the Table 2 means and SDs, using 95% or 98.33% CIs, plus the pooled composite and the Morris baseline correction. The multiverse script reads the same five tables as for the original, giving 14 specifications, and plots them sorted by g. The specification structure, test, transformation and sample all match the paper. As for Figure 2, the significance label uses only lower CI bound > 0, not exclusion of zero in either direction.",
+      "shared_difference_ids": [
+        1,
+        2
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Welch's t-tests and Hedges' g from summary statistics at post-intervention.",
+          "code_does": "Applies the same Welch/Hedges' g helper to the 2015 post-intervention means and SDs, with distinction as m1 and hierarchy as m2.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/002/code/foody et al 2015 publication/analysis/analysis_no_corrections.Rmd",
+              "sha256": "sha256:f943b675d641c5a842b5a313472fa48486f712da3625b203742edd9fc95b06bc",
+              "line_start": 183,
+              "line_end": 194,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "parameter_model",
+          "paper_says": "The same 14-specification structure as for the original study.",
+          "code_does": "Reads the 2015 table_1, table_2, table_3, table_1_bonferroni and table_3_bonferroni files. The pooled Bonferroni table is omitted. This gives 14 specifications.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/002/code/multiverse/multiverse.Rmd",
+              "sha256": "sha256:cb614985fbfe4919be0976e0d40aeebc8e384b9d0cdf6eb48cb740c190760714",
+              "line_start": 111,
+              "line_end": 126,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Means and SDs come directly from Table 2. The pooled outcome uses averaged means and SD = sqrt(sum of SD²/3).",
+          "code_does": "Uses the extracted sd directly. The pooled mean is the average of the three means, and the pooled SD is the root of the average of the squared SDs.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/002/code/foody et al 2015 publication/analysis/analysis_no_corrections.Rmd",
+              "sha256": "sha256:f943b675d641c5a842b5a313472fa48486f712da3625b203742edd9fc95b06bc",
+              "line_start": 276,
+              "line_end": 292,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Only the self-distinction and self-hierarchy conditions (n = 12 each) from the first induction/intervention cycle are used. The object conditions and the second cycle are excluded.",
+          "code_does": "Selects only columns starting with 'self', sets n to 12 and removes timepoints containing '2', i.e. the second cycle.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/002/code/foody et al 2015 publication/processing/processing.Rmd",
+              "sha256": "sha256:1f952164763fd70d74d2e06fe7128d61088cc54aaa012c3f7383be21ea230e1f",
+              "line_start": 48,
+              "line_end": 62,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [
+        {
+          "status": "differs",
+          "dimension": "inference",
+          "paper_says": "95% CIs, or 98.33% for Bonferroni. Significance means the CI excludes zero.",
+          "code_does": "CI widths match: alpha 0.05 vs 0.0167. But a specification is only labelled significant when the lower bound is above zero, so CIs lying entirely below zero would be labelled non-significant.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p24.s3",
+              "quote": "As can be seen from the figures, specifically the failure of all Confidence Intervals to exclude the zero point",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/002/code/multiverse/multiverse.Rmd",
+              "sha256": "sha256:cb614985fbfe4919be0976e0d40aeebc8e384b9d0cdf6eb48cb740c190760714",
+              "line_start": 128,
+              "line_end": 128,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/002/code/foody et al 2015 publication/analysis/analysis_bonferroni_corrections.Rmd",
+              "sha256": "sha256:bb0ecaea558d421d840870f464fddffe6935295060960e99d4178eaafb66069c",
+              "line_start": 208,
+              "line_end": 214,
+              "verbatim": true
+            }
+          ],
+          "shared_difference_id": 1
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p24.s2",
+          "quote": "Figure 3 presents the results of the same multiverse analysis applied to data extracted from the replication study by Foody et al. (2015).",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p24.s3",
+          "quote": "no significant differences were found between the distinction and hierarchy conditions at the post-intervention time point under any set of analytic choices in either the original study or the replication.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p16.s5",
+          "quote": "I examined only the first phase of distress induction and intervention that replicated what was done in Foody et al. (2013).",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/002/code/multiverse/multiverse.Rmd",
+          "sha256": "sha256:cb614985fbfe4919be0976e0d40aeebc8e384b9d0cdf6eb48cb740c190760714",
+          "line_start": 90,
+          "line_end": 128,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/002/code/multiverse/multiverse.Rmd",
+          "sha256": "sha256:cb614985fbfe4919be0976e0d40aeebc8e384b9d0cdf6eb48cb740c190760714",
+          "line_start": 239,
+          "line_end": 318,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/002/code/foody et al 2015 publication/processing/processing.Rmd",
+          "sha256": "sha256:1f952164763fd70d74d2e06fe7128d61088cc54aaa012c3f7383be21ea230e1f",
+          "line_start": 48,
+          "line_end": 62,
+          "verbatim": true
+        }
+      ]
+    }
+  ],
+  "data_corrections": [],
+  "code_only": [
+    {
+      "id": "C01",
+      "title": "Pairwise z-tests comparing Hedges' g between outcome measures",
+      "kind": "analysis",
+      "dimension": "test",
+      "description": "In all four analysis scripts (2013 and 2015, with and without corrections), the code estimates a standard error for each outcome's Hedges' g from its interval width. It then computes z-tests and two-sided p values for the differences between discomfort and anxiety, discomfort and stress, and anxiety and stress. The paper does not describe or report any tests of differences between the outcome effect sizes.",
+      "code_evidence": [
+        {
+          "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_no_corrections.Rmd",
+          "sha256": "sha256:ef53022635fcbb637b669e0ed4ab983af7ad38e6f92add2d107c936f0a499b76",
+          "line_start": 255,
+          "line_end": 269,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_bonferroni_corrections.Rmd",
+          "sha256": "sha256:3cfb07f197ae26f3914d7636760529a367b95b0d993b652e39752f729b98c78e",
+          "line_start": 220,
+          "line_end": 234,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/002/code/foody et al 2015 publication/analysis/analysis_no_corrections.Rmd",
+          "sha256": "sha256:f943b675d641c5a842b5a313472fa48486f712da3625b203742edd9fc95b06bc",
+          "line_start": 245,
+          "line_end": 259,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/002/code/foody et al 2015 publication/analysis/analysis_bonferroni_corrections.Rmd",
+          "sha256": "sha256:bb0ecaea558d421d840870f464fddffe6935295060960e99d4178eaafb66069c",
+          "line_start": 270,
+          "line_end": 284,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "title": "Baseline-corrected confidence intervals formed by shifting the post-intervention interval",
+      "kind": "step",
+      "dimension": "inference",
+      "description": "The paper defines the baseline-corrected effect as post-intervention g minus baseline g. It does not say how the intervals for that corrected effect are obtained. In every script, the code subtracts the baseline g from the lower and upper limits of the post-intervention interval. This keeps the interval width the same and ignores the uncertainty in the baseline g. These intervals decide whether the baseline-controlled specifications in Figures 2 and 3 exclude zero.",
+      "code_evidence": [
+        {
+          "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_no_corrections.Rmd",
+          "sha256": "sha256:ef53022635fcbb637b669e0ed4ab983af7ad38e6f92add2d107c936f0a499b76",
+          "line_start": 499,
+          "line_end": 501,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/002/code/foody et al 2015 publication/analysis/analysis_no_corrections.Rmd",
+          "sha256": "sha256:f943b675d641c5a842b5a313472fa48486f712da3625b203742edd9fc95b06bc",
+          "line_start": 447,
+          "line_end": 449,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/002/code/foody et al 2013 publication/analysis/analysis_bonferroni_corrections.Rmd",
+          "sha256": "sha256:3cfb07f197ae26f3914d7636760529a367b95b0d993b652e39752f729b98c78e",
+          "line_start": 401,
+          "line_end": 403,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/002/code/foody et al 2015 publication/analysis/analysis_bonferroni_corrections.Rmd",
+          "sha256": "sha256:bb0ecaea558d421d840870f464fddffe6935295060960e99d4178eaafb66069c",
+          "line_start": 428,
+          "line_end": 430,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "title": "Foody et al. (2013) anxiety trajectories plotted beside the negative-control studies",
+      "kind": "variant",
+      "description": "The comparison script builds a second panel. It shows the plot-extracted Foody et al. (2013) anxiety means and intervals for each condition across baseline, post-induction and post-intervention, and combines this panel with the negative-control panel in the saved figure. The paper's Figure 1 caption and text describe only the Rachman et al. and van den Hout et al. no-intervention data, although the extracted figure text hints that a second panel exists.",
+      "code_evidence": [
+        {
+          "path": "inputs/002/code/comparisons with previous publications/analysis/analysis.Rmd",
+          "sha256": "sha256:1253c25037d2d03d2895c25db8e4009272938470c56f0ac6727289c3c42f96db",
+          "line_start": 161,
+          "line_end": 171,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "title": "Median, minimum and maximum Hedges' g summary for each multiverse",
+      "kind": "analysis",
+      "description": "For both the original study and the replication, the multiverse script tabulates the median, minimum and maximum Hedges' g across all specifications. The paper does not report these summary values. It mentions only the smallest g for the original study.",
+      "code_evidence": [
+        {
+          "path": "inputs/002/code/multiverse/multiverse.Rmd",
+          "sha256": "sha256:cb614985fbfe4919be0976e0d40aeebc8e384b9d0cdf6eb48cb740c190760714",
+          "line_start": 225,
+          "line_end": 229,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/002/code/multiverse/multiverse.Rmd",
+          "sha256": "sha256:cb614985fbfe4919be0976e0d40aeebc8e384b9d0cdf6eb48cb740c190760714",
+          "line_start": 326,
+          "line_end": 330,
+          "verbatim": true
+        }
+      ]
+    }
+  ]
+}

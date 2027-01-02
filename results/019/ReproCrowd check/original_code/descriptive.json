@@ -1,0 +1,1380 @@
+{
+  "schema_version": "1.7",
+  "policy": "reprocrowd-descriptive/6",
+  "taxonomy": "cummins-elson-devito-2026",
+  "advisory_notice": "Opt-in LLM-assisted descriptive reproducibility check comparing the paper's methods narrative against the authors' scripts in inputs/ along the seven dimensions of Cummins, Elson & DeVito (2026). Decision support for a human reviewer; does not alter comparison.json, verdict.json, or interpretation.json, and is not peer review or a certificate of scientific validity.",
+  "basis": {
+    "policy": "reprocrowd-descriptive/6",
+    "track": "original_code",
+    "paper_sha256": "sha256:5a7aa0d956d8eab35bd2e823f46550630d881edee637479edf3ca50df1417dc6",
+    "code_sha256": "sha256:ed65850041a705f727a57d5ed4a5ec3af51b6af602838644abb7c91a5b32719b",
+    "code_quotes": "withheld",
+    "created_at": "2027-01-01T22:50:27Z"
+  },
+  "provenance": {
+    "llm_call_id": "descriptive-20270101T225027-e20a",
+    "sub_call_ids": [
+      "descriptive-20270101T225100-0b78",
+      "descriptive-20270101T225100-69a7",
+      "descriptive-20270101T225100-ca92",
+      "descriptive-20270101T225100-7468",
+      "descriptive-20270101T225208-1093"
+    ],
+    "profile": "claude",
+    "model": "claude-opus-5-5",
+    "model_used": "claude-opus-5-5",
+    "effort": "high",
+    "vetting": {
+      "requested": "claude-opus-5-5",
+      "reported": "claude-opus-5-5",
+      "mismatch": false,
+      "effort": "high",
+      "status": "meets",
+      "list_version": "2026-12-20",
+      "benchmark": {
+        "source": "Artificial Analysis Intelligence Index",
+        "index_version": "5.1",
+        "extract_date": "2026-12-20",
+        "reference": "gpt-6.2-sol",
+        "reference_effort": "medium"
+      }
+    },
+    "template": "default",
+    "instructions": "",
+    "generated_at": "2027-01-01T22:52:11Z",
+    "duration_ms": 103450,
+    "context_sha256": "sha256:7c0ae833180f394bc672347584d54e56238965cd111bde305e93902280be2573"
+  },
+  "coverage": {
+    "paper_sources": [
+      "extractions/ex-manuscript-pdf.json"
+    ],
+    "paper_complete": true,
+    "scripts": [
+      {
+        "path": "inputs/019/analyses.qmd",
+        "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+        "language": "quarto",
+        "lines": 220
+      },
+      {
+        "path": "inputs/019/standardization_shift_plot.R",
+        "sha256": "sha256:97b0e2a3a979c47ee74f7bb45664e6f71507137be77bc010562f40f65cd36d06",
+        "language": "r",
+        "lines": 110
+      }
+    ],
+    "omitted": [],
+    "dropped": [],
+    "dropped_questions": 0,
+    "repaired_citations": 0,
+    "omitted_citations": 0,
+    "complete": true,
+    "budgets": {
+      "paper": 400000,
+      "code": 250000,
+      "script": 250000
+    }
+  },
+  "summary": "3 discrepancies affecting 4 of 8 analyses (2 shared by several analyses, 1 specific to one analysis); 3 consistent; 1 unclear (5 additional code observations).\n\nThe supplied Quarto script matches most of the paper's re-analysis. It computes dz and gz with a small-sample correction and a Viechtbauer-style variance. It fits three-level rma.mv models and tests them with clubSandwich CR2. It runs RoBMA on the full data and on the data without imputed SDs, recomputes the Tanaka and Kawabata SD from raw data, and draws the funnel and rank-shift figures.\n\nCross-cutting themes:\n- Clustering unit. Every three-level model nests Condition within Author, and RoBMA clusters on Author. Going by the Figure 2 labels, which are built from the Author column, these labels split articles into separate experiments or conditions (about 34 clusters). The paper describes random effects at the \"study\" level and counts 21 articles, so the clustering unit is not clearly documented.\n- RoBMA settings. The paper describes RoBMA-PSMA as the package default. Both RoBMA calls in the code also set the expected effect direction to negative and cluster effects by Author, and the paper mentions neither setting.\n- Missing implementation. The RoBMA-PSMA result on the eligible-only subset (BF01 = 7.13 and related values) has no corresponding code. Only the unstandardized and standardized three-level models are fit to that subset.\n\nExtra code not reported in the paper:\n- Unstandardized (ms) three-level models on the full dataset and on the dataset without imputed SDs.\n- Undocumented processing steps: imputed SDs are identified by matching one hard-coded SD value; eligibility flags come from an external recoding file and are attached to the data by row order; and the raw-data Tanaka delta TC is built by summing action and outcome shifts.\n\nNo executed data corrections or comments about data faults were found beyond what the paper documents (use of the corrigendum data and the recalculated Tanaka SD).",
+  "counts": {
+    "consistent": 3,
+    "differs": 4,
+    "not_found_in_code": 0,
+    "unclear": 1,
+    "shared_differences": 2
+  },
+  "shared_differences": [
+    {
+      "id": 1,
+      "dimension": "parameter_model",
+      "paper_says": "The three-level model has random effects at the effect and study levels, following Mariano et al. The dataset is described as 64 effects from 21 articles.",
+      "code_does": "All rma.mv models nest Condition within the Author column, clubSandwich clusters on Author, and RoBMA also clusters on Author. Going by the Figure 2 labels built from that column, Author values carry experiment/condition suffixes (e.g. separate 'Beck - Condition1' and 'Beck - Condition2'). So the top-level clusters are experiments or conditions (about 34), not articles.",
+      "affected_analyses": [
+        "D02",
+        "D04",
+        "D06",
+        "D07"
+      ],
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p6.s3",
+          "quote": "we fit a three-level random effects model as in Mariano et al., modelling random effects at both the effect and study levels",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p8.s4",
+          "quote": "over half of the 64 effects (from 21 articles) included are not comparisons between positive and negative conditions",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/019/analyses.qmd",
+          "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+          "line_start": 105,
+          "line_end": 110,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/019/analyses.qmd",
+          "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+          "line_start": 152,
+          "line_end": 159,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/019/standardization_shift_plot.R",
+          "sha256": "sha256:97b0e2a3a979c47ee74f7bb45664e6f71507137be77bc010562f40f65cd36d06",
+          "line_start": 7,
+          "line_end": 7,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "dimension": "parameter_model",
+      "paper_says": "Publication bias was adjusted with the RoBMA package's default method, PSMA. No other settings are mentioned.",
+      "code_does": "Both RoBMA fits (full data and no-imputed-SD data) set the expected effect direction to negative, which is not the package default. They also cluster effects by the Author label. The paper reports neither setting.",
+      "affected_analyses": [
+        "D04",
+        "D06"
+      ],
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p7.s3",
+          "quote": "We adjusted for publication bias with the package’s default method: publication selection modelaveraging (PSMA; Bartoš et al., 2023).",
+          "verbatim": false
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/019/analyses.qmd",
+          "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+          "line_start": 152,
+          "line_end": 159,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/019/analyses.qmd",
+          "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+          "line_start": 172,
+          "line_end": 179,
+          "verbatim": true
+        }
+      ]
+    }
+  ],
+  "reported_analyses": [
+    {
+      "id": "D01",
+      "title": "Standardized effect size computation (Cohen's dz to Hedges' gz) for delta TC",
+      "paper_description": "Each effect's delta TC was divided by its SD to give Cohen's dz. A small-sample bias correction then gave Hedges' gz, and its variance was computed following Viechtbauer (2007). The inputs come from Mariano et al.'s corrected dataset, including the SDs they imputed.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The code reads the delta TC dataset and computes dz as delta TC divided by its SD. It applies the standard small-sample correction factor J = 1 − 3/(4(N−1)−1) to get gz. The variance uses the unbiased one-sample estimator, 1/n + g²(1 − (n−3)/((n−1)J²)), which matches the Viechtbauer (2007) form. All of this is consistent with the paper. The computed values are saved and reused by the standardized models and the figure script.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The effect size is built from each effect's delta TC and its SD.",
+          "code_does": "Uses the DeltaTC and DeltaTC_SD columns from the TC_Delta dataset, with sample size n.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/019/analyses.qmd",
+              "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+              "line_start": 26,
+              "line_end": 30,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "dz is delta TC divided by its SD. It is bias-corrected to Hedges' gz, with variance computed following Viechtbauer (2007).",
+          "code_does": "Computes dz as delta TC over its SD and multiplies it by the standard correction factor J. The variance is computed with the unbiased one-sample formula 1/n + g²(1 − (n−3)/((n−1)J²)).",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p6.s6",
+              "quote": "We applied a small sample bias correction to obtain Hedge’s gz and computed its variance as in Viechtbauer (2007).",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/019/analyses.qmd",
+              "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+              "line_start": 30,
+              "line_end": 33,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p6.s5",
+          "quote": "We computed Cohen’s dz by dividing each study’s TC by its SD.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p6.s6",
+          "quote": "We applied a small sample bias correction to obtain Hedge’s gz and computed its variance as in Viechtbauer (2007).",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p5.s4",
+          "quote": "Data are available from Mariano et al.’s OSF repository at https://osf.io/t87md/files/cnk3r1.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/019/analyses.qmd",
+          "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+          "line_start": 20,
+          "line_end": 22,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/019/analyses.qmd",
+          "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+          "line_start": 26,
+          "line_end": 34,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "title": "Three-level random-effects meta-analysis of standardized delta TC (full dataset)",
+      "paper_description": "A three-level random-effects model was fitted in metafor to Hedges' gz for all effects, with random effects at the effect and study levels. Coefficients were tested with clubSandwich cluster-robust tests. Reported result: gz = -.07, t(24.6) = -2.8, p = .010.",
+      "status": "differs",
+      "differing_dimensions": [
+        "parameter_model"
+      ],
+      "summary": "The code fits the multilevel model in metafor to gz and its variance on the full dataset, nesting Condition within Author. It then runs a clubSandwich CR2 coefficient test, which gives Satterthwaite-df t-statistics matching the reported t(24.6). The model family, sample, and inference match the paper. One point is unclear: the inner random level is the Condition column rather than a unique effect ID. The code creates a unique effect ID but never uses it, so it cannot be confirmed that the second level is truly effect-level as the paper states.",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The outcome is standardized delta TC (Hedges' gz).",
+          "code_does": "Uses gz as the outcome and its computed variance as the sampling variance.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/019/analyses.qmd",
+              "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+              "line_start": 106,
+              "line_end": 107,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "A three-level random-effects meta-analysis fitted with metafor.",
+          "code_does": "Fits a multilevel random-effects meta-analysis with metafor's rma.mv.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/019/analyses.qmd",
+              "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+              "line_start": 105,
+              "line_end": 110,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "unclear",
+          "dimension": "parameter_model",
+          "paper_says": "Random effects are modelled at both the effect level and the study level.",
+          "code_does": "Random intercepts for Author, and for Condition nested within Author. The unique effect_id column is created but not used as the inner level.",
+          "note": "The deciding fact is whether each Author–Condition pair identifies exactly one row (effect). If it does, the model has the stated study and effect levels. If several effects share an Author–Condition pair, the inner random effect is at condition level, not effect level.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p6.s3",
+              "quote": "modelling random effects at both the effect and study levels",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/019/analyses.qmd",
+              "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+              "line_start": 108,
+              "line_end": 108,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/019/analyses.qmd",
+              "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+              "line_start": 34,
+              "line_end": 34,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "inference",
+          "paper_says": "Coefficients were tested with clubSandwich, giving a t-test with fractional df (t(24.6)).",
+          "code_does": "Runs clubSandwich coef_test with the CR2 cluster-robust estimator, which gives a Satterthwaite-df t-test.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/019/analyses.qmd",
+              "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+              "line_start": 114,
+              "line_end": 114,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "The full dataset of effects.",
+          "code_does": "Uses the full ma3_data with no filtering.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/019/analyses.qmd",
+              "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+              "line_start": 109,
+              "line_end": 109,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p6.s3",
+          "quote": "we fit a three-level random effects model as in Mariano et al., modelling random effects at both the effect and study levels",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p6.s4",
+          "quote": "We used the metafor package in R (Viechtbauer, 2010), then ran coefficient tests with the clubSandwich package (Pustejovsky, 2016).",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p6.s7",
+          "quote": "This analysis yielded a small but significant delta TC, gz = -.07, t(24.6) = -2.8, p = .010.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/019/analyses.qmd",
+          "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+          "line_start": 105,
+          "line_end": 114,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "title": "Figure 1: Funnel plot of standardized delta TCs",
+      "paper_description": "A funnel plot of the standardized delta TC effect sizes (Hedges' gz) against their standard errors. The paper refers to it in the sentence introducing the three-level model on the full dataset.",
+      "status": "unclear",
+      "differing_dimensions": [],
+      "summary": "The funnel plot is produced from the RoBMA model fitted to gz and its variance on the full dataset, and saved as funnel.svg. The plotted effect sizes and sample match the paper. However, the paper cites Figure 1 alongside the three-level metafor model, while the code builds the plot from the RoBMA (publication-bias-adjusted) model object. Which model supplies the funnel's reference line or centre is therefore unclear.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The funnel plot shows standardized delta TCs.",
+          "code_does": "Plots the gz values and their variances that were passed to the RoBMA model.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/019/analyses.qmd",
+              "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+              "line_start": 154,
+              "line_end": 157,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "unclear",
+          "dimension": "parameter_model",
+          "paper_says": "The funnel plot is cited alongside the three-level random-effects model fitted in metafor.",
+          "code_does": "Builds the funnel plot from the RoBMA model-averaged, publication-bias-adjusted model, not from the metafor three-level model.",
+          "note": "The paper does not say which model's estimate sets the funnel's centre or reference region. If the figure is meant to be centred on the three-level model estimate, the RoBMA-based plot differs. If only the scatter of gz against SE matters, they match.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p6.s3",
+              "quote": "we fit a three-level random effects model as in Mariano et al., modelling random effects at both the effect and study levels (Figure 1 for funnel plot).",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/019/analyses.qmd",
+              "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+              "line_start": 167,
+              "line_end": 167,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "The full set of standardized delta TC effects.",
+          "code_does": "The RoBMA model behind the funnel plot uses the full ma3_data.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/019/analyses.qmd",
+              "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+              "line_start": 154,
+              "line_end": 157,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p6.s8",
+          "quote": "Figure 1 Funnel plot of standardized delta TCs",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p6.s3",
+          "quote": "we fit a three-level random effects model as in Mariano et al., modelling random effects at both the effect and study levels (Figure 1 for funnel plot).",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/019/analyses.qmd",
+          "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+          "line_start": 166,
+          "line_end": 168,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/019/analyses.qmd",
+          "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+          "line_start": 152,
+          "line_end": 159,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "title": "RoBMA-PSMA publication-bias-adjusted meta-analysis of standardized delta TC (full dataset)",
+      "paper_description": "Robust Bayesian meta-analysis (RoBMA v4.0.0) on Hedges' gz for delta TC across all effects, adjusting for publication bias with the package's default publication selection model-averaging (PSMA). Reported BF01 = 4.93, gz = -.002 (95% CrI [-0.082, 0.070]), BFpb = 6.42, BFfr = 7.19.",
+      "status": "differs",
+      "differing_dimensions": [
+        "parameter_model"
+      ],
+      "summary": "The script fits RoBMA to the full standardized dataset. It uses gz as the effect size and its sampling variance, clusters by Author, sets a seed and specifies a negative effect direction. No bias priors are given, so the package default is used, and the default in recent RoBMA versions is the PSMA ensemble the paper describes. The Bayes factors and estimates are produced with summary and interpret. The paper does not mention the clustering or effect-direction settings, but it does not contradict them. The gz derivation matches the stated Hedges correction and the Viechtbauer (2007) variance. No contradictions were found.",
+      "shared_difference_ids": [
+        1,
+        2
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The outcome is the standardized delta TC, Hedges' gz.",
+          "code_does": "Passes gz as the effect sizes and variance_gz as their sampling variances.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p7.s6",
+              "quote": "a much smaller overall estimate of gz = -.002",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/019/analyses.qmd",
+              "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+              "line_start": 154,
+              "line_end": 157,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Robust Bayesian meta-analysis (RoBMA) is used to adjust for publication bias.",
+          "code_does": "Calls the RoBMA function on the standardized effects.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p7.s1",
+              "quote": "we conducted a Robust Bayesian Meta-analysis (RoBMA) using the RoBMA (v.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/019/analyses.qmd",
+              "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+              "line_start": 152,
+              "line_end": 159,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "parameter_model",
+          "paper_says": "Publication bias is adjusted with the package's default method, PSMA model-averaging.",
+          "code_does": "Sets no bias priors or model type, so the package default (the PSMA ensemble) applies. It also sets a seed, clusters by Author and specifies a negative effect direction; the paper does not mention these settings.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p7.s3",
+              "quote": "We adjusted for publication bias with the package’s default method",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/019/analyses.qmd",
+              "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+              "line_start": 152,
+              "line_end": 159,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Cohen's dz is TC divided by its SD, with a small-sample correction to Hedges' gz and the variance computed as in Viechtbauer (2007).",
+          "code_does": "Computes dz as DeltaTC divided by DeltaTC_SD, multiplies it by the correction factor J, and computes the variance as 1/n plus g squared times (1 − (n−3)/((n−1)J²)). This matches the Viechtbauer unbiased variance estimator.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p6.s5",
+              "quote": "We computed Cohen’s dz by dividing each study’s TC by its SD.",
+              "verbatim": true
+            },
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p6.s6",
+              "quote": "We applied a small sample bias correction to obtain Hedge’s gz and computed its variance as in Viechtbauer (2007).",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/019/analyses.qmd",
+              "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+              "line_start": 20,
+              "line_end": 22,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/019/analyses.qmd",
+              "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+              "line_start": 30,
+              "line_end": 33,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "The primary RoBMA analysis uses the full dataset of delta TC effects.",
+          "code_does": "Uses the full ma3_data data frame with no filtering.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p7.s1",
+              "quote": "To obtain an estimate adjusting for publication bias, we conducted a Robust Bayesian Meta-analysis (RoBMA)",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/019/analyses.qmd",
+              "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+              "line_start": 154,
+              "line_end": 157,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p7.s1",
+          "quote": "To obtain an estimate adjusting for publication bias, we conducted a Robust Bayesian Meta-analysis (RoBMA) using the RoBMA (v.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p7.s3",
+          "quote": "We adjusted for publication bias with the package’s default method: publication selection modelaveraging (PSMA; Bartoš et al., 2023).",
+          "verbatim": false
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p7.s6",
+          "quote": "This analysis produced moderate evidence against the effect (BF01 = 4.93), a much smaller overall estimate of gz = -.002 (95% CrI [-0.082, 0.070]), moderate evidence in favour of publication bias (BFpb = 6.42), and moderate evidence against heterogeneity (BFfr = 7.19).",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/019/analyses.qmd",
+          "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+          "line_start": 150,
+          "line_end": 162,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "title": "Recalculated delta TC SD from raw data for Tanaka & Kawabata (2021, Exp 1, free choice)",
+      "paper_description": "The authors downloaded the raw data for Tanaka and Kawabata (2021), Experiment 1, free-choice condition, and recalculated the SD of delta TC. They report 45 ms, compared with the 149 ms that Mariano et al. imputed.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The script reads the Experiment 1 action-shift and outcome-shift sheets from the raw data file and drops the 'Average' row. It keeps the free-choice columns and adds the action and outcome shifts to get overall binding per condition. It then computes the mean and SD of the per-subject difference between the positive and negative free-choice conditions. This matches the described recalculation.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The quantity is the SD of delta TC, the positive minus negative difference in free choice, for Experiment 1.",
+          "code_does": "Computes the SD of the per-subject difference between positive and negative free-choice overall binding.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p7.s14",
+              "quote": "Recalculation from raw data revealed that the SD for delta TC was actually 45ms.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/019/analyses.qmd",
+              "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+              "line_start": 218,
+              "line_end": 219,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "TC is recalculated from the raw data. The paper does not say exactly how it is composed.",
+          "code_does": "Builds overall binding per subject and condition by adding the action shift and the outcome shift, then differences positive and negative.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p7.s13",
+              "quote": "we downloaded and analysed the raw data",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/019/analyses.qmd",
+              "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+              "line_start": 213,
+              "line_end": 214,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Experiment 1, free-choice condition, raw participant data.",
+          "code_does": "Reads the Exp.1 sheets, removes the 'Average' summary row and keeps only the free-choice columns.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p7.s13",
+              "quote": "raw data for Tanaka and Kawabata (Experiment 1, free choice; 2021)",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/019/analyses.qmd",
+              "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+              "line_start": 200,
+              "line_end": 206,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p7.s13",
+          "quote": "we downloaded and analysed the raw data for Tanaka and Kawabata (Experiment 1, free choice; 2021), for which Mariano et al. imputed an SD of 149ms.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p7.s14",
+          "quote": "Recalculation from raw data revealed that the SD for delta TC was actually 45ms.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/019/analyses.qmd",
+          "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+          "line_start": 193,
+          "line_end": 219,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "title": "Sensitivity analysis excluding effects with imputed SDs (three-level model and RoBMA-PSMA)",
+      "paper_description": "The standardized analyses were re-run after dropping effects with imputed SDs. The three-level random-effects model with clubSandwich coefficient tests gave gz = -.09, t(17.8) = -2.6, p = .018. RoBMA-PSMA gave BF01 = 3.11, gz = -0.012 (95% CrI [-0.117, 0.046]), BFpb = 3.77 and BFfr = 3.29.",
+      "status": "differs",
+      "differing_dimensions": [
+        "parameter_model"
+      ],
+      "summary": "The script removes effects whose SD equals the single imputed value (about 149.9 ms), which matches the 149 ms imputation the paper mentions. On that subset it refits the standardized three-level model (gz with variance_gz, nested random effects by Author/Condition) and runs CR2 cluster-robust coefficient tests via clubSandwich. This matches the t statistic with fractional degrees of freedom reported in the paper. It also refits RoBMA with the default (PSMA) settings on the same subset. No contradictions were found.",
+      "shared_difference_ids": [
+        1,
+        2
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The outcome is the standardized delta TC (gz).",
+          "code_does": "Uses gz with variance_gz in both models.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p7.s15",
+              "quote": "gz = -.09, t(17.8) = -2.6, p = .018",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/019/analyses.qmd",
+              "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+              "line_start": 119,
+              "line_end": 120,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "A three-level random-effects meta-analysis (metafor) with clubSandwich coefficient tests, plus RoBMA-PSMA.",
+          "code_does": "Fits an rma.mv model with CR2 coef_test, plus a RoBMA model on the same subset.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p6.s4",
+              "quote": "We used the metafor package in R (Viechtbauer, 2010), then ran coefficient tests with the clubSandwich package (Pustejovsky, 2016).",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/019/analyses.qmd",
+              "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+              "line_start": 118,
+              "line_end": 128,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/019/analyses.qmd",
+              "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+              "line_start": 172,
+              "line_end": 179,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "parameter_model",
+          "paper_says": "A three-level model with random effects at the effect and study levels, and RoBMA with the default PSMA bias adjustment.",
+          "code_does": "Uses nested random intercepts for Author/Condition in rma.mv. The RoBMA call sets no bias priors (default PSMA) and adds clustering by Author and a negative effect direction, which the paper does not mention.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p6.s3",
+              "quote": "we fit a three-level random effects model as in Mariano et al., modelling random effects at both the effect and study levels",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/019/analyses.qmd",
+              "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+              "line_start": 121,
+              "line_end": 123,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/019/analyses.qmd",
+              "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+              "line_start": 176,
+              "line_end": 178,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "inference",
+          "paper_says": "A t-test with fractional (Satterthwaite-type) degrees of freedom and a p-value, plus Bayes factors and a 95% credible interval from RoBMA.",
+          "code_does": "Runs CR2 cluster-robust coef_test, which gives small-sample-corrected t tests with Satterthwaite df. RoBMA summary and interpret give the Bayes factors and credible intervals.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p7.s15",
+              "quote": "t(17.8) = -2.6, p = .018",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/019/analyses.qmd",
+              "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+              "line_start": 128,
+              "line_end": 128,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/019/analyses.qmd",
+              "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+              "line_start": 180,
+              "line_end": 182,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Effects with imputed SDs are excluded. Mariano et al. imputed an SD of about 149 ms.",
+          "code_does": "Drops rows whose DeltaTC_SD equals the imputed value of about 149.9, and uses this subset for both the metafor and the RoBMA fits.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p7.s15",
+              "quote": "A re-analysis without effects with imputed SDs",
+              "verbatim": true
+            },
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p7.s13",
+              "quote": "for which Mariano et al. imputed an SD of 149ms.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/019/analyses.qmd",
+              "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+              "line_start": 71,
+              "line_end": 72,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p7.s15",
+          "quote": "A re-analysis without effects with imputed SDs still produced a significant overall outcome valence on TC (gz = -.09, t(17.8) = -2.6, p = .018).",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p8.s1",
+          "quote": "produced moderate evidence against the effect (BF01 = 3.11), a much smaller overall estimate of gz = -0.012, 95% CrI [-0.117, 0.046], moderate evidence in favour of publication bias (BFpb = 3.77), and moderate evidence against heterogeneity (BFfr = 3.29).",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/019/analyses.qmd",
+          "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+          "line_start": 71,
+          "line_end": 72,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/019/analyses.qmd",
+          "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+          "line_start": 118,
+          "line_end": 128,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/019/analyses.qmd",
+          "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+          "line_start": 172,
+          "line_end": 182,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "title": "Sensitivity analysis excluding ineligible effects (unstandardized three-level model, standardized three-level model, RoBMA-PSMA)",
+      "paper_description": "After removing 34 ineligible effects (7 without a valence manipulation, 4 with no negative outcome, 23 with no positive outcome), three analyses were re-run. The unstandardized (ms) three-level model gave p = .20, the standardized gz three-level model gave p = .30, and RoBMA-PSMA gave BF01 = 7.13, gz = -0.009 [-0.033, 0.176], BFpb = 1.34 and BFfr = 5.01.",
+      "status": "differs",
+      "differing_dimensions": [
+        "test",
+        "parameter_model"
+      ],
+      "summary": "Two of the three analyses are in the code. The script subsets the data to effects flagged valid (from recoding.csv) and fits the three-level rma.mv model with CR2 coefficient tests to both the raw delta TC and the standardized gz on that subset. This matches the paper's description. The third analysis is missing: the RoBMA-PSMA model on the eligible-only sample. RoBMA is fitted only to the full dataset and to the dataset without imputed SDs, and no RoBMA call uses the valid subset, even though the paper reports Bayes factors and an estimate for it. The script does not show how the 34 exclusions break down; they come from the external recoding file.",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "differs",
+          "dimension": "test",
+          "paper_says": "The eligible-only sample was analysed three ways: an unstandardized three-level model, a standardized three-level model, and a RoBMA-PSMA publication-bias-adjusted model.",
+          "code_does": "Fits the two three-level models to the valid subset. RoBMA is run only on the full data and on the no-imputed-SD data. No RoBMA model is fitted to the valid subset, so the reported BF01, BFpb, BFfr and estimate cannot come from these scripts.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p8.s9",
+              "quote": "RoBMA-PSMA yielded moderate evidence against the effect (BF01 = 7.13), a very small overall estimate of gz = -0.009, 95% CrI [-0.033, 0.176], weak evidence in favour of publication bias (BFpb = 1.34)",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/019/analyses.qmd",
+              "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+              "line_start": 152,
+              "line_end": 159,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/019/analyses.qmd",
+              "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+              "line_start": 172,
+              "line_end": 179,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "parameter_model",
+          "paper_says": "A three-level random-effects model with random effects at the effect and study levels, fitted in metafor, with coefficient tests from clubSandwich.",
+          "code_does": "Fits rma.mv with nested random intercepts (Author/Condition) and tests the coefficient with CR2 cluster-robust variance, for both the delta TC and the gz models.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p6.s3",
+              "quote": "we fit a three-level random effects model as in Mariano et al., modelling random effects at both the effect and study levels",
+              "verbatim": true
+            },
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p6.s4",
+              "quote": "We used the metafor package in R (Viechtbauer, 2010), then ran coefficient tests with the clubSandwich package (Pustejovsky, 2016).",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/019/analyses.qmd",
+              "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+              "line_start": 90,
+              "line_end": 97,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/019/analyses.qmd",
+              "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+              "line_start": 132,
+              "line_end": 141,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Standardized effects are Cohen's dz (delta TC divided by its SD), corrected for small samples to give Hedges' gz, with variance as in Viechtbauer (2007).",
+          "code_does": "Computes dz as DeltaTC divided by DeltaTC_SD, multiplies it by the small-sample correction factor J to get gz, and computes the gz variance with a helper function. The unstandardized model uses raw DeltaTC with SE-squared variance.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p6.s5",
+              "quote": "We computed Cohen’s dz by dividing each study’s TC by its SD.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/019/analyses.qmd",
+              "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+              "line_start": 26,
+              "line_end": 34,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Effects that are not positive-vs-negative comparisons (no valence manipulation, no negative outcome, or no positive outcome) are removed before re-analysis.",
+          "code_does": "Reads a validity flag from recoding.csv, attaches it to the data, and keeps only rows where the flag is TRUE. Both three-level models use this subset.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p8.s6",
+              "quote": "Four effects (from one article) came from designs without a negative outcome (Bu et al., 2022), and 23 effects (from six articles) came from designs without a positive outcome comparison",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/019/analyses.qmd",
+              "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+              "line_start": 36,
+              "line_end": 40,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/019/analyses.qmd",
+              "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+              "line_start": 87,
+              "line_end": 88,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p8.s7",
+          "quote": "After removing these effects, even the unstandardized analysis reported in Mariano et al. no longer produced a significant effect (p = .20).",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p8.s8",
+          "quote": "We did not find a significant overall effect in standardized effects, either (p = .30).",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p8.s9",
+          "quote": "RoBMA-PSMA yielded moderate evidence against the effect (BF01 = 7.13), a very small overall estimate of gz = -0.009, 95% CrI [-0.033, 0.176]",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/019/analyses.qmd",
+          "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+          "line_start": 87,
+          "line_end": 97,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/019/analyses.qmd",
+          "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+          "line_start": 132,
+          "line_end": 141,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "title": "Figure 2: Ranked standardized (Hedges' g) vs unstandardized delta TC per effect",
+      "paper_description": "Each effect is ranked twice, once by raw delta TC in ms and once by Hedges' g, with lines linking each effect's two ranks. Colour shows whether positive outcomes produced larger or smaller TC than negative outcomes. The figure supports the point that the Moretto et al. (2011) reverse effects are small once standardized.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "standardization_shift_plot.R builds Figure 2 as described. It ranks all effects by DeltaTC and by gz, draws segments linking the two ranks, labels points with the ΔTC and g values, and colours points by the sign of gz. Points with gz below zero, where positive outcomes produced larger TC, are filled orange; points with gz of zero or above are filled blue. This matches the caption. The axis labels and the caption text also match the paper.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "coding",
+          "paper_says": "Orange points mean positive outcomes produced larger TC; blue points mean they produced smaller TC.",
+          "code_does": "Codes direction as Negative when gz is below zero, with an orange fill, and Positive when gz is zero or above, with a light blue fill. A negative delta means larger TC for positive outcomes, so the mapping matches the caption.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p12.s3",
+              "quote": "Orange and blue points indicate whether positive (versus negative) outcomes produced larger or smaller temporal compression, respectively.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/019/standardization_shift_plot.R",
+              "sha256": "sha256:97b0e2a3a979c47ee74f7bb45664e6f71507137be77bc010562f40f65cd36d06",
+              "line_start": 10,
+              "line_end": 10,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/019/standardization_shift_plot.R",
+              "sha256": "sha256:97b0e2a3a979c47ee74f7bb45664e6f71507137be77bc010562f40f65cd36d06",
+              "line_start": 87,
+              "line_end": 90,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Effects are ranked by unstandardized delta TC and by standardized Hedges' g, and lines show how the ranks change.",
+          "code_does": "Ranks each effect with row_number on DeltaTC and on gz (the bias-corrected standardized effect computed in analyses.qmd), then draws a segment from each effect's unstandardized rank to its standardized rank.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p12.s2",
+              "quote": "Lines show rank changes when moving from unstandardised to standardised effects.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/019/standardization_shift_plot.R",
+              "sha256": "sha256:97b0e2a3a979c47ee74f7bb45664e6f71507137be77bc010562f40f65cd36d06",
+              "line_start": 8,
+              "line_end": 9,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/019/standardization_shift_plot.R",
+              "sha256": "sha256:97b0e2a3a979c47ee74f7bb45664e6f71507137be77bc010562f40f65cd36d06",
+              "line_start": 13,
+              "line_end": 21,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "The figure shows all effects in Mariano et al.'s delta TC dataset, including the Moretto (2011) effects.",
+          "code_does": "Reads the full ma3_data.csv written by analyses.qmd, with no filtering, so every effect is plotted.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p9.s9",
+              "quote": "Not only were these effects relatively small when standardized (gs < .2), but several other studies produced larger reverse effects.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/019/standardization_shift_plot.R",
+              "sha256": "sha256:97b0e2a3a979c47ee74f7bb45664e6f71507137be77bc010562f40f65cd36d06",
+              "line_start": 5,
+              "line_end": 5,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/019/analyses.qmd",
+              "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+              "line_start": 43,
+              "line_end": 47,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p12.s1",
+          "quote": "Figure 2 Ranked standardised and unstandardised delta TC.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p12.s2",
+          "quote": "Lines show rank changes when moving from unstandardised to standardised effects.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p12.s3",
+          "quote": "Orange and blue points indicate whether positive (versus negative) outcomes produced larger or smaller temporal compression, respectively.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/019/standardization_shift_plot.R",
+          "sha256": "sha256:97b0e2a3a979c47ee74f7bb45664e6f71507137be77bc010562f40f65cd36d06",
+          "line_start": 5,
+          "line_end": 11,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/019/standardization_shift_plot.R",
+          "sha256": "sha256:97b0e2a3a979c47ee74f7bb45664e6f71507137be77bc010562f40f65cd36d06",
+          "line_start": 43,
+          "line_end": 47,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/019/standardization_shift_plot.R",
+          "sha256": "sha256:97b0e2a3a979c47ee74f7bb45664e6f71507137be77bc010562f40f65cd36d06",
+          "line_start": 87,
+          "line_end": 90,
+          "verbatim": true
+        }
+      ]
+    }
+  ],
+  "data_corrections": [],
+  "code_only": [
+    {
+      "id": "C01",
+      "title": "Unstandardized three-level model on the full dataset (reproducing Mariano et al.)",
+      "kind": "analysis",
+      "description": "Fits a three-level model to the raw delta TC values in ms, with inverse-variance weights and CR2 robust tests, across all effects. The paper reports an unstandardized result only for the eligible-only subset (p = .20). This full-data check of Mariano et al.'s own estimate is not reported.",
+      "code_evidence": [
+        {
+          "path": "inputs/019/analyses.qmd",
+          "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+          "line_start": 60,
+          "line_end": 67,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "title": "Unstandardized three-level model excluding imputed SDs",
+      "kind": "variant",
+      "dimension": "sample",
+      "description": "Fits the unstandardized (ms) three-level model after dropping effects with imputed SDs. The paper reports the imputed-SD sensitivity analysis only for the standardized model and RoBMA.",
+      "code_evidence": [
+        {
+          "path": "inputs/019/analyses.qmd",
+          "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+          "line_start": 74,
+          "line_end": 81,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "title": "Imputed SDs identified by one hard-coded SD value",
+      "kind": "step",
+      "dimension": "sample",
+      "description": "Effects count as having imputed SDs only if their SD exactly equals one specific value (about 149.9 ms), and the numeric SD is compared against a text string. The paper says effects with imputed SDs were excluded but does not say how they were identified.",
+      "code_evidence": [
+        {
+          "path": "inputs/019/analyses.qmd",
+          "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+          "line_start": 71,
+          "line_end": 72,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "title": "Eligibility flags from an external recoding file, attached by row order",
+      "kind": "step",
+      "dimension": "sample",
+      "description": "The valid/ineligible coding behind the eligible-only analyses is read from a separate file. Rows with missing codes are dropped, and the remaining flags are attached to the meta-analytic data by position rather than by a key. The paper describes which effects are ineligible but not this coding file or how it is matched.",
+      "code_evidence": [
+        {
+          "path": "inputs/019/analyses.qmd",
+          "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+          "line_start": 36,
+          "line_end": 40,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "title": "Delta TC for Tanaka and Kawabata built by summing action and outcome shifts",
+      "kind": "step",
+      "dimension": "transformation",
+      "description": "To recompute the SD from raw data, the script adds each participant's action shift and outcome shift in the free-choice conditions to get overall binding. It then takes the positive-minus-negative difference and computes its mean and SD. The paper reports the resulting 45 ms SD but does not describe this derivation.",
+      "code_evidence": [
+        {
+          "path": "inputs/019/analyses.qmd",
+          "sha256": "sha256:83641afe8da6e8b17bdfcdc3a0f16cee8f4d496ac741732ad3088a3fc8594b21",
+          "line_start": 213,
+          "line_end": 219,
+          "verbatim": true
+        }
+      ]
+    }
+  ]
+}

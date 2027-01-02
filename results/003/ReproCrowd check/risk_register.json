@@ -1,0 +1,265 @@
+{
+  "package": "r2-003",
+  "title": "",
+  "audit_date": "2027-01-01",
+  "engine": "ReproCrowd 0.2.0",
+  "source": "ReproCrowd reproducibility",
+  "judged_by": "Judged by AI",
+  "rules": "ReproCrowd verdict, comparison, attempts and descriptive policies as recorded in each file; severities from _tools/import_reprocrowd.py",
+  "main_results": null,
+  "main_results_suggested": [
+    "T031",
+    "T032",
+    "T033",
+    "T034",
+    "T035",
+    "T059",
+    "T060",
+    "T061"
+  ],
+  "checks": {
+    "computational": {
+      "assessed": true,
+      "package_status": "partial_reproduction",
+      "label": "Partially reproduced",
+      "judged_by": "Judged by AI",
+      "counts": {
+        "verified": 10,
+        "verified_within_rounding": 60,
+        "different_specification": 0,
+        "unverifiable_blocked": 1,
+        "failed_verification": 2
+      },
+      "sign_convention_only": 0,
+      "contrast_direction_unclear": 0,
+      "total_targets": 73,
+      "main_results_not_checked": [],
+      "summary": "Computational: Partially reproduced (Judged by AI): 70 of 72 checked results reproduced, 2 did not, 1 not checked."
+    },
+    "descriptive": {
+      "assessed": true,
+      "counts": {
+        "consistent": 3,
+        "differs": 11,
+        "not_found_in_code": 1,
+        "unclear": 0,
+        "shared_differences": 3
+      },
+      "coverage_complete": false,
+      "summary": "Descriptive (advisory): 15 reported analyses: 3 consistent with the code, 11 different, 1 not found in the code. Findings that ReproCrowd could not verify are left out."
+    },
+    "recreation": {
+      "assessed": true,
+      "blinding_status": "partial",
+      "revisions": 2,
+      "first_attempt": "55 of 73 matched (10 more close, but not matching)",
+      "latest": "64 of 73 matched (7 more close, but not matching)",
+      "sign_convention_only": 0,
+      "summary": "Recreation: first attempt (partly blinded): 55 of 73 matched (10 more close, but not matching); after 2 informed revisions: 64 of 73 matched (7 more close, but not matching)."
+    }
+  },
+  "findings": [
+    {
+      "id": "RC-C-001",
+      "severity": "P2",
+      "category": "Computational",
+      "title": "Computational: Partially reproduced (Judged by AI): 70 of 72 checked results reproduced, 2 did not, 1 not checked",
+      "status": "open",
+      "detail": "ReproCrowd's Computational verdict (reprocrowd-verdict/4): Partially reproduced. At least half of the checked results reproduced.\n\nJudged by AI: the verdict rests on model-made decisions (mappings, repairs, blockers) that a person has not reviewed, unless it says Judged by a person.\n\nResults: 73 selected; 10 reproduced exactly, 60 within rounding, 2 did not reproduce, 0 computed to a different specification, 1 could not be checked.\n\n72 of 73 selected results were checked, so the verdict covers a part of the paper.\n\nResults produced after changes to the authors' code (see the report's 'Code and changes'): 72 translated.",
+      "source_hash": "f11c2f83a47115cd"
+    },
+    {
+      "id": "RC-C-T038",
+      "severity": "P2",
+      "category": "Computational / did not reproduce",
+      "title": "Did not reproduce: OE M2: lower bound of 95% CI for index of tracking coefficient",
+      "status": "open",
+      "detail": "T038 (OE M2: lower bound of 95% CI for index of tracking coefficient): paper -0.04, ReproCrowd -0.00  (-0.003538670689).\n\nDid not reproduce in this environment.",
+      "targets": [
+        "T038"
+      ],
+      "source_hash": "9e88c465ccf0c460"
+    },
+    {
+      "id": "RC-C-T068",
+      "severity": "P2",
+      "category": "Computational / did not reproduce",
+      "title": "Did not reproduce: Table 4 ED M1b: constant",
+      "status": "open",
+      "detail": "T068 (Table 4 ED M1b: constant): paper 2.72, ReproCrowd 2.76  (2.757402956).\n\nDid not reproduce in this environment. Off by 4 in the last digit.",
+      "targets": [
+        "T068"
+      ],
+      "source_hash": "516fbfb4d8bf93b1"
+    },
+    {
+      "id": "RC-D-SHARED-1",
+      "severity": "P2",
+      "category": "Descriptive / parameters/model",
+      "title": "Paper and code differ (parameters/model), affecting 5 analyses",
+      "status": "open",
+      "detail": "Paper: The checks of the original models redo Bol and van de Werfhorst's analyses with the same data and a WLS estimator, the authors' original approach.\n\nCode: Each check weights countries by 1 over the standard error of the dependent variable, not 1 over its variance, and passes these as Stata probability weights. That yields robust (Huber-White) standard errors rather than classical WLS ones. The same setup is used in the leave-one-out versions.\n\nAffected analyses: D01, D02, D03, D04, D05",
+      "source_hash": "1d2744827c76652f"
+    },
+    {
+      "id": "RC-D-SHARED-2",
+      "severity": "P2",
+      "category": "Descriptive / parameters/model",
+      "title": "Paper and code differ (parameters/model), affecting 6 analyses",
+      "status": "open",
+      "detail": "Paper: The ED models use the FGLS estimator with known sampling-error variance proposed by Lewis and Linzer (2005).\n\nCode: Each FGLS model sets the weight to 1 over the square root of (sampling variance plus estimated residual variance) and passes it as a Stata probability weight. That amounts to inverse-standard-deviation weighting with robust standard errors, not inverse-variance weighting with model-based FGLS standard errors.\n\nAffected analyses: D10, D11, D12, D13, D14, D15",
+      "source_hash": "846ad58a22f3cfab"
+    },
+    {
+      "id": "RC-D-SHARED-3",
+      "severity": "P2",
+      "category": "Descriptive / parameters/model",
+      "title": "Paper and code differ (parameters/model), affecting 4 analyses",
+      "status": "open",
+      "detail": "Paper: The tracking-only ED models (M1b, and the robustness versions of M1a and M1b) are estimated by Lewis and Linzer's FGLS. In that method the extra residual variance comes from the OLS residuals of the model being estimated.\n\nCode: For these tracking-only models the extra residual variance is computed from the residuals of a larger OLS model. That model also includes vocational enrolment and specificity, and political orientation for the newer-index M1b. The correction term and the final weighted regression use tracking alone.\n\nAffected analyses: D11, D13, D14, D15",
+      "source_hash": "20791f6f431d86da"
+    },
+    {
+      "id": "RC-D-D11",
+      "severity": "P2",
+      "category": "Descriptive / differs",
+      "title": "Paper and code differ (parameters/model): Table 4, ED M1b: FGLS, tracking only, 18 countries",
+      "status": "open",
+      "detail": "D11. The script contains a matching block (lines 207-237). It restricts the sample to countries with non-missing political orientation, vocational enrolment and vocational specificity, then fits ed3_coef on tracking with FGLS-type weights. The outcome, predictor and sample match the paper. There are two problems with the estimator. First, the residuals used to estimate sigma^2 come from a regression that also includes vocational enrolment and specificity, while the trace term and degrees of freedom use a two-column X matrix (tracking plus a constant). The variance estimate therefore does not belong to the fitted model. Second, as in M1a, the weights are inverse SDs rather than inverse variances and enter as probability weights, which gives robust standard errors.\n\nparameters/model (differs): Paper: Lewis-Linzer FGLS with known sampling-error variance for the tracking-only model, weighting by the inverse total error variance. Code: Takes sigma^2 from the residuals of a regression on tracking, vocational enrolment and specificity, but computes the trace term and N-k from a tracking-plus-constant X with k=2. It then weights by the inverse square root of omega_i^2 + sigma^2 as a probability weight, which gives robust standard errors.",
+      "source_hash": "81490c0ee14b49d9"
+    },
+    {
+      "id": "RC-D-003",
+      "severity": "P3",
+      "category": "Descriptive / not_found_in_code",
+      "title": "Reported analyses not found in the code: 1 analysis",
+      "status": "open",
+      "detail": "- D06 Figure 2: political orientation of policy makers from ParlGov: The supplied script does not build this measure or produce the figure.",
+      "source_hash": "54ded314d8f88175"
+    },
+    {
+      "id": "RC-D-004",
+      "severity": "P3",
+      "category": "Descriptive / unreported analyses",
+      "title": "2 analyses or variants in the code that the paper does not report",
+      "status": "open",
+      "detail": "- C01 Alternative political-orientation measure covering 1970–2000 (pol_r): The paper builds political orientation from ParlGov for 1900–1935 only.\n- C02 Newer tracking index applied to the checks of the original WLS models: The paper says the latest version of Bol's tracking index was used as a robustness check on the Table 4 models.",
+      "source_hash": "3ce17a163d93106a"
+    },
+    {
+      "id": "RC-R-001",
+      "severity": "P3",
+      "category": "Recreation",
+      "title": "Recreation: first attempt (partly blinded): 55 of 73 matched (10 more close, but not matching); after 2 informed revisions: 64 of 73 matched (7 more close, but not matching)",
+      "status": "open",
+      "detail": "Recreation rebuilds the analysis from the paper's methods and the shared data, without the authors' code. The first attempt is written blind (the reported results are hidden); informed revisions then see the comparison and must give a reason for each change. The question is whether a consistent, justifiable reading of the methods yields the reported results.\n\nFirst attempt: partly blinded (a hidden or short value was visible to the agent); 55 of 73 matched (10 more close, but not matching).\n\nLatest of 2 informed revisions: 64 of 73 matched (7 more close, but not matching).\n\nNot recovered in the latest comparison:\n- T038 (OE M2: lower bound of 95% CI for index of tracking coefficient): paper -0.04, ReproCrowd -0.00  (-0.00353867068933355)\n- T063 (Table 4 ED M2: standard error of vocational enrolment): paper 0.29, ReproCrowd 0.35  (0.351417890245716)\n\nClose, but not matching:\n- T060 (Table 4 ED M2: standard error of index of tracking): paper 0.20, ReproCrowd 0.18  (0.178763129641294)\n- T062 (Table 4 ED M2: coefficient of vocational enrolment): paper 0.42, ReproCrowd 0.40  (0.401430383104413)\n- T065 (Table 4 ED M2: coefficient of political orientation): paper 0.49, ReproCrowd 0.46  (0.455773915558577)\n- T066 (Table 4 ED M2: standard error of political orientation): paper 0.61, ReproCrowd 0.56  (0.55764351206208)\n- T067 (Table 4 ED M1a: constant): paper 2.85, ReproCrowd 2.83  (2.82834156189478)\n- T068 (Table 4 ED M1b: constant): paper 2.72, ReproCrowd 2.74  (2.74179650640388)\n- T069 (Table 4 ED M2: constant): paper 2.24, ReproCrowd 2.26  (2.25703184144018)",
+      "source_hash": "555892b5b97a0e80"
+    },
+    {
+      "id": "RC-R-REV2-1",
+      "severity": "P3",
+      "category": "Recreation / revision 2 (ambiguity)",
+      "title": "Methods leave a choice open: WLS weights for the original Models 3-6 changed from 1/SE^2 to 1/SE of the country estimate.",
+      "status": "open",
+      "detail": "Revision 2, basis 'ambiguity', 25 results affected.\n\nWLS weights for the original Models 3-6 changed from 1/SE^2 to 1/SE of the country estimate. Evidence: the reported SE of 0.01 for M3 tracking, and the leave-one-out finding that excluding France overturns OE M3 (not possible under 1/SE^2, as under OLS-like weighting). No ED sample size is available, so sample-size weights can't be used. The leave-one-out checks in A05 use the same weights.",
+      "targets": [
+        "T001",
+        "T002",
+        "T004",
+        "T005",
+        "T006",
+        "T007",
+        "T008",
+        "T009",
+        "T010",
+        "T011",
+        "T014",
+        "T015",
+        "T016",
+        "T017",
+        "T018",
+        "T019",
+        "T020",
+        "T021",
+        "T022",
+        "T023",
+        "T024",
+        "T025",
+        "T026",
+        "T027",
+        "T028"
+      ],
+      "source_hash": "da2d3d68a072a0cc"
+    },
+    {
+      "id": "RC-R-REV3-1",
+      "severity": "P3",
+      "category": "Recreation / revision 3 (ambiguity)",
+      "title": "Methods leave a choice open: WLS standard errors for the verification of Models 3-6 (and their leave-one-out checks) changed from the conventional s^2 (X'WX)^-1 to the…",
+      "status": "open",
+      "detail": "Revision 3, basis 'ambiguity', 7 results affected.\n\nWLS standard errors for the verification of Models 3-6 (and their leave-one-out checks) changed from the conventional s^2 (X'WX)^-1 to the HC1 sandwich with the same 1/SE weights. Evidence: in Model 6 all coefficients match but the SEs of tracking (0.18 vs 0.196) and employment protection (0.14 vs 0.24) shrink by different factors, which only a sandwich estimator produces, and the stars in Table 3 agree with the smaller SEs. The paper only says WLS, so the variance estimator is an open choice; HC1 is Stata's robust default. Significance classes are re-derived from the new SEs.",
+      "targets": [
+        "T003",
+        "T004",
+        "T005",
+        "T015",
+        "T017",
+        "T018",
+        "T023"
+      ],
+      "source_hash": "1f757931f8430fb2"
+    },
+    {
+      "id": "RC-C-BLOCKED-T073",
+      "severity": "NOTE",
+      "category": "Computational / not checked",
+      "title": "Not checked (no mapping to the code's output): 1 result",
+      "status": "open",
+      "detail": "ReproCrowd could not check these results: no mapping to the code's output. This is a limit of the automated check, not a problem with the submission.\n\n- T073 (ED models using the latest version of Bol's index of tracking: coefficient of index of tracking)",
+      "targets": [
+        "T073"
+      ],
+      "source_hash": "c2831a9ff8ff1078"
+    },
+    {
+      "id": "RC-D-001",
+      "severity": "NOTE",
+      "category": "Descriptive",
+      "title": "Descriptive (advisory): 15 reported analyses: 3 consistent with the code, 11 different, 1 not found in the code. Findings that ReproCrowd could not verify are left out.",
+      "status": "open",
+      "detail": "15 reported analyses: 3 consistent with the code, 11 different, 1 not found in the code. Findings that ReproCrowd could not verify are left out.\n\nOpt-in LLM-assisted descriptive reproducibility check comparing the paper's methods narrative against the authors' scripts in inputs/ along the seven dimensions of Cummins, Elson & DeVito (2026). Decision support for a human reviewer; does not alter comparison.json, verdict.json, or interpretation.json, and is not peer review or a certificate of scientific validity.\n\nModel: claude-opus-5-5.\n\nCoverage is incomplete (omitted scripts, paper sources or dropped items); see the report.",
+      "source_hash": "1815cbac367f455b"
+    }
+  ],
+  "summary_counts": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 7,
+    "P3": 5,
+    "NOTE": 2,
+    "total": 14
+  },
+  "reports": [
+    "ReproCrowd check/original_code/report.html",
+    "ReproCrowd check/recreation/report.html"
+  ],
+  "copied_files": [
+    "original_code/report.html",
+    "original_code/descriptive.json",
+    "original_code/evidence/execution.json",
+    "original_code/verdict.json",
+    "recreation/report.html",
+    "recreation/evidence/execution.json"
+  ],
+  "dead_links": [
+    "original_code/report.html -> interpretation.json",
+    "original_code/report.html -> llm-calls/interpretation-20270101T230415-dc0e/prompt.txt",
+    "original_code/report.html -> ports/replication.R",
+    "recreation/report.html -> evidence/run.log"
+  ],
+  "generated_summaries": {
+    "ReproCrowd check/original_code/report.html": "Computational: Partially reproduced (Judged by AI): 70 of 72 checked results reproduced, 2 did not, 1 not checked. Descriptive (advisory): 15 reported analyses: 3 consistent with the code, 11 different, 1 not found in the code. Findings that ReproCrowd could not verify are left out.",
+    "ReproCrowd check/recreation/report.html": "Recreation: first attempt (partly blinded): 55 of 73 matched (10 more close, but not matching); after 2 informed revisions: 64 of 73 matched (7 more close, but not matching)."
+  },
+  "comparison_only": "Run on 1–2 January 2027 to compare ReproCrowd with ReproAI; not part of the editorial assessment."
+}

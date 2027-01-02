@@ -1,0 +1,382 @@
+{
+  "package": "r2-019",
+  "title": "",
+  "audit_date": "2027-01-01",
+  "engine": "ReproCrowd 0.2.0",
+  "source": "ReproCrowd reproducibility",
+  "judged_by": "Judged by AI",
+  "rules": "ReproCrowd verdict, comparison, attempts and descriptive policies as recorded in each file; severities from _tools/import_reprocrowd.py",
+  "main_results": null,
+  "main_results_suggested": [
+    "T009",
+    "T010",
+    "T011",
+    "T012",
+    "T013",
+    "T031"
+  ],
+  "checks": {
+    "computational": {
+      "assessed": true,
+      "package_status": "reproduced_original",
+      "label": "Reproduced (unmodified author code)",
+      "judged_by": "Judged by AI",
+      "counts": {
+        "verified": 12,
+        "verified_within_rounding": 13,
+        "different_specification": 0,
+        "unverifiable_blocked": 15,
+        "failed_verification": 0
+      },
+      "sign_convention_only": 0,
+      "contrast_direction_unclear": 0,
+      "total_targets": 40,
+      "main_results_not_checked": [],
+      "summary": "Computational: Reproduced (unmodified author code) (Judged by AI): 25 of 25 checked results reproduced, 0 did not, 15 not checked."
+    },
+    "descriptive": {
+      "assessed": true,
+      "counts": {
+        "consistent": 3,
+        "differs": 4,
+        "not_found_in_code": 0,
+        "unclear": 1,
+        "shared_differences": 2
+      },
+      "coverage_complete": true,
+      "summary": "Descriptive (advisory): 3 discrepancies affecting 4 of 8 analyses (2 shared by several analyses, 1 specific to one analysis); 3 consistent; 1 unclear (5 additional code observations)."
+    },
+    "recreation": {
+      "assessed": true,
+      "blinding_status": "partial",
+      "revisions": 4,
+      "first_attempt": "run failed, no results",
+      "latest": "21 of 38 matched (3 more close, but not matching)",
+      "sign_convention_only": 0,
+      "summary": "Recreation: first attempt (partly blinded): run failed, no results; after 4 informed revisions: 21 of 38 matched (3 more close, but not matching)."
+    }
+  },
+  "findings": [
+    {
+      "id": "RC-D-SHARED-1",
+      "severity": "P2",
+      "category": "Descriptive / parameters/model",
+      "title": "Paper and code differ (parameters/model), affecting 4 analyses",
+      "status": "open",
+      "detail": "Paper: The three-level model has random effects at the effect and study levels, following Mariano et al. The dataset is described as 64 effects from 21 articles.\n\nCode: All rma.mv models nest Condition within the Author column, clubSandwich clusters on Author, and RoBMA also clusters on Author. Going by the Figure 2 labels built from that column, Author values carry experiment/condition suffixes (e.g. separate 'Beck - Condition1' and 'Beck - Condition2'). So the top-level clusters are experiments or conditions (about 34), not articles.\n\nAffected analyses: D02, D04, D06, D07",
+      "source_hash": "81b8c8aa48e1dd4e"
+    },
+    {
+      "id": "RC-D-SHARED-2",
+      "severity": "P2",
+      "category": "Descriptive / parameters/model",
+      "title": "Paper and code differ (parameters/model), affecting 2 analyses",
+      "status": "open",
+      "detail": "Paper: Publication bias was adjusted with the RoBMA package's default method, PSMA. No other settings are mentioned.\n\nCode: Both RoBMA fits (full data and no-imputed-SD data) set the expected effect direction to negative, which is not the package default. They also cluster effects by the Author label. The paper reports neither setting.\n\nAffected analyses: D04, D06",
+      "source_hash": "177f315f3f13adc5"
+    },
+    {
+      "id": "RC-D-D07",
+      "severity": "P2",
+      "category": "Descriptive / differs",
+      "title": "Paper and code differ (test): Sensitivity analysis excluding ineligible effects (unstandardized three-level model, standardized three-level model, RoBMA-PSMA)",
+      "status": "open",
+      "detail": "D07. Two of the three analyses are in the code. The script subsets the data to effects flagged valid (from recoding.csv) and fits the three-level rma.mv model with CR2 coefficient tests to both the raw delta TC and the standardized gz on that subset. This matches the paper's description. The third analysis is missing: the RoBMA-PSMA model on the eligible-only sample. RoBMA is fitted only to the full dataset and to the dataset without imputed SDs, and no RoBMA call uses the valid subset, even though the paper reports Bayes factors and an estimate for it. The script does not show how the 34 exclusions break down; they come from the external recoding file.\n\ntest (differs): Paper: The eligible-only sample was analysed three ways: an unstandardized three-level model, a standardized three-level model, and a RoBMA-PSMA publication-bias-adjusted model. Code: Fits the two three-level models to the valid subset. RoBMA is run only on the full data and on the no-imputed-SD data. No RoBMA model is fitted to the valid subset, so the reported BF01, BFpb, BFfr and estimate cannot come from these scripts.",
+      "source_hash": "778e4b9223ea9d82"
+    },
+    {
+      "id": "RC-C-BLOCKED-T001",
+      "severity": "P3",
+      "category": "Computational / not computed by code",
+      "title": "Not checked (not computed by the authors' code): 11 results",
+      "status": "open",
+      "detail": "The paper reports these values, but no shared script computes or prints them (ReproCrowd's assistant; check before asking the authors).\n\n- The script reads TC_Delta.xlsx and only outputs the per-effect DeltaTC (the positive-minus-negative contrast), variance, gz and variance_gz to ma3_data.csv. It never outputs the positive-outcome TC for each condition, so Moreton et al. (2017) Experiments 2 and 4 cannot be extracted from the produced artifacts.\n- The script never prints or writes how many distinct articles there are, or how many effects fall into each ineligibility category (self-relatedness manipulations, no positive comparison, no negative outcome). recoding.csv only contributes a single 'valid' flag (L36-40), and the category breakdown is not output.\n- The script fits RoBMA only to the full dataset (robust_model) and to the dataset without imputed effects (robust_model_no_imputed). It never fits RoBMA to ma3_data_valid, the dataset with ineligible effects removed, so the BF01, estimate, CrI bounds, BFpb and BFfr for that analysis are never produced.\n\n- T001 (Positive-outcome TC in Moreton et al. (2017) Experiment 2 (faces with positive expressions), from Mariano et al.'s dataset)\n- T002 (Positive-outcome TC in Moreton et al. (2017) Experiment 4 (sounds with positive connotations), from Mariano et al.'s dataset)\n- T028 (Number of effects from studies that did not manipulate outcome valence (self-relatedness manipulations))\n- T029 (Number of effects from designs without a positive outcome comparison)\n- T030 (Number of effects from designs without a negative outcome (Bu et al., 2022))\n- T033 (RoBMA-PSMA after removing ineligible effects: BF01)\n- T034 (RoBMA-PSMA after removing ineligible effects: overall estimate gz)\n- T035 (RoBMA-PSMA after removing ineligible effects: lower bound of 95% CrI)\n- T036 (RoBMA-PSMA after removing ineligible effects: upper bound of 95% CrI)\n- T037 (RoBMA-PSMA after removing ineligible effects: BFpb)\n- T038 (RoBMA-PSMA after removing ineligible effects: BFfr)",
+      "targets": [
+        "T001",
+        "T002",
+        "T028",
+        "T029",
+        "T030",
+        "T033",
+        "T034",
+        "T035",
+        "T036",
+        "T037",
+        "T038"
+      ],
+      "source_hash": "42d3e24c08eb4771"
+    },
+    {
+      "id": "RC-D-002",
+      "severity": "P3",
+      "category": "Descriptive / unclear",
+      "title": "Unclear whether the code matches the paper: 1 analysis",
+      "status": "open",
+      "detail": "- D03 Figure 1: Funnel plot of standardized delta TCs: The funnel plot is produced from the RoBMA model fitted to gz and its variance on the full dataset, and saved as funnel.svg.",
+      "source_hash": "e461d020e06b1c26"
+    },
+    {
+      "id": "RC-D-004",
+      "severity": "P3",
+      "category": "Descriptive / unreported analyses",
+      "title": "2 analyses or variants in the code that the paper does not report",
+      "status": "open",
+      "detail": "- C01 Unstandardized three-level model on the full dataset (reproducing Mariano et al.): Fits a three-level model to the raw delta TC values in ms, with inverse-variance weights and CR2 robust tests, across all effects.\n- C02 Unstandardized three-level model excluding imputed SDs: Fits the unstandardized (ms) three-level model after dropping effects with imputed SDs.",
+      "source_hash": "f2d0bac5ad5e3a5b"
+    },
+    {
+      "id": "RC-R-001",
+      "severity": "P3",
+      "category": "Recreation",
+      "title": "Recreation: first attempt (partly blinded): run failed, no results; after 4 informed revisions: 21 of 38 matched (3 more close, but not matching)",
+      "status": "open",
+      "detail": "Recreation rebuilds the analysis from the paper's methods and the shared data, without the authors' code. The first attempt is written blind (the reported results are hidden); informed revisions then see the comparison and must give a reason for each change. The question is whether a consistent, justifiable reading of the methods yields the reported results.\n\nFirst attempt: partly blinded (a hidden or short value was visible to the agent); run failed, no results.\n\nLatest of 4 informed revisions: 21 of 38 matched (3 more close, but not matching).\n\nNot recovered in the latest comparison:\n- T001 (Positive-outcome TC in Moreton et al. (2017) Experiment 2 (faces with positive expressions), from Mariano et al.'s dataset): paper 14.8 ms, ReproCrowd —\n- T002 (Positive-outcome TC in Moreton et al. (2017) Experiment 4 (sounds with positive connotations), from Mariano et al.'s dataset): paper 280 ms, ReproCrowd —\n- T009 (RoBMA-PSMA, all effects: Bayes factor against the effect (BF01)): paper 4.93, ReproCrowd 3.84  (3.84496124031008)\n- T010 (RoBMA-PSMA, all effects: model-averaged overall estimate gz): paper -.002, ReproCrowd 0.004  (0.00398262441424574)\n- T012 (RoBMA-PSMA, all effects: upper bound of 95% CrI for gz): paper 0.070, ReproCrowd 0.162  (0.162029464443934)\n- T013 (RoBMA-PSMA, all effects: Bayes factor for publication bias (BFpb)): paper 6.42, ReproCrowd 6.52  (6.5187969924812)\n- T014 (RoBMA-PSMA, all effects: Bayes factor against heterogeneity (BFfr)): paper 7.19, ReproCrowd 7.09  (7.09061488673139)\n- T020 (RoBMA-PSMA excluding effects with imputed SDs: BF01): paper 3.11, ReproCrowd 2.98  (2.97772474144789)\n- T024 (RoBMA-PSMA excluding effects with imputed SDs: BFpb): paper 3.77, ReproCrowd 3.63  (3.6339202965709)\n- T025 (RoBMA-PSMA excluding effects with imputed SDs: BFfr): paper 3.29, ReproCrowd 3.50  (3.5045045045045)\n- T033 (RoBMA-PSMA after removing ineligible effects: BF01): paper 7.13, ReproCrowd 8.48  (8.47567909033481)\n- T034 (RoBMA-PSMA after removing ineligible effects: overall estimate gz): paper -0.009, ReproCrowd 0.005  (0.00511472940076398)\n- T036 (RoBMA-PSMA after removing ineligible effects: upper bound of 95% CrI): paper 0.176, ReproCrowd 0.120  (0.11971200635392)\n- T038 (RoBMA-PSMA after removing ineligible effects: BFfr): paper 5.01, ReproCrowd 4.67  (4.6710775047259)\n\nClose, but not matching:\n- T015 (SD of delta TC recalculated from raw data for Tanaka and Kawabata (2021, Experiment 1, free choice)): paper 45 ms, ReproCrowd 42  (42.1698109731321)\n- T018 (Three-level model excluding effects with imputed SDs: degrees of freedom): paper 17.8, ReproCrowd 18.2  (18.1917142236413)\n- T023 (RoBMA-PSMA excluding effects with imputed SDs: upper bound of 95% CrI): paper 0.046, ReproCrowd 0.044  (0.0438726076511069)",
+      "source_hash": "3411fe5e9098c8dc"
+    },
+    {
+      "id": "RC-R-REV2-2",
+      "severity": "P3",
+      "category": "Recreation / revision 2 (ambiguity)",
+      "title": "Methods leave a choice open: S009: the study level (random effect and clubSandwich CR2 cluster) is now the experiment (Studies x Experiments), effect = Conditions, inst…",
+      "status": "open",
+      "detail": "Revision 2, basis 'ambiguity', 30 results affected.\n\nS009: the study level (random effect and clubSandwich CR2 cluster) is now the experiment (Studies x Experiments), effect = Conditions, instead of the article (Studies). The paper uses 'articles' for the 21 Studies values and models effects within 'study' levels; its reported t(24.6) is above the maximum Satterthwaite df attainable with 21 article clusters (the article-level fit gave t(14.84)), which points to experiments as clusters. Applied consistently to all three-level models (A03, A08, A11, A12), the funnel reference line (A04) and the RoBMA study_ids (A05, A09, A13); the article count (T027) still uses distinct Studies.",
+      "targets": [
+        "T003",
+        "T004",
+        "T005",
+        "T006",
+        "T007",
+        "T008",
+        "T009",
+        "T010",
+        "T011",
+        "T012",
+        "T013",
+        "T014",
+        "T016",
+        "T017",
+        "T018",
+        "T019",
+        "T020",
+        "T021",
+        "T022",
+        "T023",
+        "T024",
+        "T025",
+        "T031",
+        "T032",
+        "T033",
+        "T034",
+        "T035",
+        "T036",
+        "T037",
+        "T038"
+      ],
+      "source_hash": "95b1933b3e3877fa"
+    },
+    {
+      "id": "RC-C-001",
+      "severity": "NOTE",
+      "category": "Computational",
+      "title": "Computational: Reproduced (unmodified author code) (Judged by AI): 25 of 25 checked results reproduced, 0 did not, 15 not checked",
+      "status": "open",
+      "detail": "ReproCrowd's Computational verdict (reprocrowd-verdict/4): Reproduced (unmodified author code). All checked results reproduced.\n\nJudged by AI: the verdict rests on model-made decisions (mappings, repairs, blockers) that a person has not reviewed, unless it says Judged by a person.\n\nResults: 40 selected; 12 reproduced exactly, 13 within rounding, 0 did not reproduce, 0 computed to a different specification, 15 could not be checked.\n\n25 of 40 selected results were checked, so the verdict covers a part of the paper.",
+      "source_hash": "2b0da1f28b21ace2"
+    },
+    {
+      "id": "RC-C-BLOCKED-T008",
+      "severity": "NOTE",
+      "category": "Computational / not checked",
+      "title": "Not checked (no mapping to the code's output): 2 results",
+      "status": "open",
+      "detail": "ReproCrowd could not check these results: no mapping to the code's output. This is a limit of the automated check, not a problem with the submission.\n\n- T008 (Funnel plot of standardized delta TCs)\n- T039 (Standardized size (g) of the Moretto et al. (2011) reverse valence effects)",
+      "targets": [
+        "T008",
+        "T039"
+      ],
+      "source_hash": "abb9ec5db9364ca2"
+    },
+    {
+      "id": "RC-C-BLOCKED-T032",
+      "severity": "NOTE",
+      "category": "Computational / not checked",
+      "title": "Not checked (output printed too few digits to decide): 1 result",
+      "status": "open",
+      "detail": "ReproCrowd could not check these results: output printed too few digits to decide. This is a limit of the automated check, not a problem with the submission.\n\n- T032 (Standardized three-level analysis after removing ineligible effects: p-value)",
+      "targets": [
+        "T032"
+      ],
+      "source_hash": "efd8d6e830a80a2f"
+    },
+    {
+      "id": "RC-C-BLOCKED-T040",
+      "severity": "NOTE",
+      "category": "Computational / not checked",
+      "title": "Not checked (figure awaiting a person's visual check): 1 result",
+      "status": "open",
+      "detail": "ReproCrowd could not check these results: figure awaiting a person's visual check. This is a limit of the automated check, not a problem with the submission.\n\n- T040 (Ranked standardised (Hedges' g) and unstandardised delta TC effects with rank changes between the two rankings)",
+      "targets": [
+        "T040"
+      ],
+      "source_hash": "1053d0603af2fa51"
+    },
+    {
+      "id": "RC-D-001",
+      "severity": "NOTE",
+      "category": "Descriptive",
+      "title": "Descriptive (advisory): 3 discrepancies affecting 4 of 8 analyses (2 shared by several analyses, 1 specific to one analysis); 3 consistent; 1 unclear (5 additional code observations).",
+      "status": "open",
+      "detail": "3 discrepancies affecting 4 of 8 analyses (2 shared by several analyses, 1 specific to one analysis); 3 consistent; 1 unclear (5 additional code observations).\n\nOpt-in LLM-assisted descriptive reproducibility check comparing the paper's methods narrative against the authors' scripts in inputs/ along the seven dimensions of Cummins, Elson & DeVito (2026). Decision support for a human reviewer; does not alter comparison.json, verdict.json, or interpretation.json, and is not peer review or a certificate of scientific validity.\n\nModel: claude-opus-5-5.",
+      "source_hash": "cfa6e2d83d096c1e"
+    },
+    {
+      "id": "RC-R-REV2-1",
+      "severity": "NOTE",
+      "category": "Recreation / revision 2 (correction)",
+      "title": "Recreation corrected its own coding error: RoBMA (A05, A09, A13) is called via callr::r in a fresh R process with the same inputs and settings; the previous in-process call crashed R…",
+      "status": "open",
+      "detail": "Revision 2, basis 'correction', 18 results affected.\n\nRoBMA (A05, A09, A13) is called via callr::r in a fresh R process with the same inputs and settings; the previous in-process call crashed R with 'OMP: Error #15 ... libomp.dylib already initialized' (jobs/job-20270101-225806-0023/stdout.log), so no results were written. The child's stderr is attached to any error. callr added to install.R.",
+      "targets": [
+        "T009",
+        "T010",
+        "T011",
+        "T012",
+        "T013",
+        "T014",
+        "T020",
+        "T021",
+        "T022",
+        "T023",
+        "T024",
+        "T025",
+        "T033",
+        "T034",
+        "T035",
+        "T036",
+        "T037",
+        "T038"
+      ],
+      "source_hash": "82065ea9d5fd64f0"
+    },
+    {
+      "id": "RC-R-REV3-1",
+      "severity": "NOTE",
+      "category": "Recreation / revision 3 (correction)",
+      "title": "Recreation corrected its own coding error: robma_worker now reads formals(RoBMA::RoBMA) and calls RoBMA() via do.call with exact argument names (d; se/sei, or v/vi as SE^2; study_ids…",
+      "status": "open",
+      "detail": "Revision 3, basis 'correction', 18 results affected.\n\nrobma_worker now reads formals(RoBMA::RoBMA) and calls RoBMA() via do.call with exact argument names (d; se/sei, or v/vi as SE^2; study_ids; seed if present). It stops with the full formals list if one cannot be identified, and summary parsing logs its rows and columns and reports missing labels clearly. Inputs, priors, sign convention and seed are the same as before (S013-S017).",
+      "targets": [
+        "T009",
+        "T010",
+        "T011",
+        "T012",
+        "T013",
+        "T014",
+        "T020",
+        "T021",
+        "T022",
+        "T023",
+        "T024",
+        "T025",
+        "T033",
+        "T034",
+        "T035",
+        "T036",
+        "T037",
+        "T038"
+      ],
+      "source_hash": "2f3ed70a8082ffff"
+    },
+    {
+      "id": "RC-R-REV4-1",
+      "severity": "NOTE",
+      "category": "Recreation / revision 4 (correction)",
+      "title": "Recreation corrected its own coding error: In the RoBMA worker, replaced the d/se/study_ids call with RoBMA::RoBMA(yi = gz, sei = SE, cluster = study id, data, measure = 'SMD', seed…",
+      "status": "open",
+      "detail": "Revision 4, basis 'correction', 18 results affected.\n\nIn the RoBMA worker, replaced the d/se/study_ids call with RoBMA::RoBMA(yi = gz, sei = SE, cluster = study id, data, measure = 'SMD', seed = 1). The formals come from the STEP_ERROR in the previous log (yi, vi, sei, ..., cluster, data, measure, ..., seed). measure = 'SMD' keeps gz on the Cohen's d scale of the default priors (S016). The summary extraction is now more robust, and the printed summary is logged as a diagnostic.",
+      "targets": [
+        "T009",
+        "T010",
+        "T011",
+        "T012",
+        "T013",
+        "T014",
+        "T020",
+        "T021",
+        "T022",
+        "T023",
+        "T024",
+        "T025",
+        "T033",
+        "T034",
+        "T035",
+        "T036",
+        "T037",
+        "T038"
+      ],
+      "source_hash": "9830021d39911a71"
+    },
+    {
+      "id": "RC-R-REV5-1",
+      "severity": "NOTE",
+      "category": "Recreation / revision 5 (correction)",
+      "title": "Recreation corrected its own coding error: The run log shows summary() in RoBMA 4.0.0 returns 'inclusion_components' (not 'components') plus 'estimates', and labels the posterior med…",
+      "status": "open",
+      "detail": "Revision 5, basis 'correction', 18 results affected.\n\nThe run log shows summary() in RoBMA 4.0.0 returns 'inclusion_components' (not 'components') plus 'estimates', and labels the posterior median column '0.5'. The worker now reads inclusion_components, keeps row labels, takes the Inclusion BF column (excluding its error% column), and accepts '0.5' as the median column. No change to data, priors, sign, clustering or seed.",
+      "targets": [
+        "T009",
+        "T010",
+        "T011",
+        "T012",
+        "T013",
+        "T014",
+        "T020",
+        "T021",
+        "T022",
+        "T023",
+        "T024",
+        "T025",
+        "T033",
+        "T034",
+        "T035",
+        "T036",
+        "T037",
+        "T038"
+      ],
+      "source_hash": "7ccd999df14d4765"
+    }
+  ],
+  "summary_counts": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 3,
+    "P3": 5,
+    "NOTE": 9,
+    "total": 17
+  },
+  "reports": [
+    "ReproCrowd check/original_code/report.html",
+    "ReproCrowd check/recreation/report.html"
+  ],
+  "copied_files": [
+    "original_code/report.html",
+    "original_code/descriptive.json",
+    "original_code/evidence/execution.json",
+    "original_code/outputs/figures/T040.svg",
+    "original_code/verdict.json",
+    "recreation/report.html",
+    "recreation/evidence/execution.json",
+    "recreation/outputs/figures/T008.png",
+    "recreation/outputs/figures/T040.png"
+  ],
+  "dead_links": [
+    "original_code/report.html -> interpretation.json",
+    "original_code/report.html -> llm-calls/interpretation-20270101T235511-ae5b/prompt.txt",
+    "recreation/report.html -> evidence/run.log"
+  ],
+  "generated_summaries": {
+    "ReproCrowd check/original_code/report.html": "Computational: Reproduced (unmodified author code) (Judged by AI): 25 of 25 checked results reproduced, 0 did not, 15 not checked. Descriptive (advisory): 3 discrepancies affecting 4 of 8 analyses (2 shared by several analyses, 1 specific to one analysis); 3 consistent; 1 unclear (5 additional code observations).",
+    "ReproCrowd check/recreation/report.html": "Recreation: first attempt (partly blinded): run failed, no results; after 4 informed revisions: 21 of 38 matched (3 more close, but not matching)."
+  },
+  "comparison_only": "Run on 1–2 January 2027 to compare ReproCrowd with ReproAI; not part of the editorial assessment."
+}

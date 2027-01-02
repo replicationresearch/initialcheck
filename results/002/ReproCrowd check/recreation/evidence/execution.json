@@ -1,0 +1,461 @@
+{
+  "schema_version": "1",
+  "track": "recreation",
+  "run": {
+    "id": "job-20270101-210751-deda",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": "2027-01-01T21:07:51.771273+00:00",
+    "finished_at": "2027-01-01T21:07:55+00:00",
+    "command": "Rscript -e 'targets::tar_make()'",
+    "template": "targets",
+    "code_context": "macos_sandbox_exec"
+  },
+  "stale": [],
+  "added_since_run": [],
+  "stale_hashes": {},
+  "results_match_run": true,
+  "determinism": {
+    "runs": 2,
+    "status": "identical",
+    "run1_results_sha256": "sha256:2533d0adf744d978bd159e6538ac7bed3684042d0a30f5071dd857227c1d8e39",
+    "run2_results_sha256": "sha256:2533d0adf744d978bd159e6538ac7bed3684042d0a30f5071dd857227c1d8e39",
+    "differences": [],
+    "summary": "Two runs produced identical results and output files.",
+    "invalid_runs": [],
+    "run1_output_errors": []
+  },
+  "isolation": {
+    "network_denied_by": "sandbox",
+    "clean_home": true,
+    "tz": "UTC",
+    "locale": "C.UTF-8",
+    "runtime_caches": [],
+    "residual_risks": []
+  },
+  "codegen": {
+    "id": "job-20270101-210121-0560",
+    "status": "succeeded",
+    "finished_at": "2027-01-01T21:07:48+00:00",
+    "changed_files": [
+      "_targets.R",
+      "attempts.json",
+      "datapackage.json",
+      "install.R"
+    ],
+    "profile": "claude",
+    "model": "claude-opus-5-5",
+    "model_used": "claude-opus-5-5",
+    "allow_exec": false,
+    "exec_restriction": "cli_settings",
+    "code_context": "macos_sandbox_exec",
+    "code_files_on_disk": [],
+    "vetting": {
+      "requested": "claude-opus-5-5",
+      "reported": "claude-opus-5-5",
+      "mismatch": false,
+      "effort": "high",
+      "status": "meets",
+      "list_version": "2026-12-20",
+      "benchmark": {
+        "source": "Artificial Analysis Intelligence Index",
+        "index_version": "5.1",
+        "extract_date": "2026-12-20",
+        "reference": "gpt-6.2-sol",
+        "reference_effort": "medium"
+      }
+    }
+  },
+  "code_origin": "coding_agent_job",
+  "targets": [
+    {
+      "target": "T001",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p10.s10"
+        }
+      ],
+      "step": "A01",
+      "step_evidence": "declared_matches_plan",
+      "level": "process"
+    },
+    {
+      "target": "T002",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p10.s10"
+        }
+      ],
+      "step": "A01",
+      "step_evidence": "declared_matches_plan",
+      "level": "process"
+    },
+    {
+      "target": "T003",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p10.s10"
+        }
+      ],
+      "step": "A01",
+      "step_evidence": "declared_matches_plan",
+      "level": "process"
+    },
+    {
+      "target": "T004",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p10.s10"
+        }
+      ],
+      "step": "A01",
+      "step_evidence": "declared_matches_plan",
+      "level": "process"
+    },
+    {
+      "target": "T005",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p10.s10"
+        }
+      ],
+      "step": "A01",
+      "step_evidence": "declared_matches_plan",
+      "level": "process"
+    },
+    {
+      "target": "T006",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p10.s10"
+        }
+      ],
+      "step": "A01",
+      "step_evidence": "declared_matches_plan",
+      "level": "process"
+    },
+    {
+      "target": "T007",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p10.s12"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p10.s13"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p10.s14"
+        }
+      ],
+      "step": "A02",
+      "step_evidence": "declared_matches_plan",
+      "level": "process"
+    },
+    {
+      "target": "T008",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s8"
+        }
+      ],
+      "step": "A03",
+      "step_evidence": "declared_matches_plan",
+      "level": "process"
+    },
+    {
+      "target": "T009",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s8"
+        }
+      ],
+      "step": "A03",
+      "step_evidence": "declared_matches_plan",
+      "level": "process"
+    },
+    {
+      "target": "T010",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s8"
+        }
+      ],
+      "step": "A03",
+      "step_evidence": "declared_matches_plan",
+      "level": "process"
+    },
+    {
+      "target": "T011",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s9"
+        }
+      ],
+      "step": "A03",
+      "step_evidence": "declared_matches_plan",
+      "level": "process"
+    },
+    {
+      "target": "T012",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s9"
+        }
+      ],
+      "step": "A03",
+      "step_evidence": "declared_matches_plan",
+      "level": "process"
+    },
+    {
+      "target": "T013",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s9"
+        }
+      ],
+      "step": "A03",
+      "step_evidence": "declared_matches_plan",
+      "level": "process"
+    },
+    {
+      "target": "T014",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s18"
+        }
+      ],
+      "step": "A04",
+      "step_evidence": "declared_matches_plan",
+      "level": "process"
+    },
+    {
+      "target": "T015",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s20"
+        }
+      ],
+      "step": "A05",
+      "step_evidence": "declared_matches_plan",
+      "level": "process"
+    },
+    {
+      "target": "T016",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s20"
+        }
+      ],
+      "step": "A05",
+      "step_evidence": "declared_matches_plan",
+      "level": "process"
+    },
+    {
+      "target": "T017",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s20"
+        }
+      ],
+      "step": "A05",
+      "step_evidence": "declared_matches_plan",
+      "level": "process"
+    },
+    {
+      "target": "T018",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s20"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s22"
+        }
+      ],
+      "step": "A05",
+      "step_evidence": "declared_matches_plan",
+      "level": "process"
+    },
+    {
+      "target": "T019",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p5.s15"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p16.s6"
+        }
+      ],
+      "step": "A06",
+      "step_evidence": "declared_matches_plan",
+      "level": "process"
+    },
+    {
+      "target": "T020",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p5.s19"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p16.s8"
+        }
+      ],
+      "step": "A06",
+      "step_evidence": "declared_matches_plan",
+      "level": "process"
+    },
+    {
+      "target": "T021",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s6"
+        }
+      ],
+      "step": "A07",
+      "step_evidence": "declared_matches_plan",
+      "level": "process"
+    },
+    {
+      "target": "T022",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p16.s13"
+        }
+      ],
+      "step": "A09",
+      "step_evidence": "declared_matches_plan",
+      "level": "process"
+    },
+    {
+      "target": "T023",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p23.s3"
+        }
+      ],
+      "step": "A14",
+      "step_evidence": "declared_matches_plan",
+      "level": "process"
+    },
+    {
+      "target": "T024",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p23.s7"
+        }
+      ],
+      "step": "A14",
+      "step_evidence": "declared_matches_plan",
+      "level": "process"
+    },
+    {
+      "target": "T025",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p18.s1"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p18.s2"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p18.s3"
+        }
+      ],
+      "step": "A15",
+      "step_evidence": "declared_matches_plan",
+      "level": "process"
+    },
+    {
+      "target": "T026",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p19.s1"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p19.s2"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p19.s3"
+        }
+      ],
+      "step": "A15",
+      "step_evidence": "declared_matches_plan",
+      "level": "process"
+    },
+    {
+      "target": "T027",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p23.s9"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p24.s1"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p24.s3"
+        }
+      ],
+      "step": "A15",
+      "step_evidence": "declared_matches_plan",
+      "level": "process"
+    },
+    {
+      "target": "T028",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p24.s2"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p24.s3"
+        }
+      ],
+      "step": "A15",
+      "step_evidence": "declared_matches_plan",
+      "level": "process"
+    }
+  ],
+  "log_path": "evidence/run.log",
+  "log_truncated": false,
+  "log_sha256": "sha256:6cbadb3b9f5180b94ed207151e90a860b0c7f755f06a9b9b2459d687f9e4f259",
+  "applied_patches": [],
+  "entrypoints": []
+}

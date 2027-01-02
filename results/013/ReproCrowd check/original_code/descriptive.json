@@ -1,0 +1,1627 @@
+{
+  "schema_version": "1.7",
+  "policy": "reprocrowd-descriptive/6",
+  "taxonomy": "cummins-elson-devito-2026",
+  "advisory_notice": "Opt-in LLM-assisted descriptive reproducibility check comparing the paper's methods narrative against the authors' scripts in inputs/ along the seven dimensions of Cummins, Elson & DeVito (2026). Decision support for a human reviewer; does not alter comparison.json, verdict.json, or interpretation.json, and is not peer review or a certificate of scientific validity.",
+  "basis": {
+    "policy": "reprocrowd-descriptive/6",
+    "track": "original_code",
+    "paper_sha256": "sha256:b57477f429b5aeca4a0573c3b5a67ee97a9b3b2d77536473a07e6684348f4b0e",
+    "code_sha256": "sha256:2a23d3374d8ddac6961070ce45a3379bb73a76d3c3962680b5986984c6763fc8",
+    "code_quotes": "withheld",
+    "created_at": "2027-01-01T21:00:42Z"
+  },
+  "provenance": {
+    "llm_call_id": "descriptive-20270101T210042-7d8a",
+    "sub_call_ids": [
+      "descriptive-20270101T210128-5036",
+      "descriptive-20270101T210128-9058",
+      "descriptive-20270101T210128-10b0",
+      "descriptive-20270101T210128-19d1",
+      "descriptive-20270101T210128-bbc0",
+      "descriptive-20270101T210128-4101",
+      "descriptive-20270101T210248-2bda"
+    ],
+    "profile": "claude",
+    "model": "claude-opus-5-5",
+    "model_used": "claude-opus-5-5",
+    "effort": "high",
+    "vetting": {
+      "requested": "claude-opus-5-5",
+      "reported": "claude-opus-5-5",
+      "mismatch": false,
+      "effort": "high",
+      "status": "meets",
+      "list_version": "2026-12-20",
+      "benchmark": {
+        "source": "Artificial Analysis Intelligence Index",
+        "index_version": "5.1",
+        "extract_date": "2026-12-20",
+        "reference": "gpt-6.2-sol",
+        "reference_effort": "medium"
+      }
+    },
+    "template": "default",
+    "instructions": "",
+    "generated_at": "2027-01-01T21:02:53Z",
+    "duration_ms": 130708,
+    "context_sha256": "sha256:d064c86f975a60530573d5696e56672225a301fd6e55a044e9c724f8869e264f"
+  },
+  "coverage": {
+    "paper_sources": [
+      "extractions/ex-manuscript-pdf.json"
+    ],
+    "paper_complete": true,
+    "scripts": [
+      {
+        "path": "inputs/013/Analysis Audit/RPP_edcr7.R",
+        "sha256": "sha256:3d745698c826a3be072e96839a784fce1f2665da16dd0e7c99540977e0d9600d",
+        "language": "r",
+        "lines": 85
+      },
+      {
+        "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+        "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+        "language": "spss",
+        "lines": 190
+      }
+    ],
+    "omitted": [],
+    "dropped": [],
+    "dropped_questions": 0,
+    "repaired_citations": 0,
+    "omitted_citations": 0,
+    "complete": true,
+    "budgets": {
+      "paper": 400000,
+      "code": 250000,
+      "script": 250000
+    }
+  },
+  "summary": "2 discrepancies affecting 3 of 17 analyses (1 shared by several analyses, 1 specific to one analysis); 9 consistent; 4 not found in code; 1 unclear (2 additional code observations).\n\nThe SPSS syntax matches the reported replication analyses closely. It builds the mean and median learning indices, applies the two exclusion filters (a precomputed initial-inclusion flag, then a second flag applied after the 4 SD outlier check), and runs independent-samples t-tests for:\n- learning;\n- accuracy in each test block;\n- response times in each random block (mean and median);\n- the four motivation items;\n- the two explicit-knowledge scores.\n\nIt then fits the repeated-measures GLM, which also produces the Figure 1 profile plot. Which participants count as technical failures, suspected-awareness exclusions, or the first 79 per condition is decided by flags already stored in the dataset. The scripts do not derive these, so the sample-selection steps cannot be checked from code.\n\nCross-cutting theme: the Methods section and the Further-results text describe the preregistered ANOVA as 2 (condition) × 2 (fixed vs random block). The code instead uses a three-level within-subject block factor (random 1, fixed, random 2) with polynomial contrasts. The reported F(2, 312) values match the code rather than the 2 × 2 description. This affects both the omnibus ANOVA and its follow-up contrast of random vs fixed blocks.\n\nNotable extra code:\n- A t-test on the median-based learning index. It is planned in the paper, but its result is never reported.\n- A second 4 SD outlier check on the sample after the two replacements were added, with a new mean and SD. The paper does not describe this check.\n\nThe separate R audit script (written by an RPP coder, not the authors) recomputes the primary t-test. It defines learning with the opposite sign (random minus fixed) and computes Cohen's d unusually: t divided by the square root of the total N, with both group sizes set to the total N. These are per-analysis issues for the primary test. No undocumented data corrections were found.",
+  "counts": {
+    "consistent": 9,
+    "differs": 3,
+    "not_found_in_code": 4,
+    "unclear": 1,
+    "shared_differences": 1
+  },
+  "shared_differences": [
+    {
+      "id": 1,
+      "dimension": "parameter_model",
+      "paper_says": "The preregistered additional analysis is described as a 2 (condition) × 2 (test block type: fixed vs random) mixed ANOVA on response times, with block type as a two-level within-subjects factor.",
+      "code_does": "The GLM uses three separate within-subject levels (random block 1, fixed block, random block 2) with polynomial contrasts. The omnibus block and interaction tests therefore have 2 numerator df. The random-vs-fixed follow-up comes from a contrast within this three-level model, not from a two-level factor.",
+      "affected_analyses": [
+        "D16",
+        "D17"
+      ],
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p12.s12",
+          "quote": "using a 2 (condition: experimental vs. control) x 2 (test block type: fixed vs. random) ANOVA looking at response times",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p22.s13",
+          "quote": "SRT learning was also examined using a 2 (condition: goal priming vs. control) x 2 (block type: test fixed vs. test random) ANOVA",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+          "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+          "line_start": 181,
+          "line_end": 190,
+          "verbatim": true
+        }
+      ]
+    }
+  ],
+  "reported_analyses": [
+    {
+      "id": "D01",
+      "title": "A priori power analysis for the primary independent-samples t-test",
+      "paper_description": "A priori sample size calculation for a two-tailed independent-samples t-test with alpha .05, equal group sizes and the original effect size (d = .451). It gives N = 158 (79 per condition) for 80% power.",
+      "status": "not_found_in_code",
+      "differing_dimensions": [],
+      "summary": "Neither supplied script contains a power or sample-size calculation. The SPSS syntax only mentions in comments that 79 per condition was the stopping rule for .80 power. The R audit script only reproduces the t-test and effect size. The calculation was probably done in external software such as G*Power, so it cannot be checked against code.",
+      "shared_difference_ids": [],
+      "dimensions": [],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p13.s5",
+          "quote": "Assuming an equal number of participants in each group, a sample size of 158 participants are needed to achieve a power of 80% to detect an effect this large or larger.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p20.s2",
+          "quote": "the target sample size was 158 participants (79 per condition) to achieve 80% power to detect the original effect size with a two-tailed test for an alpha of 0.05.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": []
+    },
+    {
+      "id": "D02",
+      "title": "Power analysis for the condition × block type repeated-measures ANOVA interaction",
+      "paper_description": "Power of the preregistered mixed ANOVA interaction. The original d = .451 is converted to f = .226, with alpha .05, a correlation among repeated measures of 0 and a nonsphericity correction of 1. With N = 158 this gives 99.5% power.",
+      "status": "not_found_in_code",
+      "differing_dimensions": [],
+      "summary": "No script computes power for the repeated-measures ANOVA interaction. The SPSS GLM call requests observed power (OPOWER) for the fitted model, but that is post-hoc observed power, not this a priori calculation. This analysis has no implementation in the supplied scripts.",
+      "shared_difference_ids": [],
+      "dimensions": [],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p13.s2",
+          "quote": "If the interactive effect is as large as the observed effect size in the original manuscript (Cohen’s d = .451 translates to an effect f = .226), then for an alpha of 0.05, a correlation among measures of 0 (most conservative possible), and a nonsphericity correction of 1, the planned sample size of 158 would yield a power of 99.5%.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": []
+    },
+    {
+      "id": "D03",
+      "title": "Outlier exclusion on SRT learning scores (4 SD rule)",
+      "paper_description": "Participants whose SRT learning score lay 4 or more SD from the mean of the 158 participants (M = -33.4, SD = 72.5) were excluded. Two were excluded, one per condition, and each was replaced with the next eligible participant.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The SPSS syntax computes the learning score as the fixed-block mean RT minus the average of the two random-block mean RTs. It filters to the initial 158-participant sample (Include = 0) and runs descriptives on the learning score. Comments record M = -33.4, SD = 72.5, the 4 SD cutoffs and the exclusion of one participant per condition. It then switches to the Include1 filter, which brings in the replacements, and re-checks the 4 SD rule. The exclusions themselves are applied through indicator variables already coded in the dataset. The data derivation and the sample logic match the paper.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "The learning score is the fixed-block RT minus the average RT of the two random blocks, so negative values indicate learning.",
+          "code_does": "It computes RB12Mean as the mean of R1Mean and R2Mean, then Learning as FSMean minus RB12Mean.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p11.s7",
+              "quote": "The index of SRT learning was calculated by subtracting the average response time of the two random blocks from the response time of the fixed block.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 3,
+              "line_end": 10,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "The 4 SD rule is applied to the learning scores of the first 158 usable participants. One participant per condition is excluded and replaced with the next usable participant in that condition.",
+          "code_does": "It filters to the initial sample (Include = 0) and examines the learning descriptives. Comments note M = -33.4, SD = 72.5, cutoffs of -323.4 and 256.6, and two exclusions (one per condition). It then filters on Include1, which includes the replacements, and re-checks that no one exceeds 4 SD.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p14.s11",
+              "quote": "The next participant in the control condition was included to bring the control condition sample size to 79.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 39,
+              "line_end": 85,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p11.s5",
+          "quote": "participants’ whose learning performance on the SRT task was 4 standard deviations from the mean were also excluded.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p14.s9",
+          "quote": "Two participants, one in each condition, had SRT learning scores (-486.5 and -472.9) that were 4 or more standard deviations from the mean of the SRT learning scores of the 158 participants (M = -33.4, SD = 72.5)",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+          "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+          "line_start": 47,
+          "line_end": 85,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "title": "Sample demographics (gender and age)",
+      "paper_description": "Descriptive statistics for the 115 of 158 participants who gave gender and age: 74.8% female (n = 86), mean age 19.65 (SD = 1.1).",
+      "status": "not_found_in_code",
+      "differing_dimensions": [],
+      "summary": "Neither supplied script computes gender frequencies or age descriptives. No demographic variables are referenced in the SPSS syntax or the R script.",
+      "shared_difference_ids": [],
+      "dimensions": [],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p15.s8",
+          "quote": "For the 115 of 158 who did provide gender and age data, 74.8% (n = 86) were female and the mean age was 19.65 (SD = 1.1).",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": []
+    },
+    {
+      "id": "D05",
+      "title": "Figure 1: mean response times of correct responses in the three test blocks by condition",
+      "paper_description": "Figure 1 plots mean RTs (ms) of correct responses in the Random, Fixed and Random test blocks, separately for the goal-primed and control groups, with no uncertainty shown.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The SPSS syntax runs a repeated-measures GLM on the first random, fixed and second random block mean RTs by Condition. It requests a Block x Condition profile plot, and a comment says this step helps reproduce the figure. The block order (random, fixed, random), the grouping by condition and the filtered analysis sample (Include1 = 0, the 158 retained participants) all match the figure. The code uses precomputed block mean variables, so it cannot show whether only correct responses went into them.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "Mean RTs in the three test blocks (random, fixed, random), plotted by condition.",
+          "code_does": "Plots the first random, fixed and second random block mean RT variables, in that order, as the within-subject Block factor, with Condition as the grouping factor.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p31.s2",
+              "quote": "Response times of the goal-priming and control groups in the three test blocks.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 181,
+              "line_end": 184,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "The analysed sample is 158 participants (79 per condition) after the stated exclusions.",
+          "code_does": "The Include1 = 0 filter, set earlier in the syntax, is still active when the GLM and profile plot run.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p20.s2",
+              "quote": "the target sample size was 158 participants (79 per condition)",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 64,
+              "line_end": 70,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p20.s6",
+          "quote": "Figure 1 presents the mean RTs of correct responses in the three test blocks.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p31.s2",
+          "quote": "Response times of the goal-priming and control groups in the three test blocks.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+          "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+          "line_start": 178,
+          "line_end": 190,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "title": "Primary analysis: independent-samples t-test on SRT learning score (goal priming vs control; Table 3)",
+      "paper_description": "The learning score is the fixed-block mean RT minus the average of the two random-block mean RTs (correct responses only). It was compared between goal priming and control with an independent-samples t-test: t(156) = 1.318, p = .189, d = -0.21. Table 3 reports d = 0.21 with 95% CI (-.10, .52), two-tailed. A median-based learning index was also calculated.",
+      "status": "differs",
+      "differing_dimensions": [
+        "inference"
+      ],
+      "summary": "The SPSS syntax computes the learning score as the fixed-block mean minus the mean of the two random-block means, filters to the retained 158 cases and runs an independent-samples t-test by Condition. It does the same for a median-based index. This all matches the paper. The RPP audit R script repeats the test with pooled variance on the reversed-sign difference (random minus fixed), which only flips the sign. However, its effect size step computes d as t divided by the square root of the total N (158) and passes group sizes of 158 each. The paper's d = 0.21 and its CI fit 79 per group, so this effect size and CI step contradicts the reported sample structure. The SPSS syntax does not compute d or its CI at all.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Independent-samples t-test comparing the two conditions, with df = 156.",
+          "code_does": "SPSS runs an independent-samples T-TEST by Condition. The R audit uses a pooled-variance t.test, which gives df = 156.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p11.s10",
+              "quote": "The mean difference score for the control condition was then compared to the mean difference score for the experimental condition using an independent samples t-test.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 90,
+              "line_end": 93,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/013/Analysis Audit/RPP_edcr7.R",
+              "sha256": "sha256:3d745698c826a3be072e96839a784fce1f2665da16dd0e7c99540977e0d9600d",
+              "line_start": 62,
+              "line_end": 62,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "differs",
+          "dimension": "inference",
+          "paper_says": "Two-tailed test at alpha = .05. The effect size d = 0.21 has a 95% CI of (-.10, .52), for an independent-groups comparison of 79 vs 79.",
+          "code_does": "The SPSS t-test gives two-tailed p-values with 95% CIs but no d. The only effect size code (the R audit) computes d as t divided by the square root of the total N (158) and passes group sizes of 158 and 158 to des(). For 79 per group, that halves d and narrows its CI, so it would not give the reported d or CI.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p22.s9",
+              "quote": "Replication study 158 t(156) = 1.32 .189 Two 0.21 (-.10, .52) d",
+              "verbatim": true
+            },
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p14.s1",
+              "quote": "Given the target sample size of 158, 79 participants with usable data were needed in each condition.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Analysis Audit/RPP_edcr7.R",
+              "sha256": "sha256:3d745698c826a3be072e96839a784fce1f2665da16dd0e7c99540977e0d9600d",
+              "line_start": 75,
+              "line_end": 80,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Learning = fixed-block RT minus the average RT of the two random blocks, with negative values meaning learning. A median-based index was also computed.",
+          "code_does": "SPSS averages the two random-block means and subtracts that from the fixed-block mean, and does the same with medians. The R audit uses the reverse sign (random minus fixed), which changes only the sign.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p11.s7",
+              "quote": "The index of SRT learning was calculated by subtracting the average response time of the two random blocks from the response time of the fixed block.",
+              "verbatim": true
+            },
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p12.s2",
+              "quote": "An index of SRT learning using the median, rather than mean, response times was also calculated",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 3,
+              "line_end": 24,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "79 usable participants per condition (158 total), after excluding for priming awareness, technical problems and learning scores 4 or more SD from the mean, and keeping the first 79 usable cases per condition.",
+          "code_does": "SPSS applies the Include filter, checks the 4-SD rule (bounds -323.4 and 256.6, from M = -33.4 and SD = 72.5), then switches to the Include1 filter that adds replacement cases. The R audit keeps only cases marked 'Include for analyses' in Include1.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p14.s9",
+              "quote": "Two participants, one in each condition, had SRT learning scores (-486.5 and -472.9) that were 4 or more standard deviations from the mean of the SRT learning scores of the 158 participants (M = -33.4, SD = 72.5)",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 59,
+              "line_end": 70,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/013/Analysis Audit/RPP_edcr7.R",
+              "sha256": "sha256:3d745698c826a3be072e96839a784fce1f2665da16dd0e7c99540977e0d9600d",
+              "line_start": 56,
+              "line_end": 56,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p11.s7",
+          "quote": "The index of SRT learning was calculated by subtracting the average response time of the two random blocks from the response time of the fixed block.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p20.s7",
+          "quote": "The average learning score (average fixed block response time minus the average response time of the two random blocks) for those in the goal priming condition (M = -22.3, SD = 51.3) was not significantly different from those in the control condition (M = -33.1, SD = 52.1), t(156) = 1.318, p = .189, d = -0.21.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p22.s9",
+          "quote": "Replication study 158 t(156) = 1.32 .189 Two 0.21 (-.10, .52) d",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+          "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+          "line_start": 87,
+          "line_end": 101,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/013/Analysis Audit/RPP_edcr7.R",
+          "sha256": "sha256:3d745698c826a3be072e96839a784fce1f2665da16dd0e7c99540977e0d9600d",
+          "line_start": 62,
+          "line_end": 80,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "title": "SRT accuracy: overall descriptives and group comparisons per test block",
+      "paper_description": "Mean accuracy across all participants and the three test blocks was 93.3% (139.96 of 150 correct, SD = 8.65). Accuracy was compared between groups with a t-test for each block; all ts(156) < 1.71.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The SPSS syntax runs independent-samples t-tests by Condition on the number correct in each of the three test blocks (first random, second random, fixed), on the filtered sample. This matches the per-block group comparisons. The pooled descriptive (total correct out of 150 across blocks, M = 139.96, SD = 8.65) is not computed anywhere in the supplied scripts.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "Accuracy in each of the three test blocks, compared between groups.",
+          "code_does": "Tests the number correct separately for the first random, second random and fixed blocks, by Condition.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p20.s9",
+              "quote": "The average accuracy did not differ between groups for any of the three blocks",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 105,
+              "line_end": 118,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "t-tests with df = 156 comparing the groups.",
+          "code_does": "Independent-samples T-TEST by Condition for each block.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p20.s9",
+              "quote": "all ts(156) < 1.71",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 105,
+              "line_end": 108,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "The 158 retained participants (df = 156).",
+          "code_does": "The Include1 = 0 filter is still active for these tests.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p20.s9",
+              "quote": "all ts(156) < 1.71",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 64,
+              "line_end": 70,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p20.s8",
+          "quote": "When averaging across all participants and all three blocks, the average accuracy was 93.3%: out of 150 trials, the mean number of correct trials was 139.96 (SD = 8.65).",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p20.s9",
+          "quote": "The average accuracy did not differ between groups for any of the three blocks, all ts(156) < 1.71.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+          "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+          "line_start": 103,
+          "line_end": 118,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "title": "Random-block response times compared between conditions (mean and median RTs)",
+      "paper_description": "Independent-samples t-tests compared random-block response times between goal priming and control to check for general performance differences, using both mean and median RTs; all ts(156) < 1.25.",
+      "status": "unclear",
+      "differing_dimensions": [],
+      "summary": "The SPSS syntax runs four independent-samples t-tests by Condition on the filtered sample: mean and median RT for each random block separately. Test type and sample match the paper. The analysis plan speaks of 'an independent samples t-test' on the means for the two random blocks, which could instead mean one test on the averaged random-block RT. The results wording fits separate per-block tests. This makes the outcome variable specification somewhat unclear.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "unclear",
+          "dimension": "variable",
+          "paper_says": "The means (and medians) for the two random blocks were compared between conditions with an independent-samples t-test.",
+          "code_does": "Tests each random block separately (first and second block, mean and median), giving four t-tests. It does not test the averaged random-block RT, even though that variable is computed upstream.",
+          "note": "It is not clear whether the paper meant one t-test on the averaged random-block RT or a separate test for each random block. If it meant separate per-block tests, the code matches. If it meant the averaged random-block RT, the code tests different outcome variables.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p11.s11",
+              "quote": "the means for the two random blocks of trials were compared for the two conditions using an independent samples t-test.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 122,
+              "line_end": 140,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Independent-samples t-tests between conditions.",
+          "code_does": "Independent-samples T-TEST by Condition for each variable.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p11.s11",
+              "quote": "compared for the two conditions using an independent samples t-test.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 122,
+              "line_end": 125,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "The 158 retained participants (df = 156).",
+          "code_does": "The Include1 = 0 filter is still active for these tests.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p21.s1",
+              "quote": "all ts(156) < 1.25.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 64,
+              "line_end": 70,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p11.s11",
+          "quote": "the means for the two random blocks of trials were compared for the two conditions using an independent samples t-test.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p21.s1",
+          "quote": "significant differences were found between the goal priming and control conditions when using either mean or median response times, all ts(156) < 1.25.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+          "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+          "line_start": 120,
+          "line_end": 140,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "title": "Explicit achievement motivation: importance of responding accurately (t-test)",
+      "paper_description": "Independent-samples t-test comparing goal-priming and control conditions on self-rated importance of responding accurately (9-point scale); t(156) = -.514, p = .608, d = 0.08.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The SPSS syntax runs an independent-samples t-test of the 'accurate' item by Condition, on the final filtered sample of 79 per condition (Include1 filter, applied after the 4-SD learning exclusion). The variable, the test and the sample all match the paper. The reported Cohen's d is not calculated in the script, but that does not create a dimension mismatch.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The outcome is self-rated importance of responding accurately, compared between conditions.",
+          "code_does": "Runs the t-test on the 'accurate' variable, grouped by Condition.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p21.s2",
+              "quote": "The average score for explicit motivation to perform the SRT task accurately",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 144,
+              "line_end": 147,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Uses an independent-samples t-test with df = 156 (pooled variance).",
+          "code_does": "Uses SPSS T-TEST with a grouping variable. This is an independent-samples t-test, and its equal-variance row gives df = 156.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p21.s2",
+              "quote": "t(156) = -.514, p = .608",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 144,
+              "line_end": 147,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Uses 79 participants per condition (N = 158), after excluding suspicious, technical-failure and 4-SD outlier cases.",
+          "code_does": "Applies the Include1 = 0 filter, which is the final sample after the outlier replacement, before running all t-tests.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p14.s12",
+              "quote": "Thus, data was used for 79 of the first 86 participants in the goal-priming condition",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 64,
+              "line_end": 70,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p21.s2",
+          "quote": "The average score for explicit motivation to perform the SRT task accurately did not differ significantly between the goal priming condition (M = 7.6, SD = 1.3) and the control condition (M = 7.7, SD = 1.1), t(156) = -.514, p = .608, d = 0.08.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p12.s5",
+          "quote": "the mean answers on the post-experimental questionnaire about performing the SRT task accurately, quickly, and general desire to succeed at the task were each compared with a t-test.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+          "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+          "line_start": 144,
+          "line_end": 147,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "title": "Explicit achievement motivation: importance of responding quickly (t-test)",
+      "paper_description": "Independent-samples t-test comparing conditions on self-rated importance of responding quickly; t(156) = -.229, p = .819, d = 0.04.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The SPSS syntax runs an independent-samples t-test of the 'quickly' item by Condition, on the final Include1-filtered sample of 79 per condition. The variable, the test and the sample match the paper. The reported d is not calculated in the script.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The outcome is self-rated importance of responding quickly.",
+          "code_does": "Runs the t-test on the 'quickly' variable, grouped by Condition.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p21.s3",
+              "quote": "The average score for explicit motivation to perform the SRT task quickly",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 149,
+              "line_end": 152,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Uses an independent-samples t-test with df = 156.",
+          "code_does": "Uses an SPSS independent-groups T-TEST by Condition.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p21.s3",
+              "quote": "t(156) = -.229, p = .819",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 149,
+              "line_end": 152,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Uses the final sample of 79 per condition after exclusions.",
+          "code_does": "Applies the Include1 = 0 filter before the t-tests.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p14.s1",
+              "quote": "Given the target sample size of 158, 79 participants with usable data were needed in each condition.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 64,
+              "line_end": 70,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p21.s3",
+          "quote": "The average score for explicit motivation to perform the SRT task quickly did not differ significantly between the goal priming condition (M = 7.2, SD = 1.4) and the control condition (M = 7.2, SD = 1.4), t(156) = -.229, p = .819, d = 0.04.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+          "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+          "line_start": 149,
+          "line_end": 152,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D11",
+      "title": "Explicit achievement motivation: importance of succeeding (t-test)",
+      "paper_description": "Independent-samples t-test comparing conditions on self-rated importance of generally succeeding at the task; t(156) = -.409, p = .683, d = 0.07.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The SPSS syntax runs an independent-samples t-test of the 'succeed' item by Condition, on the final Include1-filtered sample of 79 per condition. The variable, the test and the sample match the paper. The reported d is not calculated in the script.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The outcome is self-rated importance of generally succeeding at the task.",
+          "code_does": "Runs the t-test on the 'succeed' variable, grouped by Condition.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p21.s4",
+              "quote": "The average score for explicit motivation to generally succeed at the task",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 154,
+              "line_end": 157,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Uses an independent-samples t-test with df = 156.",
+          "code_does": "Uses an SPSS independent-groups T-TEST by Condition.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p21.s4",
+              "quote": "t(156) = -.409, p = .683",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 154,
+              "line_end": 157,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Uses the final sample of 79 per condition after exclusions.",
+          "code_does": "Applies the Include1 = 0 filter before the t-tests.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p14.s1",
+              "quote": "Given the target sample size of 158, 79 participants with usable data were needed in each condition.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 64,
+              "line_end": 70,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p21.s4",
+          "quote": "The average score for explicit motivation to generally succeed at the task did not differ significantly between the goal priming condition (M = 7.3, SD = 1.5) and the control condition (M = 7.4, SD = 1.3), t(156) = -.409, p = .683, d = 0.07.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+          "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+          "line_start": 154,
+          "line_end": 157,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D12",
+      "title": "Self-reported intention to learn the fixed sequence (t-test)",
+      "paper_description": "Independent-samples t-test comparing goal-priming and control groups on how important it was to learn the circle-location sequence (9-point scale); t(156) = 1.354, p = .178.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The SPSS syntax runs an independent-samples t-test by Condition on the variable howimportantrule, after filtering to the final analysis sample (Include1=0; 79 per condition). The test, variable and sample all match the paper.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The outcome is the self-rated importance of learning the sequence; the grouping variable is condition.",
+          "code_does": "The outcome is howimportantrule, grouped by Condition. The preceding comment calls it 'learn rule'.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p10.s6",
+              "quote": "participants were asked how important it was for them to learn the sequence of the circle locations",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 142,
+              "line_end": 162,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Independent-samples t-test between the two conditions.",
+          "code_does": "Runs SPSS's independent-samples T-TEST grouped by Condition. It reports the pooled-variance t, which matches df = 156.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p12.s6",
+              "quote": "Intention to learn the fixed sequence was also compared between the two groups with a t-test.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 159,
+              "line_end": 162,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "The final sample is 79 participants per condition, after exclusions for technical problems, awareness of the priming link and learning scores 4 SD or more from the mean (df = 156).",
+          "code_does": "Filters to Include1=0, which the comments describe as the final 79-per-condition sample after the 4-SD replacement step.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p14.s1",
+              "quote": "Given the target sample size of 158, 79 participants with usable data were needed in each condition.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 61,
+              "line_end": 70,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p12.s6",
+          "quote": "Intention to learn the fixed sequence was also compared between the two groups with a t-test.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p21.s5",
+          "quote": "The average score for explicit motivation to learn the fixed sequence did not differ significantly between the goal priming condition (M = 5.5, SD = 2.5) and the control condition (M = 5.0, SD = 2.7), t(156) = 1.354, p = .178, d = -0.22.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+          "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+          "line_start": 159,
+          "line_end": 162,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D13",
+      "title": "Explicit knowledge: accuracy of verbal description of the SRT sequence (t-test)",
+      "paper_description": "Independent-samples t-test comparing the groups on the scored accuracy of participants' own-words descriptions of the sequence; t(156) = -0.668, p = .505.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The SPSS syntax runs an independent-samples t-test by Condition on orderdescribe (the verbal-description score) in the filtered final sample. This matches the paper.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The outcome is the accuracy score for describing the sequence in the participant's own words.",
+          "code_does": "The outcome is orderdescribe, which the comment labels the explicit knowledge verbalization score.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p21.s6",
+              "quote": "Explicit knowledge of the fixed sequence order as measured by the degree of accuracy in describing the SRT task in their own words",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 164,
+              "line_end": 168,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Independent-samples t-test.",
+          "code_does": "Runs SPSS's independent-samples T-TEST grouped by Condition.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p12.s8",
+              "quote": "Additional t-test analyses were conducted for the two measures of explicit knowledge about the SRT task",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 166,
+              "line_end": 169,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "The final sample is 79 participants per condition (df = 156).",
+          "code_does": "The Include1=0 filter restricts the analysis to the final 158-participant sample.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p14.s1",
+              "quote": "Given the target sample size of 158, 79 participants with usable data were needed in each condition.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 64,
+              "line_end": 70,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p12.s8",
+          "quote": "Additional t-test analyses were conducted for the two measures of explicit knowledge about the SRT task, specifically the degree of accuracy of describing the SRT task in their own words",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p21.s6",
+          "quote": "did not differ significantly between the goal priming condition (M = 1.9, SD = 1.2) and the control condition (M = 2.1, SD = 1.2), t(156) = -0.668, p = .505, d = 0.11.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+          "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+          "line_start": 164,
+          "line_end": 169,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D14",
+      "title": "Explicit knowledge: graphic prediction (0–10 knowledge score) of the fixed sequence (t-test)",
+      "paper_description": "Independent-samples t-test comparing the groups on the 0–10 knowledge score from participants' graphic predictions of the 10-location sequence; t(156) = 1.949, p = .053.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The SPSS syntax runs an independent-samples t-test by Condition on gprobe (the graphic probe score) in the filtered final sample. This matches the paper.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The outcome is the accuracy score for graphic predictions of the fixed sequence.",
+          "code_does": "The outcome is gprobe, which the comment labels the explicit knowledge graphic probe score.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p21.s7",
+              "quote": "Explicit knowledge of the fixed sequence order as measured by their graphic predictions of the fixed sequence in the SRT task",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 171,
+              "line_end": 175,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Independent-samples t-test.",
+          "code_does": "Runs SPSS's independent-samples T-TEST grouped by Condition.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p12.s8",
+              "quote": "Additional t-test analyses were conducted for the two measures of explicit knowledge about the SRT task",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 173,
+              "line_end": 176,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "The final sample is 79 participants per condition (df = 156).",
+          "code_does": "The Include1=0 filter restricts the analysis to the final 158-participant sample.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p14.s1",
+              "quote": "Given the target sample size of 158, 79 participants with usable data were needed in each condition.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 64,
+              "line_end": 70,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p12.s8",
+          "quote": "and the accuracy of their graphic predictions of the fixed sequence in the SRT task.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p21.s7",
+          "quote": "was not significantly different when comparing the goal priming condition (M = 4.0, SD = 1.9) and the control condition (M = 3.4, SD = 2.0), t(156) = 1.949, p = .053, d = -0.31.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+          "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+          "line_start": 171,
+          "line_end": 176,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D15",
+      "title": "Table 3: recomputed original-study p-value and effect-size 95% CI",
+      "paper_description": "The replication authors recomputed the original study's p-value (.040) from t(84) = 2.09. They also computed a 95% CI for d = 0.45 (.02, .88) from the original means, SDs and sample sizes.",
+      "status": "not_found_in_code",
+      "differing_dimensions": [],
+      "summary": "Neither supplied script recomputes the original study's p-value from t and df, or builds a confidence interval for the original d from the reported means, SDs and ns. The R script only computes the replication t-test and its d, and the SPSS syntax analyses only the replication data. These calculations may have been done outside the supplied scripts.",
+      "shared_difference_ids": [],
+      "dimensions": [],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p22.s8",
+          "quote": "Original study 86 t(84) = 2.09 .040* Two 0.45 (.02, .88)** d p.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p22.s10",
+          "quote": "This value has been calculated by the replication authors using the t value and df reported in the original research. **The authors did not report a confidence interval so the 95% confidence interval was calculated by the replication authors using the means, standard deviations, and sample sizes reported in the original research.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": []
+    },
+    {
+      "id": "D16",
+      "title": "Preregistered mixed ANOVA: condition (between) × test block type (within) on response times",
+      "paper_description": "A mixed ANOVA on response times with condition (goal priming vs control) as the between-subjects factor and test block type as the within-subjects factor. The text calls it a 2 × 2 design (fixed vs random), but the reported F(2, 312) values imply three block levels. Results are reported for the main effects and the interaction.",
+      "status": "differs",
+      "differing_dimensions": [
+        "parameter_model"
+      ],
+      "summary": "The SPSS GLM runs a repeated-measures ANOVA on the mean RTs of the three test blocks (random 1, fixed, random 2) with Condition as the between-subjects factor. It uses Type III sums of squares and requests eta squared, and it runs on the Include1-filtered sample of 79 per condition. This matches the reported F(2, 312) and F(1, 156) degrees of freedom. However, the paper explicitly describes a 2 (condition) × 2 (block type: test fixed vs test random) design, while the code uses a three-level within-subjects block factor. The stated structure of the within factor therefore differs from the code, although the code matches the reported statistics.",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The outcome is response time in the test blocks, and the factors are condition and block type.",
+          "code_does": "Uses the mean RTs of the two random test blocks and the fixed test block as the repeated measures, with Condition as the grouping factor.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 181,
+              "line_end": 181,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "A mixed ANOVA with one between-subjects factor (condition) and one within-subjects factor (block type), reporting F tests and eta squared.",
+          "code_does": "Runs an SPSS repeated-measures GLM with a within-subjects Block factor, Condition as the between-subjects factor, and eta squared requested.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p22.s13",
+              "quote": "where condition is a between-subjects factor and block type is a within-subjects factor",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 181,
+              "line_end": 186,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "79 participants per condition after exclusions and replacements (degrees of freedom 1 and 156).",
+          "code_does": "The active SPSS filter selects cases with Include1=0 (the final sample of 79 per condition) before all later analyses, including the GLM.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 64,
+              "line_end": 70,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [
+        {
+          "status": "differs",
+          "dimension": "parameter_model",
+          "paper_says": "A 2 × 2 design in which block type has two levels (test fixed vs test random).",
+          "code_does": "Specifies a three-level within-subjects Block factor (random block 1, fixed block, random block 2), not a two-level fixed-vs-random factor. This gives the 2 and 312 degrees of freedom reported in the results.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p22.s13",
+              "quote": "a 2 (condition: goal priming vs. control) x 2 (block type: test fixed vs. test random) ANOVA",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 181,
+              "line_end": 182,
+              "verbatim": true
+            }
+          ],
+          "shared_difference_id": 1
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p22.s13",
+          "quote": "SRT learning was also examined using a 2 (condition: goal priming vs. control) x 2 (block type: test fixed vs. test random) ANOVA looking at response times, where condition is a between-subjects factor and block type is a within-subjects factor.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p23.s4",
+          "quote": "However, the hypothesized block by condition interaction was not significant, F(2, 312) = 0.88, p = .42, η2 = .01.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+          "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+          "line_start": 181,
+          "line_end": 190,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D17",
+      "title": "Follow-up contrast of block type: average of random blocks vs fixed block",
+      "paper_description": "A follow-up contrast within the ANOVA comparing the average RT of the two random blocks with the fixed block: F(1, 156) = 45.35, p < .001, η2 = .23.",
+      "status": "differs",
+      "differing_dimensions": [
+        "parameter_model"
+      ],
+      "summary": "The GLM uses a polynomial within-subjects contrast on the blocks in the order random 1, fixed, random 2. SPSS reports polynomial contrasts by default, and the quadratic contrast (1, −2, 1) in this ordering compares the mean of the two random blocks with the fixed block. Its single-df F test (df 1, 156) matches the reported follow-up. The variables and the filtered sample are consistent with the paper.",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The outcome is mean response time in the random and fixed test blocks.",
+          "code_does": "Uses R1Mean, FSMean and R2Mean as the repeated measures.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 181,
+              "line_end": 181,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "A single-df contrast comparing the average of the two random blocks with the fixed block.",
+          "code_does": "The polynomial within-subjects contrast on blocks ordered random, fixed, random gives a quadratic component that is exactly the random-average vs fixed comparison, tested with 1 numerator df.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 181,
+              "line_end": 182,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "The final sample of 158 participants (error df 156).",
+          "code_does": "Runs under the active Include1=0 filter, which selects 79 participants per condition.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+              "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+              "line_start": 64,
+              "line_end": 70,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p23.s3",
+          "quote": "Examination of this effect of block type revealed that the average response time during the two random blocks was significantly slower than that of the fixed sequence block, F(1, 156) = 45.35, p < .001, η2 = .23",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+          "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+          "line_start": 181,
+          "line_end": 182,
+          "verbatim": true
+        }
+      ]
+    }
+  ],
+  "data_corrections": [],
+  "code_only": [
+    {
+      "id": "C01",
+      "title": "t-test on the median-based learning index (results not reported)",
+      "kind": "variant",
+      "description": "The syntax computes a learning index from median response times (fixed-block median minus the average of the two random-block medians). It then runs an independent-samples t-test on this index between conditions. The paper says the median-based index was planned, but the Results report no statistics for it. Median RTs are reported only for the random-block comparisons.",
+      "code_evidence": [
+        {
+          "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+          "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+          "line_start": 16,
+          "line_end": 28,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+          "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+          "line_start": 98,
+          "line_end": 101,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "title": "Second 4 SD outlier check after adding replacement participants",
+      "kind": "step",
+      "dimension": "sample",
+      "description": "Two outliers were excluded and replaced by the next participants in each condition. The syntax then switches to the second inclusion flag and examines the learning scores again. The comments give a new mean (-27.7) and SD (51.8), new cut-offs, and note that no further cases fell outside them. The paper describes only the first check (M = -33.4, SD = 72.5) and does not mention this re-check.",
+      "code_evidence": [
+        {
+          "path": "inputs/013/Dataset/SPSS Analysis syntax replication of Study 2 Eitam et al 2008 PS.sps",
+          "sha256": "sha256:a2ee31b8ae02344bbfaf30da5932c633c58fac4a9fa11b8c65142ddd08792a17",
+          "line_start": 64,
+          "line_end": 85,
+          "verbatim": true
+        }
+      ]
+    }
+  ]
+}

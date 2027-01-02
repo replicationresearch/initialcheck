@@ -1,0 +1,2744 @@
+{
+  "schema_version": "1.7",
+  "policy": "reprocrowd-descriptive/6",
+  "taxonomy": "cummins-elson-devito-2026",
+  "advisory_notice": "Opt-in LLM-assisted descriptive reproducibility check comparing the paper's methods narrative against the authors' scripts in inputs/ along the seven dimensions of Cummins, Elson & DeVito (2026). Decision support for a human reviewer; does not alter comparison.json, verdict.json, or interpretation.json, and is not peer review or a certificate of scientific validity.",
+  "basis": {
+    "policy": "reprocrowd-descriptive/6",
+    "track": "original_code",
+    "paper_sha256": "sha256:90f91fd5f75d90b724e6c8e9b7bd42fb03e58045d6e9730c5c82008a5c8d2460",
+    "code_sha256": "sha256:6ecdeb06b878735b10888135aa5c5d99c7fef6b4b9337542aaf82a806d1bcee2",
+    "code_quotes": "withheld",
+    "created_at": "2027-01-01T23:19:57Z"
+  },
+  "provenance": {
+    "llm_call_id": "descriptive-20270101T231958-a40a",
+    "sub_call_ids": [
+      "descriptive-20270101T232200-3dda",
+      "descriptive-20270101T232200-d4e8",
+      "descriptive-20270101T232159-ed32",
+      "descriptive-20270101T232159-503e",
+      "descriptive-20270101T232200-c944",
+      "descriptive-20270101T232200-2205",
+      "descriptive-20270101T232440-1fb0"
+    ],
+    "profile": "claude",
+    "model": "claude-opus-5-5",
+    "model_used": "claude-opus-5-5",
+    "effort": "high",
+    "vetting": {
+      "requested": "claude-opus-5-5",
+      "reported": "claude-opus-5-5",
+      "mismatch": false,
+      "effort": "high",
+      "status": "meets",
+      "list_version": "2026-12-20",
+      "benchmark": {
+        "source": "Artificial Analysis Intelligence Index",
+        "index_version": "5.1",
+        "extract_date": "2026-12-20",
+        "reference": "gpt-6.2-sol",
+        "reference_effort": "medium"
+      }
+    },
+    "template": "default",
+    "instructions": "",
+    "generated_at": "2027-01-01T23:24:47Z",
+    "duration_ms": 288882,
+    "context_sha256": "sha256:480d42ad9fa2876054e7efe455a7bbb76990563c1efaac4d8a783d133ffabea6"
+  },
+  "coverage": {
+    "paper_sources": [
+      "extractions/ex-manuscript-pdf.json"
+    ],
+    "paper_complete": true,
+    "scripts": [
+      {
+        "path": "inputs/026/R2_Article/article_like_me_biases.qmd",
+        "sha256": "sha256:efd042ad5f7f3e998d6187a26eb34fcfaff0538c72df1f933d0895922f169ce6",
+        "language": "quarto",
+        "lines": 623
+      },
+      {
+        "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+        "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+        "language": "r",
+        "lines": 1031
+      },
+      {
+        "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/chinese_memory.r",
+        "sha256": "sha256:8b7be038a2d12ca02819bdab825f542d0658a57c8f426574e3c5dca36a1e9668",
+        "language": "r",
+        "lines": 59
+      },
+      {
+        "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/overall_memory_analysis.R",
+        "sha256": "sha256:04ced8ff7889a3911f887d27bbb8a478f42eeffe66e70525ed60db81094d3ff2",
+        "language": "r",
+        "lines": 109
+      },
+      {
+        "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Preprocessing_original/Chinese_Study/Process_Chinese_Data.R",
+        "sha256": "sha256:9f1cd400683a8948d56309dbedc224580bd4ade3a2c51b09e9a3fda9a38e92f6",
+        "language": "r",
+        "lines": 268
+      },
+      {
+        "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Preprocessing_original/EmpathyStudy/process_data.R",
+        "sha256": "sha256:507d8c46256e365df7623ee79e1c1b5938e55147f1078702eced5adeb20acab7",
+        "language": "r",
+        "lines": 101
+      },
+      {
+        "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Preprocessing_original/Naming_Analysis/overall_memory_data_processing.r",
+        "sha256": "sha256:3029111924b42891ca589049441cdbad7c3eb54b8eda286ab679202bc7f67dee",
+        "language": "r",
+        "lines": 1128
+      },
+      {
+        "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Preprocessing_original/RatingsStudy/process_rating_data.R",
+        "sha256": "sha256:0b79ae62abb5b9aec455a49b952b68d5df581bb35df02a43bc23e86ff16899a4",
+        "language": "r",
+        "lines": 360
+      },
+      {
+        "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Preprocessing_original/RatingsStudy_Passive/process_data.R",
+        "sha256": "sha256:81b826c74a184d0ad80d53d57161bd49bdfc6428674a5d8e722bc05129f683c3",
+        "language": "r",
+        "lines": 131
+      },
+      {
+        "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Preprocessing_original/Study2/r_script_gifs_replication.R",
+        "sha256": "sha256:174d9159e00fd87a2cc257b1d06aaabbf01c73f36516abaaf73073ce80bf6e1e",
+        "language": "r",
+        "lines": 51
+      },
+      {
+        "path": "inputs/026/R_scripts/scripts_reproduction/Data_Preprocessing_reproduction/process_data_passives_reproduction.qmd",
+        "sha256": "sha256:cf472de9a6b0f981a8948206983b16645904989853dc9ef97290b8901d000102",
+        "language": "quarto",
+        "lines": 160
+      }
+    ],
+    "omitted": [
+      {
+        "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Preprocessing_original/Study1/Process_Study1_Data.R",
+        "reason": "exceeds total code budget (250,000 characters)"
+      },
+      {
+        "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Preprocessing_original/Study2/Process_Study2_Data.R",
+        "reason": "exceeds total code budget (250,000 characters)"
+      },
+      {
+        "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Preprocessing_original/Study3/Process_Study3_Data.R",
+        "reason": "exceeds total code budget (250,000 characters)"
+      },
+      {
+        "path": "inputs/026/R_scripts/scripts_reproduction/Data_Analysis_reproduction/OSF_Analyses_reproduction.qmd",
+        "reason": "exceeds total code budget (250,000 characters)"
+      },
+      {
+        "path": "inputs/026/R_scripts/scripts_reproduction/Data_Analysis_reproduction/overall_memory_analysis_reproduction.qmd",
+        "reason": "exceeds total code budget (250,000 characters)"
+      },
+      {
+        "path": "inputs/026/R_scripts/scripts_reproduction/Data_Preprocessing_reproduction/Process_Chinese_Data_reproduction.qmd",
+        "reason": "exceeds total code budget (250,000 characters)"
+      },
+      {
+        "path": "inputs/026/R_scripts/scripts_reproduction/Data_Preprocessing_reproduction/overal_memory_data_processing_reproduction.qmd",
+        "reason": "exceeds total code budget (250,000 characters)"
+      },
+      {
+        "path": "inputs/026/R_scripts/scripts_reproduction/Data_Preprocessing_reproduction/process_empathy_data_reproduction.qmd",
+        "reason": "exceeds total code budget (250,000 characters)"
+      },
+      {
+        "path": "inputs/026/R_scripts/scripts_reproduction/Data_Preprocessing_reproduction/process_rating_data_reproduction.qmd",
+        "reason": "exceeds total code budget (250,000 characters)"
+      }
+    ],
+    "dropped": [],
+    "dropped_questions": 0,
+    "repaired_citations": 1,
+    "omitted_citations": 0,
+    "complete": false,
+    "budgets": {
+      "paper": 400000,
+      "code": 250000,
+      "script": 250000
+    }
+  },
+  "summary": "7 discrepancies affecting 7 of 20 analyses (3 shared by several analyses, 4 specific to one analysis); 7 consistent; 3 not found in code; 3 unclear (11 additional code observations).\n\nThis package is a reproduction report. The scripts are mostly the original authors' code plus the reproduction manuscript. Several reproduction scripts were omitted for size, so the robustness checks can only be traced through the saved objects the manuscript loads. The main OSF_Analyses.r models (Studies 1–3, Study 4, the rating studies and the omnibus analyses) match the report closely.\n\nDifferences that affect more than one analysis:\n- The grammar test, which the report links to both the construction chi-square and the multi-study grammatical-frame analysis, is a linear mixed model of a binary outcome, not a logistic one. Its random intercept is by numbered item ('verb'), not by event.\n- The memory-task condition values and the Figure 1 crossbars are means of each participant's median response time, not plain means. The Figure 1 error bars are normal-theory intervals, not bootstrapped.\n- The memory dataset drops only participants excluded for invalid trials or orientation bias. It keeps participants removed from the production analyses for demographic, first-language or residence reasons.\n\nExtra code not described in the report:\n- separate memory models for race, gender and full match, plus a likelihood-ratio test;\n- a memory response-time analysis for the Chinese study;\n- Study 4 models split by participant gender;\n- tests of agency ratings against zero, and a construction × rating-type interaction model;\n- a subgroup model for Black women;\n- a pilot empathy model;\n- a Chinese-study invalid-trial cut-off that does not match its comment;\n- an unreachable branch in the passive study's catch-trial scoring.\n\nThe report also describes the preregistered catch-trial rule inconsistently between the Empathy and Agency passages.",
+  "counts": {
+    "consistent": 7,
+    "differs": 7,
+    "not_found_in_code": 3,
+    "unclear": 3,
+    "shared_differences": 3
+  },
+  "shared_differences": [
+    {
+      "id": 1,
+      "dimension": "test",
+      "paper_says": "The grammar analysis is a 'like me' regression of the form LikeMe ~ 1 + Grammatical Frame + (1|subject) + (1|event). The report identifies the 'Test of grammar' code section as the source of the construction chi-square.",
+      "code_does": "The 'Test of grammar' section fits a linear mixed model (lmer, not a binomial glmer) to the binary OverallLikeMe outcome. It uses a random intercept for the numbered item 'verb' rather than for event, and tests the construction effect by comparing against an intercept-only model with anova.",
+      "affected_analyses": [
+        "D08",
+        "D10"
+      ],
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p13.s1",
+          "quote": "We analysed the effect of syntax across the first three studies using a regression of the form LikeMe ~ 1 + Grammatical Frame + (1|subject) + (1|event).",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p12.s13",
+          "quote": "Our understanding of the code is that the “Test of grammar” section (from line 1022 of the authors’ OSF_Analyses.R script) best corresponds to this analysis.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+          "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+          "line_start": 1022,
+          "line_end": 1031,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "dimension": "transformation",
+      "paper_says": "The memory-task condition values (e.g. 2,724 ms for a full match) and the Figure 1 crossbars are described as mean response times, with bootstrapped confidence intervals.",
+      "code_does": "The script first takes each participant's median response time per condition and then averages those medians across participants. It also computes normal-theory within-subject intervals (1.96 × SE), which Figure 1 draws as its error bars.",
+      "affected_analyses": [
+        "D05",
+        "D19"
+      ],
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p11.s7",
+          "quote": "The mean reaction times reported on pp. 1709–1710 could all be reproduced.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p18.s5",
+          "quote": "This plot, which is not included in the final version of the paper, shows that the differences in mean response times are very small, that the confidence intervals overlap",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/overall_memory_analysis.R",
+          "sha256": "sha256:04ced8ff7889a3911f887d27bbb8a478f42eeffe66e70525ed60db81094d3ff2",
+          "line_start": 68,
+          "line_end": 81,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/026/R2_Article/article_like_me_biases.qmd",
+          "sha256": "sha256:efd042ad5f7f3e998d6187a26eb34fcfaff0538c72df1f933d0895922f169ce6",
+          "line_start": 452,
+          "line_end": 470,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "dimension": "sample",
+      "paper_says": "The analysed memory trials are first guesses and correct responses only, excluding participants with strong biases. The report says participant exclusions in the memory preprocessing script are applied through hard-coded participant IDs.",
+      "code_does": "For each study, the memory dataset drops only participants excluded for too many invalid production trials and participants with an orientation bias. It does not apply the hard-coded exclusions for mismatched demographics or non-English first language, or the Study 3 five-years-in-the-USA exclusion, which are applied only to the production data.",
+      "affected_analyses": [
+        "D04",
+        "D05",
+        "D19"
+      ],
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p18.s2",
+          "quote": "the trials that were included in this analysis (i.e. first guesses only, correct responses only, and excluding participants with strong biases)",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p11.s2",
+          "quote": "This is particularly true of the removal of trials and participants according to the exclusion criteria; the latter of which is achieved by filtering out hard-coded participant IDs",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Preprocessing_original/Naming_Analysis/overall_memory_data_processing.r",
+          "sha256": "sha256:3029111924b42891ca589049441cdbad7c3eb54b8eda286ab679202bc7f67dee",
+          "line_start": 334,
+          "line_end": 337,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Preprocessing_original/Naming_Analysis/overall_memory_data_processing.r",
+          "sha256": "sha256:3029111924b42891ca589049441cdbad7c3eb54b8eda286ab679202bc7f67dee",
+          "line_start": 1121,
+          "line_end": 1128,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/overall_memory_analysis.R",
+          "sha256": "sha256:04ced8ff7889a3911f887d27bbb8a478f42eeffe66e70525ed60db81094d3ff2",
+          "line_start": 20,
+          "line_end": 20,
+          "verbatim": true
+        }
+      ]
+    }
+  ],
+  "reported_analyses": [
+    {
+      "id": "D01",
+      "title": "Study 1 'like me' GLMMs with syntax predictor (reproduction)",
+      "paper_description": "Seven logistic mixed models of the binary 'like me' outcome, each with syntax as the only fixed effect and by-subject and by-event random intercepts and syntax slopes. They are fitted to all Study 1 data, to gender and race trials separately, and to the four participant subgroups. Each model comes with a mean 'like me' percentage and a 95% bootstrapped CI.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "OSF_Analyses.r fits exactly the seven binomial glmer models the paper describes on the Study 1 subset: the whole dataset, the White_Man, White_Woman, Black_Man and Black_Woman subsets, gender trials and race trials. Each uses the formula OverallLikeMe ~ 1 + syntax + (1+syntax|subject) + (1+syntax|event). OverallLikeMe is the race match on race trials and the gender match on gender trials. Means and 95% CIs come from participant-level percentages with 1000-resample percentile bootstraps. No multiple-testing correction is applied, which is what the paper says. Every dimension the paper specifies matches.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The outcome is the 'like me' first-mention indicator and syntax is the only fixed predictor.",
+          "code_does": "OverallLikeMe is the race match on race trials and the gender match on gender trials. Syntax is the only fixed effect.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p5.s8",
+              "quote": "computing four separate generalised linear mixed-effect models (GLMMs) with syntax as a fixed predictor",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 61,
+              "line_end": 63,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Generalised linear mixed-effects models (logistic).",
+          "code_does": "Fits glmer models with the binomial family.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p5.s8",
+              "quote": "computing four separate generalised linear mixed-effect models (GLMMs)",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 652,
+              "line_end": 653,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "parameter_model",
+          "paper_says": "Random intercepts and syntax slopes for both subject and event.",
+          "code_does": "All seven models use (1+syntax|subject) + (1+syntax|event).",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p5.s9",
+              "quote": "OverallLikeMe ~ 1 + syntax + (1+syntax|subject) + (1+syntax|event)",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 655,
+              "line_end": 666,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "inference",
+          "paper_says": "95% bootstrapped CIs for the means, p < .05 criterion, and no multiple-testing correction.",
+          "code_does": "Percentile bootstrap (1000 resamples, 2.5% and 97.5% quantiles) of participant-level means. Uses default glmer Wald tests with no correction. A seed is set only once, at the top of the script.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p6.s1",
+              "quote": "dataset or subsets of the data, we were surprised that no mention was made of any p-value corrections.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 32,
+              "line_end": 36,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 634,
+              "line_end": 638,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Models are fitted to all data, to gender and race trials separately, and to the four demographic subgroups.",
+          "code_does": "Subsets Study 1, then fits the whole set, the four ppt_demog subgroups, and gender trials (TrialType != RaceTrial) and race trials.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p5.s9",
+              "quote": "This model was applied to the overall data, separately to the gender and the race trials, and to all possible gender and race subsets (white man, white woman, Black man, Black woman).",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 625,
+              "line_end": 625,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 675,
+              "line_end": 681,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p5.s9",
+          "quote": "OverallLikeMe ~ 1 + syntax + (1+syntax|subject) + (1+syntax|event) This model was applied to the overall data, separately to the gender and the race trials, and to all possible gender and race subsets (white man, white woman, Black man, Black woman).",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p10.s9",
+          "quote": "The only noticeable difference was a slight change in the numbers of the 95% bootstrapped confidence intervals with a maximal difference of ±0.2",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+          "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+          "line_start": 650,
+          "line_end": 688,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "title": "Study 2 'like me' GLMMs with syntax predictor (reproduction)",
+      "paper_description": "The same logistic mixed models as Study 1 (OverallLikeMe ~ 1 + Syntax, with by-subject and by-event random intercepts and syntax slopes), fitted to the Study 2 data: all data, race and gender trials separately, and the gender-by-race subgroups, with bootstrapped CIs for mean percentages.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "OSF_Analyses.r repeats the Study 1 block on the Study 2 subset. It fits binomial glmer models with syntax as the only fixed effect and random syntax slopes for subject and event, on the whole dataset, the four ppt_demog subgroups, gender trials and race trials. Descriptive means use the same bootstrap CI helper. Everything matches the paper's description.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The outcome is OverallLikeMe and Syntax is the only fixed effect. Demographics and trial type are handled through subsetting.",
+          "code_does": "OverallLikeMe regressed on syntax only. Demographics and trial type enter only through subsetting.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p7.s1",
+              "quote": "the analyses in the provided code only include syntax as the sole fixed effect, with participant demographics and trial type addressed only via data subsetting rather than factorial modeling",
+              "verbatim": false
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 711,
+              "line_end": 712,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Generalised linear mixed-effects (logistic) models.",
+          "code_does": "glmer with the binomial family.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p6.s4",
+              "quote": "A generalised linear mixed-effects model was fitted to the overall data",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 711,
+              "line_end": 712,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "parameter_model",
+          "paper_says": "Random intercepts and syntax slopes for subject and event.",
+          "code_does": "Every model uses (1+syntax|subject) + (1+syntax|event).",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p7.s1",
+              "quote": "OverallLikeMe ~ 1 + Syntax + (1 + Syntax | Subject) + (1 + Syntax | Event)",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 714,
+              "line_end": 725,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "inference",
+          "paper_says": "95% bootstrapped CIs, and no provision for multiple-testing correction.",
+          "code_does": "Percentile bootstrap CIs on participant-level means. No correction is applied.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p7.s5",
+              "quote": "As with Study 1, neither the preregistration nor the code or the paper seem to make any provisions to correct for multiple testing.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 727,
+              "line_end": 733,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Models are fitted to the overall data, race and gender trials separately, and gender-by-race subsets.",
+          "code_does": "Subsets Study 2 and fits the whole set, the four ppt_demog subsets, and gender and race trial subsets.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p6.s4",
+              "quote": "A generalised linear mixed-effects model was fitted to the overall data, separately to the race and the gender trials, and to the gender and race subsets.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 626,
+              "line_end": 626,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 734,
+              "line_end": 740,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p6.s4",
+          "quote": "A generalised linear mixed-effects model was fitted to the overall data, separately to the race and the gender trials, and to the gender and race subsets.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p7.s1",
+          "quote": "OverallLikeMe ~ 1 + Syntax + (1 + Syntax | Subject) + (1 + Syntax | Event)",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+          "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+          "line_start": 693,
+          "line_end": 747,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "title": "Study 3 'like me' GLMMs with syntax predictor and subgroup models (reproduction; Table 3 original column)",
+      "paper_description": "Logistic mixed models OverallLikeMe ~ 1 + syntax + (1+syntax|subject) + (1+syntax|event) for Study 3 (active/passive), with subgroup models for the four demographic groups and separate gender-trial and race-trial models. The original values are reported in Table 3 (means with bootstrapped CIs, β, z, p, marginal/conditional R2).",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "In the code, Study 3 is labelled 'study4' (a legacy label explained in a code comment). OSF_Analyses.r fits binomial glmer models with syntax as the only fixed effect and random syntax slopes for subject and event. These cover the whole dataset, the four ppt_demog subgroups, gender trials and race trials, with bootstrapped means by trial type. This matches the paper's description. The marginal/conditional R2 values in Table 3 are not computed in this original script; they probably come from the omitted reproduction script. This is not treated as a discrepancy in any dimension.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The outcome is OverallLikeMe and syntax is the only fixed effect.",
+          "code_does": "OverallLikeMe regressed on syntax (active/passive) only.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p8.s6",
+              "quote": "Similar to Study 2, the analysis in the provided code includes syntax as the only fixed effect",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 769,
+              "line_end": 770,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Logistic GLMMs reporting β, z and p.",
+          "code_does": "glmer with the binomial family. summary() gives Wald z tests.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p16.s1",
+              "quote": "Race M = 51.2% [49.6 – 52.9], ff = 0.06 (0.04), z = 1.6, p = 0.096",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 796,
+              "line_end": 798,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "parameter_model",
+          "paper_says": "Random intercepts and syntax slopes for subject and event.",
+          "code_does": "All Study 3 models use (1+syntax|subject) + (1+syntax|event).",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p8.s6",
+              "quote": "OverallLikeMe ~ 1 + syntax + (1+syntax|subject) + (1+syntax|event)",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 772,
+              "line_end": 783,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "inference",
+          "paper_says": "Means reported with 95% bootstrapped CIs.",
+          "code_does": "Computes trial-type means from participant-level percentages, with 1000-resample percentile bootstrap CIs.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p16.s1",
+              "quote": "Gender M = 55.9% [53.9 – 57.7]",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 785,
+              "line_end": 791,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Study 3 data, with separate models for gender and race trials and subgroup analyses for the four demographic groups.",
+          "code_does": "Subsets study == 'study4' (which is Study 3) and fits gender-trial, race-trial and four ppt_demog subgroup models.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p8.s6",
+              "quote": "Instead, the authors performed and reported subgroup analyses for the groups of Black women, Black men, white women, and white men.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 622,
+              "line_end": 627,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 792,
+              "line_end": 794,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p8.s6",
+          "quote": "OverallLikeMe ~ 1 + syntax + (1+syntax|subject) + (1+syntax|event) Instead, the authors performed and reported subgroup analyses for the groups of Black women, Black men, white women, and white men.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p16.s1",
+          "quote": "Gender M = 55.9% [53.9 – 57.7], ff = 0.28 (0.05), z = 5.2, p < 0.001 Marginal R2/ Conditional R2: 0.000/0.199",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+          "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+          "line_start": 751,
+          "line_end": 805,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "title": "Memory naming task: LMM of response time by demographic match (reproduction)",
+      "paper_description": "A linear mixed model of logged response time on the numeric 'like me' feature (−1 = both race and gender match, 0 = one matches, 1 = neither matches), using correct first guesses under 10 s from Studies 1–3 with strongly biased participants excluded. Reported as β = 0.020656 (0.004641), t(642) = 4.451, p = 0.0000101, N = 22482, R2 0.001/0.287.",
+      "status": "differs",
+      "differing_dimensions": [
+        "sample"
+      ],
+      "summary": "overall_memory_analysis.R builds LikeMeFeatureNumeric as −1, 0 or 1, matching the paper's three-value list. (The paper's phrase 'ranging from -1 to 0' is internally inconsistent with that list.) It fits lmer(log(rt) ~ LikeMeFeatureNumeric + (1+LikeMeFeatureNumeric|id)) on first guesses that were correct and under 10000 ms. The memory data come from preprocessing that drops verbal-exclusion and orientation-bias participants. The outcome, transform, coding, random structure and sample all match. The script loads only lme4, so the summary gives no t degrees of freedom or p-values. The reported t(642) and p therefore come from an unseen step, probably the omitted reproduction script using a Satterthwaite-type approximation. Inference is marked unclear for that reason.",
+      "shared_difference_ids": [
+        3
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The outcome is recall/naming response time and the predictor is the LikeMeFeature degree-of-match variable.",
+          "code_does": "The outcome is log(rt) and the single fixed predictor is LikeMeFeatureNumeric.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p17.s10",
+              "quote": "the LikeMeFeature predictor accounts for just 0.1% of the variance in participants’ recall times",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/overall_memory_analysis.R",
+              "sha256": "sha256:04ced8ff7889a3911f887d27bbb8a478f42eeffe66e70525ed60db81094d3ff2",
+              "line_start": 60,
+              "line_end": 61,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "coding",
+          "paper_says": "A numeric predictor with three values: −1 = both race and gender match, 0 = only one matches, 1 = neither matches.",
+          "code_does": "Assigns −1 when both race and gender match, 0 when exactly one matches, and 1 otherwise.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p17.s7",
+              "quote": "-1 = highest me-likeness (i.e. both race and gender match participant demographic) • 0 (only race or gender matches participant demographic) • 1 = lowest me-likeness",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/overall_memory_analysis.R",
+              "sha256": "sha256:04ced8ff7889a3911f887d27bbb8a478f42eeffe66e70525ed60db81094d3ff2",
+              "line_start": 46,
+              "line_end": 48,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "parameter_model",
+          "paper_says": "Linear mixed model with a by-participant random intercept and LikeMeFeatureNumeric slope, plus their correlation (Table 4 random-effect terms).",
+          "code_does": "lmer with (1+LikeMeFeatureNumeric|id), which gives a correlated random intercept and slope.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p17.s1",
+              "quote": "id SD (Intercept) 0.27 id SD.LikeMeFeatureNumeric 0.06 id cor (Intercept).LikeMeFeatureNumeric 0.11",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/overall_memory_analysis.R",
+              "sha256": "sha256:04ced8ff7889a3911f887d27bbb8a478f42eeffe66e70525ed60db81094d3ff2",
+              "line_start": 60,
+              "line_end": 61,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "unclear",
+          "dimension": "inference",
+          "paper_says": "The effect is reported with a t statistic on 642 degrees of freedom and an exact p-value of 0.0000101.",
+          "code_does": "The original script loads only lme4. summary(lmer) gives estimates and t values without df or p-values. The only p-value it produces comes from a likelihood-ratio anova against an intercept-only model, which also drops the random slope.",
+          "note": "The df and p-value method (for example lmerTest with Satterthwaite) is not visible in the supplied scripts. It is probably in the omitted overall_memory_analysis_reproduction.qmd. Seeing that script would show whether the reported t(642)/p comes from a Satterthwaite-type approximation or another method.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p20.s1",
+              "quote": "𝛽 = 0.020656 (0.004641) t(642) = 4.451 p = 0.0000101",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/overall_memory_analysis.R",
+              "sha256": "sha256:04ced8ff7889a3911f887d27bbb8a478f42eeffe66e70525ed60db81094d3ff2",
+              "line_start": 6,
+              "line_end": 8,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/overall_memory_analysis.R",
+              "sha256": "sha256:04ced8ff7889a3911f887d27bbb8a478f42eeffe66e70525ed60db81094d3ff2",
+              "line_start": 63,
+              "line_end": 66,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Response time is modelled on the log scale (preregistered logged RT; the Table 4 intercept of about 7.9 is on the log scale).",
+          "code_does": "Models log(rt).",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p9.s7",
+              "quote": "For each accurate 8AFC response with RT < 10s, we predict logged RT in a mixed effects model",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/overall_memory_analysis.R",
+              "sha256": "sha256:04ced8ff7889a3911f887d27bbb8a478f42eeffe66e70525ed60db81094d3ff2",
+              "line_start": 57,
+              "line_end": 58,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Accurate first guesses only, trials under 10 s, and participants with strong biases excluded.",
+          "code_does": "Keeps first_guess TRUE, rt < 10000 and correct responses. The memory file is built after dropping verbal-exclusion and orientation-bias participants in each study.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p18.s2",
+              "quote": "first guesses only, correct responses only, and excluding participants with strong biases",
+              "verbatim": true
+            },
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p18.s1",
+              "quote": "the authors removed trials for which participants needed longer than 10 s to name the images (as preregistered)",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/overall_memory_analysis.R",
+              "sha256": "sha256:04ced8ff7889a3911f887d27bbb8a478f42eeffe66e70525ed60db81094d3ff2",
+              "line_start": 60,
+              "line_end": 61,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Preprocessing_original/Naming_Analysis/overall_memory_data_processing.r",
+              "sha256": "sha256:3029111924b42891ca589049441cdbad7c3eb54b8eda286ab679202bc7f67dee",
+              "line_start": 334,
+              "line_end": 337,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p11.s6",
+          "quote": "The main result of the memory naming experiment could be reproduced (ff = 0.02 (0.005), t(642) = 4.5, p < 0.001).",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p20.s1",
+          "quote": "Response times significantly increased as demographic match decreased 𝛽 = 0.020656 (0.004641) t(642) = 4.451 p = 0.0000101",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/overall_memory_analysis.R",
+          "sha256": "sha256:04ced8ff7889a3911f887d27bbb8a478f42eeffe66e70525ed60db81094d3ff2",
+          "line_start": 57,
+          "line_end": 66,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "title": "Memory naming task: mean response times by match condition with bootstrapped CIs (reproduction; Table 5)",
+      "paper_description": "Mean response times in the memory naming task for the four gender/race match conditions, with 95% bootstrapped CIs, and the differences between conditions (about 89, 70 and 62 ms). Only first guesses and correct responses are used, trials over 10 s are removed, and participants with strong biases are excluded.",
+      "status": "differs",
+      "differing_dimensions": [
+        "transformation",
+        "sample"
+      ],
+      "summary": "overall_memory_analysis.R computes the condition summaries. It filters to first-guess, correct trials under 10,000 ms. It takes each participant's median RT per condition, averages those medians across participants, and adds 1000-draw percentile bootstrap CIs without a seed. The sample filters and the bootstrap CIs match the paper. What is unclear is that the paper calls these 'mean response times', while the code averages per-participant medians rather than raw RTs or per-participant means.",
+      "shared_difference_ids": [
+        2,
+        3
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "inference",
+          "paper_says": "95% bootstrapped CIs, with no random seed set.",
+          "code_does": "Percentile bootstrap (1000 resamples, 2.5% and 97.5% quantiles) through the ci.low/ci.high helpers; the script never calls set.seed.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p11.s8",
+              "quote": "no random seed was set in the overall_memory_analysis.R script",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/overall_memory_analysis.R",
+              "sha256": "sha256:04ced8ff7889a3911f887d27bbb8a478f42eeffe66e70525ed60db81094d3ff2",
+              "line_start": 12,
+              "line_end": 16,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "unclear",
+          "dimension": "transformation",
+          "paper_says": "Reports mean response times (ms) for each match condition.",
+          "code_does": "Takes each participant's median RT per condition, then averages those medians across participants.",
+          "note": "The paper does not say how RTs are aggregated within participants. Whether 'mean response time' means the mean of per-participant medians (as coded) or a mean of raw or per-participant mean RTs decides whether this matches.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p11.s7",
+              "quote": "The mean reaction times reported on pp. 1709–1710 could all be reproduced.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/overall_memory_analysis.R",
+              "sha256": "sha256:04ced8ff7889a3911f887d27bbb8a478f42eeffe66e70525ed60db81094d3ff2",
+              "line_start": 70,
+              "line_end": 76,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Only first guesses and correct responses are included, trials longer than 10 s are removed, and participants with strong biases are excluded.",
+          "code_does": "Keeps first-guess, correct trials with RT under 10,000 ms. The upstream memory data already exclude participants with verbal or orientation-bias problems.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p18.s2",
+              "quote": "first guesses only, correct responses only, and excluding participants with strong biases",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/overall_memory_analysis.R",
+              "sha256": "sha256:04ced8ff7889a3911f887d27bbb8a478f42eeffe66e70525ed60db81094d3ff2",
+              "line_start": 68,
+              "line_end": 69,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p11.s7",
+          "quote": "The mean reaction times reported on pp. 1709–1710 could all be reproduced.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p11.s8",
+          "quote": "The bootstrapped confidence intervals differed slightly, but this is not surprising as no random seed was set in the overall_memory_analysis.R script.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p20.s1",
+          "quote": "Participants were fastest to select names when they matched the figures on both gender and race 2,724 ms [2,642–2,801]",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/overall_memory_analysis.R",
+          "sha256": "sha256:04ced8ff7889a3911f887d27bbb8a478f42eeffe66e70525ed60db81094d3ff2",
+          "line_start": 68,
+          "line_end": 82,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "title": "Study 4 descriptive statistics: sample sizes and median critical-sentence input time",
+      "paper_description": "Study 4 final sample sizes by condition and gender, counted after excluding slow RTs (the paper reports 28 English-condition women; the script lists 27), and the median time to type the critical sentence (9.5 s English, 8.3 s Chinese), which could not be reproduced.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "Process_Chinese_Data.R counts unique participants by condition, gender and list after the exclusions: verbal exclusions, orientation bias, and trial-level RT over the participant's mean plus 3 SD. This matches the procedure the paper describes; the 28 vs 27 gap is numerical and not judged here. None of the supplied scripts compute the median critical-sentence input time, so that part is not implemented (the reproduction scripts were omitted).",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Sample sizes per condition and gender are counted after excluding slow RTs.",
+          "code_does": "Applies verbal and orientation-bias participant exclusions and removes trials slower than the participant's mean plus 3 SD, then counts unique participants by condition, gender and list.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p11.s18",
+              "quote": "after excluding those with slow RTs, the script Process_Chinese_Data.R outputs a table with condition, ppt_gender, list and n",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Preprocessing_original/Chinese_Study/Process_Chinese_Data.R",
+              "sha256": "sha256:9f1cd400683a8948d56309dbedc224580bd4ade3a2c51b09e9a3fda9a38e92f6",
+              "line_start": 218,
+              "line_end": 243,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p11.s18",
+          "quote": "The paper refers to 28 women (2024: 1713), but after excluding those with slow RTs, the script Process_Chinese_Data.R outputs a table with condition, ppt_gender, list and n in which only 27 English women are listed.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p11.s15",
+          "quote": "we were unable to reproduce the median time taken to complete inputting the “critical sentence”, which according to the paper is 9.5 seconds in the English condition and 8.3 seconds in the Chinese condition",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Preprocessing_original/Chinese_Study/Process_Chinese_Data.R",
+          "sha256": "sha256:9f1cd400683a8948d56309dbedc224580bd4ade3a2c51b09e9a3fda9a38e92f6",
+          "line_start": 238,
+          "line_end": 243,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "title": "Study 4 'like me' effect: overall effect, Chinese condition and language comparison",
+      "paper_description": "Logistic mixed models of the Study 4 'like me' effect: the overall effect (β = 0.18, z = 5.0), the Chinese-condition effect (56.2% [53.8–59.0], β = 0.23, z = 4.1), and a test that the effect did not differ by language (z = ±1.3). Percentages have bootstrapped CIs.",
+      "status": "unclear",
+      "differing_dimensions": [],
+      "summary": "OSF_Analyses.r fits intercept-only binomial glmer models with random intercepts for subject and verb, separately for the English and Chinese conditions. It computes bootstrapped condition means and fits condition-effect models only within the male and female subsets. The Chinese-condition effect and its bootstrapped percentage are implemented. No pooled model of the overall effect and no pooled model comparing languages appear in the supplied original scripts, which agrees with the reproduction's statement that it had to write that code. That code sits in omitted reproduction scripts, so its specification cannot be checked.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "The 'like me' effect is tested with a GLMM (logistic), reporting β and z.",
+          "code_does": "Fits binomial glmer models on the binary OverallLikeMe outcome.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p17.s3",
+              "quote": "ff = 0.23 (0.06), z = 4.1, p < 0.001",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 844,
+              "line_end": 846,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "unclear",
+          "dimension": "parameter_model",
+          "paper_says": "Reports an overall 'like me' effect across conditions and a test that the effect size does not differ by language.",
+          "code_does": "Has only separate intercept-only models per condition and condition-effect models within the male and female subsets. No pooled overall or language-comparison model exists in the supplied original scripts.",
+          "note": "The pooled models were reportedly written by the reproducers in omitted scripts. Their random-effects structure and whether they pool across gender would decide whether they match the reported analysis.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p12.s1",
+              "quote": "the claim that “the size of the effect did not significantly differ depending on the language used” (Brough et al. 2024: 1710), for which we reproduced the same statistics as in the original study apart from one value",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 852,
+              "line_end": 863,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "inference",
+          "paper_says": "Percentages are reported with 95% bootstrapped CIs.",
+          "code_does": "Computes condition means of per-participant percentages with 1000-draw percentile bootstrap CIs.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 827,
+              "line_end": 831,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "The Chinese-condition effect is estimated on Chinese-condition trials.",
+          "code_does": "Subsets chinese_data to condition == 'chinese' for the Chinese model and the bootstrapped condition means.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 844,
+              "line_end": 848,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p11.s21",
+          "quote": "This was the case for size of the overall ‘like me’ effect, reported as 𝛽 = 0.18 (0.04), z = 5.0, p < 0.001,",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p11.s20",
+          "quote": "we were unable to locate the code necessary to reproduce some of the values reported in the paper and therefore had to write the code ourselves to check these numbers.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p17.s3",
+          "quote": "A ‘like-me’ effect in the Chinese condition is observed in 56.2% of trials ([53.8–59.0], ff = 0.23 (0.06), z = 4.1, p < 0.001) including neutral names.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+          "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+          "line_start": 827,
+          "line_end": 863,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "title": "Rating studies: test of grammatical construction on 'like me' effect size (chi-square)",
+      "paper_description": "A model-comparison chi-square test of whether the 'like me' effect varies across the three grammatical constructions (df = 2), with a regression of the form LikeMe ~ 1 + Grammatical Frame + (1|subject) + (1|event) on Studies 1–3. Reported χ2(2) = 0.65, P = 0.721. The reproduction got χ2 = 2.4272, p = 0.4886.",
+      "status": "differs",
+      "differing_dimensions": [
+        "coding",
+        "test"
+      ],
+      "summary": "The 'Test of grammar' section compares two linear mixed models (lmer), with and without syntax, using anova, on Studies 1–3 data (Asian participants excluded). The code tries to merge 'active' into 'transitive' with ifelse on a factor. That returns the string 'transitive' for active rows but integer level codes for the rest, so the predictor ends up with four levels instead of the three constructions described. This fits the reproduced p = 0.4886, which corresponds to df = 3 rather than df = 2. The random intercept is on verb rather than on event as in the stated formula.",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "differs",
+          "dimension": "coding",
+          "paper_says": "Grammatical frame has three constructions (conjoined, active transitive, passive), giving a chi-square on 2 df.",
+          "code_does": "syntax is a factor (levels active, conjoined, passive, transitive). ifelse on that factor gives 'transitive' for active rows and integer codes ('2', '3', '4') for the others. The Study 3 active rows therefore are not merged with the Study 1–2 transitive rows, leaving four levels and a 3-df test.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p12.s10",
+              "quote": "(𝜒 2 (2) = 0.65, P = 0.721)",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 67,
+              "line_end": 68,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 1023,
+              "line_end": 1024,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "A chi-square model comparison testing the grammatical frame in a mixed regression.",
+          "code_does": "Likelihood-ratio comparison (anova) of nested lmer models with and without syntax.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 1027,
+              "line_end": 1031,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "The syntax effect is analysed across the first three studies.",
+          "code_does": "Uses the combined data with Asian (Study 4) participants filtered out, leaving Studies 1–3.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 1024,
+              "line_end": 1024,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [
+        {
+          "status": "differs",
+          "dimension": "parameter_model",
+          "paper_says": "Random intercepts for subject and for event: (1|subject) + (1|event).",
+          "code_does": "Uses random intercepts for subject and verb. In these data, verb is the numbered image name (e.g. hug1), and event is derived from it by stripping the digits.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p13.s1",
+              "quote": "LikeMe ~ 1 + Grammatical Frame + (1|subject) + (1|event).",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 1023,
+              "line_end": 1023,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Preprocessing_original/Naming_Analysis/overall_memory_data_processing.r",
+              "sha256": "sha256:3029111924b42891ca589049441cdbad7c3eb54b8eda286ab679202bc7f67dee",
+              "line_start": 61,
+              "line_end": 63,
+              "verbatim": true
+            }
+          ],
+          "shared_difference_id": 1
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p12.s10",
+          "quote": "the sizes of the like me effects varied only minimally across the grammatical constructions that we had tested (𝜒 2 (2) = 0.65, P = 0.721).",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p12.s13",
+          "quote": "Our understanding of the code is that the “Test of grammar” section (from line 1022 of the authors’ OSF_Analyses.R script) best corresponds to this analysis.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p13.s1",
+          "quote": "We analysed the effect of syntax across the first three studies using a regression of the form LikeMe ~ 1 + Grammatical Frame + (1|subject) + (1|event).",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+          "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+          "line_start": 1022,
+          "line_end": 1031,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "title": "Rating studies: rated agency and rated identification across grammatical constructions (chi-square)",
+      "paper_description": "Likelihood-ratio (chi-square) model comparisons testing whether rated agency (Agency Rating Study) and rated identification (Empathy Rating Study) vary by grammatical construction. The original reports both χ2(2) > 200, P < .001. The reproduction obtained 201.99 for agency and 820.96 for identification.",
+      "status": "differs",
+      "differing_dimensions": [
+        "parameter_model"
+      ],
+      "summary": "Both tests are in OSF_Analyses.r. Each one compares a mixed model that includes construction (condition) with a model that leaves it out. For agency, the two models differ only in the fixed effect of condition. Condition has three levels (transitive, conjoined, passive), which gives the stated 2 degrees of freedom. The agency models also include test_part (causation vs volition) as a covariate, which the paper does not mention. For identification (empathy), the null model drops the fixed effect of condition and also the by-subject random slope for condition. That comparison therefore has more than 2 degrees of freedom (2 fixed plus 5 random-effect parameters), which contradicts the reported χ2(2). The paper also says the agency test used 'transitive and conjoint sentences', but the code adds passive ratings to the data. Only that three-level version fits the 2-df report.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Chi-square tests of whether ratings vary by grammatical construction.",
+          "code_does": "Fits linear mixed models and compares the models with and without construction using anova, which gives a likelihood-ratio chi-square.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p12.s11",
+              "quote": "both 𝜒 2 (2) > 200, P < 0.001",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 928,
+              "line_end": 928,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "differs",
+          "dimension": "parameter_model",
+          "paper_says": "Both tests are 2-df chi-square tests, i.e. the compared models differ only in the construction effect (3 levels).",
+          "code_does": "The agency comparison differs only in the condition fixed effect (2 df). The empathy comparison's null model also removes the by-subject random slopes for condition. The likelihood-ratio test therefore has about 7 df, not 2.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p12.s11",
+              "quote": "both 𝜒 2 (2) > 200, P < 0.001",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 937,
+              "line_end": 942,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "unclear",
+          "dimension": "sample",
+          "paper_says": "The agency chi-square is described as coming from the Agency Rating Study on 'transitive and conjoint sentences'. Elsewhere the rating studies are said to be combined across three studies.",
+          "code_does": "The agency data are the transitive/conjoined rating file bound together with the passive rating file, so condition has three levels.",
+          "note": "The paper's parenthetical suggests only transitive and conjoined ratings, but the reported 2 df requires three construction levels, which matches the code's inclusion of passive ratings. Whether the passive study is meant to be part of the reported agency test would decide the match.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p12.s15",
+              "quote": "201.99 for the rated agency (transitive and conjoint sentences)",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 79,
+              "line_end": 84,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p12.s11",
+          "quote": "Rated agency and rated identification, by contrast, strongly varied based upon the grammatical constructions (both 𝜒 2 (2) > 200, P < 0.001)",
+          "verbatim": false
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p12.s15",
+          "quote": "We were able to reproduce the second chi-square value in the quoted paragraph above as 201.99 for the rated agency (transitive and conjoint sentences) and 820.96 for the rated identification",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+          "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+          "line_start": 916,
+          "line_end": 928,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+          "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+          "line_start": 937,
+          "line_end": 942,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "title": "Multi-study analysis: effect of grammatical frame across Studies 1–3",
+      "paper_description": "A mixed-effects regression on pooled data from Studies 1–3 testing whether grammatical frame (syntax) affects the 'like me' effect: LikeMe ~ 1 + Grammatical Frame + (1|subject) + (1|event).",
+      "status": "differs",
+      "differing_dimensions": [
+        "test"
+      ],
+      "summary": "The 'Test of grammar' block in OSF_Analyses.r fits the like-me outcome on syntax, with random intercepts for subject and for an item factor. It excludes the Chinese (Asian) participants, so only Studies 1–3 are used, and it merges 'active' with 'transitive'. The fixed-effect structure and the sample match the paper. However, the item random intercept is grouped by verb, not event. In the English data, verb is the specific picture (e.g. a verb name plus a number), while event is the verb with the digits removed. That contradicts the stated (1|event). The model is a linear mixed model (lmer) on the binary outcome; the paper only says 'regression'.",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The outcome is the like-me effect and the predictor is grammatical frame.",
+          "code_does": "The outcome is OverallLikeMe and the fixed predictor is syntax.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p13.s1",
+              "quote": "LikeMe ~ 1 + Grammatical Frame",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 1023,
+              "line_end": 1023,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "A mixed-effects regression; no link function is specified.",
+          "code_does": "Fits a linear mixed-effects regression (lmer) and compares it with a model without syntax using anova.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p13.s1",
+              "quote": "using a regression of the form",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 1031,
+              "line_end": 1031,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Data pooled across the first three studies.",
+          "code_does": "Uses the pooled data after excluding Asian participants (the Chinese study), leaving Studies 1–3.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p13.s1",
+              "quote": "across the first three studies",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 1024,
+              "line_end": 1024,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [
+        {
+          "status": "differs",
+          "dimension": "parameter_model",
+          "paper_says": "Random intercepts for subject and for event.",
+          "code_does": "Random intercepts for subject and for verb. In the English data, verb is the numbered picture item, while event is the verb with digits removed and is used elsewhere in the code as the event factor.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p13.s1",
+              "quote": "(1|subject) + (1|event)",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 1023,
+              "line_end": 1024,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Preprocessing_original/Naming_Analysis/overall_memory_data_processing.r",
+              "sha256": "sha256:3029111924b42891ca589049441cdbad7c3eb54b8eda286ab679202bc7f67dee",
+              "line_start": 61,
+              "line_end": 63,
+              "verbatim": true
+            }
+          ],
+          "shared_difference_id": 1
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p13.s1",
+          "quote": "We analysed the effect of syntax across the first three studies using a regression of the form LikeMe ~ 1 + Grammatical Frame + (1|subject) + (1|event).",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+          "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+          "line_start": 1022,
+          "line_end": 1031,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D11",
+      "title": "Main omnibus analyses: participant gender × race on 'like me' (separate gender and race trial models)",
+      "paper_description": "Omnibus mixed-effects regressions on pooled production data: LikeMe ~ 1 + Participant Gender × Participant Race + (1|subject) + (1 + Participant Gender × Participant Race|event). Predictors are contrast coded, and separate models are fit to race trials and gender trials.",
+      "status": "differs",
+      "differing_dimensions": [
+        "parameter_model"
+      ],
+      "summary": "The code fits binomial mixed models of OverallLikeMe on the participant gender × race interaction, separately for gender trials and race trials. It uses the pooled data, which include the Chinese study, so race has three levels. Gender and race use centred treatment contrasts, which matches 'contrast coded'. However, the only random effect is a by-subject intercept. The by-event random intercept and the gender × race slopes described in the paper are absent, and a code comment says they were removed for convergence. This contradicts the stated model and the reproduction's claim that the code matches the paper.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The outcome is the like-me effect, with predictors participant gender, participant race and their interaction.",
+          "code_does": "OverallLikeMe regressed on ppt_gender*ppt_race.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 1001,
+              "line_end": 1001,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "coding",
+          "paper_says": "Predictors were contrast coded.",
+          "code_does": "Race (3 levels) uses treatment contrasts centred by subtracting 1/3, and gender uses treatment contrasts centred by subtracting 1/2.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 984,
+              "line_end": 994,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Mixed-effects regressions of a binary like-me outcome.",
+          "code_does": "Binomial generalised linear mixed models (glmer).",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 996,
+              "line_end": 997,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "differs",
+          "dimension": "parameter_model",
+          "paper_says": "A by-subject random intercept, plus by-event random intercepts and random slopes for participant gender × race.",
+          "code_does": "Only a by-subject random intercept. All by-event random effects are dropped, and a comment says this was done for convergence.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p13.s2",
+              "quote": "(1|subject) + (1 + Participant Gender × Participant Race|event)",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 996,
+              "line_end": 997,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Separate models for race trials and for gender trials.",
+          "code_does": "Subsets the pooled data to gender trials and to race trials for the two models.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 997,
+              "line_end": 1002,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p13.s2",
+          "quote": "The main omnibus analyses used mixed-effects regressions of the form LikeMe ~ 1 + Participant Gender × Participant Race + (1|subject) + (1 + Participant Gender × Participant Race|event).",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p13.s3",
+          "quote": "Predictors were contrast coded, and separate models were fit to the race and gender trials.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+          "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+          "line_start": 982,
+          "line_end": 1003,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D12",
+      "title": "Trial type analysis across all four production studies",
+      "paper_description": "A mixed-effects logistic regression on data from all four production studies testing whether the 'like me' effect differs between gender-focused and race-focused trials: LikeMe ~ 1 + Trial Type + (1 + Trial Type|subject) + (1 + Trial Type|event).",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "OSF_Analyses.r fits a binomial mixed model of OverallLikeMe on TrialType (race vs gender trials). It has random intercepts and TrialType slopes for both subject and event, matching the paper's formula. The data combine Studies 1–3 with the Chinese study, i.e. all four production studies. No discrepancies were found.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "coding",
+          "paper_says": "Trial type has two levels: gender-focused vs race-focused.",
+          "code_does": "TrialType is recoded to a two-level ordered factor (Race Trials, Gender Trials).",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 948,
+              "line_end": 949,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "A mixed-effects regression of the binary like-me outcome.",
+          "code_does": "A binomial generalised linear mixed model (glmer).",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 1019,
+              "line_end": 1019,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "parameter_model",
+          "paper_says": "A fixed effect of trial type, with by-subject and by-event random intercepts and trial-type slopes.",
+          "code_does": "Same structure: TrialType fixed effect, with (1+TrialType|subject) and (1+TrialType|event).",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 1018,
+              "line_end": 1018,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Data from all four production studies.",
+          "code_does": "Uses data_for_groups, which binds the English Studies 1–3 data with the Chinese study data.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 111,
+              "line_end": 113,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p13.s4",
+          "quote": "The analysis of trial type (using data from all four production studies) had the form LikeMe ~ 1 + Trial Type [Gender versus Race-focused] + (1 + Trial Type|subject) + (1 + Trial Type|event)",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+          "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+          "line_start": 1018,
+          "line_end": 1020,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D13",
+      "title": "Reproduction of all statistical plots in the original paper",
+      "paper_description": "The reproduction reports that every plot in the original paper could be reproduced, including the figures of mean per-participant 'like me' percentages with 95% bootstrapped confidence intervals by study, construction, language condition and demographic group. The bootstrapped intervals differed slightly from the published ones.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The original plotting code is in OSF_Analyses.r. It averages the 'like me' outcome per participant as a percentage and then averages across participants by trial type, construction and study (or by language condition, or by demographic group). It computes 2.5% and 97.5% quantiles from a 1,000-resample bootstrap and draws dot-and-interval plots, which are combined into the multi-panel figures. This matches the paper's description of 95% bootstrapped CIs. The reproduction's own plotting script (OSF_Analyses_reproduction.qmd) is not among the supplied files, so only the original code path can be checked.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "inference",
+          "paper_says": "The plotted intervals are 95% bootstrapped confidence intervals.",
+          "code_does": "The helper functions take the 2.5% and 97.5% quantiles of 1,000 bootstrap resamples of the mean, and the plots draw these as interval ranges.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p10.s9",
+              "quote": "a slight change in the numbers of the 95% bootstrapped confidence intervals",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 33,
+              "line_end": 36,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "The plots show mean 'like me' percentages.",
+          "code_does": "The binary 'like me' outcome is averaged within each participant, multiplied by 100, and then averaged across participants before plotting.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p2.s8",
+              "quote": "Although the overall ‘like me’ effect was small, with mean values of around 55%",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+              "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+              "line_start": 144,
+              "line_end": 148,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p10.s7",
+          "quote": "We were also able to successfully reproduce all of the plots presented in the paper (see OSF_Analyses_reproduction.qmd).",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p10.s9",
+          "quote": "The only noticeable difference was a slight change in the numbers of the 95% bootstrapped confidence intervals with a maximal difference of ±0.2",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+          "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+          "line_start": 144,
+          "line_end": 152,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+          "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+          "line_start": 244,
+          "line_end": 249,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+          "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+          "line_start": 611,
+          "line_end": 616,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D14",
+      "title": "Robustness check 1: Study 2 preregistered 'like me' models (Table 2)",
+      "paper_description": "The preregistered Study 2 logistic mixed models (Like Me ~ Participant Gender * Participant Race with subject and event random effects) were fitted separately to gender and race trials. The full model did not converge. The event slopes were dropped and bobyqa was used, but the fits were still singular, so all random effects were removed. Table 2 reports race-trial odds ratios with 95% CIs and p-values (intercept OR = 1.21; no significant predictors) and Tjur's R2 = 0.000.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "Model fitting is not visible: the reproduction script that fits the preregistered Study 2 models is not among the supplied files. The article's Quarto file loads the saved, convergence-adjusted race-trial model and builds Table 2 with exponentiated coefficients (odds ratios), the intercept, participant gender, participant race and their interaction. This matches the reported predictors and the odds-ratio presentation. The random-effects simplification, the bobyqa optimizer, the emmeans marginal means, Tjur's R2 and the gender-trial model cannot be checked in the supplied code.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The predictors are participant gender, participant race and their interaction, and the outcome is the race 'like me' effect on race trials.",
+          "code_does": "The table labels for the loaded model are the intercept, participant gender, participant race and the gender-by-race interaction.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p14.s1",
+              "quote": "Participant gender ppt_genderwoman 0.99 0.94, 1.04 0.7 Participant race ppt_racewhite 1.00 0.95, 1.05 >0.9 Interaction gender:race",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R2_Article/article_like_me_biases.qmd",
+              "sha256": "sha256:efd042ad5f7f3e998d6187a26eb34fcfaff0538c72df1f933d0895922f169ce6",
+              "line_start": 299,
+              "line_end": 303,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "inference",
+          "paper_says": "The results are reported as odds ratios with 95% CIs and p-values.",
+          "code_does": "The regression table exponentiates the coefficients into odds ratios and uses the table function's default 95% confidence intervals and p-values.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p14.s1",
+              "quote": "Abbreviations: CI = Confidence Interval, OR = Odds Ratio",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R2_Article/article_like_me_biases.qmd",
+              "sha256": "sha256:efd042ad5f7f3e998d6187a26eb34fcfaff0538c72df1f933d0895922f169ce6",
+              "line_start": 293,
+              "line_end": 297,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p13.s9",
+          "quote": "For Study 2, we fitted the following models to the gender trial data and the race trial subsets separately, as preregistered",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p14.s1",
+          "quote": "Table 2: Study 2 Results of the preregistered ‘Like me’ model for race trials (convergenceadjusted) Characteristic OR 95% CI p-value Intercept 1.21 1.15, 1.27 <0.001",
+          "verbatim": false
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p14.s3",
+          "quote": "Only after removing all random effects did the models converge with no singularity warning.",
+          "verbatim": false
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/026/R2_Article/article_like_me_biases.qmd",
+          "sha256": "sha256:efd042ad5f7f3e998d6187a26eb34fcfaff0538c72df1f933d0895922f169ce6",
+          "line_start": 289,
+          "line_end": 303,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D15",
+      "title": "Robustness check 2: Study 3 preregistered gender and race 'like me' models (Table 3)",
+      "paper_description": "The preregistered Study 3 logistic mixed models were fitted: Like Me Gender ~ Participant Gender * Syntax + (1 + Syntax|Subject) + (1 + Participant Gender|Event), plus the analogous race model. They converged only with bobyqa and gave singular fits. A variant without the event random effect was also fitted. Table 3 compares these models with the original results (gender 55.9%, β = 0.28; race 51.2%, p ≈ 0.086).",
+      "status": "not_found_in_code",
+      "differing_dimensions": [],
+      "summary": "None of the supplied scripts implement the preregistered Study 3 models or the variant without the event random effect. The original analysis script fits only syntax-only models for Study 3, and Table 3 in the article is typed in by hand rather than generated by code. The reproduction analysis scripts (e.g., OSF_Analyses_reproduction.qmd) were left out because of size limits, so the implementation may be in those omitted files.",
+      "shared_difference_ids": [],
+      "dimensions": [],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p15.s1",
+          "quote": "For Study 3 we performed a robustness check by computing the preregistered models using the original data.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p15.s9",
+          "quote": "The maximal preregistered models only converged when using the “bobyqa” optimizer and produced boundary (singular) fit warnings",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": []
+    },
+    {
+      "id": "D16",
+      "title": "Robustness check 3: Study 4 'like me' model excluding two potentially gender-neutral Chinese names",
+      "paper_description": "The original Study 4 'like me' analysis was re-run on a subset that excludes the names Hope and Beth. The Chinese-condition 'like me' effect rose from 56.2% to 57.7% of trials ([54.8–61.2], β = 0.290 (0.064), z = 4.544, p < .001).",
+      "status": "not_found_in_code",
+      "differing_dimensions": [],
+      "summary": "No supplied script filters out the names Hope and Beth or re-fits the Study 4 'like me' model on such a subset. The original script fits intercept-only 'like me' models for the Chinese condition on the full data only. The reproduction scripts for this check (e.g., OSF_Analyses_reproduction.qmd, Process_Chinese_Data_reproduction.qmd) were left out because of size limits, so the implementation may be in those omitted files.",
+      "shared_difference_ids": [],
+      "dimensions": [],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p16.s2",
+          "quote": "We therefore decided to rerun the authors’ original analysis for Study 4 with a subset of the data that excludes these two neutral names.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p17.s4",
+          "quote": "When we excluded the neutral names as part of our robustness check, this proportion increased to 57.7% of trials ([54.8-61.2], ff = 0.290 (0.064), z = 4.544, p < 0.001).",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": []
+    },
+    {
+      "id": "D17",
+      "title": "Robustness check 4a: memory naming RT model with demographic match as an ordered factor (Table 4)",
+      "paper_description": "The memory naming log-RT mixed model was re-fitted with the 'like me' feature predictor coded as an ordered factor (linear and quadratic contrasts) instead of as a numeric score, keeping by-participant random effects. Table 4 reports betas with 95% CIs, random-effect SDs and correlation, and residual SD. The paper says the predictor explains about 0.1% of the variance.",
+      "status": "unclear",
+      "differing_dimensions": [],
+      "summary": "The script that fits this model (overall_memory_analysis_reproduction.qmd) was omitted, so the fit itself cannot be seen. The supplied article Quarto file loads the saved model and tabulates it with 95% CIs on the log scale. Its labels show a by-participant random intercept, a random slope for the numeric LikeMeFeatureNumeric score and their correlation, which matches Table 4. The base model in the original analysis script is an lmer of log(rt) with the same random structure, so the model family matches. The central coding claim, an ordered-factor fixed effect, cannot be checked against the fitting call.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "unclear",
+          "dimension": "coding",
+          "paper_says": "The like-me feature predictor (-1/0/1) is entered as an ordered factor, giving linear and quadratic polynomial contrasts.",
+          "code_does": "Only a saved model object is loaded and tabulated. The call that converts the predictor to an ordered factor is in an omitted script and cannot be seen.",
+          "note": "The lmer call creating memory-ordinal-robustness-model.rds is in the omitted overall_memory_analysis_reproduction.qmd. Seeing whether it uses ordered(LikeMeFeatureNumeric) as the fixed effect would decide the match.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p17.s1",
+              "quote": "ordered(LikeMeFeatureNumeric).L 0.03 0.02, 0.04 ordered(LikeMeFeatureNumeric).Q -0.01 -0.02, 0.00",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R2_Article/article_like_me_biases.qmd",
+              "sha256": "sha256:efd042ad5f7f3e998d6187a26eb34fcfaff0538c72df1f933d0895922f169ce6",
+              "line_start": 374,
+              "line_end": 374,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "The reported linear mixed model of log response time was re-run with a different predictor coding.",
+          "code_does": "The reported model is an lmer of log(rt). The tabulated robustness model is a mixed model with an intercept of about 7.9 on the log scale, which is consistent with the same family.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p17.s7",
+              "quote": "hence we reran the reported model with the independent variable modelled as an ordered factor.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/overall_memory_analysis.R",
+              "sha256": "sha256:04ced8ff7889a3911f887d27bbb8a478f42eeffe66e70525ed60db81094d3ff2",
+              "line_start": 60,
+              "line_end": 61,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "parameter_model",
+          "paper_says": "Table 4 lists a by-participant random intercept SD, a random slope SD for LikeMeFeatureNumeric, their correlation and the residual SD.",
+          "code_does": "The table labels cover the id intercept SD, the id slope SD for the numeric LikeMeFeatureNumeric, the intercept–slope correlation and the residual SD. This matches the random structure in Table 4.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p17.s1",
+              "quote": "id SD (Intercept) 0.27 id SD.LikeMeFeatureNumeric 0.06 id cor (Intercept).LikeMeFeatureNumeric 0.11 Residual SD 0.43",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R2_Article/article_like_me_biases.qmd",
+              "sha256": "sha256:efd042ad5f7f3e998d6187a26eb34fcfaff0538c72df1f933d0895922f169ce6",
+              "line_start": 383,
+              "line_end": 387,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "inference",
+          "paper_says": "Betas are reported on the untransformed (log) scale with 95% confidence intervals.",
+          "code_does": "The model is tabulated with exponentiate set to FALSE and the default 95% CI.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R2_Article/article_like_me_biases.qmd",
+              "sha256": "sha256:efd042ad5f7f3e998d6187a26eb34fcfaff0538c72df1f933d0895922f169ce6",
+              "line_start": 379,
+              "line_end": 382,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p17.s7",
+          "quote": "We believe that this variable would be better modelled as an ordinal categorical variable, hence we reran the reported model with the independent variable modelled as an ordered factor.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p17.s1",
+          "quote": "Table 4: Summary of our robustness reproduction model with ordered factor predictor variable Characteristic Beta 95% CI Intercept 7.9 7.9, 7.9 ordered(LikeMeFeatureNumeric) ordered(LikeMeFeatureNumeric).L 0.03 0.02, 0.04",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/026/R2_Article/article_like_me_biases.qmd",
+          "sha256": "sha256:efd042ad5f7f3e998d6187a26eb34fcfaff0538c72df1f933d0895922f169ce6",
+          "line_start": 374,
+          "line_end": 387,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/overall_memory_analysis.R",
+          "sha256": "sha256:04ced8ff7889a3911f887d27bbb8a478f42eeffe66e70525ed60db81094d3ff2",
+          "line_start": 60,
+          "line_end": 61,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D18",
+      "title": "Memory naming task: descriptive statistics of response times for analysed trials",
+      "paper_description": "Quartiles, median and mean of response time for the trials in the memory naming analysis (correct first guesses, excluding strongly biased participants): Q1 = 1891, median = 2627, mean = 3663.39, Q3 = 4039.675 ms.",
+      "status": "unclear",
+      "differing_dimensions": [],
+      "summary": "The article Quarto file pulls the values inline from a saved summary object (rt_summary.rds). The code that computes that summary, including which trials it filters, is in an omitted reproduction script. Upstream preprocessing does exclude participants with orientation bias (and verbal-response exclusions) from the memory data. The original analysis applies the first-guess, correct-response and under-10 s filters. Whether the summary applies the same trial filter cannot be verified.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "unclear",
+          "dimension": "sample",
+          "paper_says": "The statistics cover the trials included in the analysis: first guesses only, correct responses only, participants with strong biases excluded (the analysis also used trials under 10 s).",
+          "code_does": "The summary object is loaded from disk. The filter used to build it is not visible. The original analysis filters first_guess, rt < 10000 and correct_response, and preprocessing removes orientation-biased participants.",
+          "note": "It is unknown whether rt_summary.rds was computed on the same filtered subset the model used (first guess, correct, rt < 10000). Seeing the omitted summary code would settle this.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p18.s2",
+              "quote": "first guesses only, correct responses only, and excluding participants with strong biases",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R2_Article/article_like_me_biases.qmd",
+              "sha256": "sha256:efd042ad5f7f3e998d6187a26eb34fcfaff0538c72df1f933d0895922f169ce6",
+              "line_start": 430,
+              "line_end": 430,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Preprocessing_original/Naming_Analysis/overall_memory_data_processing.r",
+              "sha256": "sha256:3029111924b42891ca589049441cdbad7c3eb54b8eda286ab679202bc7f67dee",
+              "line_start": 334,
+              "line_end": 337,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p18.s2",
+          "quote": "Below are the descriptive statistics of the response time variable for the trials that were included in this analysis (i.e. first guesses only, correct responses only, and excluding participants with strong biases).",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p18.s3",
+          "quote": "(Q1 = 1891 ms, median = 2627 ms, mean = 3663.3855765 ms, Q3 = 4039.675 ms).",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/026/R2_Article/article_like_me_biases.qmd",
+          "sha256": "sha256:efd042ad5f7f3e998d6187a26eb34fcfaff0538c72df1f933d0895922f169ce6",
+          "line_start": 429,
+          "line_end": 430,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D19",
+      "title": "Figures 1 and 2: response time across the four gender/race match conditions",
+      "paper_description": "Figure 1 reproduces the authors' unpublished plot of response time by the four match conditions, with mean crossbars and CIs and the axis cut at 4,500 ms (removing 366 points). Figure 2 shows boxplots of 'all the data points entered into the reported model'; the paper says its median pattern does not match the reported effect.",
+      "status": "differs",
+      "differing_dimensions": [
+        "transformation",
+        "sample"
+      ],
+      "summary": "Figure 1 matches the original plotting code. It jitters points, draws crossbars at condition means with within-subject normalised CIs, and limits the response-time axis to 1800–4500 ms. Figure 2 is built from the same saved object as Figure 1 (memory_subj_original.rds). In the original script that object holds per-participant mean RTs for each condition. So the boxplots show participant-level condition means, not the trial-level data that entered the model, and their medians are medians of participant means rather than medians of response times.",
+      "shared_difference_ids": [
+        2,
+        3
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "inference",
+          "paper_says": "Figure 1 shows condition means with confidence intervals.",
+          "code_does": "Figure 1 draws crossbars at each condition's rt.m with ±1.96 × within-subject normalised SE intervals, as in the original plot.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R2_Article/article_like_me_biases.qmd",
+              "sha256": "sha256:efd042ad5f7f3e998d6187a26eb34fcfaff0538c72df1f933d0895922f169ce6",
+              "line_start": 466,
+              "line_end": 470,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/overall_memory_analysis.R",
+              "sha256": "sha256:04ced8ff7889a3911f887d27bbb8a478f42eeffe66e70525ed60db81094d3ff2",
+              "line_start": 76,
+              "line_end": 79,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "differs",
+          "dimension": "transformation",
+          "paper_says": "Figure 2 shows all the data points that entered the reported model (trial-level response times), and the paper discusses the median response-time pattern.",
+          "code_does": "Figure 2 plots rt.m from memory_subj_original.rds, the same object as Figure 1. In the original script that object holds response times averaged per participant and condition. The boxplots therefore show participant-level means, not the individual trials used in the model.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p18.s7",
+              "quote": "When we visualise all the data points entered into the reported model as boxplots",
+              "verbatim": true
+            },
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p18.s8",
+              "quote": "The pattern in median response time does not match the reported effect.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R2_Article/article_like_me_biases.qmd",
+              "sha256": "sha256:efd042ad5f7f3e998d6187a26eb34fcfaff0538c72df1f933d0895922f169ce6",
+              "line_start": 484,
+              "line_end": 490,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/overall_memory_analysis.R",
+              "sha256": "sha256:04ced8ff7889a3911f887d27bbb8a478f42eeffe66e70525ed60db81094d3ff2",
+              "line_start": 84,
+              "line_end": 87,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Figure 1 cuts the axis at 4,500 ms, dropping points above that value.",
+          "code_does": "Figure 1 sets the response-time axis limits to 1800–4500, as in the original plot. ggplot drops values outside those limits.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/026/R2_Article/article_like_me_biases.qmd",
+              "sha256": "sha256:efd042ad5f7f3e998d6187a26eb34fcfaff0538c72df1f933d0895922f169ce6",
+              "line_start": 464,
+              "line_end": 464,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/overall_memory_analysis.R",
+              "sha256": "sha256:04ced8ff7889a3911f887d27bbb8a478f42eeffe66e70525ed60db81094d3ff2",
+              "line_start": 99,
+              "line_end": 99,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p18.s6",
+          "quote": "In fact, not all of this variation is visible as the plot cuts the x-axis off at 4,500 ms, thereby removing 366 data points.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p18.s7",
+          "quote": "When we visualise all the data points entered into the reported model as boxplots, a rather different picture emerges (see Figure 2).",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/026/R2_Article/article_like_me_biases.qmd",
+          "sha256": "sha256:efd042ad5f7f3e998d6187a26eb34fcfaff0538c72df1f933d0895922f169ce6",
+          "line_start": 450,
+          "line_end": 472,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/026/R2_Article/article_like_me_biases.qmd",
+          "sha256": "sha256:efd042ad5f7f3e998d6187a26eb34fcfaff0538c72df1f933d0895922f169ce6",
+          "line_start": 484,
+          "line_end": 498,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D20",
+      "title": "Robustness check 4b: memory naming RT model and condition means with a 6 s cut-off (Table 5)",
+      "paper_description": "The memory naming analysis was re-run with a 6 s response-time cut-off instead of 10 s. The model gives β = 0.017077 (0.003973), t(613) = 4.298, p = 0.00002, N = 12311, marginal/conditional R2 = 0.001/0.282. Condition means with bootstrapped CIs and between-condition differences are smaller than the original but remain significant.",
+      "status": "not_found_in_code",
+      "differing_dimensions": [],
+      "summary": "None of the supplied scripts fits a model or computes condition means with a 6 s cut-off. The original analysis uses only rt < 10000, and Table 5 in the article Quarto file is hard-coded markdown. This check was probably implemented in the omitted overall_memory_analysis_reproduction.qmd, which exceeded the code budget, so absence here does not mean the analysis is missing from the package.",
+      "shared_difference_ids": [],
+      "dimensions": [],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p19.s1",
+          "quote": "we reran the analysis with a more conservative cut-off point of 6 s than that of 10 s preregistered and applied by the authors (corresponding to 91% of the trials analysed by authors)",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p20.s1",
+          "quote": "𝛽 = 0.017077 (0.003973) t(613) = 4.298 p = 0.00002",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": []
+    }
+  ],
+  "data_corrections": [
+    {
+      "description": "In the Chinese-study raw data, the script overwrites one participant's language condition to 'chinese' under a comment that it corrects a coding error.",
+      "question": "What was the coding error for this participant's language condition, and how was the correct value confirmed?",
+      "paper_disclosure": "Not described in the supplied paper text.",
+      "code_evidence": [
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Preprocessing_original/Chinese_Study/Process_Chinese_Data.R",
+          "sha256": "sha256:9f1cd400683a8948d56309dbedc224580bd4ade3a2c51b09e9a3fda9a38e92f6",
+          "line_start": 44,
+          "line_end": 45,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "description": "Participant race is set to 'asian' for every row of the Chinese-study raw data 'just in case of coding error', which replaces whatever the logged value was.",
+      "question": "Were any logged race values in the Chinese-study raw files different from 'asian', and if so, how many?",
+      "paper_disclosure": "Not described in the supplied paper text.",
+      "code_evidence": [
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Preprocessing_original/Chinese_Study/Process_Chinese_Data.R",
+          "sha256": "sha256:9f1cd400683a8948d56309dbedc224580bd4ade3a2c51b09e9a3fda9a38e92f6",
+          "line_start": 40,
+          "line_end": 42,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "description": "The Chinese-study raw files are read from a folder named 'data_edited_for_spelling', which suggests manual edits. The report mentions spelling corrections only for Studies 1–3.",
+      "question": "What manual spelling edits were made to the Chinese-study raw files, and is a record of them or the unedited data available?",
+      "paper_disclosure": "Not described in the supplied paper text.",
+      "code_evidence": [
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Preprocessing_original/Chinese_Study/Process_Chinese_Data.R",
+          "sha256": "sha256:9f1cd400683a8948d56309dbedc224580bd4ade3a2c51b09e9a3fda9a38e92f6",
+          "line_start": 39,
+          "line_end": 39,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "description": "A comment in the Empathy preprocessing script says two participants completed the study twice and that their second completions should be removed. The main pipeline does not remove them. Only the pilot model excludes hard-coded file paths, and those paths point to a different folder from the one the data are read from.",
+      "question": "Were the duplicate completions removed from the empathy analysis dataset, and if so, where in the processing did that happen?",
+      "paper_disclosure": "Not described in the supplied paper text.",
+      "code_evidence": [
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Preprocessing_original/EmpathyStudy/process_data.R",
+          "sha256": "sha256:507d8c46256e365df7623ee79e1c1b5938e55147f1078702eced5adeb20acab7",
+          "line_start": 42,
+          "line_end": 43,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Preprocessing_original/EmpathyStudy/process_data.R",
+          "sha256": "sha256:507d8c46256e365df7623ee79e1c1b5938e55147f1078702eced5adeb20acab7",
+          "line_start": 100,
+          "line_end": 101,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "description": "In the passive rating study, trials whose response is an empty quoted string are dropped under a comment calling them 'weird trials with odd responses'. This points to a logging fault that the report does not mention.",
+      "question": "What caused the empty responses in the passive rating data, and how many trials or participants did they affect?",
+      "paper_disclosure": "Not described in the supplied paper text.",
+      "code_evidence": [
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Preprocessing_original/RatingsStudy_Passive/process_data.R",
+          "sha256": "sha256:81b826c74a184d0ad80d53d57161bd49bdfc6428674a5d8e722bc05129f683c3",
+          "line_start": 50,
+          "line_end": 51,
+          "verbatim": true
+        }
+      ]
+    }
+  ],
+  "code_only": [
+    {
+      "id": "C01",
+      "title": "Separate memory RT models for race match, gender match and full match",
+      "kind": "variant",
+      "description": "Besides the numeric demographic-match model, the memory analysis fits three more linear mixed models of log response time: one each for race match alone, gender match alone, and full match (race and gender). The report quotes these from the preregistration but reports only the numeric graded-match model.",
+      "code_evidence": [
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/overall_memory_analysis.R",
+          "sha256": "sha256:04ced8ff7889a3911f887d27bbb8a478f42eeffe66e70525ed60db81094d3ff2",
+          "line_start": 51,
+          "line_end": 56,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "title": "Likelihood-ratio test of the numeric memory model against a random-intercept-only base model",
+      "kind": "variant",
+      "dimension": "inference",
+      "description": "The numeric match model is compared by anova with a base model that has neither the fixed effect nor the random slope. This gives a likelihood-ratio chi-square that the report does not mention.",
+      "code_evidence": [
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/overall_memory_analysis.R",
+          "sha256": "sha256:04ced8ff7889a3911f887d27bbb8a478f42eeffe66e70525ed60db81094d3ff2",
+          "line_start": 60,
+          "line_end": 66,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "title": "Exploratory memory response-time analysis for the Chinese study",
+      "kind": "analysis",
+      "description": "A separate script fits mixed models of log response time on race match, gender match and full match for memory-task data from the Chinese study, and computes condition means. The report describes no memory analysis for Study 4.",
+      "code_evidence": [
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/chinese_memory.r",
+          "sha256": "sha256:8b7be038a2d12ca02819bdab825f542d0658a57c8f426574e3c5dca36a1e9668",
+          "line_start": 38,
+          "line_end": 51,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "title": "Study 4 'like me' models split by participant gender",
+      "kind": "variant",
+      "description": "Logistic mixed models with language condition as a predictor are fitted separately to male and female participants in the Chinese study. The report describes only the overall, per-condition and language-comparison results.",
+      "code_evidence": [
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+          "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+          "line_start": 852,
+          "line_end": 863,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "title": "Tests of agency ratings against zero for each construction",
+      "kind": "analysis",
+      "description": "For conjoined, transitive and passive sentences separately, an intercept model of averaged agency scores is compared with a no-intercept model. This tests whether first-mentioned agency differs from zero within each construction. The report does not describe these tests.",
+      "code_evidence": [
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+          "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+          "line_start": 890,
+          "line_end": 913,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "title": "Construction × rating-type interaction model for agency ratings",
+      "kind": "variant",
+      "dimension": "parameter_model",
+      "description": "Before the reported construction comparison, the script fits a model with a construction × test_part (causation vs volition) interaction, using contrast-coded test_part and random slopes. The report mentions only the chi-square for construction.",
+      "code_evidence": [
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+          "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+          "line_start": 916,
+          "line_end": 921,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "title": "Intercept-only model for Black women on gender trials (omnibus data)",
+      "kind": "variant",
+      "dimension": "sample",
+      "description": "An extra subgroup logistic model tests the 'like me' intercept for Black women on gender trials in the pooled data. The report does not describe it.",
+      "code_evidence": [
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Analysis_original/OSF_Analyses.r",
+          "sha256": "sha256:f12b2cf717011e5938239ea2810cd47294a25cc47fd323ceb4f2908455208770",
+          "line_start": 1007,
+          "line_end": 1009,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "title": "Pilot empathy model in the Empathy preprocessing script",
+      "kind": "analysis",
+      "description": "The Empathy preprocessing script also fits a linear mixed model of responses by construction with by-participant random slopes. It excludes a hard-coded set of pilot files instead of the catch-trial exclusions, and it is separate from the reported empathy analysis in OSF_Analyses.r.",
+      "code_evidence": [
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Preprocessing_original/EmpathyStudy/process_data.R",
+          "sha256": "sha256:507d8c46256e365df7623ee79e1c1b5938e55147f1078702eced5adeb20acab7",
+          "line_start": 100,
+          "line_end": 101,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "title": "Chinese-study cut-off for invalid trials does not match its comment",
+      "kind": "step",
+      "dimension": "sample",
+      "description": "In the Chinese study, a participant is excluded if more than 32 of their 90 trials are invalid (about 36%). The comments describe the rule as more than 50% invalid, or at least 40 valid trials. The report does not describe this rule.",
+      "code_evidence": [
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Preprocessing_original/Chinese_Study/Process_Chinese_Data.R",
+          "sha256": "sha256:9f1cd400683a8948d56309dbedc224580bd4ade3a2c51b09e9a3fda9a38e92f6",
+          "line_start": 143,
+          "line_end": 150,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "title": "Passive rating study catch-trial scoring has an unreachable 'incorrect' branch",
+      "kind": "step",
+      "dimension": "sample",
+      "description": "In the passive rating study, the last rule in the catch-trial scoring repeats an earlier condition ('verb != drive') instead of the 'drive' case. As a result, volition ratings below 5 on the 'drive' item are never marked incorrect. This affects who is excluded for failing catch trials, and the report does not describe it.",
+      "code_evidence": [
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Preprocessing_original/RatingsStudy_Passive/process_data.R",
+          "sha256": "sha256:81b826c74a184d0ad80d53d57161bd49bdfc6428674a5d8e722bc05129f683c3",
+          "line_start": 76,
+          "line_end": 86,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C11",
+      "title": "Study 2 production data: conjoined trials without 'each' removed",
+      "kind": "step",
+      "dimension": "sample",
+      "description": "In the Study 2 processing, conjoined-sentence trials whose response lacks the word 'each' are marked incomplete and removed from the production data, in addition to the other invalid-trial rules. The report does not describe this.",
+      "code_evidence": [
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Preprocessing_original/Naming_Analysis/overall_memory_data_processing.r",
+          "sha256": "sha256:3029111924b42891ca589049441cdbad7c3eb54b8eda286ab679202bc7f67dee",
+          "line_start": 396,
+          "line_end": 397,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/026/R_scripts/scripts_and_data_original/Data_Preprocessing_original/Naming_Analysis/overall_memory_data_processing.r",
+          "sha256": "sha256:3029111924b42891ca589049441cdbad7c3eb54b8eda286ab679202bc7f67dee",
+          "line_start": 468,
+          "line_end": 468,
+          "verbatim": true
+        }
+      ]
+    }
+  ]
+}
