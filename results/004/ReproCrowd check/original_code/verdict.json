@@ -1,0 +1,498 @@
+{
+  "schema_version": "2.2",
+  "policy": "reprocrowd-verdict/4",
+  "track": "original_code",
+  "judged_by": "Judged by AI",
+  "run_complete": true,
+  "required_scripts": 4,
+  "failed_required_scripts": 0,
+  "ai_blockers": [
+    {
+      "code": "not_computed_by_code",
+      "detail": "The bundle contains no plotting code. train.py and train_roberta.py only print mean/std accuracies and write results/*.json lists of per-run accuracies. make_bundle.sh (line 55) excludes the 'figures/' folder from the archive, so the code that drew Figures 1 and 2 was not shared. The original-study comparison values were digitised by hand (resource/webplotdigitizer, also excluded at line 57).",
+      "target_ids": [
+        "T001",
+        "T002"
+      ],
+      "origin": "assistant"
+    },
+    {
+      "code": "not_computed_by_code",
+      "detail": "The scripts never print or write corpus/participant counts. train.py prints only the candidate-pool sizes and mean/std accuracies. The number of EBG individuals, RJ participants after exclusion, and Special English participants are descriptive counts the code never outputs. utilities.TASKS lists 'special_english', but no analysis of it is reported and train.py prints no N.",
+      "target_ids": [
+        "T006",
+        "T022",
+        "T023"
+      ],
+      "origin": "assistant"
+    },
+    {
+      "code": "not_computed_by_code",
+      "detail": "The answer options for T008 (EBG, SVM) and T018 (RJ) include 'no difference', so the claim compares obfuscation with imitation statistically. No shared script runs that comparison. train.py runs each task in a separate invocation and prints only that task's mean/std accuracy per pool size. make_bundle.sh line 52 excludes nhst.py, the significance-testing script, from the bundle. Comparing two printed means would need an invented tolerance or test for 'no difference'.",
+      "target_ids": [
+        "T008",
+        "T018"
+      ],
+      "origin": "assistant"
+    },
+    {
+      "code": "not_computed_by_code",
+      "detail": "No shared script runs the Wilcoxon signed-rank tests, treatment-vs-control comparisons, Bonferroni adjustment or Cohen's d. make_bundle.sh line 52 explicitly excludes 'nhst.py' (the significance-testing script) from the bundle. The per-run accuracy lists in results/*.json are the inputs such a test would need, but the test code and its exact specification (pairing, alternative, effect-size formula) are not shared.",
+      "target_ids": [
+        "T009",
+        "T010",
+        "T011",
+        "T012",
+        "T013",
+        "T014",
+        "T016"
+      ],
+      "origin": "assistant"
+    },
+    {
+      "code": "not_computed_by_code",
+      "detail": "T017 (exploratory RoBERTa) compares control accuracy with every treatment at all matched candidate-pool sizes. train_roberta.py runs one corpus/task per invocation and prints only that task's mean/std per pool size. No shared script compares control with the treatments, and make_bundle.sh line 52 excludes nhst.py. Running it is also infeasible here. Every run calls wandb.init (it needs a logged-in wandb account or WANDB_MODE=offline), downloads roberta-base from the Hugging Face hub, and fine-tu",
+      "target_ids": [
+        "T017"
+      ],
+      "origin": "assistant"
+    },
+    {
+      "code": "not_computed_by_code",
+      "detail": "T019 asks for the round-trip translation route that lowers attribution accuracy most. train.py handles one task per invocation (E09 backtranslation_de, E10 backtranslation_ja, E11 backtranslation_de_ja, once with SVM and once with logistic regression). Each run prints only its own mean/std accuracy for each candidate-pool size. No shared script ranks the three routes, and none says which model or pool sizes decide 'best'. make_bundle.sh line 52 excludes nhst.py, and line 55 excludes figures/. Th",
+      "target_ids": [
+        "T019"
+      ],
+      "origin": "assistant"
+    },
+    {
+      "code": "not_computed_by_code",
+      "detail": "T021 is the conclusion's upper bound on accuracy with ten candidates under 'either manual strategy'. That bound summarises two separate train.py runs: E03 (rj obfuscation svm) and E06 (rj imitation svm). Each run prints only its own '10 authors: mean accuracy' line (already mapped for T004 and T003). No shared script takes the maximum or any other summary across the two strategies, and an extraction mapping cannot combine logs from two entrypoints. It is also unclear whether the conclusion's fig",
+      "target_ids": [
+        "T021"
+      ],
+      "origin": "assistant"
+    }
+  ],
+  "package_status": "failed_reproduction",
+  "reason": "Fewer than half of the checked results reproduced.",
+  "basis": {
+    "policy": "reprocrowd-verdict/4",
+    "compare_policy": "reprocrowd-compare/12",
+    "results_schema_sha256": "sha256:cb1c86462ceb0e833a2bbacf7a9b2f7d535c19b7173bd3e7373d536037a95c5d",
+    "target_set_sha256": "sha256:f305d211a42588a7d0a1f055e8d926f73b6b2c82de2474e25384c63e7e1c3580",
+    "original_code_sha256": "sha256:6a34b30ab4e08dfcdcfd9eaf5b2073c9c13c08855aa7b72258ce300945338936",
+    "attempt_job_id": "job-20270102-025421-a182",
+    "results_sha256": "sha256:7d8b9a9ef57eacc97f5eb63934e1df3cff3bcbb4bd4da03985865f307d34cbc9",
+    "created_at": "2027-01-02T03:11:55Z"
+  },
+  "total_targets": 23,
+  "disabled_targets": [],
+  "counts": {
+    "verified": 0,
+    "verified_within_rounding": 2,
+    "different_specification": 0,
+    "unverifiable_blocked": 17,
+    "failed_verification": 4
+  },
+  "figures_pending_visual": 0,
+  "provenance_counts": {
+    "approved_change": 6
+  },
+  "blockers": [],
+  "suggested_blockers": [
+    {
+      "code": "not_computed_by_code",
+      "detail": "The bundle contains no plotting code. train.py and train_roberta.py only print mean/std accuracies and write results/*.json lists of per-run accuracies. make_bundle.sh (line 55) excludes the 'figures/' folder from the archive, so the code that drew Figures 1 and 2 was not shared. The original-study comparison values were digitised by hand (resource/webplotdigitizer, also excluded at line 57).",
+      "target_ids": [
+        "T001",
+        "T002"
+      ],
+      "origin": "assistant"
+    },
+    {
+      "code": "not_computed_by_code",
+      "detail": "No shared script runs the Wilcoxon signed-rank tests, treatment-vs-control comparisons, Bonferroni adjustment or Cohen's d. make_bundle.sh line 52 explicitly excludes 'nhst.py' (the significance-testing script) from the bundle. The per-run accuracy lists in results/*.json are the inputs such a test would need, but the test code and its exact specification (pairing, alternative, effect-size formula) are not shared.",
+      "target_ids": [
+        "T009",
+        "T010",
+        "T011",
+        "T012",
+        "T013",
+        "T014",
+        "T016"
+      ],
+      "origin": "assistant"
+    },
+    {
+      "code": "not_computed_by_code",
+      "detail": "The scripts never print or write corpus/participant counts. train.py prints only the candidate-pool sizes and mean/std accuracies. The number of EBG individuals, RJ participants after exclusion, and Special English participants are descriptive counts the code never outputs. utilities.TASKS lists 'special_english', but no analysis of it is reported and train.py prints no N.",
+      "target_ids": [
+        "T006",
+        "T022",
+        "T023"
+      ],
+      "origin": "assistant"
+    },
+    {
+      "code": "not_computed_by_code",
+      "detail": "The answer options for T008 (EBG, SVM) and T018 (RJ) include 'no difference', so the claim compares obfuscation with imitation statistically. No shared script runs that comparison. train.py runs each task in a separate invocation and prints only that task's mean/std accuracy per pool size. make_bundle.sh line 52 excludes nhst.py, the significance-testing script, from the bundle. Comparing two printed means would need an invented tolerance or test for 'no difference'.",
+      "target_ids": [
+        "T008",
+        "T018"
+      ],
+      "origin": "assistant"
+    },
+    {
+      "code": "not_computed_by_code",
+      "detail": "T019 asks for the round-trip translation route that lowers attribution accuracy most. train.py handles one task per invocation (E09 backtranslation_de, E10 backtranslation_ja, E11 backtranslation_de_ja, once with SVM and once with logistic regression). Each run prints only its own mean/std accuracy for each candidate-pool size. No shared script ranks the three routes, and none says which model or pool sizes decide 'best'. make_bundle.sh line 52 excludes nhst.py, and line 55 excludes figures/. Th",
+      "target_ids": [
+        "T019"
+      ],
+      "origin": "assistant"
+    },
+    {
+      "code": "not_computed_by_code",
+      "detail": "T021 is the conclusion's upper bound on accuracy with ten candidates under 'either manual strategy'. That bound summarises two separate train.py runs: E03 (rj obfuscation svm) and E06 (rj imitation svm). Each run prints only its own '10 authors: mean accuracy' line (already mapped for T004 and T003). No shared script takes the maximum or any other summary across the two strategies, and an extraction mapping cannot combine logs from two entrypoints. It is also unclear whether the conclusion's fig",
+      "target_ids": [
+        "T021"
+      ],
+      "origin": "assistant"
+    },
+    {
+      "code": "not_computed_by_code",
+      "detail": "T017 (exploratory RoBERTa) compares control accuracy with every treatment at all matched candidate-pool sizes. train_roberta.py runs one corpus/task per invocation and prints only that task's mean/std per pool size. No shared script compares control with the treatments, and make_bundle.sh line 52 excludes nhst.py. Running it is also infeasible here. Every run calls wandb.init (it needs a logged-in wandb account or WANDB_MODE=offline), downloads roberta-base from the Hugging Face hub, and fine-tu",
+      "target_ids": [
+        "T017"
+      ],
+      "origin": "assistant"
+    },
+    {
+      "code": "not_computed_by_code",
+      "detail": "train.py only writes per-task accuracy JSON files and prints mean/std accuracies to stdout. The enabled runs (E03, E06, E07, E21) produce no figure files, and the EBG obfuscation/imitation, RoBERTa and logistic-regression results these figures need are not among the executed outputs.",
+      "target_ids": [
+        "T001",
+        "T002"
+      ],
+      "origin": "assistant"
+    },
+    {
+      "code": "not_computed_by_code",
+      "detail": "None of the executed train.py runs prints Wilcoxon signed-rank tests, treatment-vs-control pairwise comparisons, Bonferroni-adjusted p-values or Cohen's d. Their stdout only contains mean accuracy and std for each pool size, and the JSON files only hold raw per-trial accuracies.",
+      "target_ids": [
+        "T009",
+        "T010",
+        "T011",
+        "T012",
+        "T013"
+      ],
+      "origin": "assistant"
+    },
+    {
+      "code": "not_computed_by_code",
+      "detail": "train.py prints only the mean and standard deviation of accuracy for each candidate-pool size, and writes lists of per-run accuracies to JSON. It never computes Cohen's d for any treatment-vs-control comparison. The backtranslation treatments also have no enabled run, so the set of comparisons needed for a maximum is missing.",
+      "target_ids": [
+        "T014"
+      ],
+      "origin": "assistant"
+    },
+    {
+      "code": "not_computed_by_code",
+      "detail": "None of the enabled entrypoints runs the logistic regression (koppel512) model. All of them run SVM (writeprints-static), and train.py computes no Cohen's d in any case.",
+      "target_ids": [
+        "T016"
+      ],
+      "origin": "assistant"
+    },
+    {
+      "code": "not_computed_by_code",
+      "detail": "train.py supports only SVM and logistic regression. It has no RoBERTa model, and no RoBERTa output appears among the produced artifacts.",
+      "target_ids": [
+        "T017"
+      ],
+      "origin": "assistant"
+    },
+    {
+      "code": "not_computed_by_code",
+      "detail": "The stdout logs and result JSONs report only attribution accuracies. train.py never prints the number of RJ participants left after exclusion.",
+      "target_ids": [
+        "T022"
+      ],
+      "origin": "assistant"
+    },
+    {
+      "code": "not_computed_by_code",
+      "detail": "The Special English condition is not among the tasks train.py handles, and no produced output reports how many participants it had.",
+      "target_ids": [
+        "T023"
+      ],
+      "origin": "assistant"
+    }
+  ],
+  "confined": true,
+  "claim_determinism_status": "identical",
+  "claims": [
+    {
+      "judged_by": "Judged by AI",
+      "target_id": "T001",
+      "type": "figure",
+      "status": "unverifiable_blocked",
+      "reason": "not_computed_by_code: The bundle contains no plotting code. train.py and train_roberta.py only print mean/std accuracies and write results/*.json lists of per-run accuracies. make_bundle.sh (line 55) excludes the 'figures/' folder from the archive, so the code that drew Figures 1 and 2 was not shared. The original-study comparison values were digitised by hand (resource/webplotdigitizer, also excluded at line 57).",
+      "bound_satisfied": false,
+      "copied_from_workspace": false,
+      "blocker_code": "not_computed_by_code"
+    },
+    {
+      "judged_by": "Judged by AI",
+      "target_id": "T002",
+      "type": "figure",
+      "status": "unverifiable_blocked",
+      "reason": "not_computed_by_code: The bundle contains no plotting code. train.py and train_roberta.py only print mean/std accuracies and write results/*.json lists of per-run accuracies. make_bundle.sh (line 55) excludes the 'figures/' folder from the archive, so the code that drew Figures 1 and 2 was not shared. The original-study comparison values were digitised by hand (resource/webplotdigitizer, also excluded at line 57).",
+      "bound_satisfied": false,
+      "copied_from_workspace": false,
+      "blocker_code": "not_computed_by_code"
+    },
+    {
+      "judged_by": "Judged by AI",
+      "target_id": "T003",
+      "type": "number",
+      "status": "verified_within_rounding",
+      "reason": "Equal at the printed precision.",
+      "match_basis": "rounded",
+      "bound_satisfied": false,
+      "provenance": "approved_change",
+      "entrypoint": "E06",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:464738db929ae52f75b824fe03d2ccd2df8b2ed76602c84faddf1d49656f2a19",
+      "copied_from_workspace": false,
+      "observed_raw": "21.85",
+      "deviation": 0.6818181818181818
+    },
+    {
+      "judged_by": "Judged by AI",
+      "target_id": "T004",
+      "type": "number",
+      "status": "verified_within_rounding",
+      "reason": "Equal at the printed precision.",
+      "match_basis": "rounded",
+      "bound_satisfied": false,
+      "provenance": "approved_change",
+      "entrypoint": "E03",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:32983b7c2c74dd9813c95fb6fada41531130acbbfc39fa610fb949ae744027ec",
+      "copied_from_workspace": false,
+      "observed_raw": "14.42",
+      "deviation": 3.0
+    },
+    {
+      "judged_by": "Judged by AI",
+      "target_id": "T005",
+      "type": "number",
+      "status": "failed_verification",
+      "reason": "Did not reproduce in this environment. Off by 1 in the last digit.",
+      "bound_satisfied": false,
+      "provenance": "approved_change",
+      "entrypoint": "E07",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:8f69441700affc05b39879a2a5f278d266ee9d56a902eb94e1b0dfbd921a4350",
+      "copied_from_workspace": false,
+      "observed_raw": "35.91",
+      "deviation": 2.945945945945946
+    },
+    {
+      "judged_by": "Judged by AI",
+      "target_id": "T006",
+      "type": "number",
+      "status": "unverifiable_blocked",
+      "reason": "not_computed_by_code: The scripts never print or write corpus/participant counts. train.py prints only the candidate-pool sizes and mean/std accuracies. The number of EBG individuals, RJ participants after exclusion, and Special English participants are descriptive counts the code never outputs. utilities.TASKS lists 'special_english', but no analysis of it is reported and train.py prints no N.",
+      "bound_satisfied": false,
+      "copied_from_workspace": false,
+      "blocker_code": "not_computed_by_code"
+    },
+    {
+      "judged_by": "Judged by AI",
+      "target_id": "T007",
+      "type": "number",
+      "status": "failed_verification",
+      "reason": "Did not reproduce in this environment.",
+      "bound_satisfied": false,
+      "provenance": "approved_change",
+      "entrypoint": "E21",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:8345491cd09fa7ebadbd26adb74943d21e255539cc1dfaf8ad35549afde97375",
+      "copied_from_workspace": false,
+      "observed_raw": "82.87",
+      "deviation": 0.9378806333739342
+    },
+    {
+      "judged_by": "Judged by AI",
+      "target_id": "T008",
+      "type": "categorical",
+      "status": "unverifiable_blocked",
+      "reason": "not_computed_by_code: The answer options for T008 (EBG, SVM) and T018 (RJ) include 'no difference', so the claim compares obfuscation with imitation statistically. No shared script runs that comparison. train.py runs each task in a separate invocation and prints only that task's mean/std accuracy per pool size. make_bundle.sh line 52 excludes nhst.py, the significance-testing script, from the bundle. Comparing two printed means would need an invented tolerance or test for 'no difference'.",
+      "bound_satisfied": false,
+      "copied_from_workspace": false,
+      "blocker_code": "not_computed_by_code"
+    },
+    {
+      "judged_by": "Judged by AI",
+      "target_id": "T009",
+      "type": "categorical",
+      "status": "unverifiable_blocked",
+      "reason": "not_computed_by_code: No shared script runs the Wilcoxon signed-rank tests, treatment-vs-control comparisons, Bonferroni adjustment or Cohen's d. make_bundle.sh line 52 explicitly excludes 'nhst.py' (the significance-testing script) from the bundle. The per-run accuracy lists in results/*.json are the inputs such a test would need, but the test code and its exact specification (pairing, alternative, effect-size formula) are not shared.",
+      "bound_satisfied": false,
+      "copied_from_workspace": false,
+      "blocker_code": "not_computed_by_code"
+    },
+    {
+      "judged_by": "Judged by AI",
+      "target_id": "T010",
+      "type": "number",
+      "status": "unverifiable_blocked",
+      "reason": "not_computed_by_code: No shared script runs the Wilcoxon signed-rank tests, treatment-vs-control comparisons, Bonferroni adjustment or Cohen's d. make_bundle.sh line 52 explicitly excludes 'nhst.py' (the significance-testing script) from the bundle. The per-run accuracy lists in results/*.json are the inputs such a test would need, but the test code and its exact specification (pairing, alternative, effect-size formula) are not shared.",
+      "bound_satisfied": false,
+      "copied_from_workspace": false,
+      "blocker_code": "not_computed_by_code"
+    },
+    {
+      "judged_by": "Judged by AI",
+      "target_id": "T011",
+      "type": "number",
+      "status": "unverifiable_blocked",
+      "reason": "not_computed_by_code: No shared script runs the Wilcoxon signed-rank tests, treatment-vs-control comparisons, Bonferroni adjustment or Cohen's d. make_bundle.sh line 52 explicitly excludes 'nhst.py' (the significance-testing script) from the bundle. The per-run accuracy lists in results/*.json are the inputs such a test would need, but the test code and its exact specification (pairing, alternative, effect-size formula) are not shared.",
+      "bound_satisfied": false,
+      "copied_from_workspace": false,
+      "blocker_code": "not_computed_by_code"
+    },
+    {
+      "judged_by": "Judged by AI",
+      "target_id": "T012",
+      "type": "number",
+      "status": "unverifiable_blocked",
+      "reason": "not_computed_by_code: No shared script runs the Wilcoxon signed-rank tests, treatment-vs-control comparisons, Bonferroni adjustment or Cohen's d. make_bundle.sh line 52 explicitly excludes 'nhst.py' (the significance-testing script) from the bundle. The per-run accuracy lists in results/*.json are the inputs such a test would need, but the test code and its exact specification (pairing, alternative, effect-size formula) are not shared.",
+      "bound_satisfied": false,
+      "copied_from_workspace": false,
+      "blocker_code": "not_computed_by_code"
+    },
+    {
+      "judged_by": "Judged by AI",
+      "target_id": "T013",
+      "type": "number",
+      "status": "unverifiable_blocked",
+      "reason": "not_computed_by_code: No shared script runs the Wilcoxon signed-rank tests, treatment-vs-control comparisons, Bonferroni adjustment or Cohen's d. make_bundle.sh line 52 explicitly excludes 'nhst.py' (the significance-testing script) from the bundle. The per-run accuracy lists in results/*.json are the inputs such a test would need, but the test code and its exact specification (pairing, alternative, effect-size formula) are not shared.",
+      "bound_satisfied": false,
+      "copied_from_workspace": false,
+      "blocker_code": "not_computed_by_code"
+    },
+    {
+      "judged_by": "Judged by AI",
+      "target_id": "T014",
+      "type": "number",
+      "status": "unverifiable_blocked",
+      "reason": "not_computed_by_code: No shared script runs the Wilcoxon signed-rank tests, treatment-vs-control comparisons, Bonferroni adjustment or Cohen's d. make_bundle.sh line 52 explicitly excludes 'nhst.py' (the significance-testing script) from the bundle. The per-run accuracy lists in results/*.json are the inputs such a test would need, but the test code and its exact specification (pairing, alternative, effect-size formula) are not shared.",
+      "bound_satisfied": false,
+      "copied_from_workspace": false,
+      "blocker_code": "not_computed_by_code"
+    },
+    {
+      "judged_by": "Judged by AI",
+      "target_id": "T015",
+      "type": "number",
+      "status": "failed_verification",
+      "reason": "Did not reproduce in this environment. Off by 3 in the last digit.",
+      "bound_satisfied": false,
+      "provenance": "approved_change",
+      "entrypoint": "E03",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:32983b7c2c74dd9813c95fb6fada41531130acbbfc39fa610fb949ae744027ec",
+      "copied_from_workspace": false,
+      "observed_raw": "4.57",
+      "deviation": 6.27906976744186
+    },
+    {
+      "judged_by": "Judged by AI",
+      "target_id": "T016",
+      "type": "number",
+      "status": "unverifiable_blocked",
+      "reason": "not_computed_by_code: No shared script runs the Wilcoxon signed-rank tests, treatment-vs-control comparisons, Bonferroni adjustment or Cohen's d. make_bundle.sh line 52 explicitly excludes 'nhst.py' (the significance-testing script) from the bundle. The per-run accuracy lists in results/*.json are the inputs such a test would need, but the test code and its exact specification (pairing, alternative, effect-size formula) are not shared.",
+      "bound_satisfied": false,
+      "copied_from_workspace": false,
+      "blocker_code": "not_computed_by_code"
+    },
+    {
+      "judged_by": "Judged by AI",
+      "target_id": "T017",
+      "type": "categorical",
+      "status": "unverifiable_blocked",
+      "reason": "not_computed_by_code: T017 (exploratory RoBERTa) compares control accuracy with every treatment at all matched candidate-pool sizes. train_roberta.py runs one corpus/task per invocation and prints only that task's mean/std per pool size. No shared script compares control with the treatments, and make_bundle.sh line 52 excludes nhst.py. Running it is also infeasible here. Every run calls wandb.init (it needs a logged-in wandb account or WANDB_MODE=offline), downloads roberta-base from the Hugging Face hub, and fine-tu",
+      "bound_satisfied": false,
+      "copied_from_workspace": false,
+      "blocker_code": "not_computed_by_code"
+    },
+    {
+      "judged_by": "Judged by AI",
+      "target_id": "T018",
+      "type": "categorical",
+      "status": "unverifiable_blocked",
+      "reason": "not_computed_by_code: The answer options for T008 (EBG, SVM) and T018 (RJ) include 'no difference', so the claim compares obfuscation with imitation statistically. No shared script runs that comparison. train.py runs each task in a separate invocation and prints only that task's mean/std accuracy per pool size. make_bundle.sh line 52 excludes nhst.py, the significance-testing script, from the bundle. Comparing two printed means would need an invented tolerance or test for 'no difference'.",
+      "bound_satisfied": false,
+      "copied_from_workspace": false,
+      "blocker_code": "not_computed_by_code"
+    },
+    {
+      "judged_by": "Judged by AI",
+      "target_id": "T019",
+      "type": "categorical",
+      "status": "unverifiable_blocked",
+      "reason": "not_computed_by_code: T019 asks for the round-trip translation route that lowers attribution accuracy most. train.py handles one task per invocation (E09 backtranslation_de, E10 backtranslation_ja, E11 backtranslation_de_ja, once with SVM and once with logistic regression). Each run prints only its own mean/std accuracy for each candidate-pool size. No shared script ranks the three routes, and none says which model or pool sizes decide 'best'. make_bundle.sh line 52 excludes nhst.py, and line 55 excludes figures/. Th",
+      "bound_satisfied": false,
+      "copied_from_workspace": false,
+      "blocker_code": "not_computed_by_code"
+    },
+    {
+      "judged_by": "Judged by AI",
+      "target_id": "T020",
+      "type": "number",
+      "status": "failed_verification",
+      "reason": "Did not reproduce in this environment. Off by 1 in the last digit.",
+      "bound_satisfied": false,
+      "provenance": "approved_change",
+      "entrypoint": "E07",
+      "artifact_relpath": "stdout.log",
+      "artifact_sha256": "sha256:8f69441700affc05b39879a2a5f278d266ee9d56a902eb94e1b0dfbd921a4350",
+      "copied_from_workspace": false,
+      "observed_raw": "35.91",
+      "deviation": 2.945945945945946
+    },
+    {
+      "judged_by": "Judged by AI",
+      "target_id": "T021",
+      "type": "number",
+      "status": "unverifiable_blocked",
+      "reason": "not_computed_by_code: T021 is the conclusion's upper bound on accuracy with ten candidates under 'either manual strategy'. That bound summarises two separate train.py runs: E03 (rj obfuscation svm) and E06 (rj imitation svm). Each run prints only its own '10 authors: mean accuracy' line (already mapped for T004 and T003). No shared script takes the maximum or any other summary across the two strategies, and an extraction mapping cannot combine logs from two entrypoints. It is also unclear whether the conclusion's fig",
+      "bound_satisfied": false,
+      "copied_from_workspace": false,
+      "blocker_code": "not_computed_by_code"
+    },
+    {
+      "judged_by": "Judged by AI",
+      "target_id": "T022",
+      "type": "number",
+      "status": "unverifiable_blocked",
+      "reason": "not_computed_by_code: The scripts never print or write corpus/participant counts. train.py prints only the candidate-pool sizes and mean/std accuracies. The number of EBG individuals, RJ participants after exclusion, and Special English participants are descriptive counts the code never outputs. utilities.TASKS lists 'special_english', but no analysis of it is reported and train.py prints no N.",
+      "bound_satisfied": false,
+      "copied_from_workspace": false,
+      "blocker_code": "not_computed_by_code"
+    },
+    {
+      "judged_by": "Judged by AI",
+      "target_id": "T023",
+      "type": "number",
+      "status": "unverifiable_blocked",
+      "reason": "not_computed_by_code: The scripts never print or write corpus/participant counts. train.py prints only the candidate-pool sizes and mean/std accuracies. The number of EBG individuals, RJ participants after exclusion, and Special English participants are descriptive counts the code never outputs. utilities.TASKS lists 'special_english', but no analysis of it is reported and train.py prints no N.",
+      "bound_satisfied": false,
+      "copied_from_workspace": false,
+      "blocker_code": "not_computed_by_code"
+    }
+  ]
+}
