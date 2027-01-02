@@ -389,6 +389,9 @@ rc paper show "submission_tmp\<submission-id>\r2-<submission-id>"
   interpretation: `rc automation discard r2-<submission-id>-original-code`, then
   `rc automation start r2-<submission-id>-original-code --allow-execution`. Ask the authors
   only about errors that remain and come from their code.
+- If the authors pinned old Python packages that do not install, start ReproCrowd with an older
+  Python first on the `PATH` (for example a `uv venv --python 3.9` with their requirements
+  installed), then give the check a second pass.
 - If the import stops because results were read from the heading row of an output table,
   ReproCrowd compared many results with the wrong row. Give the check a second pass.
 - If a check pauses with `verbatim_overlap`, the description of a result or step repeats 12 or
