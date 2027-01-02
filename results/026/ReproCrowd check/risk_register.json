@@ -1,0 +1,642 @@
+{
+  "package": "r2-026",
+  "title": "",
+  "audit_date": "2027-01-02",
+  "engine": "ReproCrowd 0.2.0",
+  "source": "ReproCrowd reproducibility",
+  "judged_by": "Judged by AI",
+  "rules": "ReproCrowd verdict, comparison, attempts and descriptive policies as recorded in each file; severities from _tools/import_reprocrowd.py",
+  "main_results": null,
+  "main_results_suggested": [
+    "T003",
+    "T004",
+    "T005",
+    "T006",
+    "T093",
+    "T094",
+    "T095",
+    "T096",
+    "T097",
+    "T098",
+    "T099",
+    "T100",
+    "T101",
+    "T109",
+    "T111",
+    "T113",
+    "T115",
+    "T117",
+    "T119",
+    "T122",
+    "T124",
+    "T126"
+  ],
+  "checks": {
+    "computational": {
+      "assessed": true,
+      "package_status": "partial_reproduction",
+      "label": "Partially reproduced",
+      "judged_by": "Judged by AI",
+      "counts": {
+        "verified": 63,
+        "verified_within_rounding": 39,
+        "different_specification": 0,
+        "unverifiable_blocked": 8,
+        "failed_verification": 16
+      },
+      "sign_convention_only": 0,
+      "contrast_direction_unclear": 0,
+      "total_targets": 126,
+      "main_results_not_checked": [],
+      "summary": "Computational: Partially reproduced (Judged by AI): 102 of 118 checked results reproduced, 16 did not, 8 not checked."
+    },
+    "descriptive": {
+      "assessed": true,
+      "counts": {
+        "consistent": 7,
+        "differs": 7,
+        "not_found_in_code": 3,
+        "unclear": 3,
+        "shared_differences": 3
+      },
+      "coverage_complete": false,
+      "summary": "Descriptive (advisory): 7 discrepancies affecting 7 of 20 analyses (3 shared by several analyses, 4 specific to one analysis); 7 consistent; 3 not found in code; 3 unclear (11 additional code observations)."
+    },
+    "recreation": {
+      "assessed": true,
+      "blinding_status": "partial",
+      "revisions": 2,
+      "first_attempt": "64 of 124 matched (12 more close, but not matching)",
+      "latest": "92 of 124 matched (6 more close, but not matching)",
+      "sign_convention_only": 0,
+      "summary": "Recreation: first attempt (partly blinded): 64 of 124 matched (12 more close, but not matching); after 2 informed revisions: 92 of 124 matched (6 more close, but not matching)."
+    }
+  },
+  "findings": [
+    {
+      "id": "RC-C-001",
+      "severity": "P2",
+      "category": "Computational",
+      "title": "Computational: Partially reproduced (Judged by AI): 102 of 118 checked results reproduced, 16 did not, 8 not checked",
+      "status": "open",
+      "detail": "ReproCrowd's Computational verdict (reprocrowd-verdict/4): Partially reproduced. At least half of the checked results reproduced.\n\nJudged by AI: the verdict rests on model-made decisions (mappings, repairs, blockers) that a person has not reviewed, unless it says Judged by a person.\n\nResults: 126 selected; 63 reproduced exactly, 39 within rounding, 16 did not reproduce, 0 computed to a different specification, 8 could not be checked.\n\n118 of 126 selected results were checked, so the verdict covers a part of the paper.\n\nResults produced after changes to the authors' code (see the report's 'Code and changes'): 122 approved change.",
+      "source_hash": "6795af63de0ee80d"
+    },
+    {
+      "id": "RC-C-T039",
+      "severity": "P2",
+      "category": "Computational / did not reproduce",
+      "title": "Did not reproduce: Study 3 preregistered gender model: 95% CI lower bound of like-me percentage",
+      "status": "open",
+      "detail": "T039 (Study 3 preregistered gender model: 95% CI lower bound of like-me percentage): paper 53.8 %, ReproCrowd 54.1.\n\nDid not reproduce in this environment. Off by 3 in the last digit.",
+      "targets": [
+        "T039"
+      ],
+      "source_hash": "b8b31ee9deb5cded"
+    },
+    {
+      "id": "RC-C-T040",
+      "severity": "P2",
+      "category": "Computational / did not reproduce",
+      "title": "Did not reproduce: Study 3 preregistered gender model: 95% CI upper bound of like-me percentage",
+      "status": "open",
+      "detail": "T040 (Study 3 preregistered gender model: 95% CI upper bound of like-me percentage): paper 57.6 %, ReproCrowd 57.8.\n\nDid not reproduce in this environment. Off by 2 in the last digit.",
+      "targets": [
+        "T040"
+      ],
+      "source_hash": "7ba51c22ad73efc5"
+    },
+    {
+      "id": "RC-C-T054",
+      "severity": "P2",
+      "category": "Computational / did not reproduce",
+      "title": "Did not reproduce: Study 3 preregistered race model: p-value",
+      "status": "open",
+      "detail": "T054 (Study 3 preregistered race model: p-value): paper 0.086, ReproCrowd 0.083  (0.0831).\n\nDid not reproduce in this environment. Off by 3 in the last digit.",
+      "targets": [
+        "T054"
+      ],
+      "source_hash": "24f7cea3313027f6"
+    },
+    {
+      "id": "RC-C-T059",
+      "severity": "P2",
+      "category": "Computational / did not reproduce",
+      "title": "Did not reproduce: Study 4 Chinese condition incl. neutral names: CI lower bound",
+      "status": "open",
+      "detail": "T059 (Study 4 Chinese condition incl. neutral names: CI lower bound): paper 53.8 %, ReproCrowd 53.6.\n\nDid not reproduce in this environment. Off by 2 in the last digit.",
+      "targets": [
+        "T059"
+      ],
+      "source_hash": "0a92a2428645746f"
+    },
+    {
+      "id": "RC-C-T060",
+      "severity": "P2",
+      "category": "Computational / did not reproduce",
+      "title": "Did not reproduce: Study 4 Chinese condition incl. neutral names: CI upper bound",
+      "status": "open",
+      "detail": "T060 (Study 4 Chinese condition incl. neutral names: CI upper bound): paper 59.0 %, ReproCrowd 58.8.\n\nDid not reproduce in this environment. Off by 2 in the last digit.",
+      "targets": [
+        "T060"
+      ],
+      "source_hash": "c5670e0282c29007"
+    },
+    {
+      "id": "RC-C-T066",
+      "severity": "P2",
+      "category": "Computational / did not reproduce",
+      "title": "Did not reproduce: Study 4 Chinese condition excluding neutral names: CI lower bound",
+      "status": "open",
+      "detail": "T066 (Study 4 Chinese condition excluding neutral names: CI lower bound): paper 54.8 %, ReproCrowd 54.6.\n\nDid not reproduce in this environment. Off by 2 in the last digit.",
+      "targets": [
+        "T066"
+      ],
+      "source_hash": "2427a3c44a026b73"
+    },
+    {
+      "id": "RC-C-T067",
+      "severity": "P2",
+      "category": "Computational / did not reproduce",
+      "title": "Did not reproduce: Study 4 Chinese condition excluding neutral names: CI upper bound",
+      "status": "open",
+      "detail": "T067 (Study 4 Chinese condition excluding neutral names: CI upper bound): paper 61.2 %, ReproCrowd 61.4.\n\nDid not reproduce in this environment. Off by 2 in the last digit.",
+      "targets": [
+        "T067"
+      ],
+      "source_hash": "b040d155c7427dec"
+    },
+    {
+      "id": "RC-C-T092",
+      "severity": "P2",
+      "category": "Computational / did not reproduce",
+      "title": "Did not reproduce: Percentage of trials analysed by authors retained with 6 s cutoff",
+      "status": "open",
+      "detail": "T092 (Percentage of trials analysed by authors retained with 6 s cutoff): paper 91 %, ReproCrowd 92  (91.95801).\n\nDid not reproduce in this environment. Off by 1 in the last digit.",
+      "targets": [
+        "T092"
+      ],
+      "source_hash": "933e3efb0e81bed2"
+    },
+    {
+      "id": "RC-C-T103",
+      "severity": "P2",
+      "category": "Computational / did not reproduce",
+      "title": "Did not reproduce: Reproduction: CI lower bound mean RT full match",
+      "status": "open",
+      "detail": "T103 (Reproduction: CI lower bound mean RT full match): paper 2642 ms, ReproCrowd 2646.\n\nDid not reproduce in this environment. Off by 4 in the last digit.",
+      "targets": [
+        "T103"
+      ],
+      "source_hash": "f7bc0c4dace67c6b"
+    },
+    {
+      "id": "RC-C-T104",
+      "severity": "P2",
+      "category": "Computational / did not reproduce",
+      "title": "Did not reproduce: Reproduction: CI upper bound mean RT full match",
+      "status": "open",
+      "detail": "T104 (Reproduction: CI upper bound mean RT full match): paper 2801 ms, ReproCrowd 2807.\n\nDid not reproduce in this environment.",
+      "targets": [
+        "T104"
+      ],
+      "source_hash": "3029afa9febd5758"
+    },
+    {
+      "id": "RC-C-T107",
+      "severity": "P2",
+      "category": "Computational / did not reproduce",
+      "title": "Did not reproduce: Robustness check: CI upper bound mean RT full match",
+      "status": "open",
+      "detail": "T107 (Robustness check: CI upper bound mean RT full match): paper 2612 ms, ReproCrowd 2606.\n\nDid not reproduce in this environment.",
+      "targets": [
+        "T107"
+      ],
+      "source_hash": "06d1d92a3fd85694"
+    },
+    {
+      "id": "RC-C-T121",
+      "severity": "P2",
+      "category": "Computational / did not reproduce",
+      "title": "Did not reproduce: Robustness check model: N trials",
+      "status": "open",
+      "detail": "T121 (Robustness check model: N trials): paper 12311, ReproCrowd 20674.\n\nDid not reproduce in this environment.",
+      "targets": [
+        "T121"
+      ],
+      "source_hash": "042955806d010017"
+    },
+    {
+      "id": "RC-D-SHARED-1",
+      "severity": "P2",
+      "category": "Descriptive / test",
+      "title": "Paper and code differ (test), affecting 2 analyses",
+      "status": "open",
+      "detail": "Paper: The grammar analysis is a 'like me' regression of the form LikeMe ~ 1 + Grammatical Frame + (1|subject) + (1|event). The report identifies the 'Test of grammar' code section as the source of the construction chi-square.\n\nCode: The 'Test of grammar' section fits a linear mixed model (lmer, not a binomial glmer) to the binary OverallLikeMe outcome. It uses a random intercept for the numbered item 'verb' rather than for event, and tests the construction effect by comparing against an intercept-only model with anova.\n\nAffected analyses: D08, D10",
+      "source_hash": "a7e6aabebf77e6d4"
+    },
+    {
+      "id": "RC-D-SHARED-2",
+      "severity": "P2",
+      "category": "Descriptive / transformation",
+      "title": "Paper and code differ (transformation), affecting 2 analyses",
+      "status": "open",
+      "detail": "Paper: The memory-task condition values (e.g. 2,724 ms for a full match) and the Figure 1 crossbars are described as mean response times, with bootstrapped confidence intervals.\n\nCode: The script first takes each participant's median response time per condition and then averages those medians across participants. It also computes normal-theory within-subject intervals (1.96 × SE), which Figure 1 draws as its error bars.\n\nAffected analyses: D05, D19",
+      "source_hash": "5e1e74233fb1a5b2"
+    },
+    {
+      "id": "RC-D-SHARED-3",
+      "severity": "P2",
+      "category": "Descriptive / sample",
+      "title": "Paper and code differ (sample), affecting 3 analyses",
+      "status": "open",
+      "detail": "Paper: The analysed memory trials are first guesses and correct responses only, excluding participants with strong biases. The report says participant exclusions in the memory preprocessing script are applied through hard-coded participant IDs.\n\nCode: For each study, the memory dataset drops only participants excluded for too many invalid production trials and participants with an orientation bias. It does not apply the hard-coded exclusions for mismatched demographics or non-English first language, or the Study 3 five-years-in-the-USA exclusion, which are applied only to the production data.\n\nAffected analyses: D04, D05, D19",
+      "source_hash": "6b3fe8ca3708d8c8"
+    },
+    {
+      "id": "RC-D-D08",
+      "severity": "P2",
+      "category": "Descriptive / differs",
+      "title": "Paper and code differ (coding): Rating studies: test of grammatical construction on 'like me' effect size (chi-square)",
+      "status": "open",
+      "detail": "D08. The 'Test of grammar' section compares two linear mixed models (lmer), with and without syntax, using anova, on Studies 1–3 data (Asian participants excluded). The code tries to merge 'active' into 'transitive' with ifelse on a factor. That returns the string 'transitive' for active rows but integer level codes for the rest, so the predictor ends up with four levels instead of the three constructions described. This fits the reproduced p = 0.4886, which corresponds to df = 3 rather than df = 2. The random intercept is on verb rather than on event as in the stated formula.\n\ncoding (differs): Paper: Grammatical frame has three constructions (conjoined, active transitive, passive), giving a chi-square on 2 df. Code: syntax is a factor (levels active, conjoined, passive, transitive). ifelse on that factor gives 'transitive' for active rows and integer codes ('2', '3', '4') for the others. The Study 3 active rows therefore are not merged with the Study 1–2 transitive rows, leaving four levels and a 3-df test.",
+      "source_hash": "c2a7d57b60d2b13b"
+    },
+    {
+      "id": "RC-D-D09",
+      "severity": "P2",
+      "category": "Descriptive / differs",
+      "title": "Paper and code differ (parameters/model): Rating studies: rated agency and rated identification across grammatical constructions (chi-square)",
+      "status": "open",
+      "detail": "D09. Both tests are in OSF_Analyses.r. Each one compares a mixed model that includes construction (condition) with a model that leaves it out. For agency, the two models differ only in the fixed effect of condition. Condition has three levels (transitive, conjoined, passive), which gives the stated 2 degrees of freedom. The agency models also include test_part (causation vs volition) as a covariate, which the paper does not mention. For identification (empathy), the null model drops the fixed effect of condition and also the by-subject random slope for condition. That comparison therefore has more than 2 degrees of freedom (2 fixed plus 5 random-effect parameters), which contradicts the reported χ2(2). The paper also says the agency test used 'transitive and conjoint sentences', but the code adds passive ratings to the data. Only that three-level version fits the 2-df report.\n\nparameters/model (differs): Paper: Both tests are 2-df chi-square tests, i.e. the compared models differ only in the construction effect (3 levels). Code: The agency comparison differs only in the condition fixed effect (2 df). The empathy comparison's null model also removes the by-subject random slopes for condition. The likelihood-ratio test therefore has about 7 df, not 2.\n\nsample (unclear): Paper: The agency chi-square is described as coming from the Agency Rating Study on 'transitive and conjoint sentences'. Elsewhere the rating studies are said to be combined across three studies. Code: The agency data are the transitive/conjoined rating file bound together with the passive rating file, so condition has three levels. Note: The paper's parenthetical suggests only transitive and conjoined ratings, but the reported 2 df requires three construction levels, which matches the code's inclusion of passive ratings. Whether the passive study is meant to be part of the reported agency test would decide the match.",
+      "source_hash": "629f3ffc2c37229d"
+    },
+    {
+      "id": "RC-D-D11",
+      "severity": "P2",
+      "category": "Descriptive / differs",
+      "title": "Paper and code differ (parameters/model): Main omnibus analyses: participant gender × race on 'like me' (separate gender and race trial models)",
+      "status": "open",
+      "detail": "D11. The code fits binomial mixed models of OverallLikeMe on the participant gender × race interaction, separately for gender trials and race trials. It uses the pooled data, which include the Chinese study, so race has three levels. Gender and race use centred treatment contrasts, which matches 'contrast coded'. However, the only random effect is a by-subject intercept. The by-event random intercept and the gender × race slopes described in the paper are absent, and a code comment says they were removed for convergence. This contradicts the stated model and the reproduction's claim that the code matches the paper.\n\nparameters/model (differs): Paper: A by-subject random intercept, plus by-event random intercepts and random slopes for participant gender × race. Code: Only a by-subject random intercept. All by-event random effects are dropped, and a comment says this was done for convergence.",
+      "source_hash": "1febf49f3db7b209"
+    },
+    {
+      "id": "RC-D-D19",
+      "severity": "P2",
+      "category": "Descriptive / differs",
+      "title": "Paper and code differ (transformation): Figures 1 and 2: response time across the four gender/race match conditions",
+      "status": "open",
+      "detail": "D19. Figure 1 matches the original plotting code. It jitters points, draws crossbars at condition means with within-subject normalised CIs, and limits the response-time axis to 1800–4500 ms. Figure 2 is built from the same saved object as Figure 1 (memory_subj_original.rds). In the original script that object holds per-participant mean RTs for each condition. So the boxplots show participant-level condition means, not the trial-level data that entered the model, and their medians are medians of participant means rather than medians of response times.\n\ntransformation (differs): Paper: Figure 2 shows all the data points that entered the reported model (trial-level response times), and the paper discusses the median response-time pattern. Code: Figure 2 plots rt.m from memory_subj_original.rds, the same object as Figure 1. In the original script that object holds response times averaged per participant and condition. The boxplots therefore show participant-level means, not the individual trials used in the model.",
+      "source_hash": "d567e5518a034f88"
+    },
+    {
+      "id": "RC-D-DATA-1707",
+      "severity": "P2",
+      "category": "Descriptive / data correction",
+      "title": "Data correction in the code that the paper does not describe: In the Chinese-study raw data, the script overwrites one participant's language condition to 'chinese' under a comment that it corrects a c…",
+      "status": "open",
+      "detail": "In the Chinese-study raw data, the script overwrites one participant's language condition to 'chinese' under a comment that it corrects a coding error.\n\nQuestion for the authors: What was the coding error for this participant's language condition, and how was the correct value confirmed?\n\nIn the paper: Not described in the supplied paper text.",
+      "source_hash": "bbdf40f7919ac1d2"
+    },
+    {
+      "id": "RC-D-DATA-8851",
+      "severity": "P2",
+      "category": "Descriptive / data correction",
+      "title": "Data correction in the code that the paper does not describe: Participant race is set to 'asian' for every row of the Chinese-study raw data 'just in case of coding error', which replaces whatever the…",
+      "status": "open",
+      "detail": "Participant race is set to 'asian' for every row of the Chinese-study raw data 'just in case of coding error', which replaces whatever the logged value was.\n\nQuestion for the authors: Were any logged race values in the Chinese-study raw files different from 'asian', and if so, how many?\n\nIn the paper: Not described in the supplied paper text.",
+      "source_hash": "b5125a5f69233eb3"
+    },
+    {
+      "id": "RC-D-DATA-2165",
+      "severity": "P2",
+      "category": "Descriptive / data correction",
+      "title": "Data correction in the code that the paper does not describe: The Chinese-study raw files are read from a folder named 'data_edited_for_spelling', which suggests manual edits.",
+      "status": "open",
+      "detail": "The Chinese-study raw files are read from a folder named 'data_edited_for_spelling', which suggests manual edits. The report mentions spelling corrections only for Studies 1–3.\n\nQuestion for the authors: What manual spelling edits were made to the Chinese-study raw files, and is a record of them or the unedited data available?\n\nIn the paper: Not described in the supplied paper text.",
+      "source_hash": "e19c9321fd5be64e"
+    },
+    {
+      "id": "RC-D-DATA-1465",
+      "severity": "P2",
+      "category": "Descriptive / data correction",
+      "title": "Data correction in the code that the paper does not describe: A comment in the Empathy preprocessing script says two participants completed the study twice and that their second completions should be r…",
+      "status": "open",
+      "detail": "A comment in the Empathy preprocessing script says two participants completed the study twice and that their second completions should be removed. The main pipeline does not remove them. Only the pilot model excludes hard-coded file paths, and those paths point to a different folder from the one the data are read from.\n\nQuestion for the authors: Were the duplicate completions removed from the empathy analysis dataset, and if so, where in the processing did that happen?\n\nIn the paper: Not described in the supplied paper text.",
+      "source_hash": "2e11d650bfbde832"
+    },
+    {
+      "id": "RC-D-DATA-5242",
+      "severity": "P2",
+      "category": "Descriptive / data correction",
+      "title": "Data correction in the code that the paper does not describe: In the passive rating study, trials whose response is an empty quoted string are dropped under a comment calling them 'weird trials with od…",
+      "status": "open",
+      "detail": "In the passive rating study, trials whose response is an empty quoted string are dropped under a comment calling them 'weird trials with odd responses'. This points to a logging fault that the report does not mention.\n\nQuestion for the authors: What caused the empty responses in the passive rating data, and how many trials or participants did they affect?\n\nIn the paper: Not described in the supplied paper text.",
+      "source_hash": "0457bd3410014088"
+    },
+    {
+      "id": "RC-C-004",
+      "severity": "P3",
+      "category": "Computational / repeat run",
+      "title": "Repeat run: different",
+      "status": "open",
+      "detail": "ReproCrowd runs the code twice. The two runs did not give identical results (different); see the report for the affected results (unseeded randomness or figures that change between runs).",
+      "source_hash": "83f3e48a5f462ed5"
+    },
+    {
+      "id": "RC-C-005",
+      "severity": "P3",
+      "category": "Computational / rounding",
+      "title": "Check rounding: 3 results the code prints with too few digits",
+      "status": "open",
+      "detail": "The code prints these values with fewer digits than the paper. Each printed value may stand for a range, and only the boundary of that range rounds to the paper's value, so ReproCrowd counts them as not reproduced. A small point to clarify or fix: ask the authors to check the rounding or to print more digits.\n\n- T051 (Study 3 preregistered race model: 95% CI upper bound of like-me percentage): paper 52.8 %, ReproCrowd 52.9\n- T070 (Study 4 Chinese condition excluding neutral names: z statistic): paper 4.544, ReproCrowd 4.543\n- T106 (Robustness check: CI lower bound mean RT full match): paper 2488 ms, ReproCrowd 2489",
+      "targets": [
+        "T051",
+        "T070",
+        "T106"
+      ],
+      "source_hash": "6bcfc9814feafdac"
+    },
+    {
+      "id": "RC-C-008",
+      "severity": "P3",
+      "category": "Computational / rounding",
+      "title": "Check rounding: 1 result less than one unit of the last digit off",
+      "status": "open",
+      "detail": "The code's value is less than one unit of the paper's last printed digit away. It may have been cut off instead of rounded, or a limit such as '< 1.71' rounded. ReproCrowd counts these results as not reproduced.\n\n- T047 (Study 3 preregistered gender model without random effect of event: z statistic): paper 6.3, ReproCrowd 6.4  (6.367)",
+      "targets": [
+        "T047"
+      ],
+      "source_hash": "2695a4b0979fabe9"
+    },
+    {
+      "id": "RC-C-BLOCKED-T100",
+      "severity": "P3",
+      "category": "Computational / not computed by code",
+      "title": "Not checked (not computed by the authors' code): 4 results",
+      "status": "open",
+      "detail": "The paper reports these values, but no shared script computes or prints them (ReproCrowd's assistant; check before asking the authors).\n\n- The 6 s robustness model (numeric.robustness in overall_memory_analysis_reproduction.qmd, lines 269-277) is only printed with summary() and compared to a null model with anova(). lme4's summary gives no degrees of freedom or p-value for the fixed effect, and no call such as tab_model() or lmerTest computes them. The only p-value printed is the likelihood-ratio test (Pr(>Chisq)), which is a different test. So the reported t(613) df and p = 0.00002 are never output.\n- Marginal and conditional R2 are printed only for the main model (tab_model(numeric), line 94). No R2 is computed for the 6 s robustness model (numeric.robustness, lines 269-272): there is no tab_model, r.squaredGLMM or performance::r2 call for it.\n\n- T100 (Table 5 robustness check: degrees of freedom)\n- T101 (Table 5 robustness check: p-value)\n- T124 (Robustness check model: marginal R2)\n- T125 (Robustness check model: conditional R2)",
+      "targets": [
+        "T100",
+        "T101",
+        "T124",
+        "T125"
+      ],
+      "source_hash": "887f4eaa33237e9f"
+    },
+    {
+      "id": "RC-D-002",
+      "severity": "P3",
+      "category": "Descriptive / unclear",
+      "title": "Unclear whether the code matches the paper: 3 analyses",
+      "status": "open",
+      "detail": "- D07 Study 4 'like me' effect: overall effect, Chinese condition and language comparison: OSF_Analyses.r fits intercept-only binomial glmer models with random intercepts for subject and verb, separately for the English and Chinese conditions.\n- D17 Robustness check 4a: memory naming RT model with demographic match as an ordered factor (Table 4): The script that fits this model (overall_memory_analysis_reproduction.qmd) was omitted, so the fit itself cannot be seen.\n- D18 Memory naming task: descriptive statistics of response times for analysed trials: The article Quarto file pulls the values inline from a saved summary object (rt_summary.rds).",
+      "source_hash": "db91dfb036bf6845"
+    },
+    {
+      "id": "RC-D-003",
+      "severity": "P3",
+      "category": "Descriptive / not_found_in_code",
+      "title": "Reported analyses not found in the code: 3 analyses",
+      "status": "open",
+      "detail": "- D15 Robustness check 2: Study 3 preregistered gender and race 'like me' models (Table 3): None of the supplied scripts implement the preregistered Study 3 models or the variant without the event random effect.\n- D16 Robustness check 3: Study 4 'like me' model excluding two potentially gender-neutral Chinese names: No supplied script filters out the names Hope and Beth or re-fits the Study 4 'like me' model on such a subset.\n- D20 Robustness check 4b: memory naming RT model and condition means with a 6 s cut-off (Table 5): None of the supplied scripts fits a model or computes condition means with a 6 s cut-off.",
+      "source_hash": "19c9ee45eee83881"
+    },
+    {
+      "id": "RC-D-004",
+      "severity": "P3",
+      "category": "Descriptive / unreported analyses",
+      "title": "8 analyses or variants in the code that the paper does not report",
+      "status": "open",
+      "detail": "- C01 Separate memory RT models for race match, gender match and full match: Besides the numeric demographic-match model, the memory analysis fits three more linear mixed models of log response time: one each for race match alone, gender match alone, and full match (race and gender).\n- C02 Likelihood-ratio test of the numeric memory model against a random-intercept-only base model: The numeric match model is compared by anova with a base model that has neither the fixed effect nor the random slope.\n- C03 Exploratory memory response-time analysis for the Chinese study: A separate script fits mixed models of log response time on race match, gender match and full match for memory-task data from the Chinese study, and computes condition means.\n- C04 Study 4 'like me' models split by participant gender: Logistic mixed models with language condition as a predictor are fitted separately to male and female participants in the Chinese study.\n- C05 Tests of agency ratings against zero for each construction: For conjoined, transitive and passive sentences separately, an intercept model of averaged agency scores is compared with a no-intercept model.\n- C06 Construction × rating-type interaction model for agency ratings: Before the reported construction comparison, the script fits a model with a construction × test_part (causation vs volition) interaction, using contrast-coded test_part and random slopes.\n- C07 Intercept-only model for Black women on gender trials (omnibus data): An extra subgroup logistic model tests the 'like me' intercept for Black women on gender trials in the pooled data.\n- C08 Pilot empathy model in the Empathy preprocessing script: The Empathy preprocessing script also fits a linear mixed model of responses by construction with by-participant random slopes.",
+      "source_hash": "9ca9d7b80938591c"
+    },
+    {
+      "id": "RC-R-001",
+      "severity": "P3",
+      "category": "Recreation",
+      "title": "Recreation: first attempt (partly blinded): 64 of 124 matched (12 more close, but not matching); after 2 informed revisions: 92 of 124 matched (6 more close, but not matching)",
+      "status": "open",
+      "detail": "Recreation rebuilds the analysis from the paper's methods and the shared data, without the authors' code. The first attempt is written blind (the reported results are hidden); informed revisions then see the comparison and must give a reason for each change. The question is whether a consistent, justifiable reading of the methods yields the reported results.\n\nFirst attempt: partly blinded (a hidden or short value was visible to the agent); 64 of 124 matched (12 more close, but not matching).\n\nLatest of 2 informed revisions: 92 of 124 matched (6 more close, but not matching).\n\nNot recovered in the latest comparison:\n- T001 (Empathy Rating Study: original number of participants in recreated dataset): paper 128, ReproCrowd —\n- T002 (Empathy Rating Study: number of participants excluded for failing 2 or more catch trials): paper 19, ReproCrowd —\n- T012 (Study 4: z-value for difference in 'like me' effect size by language (reproduced)): paper -1.299, ReproCrowd -1.214  (-1.21352137577814)\n- T013 (Rating studies 'Test of grammar': chi-square value for variation in like me effects across grammatical constructions): paper 2.4272, ReproCrowd 2.4710  (2.47095524543693)\n- T014 (Rating studies 'Test of grammar': p-value): paper 0.4886, ReproCrowd 0.4806  (0.480562996223872)\n- T015 (Chi-square for variation of rated agency across grammatical constructions): paper 201.99, ReproCrowd 229.56  (229.559240242022)\n- T016 (Chi-square for variation of rated identification (Empathy Rating Study) across grammatical constructions): paper 820.96, ReproCrowd 292.82  (292.822149706282)\n- T089 (Number of data points removed by original plot's x-axis cutoff at 4,500 ms): paper 366, ReproCrowd 258\n- T102 (Reproduction: mean RT when matching on both gender and race): paper 2724 ms, ReproCrowd 2853  (2852.78356441599)\n- T103 (Reproduction: CI lower bound mean RT full match): paper 2642 ms, ReproCrowd 2794  (2794.03243626302)\n- T104 (Reproduction: CI upper bound mean RT full match): paper 2801 ms, ReproCrowd 2917  (2916.6034892058)\n- T105 (Robustness check: mean RT when matching on both gender and race): paper 2548 ms, ReproCrowd 2700  (2700.01299733629)\n- T106 (Robustness check: CI lower bound mean RT full match): paper 2488 ms, ReproCrowd 2648  (2647.82020812612)\n- T107 (Robustness check: CI upper bound mean RT full match): paper 2612 ms, ReproCrowd 2752  (2752.38871181653)\n- T108 (Reproduction: mean RT gender match, race mismatch): paper 2813 ms, ReproCrowd 2958  (2957.60232017821)\n- T109 (Reproduction: RT difference gender match/race mismatch vs full match): paper 89 ms, ReproCrowd 105  (104.81875576222)\n- T110 (Robustness check: mean RT gender match, race mismatch): paper 2639 ms, ReproCrowd 2796  (2795.95484344042)\n- T112 (Reproduction: mean RT race match, gender mismatch): paper 2794 ms, ReproCrowd 2895  (2895.34597490359)\n- T113 (Reproduction: RT difference race match/gender mismatch vs full match): paper 70 ms, ReproCrowd 43  (42.5624104875974)\n- T114 (Robustness check: mean RT race match, gender mismatch): paper 2605 ms, ReproCrowd 2736  (2736.083186841)\n- T115 (Robustness check: RT difference race match/gender mismatch vs full match): paper 57 ms, ReproCrowd 36  (36.0701895047146)\n- T116 (Reproduction: mean RT no match on gender or race): paper 2856 ms, ReproCrowd 2905  (2904.8869455711)\n- T117 (Reproduction: RT difference no match vs race match/gender mismatch): paper 62 ms, ReproCrowd 10  (9.54097066750728)\n- T118 (Robustness check: mean RT no match on gender or race): paper 2662 ms, ReproCrowd 2777  (2777.48243148696)\n- T119 (Robustness check: RT difference no match vs race match/gender mismatch): paper 57 ms, ReproCrowd 41  (41.3992446459579)\n- … and 1 more (see the report)\n\nClose, but not matching:\n- T007 (Study 4: number of women in English condition after excluding slow RTs (script output)): paper 27, ReproCrowd 28\n- T010 (Study 4: overall 'like me' effect z statistic): paper 5.0, ReproCrowd 5.5  (5.49125524265903)\n- T039 (Study 3 preregistered gender model: 95% CI lower bound of like-me percentage): paper 53.8 %, ReproCrowd 54.0  (54.0270738148218)\n- T054 (Study 3 preregistered race model: p-value): paper 0.086, ReproCrowd 0.083  (0.0831183499360281)\n- T092 (Percentage of trials analysed by authors retained with 6 s cutoff): paper 91 %, ReproCrowd 92  (91.958010853127)\n- T111 (Robustness check: RT difference gender match/race mismatch vs full match): paper 91 ms, ReproCrowd 96  (95.9418461041391)",
+      "source_hash": "fbb57aa7b68c7e2b"
+    },
+    {
+      "id": "RC-R-REV2-1",
+      "severity": "P3",
+      "category": "Recreation / revision 2 (ambiguity)",
+      "title": "Methods leave a choice open: S006: the Test of grammar now keeps Study 3 'active' as its own level (conjoined/transitive/active/passive, df = 3).",
+      "status": "open",
+      "detail": "Revision 2, basis 'ambiguity', 2 results affected.\n\nS006: the Test of grammar now keeps Study 3 'active' as its own level (conjoined/transitive/active/passive, df = 3). The reported reproduction pair chi2 = 2.4272, p = 0.4886 holds only for df = 3 (df = 2 gives p = 0.30), so the test must compare a 4-level frame factor.",
+      "targets": [
+        "T013",
+        "T014"
+      ],
+      "source_hash": "01710c9991fa3a30"
+    },
+    {
+      "id": "RC-R-REV2-2",
+      "severity": "P3",
+      "category": "Recreation / revision 2 (ambiguity)",
+      "title": "Methods leave a choice open: S016: participant gender and race now use +/-1 sum coding (woman = +1, white = +1) instead of treatment coding.",
+      "status": "open",
+      "detail": "Revision 2, basis 'ambiguity', 18 results affected.\n\nS016: participant gender and race now use +/-1 sum coding (woman = +1, white = +1) instead of treatment coding. Table 2 shows equal CI widths (about +/-0.05 on the OR) for intercept, main effects and interaction, which in a balanced 2x2 design happens only with +/-1 coding. Deriving it from the previous treatment-coded glm gives intercept OR 1.21 [1.15, 1.27], gender 0.99, race 1.00 and interaction 0.98 [0.93, 1.03], matching the table's pattern. The random-effects simplification sequence is unchanged.",
+      "targets": [
+        "T018",
+        "T019",
+        "T020",
+        "T021",
+        "T022",
+        "T023",
+        "T024",
+        "T025",
+        "T026",
+        "T027",
+        "T028",
+        "T029",
+        "T030",
+        "T031",
+        "T032",
+        "T033",
+        "T034",
+        "T035"
+      ],
+      "source_hash": "860d75c21768874b"
+    },
+    {
+      "id": "RC-R-REV2-3",
+      "severity": "P3",
+      "category": "Recreation / revision 2 (ambiguity)",
+      "title": "Methods leave a choice open: S027: the Study 4 language contrast is now English = +0.5, Chinese = -0.5.",
+      "status": "open",
+      "detail": "Revision 2, basis 'ambiguity', 1 result affected.\n\nS027: the Study 4 language contrast is now English = +0.5, Chinese = -0.5. The reproduction reports its z as negative (-1.299) and calls the original's positive value a sign typo, so English must be the positively coded level. The magnitude is unaffected.",
+      "targets": [
+        "T012"
+      ],
+      "source_hash": "19351a7eb8cfab33"
+    },
+    {
+      "id": "RC-R-REV2-4",
+      "severity": "P3",
+      "category": "Recreation / revision 2 (ambiguity)",
+      "title": "Methods leave a choice open: The RT descriptives now use first-guess correct trials before the 10 s cutoff.",
+      "status": "open",
+      "detail": "Revision 2, basis 'ambiguity', 4 results affected.\n\nThe RT descriptives now use first-guess correct trials before the 10 s cutoff. The sentence lists only first guesses, correct responses and bias exclusions, and it uses the stats to argue that 10 s is a lax cutoff. The reported mean (3663 ms) exceeds the mean of the < 10 s trials (3115), and every quartile is higher, which no subset of the < 10 s trials could produce.",
+      "targets": [
+        "T085",
+        "T086",
+        "T087",
+        "T088"
+      ],
+      "source_hash": "eca123742fa8c6b1"
+    },
+    {
+      "id": "RC-R-REV2-5",
+      "severity": "P3",
+      "category": "Recreation / revision 2 (ambiguity)",
+      "title": "Methods leave a choice open: S042/S022/S043: condition mean RTs and CIs are now means of participant x condition means, summarised as the original overall_memory_analys…",
+      "status": "open",
+      "detail": "Revision 2, basis 'ambiguity', 20 results affected.\n\nS042/S022/S043: condition mean RTs and CIs are now means of participant x condition means, summarised as the original overall_memory_analysis.R plot does: ggplot2 drops points beyond the 4,500 ms x-limit before stat_summary(mean_cl_boot), and the bootstrap is over those points. T089 counts participant x condition means above 4,500 ms. Evidence: the paper says the limit removes 366 points, whereas 4003 included trials exceed 4,500 ms, so the plotted points are aggregated. The reported CI half-widths (about 80 ms, and 62 ms in the 6 s check) fit a participant-level bootstrap, not a trial-level one (about 47 ms). The same summary is applied to the 6 s robustness subset, which reruns the same script.",
+      "targets": [
+        "T089",
+        "T090",
+        "T102",
+        "T103",
+        "T104",
+        "T105",
+        "T106",
+        "T107",
+        "T108",
+        "T109",
+        "T110",
+        "T111",
+        "T112",
+        "T113",
+        "T114",
+        "T115",
+        "T116",
+        "T117",
+        "T118",
+        "T119"
+      ],
+      "source_hash": "fbb67c54ef81edfe"
+    },
+    {
+      "id": "RC-R-REV3-2",
+      "severity": "P3",
+      "category": "Recreation / revision 3 (ambiguity)",
+      "title": "Methods leave a choice open: S028: the Chinese-condition analyses with and without neutral names (A12, A14) now use all Chinese-condition trials (gender and race), not…",
+      "status": "open",
+      "detail": "Revision 3, basis 'ambiguity', 14 results affected.\n\nS028: the Chinese-condition analyses with and without neutral names (A12, A14) now use all Chinese-condition trials (gender and race), not gender trials only. The paper says it reruns 'the authors' analysis' on a subset, and the authors' Study 4 like-me analysis is the overall all-trial OverallLikeMe model that A10 uses and matches (beta 0.18). Evidence: reported beta 0.23 with SE 0.06 and z 4.1 needs more data than the gender-only subset gives (SE 0.063, z 3.4). Also, the gender-only reading made the effect smaller after neutral names were removed (0.217 to 0.181), the opposite of the paper's stated result that it gets larger. The neutral-name rule (drop a trial if either figure has a neutral name) is unchanged.",
+      "targets": [
+        "T058",
+        "T059",
+        "T060",
+        "T061",
+        "T062",
+        "T063",
+        "T064",
+        "T065",
+        "T066",
+        "T067",
+        "T068",
+        "T069",
+        "T070",
+        "T071"
+      ],
+      "source_hash": "148a0c74f4ad73f1"
+    },
+    {
+      "id": "RC-C-BLOCKED-T056",
+      "severity": "NOTE",
+      "category": "Computational / not checked",
+      "title": "Not checked (output printed too few digits to decide): 1 result",
+      "status": "open",
+      "detail": "ReproCrowd could not check these results: output printed too few digits to decide. This is a limit of the automated check, not a problem with the submission.\n\n- T056 (Study 3 preregistered race model without random effect of event: p-value)",
+      "targets": [
+        "T056"
+      ],
+      "source_hash": "3d1b8741aba162ea"
+    },
+    {
+      "id": "RC-C-BLOCKED-T090",
+      "severity": "NOTE",
+      "category": "Computational / not checked",
+      "title": "Not checked (figure awaiting a person's visual check): 2 results",
+      "status": "open",
+      "detail": "ReproCrowd could not check these results: figure awaiting a person's visual check. This is a limit of the automated check, not a problem with the submission.\n\n- T090 (Figure 1: response time across the four gender/race match conditions (as coded in original analysis script))\n- T091 (Figure 2: boxplots of response time across the four gender/race match conditions for all data points in the model)",
+      "targets": [
+        "T090",
+        "T091"
+      ],
+      "source_hash": "f2b9163e043008f1"
+    },
+    {
+      "id": "RC-C-BLOCKED-T096",
+      "severity": "NOTE",
+      "category": "Computational / not checked",
+      "title": "Not checked (output gives only a bound): 1 result",
+      "status": "open",
+      "detail": "ReproCrowd could not check these results: output gives only a bound. This is a limit of the automated check, not a problem with the submission.\n\n- T096 (Table 5 computational reproduction: p-value)",
+      "targets": [
+        "T096"
+      ],
+      "source_hash": "91b1da5e7d5714dc"
+    },
+    {
+      "id": "RC-D-001",
+      "severity": "NOTE",
+      "category": "Descriptive",
+      "title": "Descriptive (advisory): 7 discrepancies affecting 7 of 20 analyses (3 shared by several analyses, 4 specific to one analysis); 7 consistent; 3 not found in code; 3 unclear (11 additional code observations).",
+      "status": "open",
+      "detail": "7 discrepancies affecting 7 of 20 analyses (3 shared by several analyses, 4 specific to one analysis); 7 consistent; 3 not found in code; 3 unclear (11 additional code observations).\n\nOpt-in LLM-assisted descriptive reproducibility check comparing the paper's methods narrative against the authors' scripts in inputs/ along the seven dimensions of Cummins, Elson & DeVito (2026). Decision support for a human reviewer; does not alter comparison.json, verdict.json, or interpretation.json, and is not peer review or a certificate of scientific validity.\n\nModel: claude-opus-5-5.\n\nCoverage is incomplete (omitted scripts, paper sources or dropped items); see the report.",
+      "source_hash": "fb9b5aba7b8052e5"
+    },
+    {
+      "id": "RC-R-REV3-1",
+      "severity": "NOTE",
+      "category": "Recreation / revision 3 (correction)",
+      "title": "Recreation corrected its own coding error: A01/A04: empathy_study_data.csv `responses` is already recoded for option order.",
+      "status": "open",
+      "detail": "Revision 3, basis 'correction', 2 results affected.\n\nA01/A04: empathy_study_data.csv `responses` is already recoded for option order. All 581 zero responses on left_to_right items are stored as '-0' and none on right_to_left items, so the authors negated the left_to_right items and positive values already mean identification with the first-mentioned person. The code flipped left_to_right items a second time, which scrambled the construction contrast (chi2 = 0.53, p = 0.77, against the paper's statement that identification strongly varies with construction). The outcome is now `responses` as supplied. T017 (both p-values) follows from this.",
+      "targets": [
+        "T016",
+        "T017"
+      ],
+      "source_hash": "0e1fad27d292c3ef"
+    }
+  ],
+  "summary_counts": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 25,
+    "P3": 14,
+    "NOTE": 5,
+    "total": 44
+  },
+  "reports": [
+    "ReproCrowd check/original_code/report.html",
+    "ReproCrowd check/recreation/report.html"
+  ],
+  "copied_files": [
+    "original_code/report.html",
+    "original_code/descriptive.json",
+    "original_code/evidence/execution.json",
+    "original_code/outputs/figures/T090.png",
+    "original_code/outputs/figures/T091.png",
+    "original_code/verdict.json",
+    "recreation/report.html",
+    "recreation/evidence/execution.json",
+    "recreation/outputs/figures/T090.png",
+    "recreation/outputs/figures/T091.png"
+  ],
+  "dead_links": [
+    "original_code/report.html -> interpretation.json",
+    "original_code/report.html -> llm-calls/interpretation-20270102T003220-f90a/prompt.txt",
+    "recreation/report.html -> evidence/run.log"
+  ],
+  "generated_summaries": {
+    "ReproCrowd check/original_code/report.html": "Computational: Partially reproduced (Judged by AI): 102 of 118 checked results reproduced, 16 did not, 8 not checked. Descriptive (advisory): 7 discrepancies affecting 7 of 20 analyses (3 shared by several analyses, 4 specific to one analysis); 7 consistent; 3 not found in code; 3 unclear (11 additional code observations).",
+    "ReproCrowd check/recreation/report.html": "Recreation: first attempt (partly blinded): 64 of 124 matched (12 more close, but not matching); after 2 informed revisions: 92 of 124 matched (6 more close, but not matching)."
+  },
+  "comparison_only": "Run on 1–2 January 2027 to compare ReproCrowd with ReproAI; not part of the editorial assessment."
+}

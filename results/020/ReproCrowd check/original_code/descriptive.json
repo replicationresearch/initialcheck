@@ -1,0 +1,2748 @@
+{
+  "schema_version": "1.7",
+  "policy": "reprocrowd-descriptive/6",
+  "taxonomy": "cummins-elson-devito-2026",
+  "advisory_notice": "Opt-in LLM-assisted descriptive reproducibility check comparing the paper's methods narrative against the authors' scripts in inputs/ along the seven dimensions of Cummins, Elson & DeVito (2026). Decision support for a human reviewer; does not alter comparison.json, verdict.json, or interpretation.json, and is not peer review or a certificate of scientific validity.",
+  "basis": {
+    "policy": "reprocrowd-descriptive/6",
+    "track": "original_code",
+    "paper_sha256": "sha256:9e0821b21a9a4370e6e1782b101f0d450a78752b1efa051a1729d807b99ca0ae",
+    "code_sha256": "sha256:9f1f40318c3cf19b51898d3ac869e8682d1f82c340fbf890f53ad377fa44f935",
+    "code_quotes": "withheld",
+    "created_at": "2027-01-02T01:59:52Z"
+  },
+  "provenance": {
+    "llm_call_id": "descriptive-20270102T015954-ac5d",
+    "sub_call_ids": [
+      "descriptive-20270102T020101-6521",
+      "descriptive-20270102T020101-30b4",
+      "descriptive-20270102T020102-ea4c",
+      "descriptive-20270102T020101-d653",
+      "descriptive-20270102T020101-fe77",
+      "descriptive-20270102T020102-5bef",
+      "descriptive-20270102T020227-3aeb"
+    ],
+    "profile": "claude",
+    "model": "claude-opus-5-5",
+    "model_used": "claude-opus-5-5",
+    "effort": "high",
+    "vetting": {
+      "requested": "claude-opus-5-5",
+      "reported": "claude-opus-5-5",
+      "mismatch": false,
+      "effort": "high",
+      "status": "meets",
+      "list_version": "2026-12-20",
+      "benchmark": {
+        "source": "Artificial Analysis Intelligence Index",
+        "index_version": "5.1",
+        "extract_date": "2026-12-20",
+        "reference": "gpt-6.2-sol",
+        "reference_effort": "medium"
+      }
+    },
+    "template": "default",
+    "instructions": "",
+    "generated_at": "2027-01-02T02:02:31Z",
+    "duration_ms": 158057,
+    "context_sha256": "sha256:019b6bbbea7fc3fb81706acb1c5b4bf302f47e76eb4b03cc883d406817300f5a"
+  },
+  "coverage": {
+    "paper_sources": [
+      "extractions/ex-manuscript-pdf.json"
+    ],
+    "paper_complete": true,
+    "scripts": [
+      {
+        "path": "inputs/020/analysis/manuscript.qmd",
+        "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+        "language": "quarto",
+        "lines": 1513
+      },
+      {
+        "path": "inputs/020/analysis/print-helper.R",
+        "sha256": "sha256:7f5313ee8a22ac0ac67b2fa2eefde6eb18ba93e4e0ff664f1b7cdf88d4dab910",
+        "language": "r",
+        "lines": 23
+      }
+    ],
+    "omitted": [],
+    "dropped": [],
+    "dropped_questions": 0,
+    "repaired_citations": 1,
+    "omitted_citations": 1,
+    "complete": true,
+    "budgets": {
+      "paper": 400000,
+      "code": 250000,
+      "script": 250000
+    }
+  },
+  "summary": "1 discrepancy affecting 12 of 22 analyses (1 shared by several analyses, 0 specific to one analysis); 8 consistent; 2 not found in code (5 additional code observations).\n\nOverall, the Quarto manuscript lines up closely with the paper. Every ANOVA in the paper appears in the code as an afex repeated-measures ANOVA on the stated participant-level cell means. The fixation pipeline matches the described steps: Engbert & Kliegl velocity detection with lambda = 6, merging of fixations closer than 75 ms and 0.5°, a 60 ms minimum duration, and 140 × 140 px AOIs. Eye-tracking analyses use correct trials only. The linear versus log extrapolation, FVF, coverage and Discussion descriptives are also computed as described.\n\nCross-cutting discrepancy:\n- The paper gives a 90% percentile-bootstrap confidence interval (2,000 participant resamples) for every generalized eta squared. The scripts contain no bootstrap code. The print helper outputs only the point estimate and the original study's value. As a result, none of the reported intervals can be traced to the supplied code.\n\nParts of the paper with no code:\n- The participant demographics, which are hard-coded text.\n- The robustness check run without the fixation merge and minimum-duration filter.\n\nNotable extra code:\n- Cells with no fixated distractors get a revisit proportion of zero.\n- Search-slope regressions use correct trials only, which the paper does not state.\n- FVF is searched on a 5-pixel grid with a 1,200-pixel ceiling, which also applies to trials with no recorded fixations.\n- Item coordinates are mapped to pixels assuming a search region that starts 10% from the left edge.\n- Two of the heatmap frames are hard-coded.\n\nNo undocumented data corrections were found.",
+  "counts": {
+    "consistent": 8,
+    "differs": 12,
+    "not_found_in_code": 2,
+    "unclear": 0,
+    "shared_differences": 1
+  },
+  "shared_differences": [
+    {
+      "id": 1,
+      "dimension": "inference",
+      "paper_says": "Each generalized eta squared comes with a 90% confidence interval from a percentile bootstrap that resamples participants with replacement (2,000 resamples). These intervals appear for every reported ANOVA effect.",
+      "code_does": "The ANOVAs are fitted with aov_ez. The print helper formats only F, p, the generalized eta squared point estimate and, optionally, the original effect size. The scripts contain no bootstrap resampling or confidence-interval code.",
+      "affected_analyses": [
+        "D02",
+        "D04",
+        "D05",
+        "D07",
+        "D11",
+        "D12",
+        "D13",
+        "D14",
+        "D15",
+        "D16",
+        "D19",
+        "D20"
+      ],
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p5.s32",
+          "quote": "Each 𝜂 2 𝐺 is followed by a 90% confidence interval, estimated with a percentile bootstrap that resampled participants with replacement (2,000 resamples).",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p6.s12",
+          "quote": "F(1, 37) = 187.44, p < .001, 𝜂 2 𝐺 = .38 [.30, .54], 𝜂 2 𝐺𝑂 = .25",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 606,
+          "line_end": 606,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 1383,
+          "line_end": 1383,
+          "verbatim": true
+        }
+      ]
+    }
+  ],
+  "reported_analyses": [
+    {
+      "id": "D01",
+      "title": "Participant demographics",
+      "paper_description": "Descriptive statistics for the 38-participant analytic sample: mean age 19.9 years and gender counts of 12 male, 24 female and 2 non-binary.",
+      "status": "not_found_in_code",
+      "differing_dimensions": [],
+      "summary": "The script only computes the participant count, as the number of unique participant IDs. Mean age and gender counts are typed directly into the manuscript text. No code reads age or gender or summarises them, so the demographic descriptives are not implemented in the supplied scripts.",
+      "shared_difference_ids": [],
+      "dimensions": [],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p2.s13",
+          "quote": "Participants 38 Vassar College students (average age 19.9 years; 12 male, 24 female, 2 non-binary) completed the experiment.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": []
+    },
+    {
+      "id": "D02",
+      "title": "Shared procedure: repeated-measures ANOVAs with Greenhouse-Geisser correction and generalized eta squared with bootstrap 90% CIs",
+      "paper_description": "All repeated-measures ANOVAs were run with afex. Degrees of freedom for within-subject effects with more than one numerator df are Greenhouse-Geisser corrected. Effect size is generalized eta squared, with a 90% CI from a percentile bootstrap that resamples participants (2,000 resamples). The original study's effect size is shown alongside where it was available.",
+      "status": "differs",
+      "differing_dimensions": [
+        "inference"
+      ],
+      "summary": "All ANOVAs use afex aov_ez with the default ANOVA table. That table applies the Greenhouse-Geisser correction and reports generalized eta squared. A helper formats F, df, p, the effect size and the hard-coded original effect size. No bootstrap is implemented anywhere, and the helper never produces or prints confidence intervals. So the 90% percentile-bootstrap CIs reported in the paper have no implementation in the supplied scripts.",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Repeated-measures ANOVAs run with the afex package.",
+          "code_does": "Every ANOVA is fitted with afex aov_ez using within-subject factors.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p5.s30",
+              "quote": "using the afex package (version 1.5.1, Singmann et al., 2025) for repeated-measures ANOVAs",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 373,
+              "line_end": 373,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "parameter_model",
+          "paper_says": "Greenhouse-Geisser-corrected df for effects with more than one numerator df; generalized eta squared as the effect size.",
+          "code_does": "Uses the default aov_ez ANOVA table, which applies the Greenhouse-Geisser correction. The helper prints the corrected df and the generalized eta squared column.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p6.s24",
+              "quote": "Reported degrees of freedom for within-subjects effects with more than one numerator degree of freedom are Greenhouse-Geisser corrected.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/print-helper.R",
+              "sha256": "sha256:7f5313ee8a22ac0ac67b2fa2eefde6eb18ba93e4e0ff664f1b7cdf88d4dab910",
+              "line_start": 7,
+              "line_end": 12,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [
+        {
+          "status": "differs",
+          "dimension": "inference",
+          "paper_says": "Each generalized eta squared comes with a 90% CI from a participant-level percentile bootstrap with 2,000 resamples.",
+          "code_does": "No bootstrap resampling or CI computation exists. The print helper outputs only F, df, p, the effect size and the optional original effect size, with no interval.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p5.s32",
+              "quote": "Each 𝜂 2 𝐺 is followed by a 90% confidence interval, estimated with a percentile bootstrap that resampled participants with replacement (2,000 resamples).",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/print-helper.R",
+              "sha256": "sha256:7f5313ee8a22ac0ac67b2fa2eefde6eb18ba93e4e0ff664f1b7cdf88d4dab910",
+              "line_start": 14,
+              "line_end": 15,
+              "verbatim": true
+            }
+          ],
+          "shared_difference_id": 1
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p5.s32",
+          "quote": "Each 𝜂 2 𝐺 is followed by a 90% confidence interval, estimated with a percentile bootstrap that resampled participants with replacement (2,000 resamples).",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p6.s24",
+          "quote": "2Reported degrees of freedom for within-subjects effects with more than one numerator degree of freedom are Greenhouse-Geisser corrected.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/020/analysis/print-helper.R",
+          "sha256": "sha256:7f5313ee8a22ac0ac67b2fa2eefde6eb18ba93e4e0ff664f1b7cdf88d4dab910",
+          "line_start": 6,
+          "line_end": 23,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 549,
+          "line_end": 549,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "title": "Overall search accuracy and accuracy-based exclusion check",
+      "paper_description": "Overall search accuracy across participants was 95.76% (SD 2.00, minimum 90.62%). Participants at or below 50% accuracy would be excluded, and none were.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The code computes each participant's proportion correct over all main search trials. It then takes the mean, SD and minimum across participants, expressed as percentages. It builds a list of participants at or below 50% accuracy and reports their number. That list is never used to filter the data, but the paper reports no exclusions, so this is consistent.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "Accuracy on the search task.",
+          "code_does": "Uses the correct indicator from the main visual search trials.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 506,
+              "line_end": 516,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Per-participant accuracy summarised as the mean, SD and minimum in percent.",
+          "code_does": "Computes per-participant mean accuracy, then the mean, SD and minimum across participants, each multiplied by 100.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 540,
+              "line_end": 542,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Exclude participants with accuracy at or below 50%; none met this rule.",
+          "code_does": "Identifies participants with accuracy at or below 0.5 and reports their count. No one is removed, matching the statement that no one was excluded.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 535,
+              "line_end": 537,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p6.s2",
+          "quote": "Overall, participants were 95.76% accurate (SD = 2.00, min = 90.62).",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p6.s3",
+          "quote": "No participants were excluded for accuracy rates at or below 50%.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 531,
+          "line_end": 542,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "title": "Error rate: 4 (MSS) × 2 (target presence) repeated-measures ANOVA (Figure 2B)",
+      "paper_description": "Each participant's mean error rate, analysed by MSS (1, 4, 16, 100) × target presence. Reported effects: target presence F(1,37)=83.23, ηG²=.28 [.20,.37]; MSS F(2.33,86.06)=41.08, ηG²=.26 [.20,.33]; interaction F(2.2,81.45)=12.69, ηG²=.11 [.07,.17].",
+      "status": "differs",
+      "differing_dimensions": [
+        "inference"
+      ],
+      "summary": "Error rate is computed as 1 minus mean accuracy per participant × MSS × target presence cell, using all main search trials. It is analysed with an afex repeated-measures ANOVA with both within-subject factors and their interaction. The outcome, design and sample match the paper. The bracketed bootstrap 90% CIs for the effect sizes are not computed anywhere in the code.",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "Outcome is mean error rate; factors are MSS and target presence.",
+          "code_does": "Outcome error_rate, with within-subject factors block_size (MSS) and target_present.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 549,
+              "line_end": 549,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "4 × 2 repeated-measures ANOVA.",
+          "code_does": "afex aov_ez repeated-measures ANOVA with two within-subject factors.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 549,
+              "line_end": 549,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Each participant's mean error rate per cell.",
+          "code_does": "Error rate is 1 minus mean correct, averaged within participant × MSS × target presence.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 523,
+              "line_end": 525,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "All 38 participants; error rate computed over search trials.",
+          "code_does": "Uses all main visual search trials (both correct and incorrect) for all participants.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 506,
+              "line_end": 508,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [
+        {
+          "status": "differs",
+          "dimension": "inference",
+          "paper_says": "Each effect size is reported with a bootstrap 90% CI, e.g. ηG² = .28 [.20, .37].",
+          "code_does": "Only F, corrected df, p, the effect size and the original effect size are printed. No bootstrap CI is computed.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p6.s5",
+              "quote": "participants were more accurate on target absent than target present trials, F(1, 37) = 83.23, p < .001, 𝜂 2 𝐺 = .28 [.20, .37]",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/print-helper.R",
+              "sha256": "sha256:7f5313ee8a22ac0ac67b2fa2eefde6eb18ba93e4e0ff664f1b7cdf88d4dab910",
+              "line_start": 14,
+              "line_end": 15,
+              "verbatim": true
+            }
+          ],
+          "shared_difference_id": 1
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p6.s4",
+          "quote": "we conducted a 4 (MSS: 1, 4, 16, 100) × 2 (target present vs. absent) repeated-measures ANOVA on each participant’s mean error rate.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p6.s6",
+          "quote": "There was also a significant interaction between MSS and target presence, F(2.2, 81.45) = 12.69, p < .001, 𝜂 2 𝐺 = .11 [.07, .17]",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 523,
+          "line_end": 525,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 549,
+          "line_end": 549,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "title": "Response time on correct trials: 4 (MSS) × 2 (target presence) repeated-measures ANOVA (Figure 2A)",
+      "paper_description": "Each participant's mean RT on correct trials per MSS × target presence cell, analysed with a repeated-measures ANOVA. Reported effects: target presence F(1,37)=187.44, ηG²=.38 [.30,.54]; MSS F(2.33,86.37)=203.41, ηG²=.58 [.48,.74]; interaction F(2.57,94.97)=49.49, ηG²=.09 [.06,.17].",
+      "status": "differs",
+      "differing_dimensions": [
+        "inference"
+      ],
+      "summary": "The code keeps correct trials only and averages RT per participant × MSS × target presence, pooling over visual set size. It then fits an afex repeated-measures ANOVA with both within-subject factors. The outcome, filtering and design match the paper. The bootstrap 90% CIs for the effect sizes are not implemented.",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "Outcome is mean RT; factors are MSS and target presence.",
+          "code_does": "Outcome correct_rt, with within-subject factors block_size and target_present.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 606,
+              "line_end": 606,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "4 × 2 repeated-measures ANOVA.",
+          "code_does": "afex aov_ez repeated-measures ANOVA with two within-subject factors.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 606,
+              "line_end": 606,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Per-participant mean RT in each MSS × target presence cell.",
+          "code_does": "Averages RT per participant × block size × target presence, pooling over visual set size.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 594,
+              "line_end": 595,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Only correct trials enter the RT analysis.",
+          "code_does": "Filters to correct trials before averaging.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 592,
+              "line_end": 593,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [
+        {
+          "status": "differs",
+          "dimension": "inference",
+          "paper_says": "Each effect size is reported with a bootstrap 90% CI, e.g. ηG² = .38 [.30, .54].",
+          "code_does": "No bootstrap CI is computed. The print helper outputs only F, df, p, the effect size and the original effect size.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p6.s12",
+              "quote": "participants were faster on target present than target absent trials, F(1, 37) = 187.44, p < .001, 𝜂 2 𝐺 = .38 [.30, .54]",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/print-helper.R",
+              "sha256": "sha256:7f5313ee8a22ac0ac67b2fa2eefde6eb18ba93e4e0ff664f1b7cdf88d4dab910",
+              "line_start": 14,
+              "line_end": 15,
+              "verbatim": true
+            }
+          ],
+          "shared_difference_id": 1
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p6.s11",
+          "quote": "We computed each participant’s mean response time on correct trials in each combination of MSS (1, 4, 16, 100) and target presence, then analyzed these means with a 4 × 2 repeated-measures ANOVA.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p6.s13",
+          "quote": "The MSS × target presence interaction was also significant, F(2.57, 94.97) = 49.49, p < .001, 𝜂 2 𝐺 = .09 [.06, .17]",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 592,
+          "line_end": 595,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 606,
+          "line_end": 606,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "title": "Linear vs logarithmic fits of RT by MSS, extrapolated to MSS = 100 (Figure 2A)",
+      "paper_description": "Group-mean correct-trial RTs at MSS 1, 4 and 16 are fit with a linear and a logarithmic function of MSS, separately for each target presence × visual set size combination. Each fit is extrapolated to MSS = 100 and compared with the observed values; the log predictions track the observed values more closely.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The code matches the paper. It averages correct-trial RTs per participant for each MSS × set size × target presence cell, then averages across participants. It drops MSS = 100, fits a linear model and a log2 model of MSS to the three remaining group means within each target presence × set size combination, and predicts each model at MSS = 100. The predictions are plotted as open shapes in Figure 2A. The comparison of the two fits is visual only, which is how the paper presents it.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "Group-mean RT is the outcome and MSS is the predictor.",
+          "code_does": "Regresses the group mean RT (M) on MSS (block_size), or on log2 of MSS.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 623,
+              "line_end": 624,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "parameter_model",
+          "paper_says": "A linear fit and a logarithmic fit are run separately for each target presence × visual set size combination and extrapolated to MSS = 100.",
+          "code_does": "Groups by target presence and set size, fits linear and log2 models, and predicts each at block_size = 100. The log base does not change the extrapolated value.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 621,
+              "line_end": 624,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Participant mean RTs are averaged into group means for each condition.",
+          "code_does": "Computes participant-level mean correct-trial RT for each cell, then averages those across participants.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 597,
+              "line_end": 599,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Only group means at MSS 1, 4 and 16, based on correct-trial RTs, enter the fit.",
+          "code_does": "Keeps correct trials only and removes the MSS = 100 means before fitting.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 619,
+              "line_end": 620,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 588,
+              "line_end": 588,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p6.s15",
+          "quote": "we fit the group-mean response times at MSS of 1, 4, and 16, separately for each combination of target presence and visual set size, with both a linear and a logarithmic function of MSS, and used each model to extrapolate to MSS = 100",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p6.s16",
+          "quote": "The logarithmic predictions track the observed values much more closely than the linear ones",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p6.s10",
+          "quote": "we examined response times on correct trials as a function of MSS and target presence.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 619,
+          "line_end": 627,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 586,
+          "line_end": 599,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "title": "Search slope: per-participant RT ~ visual set size regressions, then 4 × 2 repeated-measures ANOVA (Figure 2C)",
+      "paper_description": "For each participant × MSS × target presence cell, the search slope is the coefficient from regressing RT on visual set size. Slopes are analysed with a 4 × 2 RM ANOVA using Greenhouse-Geisser-corrected df. Results are reported with generalized eta squared and 90% percentile-bootstrap CIs (2,000 participant resamples).",
+      "status": "differs",
+      "differing_dimensions": [
+        "inference"
+      ],
+      "summary": "The slope derivation and the ANOVA match the paper. The code regresses correct-trial RT on set size within each participant × MSS × target presence cell and takes the coefficient. It then fits a within-subjects afex ANOVA on MSS and target presence. afex applies Greenhouse-Geisser correction by default, and the helper prints df, F, p and ges. However, the paper reports a 90% percentile-bootstrap CI for every generalized eta squared, and no bootstrap step exists anywhere in the scripts. The print helper prints no interval. The supplied scripts therefore cannot produce the reported CIs.",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The slope is the outcome, with MSS and target presence as within-subject factors. Each slope comes from regressing RT on visual set size.",
+          "code_does": "Regresses RT on set_size to get the slope, then uses the slope as the ANOVA dependent variable with block_size and target_present as within factors.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 663,
+              "line_end": 663,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "4 × 2 repeated-measures ANOVA.",
+          "code_does": "afex aov_ez with two within-subject factors.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 679,
+              "line_end": 679,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "parameter_model",
+          "paper_says": "Both main effects and their interaction are tested. Degrees of freedom for multi-df within effects are Greenhouse-Geisser corrected.",
+          "code_does": "The full factorial within model is fit. The helper reads num/den df from the afex anova_table, which is GG-corrected by default. Main effects and the interaction are reported.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/print-helper.R",
+              "sha256": "sha256:7f5313ee8a22ac0ac67b2fa2eefde6eb18ba93e4e0ff664f1b7cdf88d4dab910",
+              "line_start": 7,
+              "line_end": 8,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "The slope is the set-size coefficient from a within-subject regression, estimated for each participant × MSS × target presence cell.",
+          "code_does": "Groups by participant, block size and target presence, and extracts the second coefficient (the set_size slope) from lm.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 660,
+              "line_end": 663,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [
+        {
+          "status": "differs",
+          "dimension": "inference",
+          "paper_says": "Every generalized eta squared comes with a 90% CI from a percentile bootstrap resampling participants (2,000 resamples), e.g. .38 [.31, .50].",
+          "code_does": "No bootstrap or CI computation exists anywhere in the scripts. The print helper outputs F, p and ges (plus the original ges) but no interval.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p5.s32",
+              "quote": "Each 𝜂 2 𝐺 is followed by a 90% confidence interval, estimated with a percentile bootstrap that resampled participants with replacement (2,000 resamples).",
+              "verbatim": true
+            },
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p6.s21",
+              "quote": "F(1, 37) = 131.71, p < .001, 𝜂 2 𝐺 = .38 [.31, .50]",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/print-helper.R",
+              "sha256": "sha256:7f5313ee8a22ac0ac67b2fa2eefde6eb18ba93e4e0ff664f1b7cdf88d4dab910",
+              "line_start": 11,
+              "line_end": 15,
+              "verbatim": true
+            }
+          ],
+          "shared_difference_id": 1
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p6.s19",
+          "quote": "we estimated the search slope as the coefficient of visual set size in the within-subject regression of response time on visual set size.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p6.s20",
+          "quote": "We then analyzed these slopes with a 4 × 2 repeated-measures ANOVA.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p6.s22",
+          "quote": "Slopes also grew with MSS, F(2.27, 83.83) = 102.43, p < .001, 𝜂 2 𝐺 = .42 [.36, .55], 𝜂 2 𝐺𝑂 = .47",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 660,
+          "line_end": 663,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 679,
+          "line_end": 679,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/020/analysis/print-helper.R",
+          "sha256": "sha256:7f5313ee8a22ac0ac67b2fa2eefde6eb18ba93e4e0ff664f1b7cdf88d4dab910",
+          "line_start": 6,
+          "line_end": 23,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "title": "Figure 2: RT with linear/log predictions, error rate, and search slope by MSS",
+      "paper_description": "Panel A shows RT by MSS for each target presence × set size combination, with linear and log predictions as open shapes. Panel B shows error rate by MSS × target presence. Panel C shows search slope (ms/item) by MSS (log scale) × target presence.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "All three panels are built as described and combined with patchwork. Panel A plots group-mean correct-trial RT by MSS on a log2 x-axis, faceted by target presence and coloured by set size, with the linear and log predictions overlaid as open shapes. Panel B plots the group-mean error rate by MSS and target presence. Panel C plots the group-mean search slope by MSS and target presence. Error bars show the SE.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "Panel A shows RT by MSS for each target presence × set size combination, with linear/log predictions. Panel B shows error rate. Panel C shows search slope by MSS × target presence.",
+          "code_does": "Panel A maps RT means by block_size, coloured by set_size and faceted by target_present, with prediction points. Panel B maps error-rate means. Panel C maps slope means, both coloured by target_present.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 635,
+              "line_end": 639,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 523,
+              "line_end": 529,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "MSS is displayed on a log scale; the predictions appear as open shapes.",
+          "code_does": "Uses a log2 x-axis transform in all panels. Prediction shapes are open symbols (shape codes 1 and 2).",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 640,
+              "line_end": 642,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "RTs come from correct trials.",
+          "code_does": "The RT means in Panel A and the slopes in Panel C use correct trials only. Error rates use all search trials.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 586,
+              "line_end": 590,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p7.s3",
+          "quote": "Panel (A) shows that search times are longer with larger memorized set sizes and that this increase is better fit by a logarithmic function than a linear one.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p7.s4",
+          "quote": "Panel (B) shows that the error rate increases with larger memorized set sizes, but is generally quite low.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p7.s5",
+          "quote": "Panel (C) shows a strong relationship between the number of memorized items and the search slope",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 635,
+          "line_end": 642,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 564,
+          "line_end": 568,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 692,
+          "line_end": 697,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 717,
+          "line_end": 723,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "title": "Shared procedure: fixation detection, AOI assignment and trial exclusion",
+      "paper_description": "Gaze samples at 120 Hz are converted to pixels (1920×1080) and classified with the Engbert & Kliegl velocity algorithm (5-sample velocity window, median-based SD, elliptical threshold at λ=6). Each fixation keeps its median position and duration. Fixations separated by <75 ms and <0.5° are merged, fixations <60 ms are dropped, and fixations are assigned to 140×140 px AOIs. Correct trials only (515 of 12160 excluded).",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "Every step the paper describes is implemented as stated. The code converts normalised gaze to 1920×1080 pixels and computes velocity from the two samples on either side. It estimates a median-based SD, applies an elliptical λ=6 threshold, groups runs into events, drops saccades and keeps the median position. Fixations are merged when the gap is <75 ms and the distance is <0.5° (19 px at 38 px/deg), and those under 60 ms are removed. Fixations are assigned to items when within ±70 px (a 140×140 AOI). Both the fixation data and the item data are restricted to correct trials, and the exclusion count is computed inline.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "coding",
+          "paper_says": "A fixation within a 140 × 140 px AOI centred on an item counts as a fixation on that item.",
+          "code_does": "Joins fixations to items and keeps pairs with absolute x and y distances both under 70 px.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 891,
+              "line_end": 892,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "parameter_model",
+          "paper_says": "A sample is a saccade if its velocity lies outside an ellipse whose axes are 6 times each component's SD.",
+          "code_does": "Sets lambda = 6 and flags saccades where (vx/thresh_x)^2 + (vy/thresh_y)^2 > 1.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 809,
+              "line_end": 817,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Normalised coordinates are converted to pixels. Velocity uses a 5-sample window with a median-based SD. Fixations keep their median (x, y) and duration. Fixations <75 ms and <0.5° apart are merged, and fixations <60 ms are dropped.",
+          "code_does": "Multiplies x and y by 1920 and 1080. Velocity uses lead/lag of ±2 samples divided by 6 sampling intervals. The SD is the square root of median(v^2) minus median(v)^2. Events keep their median x/y. Fixations are merged unless gap >= 75 ms or distance >= 19 px, and then those under 60 ms are filtered out.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 799,
+              "line_end": 806,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 841,
+              "line_end": 868,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Eye-tracking analyses use correct-response trials only.",
+          "code_does": "Filters to correct trials in both the gaze data and the search-object data, and computes the excluded count from search_trials.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 744,
+              "line_end": 745,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 763,
+              "line_end": 764,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p7.s13",
+          "quote": "For each sample, we computed the x and y components of gaze velocity over a five-sample window and estimated the standard deviation of each velocity component using a median-based estimator",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p7.s16",
+          "quote": "we then merged adjacent fixations separated by less than 75 ms and less than 0.5° of visual angle, and discarded fixations shorter than 60 ms.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p7.s19",
+          "quote": "we used a 140 × 140 pixel area of interest centered on each item",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p7.s21",
+          "quote": "we restricted all eye-tracking analyses to trials with a correct response, excluding 515 of 12160 search trials (4.2%).",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 784,
+          "line_end": 871,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 888,
+          "line_end": 892,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 744,
+          "line_end": 749,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "title": "Robustness: eye-tracking results without the fixation merge/minimum-duration filter",
+      "paper_description": "The paper says the non-preregistered merge and minimum-duration filtering step does not change the pattern of results when omitted. It also says that without the step there are several thousand fixations shorter than 16 ms.",
+      "status": "not_found_in_code",
+      "differing_dimensions": [],
+      "summary": "The supplied scripts contain no run without the merge/minimum-duration step. compute_fixations always applies the merge and the 60 ms filter, and nothing counts fixations shorter than 16 ms before filtering. This robustness check was presumably run outside the supplied manuscript.qmd and print-helper.R.",
+      "shared_difference_ids": [],
+      "dimensions": [],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p7.s17",
+          "quote": "This final step was not pre-registered, and running the analysis without it produces the same pattern of results.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p7.s18",
+          "quote": "However, without this step there are several thousand fixations that are less than 16ms",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": []
+    },
+    {
+      "id": "D11",
+      "title": "Dwell time per fixation on fixated distractors: 4 × 2 repeated-measures ANOVA (Figure 3B)",
+      "paper_description": "For each fixated distractor on a trial, the durations of its fixations are averaged. These per-item values are averaged per participant within each MSS × target presence cell and analysed with a 4 × 2 repeated-measures ANOVA. This was a deviation from the pre-registration. The paper reports MSS, target presence and interaction effects, each with ηG² and a 90% bootstrap CI.",
+      "status": "differs",
+      "differing_dimensions": [
+        "inference"
+      ],
+      "summary": "The code builds this measure as described. It averages fixation durations for each fixated distractor (non-target item) per trial, then averages those values per participant × MSS × target presence cell. The result goes into an afex 4 × 2 within-subjects ANOVA, which applies the Greenhouse-Geisser correction by default. The data are restricted to correct trials, and fixations are assigned to items with a 140 × 140 px AOI, as stated. One reported element is missing: the 90% percentile-bootstrap CIs for ηG². No bootstrap appears anywhere in the scripts, and the print helper outputs only F, df, p and ηG².",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The outcome is mean dwell time per fixation on fixated distractors. The factors are MSS and target presence.",
+          "code_does": "The outcome is m_fixation_duration. The within-subject factors are block_size (MSS) and target_present.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 1040,
+              "line_end": 1040,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "A 4 × 2 repeated-measures ANOVA, with Greenhouse-Geisser-corrected df for effects with more than one numerator df.",
+          "code_does": "afex aov_ez with two within-subject factors. Its default anova_table applies the Greenhouse-Geisser correction.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 1040,
+              "line_end": 1040,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Each fixated distractor's fixation durations are averaged, and these per-item values are then averaged per participant and cell. Fixations are merged when separated by less than 75 ms and less than 0.5°, and fixations under 60 ms are dropped.",
+          "code_does": "The code takes the mean duration per distractor per trial, then the mean per participant × MSS × target presence. The fixation post-processing merges fixations with gap < 75 ms and distance < 19 px (0.5°) and keeps only those lasting ≥ 60 ms.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 965,
+              "line_end": 975,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 841,
+              "line_end": 851,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Only correct trials are used. Only fixations inside a 140 × 140 px AOI around a distractor count toward that item.",
+          "code_does": "The code keeps only correct trials and keeps fixations within 70 px of the item centre on both x and y. Target items are excluded.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 744,
+              "line_end": 745,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 891,
+              "line_end": 892,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [
+        {
+          "status": "differs",
+          "dimension": "inference",
+          "paper_says": "Each ηG² is reported with a 90% CI from a percentile bootstrap that resamples participants (2,000 resamples).",
+          "code_does": "No bootstrap or CI computation exists. anova_print outputs only F, df, p and ηG², so the reported CIs [.26, .53], [.03, .10] and [.00, .02] are not produced by the supplied code.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p5.s32",
+              "quote": "Each 𝜂 2 𝐺 is followed by a 90% confidence interval, estimated with a percentile bootstrap that resampled participants with replacement (2,000 resamples).",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/print-helper.R",
+              "sha256": "sha256:7f5313ee8a22ac0ac67b2fa2eefde6eb18ba93e4e0ff664f1b7cdf88d4dab910",
+              "line_start": 6,
+              "line_end": 23,
+              "verbatim": true
+            }
+          ],
+          "shared_difference_id": 1
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p8.s9",
+          "quote": "For each distractor that a participant fixated on a trial, we averaged the durations of the fixations it received; for each participant we then averaged these per-item values within each MSS × target presence cell and analyzed the resulting means with a 4 × 2 repeated-measures ANOVA.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p8.s12",
+          "quote": "dwell time per fixation grew with MSS, F(1.75, 64.93) = 72.71, p < .001, 𝜂 2 𝐺 = .37 [.26, .53]",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 965,
+          "line_end": 975,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 1040,
+          "line_end": 1040,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D12",
+      "title": "Cumulative dwell time averaged over all distractors: repeated-measures ANOVA (pre-registered)",
+      "paper_description": "Cumulative dwell time is the sum of fixation durations per item. It is averaged over every distractor in the display, with never-fixated distractors counting as 0, per participant × MSS × target presence. The paper reports the MSS effect in a repeated-measures ANOVA, with ηG², a 90% bootstrap CI and the original ηG².",
+      "status": "differs",
+      "differing_dimensions": [
+        "inference"
+      ],
+      "summary": "The code sums dwell per distractor per trial and adds those sums across fixated distractors. It divides by the number of distractors in the display, with trials that have no fixated distractors set to zero, then averages per participant cell. The result goes into an afex 4 × 2 within-subjects ANOVA, and the MSS effect is printed with the original ηG² of .37. Data restrictions match the paper (correct trials, AOI). The 90% bootstrap CI for ηG² is not computed anywhere in the supplied scripts.",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "A repeated-measures ANOVA across MSS (with target presence), Greenhouse-Geisser corrected.",
+          "code_does": "afex aov_ez with block_size and target_present as within-subject factors. The MSS effect is printed with the original ηG² of .37.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 1043,
+              "line_end": 1043,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Fixation durations are summed per item and averaged over every distractor, with unfixated distractors contributing zero.",
+          "code_does": "The code sums total_dwell over fixated distractors per trial, fills zero where nothing was fixated, divides by the count of all distractors, and averages trials within each participant cell.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 980,
+              "line_end": 992,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Eye-tracking analyses are restricted to correct trials, and every distractor in the display counts in the denominator.",
+          "code_does": "search_objects and the fixations are both filtered to correct trials. The denominator counts all non-target items.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 763,
+              "line_end": 764,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [
+        {
+          "status": "differs",
+          "dimension": "inference",
+          "paper_says": "ηG² is reported with a 90% percentile-bootstrap CI ([.47, .71]).",
+          "code_does": "No bootstrap CI is computed. The print helper outputs only F, df, p, ηG² and the original ηG².",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p5.s32",
+              "quote": "Each 𝜂 2 𝐺 is followed by a 90% confidence interval, estimated with a percentile bootstrap that resampled participants with replacement (2,000 resamples).",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/print-helper.R",
+              "sha256": "sha256:7f5313ee8a22ac0ac67b2fa2eefde6eb18ba93e4e0ff664f1b7cdf88d4dab910",
+              "line_start": 6,
+              "line_end": 23,
+              "verbatim": true
+            }
+          ],
+          "shared_difference_id": 1
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p8.s16",
+          "quote": "Averaged over every distractor, it grew from approximately 53 ms at MSS = 1 to approximately 327 ms at MSS = 100 on target absent trials (53 and 291 ms in the original), F(1.71, 63.14) = 157.21, p < .001, 𝜂 2 𝐺 = .56 [.47, .71], 𝜂 2 𝐺𝑂 = .37",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p8.s3",
+          "quote": "They report it averaged both over every distractor in the display, so that distractors that were never fixated contribute zero, and over fixated distractors only.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 980,
+          "line_end": 992,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 1043,
+          "line_end": 1043,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D13",
+      "title": "Cumulative dwell time averaged over fixated distractors only: repeated-measures ANOVA",
+      "paper_description": "Cumulative dwell time (summed fixation durations per item) is averaged over fixated distractors only, per participant cell. The paper reports the MSS effect: F(1.92,71.18)=79.73, ηG²=.37 [.29,.55], with the original ηG² of .24.",
+      "status": "differs",
+      "differing_dimensions": [
+        "inference"
+      ],
+      "summary": "The code averages total_dwell (summed duration per fixated distractor per trial) across fixated distractors within each participant × MSS × target presence cell. The result goes into an afex 4 × 2 within-subjects ANOVA, and the MSS effect is reported with the original ηG² of .24. This matches the paper, except that no bootstrap CI for ηG² is computed.",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "A repeated-measures ANOVA testing the MSS effect, Greenhouse-Geisser corrected.",
+          "code_does": "afex aov_ez with MSS and target presence as within-subject factors. The MSS effect is reported.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 1044,
+              "line_end": 1044,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Fixation durations are summed per item and averaged over fixated distractors only.",
+          "code_does": "The code sums durations per fixated distractor per trial, then averages those sums per participant cell. Unfixated distractors are not included.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 965,
+              "line_end": 975,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Correct trials only, with fixated distractors identified by the 140 × 140 px AOI.",
+          "code_does": "Correct trials only. Non-target items are kept when a fixation falls within ±70 px.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 888,
+              "line_end": 892,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [
+        {
+          "status": "differs",
+          "dimension": "inference",
+          "paper_says": "ηG² is reported with a 90% percentile-bootstrap CI ([.29, .55]).",
+          "code_does": "No bootstrap CI is computed in the supplied scripts.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p5.s32",
+              "quote": "Each 𝜂 2 𝐺 is followed by a 90% confidence interval, estimated with a percentile bootstrap that resampled participants with replacement (2,000 resamples).",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/print-helper.R",
+              "sha256": "sha256:7f5313ee8a22ac0ac67b2fa2eefde6eb18ba93e4e0ff664f1b7cdf88d4dab910",
+              "line_start": 6,
+              "line_end": 23,
+              "verbatim": true
+            }
+          ],
+          "shared_difference_id": 1
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p8.s16",
+          "quote": "averaged over fixated distractors only, it also grew with MSS, F(1.92, 71.18) = 79.73, p < .001, 𝜂 2 𝐺 = .37 [.29, .55], 𝜂 2 𝐺𝑂 = .24.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 965,
+          "line_end": 975,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 1044,
+          "line_end": 1044,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D14",
+      "title": "Proportion of fixated distractors revisited: 4 × 2 repeated-measures ANOVA (Figure 3C)",
+      "paper_description": "For each trial, the proportion of fixated distractors that received more than one fixation is computed. These proportions are averaged across trials per participant × MSS × target presence cell and analysed with a 4 × 2 repeated-measures ANOVA. The paper reports target presence, MSS and interaction effects, each with ηG² and 90% bootstrap CIs.",
+      "status": "differs",
+      "differing_dimensions": [
+        "inference"
+      ],
+      "summary": "The code counts fixations per fixated distractor per trial and takes the proportion with more than one fixation. It averages those proportions over trials within each participant cell; trials with no fixated distractors drop out. Any participant cell with no data at all is filled with zero. The result goes into an afex 4 × 2 within-subjects ANOVA, which applies the Greenhouse-Geisser correction. This matches the paper's description. As with the other analyses, the 90% bootstrap CIs for ηG² are not computed anywhere in the supplied scripts.",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "A 4 × 2 repeated-measures ANOVA (MSS × target presence), with Greenhouse-Geisser-corrected df.",
+          "code_does": "afex aov_ez with two within-subject factors. Greenhouse-Geisser is the default correction.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 1110,
+              "line_end": 1110,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "For each trial, the proportion of fixated distractors with more than one fixation, averaged over trials per participant cell.",
+          "code_does": "The code counts fixations per fixated distractor per trial, takes the per-trial mean of (count > 1), then averages per participant cell. Any entirely empty participant cell is set to zero, which is an edge case the paper does not mention.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 1063,
+              "line_end": 1070,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Correct trials only. Only fixated distractors within the AOI count.",
+          "code_does": "fixations_with_objects is built from correct-trial fixations within ±70 px of non-target items.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 744,
+              "line_end": 745,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 891,
+              "line_end": 892,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [
+        {
+          "status": "differs",
+          "dimension": "inference",
+          "paper_says": "Each ηG² is reported with a 90% percentile-bootstrap CI (e.g., [.27, .44], [.39, .58], [.11, .20]).",
+          "code_does": "No bootstrap CI is computed. The print helper reports only F, df, p and ηG², plus the original ηG² for the MSS effect.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p5.s32",
+              "quote": "Each 𝜂 2 𝐺 is followed by a 90% confidence interval, estimated with a percentile bootstrap that resampled participants with replacement (2,000 resamples).",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/print-helper.R",
+              "sha256": "sha256:7f5313ee8a22ac0ac67b2fa2eefde6eb18ba93e4e0ff664f1b7cdf88d4dab910",
+              "line_start": 6,
+              "line_end": 23,
+              "verbatim": true
+            }
+          ],
+          "shared_difference_id": 1
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p8.s23",
+          "quote": "For each trial, we computed the proportion of fixated distractors that received more than one fixation, averaged these proportions across trials within each MSS × target presence cell for each participant, and analyzed the resulting means with a 4 × 2 repeated-measures ANOVA.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p8.s24",
+          "quote": "revisit rates were higher on target absent than target present trials, F(1, 37) = 105.65, p < .001, 𝜂 2 𝐺 = .33 [.27, .44], and grew with MSS, F(2.61, 96.47) = 105.31, p < .001, 𝜂 2 𝐺 = .46 [.39, .58], 𝜂 2 𝐺𝑂 = .19",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 1063,
+          "line_end": 1078,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 1110,
+          "line_end": 1110,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D15",
+      "title": "Visits per distractor (all distractors): repeated-measures ANOVA",
+      "paper_description": "Rate of visits per distractor, computed over every distractor in the display (unfixated distractors contribute zero), analysed for an MSS effect in a repeated-measures ANOVA (F(2.47, 91.21) = 249.24, ηG² = .65 [.57, .77], original ηG² = .36). The rate rose from 0.28 at MSS = 1 to 1.28 at MSS = 100 on target absent trials. Eye-tracking analyses use correct trials only.",
+      "status": "differs",
+      "differing_dimensions": [
+        "inference"
+      ],
+      "summary": "The code counts fixations that land in distractor AOIs on each trial and divides by the number of distractors on that trial. Trials with no distractor fixations count as zero. It then averages per participant within each MSS × target presence cell and runs a 4 × 2 afex repeated-measures ANOVA, which applies the Greenhouse-Geisser correction. The inline text reports the MSS effect and the target-absent means at MSS 1 and 100. The measure, the restriction to correct trials and the test all match the paper. One thing does not: the paper gives a 90% percentile-bootstrap CI for ηG² that the supplied scripts never compute. The reporting helper prints only F, p, ηG² and the original ηG².",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The outcome is the number of visits per distractor, taken over all distractors in the display; MSS and target presence are the within-subject factors.",
+          "code_does": "The outcome is the count of fixations on distractors divided by the number of distractors on the trial. It is averaged per participant, with block_size (MSS) and target_present as the within factors.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 1133,
+              "line_end": 1138,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Repeated-measures ANOVA with Greenhouse-Geisser-corrected degrees of freedom (fractional df are reported).",
+          "code_does": "Runs an afex aov_ez 4 × 2 within-subject ANOVA. afex applies Greenhouse-Geisser by default, and the helper prints the corrected df.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 1147,
+              "line_end": 1148,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "The rate is computed over every distractor, so distractors that were never visited contribute zero.",
+          "code_does": "The code starts from every distractor in search_objects, left-joins the visit counts and replaces missing counts with 0 before dividing by the number of distractors.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 1129,
+              "line_end": 1136,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "All eye-tracking analyses are restricted to trials with a correct response.",
+          "code_does": "Both the fixation data and the search-object table are filtered to correct trials.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p7.s21",
+              "quote": "Following Drew et al. (2017), we restricted all eye-tracking analyses to trials with a correct response",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 744,
+              "line_end": 746,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 763,
+              "line_end": 765,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [
+        {
+          "status": "differs",
+          "dimension": "inference",
+          "paper_says": "Each ηG² is followed by a 90% confidence interval from a percentile bootstrap that resamples participants (2,000 resamples); here it is [.57, .77].",
+          "code_does": "The scripts contain no bootstrap. The reporting helper prints only F, df, p, ηG² and the original ηG², so the reported CI is not produced by the supplied code.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p5.s32",
+              "quote": "Each 𝜂 2 𝐺 is followed by a 90% confidence interval, estimated with a percentile bootstrap that resampled participants with replacement (2,000 resamples).",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/print-helper.R",
+              "sha256": "sha256:7f5313ee8a22ac0ac67b2fa2eefde6eb18ba93e4e0ff664f1b7cdf88d4dab910",
+              "line_start": 6,
+              "line_end": 23,
+              "verbatim": true
+            }
+          ],
+          "shared_difference_id": 1
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p8.s25",
+          "quote": "Drew et al. (2017) also report the closely related rate of visits per distractor, computed over every distractor in the display rather than only those that were fixated.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p8.s26",
+          "quote": "That measure grew with MSS as well, F(2.47, 91.21) = 249.24, p < .001, 𝜂 2 𝐺 = .65 [.57, .77], 𝜂 2 𝐺𝑂 = .36, from 0.28 visits per distractor at MSS = 1 to 1.28 at MSS = 100 on target absent trials",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 1121,
+          "line_end": 1148,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D16",
+      "title": "Proportion of distractors fixated: 4 × 2 repeated-measures ANOVA (Figure 3A)",
+      "paper_description": "For each trial, the proportion of distractors fixated at least once, averaged within each participant × MSS × target presence cell and analysed with a 4 × 2 repeated-measures ANOVA. Target presence: F(1,37) = 1430.85, ηG² = .70 [.65, .75]. MSS: F(2.67, 98.93) = 410.21, ηG² = .80 [.76, .84]. Interaction: F(2.22, 81.98) = 48.86, ηG² = .15 [.10, .21].",
+      "status": "differs",
+      "differing_dimensions": [
+        "inference"
+      ],
+      "summary": "On each correct trial, the code counts distinct distractors that received at least one AOI fixation and divides by the number of distractors. Trials with no fixated distractors count as zero. It averages per participant within each MSS × target presence cell and runs a 4 × 2 afex repeated-measures ANOVA, reporting all three effects. This matches the paper. The only mismatch is the bootstrap 90% CIs for ηG²: the paper reports them, but the supplied scripts never compute them.",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The outcome is the proportion of distractors fixated; the factors are MSS (4 levels) and target presence (2 levels).",
+          "code_does": "The outcome is proportion_fixated, with block_size and target_present as the within factors.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 1271,
+              "line_end": 1271,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "4 × 2 repeated-measures ANOVA with Greenhouse-Geisser-corrected df.",
+          "code_does": "Runs an afex aov_ez within-subject ANOVA, which applies the GG correction by default.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 1271,
+              "line_end": 1271,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Per trial, the proportion of distractors with at least one fixation, then averaged across trials within each participant's cell.",
+          "code_does": "Counts distinct fixated distractor images per trial, fills unfixated trials with 0, divides by the distractor count, then takes the mean per participant × MSS × target presence.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 906,
+              "line_end": 917,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Eye-tracking analyses are restricted to correct trials.",
+          "code_does": "Both search_objects and the fixations are built from correct trials only.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 763,
+              "line_end": 765,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [
+        {
+          "status": "differs",
+          "dimension": "inference",
+          "paper_says": "ηG² values come with 90% percentile-bootstrap CIs (2,000 participant resamples), e.g. [.65, .75], [.76, .84] and [.10, .21].",
+          "code_does": "There is no bootstrap anywhere in the scripts, and the reporting helper prints no CI.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p5.s32",
+              "quote": "Each 𝜂 2 𝐺 is followed by a 90% confidence interval, estimated with a percentile bootstrap that resampled participants with replacement (2,000 resamples).",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/print-helper.R",
+              "sha256": "sha256:7f5313ee8a22ac0ac67b2fa2eefde6eb18ba93e4e0ff664f1b7cdf88d4dab910",
+              "line_start": 6,
+              "line_end": 23,
+              "verbatim": true
+            }
+          ],
+          "shared_difference_id": 1
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p9.s14",
+          "quote": "For each trial, we computed the proportion of distractors that received at least one fixation, averaged these proportions across trials within each MSS × target presence cell for each participant, and analyzed the resulting means with a 4 × 2 repeated-measures ANOVA.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p10.s1",
+          "quote": "F(1, 37) = 1430.85, p < .001, 𝜂 2 𝐺 = .70 [.65, .75], and on trials with larger MSS, F(2.67, 98.93) = 410.21, p < .001, 𝜂 2 𝐺 = .80 [.76, .84]",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p10.s2",
+          "quote": "The MSS × target presence interaction was also significant, F(2.22, 81.98) = 48.86, p < .001, 𝜂 2 𝐺 = .15 [.10, .21].",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 902,
+          "line_end": 917,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 924,
+          "line_end": 926,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 1271,
+          "line_end": 1271,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D17",
+      "title": "Figure 3: fixation patterns by MSS and target presence",
+      "paper_description": "Three-panel figure, each panel by MSS × target presence: (A) proportion of distractors fixated, (B) dwell time per fixation on fixated distractors in ms, (C) proportion of fixated distractors revisited.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The figure chunk combines three ggplot panels with patchwork. Panel A plots group means of the participant-level proportion of distractors fixated. Panel B plots group means of the mean fixation duration per fixated distractor. Panel C plots group means of the per-trial proportion of fixated distractors that received more than one fixation. Every panel splits by MSS and target presence and uses correct trials only, as the paper describes.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "Panel A shows the proportion of distractors fixated, Panel B the dwell time per fixation, and Panel C the proportion of fixated distractors revisited, each against MSS and split by target presence.",
+          "code_does": "The panels plot proportion_fixated_group, fixation_duration_group (mean fixation duration) and distractor_revisit_group, with block_size on x and colour for target_present.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 1003,
+              "line_end": 1005,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Dwell time per fixation averages the fixation durations each fixated distractor received. The revisit proportion is the share of fixated distractors with more than one fixation per trial, averaged across trials.",
+          "code_does": "Takes the mean duration per fixated distractor, then the per-participant mean. For revisits, takes the per-trial mean of n_fixations > 1, then the per-participant mean; empty cells are filled with 0.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 965,
+              "line_end": 975,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 1063,
+              "line_end": 1070,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Eye-tracking measures use correct trials only.",
+          "code_does": "All inputs come from the fixations and search_objects tables, which are filtered to correct trials.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 744,
+              "line_end": 746,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p9.s3",
+          "quote": "Panel (A) shows that more distractors are fixated in target absent trials and in trials with larger memorized sets.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p9.s4",
+          "quote": "Panel (B) shows that dwell time per fixation on fixated items increases with larger memorized sets.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p9.s5",
+          "quote": "Panel (C) shows that participants revisit fixated distractors more often with larger memorized set sizes and on target absent trials",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 1166,
+          "line_end": 1170,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 937,
+          "line_end": 951,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 1020,
+          "line_end": 1033,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 1090,
+          "line_end": 1103,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D18",
+      "title": "Figure 4: heatmaps of cumulative dwell time on a representative target-absent display",
+      "paper_description": "Heatmaps of average cumulative dwell time across all participants on one representative target-absent display at each MSS. Dwell time is accumulated within a 100-pixel (≈2.6°) radius of each grid cell, and the Absent-button area is visible.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The code picks one target-absent frame with 16 items for each MSS. For every cell of a 10-pixel grid it sums the durations of each participant's fixations within a 100-pixel radius, divides the summed dwell by the number of participants to get the average, and overlays the raster on the display images, one facet per MSS. All fixations count, including those on the Absent button. The fixations come from correct trials only. This matches the caption.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Cumulative dwell time is accumulated within a 100-pixel radius of each cell and averaged across all participants.",
+          "code_does": "Sums fixation durations within a 100-pixel radius for each participant and grid cell, then divides the summed dwell by the total number of participants, so participants with no dwell near a cell count as zero.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 1214,
+              "line_end": 1228,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "One representative target-absent display per memory set size.",
+          "code_does": "Chooses one target-absent, set-size-16 frame per MSS (frames 41 and 266 fixed for MSS 1 and 100; first available frame for MSS 4 and 16). Fixations come from correct trials.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 1185,
+              "line_end": 1193,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p9.s7",
+          "quote": "Heatmaps of average cumulative dwell time across all participants on a representative target-absent search display at each memory set size.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p9.s8",
+          "quote": "Warmer colors indicate longer accumulated dwell time within a 100-pixel (≈2.6° of visual angle) radius of the cell.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 1177,
+          "line_end": 1206,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 1214,
+          "line_end": 1234,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 1244,
+          "line_end": 1264,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D19",
+      "title": "Functional visual field (FVF) radius on target-present trials: one-way repeated-measures ANOVA on MSS (Figure 5A)",
+      "paper_description": "For each target-present trial, the FVF is the smallest radius around the trial's fixation points that takes in 50% of the distractors. Each participant's mean FVF in degrees is computed per MSS and tested with a one-way repeated-measures ANOVA: F(2.71,100.26)=224.71, ηG²=.79 with a 90% bootstrap CI of [.73,.86]; the original reported ηG²=.81.",
+      "status": "differs",
+      "differing_dimensions": [
+        "inference"
+      ],
+      "summary": "The FVF calculation matches the paper. The target is dropped, the threshold is 50% of distractors, the search runs outward over increasing radii, pixels are converted to degrees (38 px per degree), only correct target-present trials are used, and per-participant means go into a one-way afex repeated-measures ANOVA on MSS. One thing is missing: the paper gives a 90% percentile-bootstrap CI for ηG² (2,000 resamples of participants), but the supplied manuscript has no bootstrap code and its ANOVA print helper reports only F, p, ηG² and the original ηG².",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "One-way repeated-measures ANOVA on each participant's mean FVF by MSS, with Greenhouse-Geisser-corrected degrees of freedom.",
+          "code_does": "Averages FVF per participant and MSS, then runs an afex aov_ez with block_size as the only within factor. afex applies the GG correction by default.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p10.s5",
+              "quote": "We computed each participant’s mean FVF radius (in degrees of visual angle) at each MSS and tested for an effect of MSS with a one-way repeated-measures ANOVA.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 1355,
+              "line_end": 1357,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 1383,
+              "line_end": 1383,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "The FVF is the smallest radius around the trial's fixation points that includes 50% of the distractors, expressed in degrees of visual angle.",
+          "code_does": "Drops the target, builds an item-by-fixation distance matrix, and returns the first radius (10 to 1200 px, in 5 px steps) at which at least 50% of distractors are within reach of some fixation. It then divides by 38 to get degrees.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p10.s4",
+              "quote": "we estimated the FVF on each target present trial as the smallest radius around the trial’s fixation points that encompassed 50% of the distractors in the display.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 1287,
+              "line_end": 1318,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 1344,
+              "line_end": 1348,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Only target-present trials are used, and all eye-tracking analyses are limited to correct trials.",
+          "code_does": "Items and fixations come only from correct trials, and the FVF is computed only where target_present is TRUE.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p7.s21",
+              "quote": "we restricted all eye-tracking analyses to trials with a correct response",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 1344,
+              "line_end": 1346,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [
+        {
+          "status": "differs",
+          "dimension": "inference",
+          "paper_says": "Each ηG² comes with a 90% percentile-bootstrap CI from 2,000 resamples of participants (here [.73, .86]).",
+          "code_does": "No bootstrap is run anywhere in the supplied scripts. The print helper outputs F, df, p, ηG² and the original ηG² only, with no CI.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p5.s32",
+              "quote": "Each 𝜂 2 𝐺 is followed by a 90% confidence interval, estimated with a percentile bootstrap that resampled participants with replacement (2,000 resamples).",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/print-helper.R",
+              "sha256": "sha256:7f5313ee8a22ac0ac67b2fa2eefde6eb18ba93e4e0ff664f1b7cdf88d4dab910",
+              "line_start": 6,
+              "line_end": 23,
+              "verbatim": true
+            }
+          ],
+          "shared_difference_id": 1
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p10.s4",
+          "quote": "we estimated the FVF on each target present trial as the smallest radius around the trial’s fixation points that encompassed 50% of the distractors in the display.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p10.s6",
+          "quote": "the FVF shrank as MSS grew, F(2.71, 100.26) = 224.71, p < .001, 𝜂 2 𝐺 = .79 [.73, .86], 𝜂 2 𝐺𝑂 = .81",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 1287,
+          "line_end": 1319,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 1383,
+          "line_end": 1383,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D20",
+      "title": "Coverage on target-absent trials: one-way repeated-measures ANOVA on MSS (Figure 5B)",
+      "paper_description": "Coverage is the share of distractors on a target-absent trial that lie within the participant's MSS-specific FVF radius (estimated from target-present trials) of any fixation. Mean coverage per participant is tested across MSS with a one-way repeated-measures ANOVA: F(1.93,71.23)=33.26, ηG²=.36 with a 90% bootstrap CI of [.25,.51]; the original reported ηG²=.08.",
+      "status": "differs",
+      "differing_dimensions": [
+        "inference"
+      ],
+      "summary": "The coverage calculation matches the paper. On correct target-absent trials, each fixation is paired with each display item, and an item counts as covered if it is within the participant's MSS-specific mean FVF radius (converted back to pixels). Coverage is covered distractors divided by all distractors, with trials that have no covered items counted as zero. Trials are averaged per participant, and a one-way afex repeated-measures ANOVA is run on MSS. As with the FVF analysis, the 90% bootstrap CI for ηG² that the paper reports is not produced anywhere in the supplied scripts.",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "One-way repeated-measures ANOVA on each participant's mean coverage by MSS.",
+          "code_does": "Averages coverage per participant and MSS, then runs aov_ez with block_size as the only within factor.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p10.s12",
+              "quote": "We tested for an effect of MSS on each participant’s mean coverage with a oneway repeated-measures ANOVA.",
+              "verbatim": false
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 1442,
+              "line_end": 1442,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Coverage is the proportion of distractors on a target-absent trial that fall within the participant's MSS-specific FVF radius of any fixation.",
+          "code_does": "Keeps fixation–item pairs whose distance is below the participant × MSS mean FVF times 38 px. It counts distinct covered images per trial and divides by the number of distractors, filling zero when nothing is covered.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p10.s9",
+              "quote": "given each participant’s MSS-specific FVF radius (estimated from target present trials), what proportion of distractors on a target absent trial fell within that radius of any fixation?",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 1394,
+              "line_end": 1414,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Target-absent trials only, with eye-tracking analyses limited to correct trials. The FVF radius comes from target-present trials.",
+          "code_does": "Filters to target_present == FALSE. search_objects and fixations are already limited to correct trials, and the radius comes from the target-present FVF participant means.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p7.s21",
+              "quote": "we restricted all eye-tracking analyses to trials with a correct response",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 1404,
+              "line_end": 1406,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [
+        {
+          "status": "differs",
+          "dimension": "inference",
+          "paper_says": "Each ηG² comes with a 90% percentile-bootstrap CI from 2,000 resamples of participants (here [.25, .51]).",
+          "code_does": "No bootstrap CI is computed. The print helper reports only F, df, p, ηG² and the original ηG².",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p5.s32",
+              "quote": "Each 𝜂 2 𝐺 is followed by a 90% confidence interval, estimated with a percentile bootstrap that resampled participants with replacement (2,000 resamples).",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/print-helper.R",
+              "sha256": "sha256:7f5313ee8a22ac0ac67b2fa2eefde6eb18ba93e4e0ff664f1b7cdf88d4dab910",
+              "line_start": 6,
+              "line_end": 23,
+              "verbatim": true
+            }
+          ],
+          "shared_difference_id": 1
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p10.s9",
+          "quote": "given each participant’s MSS-specific FVF radius (estimated from target present trials), what proportion of distractors on a target absent trial fell within that radius of any fixation?",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p10.s13",
+          "quote": "coverage was somewhat lower for the MSS=1 condition, F(1.93, 71.23) = 33.26, p < .001, 𝜂 2 𝐺 = .36 [.25, .51], 𝜂 2 𝐺𝑂 = .08",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 1394,
+          "line_end": 1422,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 1442,
+          "line_end": 1442,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D21",
+      "title": "Figure 5: FVF (target present) and coverage (target absent) by MSS",
+      "paper_description": "Panel A plots the functional visual field in degrees by MSS on target-present trials. Panel B plots coverage (%) by MSS on target-absent trials.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "Figure 5 is built from group means (with SE bars) of the participant-level FVF in degrees and of coverage as a percentage, each plotted against MSS on a log2 axis. The two panels are combined with patchwork and labelled A and B. This matches the paper's caption.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "Panel A shows FVF in degrees by MSS for target-present trials. Panel B shows coverage in percent by MSS for target-absent trials.",
+          "code_does": "plot_fvf uses fvf_group (degrees, from target-present trials). plot_coverage uses coverage_group, scaled by 100 to percent (target-absent trials). Both are plotted by block_size.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p10.s15",
+              "quote": "(A) Functional visual field estimates on target present trials and (B) estimates of object coverage in target absent trials.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 1370,
+              "line_end": 1376,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 1420,
+              "line_end": 1422,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 1455,
+              "line_end": 1459,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p10.s15",
+          "quote": "(A) Functional visual field estimates on target present trials and (B) estimates of object coverage in target absent trials.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 1448,
+          "line_end": 1460,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D22",
+      "title": "Discussion descriptives at MSS = 100 compared with the original",
+      "paper_description": "Descriptive values at MSS = 100: accuracy of 92% (original 86%); search slopes of 405 ms/item on target-absent and 203 ms/item on target-present trials; 37% of fixated distractors refixated on target-absent trials (original 60%); and a coverage range of 86–96% across MSS.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "Every Discussion value is computed inline. MSS=100 accuracy is pooled over target presence from participant-level error rates. The MSS=100 slopes come from the group search-slope summary for each target condition. The target-absent MSS=100 refixation share is the proportion of fixated distractors with more than one fixation. The coverage range is the minimum and maximum of the group coverage means. All of this matches what the paper describes.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "Search slopes at MSS=100 are 405 ms/item on target-absent and 203 ms/item on target-present trials.",
+          "code_does": "Pulls the group mean slope at block_size 100 separately for target_present FALSE and TRUE.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p11.s2",
+              "quote": "At MSS = 100, slopes were 405 ms/item on target absent trials and 203 ms/item on target present trials",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 1487,
+              "line_end": 1490,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Accuracy is pooled across target presence at MSS=100. Slopes are given per target condition. Refixation is the percentage of fixated distractors fixated again on target-absent trials. Coverage is given as the range across MSS.",
+          "code_does": "acc_mss100 averages (1 − error rate) over target presence within participant, then across participants. The slopes are pulled from behavioral_slope_group at block_size 100. The revisit proportion is the mean of n_fix > 1 across fixated distractors, target-absent, MSS 100. The coverage range is the min and max of coverage_group$M.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p10.s20",
+              "quote": "at MSS = 100 they responded correctly on 92% of trials, compared with 86% in the original.",
+              "verbatim": true
+            },
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p11.s3",
+              "quote": "at MSS = 100, 37% of fixated distractors on target absent trials were fixated again, compared with 60% in the original",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/020/analysis/manuscript.qmd",
+              "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+              "line_start": 1471,
+              "line_end": 1500,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p10.s20",
+          "quote": "at MSS = 100 they responded correctly on 92% of trials, compared with 86% in the original.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p11.s2",
+          "quote": "At MSS = 100, slopes were 405 ms/item on target absent trials and 203 ms/item on target present trials",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p11.s3",
+          "quote": "coverage was in the 86-96% range in our sample, but around 75% in Drew et al. (2017)",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 1465,
+          "line_end": 1500,
+          "verbatim": true
+        }
+      ]
+    }
+  ],
+  "data_corrections": [],
+  "code_only": [
+    {
+      "id": "C01",
+      "title": "Cells with no fixated distractors get a revisit proportion of zero",
+      "kind": "step",
+      "dimension": "transformation",
+      "description": "The revisit proportion is defined only among fixated distractors. After computing it, the code builds a complete participant × MSS × target-presence grid and sets any missing cell to 0 before the ANOVA and Figure 3C. A cell can be missing because no distractor was fixated on any correct trial. Trials with no fixated distractor are also silently dropped from the per-trial average. The paper describes neither rule.",
+      "code_evidence": [
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 1072,
+          "line_end": 1078,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "title": "Search-slope regressions use correct trials only",
+      "kind": "step",
+      "dimension": "sample",
+      "description": "Before each participant × MSS × target-presence regression of RT on visual set size, the code keeps only correct trials. The paper's description of the slope analysis does not mention this restriction. It affects the slope ANOVA, Figure 2C and the Discussion slope values.",
+      "code_evidence": [
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 660,
+          "line_end": 663,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "title": "FVF radius grid, ceiling, and trials without fixations",
+      "kind": "step",
+      "dimension": "transformation",
+      "description": "The code searches for the FVF radius in 5-pixel steps from 10 to 1,200 px. If the 50% criterion is never reached, the trial gets the 1,200 px maximum (about 31.6°). This also covers target-present trials with no detected fixations, whose empty fixation set is carried through by a left join. The paper does not describe this discretisation or the ceiling value.",
+      "code_evidence": [
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 1287,
+          "line_end": 1318,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 1338,
+          "line_end": 1339,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "title": "Item coordinates mapped to a search region offset 10% from the left edge",
+      "kind": "step",
+      "dimension": "transformation",
+      "description": "Item positions are logged as percentages. The code converts them to pixels assuming the search region begins 10% from the left and 10% from the top, spanning 90% of the width and 80% of the height. Horizontally the region therefore runs to the right edge of the screen, while vertically it is centred. These coordinates drive AOI assignment, coverage and FVF. The paper gives the region's size but not its placement.",
+      "code_evidence": [
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 756,
+          "line_end": 770,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "title": "Hard-coded choice of representative heatmap displays",
+      "kind": "step",
+      "dimension": "sample",
+      "description": "For Figure 4, the displays for MSS 1 and MSS 100 are fixed to specific frame IDs that a comment says were chosen earlier. For MSS 4 and MSS 16, the code simply takes the first eligible frame. The paper calls them representative displays but does not say how they were chosen.",
+      "code_evidence": [
+        {
+          "path": "inputs/020/analysis/manuscript.qmd",
+          "sha256": "sha256:a3a5d2ef06f3d68bbd66064a9ab734dd81cc0ca61f2a813276d3f30852d02bdc",
+          "line_start": 1183,
+          "line_end": 1193,
+          "verbatim": true
+        }
+      ]
+    }
+  ]
+}

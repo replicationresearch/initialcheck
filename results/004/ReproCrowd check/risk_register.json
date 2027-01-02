@@ -1,0 +1,265 @@
+{
+  "package": "r2-004",
+  "title": "",
+  "audit_date": "2027-01-02",
+  "engine": "ReproCrowd 0.2.0",
+  "source": "ReproCrowd reproducibility",
+  "judged_by": "Judged by AI",
+  "rules": "ReproCrowd verdict, comparison, attempts and descriptive policies as recorded in each file; severities from _tools/import_reprocrowd.py",
+  "main_results": null,
+  "main_results_suggested": [
+    "T001",
+    "T002",
+    "T003",
+    "T004",
+    "T005",
+    "T008",
+    "T011",
+    "T012",
+    "T020",
+    "T021"
+  ],
+  "checks": {
+    "computational": {
+      "assessed": true,
+      "package_status": "failed_reproduction",
+      "label": "Did not reproduce",
+      "judged_by": "Judged by AI",
+      "counts": {
+        "verified": 0,
+        "verified_within_rounding": 2,
+        "different_specification": 0,
+        "unverifiable_blocked": 17,
+        "failed_verification": 4
+      },
+      "sign_convention_only": 0,
+      "contrast_direction_unclear": 0,
+      "total_targets": 23,
+      "main_results_not_checked": [],
+      "summary": "Computational: Did not reproduce (Judged by AI): 2 of 6 checked results reproduced, 4 did not, 17 not checked."
+    },
+    "descriptive": {
+      "assessed": true,
+      "counts": {
+        "consistent": 0,
+        "differs": 8,
+        "not_found_in_code": 3,
+        "unclear": 1,
+        "shared_differences": 3
+      },
+      "coverage_complete": true,
+      "summary": "Descriptive (advisory): 5 discrepancies affecting 8 of 12 analyses (3 shared by several analyses, 2 specific to one analysis); 3 not found in code; 1 unclear (3 additional code observations)."
+    },
+    "recreation": {
+      "assessed": false,
+      "blinding_status": "partial",
+      "revisions": 0,
+      "first_attempt": "no run recorded",
+      "latest": "no run recorded",
+      "sign_convention_only": 0,
+      "summary": "Recreation: first attempt (partly blinded): no run recorded."
+    }
+  },
+  "findings": [
+    {
+      "id": "RC-C-001",
+      "severity": "P1",
+      "category": "Computational",
+      "title": "Computational: Did not reproduce (Judged by AI): 2 of 6 checked results reproduced, 4 did not, 17 not checked",
+      "status": "open",
+      "detail": "ReproCrowd's Computational verdict (reprocrowd-verdict/4): Did not reproduce. Fewer than half of the checked results reproduced.\n\nJudged by AI: the verdict rests on model-made decisions (mappings, repairs, blockers) that a person has not reviewed, unless it says Judged by a person.\n\nResults: 23 selected; 0 reproduced exactly, 2 within rounding, 4 did not reproduce, 0 computed to a different specification, 17 could not be checked.\n\n6 of 23 selected results were checked, so the verdict covers a part of the paper.\n\nResults produced after changes to the authors' code (see the report's 'Code and changes'): 6 approved change.",
+      "source_hash": "aff57b7c18e83f52"
+    },
+    {
+      "id": "RC-C-T005",
+      "severity": "P2",
+      "category": "Computational / did not reproduce",
+      "title": "Did not reproduce: Control-group baseline SVM accuracy with ten candidate authors (RJ replication)",
+      "status": "open",
+      "detail": "T005 (Control-group baseline SVM accuracy with ten candidate authors (RJ replication)): paper 37 %, ReproCrowd 36  (35.91).\n\nDid not reproduce in this environment. Off by 1 in the last digit.",
+      "targets": [
+        "T005"
+      ],
+      "source_hash": "f1a455d84a4c000e"
+    },
+    {
+      "id": "RC-C-T007",
+      "severity": "P2",
+      "category": "Computational / did not reproduce",
+      "title": "Did not reproduce: Average 10-fold cross-validation accuracy of the chosen polynomial SVM with 40 candidates on EBG training data",
+      "status": "open",
+      "detail": "T007 (Average 10-fold cross-validation accuracy of the chosen polynomial SVM with 40 candidates on EBG training data): paper 82.1 %, ReproCrowd 82.9  (82.87).\n\nDid not reproduce in this environment.",
+      "targets": [
+        "T007"
+      ],
+      "source_hash": "97efd04e97e3500a"
+    },
+    {
+      "id": "RC-C-T015",
+      "severity": "P2",
+      "category": "Computational / did not reproduce",
+      "title": "Did not reproduce: SVM accuracy under obfuscation with 20 candidates (RJ)",
+      "status": "open",
+      "detail": "T015 (SVM accuracy under obfuscation with 20 candidates (RJ)): paper 4.3 %, ReproCrowd 4.6  (4.57).\n\nDid not reproduce in this environment. Off by 3 in the last digit.",
+      "targets": [
+        "T015"
+      ],
+      "source_hash": "ef56015de9b16d94"
+    },
+    {
+      "id": "RC-C-T020",
+      "severity": "P2",
+      "category": "Computational / did not reproduce",
+      "title": "Did not reproduce: Classifier accuracy with ten candidates without manual strategy (control), as stated in conclusion",
+      "status": "open",
+      "detail": "T020 (Classifier accuracy with ten candidates without manual strategy (control), as stated in conclusion): paper ~ 37 %, ReproCrowd 36  (35.91).\n\nDid not reproduce in this environment. Off by 1 in the last digit.",
+      "targets": [
+        "T020"
+      ],
+      "source_hash": "d9134895d18dfd9a"
+    },
+    {
+      "id": "RC-D-SHARED-1",
+      "severity": "P2",
+      "category": "Descriptive / parameters/model",
+      "title": "Paper and code differ (parameters/model), affecting 8 analyses",
+      "status": "open",
+      "detail": "Paper: The chosen polynomial-kernel SVM uses degree 3, C = 0.01, gamma = 0.001 and constant bias r = 100.\n\nCode: The SVM used for every Writeprints-static run sets gamma to 0.0001 (ten times smaller than reported); degree, C and coef0 match the paper.\n\nAffected analyses: D02, D03, D05, D07, D08, D09, D10, D11",
+      "source_hash": "30eda133f03173fe"
+    },
+    {
+      "id": "RC-D-SHARED-2",
+      "severity": "P2",
+      "category": "Descriptive / parameters/model",
+      "title": "Paper and code differ (parameters/model), affecting 3 analyses",
+      "status": "open",
+      "detail": "Paper: For each pool size, 1,000 sets of candidate authors are sampled, and the baseline is 10-fold cross-validation accuracy on the training texts.\n\nCode: For the cross-validation task the number of runs is cut to 10% (100 candidate sets). Each set gets 10-fold cross-validation, and the pooled 1,000 fold scores are treated as the accuracy distribution.\n\nAffected analyses: D02, D03, D05",
+      "source_hash": "6f5fefe55e5eb323"
+    },
+    {
+      "id": "RC-D-SHARED-3",
+      "severity": "P2",
+      "category": "Descriptive / parameters/model",
+      "title": "Paper and code differ (parameters/model), affecting 2 analyses",
+      "status": "open",
+      "detail": "Paper: RoBERTa is adapted for classification by continued training that updates only the parameters of a final classification layer.\n\nCode: The pretrained roberta-base classification model is passed straight to the Trainer with no layers frozen, so all encoder parameters are fine-tuned, not just the final layer.\n\nAffected analyses: D03, D05",
+      "source_hash": "b74e645917fb1e2e"
+    },
+    {
+      "id": "RC-D-D03",
+      "severity": "P2",
+      "category": "Descriptive / differs",
+      "title": "Paper and code differ (parameters/model): Figure 1: Reproduction on EBG: attribution accuracy by candidate-pool size (CV baseline, obfuscation, imitation)",
+      "status": "open",
+      "detail": "D03. train.py and train_roberta.py implement the EBG experiments. Candidate sizes 5 to 40, sampling without replacement, 1,000 runs for the test tasks, 10-fold CV, the preprocessing, the logistic regression (C=1, multinomial), the held-out first document per author, lr 3e-5, 512-token truncation, patience 50 and 10 RoBERTa runs all match the paper. There are two discrepancies. The SVM gamma is 0.0001, not the reported 0.001. RoBERTa is fully fine-tuned with no layer freezing, although the paper says only the final classification layer is updated. The CV baseline uses 100 candidate sets of 10 folds each rather than 1,000 sets. The code for the figure and its 95% confidence intervals was not supplied.\n\nparameters/model (differs): Paper: The SVM uses gamma = 0.001. RoBERTa is adapted by updating only the parameters of a final classification layer. Code: The SVM uses gamma = 0.0001. RoBERTa is loaded as a sequence classifier and trained with the HF Trainer without freezing any encoder parameters, so all layers are fine-tuned. Other settings match: logistic regression with C=1, multinomial, default L2; lr 3e-5; early-stopping patience 50; best model by eval loss.",
+      "source_hash": "94a95e2324f6e05e"
+    },
+    {
+      "id": "RC-D-D05",
+      "severity": "P2",
+      "category": "Descriptive / differs",
+      "title": "Paper and code differ (parameters/model): Figure 2: Replication on Riddell-Juola: accuracy by candidate-pool size across conditions",
+      "status": "open",
+      "detail": "D05. train.py implements the SVM and logistic-regression accuracies, and train_roberta.py implements RoBERTa. The round-trip translations are produced from control essays by create_backtranslation_examples.py. Consistent with the paper: the candidate sampling, the length normalisation plus standardisation, the exclusion of the participant without writing samples, the routes through German and Japanese, and the RoBERTa learning rate, early stopping and validation hold-out. There are three differences. The SVM gamma in the code is 0.0001, not the stated 0.001. The cross-validation panel uses only 100 sampled candidate sets of 10 folds each, not 1,000 sampled sets. RoBERTa is fine-tuned in full rather than training only the final layer. The plotting code and the 95% CI computation are not among the supplied scripts.\n\nparameters/model (differs): Paper: SVM settings are d=3, C=0.01, gamma=0.001 and r=100. Logistic regression uses lambda=1.0. 1,000 candidate sets are sampled per pool size. RoBERTa updates only the final classification layer, with lr 3e-5, patience 50, 512 tokens and the lowest-validation-loss parameters. Code: The SVM uses gamma=0.0001, ten times smaller than stated. The cross-validation task samples only 100 candidate sets, each with 10 folds. RoBERTa freezes no layers, so the whole model is fine-tuned. The remaining settings match the paper: C=1 for logistic regression, lr 3e-5, patience 50, at most 200 epochs, best eval_loss model loaded, 512-token truncation.",
+      "source_hash": "a6358bd4e2cc6d7f"
+    },
+    {
+      "id": "RC-C-BLOCKED-T001",
+      "severity": "P3",
+      "category": "Computational / not computed by code",
+      "title": "Not checked (not computed by the authors' code): 17 results",
+      "status": "open",
+      "detail": "The paper reports these values, but no shared script computes or prints them (ReproCrowd's assistant; check before asking the authors).\n\n- The bundle contains no plotting code. train.py and train_roberta.py only print mean/std accuracies and write results/*.json lists of per-run accuracies. make_bundle.sh (line 55) excludes the 'figures/' folder from the archive, so the code that drew Figures 1 and 2 was not shared. The original-study comparison values were digitised by hand (resource/webplotdigitizer, also excluded at line 57).\n- The scripts never print or write corpus/participant counts. train.py prints only the candidate-pool sizes and mean/std accuracies. The number of EBG individuals, RJ participants after exclusion, and Special English participants are descriptive counts the code never outputs. utilities.TASKS lists 'special_english', but no analysis of it is reported and train.py prints no N.\n- The answer options for T008 (EBG, SVM) and T018 (RJ) include 'no difference', so the claim compares obfuscation with imitation statistically. No shared script runs that comparison. train.py runs each task in a separate invocation and prints only that task's mean/std accuracy per pool size. make_bundle.sh line 52 excludes nhst.py, the significance-testing script, from the bundle. Comparing two printed means would need an invented tolerance or test for 'no difference'.\n- No shared script runs the Wilcoxon signed-rank tests, treatment-vs-control comparisons, Bonferroni adjustment or Cohen's d. make_bundle.sh line 52 explicitly excludes 'nhst.py' (the significance-testing script) from the bundle. The per-run accuracy lists in results/*.json are the inputs such a test would need, but the test code and its exact specification (pairing, alternative, effect-size formula) are not shared.\n- T017 (exploratory RoBERTa) compares control accuracy with every treatment at all matched candidate-pool sizes. train_roberta.py runs one corpus/task per invocation and prints only that task's mean/std per pool size. No shared script compares control with the treatments, and make_bundle.sh line 52 excludes nhst.py. Running it is also infeasible here. Every run calls wandb.init (it needs a logged-in wandb account or WANDB_MODE=offline), downloads roberta-base from the Hugging Face hub, and fine-tu\n- T019 asks for the round-trip translation route that lowers attribution accuracy most. train.py handles one task per invocation (E09 backtranslation_de, E10 backtranslation_ja, E11 backtranslation_de_ja, once with SVM and once with logistic regression). Each run prints only its own mean/std accuracy for each candidate-pool size. No shared script ranks the three routes, and none says which model or pool sizes decide 'best'. make_bundle.sh line 52 excludes nhst.py, and line 55 excludes figures/. Th\n- T021 is the conclusion's upper bound on accuracy with ten candidates under 'either manual strategy'. That bound summarises two separate train.py runs: E03 (rj obfuscation svm) and E06 (rj imitation svm). Each run prints only its own '10 authors: mean accuracy' line (already mapped for T004 and T003). No shared script takes the maximum or any other summary across the two strategies, and an extraction mapping cannot combine logs from two entrypoints. It is also unclear whether the conclusion's fig\n\n- T001 (Figure 1: Reproduction on EBG corpus - classifier accuracy (10-fold CV, obfuscation, imitation) by candidate-pool size for SVM/Writeprints-static, logistic regression/Koppel-512 and RoBERTa, alongside original study values)\n- T002 (Figure 2: Replication on Riddell-Juola corpus - classifier accuracy for 10-fold CV, obfuscation, imitation, control, and round-trip translation strategies by candidate-pool size)\n- T006 (Number of individuals in the Extended Brennan-Greenstadt corpus)\n- T008 (Relative effectiveness of defensive strategies against the Writeprints-static SVM in the EBG reproduction)\n- T009 (Is control-group accuracy above chance (1/k)? Wilcoxon signed-rank, one-sided, run separately for each pool size)\n- T010 (p-values for control-group accuracy exceeding chance (Wilcoxon signed-rank tests), all candidate-pool sizes)\n- T011 (Number of pairwise treatment-vs-control comparisons significant (both models))\n- T012 (Bonferroni-adjusted p-value for all treatment-vs-control comparisons)\n- T013 (Minimum SVM Cohen's d across treatment-vs-control comparisons)\n- T014 (Maximum SVM Cohen's d across treatment-vs-control comparisons)\n- T016 (Logistic regression Cohen's d for all treatment-vs-control comparisons)\n- T017 (Exploratory RoBERTa: control accuracy relative to every treatment at all matched candidate-pool sizes)\n- T018 (Relative effectiveness of obfuscation vs imitation in the RJ replication)\n- T019 (Best-performing round-trip translation route in reducing attribution accuracy)\n- T021 (Classifier accuracy with ten candidates under either manual strategy (upper bound), as stated in conclusion)\n- T022 (Number of RJ participants in the reported analyses after exclusion)\n- T023 (Number of participants in exploratory Special English condition (not analysed))",
+      "targets": [
+        "T001",
+        "T002",
+        "T006",
+        "T008",
+        "T009",
+        "T010",
+        "T011",
+        "T012",
+        "T013",
+        "T014",
+        "T016",
+        "T017",
+        "T018",
+        "T019",
+        "T021",
+        "T022",
+        "T023"
+      ],
+      "source_hash": "39121d35f7fc9d79"
+    },
+    {
+      "id": "RC-D-002",
+      "severity": "P3",
+      "category": "Descriptive / unclear",
+      "title": "Unclear whether the code matches the paper: 1 analysis",
+      "status": "open",
+      "detail": "- D12 Treatment vs control tests for the Koppel-512 logistic regression model: train.py implements the Koppel-512 logistic regression accuracy distributions for every RJ condition: function-word counts, L1 normalisation plus standardisation, and multinomial logistic regression with C = 1, matching λ = 1.0 with L2 regularisation.",
+      "source_hash": "8b14ce1efc2db59d"
+    },
+    {
+      "id": "RC-D-003",
+      "severity": "P3",
+      "category": "Descriptive / not_found_in_code",
+      "title": "Reported analyses not found in the code: 3 analyses",
+      "status": "open",
+      "detail": "- D01 Table 1: Corpus summary statistics (EBG and Riddell-Juola): None of the supplied scripts count authors per condition or compute average word lengths of training and test texts.\n- D04 Table 2: Demographics of Riddell-Juola participants by condition: None of the supplied scripts tabulates participant gender or age by condition.\n- D06 Control-group accuracy vs chance (one-sided Wilcoxon signed-rank tests): None of the supplied scripts runs a Wilcoxon signed-rank test or compares accuracy with 1/k.",
+      "source_hash": "c241a69b9cdaef44"
+    },
+    {
+      "id": "RC-D-004",
+      "severity": "P3",
+      "category": "Descriptive / unreported analyses",
+      "title": "2 analyses or variants in the code that the paper does not report",
+      "status": "open",
+      "detail": "- C01 Holdout split standing in for cross-validation in the RoBERTa script: When the task is cross-validation, the RoBERTa script holds out one training document per sampled author (a stratified split with test size equal to the pool size) and trains and tests on that split.\n- C02 Special English condition available as an analysis task: The list of allowed tasks includes a Special English condition.",
+      "source_hash": "a26203bc98948b16"
+    },
+    {
+      "id": "RC-D-001",
+      "severity": "NOTE",
+      "category": "Descriptive",
+      "title": "Descriptive (advisory): 5 discrepancies affecting 8 of 12 analyses (3 shared by several analyses, 2 specific to one analysis); 3 not found in code; 1 unclear (3 additional code observations).",
+      "status": "open",
+      "detail": "5 discrepancies affecting 8 of 12 analyses (3 shared by several analyses, 2 specific to one analysis); 3 not found in code; 1 unclear (3 additional code observations).\n\nOpt-in LLM-assisted descriptive reproducibility check comparing the paper's methods narrative against the authors' scripts in inputs/ along the seven dimensions of Cummins, Elson & DeVito (2026). Decision support for a human reviewer; does not alter comparison.json, verdict.json, or interpretation.json, and is not peer review or a certificate of scientific validity.\n\nModel: claude-opus-5-5.",
+      "source_hash": "207d42aec40bfe63"
+    },
+    {
+      "id": "RC-R-001",
+      "severity": "NOTE",
+      "category": "Recreation",
+      "title": "Recreation: first attempt (partly blinded): no run recorded",
+      "status": "open",
+      "detail": "Recreation rebuilds the analysis from the paper's methods and the shared data, without the authors' code. The first attempt is written blind (the reported results are hidden); informed revisions then see the comparison and must give a reason for each change. The question is whether a consistent, justifiable reading of the methods yields the reported results.\n\nFirst attempt: partly blinded (a hidden or short value was visible to the agent); no run recorded.",
+      "source_hash": "c2d2acc90dadcfcb"
+    }
+  ],
+  "summary_counts": {
+    "P0": 0,
+    "P1": 1,
+    "P2": 9,
+    "P3": 4,
+    "NOTE": 2,
+    "total": 16
+  },
+  "reports": [
+    "ReproCrowd check/original_code/report.html"
+  ],
+  "copied_files": [
+    "original_code/report.html",
+    "original_code/descriptive.json",
+    "original_code/evidence/execution.json",
+    "original_code/verdict.json"
+  ],
+  "dead_links": [
+    "original_code/report.html -> interpretation.json",
+    "original_code/report.html -> llm-calls/interpretation-20270102T143844-a100/prompt.txt"
+  ],
+  "generated_summaries": {
+    "ReproCrowd check/original_code/report.html": "Computational: Did not reproduce (Judged by AI): 2 of 6 checked results reproduced, 4 did not, 17 not checked. Descriptive (advisory): 5 discrepancies affecting 8 of 12 analyses (3 shared by several analyses, 2 specific to one analysis); 3 not found in code; 1 unclear (3 additional code observations)."
+  },
+  "comparison_only": "Run on 1–2 January 2027 to compare ReproCrowd with ReproAI; not part of the editorial assessment. The Recreation was stopped because it would have taken too long."
+}

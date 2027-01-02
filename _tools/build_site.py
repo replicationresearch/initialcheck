@@ -1946,8 +1946,11 @@ def _ensure_subpage_branding(dest: Path, out_dir: Path, logo: Path, retro: dict 
             if full_bytes is None:
                 full_bytes = html_file.read_bytes()
             full_bytes = ai_disclaimer.inject(full_bytes)
-            if retro and html_file.name != "index.html":
-                full_bytes = ai_disclaimer.inject_retrospective(full_bytes, retro)
+            # runs added only to compare tools say so in their register (comparison_only)
+            register = html_file.parent.parent / "risk_register.json"
+            comparison = str(read_json(register).get("comparison_only") or "") if register.is_file() else ""
+            if (retro or comparison) and html_file.name != "index.html":
+                full_bytes = ai_disclaimer.inject_retrospective(full_bytes, retro or {}, comparison)
             if full_bytes is not None:
                 html_file.write_bytes(full_bytes)
         except Exception:

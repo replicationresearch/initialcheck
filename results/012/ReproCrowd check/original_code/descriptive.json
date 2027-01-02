@@ -1,0 +1,2542 @@
+{
+  "schema_version": "1.7",
+  "policy": "reprocrowd-descriptive/6",
+  "taxonomy": "cummins-elson-devito-2026",
+  "advisory_notice": "Opt-in LLM-assisted descriptive reproducibility check comparing the paper's methods narrative against the authors' scripts in inputs/ along the seven dimensions of Cummins, Elson & DeVito (2026). Decision support for a human reviewer; does not alter comparison.json, verdict.json, or interpretation.json, and is not peer review or a certificate of scientific validity.",
+  "basis": {
+    "policy": "reprocrowd-descriptive/6",
+    "track": "original_code",
+    "paper_sha256": "sha256:3f08ee6b88ea7fb2c8173ad0d9566c7405438006b34a2988cf344310e281a48c",
+    "code_sha256": "sha256:abe7c3d8a9d911e4c80a1cdbfb5ae4fc5ec4bedc6584c254a317b34182aeb469",
+    "code_quotes": "withheld",
+    "created_at": "2027-01-01T20:57:24Z"
+  },
+  "provenance": {
+    "llm_call_id": "descriptive-20270101T205724-58fd",
+    "sub_call_ids": [
+      "descriptive-20270101T205846-6720",
+      "descriptive-20270101T205846-2f87",
+      "descriptive-20270101T205846-1623",
+      "descriptive-20270101T205846-bd0e",
+      "descriptive-20270101T205846-4f2b",
+      "descriptive-20270101T205846-40f5",
+      "descriptive-20270101T210055-a886"
+    ],
+    "profile": "claude",
+    "model": "claude-opus-5-5",
+    "model_used": "claude-opus-5-5",
+    "effort": "high",
+    "vetting": {
+      "requested": "claude-opus-5-5",
+      "reported": "claude-opus-5-5",
+      "mismatch": false,
+      "effort": "high",
+      "status": "meets",
+      "list_version": "2026-12-20",
+      "benchmark": {
+        "source": "Artificial Analysis Intelligence Index",
+        "index_version": "5.1",
+        "extract_date": "2026-12-20",
+        "reference": "gpt-6.2-sol",
+        "reference_effort": "medium"
+      }
+    },
+    "template": "default",
+    "instructions": "",
+    "generated_at": "2027-01-01T21:01:00Z",
+    "duration_ms": 215731,
+    "context_sha256": "sha256:f8ef28d60e1759f563b524baac6abc65fedccfcda0bc28971824fa0116866fe1"
+  },
+  "coverage": {
+    "paper_sources": [
+      "extractions/ex-manuscript-pdf.json"
+    ],
+    "paper_complete": true,
+    "scripts": [
+      {
+        "path": "inputs/012/Analysis/Aggarwal Manuscript.Rmd",
+        "sha256": "sha256:003f68811bd419f80daf82668fe540f331858cae30b27d29912f45a23f7e7a14",
+        "language": "r_markdown",
+        "lines": 576
+      },
+      {
+        "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+        "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+        "language": "quarto",
+        "lines": 1799
+      },
+      {
+        "path": "inputs/012/Analysis/reporting_functions.R",
+        "sha256": "sha256:93e6e08df985324ba5fad49b3b09ed14462fe73079f68a98675291b65f3db646",
+        "language": "r",
+        "lines": 188
+      }
+    ],
+    "omitted": [],
+    "dropped": [],
+    "dropped_questions": 0,
+    "repaired_citations": 44,
+    "omitted_citations": 0,
+    "complete": true,
+    "budgets": {
+      "paper": 400000,
+      "code": 250000,
+      "script": 250000
+    }
+  },
+  "summary": "6 discrepancies affecting 7 of 13 analyses (2 shared by several analyses, 4 specific to one analysis); 6 consistent (9 additional code observations).\n\nThe manuscript and the two scripts line up closely. The manuscript Rmd reads in the saved objects that the Quarto report creates. The primary analyses match the paper: one-sided BayesFactor t-tests with r = 0.707 on harsh-coded sums, probability of superiority from effectsize, and Bernoulli-logit brms mixed models with no-correction as the reference group. The prior means and SDs match, and 6000 iterations per chain gives the stated 3,000 post-warmup draws per chain.\n\nTwo choices repeated across several analyses differ from the paper's wording:\n- **Interval type.** Every interval the paper calls a \"95% HDI\" for delta, the mean difference and the logistic coefficients and odds ratios comes from bayestestR describe_posterior. The code never sets the interval method, and the default is an equal-tailed interval. The error bars in Figures 4 and 5 come from brms conditional_effects, which also gives quantile intervals. Only the predicted probabilities in the text (from emmeans) are actual HPD intervals.\n- **Exponential(1) prior.** The paper calls this a prior on the \"residual standard deviation\". The code puts it on the random-effect standard deviations (class \"sd\"); a Bernoulli model has no residual SD.\n\nThe report also contains unreported work:\n- lenient-coding robustness t-tests;\n- frequentist linear models;\n- reproductions of Irving et al.'s secondary moderator analyses (trust in science, TV time) and the same models on the replication data, with TV-time exclusions (over 10 hours for Irving, over 24 hours for the replication);\n- Gaussian brms models;\n- default-prior logistic models fitted to the replication data;\n- recall scoring;\n- extra bar plots.\n\nThe paper refers readers to the online report for secondary analyses but gives no results. One smaller point: the posterior predictive check in the informed causal-logistic section plots the default-prior model.",
+  "counts": {
+    "consistent": 6,
+    "differs": 7,
+    "not_found_in_code": 0,
+    "unclear": 0,
+    "shared_differences": 2
+  },
+  "shared_differences": [
+    {
+      "id": 1,
+      "dimension": "inference",
+      "paper_says": "For delta, the mean difference and the logistic model estimates, the paper reports 95% Highest Density Intervals (HDIs), and the error bars in Figures 4 and 5 are described as 95% HDIs.",
+      "code_does": "Posterior summaries come from describe_posterior with no interval method set. Its default is an equal-tailed (quantile) interval, which the reporting function then labels '95% HDI'. The error bars in Figures 4 and 5 come from brms conditional_effects, which also uses quantile intervals.",
+      "affected_analyses": [
+        "D04",
+        "D06",
+        "D08",
+        "D10",
+        "D11",
+        "D12",
+        "D13"
+      ],
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p12.s8",
+          "quote": "For the mean difference and delta, we report the 95% Highest Density Interval (HDI) as the Bayesian version of an interval estimate provided by the BayesFactor R package",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p18.s4",
+          "quote": "Circles represent the mean estimate from the model, and the error bars are the 95% HDI around the estimates.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/012/Analysis/Aggarwal Manuscript.Rmd",
+          "sha256": "sha256:003f68811bd419f80daf82668fe540f331858cae30b27d29912f45a23f7e7a14",
+          "line_start": 306,
+          "line_end": 306,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Aggarwal Manuscript.Rmd",
+          "sha256": "sha256:003f68811bd419f80daf82668fe540f331858cae30b27d29912f45a23f7e7a14",
+          "line_start": 359,
+          "line_end": 359,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Aggarwal Manuscript.Rmd",
+          "sha256": "sha256:003f68811bd419f80daf82668fe540f331858cae30b27d29912f45a23f7e7a14",
+          "line_start": 419,
+          "line_end": 420,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Aggarwal Manuscript.Rmd",
+          "sha256": "sha256:003f68811bd419f80daf82668fe540f331858cae30b27d29912f45a23f7e7a14",
+          "line_start": 473,
+          "line_end": 474,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 102,
+          "line_end": 102,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 173,
+          "line_end": 173,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/reporting_functions.R",
+          "sha256": "sha256:93e6e08df985324ba5fad49b3b09ed14462fe73079f68a98675291b65f3db646",
+          "line_start": 73,
+          "line_end": 73,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 1292,
+          "line_end": 1292,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 1577,
+          "line_end": 1577,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "dimension": "parameter_model",
+      "paper_says": "In both logistic mixed models, the Exponential(1) prior is described as a prior on the residual standard deviation.",
+      "code_does": "The Exponential(1) prior is set on class 'sd', meaning the random-effect standard deviations for participant and question. Bernoulli-logit models have no residual SD.",
+      "affected_analyses": [
+        "D10",
+        "D11",
+        "D12",
+        "D13"
+      ],
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p17.s3",
+          "quote": "For the residual standard deviation prior, we used an exponential distribution with a rate parameter of 1.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p17.s15",
+          "quote": "For the residual standard deviation prior, we used an exponential distribution with a rate parameter of 1.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 1227,
+          "line_end": 1229,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 1517,
+          "line_end": 1519,
+          "verbatim": true
+        }
+      ]
+    }
+  ],
+  "reported_analyses": [
+    {
+      "id": "D01",
+      "title": "Sample size justification / power and sensitivity analysis",
+      "paper_description": "Power analysis for an independent-samples comparison at alpha = 5% and 95% power. The original planned 75 per group to detect d = 0.54. With its final N = 129 the original was sensitive to d = 0.58. Treating the original's δ = 0.64 as d needs 54 per group (N = 108). The replication recruited N = 129 so that it, too, was sensitive to d = 0.58.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The manuscript Rmd runs the power calculations with the pwr package. It computes an a priori t-test power analysis for d = 0.54 (the original's plan), a sensitivity analysis for two unequal groups totalling 129, and an a priori analysis for d = 0.64. Alpha (5%) and power (95%) match the paper. The code uses one-sided ('greater') calculations. The paper does not state sidedness, but this fits its directional hypotheses. The sensitivity value is computed with the original study's 66/63 split. The paper reuses that same value for the replication's N = 129, in line with its claim that both studies share the same sample size and detectable effect.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Power and sensitivity are computed for an independent-groups comparison using Cohen's d.",
+          "code_does": "Uses pwr.t.test (two-sample t-test) for the a priori analyses and pwr.t2n.test (unequal group sizes) for the sensitivity analysis.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p6.s10",
+              "quote": "The smallest effect size reported by Irving et al. was δ = 0.64 as roughly equivalent to Cohen’s d, and if we use that in an a priori power analysis",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Aggarwal Manuscript.Rmd",
+              "sha256": "sha256:003f68811bd419f80daf82668fe540f331858cae30b27d29912f45a23f7e7a14",
+              "line_start": 127,
+              "line_end": 133,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "parameter_model",
+          "paper_says": "Effect sizes are d = 0.54 (original plan) and d = 0.64 (smallest effect reported by Irving et al.). The sensitivity analysis uses N = 129.",
+          "code_does": "Uses d = 0.54 and d = 0.64. The sensitivity analysis uses n1 = 66 and n2 = 63 (total 129), and the per-group n is rounded up.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p6.s8",
+              "quote": "they reported an a priori power analysis to detect a smallest effect size of interest of d = 0.54",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Aggarwal Manuscript.Rmd",
+              "sha256": "sha256:003f68811bd419f80daf82668fe540f331858cae30b27d29912f45a23f7e7a14",
+              "line_start": 131,
+              "line_end": 133,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "inference",
+          "paper_says": "Alpha = 5% and power = 95%. Sidedness is not stated.",
+          "code_does": "Sets alpha to 0.05 and power to 0.95. All calculations are one-sided ('greater'), which fits the directional hypotheses.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p6.s9",
+              "quote": "(N = 150, alpha = 5%, power = 95%)",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Aggarwal Manuscript.Rmd",
+              "sha256": "sha256:003f68811bd419f80daf82668fe540f331858cae30b27d29912f45a23f7e7a14",
+              "line_start": 119,
+              "line_end": 123,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p6.s9",
+          "quote": "They aimed to collect 75 participants per group (N = 150, alpha = 5%, power = 95%), but their final sample size was 129, making their study sensitive to effects of d = 0.58 with 95% power.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p6.s10",
+          "quote": "if we use that in an a priori power analysis, we would need 54 participants per group (N = 108) for 95% power.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p6.s11",
+          "quote": "we recruited the same sample size of 129 to be sensitive to effects of d = 0.58 with 95% power.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/012/Analysis/Aggarwal Manuscript.Rmd",
+          "sha256": "sha256:003f68811bd419f80daf82668fe540f331858cae30b27d29912f45a23f7e7a14",
+          "line_start": 119,
+          "line_end": 133,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "title": "Table 1: participant demographic characteristics",
+      "paper_description": "Descriptive statistics for the replication sample (N = 129): gender counts and percentages, mean (SD) age of 39.83 (12.31), education counts and percentages, and English as a first language counts and percentages. These are shown next to the values reported by Irving et al. Group sizes were 65 (correction) and 64 (no-correction).",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The manuscript Rmd reads the cleaned replication data and computes everything in Table 1: group counts by condition, mean (SD) age, gender counts and percentages (Male/Female/Other), education (codes 1-3 collapsed to 'A-Levels or less', 4 = Bachelor's, 5 = MSc, 6 = PhD), and English as a first language (including NA). Percentages use all 129 participants as the denominator. The Irving et al. values are typed into the table by hand. The cleaned data come from the Quarto report, which keeps participants who finished, consented, and passed the self-report quality check. This matches the paper's single exclusion. The code matches the paper's description.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "coding",
+          "paper_says": "Education is grouped as Bachelor's, MSc, PhD, and A-Levels or less. Gender is Male/Female/other. Language is English, Not English, or NA.",
+          "code_does": "Collapses education codes 1-3 to 'A-Levels or less' and maps 4/5/6 to Bachelors/MSc/PhD. Maps gender codes 1/2/3 to Male/Female/Other and language codes 1/2/NA to English/Not English/NA.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p7.s8",
+              "quote": "Education Level Bachelor’s degree = 60 (46.51%), MSc = 22 (17.05%), PhD = 5 (3.88%), A-Levels or less = 42 (32.56%)",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Aggarwal Manuscript.Rmd",
+              "sha256": "sha256:003f68811bd419f80daf82668fe540f331858cae30b27d29912f45a23f7e7a14",
+              "line_start": 175,
+              "line_end": 181,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "One participant who answered that their data should not be used was removed, leaving 129 (65 correction, 64 no-correction).",
+          "code_does": "Keeps participants who finished, consented, and passed the quality check. The demographics are computed on this cleaned file.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p7.s4",
+              "quote": "We removed one participant who answered “No, do not use my data” and recruited one additional participant to ensure the final sample size was 129",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 298,
+              "line_end": 301,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p7.s8",
+          "quote": "Gender Male = 72 (55.81%), Female = 56 (43.41%), other = 1 (0.78%) Male = 47 (36.4%), Female = 82 (63.6%) Age 39.83 (12.31) 44.76 (16.70)",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p7.s5",
+          "quote": "There were 65 participants in the correction group and 64 in the no-correction group.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/012/Analysis/Aggarwal Manuscript.Rmd",
+          "sha256": "sha256:003f68811bd419f80daf82668fe540f331858cae30b27d29912f45a23f7e7a14",
+          "line_start": 141,
+          "line_end": 187,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Aggarwal Manuscript.Rmd",
+          "sha256": "sha256:003f68811bd419f80daf82668fe540f331858cae30b27d29912f45a23f7e7a14",
+          "line_start": 199,
+          "line_end": 209,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "title": "Inter-rater reliability of inference coding",
+      "paper_description": "Two coders' agreement on a random sample of 10 participants (50 codes): 94% agreement (47/50) and Cohen's kappa = .64.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The manuscript Rmd reads the coding-agreement file, keeps the rows flagged as sampled, and computes Cohen's kappa between the two coders with psych::cohen.kappa, reporting it to two decimals. This matches the paper. The 94% (47/50) raw agreement is not computed in code; it is typed into the manuscript text. The random selection of 10 participants is also not in the supplied scripts; it is stored as a flag column in the data file.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Inter-rater reliability is measured with Cohen's kappa.",
+          "code_does": "Computes Cohen's kappa on the two coders' codes with psych::cohen.kappa and rounds it to two decimals.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p10.s7",
+              "quote": "or a moderate Cohen's Kappa value of .64",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Aggarwal Manuscript.Rmd",
+              "sha256": "sha256:003f68811bd419f80daf82668fe540f331858cae30b27d29912f45a23f7e7a14",
+              "line_start": 232,
+              "line_end": 235,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Reliability is based on codes from 10 randomly sampled participants (50 codes).",
+          "code_does": "Keeps only the rows flagged 'Sample me' in the agreement file. The random draw itself happened before this step and is not in the scripts.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p10.s6",
+              "quote": "Author 3 randomly sampled the coding from 10 participants (50 individual codes).",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Aggarwal Manuscript.Rmd",
+              "sha256": "sha256:003f68811bd419f80daf82668fe540f331858cae30b27d29912f45a23f7e7a14",
+              "line_start": 229,
+              "line_end": 230,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p10.s6",
+          "quote": "Author 3 randomly sampled the coding from 10 participants (50 individual codes).",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p10.s7",
+          "quote": "There was 94% agreement (47/50 codes), or a moderate Cohen's Kappa value of .64",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/012/Analysis/Aggarwal Manuscript.Rmd",
+          "sha256": "sha256:003f68811bd419f80daf82668fe540f331858cae30b27d29912f45a23f7e7a14",
+          "line_start": 229,
+          "line_end": 235,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "title": "H1: Bayesian one-sided t-test on sum of causal inferences (harsh coding)",
+      "paper_description": "Sum of harsh-coded causal inferences (0-5) compared between the no-correction and correction groups using a BayesFactor one-sided independent-samples t-test with a medium (r = 0.707) Cauchy prior. The paper says the null is the opposite-direction effect space. It reports group means and SDs, BF = 308.69, the mean difference and delta with 95% HDIs, and the probability of superiority with a 95% CI from effectsize.",
+      "status": "differs",
+      "differing_dimensions": [
+        "inference"
+      ],
+      "summary": "The report script runs ttestBF on the total harsh causal score by condition, with a positive-only interval. It draws 100,000 posterior samples, computes probability of superiority with effectsize, and the manuscript reads these saved objects back for group descriptives. Outcome, grouping, reference level, sample, prior and test all match. The inference differs: the paper says the null is the opposite effect space, but the reported BF is row 1 of the BayesFactor object. Row 1 compares the positive interval against a point null of zero. No code computes the ratio of the two interval hypotheses. The intervals labelled HDI come from describe_posterior with its default interval method, which is not explicitly HDI.",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "Outcome is the sum of harsh-coded causal inferences; predictor is Condition.",
+          "code_does": "The outcome is total_causal_harsh and the grouping variable is condition. Descriptives use the same variables.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Aggarwal Manuscript.Rmd",
+              "sha256": "sha256:003f68811bd419f80daf82668fe540f331858cae30b27d29912f45a23f7e7a14",
+              "line_start": 288,
+              "line_end": 292,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "coding",
+          "paper_says": "The directional hypothesis expects a positive no-correction minus correction difference.",
+          "code_does": "Condition is a factor with No-correction as the first level and Correction second, so the tested difference is no-correction minus correction. The alternative interval is positive.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 403,
+              "line_end": 408,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Bayesian independent-samples t-test from the BayesFactor package.",
+          "code_does": "Runs BayesFactor ttestBF with a formula comparing two independent condition groups.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 510,
+              "line_end": 512,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "parameter_model",
+          "paper_says": "Medium Cauchy prior with scale r = 0.707, the same as the original study.",
+          "code_does": "Uses ttestBF's default rscale ('medium', sqrt(2)/2 ≈ 0.707), as in the Irving reanalysis.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 510,
+              "line_end": 512,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "differs",
+          "dimension": "inference",
+          "paper_says": "One-sided test where the null is the opposite effect space (negative effects), not a point null of zero. Mean difference and delta come with 95% HDIs.",
+          "code_does": "The reported BF is row 1 of the BayesFactor object: positive interval against a point null of zero. The opposite-interval comparison is never computed. Intervals come from describe_posterior with its default interval method, not explicitly HDI.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p12.s6",
+              "quote": "For both of these analyses, the null hypothesis represents the opposite effect size space, such as negative effects for hypothesis 1, rather than a point-null of zero.",
+              "verbatim": true
+            },
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p12.s8",
+              "quote": "For the mean difference and delta, we report the 95% Highest Density Interval (HDI)",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/reporting_functions.R",
+              "sha256": "sha256:93e6e08df985324ba5fad49b3b09ed14462fe73079f68a98675291b65f3db646",
+              "line_start": 106,
+              "line_end": 114,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/012/Analysis/Aggarwal Manuscript.Rmd",
+              "sha256": "sha256:003f68811bd419f80daf82668fe540f331858cae30b27d29912f45a23f7e7a14",
+              "line_start": 298,
+              "line_end": 306,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "The outcome is the sum of the five coded responses, ranging 0-5.",
+          "code_does": "Sums the harsh DV1 codes per participant and joins the total to the participant data.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 388,
+              "line_end": 391,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "129 participants after removing the one who asked for their data not to be used.",
+          "code_does": "Keeps only participants who finished, consented and passed the quality check.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 298,
+              "line_end": 301,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p12.s2",
+          "quote": "we applied a Bayesian one-sided independent samples t-test with a medium (r = 0.707) half-Cauchy prior using the BayesFactor R package",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p12.s12",
+          "quote": "The Bayesian one-sided t-test showed the data were 308.69 times more likely under the directional hypothesis than the null hypothesis.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p13.s2",
+          "quote": "δ = 0.65, 95% HDI = [0.29, 1.00] and probability of superiority of 0.69, 95% CI = [0.59, 0.77].",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 510,
+          "line_end": 514,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 525,
+          "line_end": 532,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 548,
+          "line_end": 553,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Aggarwal Manuscript.Rmd",
+          "sha256": "sha256:003f68811bd419f80daf82668fe540f331858cae30b27d29912f45a23f7e7a14",
+          "line_start": 287,
+          "line_end": 324,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "title": "Figure 1: violin-boxplot of sum of causal inferences by condition (replication and original data)",
+      "paper_description": "Violin plot with an overlaid boxplot of per-participant sums of causal inferences by condition. A circle marks the mean instead of the median. The replication data are on the left and Irving et al.'s original data are on the right.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The report script joins the long-format replication and Irving data and sums causal codes per participant. It draws violins with boxplots (median line suppressed), adds mean points, and saves the figure that the manuscript includes. Study is the x-axis, so 'Aggarwal et al.' appears left of 'Irving et al.' in alphabetical order, matching the caption. No discrepancies.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "Plots the sum of causal inferences by correction group, for both studies.",
+          "code_does": "Plots the per-participant sum of causal codes (harsh for the replication, DV1 for Irving) by Condition, with Study on the x-axis.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 1614,
+              "line_end": 1620,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "parameter_model",
+          "paper_says": "Violin for density, boxplot for distribution, and a circle for the mean instead of the median.",
+          "code_does": "Draws a violin and a boxplot with the median line suppressed (fatten = FALSE), and adds a mean point through stat_summary.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 1621,
+              "line_end": 1630,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Sums of coded causal responses, ranging 0-5.",
+          "code_does": "Sums the item-level causal codes within each participant, condition and study.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 1614,
+              "line_end": 1617,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "The replication sample on the left and Irving et al.'s original data on the right.",
+          "code_does": "Uses the long replication data built from the cleaned final sample plus all Irving participants. Alphabetical ordering of Study puts Aggarwal on the left.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 1599,
+              "line_end": 1604,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p13.s5",
+          "quote": "A violin-boxplot to compare the sum of causal inferences between the correction and no-correction groups.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p13.s6",
+          "quote": "On the left we visualise the findings from our replication study and on the right, we visualise the original data from Irving et al. for comparison.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p13.s7",
+          "quote": "we add a circle for the mean rather than the standard median.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 1597,
+          "line_end": 1610,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 1614,
+          "line_end": 1635,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Aggarwal Manuscript.Rmd",
+          "sha256": "sha256:003f68811bd419f80daf82668fe540f331858cae30b27d29912f45a23f7e7a14",
+          "line_start": 332,
+          "line_end": 332,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "title": "H2: Bayesian one-sided t-test on sum of correlational inferences (harsh coding)",
+      "paper_description": "Sum of harsh-coded correlational inferences (0-5) compared between the correction and no-correction groups using a one-sided BayesFactor t-test that expects a negative no-correction minus correction difference, with an r = 0.707 Cauchy prior. The paper reports group means and SDs, BF = 1212.41, the mean difference and delta with 95% HDIs, and the probability of superiority with a 95% CI.",
+      "status": "differs",
+      "differing_dimensions": [
+        "inference"
+      ],
+      "summary": "The report script runs ttestBF on the total harsh correlational score by condition, with a negative-only interval. It draws posterior samples and computes probability of superiority with the groups reordered so Correction comes first. The manuscript reads these objects back and flips signs for reporting. Outcome, coding, test, prior and sample match. The inference differs, as for H1: the paper says the null is the opposite effect space, but the reported BF is row 1 (negative interval against a point null of zero). The 'HDI' intervals use describe_posterior with its default interval method.",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "Outcome is the sum of harsh-coded correlational inferences; predictor is Condition.",
+          "code_does": "The outcome is total_correlational_harsh by condition, both for descriptives and for the test.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Aggarwal Manuscript.Rmd",
+              "sha256": "sha256:003f68811bd419f80daf82668fe540f331858cae30b27d29912f45a23f7e7a14",
+              "line_start": 341,
+              "line_end": 345,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "coding",
+          "paper_says": "The expected no-correction minus correction difference is negative. Probability of superiority is expressed as the correction group making more correlational inferences.",
+          "code_does": "No-correction is the first factor level, so the negative interval corresponds to correction > no-correction. For probability of superiority, the factor is reordered with Correction first.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 621,
+              "line_end": 627,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "Bayesian one-sided independent-samples t-test (BayesFactor).",
+          "code_does": "Runs BayesFactor ttestBF comparing the two condition groups.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 577,
+              "line_end": 579,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "parameter_model",
+          "paper_says": "Medium Cauchy prior with r = 0.707.",
+          "code_does": "Uses ttestBF's default medium rscale (≈0.707).",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 577,
+              "line_end": 579,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "differs",
+          "dimension": "inference",
+          "paper_says": "The null is the opposite effect space (positive no-correction minus correction effects), not a point null. Mean difference and delta are reported with 95% HDIs.",
+          "code_does": "The reported BF is row 1 of the BayesFactor object: the negative interval against a point null of zero. The opposite-interval comparison the paper describes is never computed. Intervals come from describe_posterior with its default interval method, not explicitly HDI.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p12.s6",
+              "quote": "For both of these analyses, the null hypothesis represents the opposite effect size space, such as negative effects for hypothesis 1, rather than a point-null of zero.",
+              "verbatim": true
+            },
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p12.s8",
+              "quote": "For the mean difference and delta, we report the 95% Highest Density Interval (HDI)",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/reporting_functions.R",
+              "sha256": "sha256:93e6e08df985324ba5fad49b3b09ed14462fe73079f68a98675291b65f3db646",
+              "line_start": 106,
+              "line_end": 114,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/012/Analysis/Aggarwal Manuscript.Rmd",
+              "sha256": "sha256:003f68811bd419f80daf82668fe540f331858cae30b27d29912f45a23f7e7a14",
+              "line_start": 351,
+              "line_end": 359,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Sum of the five coded correlational responses (0-5).",
+          "code_does": "Sums the harsh DV2 codes per participant.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 392,
+              "line_end": 393,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Final sample of 129 after removing one participant who failed the quality check.",
+          "code_does": "Filters to finished, consented participants who passed the quality check.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 298,
+              "line_end": 301,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p12.s5",
+          "quote": "For hypothesis 2, the one-sided t-test expected only negative effects for the no-correction - correction comparison",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p14.s1",
+          "quote": "The Bayesian one-sided t-test showed the data were 1212.41 times more likely under the directional hypothesis than the null.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p14.s3",
+          "quote": "δ = 0.72, 95% HDI = [0.36, 1.08] and probability of superiority of 0.70, 95% CI = [0.61, 0.79].",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 577,
+          "line_end": 590,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 620,
+          "line_end": 630,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Aggarwal Manuscript.Rmd",
+          "sha256": "sha256:003f68811bd419f80daf82668fe540f331858cae30b27d29912f45a23f7e7a14",
+          "line_start": 340,
+          "line_end": 379,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "title": "Figure 2: violin-boxplot of sum of correlational inferences by condition (replication and original data)",
+      "paper_description": "A violin plot with a boxplot overlay of the sum (0–5) of correlational inferences in the correction and no-correction groups, with a circle for the mean. The replication data are on the left and Irving et al.'s original data are on the right.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The report builds item-level correlational codes for both studies: harsh codes for the replication and DV2_1–DV2_5 for Irving et al. It sums them per participant and draws a violin, a boxplot without the median line, and a mean point, dodged by condition. The x-axis is study, so the alphabetical order puts 'Aggarwal et al.' on the left and 'Irving et al.' on the right. The plot is saved as the file the manuscript includes as Figure 2. Everything checked matches the paper.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The plotted outcome is the sum of correlational inferences by condition. Analyses use the harsh coding scheme unless noted.",
+          "code_does": "Sums the harsh correlational codes for the replication and the DV2 item codes for Irving et al. per participant, and plots them by study and condition.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p10.s9",
+              "quote": "Unless noted, our analyses focus on the harsh coding scheme to be conservative.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 1650,
+              "line_end": 1655,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "parameter_model",
+          "paper_says": "A violin showing density, a boxplot showing distribution properties, and a circle for the mean rather than the median. Replication on the left, original on the right.",
+          "code_does": "Draws a violin, a boxplot with the median line suppressed (fatten = FALSE), and a mean point. The x-axis is study, so the replication is on the left and Irving et al. on the right.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p14.s8",
+              "quote": "we add a circle for the mean rather than the standard median.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 1670,
+              "line_end": 1681,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "Each participant's sum of coded correlational inferences, ranging from 0 to 5.",
+          "code_does": "Sums the five item-level codes per participant, study and condition.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p12.s1",
+              "quote": "sum of causal/correlational inferences by adding up the coded responses, where the values could range from 0 to 5.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 1665,
+              "line_end": 1668,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "The final replication sample (129) and the original Irving et al. sample.",
+          "code_does": "Replication data come from the cleaned sample joined to the coded data. The Irving data are used without filtering.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p7.s5",
+              "quote": "There were 65 participants in the correction group and 64 in the no-correction group.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 886,
+              "line_end": 895,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p14.s6",
+          "quote": "A violin-boxplot to compare the sum of correlational inferences between the correction and no-correction groups.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p14.s7",
+          "quote": "On the left we visualise the findings from our replication study and on the right, we visualise the original data from Irving et al. for comparison.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p14.s8",
+          "quote": "The violin element shows the density of responses, the boxplot element shows the distribution properties, and we add a circle for the mean rather than the standard median.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 1641,
+          "line_end": 1661,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 1665,
+          "line_end": 1686,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Aggarwal Manuscript.Rmd",
+          "sha256": "sha256:003f68811bd419f80daf82668fe540f331858cae30b27d29912f45a23f7e7a14",
+          "line_start": 387,
+          "line_end": 387,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "title": "Computational reproduction of Irving et al. primary t-tests and replication evaluation (Figure 3)",
+      "paper_description": "Irving et al.'s one-sided Bayesian t-tests (medium r = 0.707 half-Cauchy prior) were rerun on their open data for the causal (BF10 = 279.35) and correlational (BF10 = 1.36e9) sums. The deltas and their 95% HDIs were compared with the replication using LeBel et al.'s criteria. Figure 3 plots delta and its 95% HDI for both studies and both outcomes.",
+      "status": "differs",
+      "differing_dimensions": [
+        "inference"
+      ],
+      "summary": "The report reruns ttestBF on Irving et al.'s sums for both outcomes. The causal test uses the interval (0, Inf) and the correlational test uses (-Inf, 0), with the default medium prior. It then draws 1e5 posterior samples and summarises them with bayestestR describe_posterior. Figure 3 combines the median delta and its interval for both studies and outcomes, taking absolute values. The test, variables, prior and one-sided directions match the paper. However, describe_posterior is called with its default interval method. In bayestestR 0.18.1, the version the paper lists, that default is the equal-tailed interval (ETI), not the HDI. So the intervals plotted and labelled as 95% HDIs in Figure 3 are actually equal-tailed credible intervals.",
+      "shared_difference_ids": [
+        1
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The outcomes are the sums of causal and correlational inferences, with Condition as the predictor.",
+          "code_does": "Uses DV1_SUM and DV2_SUM from Irving et al.'s data, with Condition as the grouping factor.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p11.s9",
+              "quote": "There were two dependent variables for two ways of coding participants’ inferences: 1) sum of causal inferences and 2) sum of correlational inferences.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 164,
+              "line_end": 166,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "coding",
+          "paper_says": "The comparison is no-correction minus correction: positive effects expected for causal inferences and negative effects for correlational inferences.",
+          "code_does": "Condition is a factor with No-correction as the first level, so ttestBF's difference is no-correction minus correction.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p12.s4",
+              "quote": "For hypothesis 1, the one-sided t-test expected only positive effects for the no-correction - correction comparison",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 42,
+              "line_end": 45,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "A Bayesian one-sided independent-samples t-test with a medium (r = 0.707) half-Cauchy prior in BayesFactor, the same as the original study.",
+          "code_does": "Calls BayesFactor ttestBF on Irving et al.'s data with the default rscale ('medium', 0.707) and a one-sided nullInterval.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p12.s2",
+              "quote": "we applied a Bayesian one-sided independent samples t-test with a medium (r = 0.707) half-Cauchy prior using the BayesFactor R package",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 93,
+              "line_end": 95,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "The full open data from Irving et al. (N = 129).",
+          "code_does": "Uses the Irving data unfiltered for the primary t-tests.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p20.s7",
+              "quote": "the study was computationally reproducible as we obtained identical results for the primary analyses by using open data from Irving et al. (2022).",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 42,
+              "line_end": 45,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [
+        {
+          "status": "differs",
+          "dimension": "inference",
+          "paper_says": "One-sided tests (positive for causal, negative for correlational), with delta reported and plotted with a 95% Highest Density Interval.",
+          "code_does": "The one-sided intervals match the paper. However, delta intervals come from describe_posterior without setting ci_method. Its default in bayestestR (0.18.1, as cited) is the equal-tailed interval, not the HDI. Figure 3 plots these intervals under an 'HDI' label.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p12.s8",
+              "quote": "For the mean difference and delta, we report the 95% Highest Density Interval (HDI) as the Bayesian version of an interval estimate",
+              "verbatim": true
+            },
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p15.s6",
+              "quote": "Figure 3 demonstrates this visually by comparing delta and its 95% HDI side by side",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 99,
+              "line_end": 102,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 1753,
+              "line_end": 1762,
+              "verbatim": true
+            }
+          ],
+          "shared_difference_id": 1
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p10.s15",
+          "quote": "we used the open data from Irving et al. to check computational reproducibility.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p15.s3",
+          "quote": "Both our study (BF10 = 308.69) and Irving et al. (BF10 = 279.35) detected a signal",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p15.s8",
+          "quote": "Comparing delta and its 95% HDI in the original and replication data for the sum of causal and correlational inferences.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p16.s2",
+          "quote": "compared to Irving et al., page 5 (δ = 1.27, 95% HDI = [0.90, 1.66])",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 93,
+          "line_end": 102,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 164,
+          "line_end": 173,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 1728,
+          "line_end": 1771,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "title": "Exploratory logistic mixed model fitted to Irving et al. data with default priors (used to set informed priors)",
+      "paper_description": "Bayesian Bernoulli (logit) mixed models fitted in brms to Irving et al.'s item-level causal and correlational codes, with default priors. Condition is the fixed effect, with random intercepts and slopes for participant and question. The estimates set the informed priors for the replication and form the right panels of Figures 4 and 5.",
+      "status": "consistent",
+      "differing_dimensions": [],
+      "summary": "The report reshapes Irving et al.'s data to long format, one row per item, with a generated participant ID. It fits brms Bernoulli-logit models for the causal and correlational items with Condition as the fixed effect and uncorrelated random intercepts and Condition slopes for participant and question. No priors are supplied, so brms defaults apply. The 68% posterior intervals are inspected to derive the normal priors quoted in the paper (-1 SD 0.65 and -1.2 SD 0.4 for causal; -3.4 SD 0.5 and 1.9 SD 0.6 for correlational). Conditional-effects plots from these models are paired with the replication plots to form Figures 4 and 5. Everything checked matches the paper.",
+      "shared_difference_ids": [],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "A binary outcome per inference question (causal or correlational inference made), with a categorical fixed effect for Condition.",
+          "code_does": "Uses the item-level DV1_1–DV1_5 (causal) and DV2_1–DV2_5 (correlational) codes as outcomes, with Condition as the fixed effect.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p16.s10",
+              "quote": "For each inference question, the outcome was 1 if the participant made a causal/correlational inference and 0 if the participant did not make a causal/correlational inference.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 1407,
+              "line_end": 1412,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "coding",
+          "paper_says": "No-correction is the reference group and correction is the target group.",
+          "code_does": "Condition is a factor with No-correction as the first (reference) level.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p17.s5",
+              "quote": "The no-correction group was set as the reference group",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 42,
+              "line_end": 45,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "A mixed-effects logistic regression in brms with a Bernoulli distribution and logit link.",
+          "code_does": "Fits brm with family bernoulli(link = 'logit') for both outcomes.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p16.s9",
+              "quote": "we modelled the outcome as binary using a Bernoulli distribution and logit link.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 1080,
+              "line_end": 1082,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "parameter_model",
+          "paper_says": "Random intercepts and slopes for participant and question ID, default priors, with estimates used to set informed priors.",
+          "code_does": "Includes uncorrelated random intercepts and Condition slopes for PID and QID. No prior argument is given, so brms defaults apply. Uses 6000 iterations and adapt_delta 0.99. The 68% posterior intervals are inspected to derive the normal priors reported in the paper.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p16.s12",
+              "quote": "We then included random slopes and intercepts for participant and question ID to take variation within participants and questions into account.",
+              "verbatim": true
+            },
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p17.s13",
+              "quote": "we used a normal distribution with a mean of -3.40 (SD = 0.5) for the intercept and a mean of 1.9 (SD = 0.6) for Condition slope.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 1414,
+              "line_end": 1420,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 1459,
+              "line_end": 1467,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 1173,
+              "line_end": 1177,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "The open data from Irving et al.",
+          "code_does": "Uses all of Irving et al.'s participants, converted to long format with five items each, without filtering.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p16.s14",
+              "quote": "We used the open data from Irving et al. to fit our planned model with default priors",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 1041,
+              "line_end": 1046,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p16.s14",
+          "quote": "We used the open data from Irving et al. to fit our planned model with default priors and used the model estimates to set informed priors for our replication data.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p17.s12",
+          "quote": "We fitted the same model to correlational inferences and the original data from Irving et al. to set informed priors.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p18.s5",
+          "quote": "the right panel shows estimates from the same model applied to the original study by Irving et al. using default priors.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 1040,
+          "line_end": 1046,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 1080,
+          "line_end": 1088,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 1406,
+          "line_end": 1422,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 1779,
+          "line_end": 1789,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "title": "Exploratory Bayesian logistic mixed model: causal inferences (replication, informed priors)",
+      "paper_description": "A brms Bernoulli model with a logit link for item-level causal inference (0/1). Condition is the fixed effect, with no-correction as the reference. Random intercepts and slopes are included for participant and question. Priors: intercept N(-1.00, 0.65), slope N(-1.20, 0.40), SD Exp(1). Sampling uses 4 chains of 3,000 post-warmup draws each. Reported results: intercept and slope means with 95% HDIs, the odds ratio as a decrease, and predicted probabilities by condition.",
+      "status": "differs",
+      "differing_dimensions": [
+        "inference",
+        "parameter_model"
+      ],
+      "summary": "The model is fitted as logistic_model2 in the report script, and the manuscript reads it back in. The following all match the paper: Bernoulli family with logit link, Condition as the fixed effect with no-correction as reference, uncorrelated random intercepts and slopes for participant and question, the stated normal priors, exponential(1) on the random-effect SDs, and 6000 iterations with default warmup (4 chains × 3000 post-warmup = 12,000 draws). The paper calls the Exp(1) prior a 'residual standard deviation' prior. A Bernoulli model has no residual SD, so the code's group-level 'sd' class is the only sensible reading. Predicted probabilities come from emmeans HPD intervals on the logit scale, back-transformed. One difference: the intervals for the intercept, slope and odds ratio come from describe_posterior with no CI method set. In bayestestR's current versions that defaults to an equal-tailed interval (ETI), yet the helper labels these intervals '95% HDI'.",
+      "shared_difference_ids": [
+        1,
+        2
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The outcome is item-level causal inference (1 = made, 0 = not made). The fixed effect is Condition.",
+          "code_does": "Models harsh_DV1_causal, the item-level harsh code, with condition as the only fixed effect.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p16.s10",
+              "quote": "For each inference question, the outcome was 1 if the participant made a causal/correlational inference and 0 if the participant did not make a causal/correlational inference.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 1231,
+              "line_end": 1232,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "coding",
+          "paper_says": "No-correction is the reference group and correction is the target group.",
+          "code_does": "Sets condition as a factor with No-correction as the first (reference) level and Correction as the second.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p17.s5",
+              "quote": "The no-correction group was set as the reference group",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 403,
+              "line_end": 408,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "A mixed-effects logistic regression in brms with a Bernoulli distribution and logit link.",
+          "code_does": "Fits a brm model with family bernoulli(link = \"logit\").",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p16.s7",
+              "quote": "We checked the robustness of the conclusions by fitting a mixed effects logistic regression model using brms",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 1233,
+              "line_end": 1233,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "parameter_model",
+          "paper_says": "Random intercepts and slopes for participant and question. Priors: intercept N(-1, 0.65), slope N(-1.2, 0.4), Exp(1) on the SD. Four chains with 3,000 post-warmup samples each.",
+          "code_does": "Fits uncorrelated random intercepts and slopes for prolific_id and QID, with the same normal priors and exponential(1) on the group-level SDs. Uses iter = 6000 with default warmup (half of iter) and default 4 chains, giving 3000 post-warmup draws per chain. The paper's 'residual SD' wording maps to the group-level SD class, because a Bernoulli model has no residual SD.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p17.s3",
+              "quote": "For the residual standard deviation prior, we used an exponential distribution with a rate parameter of 1.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 1227,
+              "line_end": 1238,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "The slope is converted from log odds to an odds ratio expressed as a decrease, and predicted probabilities are reported for each condition.",
+          "code_does": "Takes the reciprocal of exp(slope) and flips the interval bounds. Predicted probabilities are emmeans logit-scale estimates with HPD bounds, back-transformed with the inverse logit.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/reporting_functions.R",
+              "sha256": "sha256:93e6e08df985324ba5fad49b3b09ed14462fe73079f68a98675291b65f3db646",
+              "line_start": 129,
+              "line_end": 137,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/012/Analysis/reporting_functions.R",
+              "sha256": "sha256:93e6e08df985324ba5fad49b3b09ed14462fe73079f68a98675291b65f3db646",
+              "line_start": 155,
+              "line_end": 158,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "The final replication sample of 129 participants, with each participant contributing five coded inference items.",
+          "code_does": "Builds long_data by joining the coded item data onto the cleaned sample (finished, consented, passed the quality check), so only the final sample is included.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 886,
+              "line_end": 895,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [
+        {
+          "status": "differs",
+          "dimension": "inference",
+          "paper_says": "The mean estimates for the intercept, slope and odds ratio are reported with 95% Highest Density Intervals.",
+          "code_does": "Intervals for the intercept, slope and odds ratio come from describe_posterior with no ci_method argument. Its default in current bayestestR (v0.18.1 is cited) is the equal-tailed interval, but format_posterior and logodds_odds label these intervals '95% HDI'. The predicted-probability intervals do use HPD bounds, taken from emmeans.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p17.s5",
+              "quote": "the mean estimate for the intercept was -0.51, 95% HDI = [-1.51, 0.50].",
+              "verbatim": true
+            },
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p17.s7",
+              "quote": "decreased the odds of making a mistaken causal inference 3.2, 95% HDI = [1.74, 5.85] times",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Aggarwal Manuscript.Rmd",
+              "sha256": "sha256:003f68811bd419f80daf82668fe540f331858cae30b27d29912f45a23f7e7a14",
+              "line_start": 419,
+              "line_end": 435,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/012/Analysis/reporting_functions.R",
+              "sha256": "sha256:93e6e08df985324ba5fad49b3b09ed14462fe73079f68a98675291b65f3db646",
+              "line_start": 72,
+              "line_end": 76,
+              "verbatim": true
+            }
+          ],
+          "shared_difference_id": 1
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p16.s9",
+          "quote": "we modelled the outcome as binary using a Bernoulli distribution and logit link.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p16.s12",
+          "quote": "We then included random slopes and intercepts for participant and question ID to take variation within participants and questions into account.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p17.s2",
+          "quote": "For the intercept and slope priors, we used a normal distribution with a mean of -1.00 (SD = 0.65) for the intercept and a mean of -1.20 (SD = 0.40) for Condition slope.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p17.s4",
+          "quote": "We fitted the model using four chains, each containing 3,000 post-warmup samples (12,000 total) which passed model fitting and convergence checks.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p17.s6",
+          "quote": "the slope for Condition as a fixed effect was -1.16, 95% HDI = [-1.77, -0.55]",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 1226,
+          "line_end": 1240,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Aggarwal Manuscript.Rmd",
+          "sha256": "sha256:003f68811bd419f80daf82668fe540f331858cae30b27d29912f45a23f7e7a14",
+          "line_start": 415,
+          "line_end": 450,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D11",
+      "title": "Figure 4: model-predicted probabilities of causal inference by condition",
+      "paper_description": "A two-panel figure of the predicted probability of a causal inference by condition, from the logistic mixed model. Circles show the mean model estimate and error bars show 95% HDIs. The left panel uses the replication data with informed priors; the right panel uses Irving et al.'s data with default priors.",
+      "status": "differs",
+      "differing_dimensions": [
+        "inference",
+        "parameter_model"
+      ],
+      "summary": "The figure combines brms conditional_effects plots from logistic_model2 (replication, informed priors, left) and Irving_logistic_model (original data, default priors, right), then saves the result as causal_predprob.png. The manuscript includes that file. Panel content, model specification and prior choices match the caption. However, conditional_effects by default plots the posterior median with quantile-based (equal-tailed) 95% intervals. That contradicts the caption's description of circles as mean estimates and error bars as 95% HDIs.",
+      "shared_difference_ids": [
+        1,
+        2
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The plotted quantity is the predicted probability of a mistaken causal inference for each condition.",
+          "code_does": "Plots the conditional effect of condition on the probability of a causal inference from each item-level causal model.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 1040,
+              "line_end": 1046,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "parameter_model",
+          "paper_says": "Left panel: replication model with informed priors. Right panel: the same model fitted to Irving et al.'s data with default priors.",
+          "code_does": "The left panel comes from logistic_model2 (informed priors). The right panel comes from Irving_logistic_model, which has the same Bernoulli-logit structure with uncorrelated random intercepts and slopes for participant and question and no prior argument (brms defaults).",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 1080,
+              "line_end": 1086,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "differs",
+          "dimension": "inference",
+          "paper_says": "Circles are mean model estimates and error bars are 95% HDIs.",
+          "code_does": "Uses brms conditional_effects with default settings. These plot the posterior median (robust = TRUE) with 2.5%/97.5% quantile intervals, i.e. equal-tailed rather than highest-density intervals. No argument changes this to the mean or an HDI.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p18.s4",
+              "quote": "Circles represent the mean estimate from the model, and the error bars are the 95% HDI around the estimates.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 1292,
+              "line_end": 1296,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 1133,
+              "line_end": 1137,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "Left panel uses the replication data; right panel uses the original Irving et al. data.",
+          "code_does": "The replication model uses long_data (the final cleaned sample). The Irving model uses Irving_long, built from all Irving participants.",
+          "paper_evidence": [],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 1041,
+              "line_end": 1043,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p17.s9",
+          "quote": "Figure 4 compares the model predicted probabilities in our replication data using informed priors compared to the same model applied to the data from Irving et al. using default priors.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p18.s4",
+          "quote": "Circles represent the mean estimate from the model, and the error bars are the 95% HDI around the estimates.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 1291,
+          "line_end": 1304,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 1132,
+          "line_end": 1146,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 1779,
+          "line_end": 1781,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Aggarwal Manuscript.Rmd",
+          "sha256": "sha256:003f68811bd419f80daf82668fe540f331858cae30b27d29912f45a23f7e7a14",
+          "line_start": 461,
+          "line_end": 461,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D12",
+      "title": "Exploratory Bayesian logistic mixed model: correlational inferences (replication, informed priors)",
+      "paper_description": "A brms Bernoulli (logit) mixed model of item-level correlational inferences (harsh coding). It has a Condition fixed effect with no-correction as the reference, plus random intercepts and slopes for participant and question. Priors are intercept N(-3.40, 0.5), slope N(1.9, 0.6) and SD Exponential(1). The paper reports the intercept, slope, odds ratio and predicted probabilities, each with a 95% HDI.",
+      "status": "differs",
+      "differing_dimensions": [
+        "inference",
+        "parameter_model"
+      ],
+      "summary": "The model is implemented as described. It is a Bernoulli-logit brms model of the harsh correlational code on condition, with uncorrelated random intercepts and slopes by participant and question. The priors match the paper: N(-3.40, 0.5) on the intercept, N(1.9, 0.6) on b and Exponential(1) on the random-effect SDs. The paper calls the last one a 'residual standard deviation' prior, but a Bernoulli model has no residual SD, so this is loose wording. No-correction is the reference level, and the 129-participant final sample is used. The intercept, slope and odds ratio come from describe_posterior with mean centrality. Its default interval type is equal-tailed, not HDI, yet the reporting function labels these intervals '95% HDI'. The predicted probabilities come from emmeans HPD intervals, so they are true HDIs.",
+      "shared_difference_ids": [
+        1,
+        2
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "variable",
+          "paper_says": "The outcome is whether each item shows a correlational inference (harsh coding by default). Condition is the fixed effect.",
+          "code_does": "Models the harsh_DV2_correlational item code with condition as the fixed predictor.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p17.s12",
+              "quote": "We fitted the same model to correlational inferences and the original data from Irving et al. to set informed priors.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 1521,
+              "line_end": 1521,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "coding",
+          "paper_says": "No-correction is the reference group and correction is the target group. Item outcomes are coded 1 or 0.",
+          "code_does": "Sets the factor levels to No-correction first and Correction second, so the reported slope term is conditionCorrection.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p17.s14",
+              "quote": "With no-correction as the reference group, we expected higher log odds in the correction group as the target.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 404,
+              "line_end": 408,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "test",
+          "paper_says": "A mixed-effects logistic regression fitted in brms with a Bernoulli distribution and logit link.",
+          "code_does": "Fits a brm model with a bernoulli(link = 'logit') family.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p16.s9",
+              "quote": "we modelled the outcome as binary using a Bernoulli distribution and logit link.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 1523,
+              "line_end": 1523,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "parameter_model",
+          "paper_says": "Random intercepts and slopes for participant and question ID. Priors are N(-3.40, 0.5) for the intercept, N(1.9, 0.6) for the slope and Exponential(1) for the SD.",
+          "code_does": "Includes uncorrelated random intercepts and condition slopes for prolific_id and QID. Sets normal(-3.40, 0.5) on the Intercept, normal(1.9, 0.6) on b and exponential(1) on the random-effect SDs, with iter = 6000 and adapt_delta = 0.99.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p16.s12",
+              "quote": "We then included random slopes and intercepts for participant and question ID to take variation within participants and questions into account.",
+              "verbatim": true
+            },
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p17.s15",
+              "quote": "For the residual standard deviation prior, we used an exponential distribution with a rate parameter of 1.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 1517,
+              "line_end": 1528,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "transformation",
+          "paper_says": "The slope is converted to an odds ratio, and the model estimates are expressed as predicted probabilities.",
+          "code_does": "Exponentiates the slope and its bounds to get the odds ratio. Converts the emmeans log-odds estimates and HPD bounds to probabilities with the inverse logit.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p18.s6",
+              "quote": "The probability of making a correlational inference was higher in the correction group (.07, 95% HDI = [.03, .16])",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Aggarwal Manuscript.Rmd",
+              "sha256": "sha256:003f68811bd419f80daf82668fe540f331858cae30b27d29912f45a23f7e7a14",
+              "line_start": 495,
+              "line_end": 506,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "The final sample of 129 participants, each giving five coded inference items.",
+          "code_does": "Builds long_data by joining the coded items onto the IDs of the cleaned sample (finished, consented and passed the quality check), so only the final sample enters the model.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p7.s4",
+              "quote": "We removed one participant who answered “No, do not use my data” and recruited one additional participant to ensure the final sample size was 129",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 887,
+              "line_end": 894,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [
+        {
+          "status": "differs",
+          "dimension": "inference",
+          "paper_says": "The intercept, slope and odds ratio are reported as means with 95% HDIs.",
+          "code_does": "These values come from describe_posterior with mean centrality and no ci_method argument. bayestestR's default interval is the equal-tailed interval, not the HDI, yet the formatting helpers label the intervals 'HDI'. The predicted probabilities use emmeans HPD bounds, which are HDIs.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p18.s1",
+              "quote": "The mean estimate for the intercept was -4.46, 95% HDI = [-5.42, -3.55] and the slope for Condition as a fixed effect was 1.90, 95% HDI = [1.00, 2.80]",
+              "verbatim": true
+            },
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p18.s5",
+              "quote": "increased the odds of making a correlational inference 6.71, 95% HDI = [2.72, 16.51] times compared to the no-correction group.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Aggarwal Manuscript.Rmd",
+              "sha256": "sha256:003f68811bd419f80daf82668fe540f331858cae30b27d29912f45a23f7e7a14",
+              "line_start": 473,
+              "line_end": 491,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/012/Analysis/reporting_functions.R",
+              "sha256": "sha256:93e6e08df985324ba5fad49b3b09ed14462fe73079f68a98675291b65f3db646",
+              "line_start": 122,
+              "line_end": 147,
+              "verbatim": true
+            }
+          ],
+          "shared_difference_id": 1
+        }
+      ],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p17.s13",
+          "quote": "For the intercept and slope priors, we used a normal distribution with a mean of -3.40 (SD = 0.5) for the intercept and a mean of 1.9 (SD = 0.6) for Condition slope.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p18.s1",
+          "quote": "The mean estimate for the intercept was -4.46, 95% HDI = [-5.42, -3.55] and the slope for Condition as a fixed effect was 1.90, 95% HDI = [1.00, 2.80]",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p18.s6",
+          "quote": "The probability of making a correlational inference was higher in the correction group (.07, 95% HDI = [.03, .16]) compared to the no-correction group (.01, 95% HDI = [0, .03]).",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 1516,
+          "line_end": 1530,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Aggarwal Manuscript.Rmd",
+          "sha256": "sha256:003f68811bd419f80daf82668fe540f331858cae30b27d29912f45a23f7e7a14",
+          "line_start": 469,
+          "line_end": 506,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "D13",
+      "title": "Figure 5: model-predicted probabilities of correlational inference by condition",
+      "paper_description": "A two-panel plot of the predicted probability of a correlational inference by condition, with circles for the mean estimate and error bars for the 95% HDI. The left panel uses the replication model with informed priors. The right panel uses the same model fitted to Irving et al.'s data with default priors.",
+      "status": "differs",
+      "differing_dimensions": [
+        "inference",
+        "parameter_model"
+      ],
+      "summary": "The figure is built by combining conditional_effects plots from two models. One is the replication correlational model with informed priors (logistic_model4). The other is the same model structure fitted to Irving et al.'s long-format data with default priors (Irving_logistic_cor). The panels, data and models match the caption. However, conditional_effects by default plots the posterior median with 2.5% and 97.5% quantile intervals. The caption instead says the circles are mean estimates and the error bars are 95% HDIs.",
+      "shared_difference_ids": [
+        1,
+        2
+      ],
+      "dimensions": [
+        {
+          "status": "consistent",
+          "dimension": "parameter_model",
+          "paper_says": "The left panel uses the replication model with informed priors. The right panel uses the same model on Irving et al.'s data with default priors.",
+          "code_does": "The left panel comes from logistic_model4, which has informed priors. The right panel comes from Irving_logistic_cor, which has the same Bernoulli-logit structure with uncorrelated random intercepts and slopes and no priors specified, so brms defaults apply.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p19.s7",
+              "quote": "The left panel shows the estimates from our replication study using informed priors and the right panel shows estimates from the same model applied to the original study by Irving et al. using default priors.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 1414,
+              "line_end": 1420,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "differs",
+          "dimension": "inference",
+          "paper_says": "The circles are the mean model estimates, and the error bars are 95% HDIs.",
+          "code_does": "Uses brms conditional_effects with its defaults. These plot the posterior median (robust = TRUE) with equal-tailed 2.5% to 97.5% quantile intervals, not means with highest-density intervals.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p19.s6",
+              "quote": "Circles represent the mean estimate from the model, and the error bars are the 95% HDI around the estimates.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 1577,
+              "line_end": 1581,
+              "verbatim": true
+            },
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 1439,
+              "line_end": 1443,
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "status": "consistent",
+          "dimension": "sample",
+          "paper_says": "The replication data go in one panel and Irving et al.'s original data in the other.",
+          "code_does": "The replication panel uses long_data, the final replication sample. The Irving panel uses Irving_cor_long, built by pivoting Irving et al.'s DV2_1 to DV2_5 into long format.",
+          "paper_evidence": [
+            {
+              "extraction": "ex-manuscript-pdf",
+              "passage": "sec1.p18.s7",
+              "quote": "Figure 5 compares the model-predicted probabilities in our replication data, using informed priors, compared to the same model applied to the data from Irving et al., using default priors.",
+              "verbatim": true
+            }
+          ],
+          "code_evidence": [
+            {
+              "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+              "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+              "line_start": 1407,
+              "line_end": 1412,
+              "verbatim": true
+            }
+          ]
+        }
+      ],
+      "shared_dimensions": [],
+      "evidence_unverified": false,
+      "paper_evidence": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p18.s7",
+          "quote": "Figure 5 compares the model-predicted probabilities in our replication data, using informed priors, compared to the same model applied to the data from Irving et al., using default priors.",
+          "verbatim": true
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "passage": "sec1.p19.s6",
+          "quote": "Circles represent the mean estimate from the model, and the error bars are the 95% HDI around the estimates.",
+          "verbatim": true
+        }
+      ],
+      "code_evidence": [
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 1576,
+          "line_end": 1589,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 1406,
+          "line_end": 1451,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 1787,
+          "line_end": 1789,
+          "verbatim": true
+        }
+      ]
+    }
+  ],
+  "data_corrections": [
+    {
+      "description": "The TV-time moderator uses a column called ft_tv_coded. The report's prose says this column holds manually recoded versions of free-text TV-time answers, with the originals kept separately. The recoding was done outside the scripts, and the paper does not mention it.",
+      "question": "Which free-text TV-time responses were recoded by hand for ft_tv_coded, and what rules were used?",
+      "paper_disclosure": "Not described in the supplied paper text.",
+      "code_evidence": [
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 680,
+          "line_end": 683,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "description": "A comment in the Irving et al. trust-in-science chunk says '# Reverse code 12 items', but the code only averages TS1 to TS21 and reverses nothing. The accompanying prose assumes the items were already reverse coded in the original file. The moderator interaction did not reproduce.",
+      "question": "Can you confirm that the 12 trust-in-science items in Irving et al.'s open data were already reverse coded, so no reversal was needed before averaging?",
+      "paper_disclosure": "Not described in the supplied paper text.",
+      "code_evidence": [
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 212,
+          "line_end": 222,
+          "verbatim": true
+        }
+      ]
+    }
+  ],
+  "code_only": [
+    {
+      "id": "C01",
+      "title": "Lenient-coding robustness Bayesian t-tests",
+      "kind": "variant",
+      "description": "The report runs the same one-sided Bayesian t-tests on the lenient-coded causal and correlational sums, and draws posterior samples for the lenient correlational outcome. The paper says it focuses on harsh coding 'unless noted' but never reports these lenient results.",
+      "code_evidence": [
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 518,
+          "line_end": 521,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 604,
+          "line_end": 614,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "title": "Frequentist linear regressions of causal sums on condition",
+      "kind": "analysis",
+      "description": "Ordinary least-squares regressions of the sum of causal inferences on condition, fitted to both the Irving et al. data and the replication data, with model summaries. The paper does not describe them.",
+      "code_evidence": [
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 85,
+          "line_end": 87,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 501,
+          "line_end": 504,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "title": "Reproduction of Irving et al. probability of superiority and descriptives",
+      "kind": "variant",
+      "description": "The report recomputes group means and SDs and the probability of superiority for both outcomes in Irving et al.'s data. In its reproduction section, the paper reports only the original Bayes factors and delta estimates.",
+      "code_evidence": [
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 119,
+          "line_end": 121,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 194,
+          "line_end": 196,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "title": "Reproduction of Irving et al. secondary moderator analyses (trust in science, TV time)",
+      "kind": "analysis",
+      "description": "Moderated regressions of causal sums on condition (effect coded -0.5/0.5) interacting with centred trust-in-science scores or centred TV time, fitted to the original data. For TV time, the code rebuilds an outlier exclusion the original authors did not specify, keeping only people under 11 hours per day. The code comments say some coefficients do not reproduce. The paper reports none of this.",
+      "code_evidence": [
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 239,
+          "line_end": 245,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 270,
+          "line_end": 275,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "title": "Replication secondary moderator analyses with TV-time exclusion",
+      "kind": "analysis",
+      "dimension": "sample",
+      "description": "The same moderated regressions (trust in science, TV time) fitted to the replication data. Three participants with incomplete trust scores drop out through listwise deletion. For the TV model, responses of 24 hours or more are removed, which drops 3 participants. The paper mentions secondary analyses only by pointing to the online report and gives no results or exclusion rules.",
+      "code_evidence": [
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 658,
+          "line_end": 665,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 680,
+          "line_end": 687,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "title": "Gaussian brms models of causal sums (default and informed priors)",
+      "kind": "analysis",
+      "description": "Two Bayesian normal regressions of the causal sum on condition: one with brms default priors and one with informed priors taken from a normal model fitted to Irving et al.'s data. In the code the informed intercept prior is normal(1.5, 0.15), but the report's text and the plotted prior say a mean of 2. The paper reports only the logistic mixed models.",
+      "code_evidence": [
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 705,
+          "line_end": 709,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 832,
+          "line_end": 842,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "title": "Default-prior logistic mixed models fitted to replication data",
+      "kind": "variant",
+      "dimension": "parameter_model",
+      "description": "The causal and correlational Bernoulli mixed models are also fitted to the replication data with brms default priors, including odds ratios and predicted probabilities. The paper reports only the informed-prior replication models and the default-prior models fitted to Irving et al.'s data.",
+      "code_evidence": [
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 949,
+          "line_end": 955,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 1349,
+          "line_end": 1354,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "title": "Scoring of recall multiple-choice questions",
+      "kind": "step",
+      "dimension": "transformation",
+      "description": "Each of the 10 recall questions is scored against a hard-coded answer key, and a total-correct score is added to the clean data. The paper mentions these questions but reports no scores or analyses of them.",
+      "code_evidence": [
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 321,
+          "line_end": 337,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "title": "Item-level bar plots comparing the two studies",
+      "kind": "analysis",
+      "description": "Faceted bar plots of item-level frequencies of causal and correlational inferences by condition for both studies, saved to file. They are not among the paper's figures.",
+      "code_evidence": [
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 1694,
+          "line_end": 1705,
+          "verbatim": true
+        },
+        {
+          "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+          "sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+          "line_start": 1709,
+          "line_end": 1720,
+          "verbatim": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,305 @@
+{
+  "package": "r2-016",
+  "title": "",
+  "audit_date": "2027-01-02",
+  "engine": "ReproCrowd 0.2.0",
+  "source": "ReproCrowd reproducibility",
+  "judged_by": "Judged by AI",
+  "rules": "ReproCrowd verdict, comparison, attempts and descriptive policies as recorded in each file; severities from _tools/import_reprocrowd.py",
+  "main_results": null,
+  "main_results_suggested": [
+    "T035",
+    "T036",
+    "T040",
+    "T041",
+    "T042",
+    "T088",
+    "T095",
+    "T098",
+    "T099",
+    "T100",
+    "T101",
+    "T102",
+    "T103",
+    "T104",
+    "T105",
+    "T108",
+    "T118",
+    "T123",
+    "T201",
+    "T203",
+    "T206"
+  ],
+  "checks": {
+    "computational": {
+      "assessed": true,
+      "package_status": "partial_reproduction",
+      "label": "Partially reproduced",
+      "judged_by": "Judged by AI",
+      "counts": {
+        "verified": 31,
+        "verified_within_rounding": 200,
+        "different_specification": 0,
+        "unverifiable_blocked": 3,
+        "failed_verification": 3
+      },
+      "sign_convention_only": 0,
+      "contrast_direction_unclear": 0,
+      "total_targets": 237,
+      "main_results_not_checked": [],
+      "summary": "Computational: Partially reproduced (Judged by AI): 231 of 234 checked results reproduced, 3 did not, 3 not checked."
+    },
+    "descriptive": {
+      "assessed": true,
+      "counts": {
+        "consistent": 11,
+        "differs": 9,
+        "not_found_in_code": 2,
+        "unclear": 1,
+        "shared_differences": 6
+      },
+      "coverage_complete": false,
+      "summary": "Descriptive (advisory): 23 reported analyses: 11 consistent with the code, 9 different, 2 not found in the code, 1 unclear. Findings that ReproCrowd could not verify are left out."
+    },
+    "recreation": {
+      "assessed": true,
+      "blinding_status": "partial",
+      "revisions": 0,
+      "first_attempt": "234 of 236 matched (2 more close, but not matching)",
+      "latest": "234 of 236 matched (2 more close, but not matching)",
+      "sign_convention_only": 0,
+      "summary": "Recreation: first attempt (partly blinded): 234 of 236 matched (2 more close, but not matching)."
+    }
+  },
+  "findings": [
+    {
+      "id": "RC-D-SHARED-1",
+      "severity": "P2",
+      "category": "Descriptive / transformation",
+      "title": "Paper and code differ (transformation), affecting 6 analyses",
+      "status": "open",
+      "detail": "Paper: Longstring is the longest run of identical answers in the exact order in which the 20 Mini-IPIP items and five attention checks were administered.\n\nCode: By default the script uses a 'legacy' order for placing the attention checks among the Mini-IPIP items. Its own message says the mapping from cleaned attention-check columns to the original items is unverified, and it keeps an alternative 'suffix_inferred' order that puts the checks in a different sequence. Every analysis that includes longstring uses this provisional order.\n\nAffected analyses: D15, D16, D18, D19, D20, D23",
+      "source_hash": "e048e5cf61188bc9"
+    },
+    {
+      "id": "RC-D-SHARED-2",
+      "severity": "P2",
+      "category": "Descriptive / sample",
+      "title": "Paper and code differ (sample), affecting 2 analyses",
+      "status": "open",
+      "detail": "Paper: The H1 cross-measure correlations and the T1-T2 stability correlations use the full analytic sample of 67 participants, with pairwise ns of 65-67.\n\nCode: In the legacy SPSS script, the last filter applied before the correlations keeps only participants who were judged adherent in all four conditions. It also requires both native-language items to equal 1 and drops two specific case numbers.\n\nAffected analyses: D06, D10",
+      "source_hash": "51aa8aa06881fcbe"
+    },
+    {
+      "id": "RC-D-SHARED-3",
+      "severity": "P2",
+      "category": "Descriptive / parameters/model",
+      "title": "Paper and code differ (parameters/model), affecting 2 analyses",
+      "status": "open",
+      "detail": "Paper: Corrected variability is the residual after regressing raw SD on both the response mean and the squared mean.\n\nCode: The legacy SPSS script regresses each raw SD on the response mean only, with no squared term, and saves those residuals as corrected variability. These residuals feed the H1 and stability correlations.\n\nAffected analyses: D06, D10",
+      "source_hash": "3498fd9a15c39dc2"
+    },
+    {
+      "id": "RC-D-SHARED-4",
+      "severity": "P2",
+      "category": "Descriptive / transformation",
+      "title": "Paper and code differ (transformation), affecting 2 analyses",
+      "status": "open",
+      "detail": "Paper: Raw variability is the within-person standard deviation, and Equation 1 divides by the number of items minus one (I_m − 1).\n\nCode: The legacy SPSS script takes the square root of the plain mean of squared deviations, which divides by the number of items rather than items minus one. Corrected scores and their correlations are then based on these values.\n\nAffected analyses: D06, D10",
+      "source_hash": "dcee70b423a0599c"
+    },
+    {
+      "id": "RC-D-SHARED-5",
+      "severity": "P2",
+      "category": "Descriptive / variable",
+      "title": "Paper and code differ (variable), affecting 2 analyses",
+      "status": "open",
+      "detail": "Paper: Each participant's variability is computed from their own responses within the same condition and measure.\n\nCode: In the legacy SPSS script, the self-description SDs for T2, CC and OC include the T1 squared deviations for the friend item 12 and partner items 1-8 instead of the same-condition items. The T2 values feed the H1 correlations in T2 and the T1-T2 stability correlation for self-descriptions.\n\nAffected analyses: D06, D10",
+      "source_hash": "2ff30a7768b779db"
+    },
+    {
+      "id": "RC-D-SHARED-6",
+      "severity": "P2",
+      "category": "Descriptive / transformation",
+      "title": "Paper and code differ (transformation), affecting 2 analyses",
+      "status": "open",
+      "detail": "Paper: Raw variability is the standard deviation: the square root of the averaged squared deviations from the person mean.\n\nCode: In the legacy SPSS script, one item's deviation in the T2 other-description SD is multiplied by 2 instead of squared. This changes the T2 other-description variability that enters the T2 H1 correlations and the T1-T2 stability correlation.\n\nAffected analyses: D06, D10",
+      "source_hash": "36a63f7cd036b380"
+    },
+    {
+      "id": "RC-D-D21",
+      "severity": "P2",
+      "category": "Descriptive / differs",
+      "title": "Paper and code differ (sample): Figure 2: ROC curves for one random adherence-confirmed subsample",
+      "status": "open",
+      "detail": "D21. The script draws one ROC figure for the adherence-confirmed comparisons, faceted by comparison and covering all eight indicators. However, it does not plot the ROC from a single random allocation. It interpolates the ROC of every one of the 2,000 allocations onto a common false-positive-rate grid and plots the mean true-positive-rate curve. No code plots the ROC of a single allocation.\n\nsample (differs): Paper: The ROC curves come from one random subsample (a single allocation) of the adherence-confirmed data. Code: It plots mean ROC curves averaged over all 2,000 adherence-confirmed allocations, not the curve from any single allocation.",
+      "source_hash": "d6e22318b7ab3fba"
+    },
+    {
+      "id": "RC-D-DATA-4672",
+      "severity": "P2",
+      "category": "Descriptive / data correction",
+      "title": "Data correction in the code that the paper does not describe: The legacy SPSS script filters cases to those with both native-language items equal to 1, and it also excludes two specific case numbers.",
+      "status": "open",
+      "detail": "The legacy SPSS script filters cases to those with both native-language items equal to 1, and it also excludes two specific case numbers. The paper mentions neither a native-language exclusion rule nor any exclusion of individual cases.\n\nQuestion for the authors: Were the two cases excluded by case number and the native-language criterion applied to the analytic sample of 67, and if so, why were those cases excluded?\n\nIn the paper: Not described in the supplied paper text.",
+      "source_hash": "966d811358ce9c2e"
+    },
+    {
+      "id": "RC-D-DATA-2277",
+      "severity": "P2",
+      "category": "Descriptive / data correction",
+      "title": "Data correction in the code that the paper does not describe: The R script states that the mapping from cleaned attention-check columns to their original questionnaire items and positions is unverified…",
+      "status": "open",
+      "detail": "The R script states that the mapping from cleaned attention-check columns to their original questionnaire items and positions is unverified, and its comments say the default longstring order is historical code. The attention-check scoring treats cleaned column 1 as the leave-blank check.\n\nQuestion for the authors: Can you confirm which original item each cleaned attention-check column corresponds to, including which one is the leave-blank check, and the administered position of each check?\n\nIn the paper: Not described in the supplied paper text.",
+      "source_hash": "028f0814aee7d034"
+    },
+    {
+      "id": "RC-D-DATA-6759",
+      "severity": "P2",
+      "category": "Descriptive / data correction",
+      "title": "Data correction in the code that the paper does not describe: Comments say that the cross-operationalization comparison added in September was 'corrected here' and that a 'September key' was fixed.",
+      "status": "open",
+      "detail": "Comments say that the cross-operationalization comparison added in September was 'corrected here' and that a 'September key' was fixed. The script then checks its results against hard-coded expected values.\n\nQuestion for the authors: What error was fixed in the September cross-operationalization key, and did any earlier version of the reported values depend on the uncorrected key?\n\nIn the paper: Not described in the supplied paper text.",
+      "source_hash": "d847e98a2ac4d467"
+    },
+    {
+      "id": "RC-C-001",
+      "severity": "P3",
+      "category": "Computational",
+      "title": "Computational: Partially reproduced (Judged by AI): 231 of 234 checked results reproduced, 3 did not, 3 not checked",
+      "status": "open",
+      "detail": "ReproCrowd's Computational verdict (reprocrowd-verdict/4): Partially reproduced. At least half of the checked results reproduced.\n\nJudged by AI: the verdict rests on model-made decisions (mappings, repairs, blockers) that a person has not reviewed, unless it says Judged by a person.\n\nResults: 237 selected; 31 reproduced exactly, 200 within rounding, 3 did not reproduce, 0 computed to a different specification, 3 could not be checked.\n\n234 of 237 selected results were checked, so the verdict covers a part of the paper.\n\nResults produced after changes to the authors' code (see the report's 'Code and changes'): 235 approved change.",
+      "source_hash": "0af83dc5defe618d"
+    },
+    {
+      "id": "RC-C-008",
+      "severity": "P3",
+      "category": "Computational / rounding",
+      "title": "Check rounding: 3 results less than one unit of the last digit off",
+      "status": "open",
+      "detail": "The code's value is less than one unit of the paper's last printed digit away. It may have been cut off instead of rounded, or a limit such as '< 1.71' rounded. ReproCrowd counts these results as not reproduced.\n\n- T198 (Adherence-confirmed AUC for raw Mini-IPIP response variability, T2-OC): paper .59, ReproCrowd 0.60  (0.596257142857143)\n- T203 (Adherence-confirmed AUC for page time in CC comparisons (both truthful conditions)): paper .84, ReproCrowd 0.85  (0.849455207959037)\n- T208 (Adherence-confirmed AUC for overall raw item-set response variability in CC comparisons): paper .66, ReproCrowd 0.67  (0.667596366331297)",
+      "targets": [
+        "T198",
+        "T203",
+        "T208"
+      ],
+      "source_hash": "ec87e0cd274f32f4"
+    },
+    {
+      "id": "RC-C-BLOCKED-T001",
+      "severity": "P3",
+      "category": "Computational / not computed by code",
+      "title": "Not checked (not computed by the authors' code): 1 result",
+      "status": "open",
+      "detail": "The paper reports these values, but no shared script computes or prints them (ReproCrowd's assistant; check before asking the authors).\n\n- The R script reads only Clean_data_sheet.xlsx, which holds the 67 participants who completed all four conditions; its own comment (lines 282-284) says the 71 initially recruited participants cannot be reconstructed from that file. The translated SPSS syntax only loads and merges the raw export and outputs no participant count. No code outputs the number recruited.\n\n- T001 (Number of German-speaking adults recruited)",
+      "targets": [
+        "T001"
+      ],
+      "source_hash": "cc532a6cc5120ed7"
+    },
+    {
+      "id": "RC-D-002",
+      "severity": "P3",
+      "category": "Descriptive / unclear",
+      "title": "Unclear whether the code matches the paper: 1 analysis",
+      "status": "open",
+      "detail": "- D07 Table 3: Cross-measure correlations of corrected strict Baird-style response variability (exploratory): Some evidence could not be verified.",
+      "source_hash": "1585f6bd87759928"
+    },
+    {
+      "id": "RC-D-003",
+      "severity": "P3",
+      "category": "Descriptive / not_found_in_code",
+      "title": "Reported analyses not found in the code: 2 analyses",
+      "status": "open",
+      "detail": "- D01 Preregistered power analysis for RQ1 (cross-measure correlations): None of the supplied R or SPSS scripts contains a power calculation.\n- D02 Preregistered power analysis for RQ2 (AUC discrimination): None of the supplied scripts contains an AUC power or sample-size calculation.",
+      "source_hash": "50e93f3ca4655139"
+    },
+    {
+      "id": "RC-D-004",
+      "severity": "P3",
+      "category": "Descriptive / unreported analyses",
+      "title": "11 analyses or variants in the code that the paper does not report",
+      "status": "open",
+      "detail": "- C01 ROC, bootstrap and retest analyses repeated for participants adherent in all four conditions: Each truthful-versus-careless comparison is run on a third subset: participants judged adherent in all four conditions.\n- C02 Retest item-count analysis also for intention-to-treat, plus between-participant AUCs: The paper's Table 8 reports only adherence-confirmed AUCs from both condition records.\n- C03 Exact expected between-participant AUC: Alongside the mean AUC over 2,000 allocations, the code computes an analytic expected AUC over all pairs of different participants.\n- C04 Longstring-order sensitivity analysis: The code recomputes longstring AUCs, and the correlation between reversed longstring and raw Mini-IPIP SD, under three orderings: legacy, suffix-inferred and Mini-IPIP only.\n- C05 Cross-operationalization correlations for each individual measure: The paper reports only the overall composite correlation between corrected item-set and strict Baird-style variability.\n- C06 Correlations among unkeyed domain response means with Holm correction: The code computes all 120 pairwise correlations among the 16 domain-by-condition mean response levels, with unadjusted and Holm-adjusted p values.\n- C07 Cross-condition correlations of two-item adjective trait means: For each role or target and each trait, the code averages the two adjectives and correlates these means across every pair of conditions.\n- C08 Variability within each role/target block: stability, cross-correlations and eight-block composite: The code computes SD across the 12 adjectives within each role or target, both raw and residualized.\n- C09 Cross-condition stability of raw (uncorrected) item-set SD: The code correlates raw item-set SDs between every pair of conditions for each measure; the legacy SPSS script does the same.\n- C10 Raw (uncorrected) cross-measure correlations in T1 and T2: The legacy SPSS script correlates uncorrected SDs across the four measures in T1 and in T2.\n- C11 Adjective-pair difference-score checks across conditions: The legacy SPSS script computes the difference between the two adjectives of each trait for every role and target in every condition.",
+      "source_hash": "8ba786b89bbc68b8"
+    },
+    {
+      "id": "RC-R-001",
+      "severity": "P3",
+      "category": "Recreation",
+      "title": "Recreation: first attempt (partly blinded): 234 of 236 matched (2 more close, but not matching)",
+      "status": "open",
+      "detail": "Recreation rebuilds the analysis from the paper's methods and the shared data, without the authors' code. The first attempt is written blind (the reported results are hidden); informed revisions then see the comparison and must give a reason for each change. The question is whether a consistent, justifiable reading of the methods yields the reported results.\n\nFirst attempt: partly blinded (a hidden or short value was visible to the agent); 234 of 236 matched (2 more close, but not matching).\n\nClose, but not matching:\n- T190 (Adherence-confirmed AUC for longstring, T1-OC): paper .57, ReproCrowd 0.54  (0.544395)\n- T206 (Adherence-confirmed AUC for longstring in CC comparisons): paper .65, ReproCrowd 0.63  (0.625501389708776)",
+      "source_hash": "26ec69707e205fec"
+    },
+    {
+      "id": "RC-C-BLOCKED-T040",
+      "severity": "NOTE",
+      "category": "Computational / not checked",
+      "title": "Not checked (no mapping to the code's output): 1 result",
+      "status": "open",
+      "detail": "ReproCrowd could not check these results: no mapping to the code's output. This is a limit of the automated check, not a problem with the submission.\n\n- T040 (Support for Hypothesis 1 (corrected item-set response variability))",
+      "targets": [
+        "T040"
+      ],
+      "source_hash": "85e84b028abf70a6"
+    },
+    {
+      "id": "RC-C-BLOCKED-T237",
+      "severity": "NOTE",
+      "category": "Computational / not checked",
+      "title": "Not checked (figure awaiting a person's visual check): 1 result",
+      "status": "open",
+      "detail": "ReproCrowd could not check these results: figure awaiting a person's visual check. This is a limit of the automated check, not a problem with the submission.\n\n- T237 (Figure 1 (AUC means, primary analyses with confirmed adherence, repeated balanced allocation), by indicator of careless responding)",
+      "targets": [
+        "T237"
+      ],
+      "source_hash": "223d07ac5ee28bb7"
+    },
+    {
+      "id": "RC-D-001",
+      "severity": "NOTE",
+      "category": "Descriptive",
+      "title": "Descriptive (advisory): 23 reported analyses: 11 consistent with the code, 9 different, 2 not found in the code, 1 unclear. Findings that ReproCrowd could not verify are left out.",
+      "status": "open",
+      "detail": "23 reported analyses: 11 consistent with the code, 9 different, 2 not found in the code, 1 unclear. Findings that ReproCrowd could not verify are left out.\n\nOpt-in LLM-assisted descriptive reproducibility check comparing the paper's methods narrative against the authors' scripts in inputs/ along the seven dimensions of Cummins, Elson & DeVito (2026). Decision support for a human reviewer; does not alter comparison.json, verdict.json, or interpretation.json, and is not peer review or a certificate of scientific validity.\n\nModel: claude-opus-5-5.\n\nCoverage is incomplete (omitted scripts, paper sources or dropped items); see the report.",
+      "source_hash": "87ae93b55beefe76"
+    }
+  ],
+  "summary_counts": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 10,
+    "P3": 7,
+    "NOTE": 3,
+    "total": 20
+  },
+  "reports": [
+    "ReproCrowd check/original_code/report.html",
+    "ReproCrowd check/recreation/report.html"
+  ],
+  "copied_files": [
+    "original_code/report.html",
+    "original_code/descriptive.json",
+    "original_code/evidence/execution.json",
+    "original_code/outputs/figures/T237.png",
+    "original_code/verdict.json",
+    "recreation/report.html",
+    "recreation/evidence/execution.json",
+    "recreation/outputs/figures/T237.png"
+  ],
+  "dead_links": [
+    "original_code/report.html -> interpretation.json",
+    "original_code/report.html -> llm-calls/interpretation-20270102T001327-445c/prompt.txt",
+    "original_code/report.html -> ports/data_analysis.R",
+    "original_code/report.html -> ports/spss_syntax.R",
+    "recreation/report.html -> evidence/run.log"
+  ],
+  "generated_summaries": {
+    "ReproCrowd check/original_code/report.html": "Computational: Partially reproduced (Judged by AI): 231 of 234 checked results reproduced, 3 did not, 3 not checked. Descriptive (advisory): 23 reported analyses: 11 consistent with the code, 9 different, 2 not found in the code, 1 unclear. Findings that ReproCrowd could not verify are left out.",
+    "ReproCrowd check/recreation/report.html": "Recreation: first attempt (partly blinded): 234 of 236 matched (2 more close, but not matching)."
+  },
+  "comparison_only": "Run on 1–2 January 2027 to compare ReproCrowd with ReproAI; not part of the editorial assessment.",
+  "edited_copies": "original_code/report.html: two case numbers removed"
+}

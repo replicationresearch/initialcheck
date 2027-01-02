@@ -1,0 +1,1776 @@
+{
+  "schema_version": "1",
+  "track": "original_code",
+  "run": {
+    "id": "job-20270101-224718-a381",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": "2027-01-01T22:47:18.832940+00:00",
+    "finished_at": "2027-01-01T22:49:01+00:00",
+    "command": "Original code",
+    "template": null,
+    "code_context": "macos_sandbox_exec",
+    "assistants": [
+      {
+        "id": "job-20270101-205215-3d7f",
+        "code_context": "macos_sandbox_exec"
+      },
+      {
+        "id": "job-20270101-205512-126e",
+        "code_context": "macos_sandbox_exec"
+      },
+      {
+        "id": "job-20270101-222437-03a3",
+        "code_context": "macos_sandbox_exec"
+      },
+      {
+        "id": "job-20270101-223336-ae03",
+        "code_context": "macos_sandbox_exec"
+      },
+      {
+        "id": "job-20270101-223809-f53e",
+        "code_context": "macos_sandbox_exec"
+      }
+    ]
+  },
+  "stale": [],
+  "added_since_run": [],
+  "stale_hashes": {},
+  "results_match_run": true,
+  "determinism": {
+    "runs": 2,
+    "status": "identical",
+    "differences": [],
+    "summary": "87 extracted claims match exactly."
+  },
+  "isolation": {
+    "network_denied_by": "sandbox",
+    "clean_home": true,
+    "tz": "UTC",
+    "locale": "C.UTF-8",
+    "runtime_caches": [],
+    "platform": "darwin",
+    "backend": "macos_sandbox_exec",
+    "confined": true,
+    "fs_write_confined": true,
+    "home_read_denied": true,
+    "localhost_allowed": false,
+    "override_unconfined": false,
+    "requested_policy": "sandboxed",
+    "residual_risks": [
+      "Host files outside the explicit read denials remain readable.",
+      "Explicitly allowed libraries are readable and can load native code.",
+      "Process-group cleanup cannot attribute a reparented child in a new session."
+    ]
+  },
+  "code_origin": "authors_code",
+  "targets": [
+    {
+      "target": "T001",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p6.s10"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T002",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p6.s11"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T003",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p1.s3"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p7.s5"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T004",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p1.s3"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p7.s5"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T005",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p7.s4"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T006",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p7.s8"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T007",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p7.s8"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T008",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p7.s8"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T009",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p7.s8"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T010",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p7.s8"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T011",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p7.s8"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T012",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p7.s8"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T013",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p7.s8"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T014",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p7.s8"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T015",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p10.s7"
+        }
+      ],
+      "step_evidence": "not_extracted",
+      "level": "process"
+    },
+    {
+      "target": "T016",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p10.s7"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T017",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s11"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T018",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s11"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T019",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s11"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T020",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s11"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T021",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p12.s12"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s3"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T022",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p13.s1"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T023",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p13.s1"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T024",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p13.s1"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T025",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p1.s4"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p13.s2"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s4"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T026",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p1.s4"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p13.s2"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T027",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p1.s4"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p13.s2"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T028",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p13.s2"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T029",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p13.s2"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T030",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p13.s2"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T031",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p13.s9"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T032",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p13.s9"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T033",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p13.s9"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T034",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p13.s9"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T035",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s1"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s10"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T036",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s2"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T037",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s2"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T038",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s2"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T039",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p1.s4"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s3"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p16.s2"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T040",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p1.s4"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s3"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T041",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p1.s4"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s3"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T042",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s3"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T043",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s3"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T044",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s3"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T045",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s3"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T046",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s4"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p20.s2"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T047",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s4"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T048",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s4"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T049",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p16.s2"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p20.s4"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T050",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p16.s2"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T051",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p16.s2"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T052",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s1"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p20.s1"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T053",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s9"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p20.s3"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Reproducibility and Replication Report.html",
+      "artifact_sha256": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T054",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p17.s5"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T055",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p17.s5"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T056",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p17.s5"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T057",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p17.s6"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T058",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p17.s6"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T059",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p17.s6"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T060",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p17.s7"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T061",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p17.s7"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T062",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p17.s7"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T063",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p17.s8"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T064",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p17.s8"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T065",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p17.s8"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T066",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p17.s8"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T067",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p17.s8"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T068",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p17.s8"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T069",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p18.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T070",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p18.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T071",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p18.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T072",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p18.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T073",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p18.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T074",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p18.s1"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T075",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p18.s5"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T076",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p18.s5"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T077",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p18.s5"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T078",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p18.s6"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T079",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p18.s6"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T080",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p18.s6"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T081",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p18.s6"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T082",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p18.s6"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T083",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p18.s6"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Aggarwal-Manuscript.md",
+      "artifact_sha256": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+      "copied_from_workspace": false,
+      "provenance": "approved_change"
+    },
+    {
+      "target": "T084",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p13.s5"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Plots/causal_violinplot.png",
+      "artifact_sha256": "sha256:009e8acbf1700588934e71e13f455909f540e6b6eecdec60f2937fdb23d20a3d",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T085",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p14.s6"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Plots/correlational_violinplot.png",
+      "artifact_sha256": "sha256:5569f3c328cd679c8c0d7b908c67f3fd5c9d57e4180a09e687fdd77395453fa8",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T086",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p15.s8"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Plots/combined_delta.png",
+      "artifact_sha256": "sha256:7422c6089ac528f0e971f183a033a2fc82f5c3a1d4eb156f646759dbb551eec4",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T087",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p18.s3"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Plots/causal_predprob.png",
+      "artifact_sha256": "sha256:1cac6545d06fd07efd31429c076eb812b33d04de0ba58e2a2d3fd09e42de2003",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    },
+    {
+      "target": "T088",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p19.s5"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extracted",
+      "level": "process",
+      "artifact_relpath": "Plots/correlational_predprob.png",
+      "artifact_sha256": "sha256:16915039250353fdace247e3530882aaeb2b700a97fb3aca404d8eb79afaa214",
+      "copied_from_workspace": false,
+      "provenance": "technical_adaptation"
+    }
+  ],
+  "log_truncated": false,
+  "log_sha256": "sha256:3cf773f293f59c31605e566da62ebaaf6d795afe71c8db5c7b5416a967141a6c",
+  "launch_basis": {
+    "REPRODUCTION-NOTES.txt": "sha256:a8852de6fa8984c306007c708048c846b3e0bcdc2c07338dc99b911039f8d56f",
+    "inputs/012/Analysis/Aggarwal Manuscript.Rmd": "sha256:003f68811bd419f80daf82668fe540f331858cae30b27d29912f45a23f7e7a14",
+    "inputs/012/Analysis/Analysis.Rproj": "sha256:3a81ccc25a62f1a31c7d3404389935ced50831abea5e848408745ad1a1bf6126",
+    "inputs/012/Analysis/Data/Aggarwal_clean.csv": "sha256:54004785afb842daf1c6f44106f0670a909bec0e6f0cc10e61c6d90aae5ada7d",
+    "inputs/012/Analysis/Data/Aggarwal_clean_codebook.xlsx": "sha256:50f715bdb1baac7f3f4105bcfca815c66c17843d069f1ed420613d65150db61a",
+    "inputs/012/Analysis/Data/Aggarwal_raw.csv": "sha256:a33ac05c6825ba5470ed9edf0ebafebb4be0fbc617931d8fde029fe2d0e8f1bc",
+    "inputs/012/Analysis/Data/Aggarwal_raw_codebook.xlsx": "sha256:160ddd2b3a1a4025d14c30d7020666ba16fafa711182a62de56da864c60ca865",
+    "inputs/012/Analysis/Data/Coding_final.csv": "sha256:310b08758fa5f709e467f5e98018bbe77da0785a74e0dbd2f53df5117702b9aa",
+    "inputs/012/Analysis/Data/Irving_data.csv": "sha256:0d7333278ab03bede2a5117e2160947b837e9757c7c82207c8e1e3645911d764",
+    "inputs/012/Analysis/Data/Replication_evaluation.xlsx": "sha256:272698abb9423a863c8f2068e72b2dabe7181b44705e4ac865a732bf625c2a90",
+    "inputs/012/Analysis/Data/coding_agreement.csv": "sha256:bf1b4fbd7b33af64d3ec82ce4a516d8ede11006e1c73ec179e1e2ce566539919",
+    "inputs/012/Analysis/Irving-replication.bib": "sha256:32450adde2580993cbf5e2f02e059c241ded84753334a690e8ba6a652a6c3b6c",
+    "inputs/012/Analysis/Models/BF_causal_harsh.rds": "sha256:514820ad86fa50786b66dcddb9418b43f0b7dac61e28d05f5b5136837f2d2f68",
+    "inputs/012/Analysis/Models/BF_causal_harsh_posterior.rds": "sha256:90c405def37a28df5d1aa6b67e62bbdef14cbbb6eb34d0676ffa5dc7649b9102",
+    "inputs/012/Analysis/Models/BF_causal_harsh_probsuper.rds": "sha256:058e13753e3f0aa3fbd4c6b03be8306c13bac01b99deab7b222a709e94c46364",
+    "inputs/012/Analysis/Models/BF_correlational_harsh.rds": "sha256:a4ca7f40111fe4eb2eba48522ef95b62fa5293854cdacf2b1d5c2fcb6095cf01",
+    "inputs/012/Analysis/Models/BF_correlational_harsh_samples.rds": "sha256:e289ef2696675be1b7077af25edf8cacf837cb59773a89845aca30f03450a62b",
+    "inputs/012/Analysis/Models/Irving_Logistic_model1.rds": "sha256:8be7017039c026496d72e7d6907e21c1851cb4fe3d80e06c72fe760a988e3c74",
+    "inputs/012/Analysis/Models/Irving_Logistic_model2.rds": "sha256:713aa1c4bcdfaeae33be7f6207b8c66a857fb48f72b7b2e74dcd9acad1955f1f",
+    "inputs/012/Analysis/Models/Irving_normal_model.rds": "sha256:0f927f6619e921b4665c9bbfb13c2a86523719b89ec6d8d2388cb836629a9f94",
+    "inputs/012/Analysis/Models/Logistic_model1.rds": "sha256:cc5194b1a596025cf2e8e225de9d7cb278d02838f15bfdd1e9fe851efa905415",
+    "inputs/012/Analysis/Models/Logistic_model2.rds": "sha256:68ac457b428daed4cc691582ac6a32fc464dc8130ece089cbc7b0218392906d5",
+    "inputs/012/Analysis/Models/Logistic_model3.rds": "sha256:157d3c8e6ad3489bcb9a4bfe78eaba6c91b62620113412748c19f4e16be0b7fc",
+    "inputs/012/Analysis/Models/Logistic_model4.rds": "sha256:d31addb5c4b5cfc23af6eacefa805d1f9f1e4046cac85981a959300145b5c1a5",
+    "inputs/012/Analysis/Models/Model1.rds": "sha256:a26f67cf36a4aa26fd18265a503a562a4f31d4659f0c28b546e03307d587a97a",
+    "inputs/012/Analysis/Models/Model2.rds": "sha256:7de3591ee28fcd1d754e7386b7e5f53fced77727da1c39703337a94dae560681",
+    "inputs/012/Analysis/Models/bartlett_correlational_probsuper.rds": "sha256:912d7b9ff4384f606585dd7f8516c350feece6c8363953b7afcf74cdc61f3735",
+    "inputs/012/Analysis/Plots/Aggarwal_causal.png": "sha256:caa24b080b1cbe7a503f48831809aa58ed77a0e1f3b0e56ca7cd7646f0c56eb2",
+    "inputs/012/Analysis/Plots/Aggarwal_correlational.png": "sha256:1aca03baf1593338bf940d80e0018a07dcaa8521da948686ee44c81dd8f90620",
+    "inputs/012/Analysis/Plots/Irving_causal.png": "sha256:6883610324c6b75290e95a6725c30e38dd3fc2922ba6ad5423cf32eeaf05f094",
+    "inputs/012/Analysis/Plots/Irving_correlational.png": "sha256:b05eef7fb2de7edcdeb356220b5b9e310a80fe2c61fbdd2f407ef86ded220827",
+    "inputs/012/Analysis/Plots/causal_barplot.png": "sha256:01d5d8aeed0e9c5d89a2c5df91f3c0c02ce361bd009bc7365b9cd99e12972cb4",
+    "inputs/012/Analysis/Plots/causal_predprob.png": "sha256:eeb51901e11f42a0c3f0d6d55064961fd3a025a453df3fb91192ac763fcfa408",
+    "inputs/012/Analysis/Plots/causal_violinplot.png": "sha256:ba78670e7e010d54bc97b4cf10ef8821e0a8d06eadc14f306845444b9e59cd5d",
+    "inputs/012/Analysis/Plots/combined_delta.png": "sha256:7d4ae5564d94b8e043d2d987fce91b39f69123fe7949d232c48106a506f9a382",
+    "inputs/012/Analysis/Plots/correlational_barplot.png": "sha256:8fdbb7b9c67168173c13c5f2c15ced653612fccc972e762b631a53d6b9354454",
+    "inputs/012/Analysis/Plots/correlational_predprob.png": "sha256:a4c8f093c911c9794a0a2a27ddd7786a18a983b66b1ed3c1dcaf2fe0a77d28a6",
+    "inputs/012/Analysis/Plots/correlational_violinplot.png": "sha256:609be3f639c284034b121396b31b25db792a6bc71c182c6947f8218ce327e94c",
+    "inputs/012/Analysis/Plots/informed_priors.png": "sha256:2f5f9b37d7bc9549f26450798f3150574c9386d7ff72d025b861cc8add7dc27d",
+    "inputs/012/Analysis/Reproducibility and Replication Report.Qmd": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+    "inputs/012/Analysis/Reproducibility and Replication Report.html": "sha256:e8b86aad459bef3ded861d887957d6f73e50d91ab0ffb3876af04316d7c9e3e8",
+    "inputs/012/Analysis/apa7.csl": "sha256:393eb7c668105a303a871c7371578d77aa4d0716571a17d36f1cbe85656082cb",
+    "inputs/012/Analysis/r-references.bib": "sha256:0b9558ca011c144b0ae0fff91e270ffda03ca66efb4a2edb51844d1820935950",
+    "inputs/012/Analysis/reporting_functions.R": "sha256:93e6e08df985324ba5fad49b3b09ed14462fe73079f68a98675291b65f3db646",
+    "inputs/012/Materials/Correcting_statistical_misinformation_Irving_et_al_replication.qsf": "sha256:a9d98b3747f4136303552e9a5bc4ba357d4dbd3e158b6a6ae11a9b87aa28f086",
+    "inputs/012/Materials/Qualtrics PDF view.pdf": "sha256:58332cbab00804c9f0874ae31a63037faebdf68b156e100b7c659099b4efa979",
+    "original_code.json": "launch2-sha256:e42ac912d636cead33264bfd4ad864cfede7e95d5f38fdc8bf5e961b5518e36f",
+    "repairs.json": "sha256:46bae2a8b130ccaf01631d67f31e62f145f30bebd042ec185a5297a5469a30f3",
+    "results_schema.json": "launch-sha256:4964315dd34fac170e6c149422ab5d24cfc615fccec761b172783a8dbbd228a7"
+  },
+  "verdict_summary": {
+    "policy": "reprocrowd-verdict/4",
+    "package_status": "partial_reproduction",
+    "reason": "At least half of the checked results reproduced.",
+    "total_targets": 88,
+    "counts": {
+      "verified": 74,
+      "verified_within_rounding": 3,
+      "different_specification": 0,
+      "unverifiable_blocked": 6,
+      "failed_verification": 5
+    },
+    "figures_pending_visual": 5,
+    "judged_by": "Judged by AI",
+    "confined": true,
+    "headline": "Partially reproduced · Judged by AI · 77 of 82 checked results reproduced · 5 did not reproduce · 6 not checked",
+    "run_complete": true,
+    "required_scripts": 2,
+    "failed_required_scripts": 0
+  },
+  "environment_snapshot": {
+    "os": "Darwin",
+    "platform": "macOS-26.7-arm64-arm-64bit-Mach-O",
+    "python_version": "3.14.6",
+    "r_version": "R version 4.6.1 (2026-06-24)",
+    "pandoc_available": true,
+    "stata_cli_available": false,
+    "renv_lock_detected": false,
+    "renv_note": "R starts with --vanilla, which skips automatic renv activation.",
+    "installed_libraries": {
+      "r": {
+        "BayesFactor": "0.9.12-4.8",
+        "bayesplot": "1.17.0",
+        "bayestestR": "0.20.0",
+        "brms": "2.23.0",
+        "cowplot": "1.2.0",
+        "effectsize": "1.0.3",
+        "emmeans": "2.0.4",
+        "janitor": "2.2.1",
+        "knitr": "1.51",
+        "papaja": "0.1.5",
+        "patchwork": "1.3.2",
+        "performance": "0.20.0",
+        "psych": "2.6.5",
+        "pwr": "1.3-0",
+        "qualtRics": "3.3.0",
+        "readxl": "1.5.0",
+        "tidybayes": "3.0.7",
+        "tidyverse": "2.0.0",
+        "viridis": "0.6.5"
+      },
+      "python": {}
+    },
+    "dependency_install_scope": "isolated",
+    "isolated_libraries": {
+      "r": {
+        "BayesFactor": "0.9.12-4.8",
+        "Hmisc": "5.3-2",
+        "archive": "1.1.14",
+        "arrayhelpers": "1.1-2",
+        "contfrac": "1.1-13",
+        "correlation": "0.8.8",
+        "deSolve": "1.42",
+        "elliptic": "1.5-1",
+        "ggplot2": "4.0.5",
+        "htmlTable": "2.5.0",
+        "hypergeo": "1.2-15",
+        "janitor": "2.2.1",
+        "modelbased": "0.20.0",
+        "qualtRics": "3.3.0",
+        "see": "0.16.0",
+        "sjlabelled": "1.2.0",
+        "snakecase": "0.11.1",
+        "svUnit": "1.0.8",
+        "tidybayes": "3.0.7"
+      }
+    },
+    "r_github_packages": {}
+  },
+  "applied_patches": [
+    {
+      "id": "P01",
+      "target_file": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+      "file_sha256": "sha256:9ee130579e6b19418198af4aada174fea629cec18ff57bcb579d6fb31c092552",
+      "bundle_fingerprint": "sha256:2016d4957aeeb36e4b3389b013b671ed869233d9307f25795d3bcb57350c1fec",
+      "working_dir": ".",
+      "category": "output_dir_creation",
+      "output_changing": false,
+      "resulting_sha256": "sha256:7392e0198f2aa6d00b8e9713e5b0e035c448e3c7a7e5a88047a691257f7e6513",
+      "plan_fingerprint": "sha256:45e7afe5ebdbb6777700734e2e99bfa05ae2e448d5455f4bcceae9250c565adb",
+      "composed_plan_fingerprint": "sha256:007ae0f737c2d9f0a1e2e7108e74a35145a46b3749fcbe85a4681d55bf1c974d",
+      "status": "approved",
+      "attested_by": "Applied by AI (unreviewed)",
+      "attested_at": "2027-01-01T20:55:04Z",
+      "created_at": "2027-01-01T20:55:04Z"
+    },
+    {
+      "id": "P02",
+      "target_file": "inputs/012/Analysis/Aggarwal Manuscript.Rmd",
+      "file_sha256": "sha256:003f68811bd419f80daf82668fe540f331858cae30b27d29912f45a23f7e7a14",
+      "bundle_fingerprint": "sha256:2016d4957aeeb36e4b3389b013b671ed869233d9307f25795d3bcb57350c1fec",
+      "working_dir": ".",
+      "category": "bugfix",
+      "output_changing": true,
+      "resulting_sha256": "sha256:5d6f7fdc0b81dbc33447b4613562d346ca1461f1e9fcd7cd605b57ee314db797",
+      "plan_fingerprint": "sha256:106110ff6d6710deaecbdaa80c62af8b7e5af6ab2b99eeffb0e3520d99ca28ea",
+      "composed_plan_fingerprint": "sha256:c3ee0942100944508ed2d983deff00fe177c28dec87b035a90ae19f86b7edbd2",
+      "status": "approved",
+      "attested_by": "Applied by AI (unreviewed)",
+      "attested_at": "2027-01-01T22:47:15Z",
+      "created_at": "2027-01-01T22:47:15Z"
+    }
+  ],
+  "entrypoints": [
+    {
+      "id": "E02",
+      "path": "inputs/012/Analysis/Reproducibility and Replication Report.Qmd",
+      "staged_path": "Reproducibility and Replication Report.Qmd",
+      "runner": "quarto",
+      "status": "succeeded",
+      "exit_code": 0,
+      "duration_ms": 82956,
+      "sentinel_ok": true,
+      "log_path": "jobs/job-20270101-224718-a381/logs/run2_E02.log",
+      "artifacts": {
+        "stdout.log": "sha256:ece2c0b113d0091173ec84d4d21a8878df19de48b61c22ce5ba78fa2a4b4b12e",
+        "Reproducibility and Replication Report.html": "sha256:95425bbb5e62783ad211dc4db31a4e590ec87efde5b29cb8bc4cbfc80baa324c",
+        "Data/Aggarwal_clean.csv": "sha256:a78b6620fa670a60f54b4e7ecd6f08ea491463bf4ecc11f2d250e37bb33eca95",
+        "Models/BF_causal_harsh.rds": "sha256:ac6e393f6b6c9312bb1dede350cd1a0d00a73ba4559dad2d0adcc460b241bd6e",
+        "Models/BF_causal_harsh_posterior.rds": "sha256:0779db2ad5e5f1310321a613c5ba1c87f2fef0d815d03965874bca19d2b5642e",
+        "Models/BF_causal_harsh_probsuper.rds": "sha256:d1c336ac825aca992daf1e95c60c634618ff5baa1729b4eb4247982df90b9bf1",
+        "Models/BF_correlational_harsh.rds": "sha256:0b6d1fd2deab1c883453a739d614ff0968b7086857d0c1b6eb4016bd0e0a8487",
+        "Models/BF_correlational_harsh_samples.rds": "sha256:348d6934432ea74503d77fc5ab67a32bf9c7794d3a35b602df1af74990e5fda1",
+        "Models/bartlett_correlational_probsuper.rds": "sha256:687b3e21a3ee0dde6bedd8bc819cecb46b2cc9d9a35b428b2d4216ab006401c2",
+        "Plots/Aggarwal_causal.png": "sha256:c0d68e0410507878c421e3d8d7b613c2f1ab05baa73fdcf7700ee0f423979c4f",
+        "Plots/Aggarwal_correlational.png": "sha256:47714bd1eafbd2d543e97c2353592a224e46e2d16c630a4f352f810162314bc4",
+        "Plots/Irving_causal.png": "sha256:914d57977fcdb2586e80d5f6777c6d7601fe063ce66ddae99a49b1a049f1766d",
+        "Plots/Irving_correlational.png": "sha256:8847bccae49ad89bc5761f60658f12885945d0255c6a7e98508167d7ab5b4f54",
+        "Plots/causal_barplot.png": "sha256:87deb4e45b798d3c0d4d394b00a5133bc86c1adf7d890c24f0f7632a96c74c53",
+        "Plots/causal_predprob.png": "sha256:1cac6545d06fd07efd31429c076eb812b33d04de0ba58e2a2d3fd09e42de2003",
+        "Plots/causal_violinplot.png": "sha256:009e8acbf1700588934e71e13f455909f540e6b6eecdec60f2937fdb23d20a3d",
+        "Plots/combined_delta.png": "sha256:7422c6089ac528f0e971f183a033a2fc82f5c3a1d4eb156f646759dbb551eec4",
+        "Plots/correlational_barplot.png": "sha256:9f8079cfff06280d24075dafab8fda8e796938f57501914ba93ff0d98ec26ad0",
+        "Plots/correlational_predprob.png": "sha256:16915039250353fdace247e3530882aaeb2b700a97fb3aca404d8eb79afaa214",
+        "Plots/correlational_violinplot.png": "sha256:5569f3c328cd679c8c0d7b908c67f3fd5c9d57e4180a09e687fdd77395453fa8",
+        "Plots/informed_priors.png": "sha256:2f5f9b37d7bc9549f26450798f3150574c9386d7ff72d025b861cc8add7dc27d"
+      },
+      "copied_from_workspace": [],
+      "provenance": "technical_adaptation",
+      "applied_patch_ids": [
+        "P01"
+      ]
+    },
+    {
+      "id": "E01",
+      "path": "inputs/012/Analysis/Aggarwal Manuscript.Rmd",
+      "staged_path": "Aggarwal Manuscript.Rmd",
+      "runner": "r_markdown",
+      "status": "succeeded",
+      "exit_code": 0,
+      "duration_ms": 16500,
+      "sentinel_ok": true,
+      "log_path": "jobs/job-20270101-224718-a381/logs/run2_E01.log",
+      "artifacts": {
+        "stdout.log": "sha256:92a855632f8433a82349effcb15bb71f29542caf0f6b67cc336437beec17c542",
+        "Aggarwal-Manuscript.docx": "sha256:000f7e4d510a4ed91d148a5f6cb37b43257d4609754c570a0f6d0bdcd5196d2b",
+        "Aggarwal-Manuscript.md": "sha256:ad26e0eeb94b837a64029cfb1c92f81c69090bda91902f8cc074f94f4ce200d0",
+        "Aggarwal-Manuscript_files/Plots/causal_predprob.png": "sha256:1cac6545d06fd07efd31429c076eb812b33d04de0ba58e2a2d3fd09e42de2003",
+        "Aggarwal-Manuscript_files/Plots/causal_violinplot.png": "sha256:009e8acbf1700588934e71e13f455909f540e6b6eecdec60f2937fdb23d20a3d",
+        "Aggarwal-Manuscript_files/Plots/combined_delta.png": "sha256:7422c6089ac528f0e971f183a033a2fc82f5c3a1d4eb156f646759dbb551eec4",
+        "Aggarwal-Manuscript_files/Plots/correlational_predprob.png": "sha256:16915039250353fdace247e3530882aaeb2b700a97fb3aca404d8eb79afaa214",
+        "Aggarwal-Manuscript_files/Plots/correlational_violinplot.png": "sha256:5569f3c328cd679c8c0d7b908c67f3fd5c9d57e4180a09e687fdd77395453fa8"
+      },
+      "copied_from_workspace": [],
+      "provenance": "approved_change",
+      "applied_patch_ids": [
+        "P01",
+        "P02"
+      ]
+    }
+  ],
+  "claim_determinism": {
+    "runs": 2,
+    "status": "identical",
+    "differences": [],
+    "summary": "87 extracted claims match exactly."
+  }
+}

@@ -1,0 +1,332 @@
+{
+  "schema_version": "1",
+  "track": "original_code",
+  "run": {
+    "id": "job-20270101-233243-e46b",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": "2027-01-01T23:32:43.234464+00:00",
+    "finished_at": "2027-01-01T23:32:47+00:00",
+    "command": "Original code",
+    "template": null,
+    "code_context": "macos_sandbox_exec",
+    "assistants": [
+      {
+        "id": "job-20270101-231945-b65c",
+        "code_context": "macos_sandbox_exec"
+      }
+    ]
+  },
+  "stale": [],
+  "added_since_run": [],
+  "stale_hashes": {},
+  "results_match_run": true,
+  "determinism": {
+    "runs": 2,
+    "status": "failed",
+    "differences": [],
+    "summary": "No extracted claims could be compared across two runs."
+  },
+  "isolation": {
+    "network_denied_by": "sandbox",
+    "clean_home": true,
+    "tz": "UTC",
+    "locale": "C.UTF-8",
+    "runtime_caches": [],
+    "platform": "darwin",
+    "backend": "macos_sandbox_exec",
+    "confined": true,
+    "fs_write_confined": true,
+    "home_read_denied": true,
+    "localhost_allowed": false,
+    "override_unconfined": false,
+    "requested_policy": "sandboxed",
+    "residual_risks": [
+      "Host files outside the explicit read denials remain readable.",
+      "Explicitly allowed libraries are readable and can load native code.",
+      "Process-group cleanup cannot attribute a reparented child in a new session."
+    ]
+  },
+  "code_origin": "authors_code",
+  "targets": [
+    {
+      "target": "T001",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p2.s3"
+        }
+      ],
+      "step": "E01",
+      "step_evidence": "extraction_failed",
+      "level": "process",
+      "artifact_relpath": "Output/Tables/table_A2a.csv",
+      "copied_from_workspace": false,
+      "provenance": "translated",
+      "error_code": "entrypoint_failed"
+    },
+    {
+      "target": "T002",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p2.s3"
+        }
+      ],
+      "step_evidence": "not_extracted",
+      "level": "process"
+    },
+    {
+      "target": "T003",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p2.s16"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extraction_failed",
+      "level": "process",
+      "artifact_relpath": "stdout.log",
+      "copied_from_workspace": false,
+      "provenance": "translated",
+      "error_code": "entrypoint_failed"
+    },
+    {
+      "target": "T004",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p3.s14"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p4.s1"
+        }
+      ],
+      "step_evidence": "not_extracted",
+      "level": "process"
+    },
+    {
+      "target": "T005",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p5.s6"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extraction_failed",
+      "level": "process",
+      "artifact_relpath": "Output/Tables/robust_table_1.1.csv",
+      "copied_from_workspace": false,
+      "provenance": "translated",
+      "error_code": "entrypoint_failed"
+    },
+    {
+      "target": "T006",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p5.s14"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p6.s1"
+        }
+      ],
+      "step_evidence": "not_extracted",
+      "level": "process"
+    },
+    {
+      "target": "T007",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p6.s5"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extraction_failed",
+      "level": "process",
+      "artifact_relpath": "Output/Tables/robust_drops.csv",
+      "copied_from_workspace": false,
+      "provenance": "translated",
+      "error_code": "entrypoint_failed"
+    },
+    {
+      "target": "T008",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p6.s7"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extraction_failed",
+      "level": "process",
+      "artifact_relpath": "Output/Tables/robust_drops.csv",
+      "copied_from_workspace": false,
+      "provenance": "translated",
+      "error_code": "entrypoint_failed"
+    },
+    {
+      "target": "T009",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p6.s12"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p7.s1"
+        }
+      ],
+      "step": "E02",
+      "step_evidence": "extraction_failed",
+      "level": "process",
+      "artifact_relpath": "Output/Tables/robust_table_3.4.csv",
+      "copied_from_workspace": false,
+      "provenance": "translated",
+      "error_code": "entrypoint_failed"
+    },
+    {
+      "target": "T010",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p7.s10"
+        }
+      ],
+      "step_evidence": "not_extracted",
+      "level": "process"
+    },
+    {
+      "target": "T011",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p9.s2"
+        }
+      ],
+      "step_evidence": "not_extracted",
+      "level": "process"
+    },
+    {
+      "target": "T012",
+      "refs": [
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p9.s7"
+        },
+        {
+          "extraction": "ex-manuscript-pdf",
+          "id": "sec1.p9.s8"
+        }
+      ],
+      "step_evidence": "not_extracted",
+      "level": "process"
+    }
+  ],
+  "log_truncated": false,
+  "log_sha256": "sha256:f33d337e935d6f1e75603c27b56789926aaac08ee45874ed7a9655b41147cf0a",
+  "launch_basis": {
+    "REPRODUCTION-NOTES.txt": "sha256:84f2b03c5056bc6f773bb7fb16904e9c94b88becdcb275134508361b62e4286f",
+    "inputs/017/mothersvoice computational replication - main results and appendices.do": "sha256:54affa942702674962d57e8337d6081102c338e2d1181ca8966c156e4bfe05ed",
+    "inputs/017/mothersvoice reproduction and robustness - main results only.do": "sha256:2835cb89999eddbc5efd180a05306db671de5e4ac27ef4e51a6e157929687d13",
+    "original_code.json": "launch2-sha256:74c292c13e26c5885e04f0108cba0c6cae3fbc9ba990ecb623aa21e81da6ec0b",
+    "ports/mothersvoice_main_appendix.R": "sha256:4d6a3cf775788e056c147d8ed6494ea48708d280eae4b7f9b14f5bb7b9aa7f3d",
+    "ports/mothersvoice_robustness.R": "sha256:d489ace397b2eec1b004e63edad03fce45aecadfb5e4e093757b8be9758e9b69",
+    "results_schema.json": "launch-sha256:8ea1e1819836cb5d7d389ae0140ddbde79ab2cf642d03592430827e7f12c3f56"
+  },
+  "verdict_summary": {
+    "policy": "reprocrowd-verdict/4",
+    "package_status": "blocked",
+    "reason": "Every reported result is blocked. 2 of 2 required scripts failed. E01 (ports/mothersvoice_main_appendix.R) failed in run 1. Driver exited with status 1.",
+    "total_targets": 12,
+    "counts": {
+      "verified": 0,
+      "verified_within_rounding": 0,
+      "different_specification": 0,
+      "unverifiable_blocked": 12,
+      "failed_verification": 0
+    },
+    "figures_pending_visual": 0,
+    "judged_by": null,
+    "confined": true,
+    "headline": "Blocked · 0 of 0 checked results reproduced · 0 did not reproduce · 12 not checked · 2 of 2 required scripts failed",
+    "run_complete": true,
+    "required_scripts": 2,
+    "failed_required_scripts": 2
+  },
+  "environment_snapshot": {
+    "os": "Darwin",
+    "platform": "macOS-26.7-arm64-arm-64bit-Mach-O",
+    "python_version": "3.14.6",
+    "r_version": "R version 4.6.1 (2026-06-24)",
+    "pandoc_available": true,
+    "stata_cli_available": false,
+    "renv_lock_detected": false,
+    "renv_note": "R starts with --vanilla, which skips automatic renv activation.",
+    "installed_libraries": {
+      "r": {
+        "fixest": "0.14.2",
+        "haven": "2.5.5",
+        "lubridate": "1.9.5",
+        "stats": "4.6.1",
+        "utils": "4.6.1"
+      },
+      "python": {}
+    },
+    "dependency_install_scope": "isolated",
+    "isolated_libraries": {},
+    "r_github_packages": {}
+  },
+  "applied_patches": [],
+  "entrypoints": [
+    {
+      "id": "E01",
+      "path": "ports/mothersvoice_main_appendix.R",
+      "staged_path": "ports/mothersvoice_main_appendix.R",
+      "runner": "r_script",
+      "status": "failed",
+      "exit_code": 1,
+      "duration_ms": 1530,
+      "sentinel_ok": false,
+      "blocker_code": "entrypoint_failed",
+      "error": "Driver exited with status 1.",
+      "log_path": "jobs/job-20270101-233243-e46b/logs/run2_E01.log",
+      "artifacts": {
+        "stdout.log": "sha256:e938c3235d7febe5447cdcdfa2d3299baa4132ed331705d3f9ae453b573ccdee"
+      },
+      "copied_from_workspace": [],
+      "provenance": "translated",
+      "applied_patch_ids": []
+    },
+    {
+      "id": "E02",
+      "path": "ports/mothersvoice_robustness.R",
+      "staged_path": "ports/mothersvoice_robustness.R",
+      "runner": "r_script",
+      "status": "failed",
+      "exit_code": 1,
+      "duration_ms": 1926,
+      "sentinel_ok": false,
+      "blocker_code": "entrypoint_failed",
+      "error": "Driver exited with status 1.",
+      "log_path": "jobs/job-20270101-233243-e46b/logs/run2_E02.log",
+      "artifacts": {
+        "stdout.log": "sha256:0bc558bc3161e5cbeb7ab78dcad8352753728da0a8c95ad2d69d7d4e3721e4e9"
+      },
+      "copied_from_workspace": [],
+      "provenance": "translated",
+      "applied_patch_ids": []
+    }
+  ],
+  "claim_determinism": {
+    "runs": 2,
+    "status": "failed",
+    "differences": [],
+    "summary": "No extracted claims could be compared across two runs."
+  }
+}

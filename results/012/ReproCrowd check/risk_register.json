@@ -1,0 +1,333 @@
+{
+  "package": "r2-012",
+  "title": "",
+  "audit_date": "2027-01-01",
+  "engine": "ReproCrowd 0.2.0",
+  "source": "ReproCrowd reproducibility",
+  "judged_by": "Judged by AI",
+  "rules": "ReproCrowd verdict, comparison, attempts and descriptive policies as recorded in each file; severities from _tools/import_reprocrowd.py",
+  "main_results": null,
+  "main_results_suggested": [
+    "T021",
+    "T025",
+    "T026",
+    "T027",
+    "T035",
+    "T039",
+    "T040",
+    "T041",
+    "T052",
+    "T053",
+    "T057",
+    "T060",
+    "T072",
+    "T075"
+  ],
+  "checks": {
+    "computational": {
+      "assessed": true,
+      "package_status": "partial_reproduction",
+      "label": "Partially reproduced",
+      "judged_by": "Judged by AI",
+      "counts": {
+        "verified": 74,
+        "verified_within_rounding": 3,
+        "different_specification": 0,
+        "unverifiable_blocked": 6,
+        "failed_verification": 5
+      },
+      "sign_convention_only": 0,
+      "contrast_direction_unclear": 0,
+      "total_targets": 88,
+      "main_results_not_checked": [],
+      "summary": "Computational: Partially reproduced (Judged by AI): 77 of 82 checked results reproduced, 5 did not, 6 not checked."
+    },
+    "descriptive": {
+      "assessed": true,
+      "counts": {
+        "consistent": 6,
+        "differs": 7,
+        "not_found_in_code": 0,
+        "unclear": 0,
+        "shared_differences": 2
+      },
+      "coverage_complete": true,
+      "summary": "Descriptive (advisory): 6 discrepancies affecting 7 of 13 analyses (2 shared by several analyses, 4 specific to one analysis); 6 consistent (9 additional code observations)."
+    },
+    "recreation": {
+      "assessed": true,
+      "blinding_status": "partial",
+      "revisions": 1,
+      "first_attempt": "run failed, no results",
+      "latest": "61 of 83 matched (6 more close, but not matching)",
+      "sign_convention_only": 0,
+      "summary": "Recreation: first attempt (partly blinded): run failed, no results; after 1 informed revision: 61 of 83 matched (6 more close, but not matching)."
+    }
+  },
+  "findings": [
+    {
+      "id": "RC-D-SHARED-1",
+      "severity": "P2",
+      "category": "Descriptive / inference",
+      "title": "Paper and code differ (inference), affecting 7 analyses",
+      "status": "open",
+      "detail": "Paper: For delta, the mean difference and the logistic model estimates, the paper reports 95% Highest Density Intervals (HDIs), and the error bars in Figures 4 and 5 are described as 95% HDIs.\n\nCode: Posterior summaries come from describe_posterior with no interval method set. Its default is an equal-tailed (quantile) interval, which the reporting function then labels '95% HDI'. The error bars in Figures 4 and 5 come from brms conditional_effects, which also uses quantile intervals.\n\nAffected analyses: D04, D06, D08, D10, D11, D12, D13",
+      "source_hash": "39745eb9293e8857"
+    },
+    {
+      "id": "RC-D-SHARED-2",
+      "severity": "P2",
+      "category": "Descriptive / parameters/model",
+      "title": "Paper and code differ (parameters/model), affecting 4 analyses",
+      "status": "open",
+      "detail": "Paper: In both logistic mixed models, the Exponential(1) prior is described as a prior on the residual standard deviation.\n\nCode: The Exponential(1) prior is set on class 'sd', meaning the random-effect standard deviations for participant and question. Bernoulli-logit models have no residual SD.\n\nAffected analyses: D10, D11, D12, D13",
+      "source_hash": "328087fc9b8a1558"
+    },
+    {
+      "id": "RC-D-D04",
+      "severity": "P2",
+      "category": "Descriptive / differs",
+      "title": "Paper and code differ (inference): H1: Bayesian one-sided t-test on sum of causal inferences (harsh coding)",
+      "status": "open",
+      "detail": "D04. The report script runs ttestBF on the total harsh causal score by condition, with a positive-only interval. It draws 100,000 posterior samples, computes probability of superiority with effectsize, and the manuscript reads these saved objects back for group descriptives. Outcome, grouping, reference level, sample, prior and test all match. The inference differs: the paper says the null is the opposite effect space, but the reported BF is row 1 of the BayesFactor object. Row 1 compares the positive interval against a point null of zero. No code computes the ratio of the two interval hypotheses. The intervals labelled HDI come from describe_posterior with its default interval method, which is not explicitly HDI.\n\ninference (differs): Paper: One-sided test where the null is the opposite effect space (negative effects), not a point null of zero. Mean difference and delta come with 95% HDIs. Code: The reported BF is row 1 of the BayesFactor object: positive interval against a point null of zero. The opposite-interval comparison is never computed. Intervals come from describe_posterior with its default interval method, not explicitly HDI.",
+      "source_hash": "51ff3aa3b30d6fca"
+    },
+    {
+      "id": "RC-D-D06",
+      "severity": "P2",
+      "category": "Descriptive / differs",
+      "title": "Paper and code differ (inference): H2: Bayesian one-sided t-test on sum of correlational inferences (harsh coding)",
+      "status": "open",
+      "detail": "D06. The report script runs ttestBF on the total harsh correlational score by condition, with a negative-only interval. It draws posterior samples and computes probability of superiority with the groups reordered so Correction comes first. The manuscript reads these objects back and flips signs for reporting. Outcome, coding, test, prior and sample match. The inference differs, as for H1: the paper says the null is the opposite effect space, but the reported BF is row 1 (negative interval against a point null of zero). The 'HDI' intervals use describe_posterior with its default interval method.\n\ninference (differs): Paper: The null is the opposite effect space (positive no-correction minus correction effects), not a point null. Mean difference and delta are reported with 95% HDIs. Code: The reported BF is row 1 of the BayesFactor object: the negative interval against a point null of zero. The opposite-interval comparison the paper describes is never computed. Intervals come from describe_posterior with its default interval method, not explicitly HDI.",
+      "source_hash": "6108b445cf638341"
+    },
+    {
+      "id": "RC-D-D11",
+      "severity": "P2",
+      "category": "Descriptive / differs",
+      "title": "Paper and code differ (inference): Figure 4: model-predicted probabilities of causal inference by condition",
+      "status": "open",
+      "detail": "D11. The figure combines brms conditional_effects plots from logistic_model2 (replication, informed priors, left) and Irving_logistic_model (original data, default priors, right), then saves the result as causal_predprob.png. The manuscript includes that file. Panel content, model specification and prior choices match the caption. However, conditional_effects by default plots the posterior median with quantile-based (equal-tailed) 95% intervals. That contradicts the caption's description of circles as mean estimates and error bars as 95% HDIs.\n\ninference (differs): Paper: Circles are mean model estimates and error bars are 95% HDIs. Code: Uses brms conditional_effects with default settings. These plot the posterior median (robust = TRUE) with 2.5%/97.5% quantile intervals, i.e. equal-tailed rather than highest-density intervals. No argument changes this to the mean or an HDI.",
+      "source_hash": "e4fa52499b1d5083"
+    },
+    {
+      "id": "RC-D-D13",
+      "severity": "P2",
+      "category": "Descriptive / differs",
+      "title": "Paper and code differ (inference): Figure 5: model-predicted probabilities of correlational inference by condition",
+      "status": "open",
+      "detail": "D13. The figure is built by combining conditional_effects plots from two models. One is the replication correlational model with informed priors (logistic_model4). The other is the same model structure fitted to Irving et al.'s long-format data with default priors (Irving_logistic_cor). The panels, data and models match the caption. However, conditional_effects by default plots the posterior median with 2.5% and 97.5% quantile intervals. The caption instead says the circles are mean estimates and the error bars are 95% HDIs.\n\ninference (differs): Paper: The circles are the mean model estimates, and the error bars are 95% HDIs. Code: Uses brms conditional_effects with its defaults. These plot the posterior median (robust = TRUE) with equal-tailed 2.5% to 97.5% quantile intervals, not means with highest-density intervals.",
+      "source_hash": "720029e5eaa71988"
+    },
+    {
+      "id": "RC-D-DATA-6006",
+      "severity": "P2",
+      "category": "Descriptive / data correction",
+      "title": "Data correction in the code that the paper does not describe: The TV-time moderator uses a column called ft_tv_coded.",
+      "status": "open",
+      "detail": "The TV-time moderator uses a column called ft_tv_coded. The report's prose says this column holds manually recoded versions of free-text TV-time answers, with the originals kept separately. The recoding was done outside the scripts, and the paper does not mention it.\n\nQuestion for the authors: Which free-text TV-time responses were recoded by hand for ft_tv_coded, and what rules were used?\n\nIn the paper: Not described in the supplied paper text.",
+      "source_hash": "80e98a5f88edbe6d"
+    },
+    {
+      "id": "RC-D-DATA-2515",
+      "severity": "P2",
+      "category": "Descriptive / data correction",
+      "title": "Data correction in the code that the paper does not describe: A comment in the Irving et al.",
+      "status": "open",
+      "detail": "A comment in the Irving et al. trust-in-science chunk says '# Reverse code 12 items', but the code only averages TS1 to TS21 and reverses nothing. The accompanying prose assumes the items were already reverse coded in the original file. The moderator interaction did not reproduce.\n\nQuestion for the authors: Can you confirm that the 12 trust-in-science items in Irving et al.'s open data were already reverse coded, so no reversal was needed before averaging?\n\nIn the paper: Not described in the supplied paper text.",
+      "source_hash": "bd18cd9819a6310a"
+    },
+    {
+      "id": "RC-C-001",
+      "severity": "P3",
+      "category": "Computational",
+      "title": "Computational: Partially reproduced (Judged by AI): 77 of 82 checked results reproduced, 5 did not, 6 not checked",
+      "status": "open",
+      "detail": "ReproCrowd's Computational verdict (reprocrowd-verdict/4): Partially reproduced. At least half of the checked results reproduced.\n\nJudged by AI: the verdict rests on model-made decisions (mappings, repairs, blockers) that a person has not reviewed, unless it says Judged by a person.\n\nResults: 88 selected; 74 reproduced exactly, 3 within rounding, 5 did not reproduce, 0 computed to a different specification, 6 could not be checked.\n\n82 of 88 selected results were checked, so the verdict covers a part of the paper.\n\nResults produced after changes to the authors' code (see the report's 'Code and changes'): 42 approved change, 45 technical adaptation.",
+      "source_hash": "84d15468119100d1"
+    },
+    {
+      "id": "RC-C-005",
+      "severity": "P3",
+      "category": "Computational / rounding",
+      "title": "Check rounding: 4 results the code prints with too few digits",
+      "status": "open",
+      "detail": "The code prints these values with fewer digits than the paper. Each printed value may stand for a range, and only the boundary of that range rounds to the paper's value, so ReproCrowd counts them as not reproduced. A small point to clarify or fix: ask the authors to check the rounding or to print more digits.\n\n- T047 (Lower 95% HDI of delta for causal inferences, original Irving et al. data): paper 0.28, ReproCrowd 0.29\n- T048 (Upper 95% HDI of delta for causal inferences, original Irving et al. data): paper 0.99, ReproCrowd 1.00  (1)\n- T049 (Delta for correlational inferences in original Irving et al. data): paper 1.27, ReproCrowd 1.28\n- T050 (Lower 95% HDI of delta for correlational inferences, original Irving et al. data): paper 0.90, ReproCrowd 0.89",
+      "targets": [
+        "T047",
+        "T048",
+        "T049",
+        "T050"
+      ],
+      "source_hash": "06d66a5bc66fb66c"
+    },
+    {
+      "id": "RC-C-008",
+      "severity": "P3",
+      "category": "Computational / rounding",
+      "title": "Check rounding: 1 result less than one unit of the last digit off",
+      "status": "open",
+      "detail": "The code's value is less than one unit of the paper's last printed digit away. It may have been cut off instead of rounded, or a limit such as '< 1.71' rounded. ReproCrowd counts these results as not reproduced.\n\n- T045 (Bayes factor (BF10) for causal inferences in original Irving et al. data): paper 279.35, ReproCrowd 279.34  (279.3412)",
+      "targets": [
+        "T045"
+      ],
+      "source_hash": "2bdce0ada9463b77"
+    },
+    {
+      "id": "RC-C-BLOCKED-T015",
+      "severity": "P3",
+      "category": "Computational / not computed by code",
+      "title": "Not checked (not computed by the authors' code): 1 result",
+      "status": "open",
+      "detail": "The paper reports these values, but no shared script computes or prints them (ReproCrowd's assistant; check before asking the authors).\n\n- The percentage agreement on the 50 sampled codes is typed into the prose of Aggarwal Manuscript.Rmd (Coding section). The 'kappa calculation' chunk (lines 228-236) only computes psych::cohen.kappa and reports the rounded kappa. Neither script computes, prints or saves percentage agreement. The Reproducibility and Replication Report never reads coding_agreement.csv.\n\n- T015 (Inter-rater percentage agreement on 50 sampled codes)",
+      "targets": [
+        "T015"
+      ],
+      "source_hash": "582249f0e4982b04"
+    },
+    {
+      "id": "RC-D-004",
+      "severity": "P3",
+      "category": "Descriptive / unreported analyses",
+      "title": "8 analyses or variants in the code that the paper does not report",
+      "status": "open",
+      "detail": "- C01 Lenient-coding robustness Bayesian t-tests: The report runs the same one-sided Bayesian t-tests on the lenient-coded causal and correlational sums, and draws posterior samples for the lenient correlational outcome.\n- C02 Frequentist linear regressions of causal sums on condition: Ordinary least-squares regressions of the sum of causal inferences on condition, fitted to both the Irving et al.\n- C03 Reproduction of Irving et al. probability of superiority and descriptives: The report recomputes group means and SDs and the probability of superiority for both outcomes in Irving et al.'s data.\n- C04 Reproduction of Irving et al. secondary moderator analyses (trust in science, TV time): Moderated regressions of causal sums on condition (effect coded -0.5/0.5) interacting with centred trust-in-science scores or centred TV time, fitted to the original data.\n- C05 Replication secondary moderator analyses with TV-time exclusion: The same moderated regressions (trust in science, TV time) fitted to the replication data.\n- C06 Gaussian brms models of causal sums (default and informed priors): Two Bayesian normal regressions of the causal sum on condition: one with brms default priors and one with informed priors taken from a normal model fitted to Irving et al.'s data.\n- C07 Default-prior logistic mixed models fitted to replication data: The causal and correlational Bernoulli mixed models are also fitted to the replication data with brms default priors, including odds ratios and predicted probabilities.\n- C09 Item-level bar plots comparing the two studies: Faceted bar plots of item-level frequencies of causal and correlational inferences by condition for both studies, saved to file.",
+      "source_hash": "7ac981ff78a370c3"
+    },
+    {
+      "id": "RC-R-001",
+      "severity": "P3",
+      "category": "Recreation",
+      "title": "Recreation: first attempt (partly blinded): run failed, no results; after 1 informed revision: 61 of 83 matched (6 more close, but not matching)",
+      "status": "open",
+      "detail": "Recreation rebuilds the analysis from the paper's methods and the shared data, without the authors' code. The first attempt is written blind (the reported results are hidden); informed revisions then see the comparison and must give a reason for each change. The question is whether a consistent, justifiable reading of the methods yields the reported results.\n\nFirst attempt: partly blinded (a hidden or short value was visible to the agent); run failed, no results.\n\nLatest of 1 informed revision: 61 of 83 matched (6 more close, but not matching).\n\nNot recovered in the latest comparison:\n- T021 (Bayes factor (BF10) of one-sided t-test for causal inferences (H1), replication): paper 308.69, ReproCrowd 7713.67  (7713.66522226457)\n- T035 (Bayes factor (BF10) of one-sided t-test for correlational inferences (H2), replication): paper 1212.41, ReproCrowd 32688.93  (32688.9325106415)\n- T045 (Bayes factor (BF10) for causal inferences in original Irving et al. data): paper 279.35, ReproCrowd 6935.97  (6935.96962241908)\n- T056 (Upper 95% HDI of intercept, causal logistic model): paper 0.50, ReproCrowd 0.58  (0.57591078289777)\n- T057 (Logistic mixed model (causal inferences): Condition slope (correction vs no-correction, log odds)): paper -1.16, ReproCrowd -1.10  (-1.10265872349755)\n- T059 (Upper 95% HDI of Condition slope, causal logistic model): paper -0.55, ReproCrowd -0.49  (-0.491624763177888)\n- T061 (Lower 95% HDI of odds ratio decrease, causal inferences): paper 1.74, ReproCrowd 1.39  (1.39385810620159)\n- T062 (Upper 95% HDI of odds ratio decrease, causal inferences): paper 5.85, ReproCrowd 5.20  (5.20406805246001)\n- T069 (Logistic mixed model (correlational inferences): intercept (log odds)): paper -4.46, ReproCrowd -4.59  (-4.58543716472411)\n- T071 (Upper 95% HDI of intercept, correlational logistic model): paper -3.55, ReproCrowd -3.64  (-3.63780719313512)\n- T072 (Logistic mixed model (correlational inferences): Condition slope (log odds)): paper 1.90, ReproCrowd 2.10  (2.10323744528859)\n- T073 (Lower 95% HDI of Condition slope, correlational logistic model): paper 1.00, ReproCrowd 1.30  (1.30399112340343)\n- T074 (Upper 95% HDI of Condition slope, correlational logistic model): paper 2.80, ReproCrowd 2.92  (2.92283070599914)\n- T075 (Odds ratio: correction increased odds of correlational inference): paper 6.71, ReproCrowd 8.94  (8.94353756017493)\n- T076 (Lower 95% HDI of odds ratio, correlational inferences): paper 2.72, ReproCrowd 2.79  (2.78727339652084)\n- T077 (Upper 95% HDI of odds ratio, correlational inferences): paper 16.51, ReproCrowd 16.67  (16.6671025272225)\n\nClose, but not matching:\n- T055 (Lower 95% HDI of intercept, causal logistic model): paper -1.51, ReproCrowd -1.54  (-1.54215279499352)\n- T058 (Lower 95% HDI of Condition slope, causal logistic model): paper -1.77, ReproCrowd -1.73  (-1.72995528156395)\n- T063 (Predicted probability of mistaken causal inference, correction group): paper .16, ReproCrowd 0.18  (0.180718034487522)\n- T065 (Upper 95% HDI of predicted probability of causal inference, correction group): paper .35, ReproCrowd 0.33  (0.334063009934024)\n- T067 (Lower 95% HDI of predicted probability of causal inference, no-correction group): paper .18, ReproCrowd 0.16  (0.164329508522939)\n- T070 (Lower 95% HDI of intercept, correlational logistic model): paper -5.42, ReproCrowd -5.47  (-5.47374786123758)",
+      "source_hash": "3bb61c399865af21"
+    },
+    {
+      "id": "RC-C-006",
+      "severity": "NOTE",
+      "category": "Computational / sign convention",
+      "title": "Sign convention differs for 7 results",
+      "status": "open",
+      "detail": "The code reports these contrasts the other way round from the paper (same size, opposite sign). This is a labelling convention, not a failure; the authors may want to align the direction with the text.\n\nReproCrowd also matched 7 results after reading the code's contrast the other way round: T036, T037, T038, T039, T040, T041, T051.",
+      "targets": [
+        "T036",
+        "T037",
+        "T038",
+        "T039",
+        "T040",
+        "T041",
+        "T051"
+      ],
+      "source_hash": "e4660b8c1c358e68"
+    },
+    {
+      "id": "RC-C-BLOCKED-T084",
+      "severity": "NOTE",
+      "category": "Computational / not checked",
+      "title": "Not checked (figure awaiting a person's visual check): 5 results",
+      "status": "open",
+      "detail": "ReproCrowd could not check these results: figure awaiting a person's visual check. This is a limit of the automated check, not a problem with the submission.\n\n- T084 (Figure 1: violin-boxplot of sum of causal inferences by condition, replication vs original Irving et al. data)\n- T085 (Figure 2: violin-boxplot of sum of correlational inferences by condition, replication vs original Irving et al. data)\n- T086 (Figure 3: delta and 95% HDI in original and replication data for causal and correlational inferences)\n- T087 (Figure 4: model-predicted probability of mistaken causal inference by condition, replication (informed priors) vs original data (default priors))\n- T088 (Figure 5: model-predicted probability of correlational inference by condition, replication (informed priors) vs original data (default priors))",
+      "targets": [
+        "T084",
+        "T085",
+        "T086",
+        "T087",
+        "T088"
+      ],
+      "source_hash": "80146777a06f575d"
+    },
+    {
+      "id": "RC-D-001",
+      "severity": "NOTE",
+      "category": "Descriptive",
+      "title": "Descriptive (advisory): 6 discrepancies affecting 7 of 13 analyses (2 shared by several analyses, 4 specific to one analysis); 6 consistent (9 additional code observations).",
+      "status": "open",
+      "detail": "6 discrepancies affecting 7 of 13 analyses (2 shared by several analyses, 4 specific to one analysis); 6 consistent (9 additional code observations).\n\nOpt-in LLM-assisted descriptive reproducibility check comparing the paper's methods narrative against the authors' scripts in inputs/ along the seven dimensions of Cummins, Elson & DeVito (2026). Decision support for a human reviewer; does not alter comparison.json, verdict.json, or interpretation.json, and is not peer review or a certificate of scientific validity.\n\nModel: claude-opus-5-5.",
+      "source_hash": "724e431513ed5c08"
+    },
+    {
+      "id": "RC-R-REV2-1",
+      "severity": "NOTE",
+      "category": "Recreation / revision 2 (correction)",
+      "title": "Recreation corrected its own coding error: fit_brm() still tries brms/rstan (parallel, sequential) and cmdstanr first, but when all fail because Stan cannot compile it now samples th…",
+      "status": "open",
+      "detail": "Revision 2, basis 'correction', 32 results affected.\n\nfit_brm() still tries brms/rstan (parallel, sequential) and cmdstanr first, but when all fail because Stan cannot compile it now samples the same Bernoulli-logit mixed model natively in R (HMC with Stan-style windowed warmup, diagonal metric and step-size adaptation; non-centred random effects, brms's centred intercept, brms::default_prior defaults merged with the set_prior rows, half priors on SDs, LKJ on the correlation), with 4 chains x 3,000 post-warmup draws = 12,000 as in the paper. summarise_logit_fit() now reads the draws and diagnostics from the returned list instead of a brmsfit. Evidence: stdout.log shows the STEP_ERROR for A18/A21 came from the compiler being blocked in the sandbox, not from the data or model.",
+      "targets": [
+        "T054",
+        "T055",
+        "T056",
+        "T057",
+        "T058",
+        "T059",
+        "T060",
+        "T061",
+        "T062",
+        "T063",
+        "T064",
+        "T065",
+        "T066",
+        "T067",
+        "T068",
+        "T069",
+        "T070",
+        "T071",
+        "T072",
+        "T073",
+        "T074",
+        "T075",
+        "T076",
+        "T077",
+        "T078",
+        "T079",
+        "T080",
+        "T081",
+        "T082",
+        "T083",
+        "T087",
+        "T088"
+      ],
+      "source_hash": "d515606319e9a83b"
+    }
+  ],
+  "summary_counts": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 8,
+    "P3": 6,
+    "NOTE": 4,
+    "total": 18
+  },
+  "reports": [
+    "ReproCrowd check/original_code/report.html",
+    "ReproCrowd check/recreation/report.html"
+  ],
+  "copied_files": [
+    "original_code/report.html",
+    "original_code/descriptive.json",
+    "original_code/evidence/execution.json",
+    "original_code/outputs/figures/T084.png",
+    "original_code/outputs/figures/T085.png",
+    "original_code/outputs/figures/T086.png",
+    "original_code/outputs/figures/T087.png",
+    "original_code/outputs/figures/T088.png",
+    "original_code/verdict.json",
+    "recreation/report.html",
+    "recreation/evidence/execution.json",
+    "recreation/outputs/figures/T084.png",
+    "recreation/outputs/figures/T085.png",
+    "recreation/outputs/figures/T086.png",
+    "recreation/outputs/figures/T087.png",
+    "recreation/outputs/figures/T088.png"
+  ],
+  "dead_links": [
+    "original_code/report.html -> interpretation.json",
+    "original_code/report.html -> llm-calls/interpretation-20270101T224936-a278/prompt.txt",
+    "recreation/report.html -> evidence/run.log"
+  ],
+  "generated_summaries": {
+    "ReproCrowd check/original_code/report.html": "Computational: Partially reproduced (Judged by AI): 77 of 82 checked results reproduced, 5 did not, 6 not checked. Descriptive (advisory): 6 discrepancies affecting 7 of 13 analyses (2 shared by several analyses, 4 specific to one analysis); 6 consistent (9 additional code observations).",
+    "ReproCrowd check/recreation/report.html": "Recreation: first attempt (partly blinded): run failed, no results; after 1 informed revision: 61 of 83 matched (6 more close, but not matching)."
+  },
+  "comparison_only": "Run on 1–2 January 2027 to compare ReproCrowd with ReproAI; not part of the editorial assessment."
+}

@@ -1,0 +1,573 @@
+{
+  "package": "r2-009",
+  "title": "",
+  "audit_date": "2027-01-01",
+  "engine": "ReproCrowd 0.2.0",
+  "source": "ReproCrowd reproducibility",
+  "judged_by": "Judged by AI",
+  "rules": "ReproCrowd verdict, comparison, attempts and descriptive policies as recorded in each file; severities from _tools/import_reprocrowd.py",
+  "main_results": null,
+  "main_results_suggested": [
+    "T012",
+    "T013",
+    "T014",
+    "T015",
+    "T016",
+    "T017",
+    "T018",
+    "T019",
+    "T020",
+    "T021",
+    "T022",
+    "T028",
+    "T029",
+    "T030",
+    "T031",
+    "T032",
+    "T052",
+    "T053",
+    "T054",
+    "T055",
+    "T056",
+    "T061",
+    "T062",
+    "T063",
+    "T064",
+    "T174"
+  ],
+  "checks": {
+    "computational": {
+      "assessed": true,
+      "package_status": "partial_reproduction",
+      "label": "Partially reproduced",
+      "judged_by": "Judged by AI",
+      "counts": {
+        "verified": 63,
+        "verified_within_rounding": 72,
+        "different_specification": 11,
+        "unverifiable_blocked": 18,
+        "failed_verification": 14
+      },
+      "sign_convention_only": 0,
+      "contrast_direction_unclear": 0,
+      "total_targets": 178,
+      "main_results_not_checked": [],
+      "summary": "Computational: Partially reproduced (Judged by AI): 135 of 149 checked results reproduced, 14 did not, 29 not checked."
+    },
+    "descriptive": {
+      "assessed": true,
+      "counts": {
+        "consistent": 6,
+        "differs": 21,
+        "not_found_in_code": 1,
+        "unclear": 6,
+        "shared_differences": 4
+      },
+      "coverage_complete": true,
+      "summary": "Descriptive (advisory): 5 discrepancies affecting 21 of 34 analyses (4 shared by several analyses, 1 specific to one analysis); 6 consistent; 1 not found in code; 6 unclear (6 additional code observations)."
+    },
+    "recreation": {
+      "assessed": true,
+      "blinding_status": "partial",
+      "revisions": 1,
+      "first_attempt": "150 of 174 matched (6 more close, but not matching)",
+      "latest": "167 of 174 matched (3 more close, but not matching)",
+      "sign_convention_only": 1,
+      "summary": "Recreation: first attempt (partly blinded): 150 of 174 matched (6 more close, but not matching); after 1 informed revision: 167 of 174 matched (3 more close, but not matching)."
+    }
+  },
+  "findings": [
+    {
+      "id": "RC-C-001",
+      "severity": "P2",
+      "category": "Computational",
+      "title": "Computational: Partially reproduced (Judged by AI): 135 of 149 checked results reproduced, 14 did not, 29 not checked",
+      "status": "open",
+      "detail": "ReproCrowd's Computational verdict (reprocrowd-verdict/4): Partially reproduced. At least half of the checked results reproduced.\n\nJudged by AI: the verdict rests on model-made decisions (mappings, repairs, blockers) that a person has not reviewed, unless it says Judged by a person.\n\nResults: 178 selected; 63 reproduced exactly, 72 within rounding, 14 did not reproduce, 11 computed to a different specification, 18 could not be checked.\n\n149 of 178 selected results were checked, so the verdict covers a part of the paper.",
+      "source_hash": "cabeb9a9aa52cb2b"
+    },
+    {
+      "id": "RC-C-T056",
+      "severity": "P2",
+      "category": "Computational / did not reproduce",
+      "title": "Did not reproduce: Verification accuracy ANOVA partial eta-squared 95% CI upper bound",
+      "status": "open",
+      "detail": "T056 (Verification accuracy ANOVA partial eta-squared 95% CI upper bound): paper 0.16, ReproCrowd 0.13.\n\nDid not reproduce in this environment. Off by 3 in the last digit.",
+      "targets": [
+        "T056"
+      ],
+      "source_hash": "dc9b4d8bdc0a2640"
+    },
+    {
+      "id": "RC-C-T075",
+      "severity": "P2",
+      "category": "Computational / did not reproduce",
+      "title": "Did not reproduce: Mixed logistic regression: Block z",
+      "status": "open",
+      "detail": "T075 (Mixed logistic regression: Block z): paper 11.769, ReproCrowd 11.797.\n\nDid not reproduce in this environment.",
+      "targets": [
+        "T075"
+      ],
+      "source_hash": "d2f1602605f4b4a6"
+    },
+    {
+      "id": "RC-C-T080",
+      "severity": "P2",
+      "category": "Computational / did not reproduce",
+      "title": "Did not reproduce: Mixed logistic regression: Intercept z",
+      "status": "open",
+      "detail": "T080 (Mixed logistic regression: Intercept z): paper 3.052, ReproCrowd 3.054.\n\nDid not reproduce in this environment. Off by 2 in the last digit.",
+      "targets": [
+        "T080"
+      ],
+      "source_hash": "f36c2411eb6b5747"
+    },
+    {
+      "id": "RC-C-T123",
+      "severity": "P2",
+      "category": "Computational / did not reproduce",
+      "title": "Did not reproduce: Numeric-Block ANOVA: Condition x Block interaction partial eta-squared",
+      "status": "open",
+      "detail": "T123 (Numeric-Block ANOVA: Condition x Block interaction partial eta-squared): paper 1.17e-3, ReproCrowd 0.00113.\n\nDid not reproduce in this environment. Off by 4 in the last digit.",
+      "targets": [
+        "T123"
+      ],
+      "source_hash": "4b99eb7a626d09d7"
+    },
+    {
+      "id": "RC-C-T136",
+      "severity": "P2",
+      "category": "Computational / did not reproduce",
+      "title": "Did not reproduce: Age-covariate model: Auditory Label vs No Label contrast t (df 594)",
+      "status": "open",
+      "detail": "T136 (Age-covariate model: Auditory Label vs No Label contrast t (df 594)): paper 0.040, ReproCrowd 1.884.\n\nDid not reproduce in this environment. The code prints this contrast the other way round (No_Label - Label_Auditory).",
+      "targets": [
+        "T136"
+      ],
+      "source_hash": "2d7b8ddd844c4d50"
+    },
+    {
+      "id": "RC-C-SPEC-T135",
+      "severity": "P2",
+      "category": "Computational / different specification",
+      "title": "Computed differently from the paper: The age-covariate model described with df (24, 594) is the fixed-effects glm in final_analyses.R, which prints no partial eta-squared.",
+      "status": "open",
+      "detail": "The age-covariate model described with df (24, 594) is the fixed-effects glm in final_analyses.R, which prints no partial eta-squared. The only partial eta-squared the code prints for this term comes from final_analyses_revisions.R, where the model is lmer(mean_correct ~ condition*block*age + (1|participant)) with Kenward-Roger df (24, 528).\n\n- T135 (Age-covariate ANOVA: Condition x Block interaction partial eta-squared): paper 0.009, ReproCrowd 0.020  (0.02)",
+      "targets": [
+        "T135"
+      ],
+      "source_hash": "17675ca26c76e259"
+    },
+    {
+      "id": "RC-C-SPEC-T141",
+      "severity": "P2",
+      "category": "Computational / different specification",
+      "title": "Computed differently from the paper: The Condition x Age F with df (3, 594) comes from the glm in final_analyses.R, which prints no effect size.",
+      "status": "open",
+      "detail": "The Condition x Age F with df (3, 594) comes from the glm in final_analyses.R, which prints no effect size. The only partial eta-squared the code prints for condition:age comes from final_analyses_revisions.R's lmer model with a participant random intercept and Kenward-Roger df (3, 66).\n\n- T141 (Condition x Age interaction partial eta-squared): paper 0.04, ReproCrowd 0.07",
+      "targets": [
+        "T141"
+      ],
+      "source_hash": "a5a94d3d562c3c52"
+    },
+    {
+      "id": "RC-C-SPEC-T142",
+      "severity": "P2",
+      "category": "Computational / different specification",
+      "title": "Computed differently from the paper: 90% CI printed by final_analyses_revisions.R for condition:age in its lmer model (df 3, 66), not for the glm described with df (3, 594).",
+      "status": "open",
+      "detail": "90% CI printed by final_analyses_revisions.R for condition:age in its lmer model (df 3, 66), not for the glm described with df (3, 594).\n\n- T142 (Condition x Age interaction partial eta-squared 95% CI lower bound): paper 0.01, ReproCrowd 0\n- T143 (Condition x Age interaction partial eta-squared 95% CI upper bound): paper 0.08, ReproCrowd 0.16",
+      "targets": [
+        "T142",
+        "T143"
+      ],
+      "source_hash": "71032d3fa53a7673"
+    },
+    {
+      "id": "RC-C-SPEC-T156",
+      "severity": "P2",
+      "category": "Computational / different specification",
+      "title": "Computed differently from the paper: The code's interval comes from eff_size() on the age-bin model's EMMs (emm reassigned at line 482), so it uses that model's contrast SEs an…",
+      "status": "open",
+      "detail": "The code's interval comes from eff_size() on the age-bin model's EMMs (emm reassigned at line 482), so it uses that model's contrast SEs and df 594, not the younger-only glm (df 324) the paper describes. The upper.CL column is wrapped into a separate block of bare numbers, so it is derived as 2*d - lower.CL (eff_size intervals are symmetric) and reversed to give the paper's lower bound. Derived from the authors' output: 2×-0.60558 (stdout.log) + -1×-0.9014 (stdout.log) = -0.30976 (console output in stdout.log, known to lie in [-0.30982, -0.3097]).\n\n- T156 (Younger group: Auditory vs No Label Cohen's d 95% CI lower bound): paper 0.30, ReproCrowd 0.31  (0.30976)",
+      "targets": [
+        "T156"
+      ],
+      "source_hash": "b8e9b6f80826b441"
+    },
+    {
+      "id": "RC-C-SPEC-T157",
+      "severity": "P2",
+      "category": "Computational / different specification",
+      "title": "Computed differently from the paper: The code's interval comes from eff_size() on the age-bin model's EMMs (emm reassigned at line 482), so it uses that model's contrast SEs an…",
+      "status": "open",
+      "detail": "The code's interval comes from eff_size() on the age-bin model's EMMs (emm reassigned at line 482), so it uses that model's contrast SEs and df 594, not the younger-only glm (df 324) the paper describes.\n\n- T157 (Younger group: Auditory vs No Label Cohen's d 95% CI upper bound): paper 0.91, ReproCrowd 0.90  (0.9014)\n- T161 (Younger group: Auditory vs Written Cohen's d 95% CI upper bound): paper 1.24, ReproCrowd 1.24  (1.2377)\n- T165 (Younger group: Auditory vs Location Cohen's d 95% CI upper bound): paper 0.95, ReproCrowd 0.95  (0.9466)",
+      "targets": [
+        "T157",
+        "T161",
+        "T165"
+      ],
+      "source_hash": "9a13063389f936a6"
+    },
+    {
+      "id": "RC-C-SPEC-T160",
+      "severity": "P2",
+      "category": "Computational / different specification",
+      "title": "Computed differently from the paper: The code's interval comes from eff_size() on the age-bin model's EMMs (emm reassigned at line 482), so it uses that model's contrast SEs an…",
+      "status": "open",
+      "detail": "The code's interval comes from eff_size() on the age-bin model's EMMs (emm reassigned at line 482), so it uses that model's contrast SEs and df 594, not the younger-only glm (df 324) the paper describes. The upper.CL column is wrapped into a separate block of bare numbers, so it is derived as 2*d - lower.CL (eff_size intervals are symmetric) and reversed to give the paper's lower bound. Derived from the authors' output: 2×-0.93176 (stdout.log) + -1×-1.2377 (stdout.log) = -0.62582 (console output in stdout.log, known to lie in [-0.62588, -0.62576]).\n\n- T160 (Younger group: Auditory vs Written Cohen's d 95% CI lower bound): paper 0.62, ReproCrowd 0.63  (0.62582)",
+      "targets": [
+        "T160"
+      ],
+      "source_hash": "ff7c0e9f31550500"
+    },
+    {
+      "id": "RC-C-SPEC-T164",
+      "severity": "P2",
+      "category": "Computational / different specification",
+      "title": "Computed differently from the paper: The code's interval comes from eff_size() on the age-bin model's EMMs (emm reassigned at line 482), so it uses that model's contrast SEs an…",
+      "status": "open",
+      "detail": "The code's interval comes from eff_size() on the age-bin model's EMMs (emm reassigned at line 482), so it uses that model's contrast SEs and df 594, not the younger-only glm (df 324) the paper describes. The upper.CL column is wrapped into a separate block of bare numbers, so it is derived as 2*d - lower.CL (eff_size intervals are symmetric) and reversed to give the paper's lower bound. Derived from the authors' output: 2×-0.63189 (stdout.log) + -1×-0.9466 (stdout.log) = -0.31718 (console output in stdout.log, known to lie in [-0.31724, -0.31712]).\n\n- T164 (Younger group: Auditory vs Location Cohen's d 95% CI lower bound): paper 0.31, ReproCrowd 0.32  (0.31718)",
+      "targets": [
+        "T164"
+      ],
+      "source_hash": "ebb9eb83b647dd96"
+    },
+    {
+      "id": "RC-C-SPEC-T167",
+      "severity": "P2",
+      "category": "Computational / different specification",
+      "title": "Computed differently from the paper: The younger-group Condition x Block F with df (24, 324) comes from the glm in final_analyses.R, which prints no effect size.",
+      "status": "open",
+      "detail": "The younger-group Condition x Block F with df (24, 324) comes from the glm in final_analyses.R, which prints no effect size. The only partial eta-squared the code prints for this term comes from final_analyses_revisions.R's lmer model with a participant random intercept (Kenward-Roger df 24, 288).\n\n- T167 (Younger group: Condition x Block interaction partial eta-squared): paper 0.02, ReproCrowd 0.05",
+      "targets": [
+        "T167"
+      ],
+      "source_hash": "69d2c3be0d4b96c8"
+    },
+    {
+      "id": "RC-D-SHARED-1",
+      "severity": "P2",
+      "category": "Descriptive / test",
+      "title": "Paper and code differ (test), affecting 17 analyses",
+      "status": "open",
+      "detail": "Paper: The key analysis and its follow-ups are described as a mixed ANOVA, with Condition between subjects and Block as a within-subjects factor. The pooled, Written-vs-Location, numeric-Block, age-covariate and younger-group ANOVAs are presented as versions of that same Condition x Block ANOVA.\n\nCode: Each of these models is an ordinary Gaussian linear model of participant-by-block mean accuracy on condition * block (plus age or age bin where relevant). There is no participant term or within-subject error stratum, so the 9 block means per participant are treated as independent observations. Emmeans contrasts and Cohen's d inherit this residual error and its degrees of freedom (648, 594, 324).\n\nAffected analyses: D03, D04, D05, D06, D07, D14, D15, D16, D24, D25, D26, D27, D28, D30, D31, D32, D33",
+      "source_hash": "dde3b38a10014bc4"
+    },
+    {
+      "id": "RC-D-SHARED-2",
+      "severity": "P2",
+      "category": "Descriptive / inference",
+      "title": "Paper and code differ (inference), affecting 8 analyses",
+      "status": "open",
+      "detail": "Paper: Confidence intervals for partial eta-squared are reported as 95% CIs. This applies to the replication ANOVAs and to the intervals inferred for the original study, which are then used to judge whether replication effects fall within the original CIs.\n\nCode: Every call converting F to partial eta-squared uses ci = 0.9 with a two-sided alternative. This gives 90% intervals, both for the replication ANOVAs and for the original study's statistics.\n\nAffected analyses: D03, D06, D07, D09, D11, D24, D25, D33",
+      "source_hash": "685f7cdb1701f6d7"
+    },
+    {
+      "id": "RC-D-SHARED-3",
+      "severity": "P2",
+      "category": "Descriptive / parameters/model",
+      "title": "Paper and code differ (parameters/model), affecting 2 analyses",
+      "status": "open",
+      "detail": "Paper: Age is described as being added as a covariate to the Condition x Block ANOVA. The Auditory vs No Label contrast is then reported from that age-adjusted model.\n\nCode: Age enters as a full three-way interaction (condition * block * age), not as an additive covariate. The emmeans contrast between conditions is taken from this fully interacted model.\n\nAffected analyses: D25, D26",
+      "source_hash": "9f18fbd0c2b29c1f"
+    },
+    {
+      "id": "RC-D-SHARED-4",
+      "severity": "P2",
+      "category": "Descriptive / sample",
+      "title": "Paper and code differ (sample), affecting 10 analyses",
+      "status": "open",
+      "detail": "Paper: The paper reports all 76 participants and no exclusions. The age-based exploratory analyses are described without saying that any participants were left out.\n\nCode: Before the age analyses, rows with any missing value are dropped from the block-level summary. This removes participants whose age is missing, including the one whose age was recoded to missing. All later age-covariate, median-split and younger-group analyses and figures use this reduced sample; the degrees of freedom imply 74 participants.\n\nAffected analyses: D25, D26, D27, D28, D29, D30, D31, D32, D33, D34",
+      "source_hash": "93250b30c2ae4aea"
+    },
+    {
+      "id": "RC-D-D33",
+      "severity": "P2",
+      "category": "Descriptive / differs",
+      "title": "Paper and code differ (inference): Younger group only: Condition x Block ANOVA",
+      "status": "open",
+      "detail": "D33. Two implementations exist. In final_analyses.R, joint_tests runs on an ordinary linear model with no participant term. This gives error df 324, matching the reported F(24, 324), but it is not a mixed ANOVA with Block as a within-subjects factor. Partial eta squared is computed only in final_analyses_revisions.R, and there from an lmer model with a participant random intercept, whose interaction df would be about 288 rather than 324. That script also requests a 90% CI, while the paper calls the degenerate interval a 95% CI. The reported F statistic and the effect size therefore appear to come from different models.\n\ninference (differs): Paper: Partial eta squared is reported with a 95% confidence interval (degenerate at zero). Code: Partial eta squared is computed only in the revisions script, with a two-sided 90% CI and from the lmer model rather than the linear model that produced F(24, 324).",
+      "source_hash": "4fb3f606249eb4c3"
+    },
+    {
+      "id": "RC-D-DATA-1973",
+      "severity": "P2",
+      "category": "Descriptive / data correction",
+      "title": "Data correction in the code that the paper does not describe: A hard-coded fix recodes any reported age of 7 to missing.",
+      "status": "open",
+      "detail": "A hard-coded fix recodes any reported age of 7 to missing. The comment treats it as a fluke, because Prolific participants must be over 18. This participant then drops out of the age summaries and, through later missing-value removal, out of all age-based analyses.\n\nQuestion for the authors: Could you report in the paper that one participant's age was set to missing as implausible, and say how this affects the age range, the mean age and the sample used in the age analyses?\n\nIn the paper: Not described in the supplied paper text.",
+      "source_hash": "741e4e7ecf454438"
+    },
+    {
+      "id": "RC-D-DATA-1008",
+      "severity": "P2",
+      "category": "Descriptive / data correction",
+      "title": "Data correction in the code that the paper does not describe: Free-text gender responses are recoded from a fixed list.",
+      "status": "open",
+      "detail": "Free-text gender responses are recoded from a fixed list. One apparent typo ('make') is fixed to male, and any response not on the list becomes missing. The paper's counts (35 female, 38 male of those who reported) rest on this recoding.\n\nQuestion for the authors: Were the three participants counted as not reporting gender actually missing, or did they give responses that this recoding list did not match?\n\nIn the paper: Not described in the supplied paper text.",
+      "source_hash": "7a34155279820235"
+    },
+    {
+      "id": "RC-D-DATA-8516",
+      "severity": "P2",
+      "category": "Descriptive / data correction",
+      "title": "Data correction in the code that the paper does not describe: A comment in the preregistration analysis chunk says the experiment output did not store verification-trial accuracy correctly during Pilot…",
+      "status": "open",
+      "detail": "A comment in the preregistration analysis chunk says the experiment output did not store verification-trial accuracy correctly during Pilot B, and that the problem was fixed before the full data were collected.\n\nQuestion for the authors: Can you confirm that verification accuracy was logged correctly for every full-sample participant, and say whether the logging fix changed the task in any way?\n\nIn the paper: Not described in the supplied paper text.",
+      "source_hash": "8cf2c2bddd3df7e2"
+    },
+    {
+      "id": "RC-C-005",
+      "severity": "P3",
+      "category": "Computational / rounding",
+      "title": "Check rounding: 6 results the code prints with too few digits",
+      "status": "open",
+      "detail": "The code prints these values with fewer digits than the paper. Each printed value may stand for a range, and only the boundary of that range rounds to the paper's value, so ReproCrowd counts them as not reproduced. A small point to clarify or fix: ask the authors to check the rounding or to print more digits.\n\n- T021 (Main effect of Condition partial eta-squared 95% CI upper bound): paper 0.06, ReproCrowd 0.05\n- T027 (Main effect of Block partial eta-squared 95% CI upper bound): paper 0.12, ReproCrowd 0.11\n- T114 (EMM contrast No Label - Written Label z-ratio): paper 0.914, ReproCrowd 0.915\n- T125 (Numeric-Block ANOVA: interaction partial eta-squared 95% CI upper bound): paper 0.01, ReproCrowd 0\n- T129 (Numeric-Block ANOVA: Condition partial eta-squared 95% CI upper bound): paper 0.06, ReproCrowd 0.05\n- T133 (Numeric-Block ANOVA: Block partial eta-squared 95% CI upper bound): paper 0.11, ReproCrowd 0.10  (0.1)",
+      "targets": [
+        "T021",
+        "T027",
+        "T114",
+        "T125",
+        "T129",
+        "T133"
+      ],
+      "source_hash": "c52d9a033c697cfb"
+    },
+    {
+      "id": "RC-C-008",
+      "severity": "P3",
+      "category": "Computational / rounding",
+      "title": "Check rounding: 3 results less than one unit of the last digit off",
+      "status": "open",
+      "detail": "The code's value is less than one unit of the paper's last printed digit away. It may have been cut off instead of rounded, or a limit such as '< 1.71' rounded. ReproCrowd counts these results as not reproduced.\n\n- T074 (Mixed logistic regression: Block SE): paper 0.009, ReproCrowd 0.008  (0.008492)\n- T092 (Mixed logistic regression: Condition (Location) 95% CI upper bound): paper 0.15, ReproCrowd 0.16  (0.15550338)\n- T138 (Age-covariate model: Auditory vs No Label Cohen's d 95% CI lower bound): paper 0.01, ReproCrowd -0.01  (-0.0096)",
+      "targets": [
+        "T074",
+        "T092",
+        "T138"
+      ],
+      "source_hash": "5269d54123ca8af6"
+    },
+    {
+      "id": "RC-C-BLOCKED-T005",
+      "severity": "P3",
+      "category": "Computational / not computed by code",
+      "title": "Not checked (not computed by the authors' code): 14 results",
+      "status": "open",
+      "detail": "The paper reports these values, but no shared script computes or prints them (ReproCrowd's assistant; check before asking the authors).\n\n- Neither analysis script prints the number of participants per condition (no table/count by condition is output).\n- The G*Power sample sizes come from the external G*Power program. The pre-registration .qmd only states them in prose and no script computes them.\n- The scripts flag an exclusion only by printing a line ('participant excluded for pressing the same button...') for each excluded participant. No count is printed, so a predicate cannot express that such lines are absent. The latest E02/E03 logs contain no such line, which a person can confirm by hand.\n- median_age is computed in final_analyses.R line 425 / final_analyses_revisions.R line 456 but is never printed or written.\n- The size of the younger (age <= median) group and its per-condition counts are never printed or written by either script.\n- No script counts participants aged 18-24.\n- The overall replication evaluation is the authors' narrative judgement and is not computed by code.\n\n- T005 (Participants per condition)\n- T008 (G*Power required sample size for 80% power (medium interaction effect, mixed ANOVA))\n- T009 (G*Power required sample size for 90% power)\n- T010 (G*Power required sample size for 95% power)\n- T011 (Whether any participants met the exclusion criterion (same key on >90% of trials))\n- T144 (Median participant age used for age split)\n- T153 (Size of younger group in contrasts (text))\n- T168 (Younger group size (42 years or less) in Figure 5 caption)\n- T169 (Younger group: participants in Auditory Label condition)\n- T170 (Younger group: participants in Written Label condition)\n- T171 (Younger group: participants in Location condition)\n- T172 (Younger group: participants in No Label condition)\n- T173 (Number of replication participants aged 18-24)\n- T174 (Authors' overall evaluation of the replication)",
+      "targets": [
+        "T005",
+        "T008",
+        "T009",
+        "T010",
+        "T011",
+        "T144",
+        "T153",
+        "T168",
+        "T169",
+        "T170",
+        "T171",
+        "T172",
+        "T173",
+        "T174"
+      ],
+      "source_hash": "4877eb9666ecb1c7"
+    },
+    {
+      "id": "RC-D-002",
+      "severity": "P3",
+      "category": "Descriptive / unclear",
+      "title": "Unclear whether the code matches the paper: 6 analyses",
+      "status": "open",
+      "detail": "- D18 Table 6: GLMM emmeans contrast Auditory Label - No Label: The code builds emmeans from the glmer and runs Tukey-adjusted pairwise contrasts.\n- D19 Table 6: GLMM emmeans contrast Auditory Label - Location: This contrast comes from the same Tukey-adjusted emmeans pairwise call on the glmer.\n- D20 Table 6: GLMM emmeans contrast Auditory Label - Written Label: This contrast comes from the same Tukey-adjusted emmeans pairwise call on the glmer.\n- D21 Table 6: GLMM emmeans contrast No Label - Location: The code fits a binomial glmer of trial correctness on condition and block, with random intercepts for participant and alien stimulus.\n- D22 Table 6: GLMM emmeans contrast No Label - Written Label: Same glmer model and pairwise emmeans contrasts as the other Table 6 rows.\n- D23 Table 6: GLMM emmeans contrast Location - Written Label: Same glmer model and pairwise emmeans contrasts as the other Table 6 rows.",
+      "source_hash": "0596bd5417fdd18b"
+    },
+    {
+      "id": "RC-D-003",
+      "severity": "P3",
+      "category": "Descriptive / not_found_in_code",
+      "title": "Reported analyses not found in the code: 1 analysis",
+      "status": "open",
+      "detail": "- D10 Power analysis and effect size conversion (G*Power): Not found in the scripts.",
+      "source_hash": "8ea2a54264906c7f"
+    },
+    {
+      "id": "RC-D-004",
+      "severity": "P3",
+      "category": "Descriptive / unreported analyses",
+      "title": "4 analyses or variants in the code that the paper does not report",
+      "status": "open",
+      "detail": "- C01 Pilot B confirmatory analyses in the preregistration document: The preregistration Quarto file loads Pilot B data and runs the full confirmatory pipeline on it: cleaning, exclusion check, the Condition x Block model, planned contrasts with Tukey adjustment, the pooled ANOVA and the Written vs Location…\n- C03 Full Condition x Block x Age-bin model with all pairwise cell contrasts: After the median split, the code fits a model with condition, block and age bin fully interacted, produces its joint tests, and computes Tukey-adjusted pairwise contrasts across all 8 age-bin-by-condition cells.\n- C04 Revision-script refits of age and younger-group models with a participant random intercept: The revision script replaces the linear models for the age-covariate, age-bin and younger-group analyses with linear mixed models that include a random intercept per participant.\n- C05 Standardised effect sizes for logistic mixed-model contrasts: The code computes Cohen's d-type effect sizes for the pairwise contrasts from the logistic mixed model, using the model's sigma and infinite degrees of freedom.",
+      "source_hash": "29a448cfefa3a61e"
+    },
+    {
+      "id": "RC-R-001",
+      "severity": "P3",
+      "category": "Recreation",
+      "title": "Recreation: first attempt (partly blinded): 150 of 174 matched (6 more close, but not matching); after 1 informed revision: 167 of 174 matched (3 more close, but not matching)",
+      "status": "open",
+      "detail": "Recreation rebuilds the analysis from the paper's methods and the shared data, without the authors' code. The first attempt is written blind (the reported results are hidden); informed revisions then see the comparison and must give a reason for each change. The question is whether a consistent, justifiable reading of the methods yields the reported results.\n\nFirst attempt: partly blinded (a hidden or short value was visible to the agent); 150 of 174 matched (6 more close, but not matching).\n\nLatest of 1 informed revision: 167 of 174 matched (3 more close, but not matching).\n\n1 result differs only in sign convention (counted as not matching by ReproCrowd; a labelling convention, not a failure).\n\nNot recovered in the latest comparison:\n- T075 (Mixed logistic regression: Block z): paper 11.769, ReproCrowd 11.797  (11.7972563188079)\n- T134 (Age-covariate ANOVA: Condition x Block interaction F (df 24, 594)): paper 0.216, ReproCrowd 0.228  (0.228334694675439)\n- T136 (Age-covariate model: Auditory Label vs No Label contrast t (df 594)): paper 0.040, ReproCrowd 1.884  (1.88397003075857)\n\nClose, but not matching:\n- T080 (Mixed logistic regression: Intercept z): paper 3.052, ReproCrowd 3.054  (3.05385917716693)\n- T123 (Numeric-Block ANOVA: Condition x Block interaction partial eta-squared): paper 1.17e-3, ReproCrowd 0.00113  (0.00112563450106007)\n- T153 (Size of younger group in contrasts (text)): paper 38, ReproCrowd 40",
+      "source_hash": "f9c686205828457f"
+    },
+    {
+      "id": "RC-R-REV2-2",
+      "severity": "P3",
+      "category": "Recreation / revision 2 (ambiguity)",
+      "title": "Methods leave a choice open: Planned-comparison p values (S019) are now Sidak-adjusted over the two planned comparisons instead of Tukey over all six pairs.",
+      "status": "open",
+      "detail": "Revision 2, basis 'ambiguity', 2 results affected.\n\nPlanned-comparison p values (S019) are now Sidak-adjusted over the two planned comparisons instead of Tukey over all six pairs. Evidence: the reported p = .474 for t(648) = -1.094 equals 1 - (1 - .274)^2, where .274 is the unadjusted two-sided p; Tukey gives .694 and Bonferroni .55. emmeans applies Sidak when an adjustment is requested for a custom two-contrast family. t and d are unchanged.",
+      "targets": [
+        "T029",
+        "T034"
+      ],
+      "source_hash": "bfdb908a445e0b92"
+    },
+    {
+      "id": "RC-R-REV2-3",
+      "severity": "P3",
+      "category": "Recreation / revision 2 (ambiguity)",
+      "title": "Methods leave a choice open: EMM contrast CIs from the mixed logistic model (S031) are now unadjusted 95% intervals instead of Tukey-adjusted ones, as the analysis plan…",
+      "status": "open",
+      "detail": "Revision 2, basis 'ambiguity', 12 results affected.\n\nEMM contrast CIs from the mixed logistic model (S031) are now unadjusted 95% intervals instead of Tukey-adjusted ones, as the analysis plan specifies. Evidence: the Table 6 intervals have width of about 2 x 1.96 x SE (SE = 0.250), e.g. No Label - Location 0.140 +/- 0.49; the Tukey intervals were about 0.64 wide on each side. Estimates, SEs and z are unchanged.",
+      "targets": [
+        "T101",
+        "T102",
+        "T103",
+        "T104",
+        "T105",
+        "T106",
+        "T110",
+        "T111",
+        "T115",
+        "T116",
+        "T120",
+        "T121"
+      ],
+      "source_hash": "5ee1da352769d486"
+    },
+    {
+      "id": "RC-C-006",
+      "severity": "NOTE",
+      "category": "Computational / sign convention",
+      "title": "Sign convention differs for 36 results",
+      "status": "open",
+      "detail": "The code reports these contrasts the other way round from the paper (same size, opposite sign). This is a labelling convention, not a failure; the authors may want to align the direction with the text.\n\nReproCrowd also matched 36 results after reading the code's contrast the other way round: T030, T031, T032, T035, T036, T037, T057, T058, T059, T060, T061, T062, T063, T064, T137, T139, T145, T146, T147, T148, T149, T150, T151, T152, T154, T155, T156, T157, T158, T159, T160, T161, T162, T163, T164, T165.",
+      "targets": [
+        "T030",
+        "T031",
+        "T032",
+        "T035",
+        "T036",
+        "T037",
+        "T057",
+        "T058",
+        "T059",
+        "T060",
+        "T061",
+        "T062",
+        "T063",
+        "T064",
+        "T137",
+        "T139",
+        "T145",
+        "T146",
+        "T147",
+        "T148",
+        "T149",
+        "T150",
+        "T151",
+        "T152",
+        "T154",
+        "T155",
+        "T156",
+        "T157",
+        "T158",
+        "T159",
+        "T160",
+        "T161",
+        "T162",
+        "T163",
+        "T164",
+        "T165"
+      ],
+      "source_hash": "6a54347d32417195"
+    },
+    {
+      "id": "RC-C-BLOCKED-T175",
+      "severity": "NOTE",
+      "category": "Computational / not checked",
+      "title": "Not checked (figure awaiting a person's visual check): 4 results",
+      "status": "open",
+      "detail": "ReproCrowd could not check these results: figure awaiting a person's visual check. This is a limit of the automated check, not a problem with the submission.\n\n- T175 (Figure 2: Category learning performance across blocks by condition)\n- T176 (Figure 3: Verification trial results (correlation with training performance; verification accuracy by condition))\n- T177 (Figure 4: Performance by condition split by median age)\n- T178 (Figure 5: Category learning performance by condition for younger group only)",
+      "targets": [
+        "T175",
+        "T176",
+        "T177",
+        "T178"
+      ],
+      "source_hash": "48ded51d9a40ba10"
+    },
+    {
+      "id": "RC-D-001",
+      "severity": "NOTE",
+      "category": "Descriptive",
+      "title": "Descriptive (advisory): 5 discrepancies affecting 21 of 34 analyses (4 shared by several analyses, 1 specific to one analysis); 6 consistent; 1 not found in code; 6 unclear (6 additional code observations).",
+      "status": "open",
+      "detail": "5 discrepancies affecting 21 of 34 analyses (4 shared by several analyses, 1 specific to one analysis); 6 consistent; 1 not found in code; 6 unclear (6 additional code observations).\n\nOpt-in LLM-assisted descriptive reproducibility check comparing the paper's methods narrative against the authors' scripts in inputs/ along the seven dimensions of Cummins, Elson & DeVito (2026). Decision support for a human reviewer; does not alter comparison.json, verdict.json, or interpretation.json, and is not peer review or a certificate of scientific validity.\n\nModel: claude-opus-5-5.",
+      "source_hash": "c04311ab1e0f4dce"
+    },
+    {
+      "id": "RC-R-REV2-1",
+      "severity": "NOTE",
+      "category": "Recreation / revision 2 (correction)",
+      "title": "Recreation corrected its own coding error: G*Power's ANOVA procedures use equal group sizes, so the total N is a multiple of the number of groups; the search now steps N by k = 4 ins…",
+      "status": "open",
+      "detail": "Revision 2, basis 'correction', 3 results affected.\n\nG*Power's ANOVA procedures use equal group sizes, so the total N is a multiple of the number of groups; the search now steps N by k = 4 instead of 1. Same formula, defaults (r = 0.5, eps = 1) and effect size; the smallest qualifying N values (21, 25, 29) each round up to the next multiple of 4.",
+      "targets": [
+        "T008",
+        "T009",
+        "T010"
+      ],
+      "source_hash": "e371ec6d8a8c5ef6"
+    }
+  ],
+  "summary_counts": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 22,
+    "P3": 9,
+    "NOTE": 4,
+    "total": 35
+  },
+  "reports": [
+    "ReproCrowd check/original_code/report.html",
+    "ReproCrowd check/recreation/report.html"
+  ],
+  "copied_files": [
+    "original_code/report.html",
+    "original_code/descriptive.json",
+    "original_code/evidence/execution.json",
+    "original_code/outputs/figures/T175.pdf",
+    "original_code/outputs/figures/T176.pdf",
+    "original_code/outputs/figures/T177.pdf",
+    "original_code/outputs/figures/T178.pdf",
+    "original_code/verdict.json",
+    "recreation/report.html",
+    "recreation/evidence/execution.json",
+    "recreation/outputs/figures/T175.png",
+    "recreation/outputs/figures/T176.png",
+    "recreation/outputs/figures/T177.png",
+    "recreation/outputs/figures/T178.png"
+  ],
+  "dead_links": [
+    "original_code/report.html -> interpretation.json",
+    "original_code/report.html -> llm-calls/interpretation-20270101T234951-607a/prompt.txt",
+    "recreation/report.html -> evidence/run.log"
+  ],
+  "generated_summaries": {
+    "ReproCrowd check/original_code/report.html": "Computational: Partially reproduced (Judged by AI): 135 of 149 checked results reproduced, 14 did not, 29 not checked. Descriptive (advisory): 5 discrepancies affecting 21 of 34 analyses (4 shared by several analyses, 1 specific to one analysis); 6 consistent; 1 not found in code; 6 unclear (6 additional code observations).",
+    "ReproCrowd check/recreation/report.html": "Recreation: first attempt (partly blinded): 150 of 174 matched (6 more close, but not matching); after 1 informed revision: 167 of 174 matched (3 more close, but not matching)."
+  },
+  "comparison_only": "Run on 1–2 January 2027 to compare ReproCrowd with ReproAI; not part of the editorial assessment. The authors changed their code and data on OSF after the ReproAI checks (30 October and 2 November), so the two tools checked different versions.",
+  "edited_copies": "recreation/report.html: two participant numbers removed"
+}

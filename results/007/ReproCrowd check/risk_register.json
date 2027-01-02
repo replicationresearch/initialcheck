@@ -1,0 +1,294 @@
+{
+  "package": "r2-007",
+  "title": "",
+  "audit_date": "2027-01-01",
+  "engine": "ReproCrowd 0.2.0",
+  "source": "ReproCrowd reproducibility",
+  "judged_by": "Judged by AI",
+  "rules": "ReproCrowd verdict, comparison, attempts and descriptive policies as recorded in each file; severities from _tools/import_reprocrowd.py",
+  "main_results": null,
+  "main_results_suggested": [
+    "T007",
+    "T008",
+    "T009",
+    "T011",
+    "T012",
+    "T013",
+    "T014",
+    "T015",
+    "T016",
+    "T017",
+    "T018",
+    "T019",
+    "T020",
+    "T021",
+    "T022",
+    "T023",
+    "T031",
+    "T032",
+    "T033",
+    "T034",
+    "T035",
+    "T036",
+    "T037",
+    "T038",
+    "T039",
+    "T040",
+    "T041",
+    "T042",
+    "T043",
+    "T044",
+    "T045",
+    "T046",
+    "T047",
+    "T048",
+    "T049",
+    "T050",
+    "T051",
+    "T052",
+    "T053",
+    "T055",
+    "T056",
+    "T057",
+    "T058",
+    "T059",
+    "T060",
+    "T061"
+  ],
+  "checks": {
+    "computational": {
+      "assessed": true,
+      "package_status": "partial_reproduction",
+      "label": "Partially reproduced",
+      "judged_by": "Judged by AI",
+      "counts": {
+        "verified": 17,
+        "verified_within_rounding": 42,
+        "different_specification": 0,
+        "unverifiable_blocked": 2,
+        "failed_verification": 1
+      },
+      "sign_convention_only": 1,
+      "contrast_direction_unclear": 0,
+      "total_targets": 62,
+      "main_results_not_checked": [],
+      "summary": "Computational: Partially reproduced (Judged by AI): 59 of 60 checked results reproduced, 1 did not, 2 not checked (1 of those 1 only in sign convention)."
+    },
+    "descriptive": {
+      "assessed": true,
+      "counts": {
+        "consistent": 2,
+        "differs": 7,
+        "not_found_in_code": 1,
+        "unclear": 0,
+        "shared_differences": 2
+      },
+      "coverage_complete": true,
+      "summary": "Descriptive (advisory): 2 discrepancies affecting 7 of 10 analyses (2 shared by several analyses, 0 specific to one analysis); 2 consistent; 1 not found in code (6 additional code observations)."
+    },
+    "recreation": {
+      "assessed": true,
+      "blinding_status": "partial",
+      "revisions": 1,
+      "first_attempt": "51 of 60 matched (4 more close, but not matching)",
+      "latest": "57 of 60 matched (3 more close, but not matching)",
+      "sign_convention_only": 0,
+      "summary": "Recreation: first attempt (partly blinded): 51 of 60 matched (4 more close, but not matching); after 1 informed revision: 57 of 60 matched (3 more close, but not matching)."
+    }
+  },
+  "findings": [
+    {
+      "id": "RC-D-SHARED-1",
+      "severity": "P2",
+      "category": "Descriptive / parameters/model",
+      "title": "Paper and code differ (parameters/model), affecting 7 analyses",
+      "status": "open",
+      "detail": "Paper: The heterogeneity model interacts the focal characteristic, occupational field and experimental design. The remaining covariates (gender, survey wave, non-focal applicant characteristic) enter only as main effects, through the θ′Ci term.\n\nCode: Both pooled models (Figure 1 dropout and Figure 2 ethnic background) interact every covariate with the experiment indicator: the non-focal characteristic, applicant gender and wave. So each covariate gets a separate effect for FE and FS, not the single effect shown in the equation.\n\nAffected analyses: D04, D05, D06, D07, D08, D09, D10",
+      "source_hash": "9b4bcbb29a7dcb8f"
+    },
+    {
+      "id": "RC-D-SHARED-2",
+      "severity": "P2",
+      "category": "Descriptive / inference",
+      "title": "Paper and code differ (inference), affecting 7 analyses",
+      "status": "open",
+      "detail": "Paper: Figures 1 and 2, and the field-specific Wald tests drawn from them, show average marginal effects.\n\nCode: The marginal effects for both figures, and the Wald tests run on them, use the atmeans option. This gives marginal effects with covariates held at their means, not effects averaged over observations. In these linear models the values should coincide, so the difference is mostly one of labelling.\n\nAffected analyses: D04, D05, D06, D07, D08, D09, D10",
+      "source_hash": "f0f05526c9317962"
+    },
+    {
+      "id": "RC-D-DATA-3157",
+      "severity": "P2",
+      "category": "Descriptive / data correction",
+      "title": "Data correction in the code that the paper does not describe: A script comment says an earlier version of the reanalysis do-file left occupational field out of the pooled significance model.",
+      "status": "open",
+      "detail": "A script comment says an earlier version of the reanalysis do-file left occupational field out of the pooled significance model. That version gave an FS–FE difference of −0.031 with p = 0.508. The current code includes occupational field. The comment does not say which version produced the p = 0.490 reported in the paper.\n\nQuestion for the authors: Was the restricted-sample result in the paper (difference 0.032, p = 0.490) produced by the corrected specification that includes occupational field? Are any other reported numbers based on the earlier, uncorrected version?\n\nIn the paper: Not described in the supplied paper text.",
+      "source_hash": "8a95437e35948fa1"
+    },
+    {
+      "id": "RC-R-REV2-2",
+      "severity": "P2",
+      "category": "Recreation / revision 2 (departure)",
+      "title": "Recovering results needed a departure from the stated method: Pooled Figure 1 and Figure 2 LPMs now interact the covariates (gender, wave, non-focal characteristic) with the experiment indicator.",
+      "status": "open",
+      "detail": "Revision 2, basis 'departure', 33 results affected.\n\nPooled Figure 1 and Figure 2 LPMs now interact the covariates (gender, wave, non-focal characteristic) with the experiment indicator. The written equation has a single theta'C term, but the reported model df F(25, 3001) cannot be reached that way: the earlier model had F(22, 3001), and 22 is the most this coding can identify. Adding C x E gives exactly 25 and matches the fully experiment-specific specification used in A05. This is not tuned: the df count is a structural property of the design matrix.",
+      "targets": [
+        "T028",
+        "T029",
+        "T030",
+        "T031",
+        "T032",
+        "T033",
+        "T034",
+        "T035",
+        "T036",
+        "T037",
+        "T038",
+        "T039",
+        "T040",
+        "T041",
+        "T042",
+        "T043",
+        "T044",
+        "T045",
+        "T046",
+        "T047",
+        "T048",
+        "T049",
+        "T050",
+        "T051",
+        "T052",
+        "T053",
+        "T055",
+        "T056",
+        "T057",
+        "T058",
+        "T059",
+        "T060",
+        "T061"
+      ],
+      "source_hash": "5e5abcfa32e3dad2"
+    },
+    {
+      "id": "RC-D-003",
+      "severity": "P3",
+      "category": "Descriptive / not_found_in_code",
+      "title": "Reported analyses not found in the code: 1 analysis",
+      "status": "open",
+      "detail": "- D03 Table 2: Official statistics on new apprentices by occupation and occupational field (descriptive): None of the supplied scripts computes this table.",
+      "source_hash": "2536fb957385f379"
+    },
+    {
+      "id": "RC-D-004",
+      "severity": "P3",
+      "category": "Descriptive / unreported analyses",
+      "title": "5 analyses or variants in the code that the paper does not report",
+      "status": "open",
+      "detail": "- C02 Sensitivity test using the original pooled specification without FS-only covariates: The restricted-sample FE–FS test is re-run with the original study's pooled specification, i.e.\n- C03 Original study: descriptive statistics and correlation matrices (Tables 2, S5, S6 of Forster & Neugebauer): The original package's descriptives script summarises invitation rates, occupational field distributions, recruiter responsibility, social desirability, time use and survey attitudes.\n- C04 Original study: main H1 models, Figure 3 predicted probabilities and pooled significance test (Table S7): Separate FE and FS linear probability models give predicted invitation probabilities by ethnic background and education, followed by a pooled test with experiment interactions.\n- C05 Original study: subgroup analyses by social desirability, response time and survey attitudes (H2/H3): FS respondents are split into terciles of standardised social desirability, time use and survey attitudes.\n- C06 Original study: robustness checks S11–S19 (first vignette, sole decision-makers, realistic profiles, SES/achievement restriction, alternative outcomes, nonresponse, logit, random effects): The original package's robustness script fits the sensitivity models that the reanalysis summarises only in words.",
+      "source_hash": "9c7796b9c0133b2a"
+    },
+    {
+      "id": "RC-R-001",
+      "severity": "P3",
+      "category": "Recreation",
+      "title": "Recreation: first attempt (partly blinded): 51 of 60 matched (4 more close, but not matching); after 1 informed revision: 57 of 60 matched (3 more close, but not matching)",
+      "status": "open",
+      "detail": "Recreation rebuilds the analysis from the paper's methods and the shared data, without the authors' code. The first attempt is written blind (the reported results are hidden); informed revisions then see the comparison and must give a reason for each change. The question is whether a consistent, justifiable reading of the methods yields the reported results.\n\nFirst attempt: partly blinded (a hidden or short value was visible to the agent); 51 of 60 matched (4 more close, but not matching).\n\nLatest of 1 informed revision: 57 of 60 matched (3 more close, but not matching).\n\nClose, but not matching:\n- T021 (Difference in estimated FE invitation probabilities between samples for German-named applicants): paper 11.5 percentage points, ReproCrowd 11.8  (11.7784267446457)\n- T024 (Contrast between Abitur + some college and Abitur only, sample of employers excluded from the FS (FE only)): paper +3.5 percentage points, ReproCrowd 3.3  (3.3184932433652)\n- T025 (Contrast between Abitur + some college and Abitur only, restricted sample): paper -1.4 percentage points, ReproCrowd -1.6  (-1.56305206815993)",
+      "source_hash": "51405870131e84ed"
+    },
+    {
+      "id": "RC-C-001",
+      "severity": "NOTE",
+      "category": "Computational",
+      "title": "Computational: Partially reproduced (Judged by AI): 59 of 60 checked results reproduced, 1 did not, 2 not checked",
+      "status": "open",
+      "detail": "ReproCrowd's Computational verdict (reprocrowd-verdict/4): Partially reproduced. At least half of the checked results reproduced.\n\nJudged by AI: the verdict rests on model-made decisions (mappings, repairs, blockers) that a person has not reviewed, unless it says Judged by a person.\n\nResults: 62 selected; 17 reproduced exactly, 42 within rounding, 1 did not reproduce, 0 computed to a different specification, 2 could not be checked.\n\n60 of 62 selected results were checked, so the verdict covers a part of the paper.\n\n1 result counted as not reproduced differs only in sign convention (the code prints the contrast the other way round); they are listed as a note, not as failures.\n\nResults produced after changes to the authors' code (see the report's 'Code and changes'): 62 translated.",
+      "source_hash": "7d7d0be4b5a11282"
+    },
+    {
+      "id": "RC-C-006",
+      "severity": "NOTE",
+      "category": "Computational / sign convention",
+      "title": "Sign convention differs for 1 result",
+      "status": "open",
+      "detail": "The code reports these contrasts the other way round from the paper (same size, opposite sign). This is a labelling convention, not a failure; the authors may want to align the direction with the text.\n\n- T007 (Difference between the restricted-sample FE and FS dropout estimates (formal test)): paper 0.032, ReproCrowd -0.032  (-0.0318632326283828)",
+      "targets": [
+        "T007"
+      ],
+      "source_hash": "54c6515e97d94773"
+    },
+    {
+      "id": "RC-C-BLOCKED-T031",
+      "severity": "NOTE",
+      "category": "Computational / not checked",
+      "title": "Not checked (figure awaiting a person's visual check): 2 results",
+      "status": "open",
+      "detail": "ReproCrowd could not check these results: figure awaiting a person's visual check. This is a limit of the automated check, not a problem with the submission.\n\n- T031 (Figure 1: AMEs of higher education dropout (vs. Abitur only) with 95% CIs, by experiment (FE vs. FS) and occupational field, with Wald-test p-values)\n- T055 (Figure 2: AMEs of Turkish vs. German name with 95% CIs, by experiment (FE vs. FS) and occupational field, with Wald-test p-values)",
+      "targets": [
+        "T031",
+        "T055"
+      ],
+      "source_hash": "58c255594c76c988"
+    },
+    {
+      "id": "RC-D-001",
+      "severity": "NOTE",
+      "category": "Descriptive",
+      "title": "Descriptive (advisory): 2 discrepancies affecting 7 of 10 analyses (2 shared by several analyses, 0 specific to one analysis); 2 consistent; 1 not found in code (6 additional code observations).",
+      "status": "open",
+      "detail": "2 discrepancies affecting 7 of 10 analyses (2 shared by several analyses, 0 specific to one analysis); 2 consistent; 1 not found in code (6 additional code observations).\n\nOpt-in LLM-assisted descriptive reproducibility check comparing the paper's methods narrative against the authors' scripts in inputs/ along the seven dimensions of Cummins, Elson & DeVito (2026). Decision support for a human reviewer; does not alter comparison.json, verdict.json, or interpretation.json, and is not peer review or a certificate of scientific validity.\n\nModel: claude-opus-5-5.",
+      "source_hash": "457834d948417c61"
+    },
+    {
+      "id": "RC-R-REV2-1",
+      "severity": "NOTE",
+      "category": "Recreation / revision 2 (correction)",
+      "title": "Recreation corrected its own coding error: T021/T022 now report the gap as b - o (positive), as the sentence does; the value is unchanged apart from its sign.",
+      "status": "open",
+      "detail": "Revision 2, basis 'correction', 2 results affected.\n\nT021/T022 now report the gap as b - o (positive), as the sentence does; the value is unchanged apart from its sign. Table 1 itself prints Delta o-b = -0.115/-0.116.",
+      "targets": [
+        "T021",
+        "T022"
+      ],
+      "source_hash": "4242efcf42560d69"
+    }
+  ],
+  "summary_counts": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 4,
+    "P3": 3,
+    "NOTE": 5,
+    "total": 12
+  },
+  "reports": [
+    "ReproCrowd check/original_code/report.html",
+    "ReproCrowd check/recreation/report.html"
+  ],
+  "copied_files": [
+    "original_code/report.html",
+    "original_code/descriptive.json",
+    "original_code/evidence/execution.json",
+    "original_code/outputs/figures/T031.png",
+    "original_code/outputs/figures/T055.png",
+    "original_code/verdict.json",
+    "recreation/report.html",
+    "recreation/evidence/execution.json",
+    "recreation/outputs/figures/T031.png",
+    "recreation/outputs/figures/T055.png"
+  ],
+  "dead_links": [
+    "original_code/report.html -> interpretation.json",
+    "original_code/report.html -> llm-calls/interpretation-20270101T232043-c2d2/prompt.txt",
+    "original_code/report.html -> ports/01_dataprep_significance.R",
+    "original_code/report.html -> ports/02_descriptives.R",
+    "original_code/report.html -> ports/03_models.R",
+    "original_code/report.html -> ports/04_robustness.R",
+    "original_code/report.html -> ports/reanalysis.R",
+    "recreation/report.html -> evidence/run.log"
+  ],
+  "generated_summaries": {
+    "ReproCrowd check/original_code/report.html": "Computational: Partially reproduced (Judged by AI): 59 of 60 checked results reproduced, 1 did not, 2 not checked (1 of those 1 only in sign convention). Descriptive (advisory): 2 discrepancies affecting 7 of 10 analyses (2 shared by several analyses, 0 specific to one analysis); 2 consistent; 1 not found in code (6 additional code observations).",
+    "ReproCrowd check/recreation/report.html": "Recreation: first attempt (partly blinded): 51 of 60 matched (4 more close, but not matching); after 1 informed revision: 57 of 60 matched (3 more close, but not matching)."
+  },
+  "comparison_only": "Run on 1–2 January 2027 to compare ReproCrowd with ReproAI; not part of the editorial assessment."
+}
