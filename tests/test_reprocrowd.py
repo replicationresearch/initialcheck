@@ -301,6 +301,15 @@ class ReproCrowdTests(ToolTest):
         with self.assertRaisesRegex(SystemExit, "heading row"):
             self.run_import(folder)
 
+    def test_descriptive_line_gives_counts_when_reprocrowd_dropped_its_summary(self):
+        folder = self.paper()
+        self.edit(folder, "descriptive.json", lambda d: d.update(
+            summary="Only verified findings are shown.", counts={"consistent": 1, "differs": 2, "unclear": 0}))
+        out, reg = self.run_import(folder)
+        line = next(f["title"] for f in reg["findings"] if f["id"] == "RC-D-001")
+        self.assertIn("1 consistent with the code, 2 different.", line)
+        self.assertNotIn("Only verified", line)
+
     def test_failed_scripts_are_named_with_their_error(self):
         folder = self.paper()
         self.edit(folder, "verdict.json", lambda d: d.update(required_scripts=2, failed_required_scripts=1))

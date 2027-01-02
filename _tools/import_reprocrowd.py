@@ -774,6 +774,12 @@ def map_descriptive(pkg, reg, checks):
     coverage = desc.get("coverage") or {}
     provenance = desc.get("provenance") or {}
     summary = first_sentence(desc.get("summary"), 300)
+    if summary.startswith("Only verified findings"):  # ReproCrowd dropped unverified findings, and its counts with them
+        words = {"consistent": "consistent with the code", "differs": "different", "not_found_in_code": "not found in the code",
+                 "unclear": "unclear"}
+        parts = [f"{counts[k]} {word}" for k, word in words.items() if counts.get(k)]
+        summary = (f"{plural(len(analyses), 'reported analysis', 'reported analyses')}: {', '.join(parts)}. "
+                   "Findings that ReproCrowd could not verify are left out.")
     detail = [summary, desc.get("advisory_notice") or "Advisory model assessment.",
               "Model: " + str(provenance.get("model_used") or provenance.get("model") or "not recorded") + "."]
     if coverage.get("complete") is False:
