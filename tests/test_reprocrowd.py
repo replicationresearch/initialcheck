@@ -471,7 +471,6 @@ class ReproCrowdTests(ToolTest):
     def test_stale_parts_are_not_used(self):
         folder = self.paper()
         pkg = folder / "original_code"
-        write(pkg / "interpretation.json", {"scope_and_limitations": [{"topic": "Main results", "target_ids": ["T001"]}]})
         write(pkg / "report.html", '<section id="descriptive-reproducibility" class="ai stale"></section>'
                                    '<section id="interpretive-assessment" class="ai stale"></section>')
         write(pkg / "evidence" / "execution.json", {"stale": ["inputs/a.csv"], "results_match_run": True})
@@ -480,7 +479,6 @@ class ReproCrowdTests(ToolTest):
             out, reg = self.run_import(folder)
         self.by_title(reg, "Descriptive check: out of date")
         self.assertFalse(reg["checks"]["descriptive"]["assessed"])
-        self.assertIsNone(reg["main_results_suggested"])
         self.assertIn("marks this run as out of date", self.by_title(reg, "Computational: Partially")["detail"])
         self.assertIn("warning: original_code is out of date", printed.getvalue())
 
@@ -535,21 +533,30 @@ class ReproCrowdTests(ToolTest):
                 self.assertEqual(found["severity"], severity)
                 self.assertIn("1 of 200 selected results were checked", found["detail"])
 
-    def test_interpretation_suggests_main_results(self):
+    def test_main_claims_suggest_main_results(self):
         folder = self.paper()
         self.assertIsNone(self.run_import(folder)[1]["main_results_suggested"])
-        pkg = rc.find_packages([folder])["original_code"]
-        write(pkg / "interpretation.json", {"scope_and_limitations": [
-            {"topic": "Runtime", "target_ids": ["T009"]}, {"topic": "Main results", "target_ids": ["T002", "T001", "p1-recreation:T003"]}]})
+        page = rc.find_packages([folder])["original_code"] / "report.html"
+        before = page.read_text(encoding="utf-8")
+        section = ('<section id="main-claims"><h2>Main claims</h2><p class="prose">A model chose them.%s</p>'
+                   '<div class="ep claim"><p><q>A &amp; B differ.</q> <span><a href="#passage-x">x</a></span></p>'
+                   '<p><b>Directly supported by</b></p><ul><li><a href="#target-T002">T002</a></li><li><a href="#target-T001">T001</a></li></ul>'
+                   '<details><summary>Related results (1)</summary><ul><li><a href="#target-T009">T009</a></li></ul></details></div>'
+                   '<div class="ep claim"><p><q>C holds.</q></p><p><b>No number in the paper was found that directly supports this claim.</b></p></div></section>')
+        page.write_text(before + section % "", encoding="utf-8")
         printed = io.StringIO()
         with redirect_stdout(printed):
             out, reg = self.run_import(folder)
-        self.assertIn("suggests --main T001,T002", printed.getvalue())
+        self.assertIn("suggest --main T001,T002", printed.getvalue())
+        self.assertIn("T001, T002: A & B differ.", printed.getvalue())
+        self.assertIn("no result supports this directly: C holds.", printed.getvalue())
         self.assertEqual((reg["main_results"], reg["main_results_suggested"]), (None, ["T001", "T002"]))  # not applied
+        page.write_text(before + section % " The targets or the text have changed since the claims were found.", encoding="utf-8")
+        self.assertIsNone(self.run_import(folder)[1]["main_results_suggested"])
 
-    def test_prompt_copy_fits_the_import(self):
+    def test_prompt_copy_has_the_placeholders(self):
         text = (Path(rc.__file__).parent / "prompts" / "reprocrowd_interpretation.md").read_text(encoding="utf-8")
-        for part in ("$citation_sources", "$instructions", "$schema", "$context", "the topic “Main results”"):
+        for part in ("$citation_sources", "$instructions", "$schema", "$context"):
             self.assertEqual(text.count(part), 1, part)
 
     def test_import_again_keeps_ids_and_closures(self):

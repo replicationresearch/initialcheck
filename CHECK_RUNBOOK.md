@@ -415,13 +415,12 @@ rc paper show "submission_tmp\<submission-id>\r2-<submission-id>"
   missing package, install it with `rc install-deps <package>-original-code --r <name>` and give
   the check a second pass.
 - `rc interpret run` asks a model which deviations matter for the paper's
-  conclusions and which results are its main results. It uses our copy of
+  conclusions. It uses our copy of
   ReproCrowd's prompt (`_tools\prompts\`). Run it after the three
   checks, and again if one of them is repeated. The assessment is advisory and
   becomes part of the report. The automated workflow never runs it. The desktop
   app cannot take another prompt: run this command, or choose the audience
-  **Reviewers** there and paste "Name the main results" from our prompt under
-  **Additional instructions**.
+  **Reviewers** there.
 - `--allow-execution` lets ReproCrowd install packages and run the code, and lets
   it apply its own repairs and translations without review. They are disclosed
   in the report and lead to verdicts such as "Reproduced (with changes that may
@@ -441,9 +440,13 @@ rc paper show "submission_tmp\<submission-id>\r2-<submission-id>"
 ```
 `--main` names the paper's **main results** with their IDs from the report: the
 results behind the claims in title, abstract and conclusion. Step 4c rates them
-more strictly than the rest. Import once without `--main`: this shows the ones that
-the interpretation (Step 3) suggests. Check them against the paper, correct the list
-and import again with `--main`. Use `--main none` if no main result is among the
+more strictly than the rest. Import once without `--main`: this shows the paper's
+main claims as ReproCrowd found them, each with the results that directly support it
+(section "Main claims" of the report). A model chose them. Check them against the
+title, abstract and conclusion: look for claims that are missing or that no result
+supports, and for results that are not main. Correct the list and import again with
+`--main`. If no claims are shown, run `rc main-claims find <package>-original-code` and
+regenerate the report, or name the results yourself. Use `--main none` if no main result is among the
 selected ones, and say so in the assessment. The release check fails until the main
 results are named. Later imports keep the list.
 

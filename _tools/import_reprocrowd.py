@@ -24,8 +24,8 @@ as recorded ("Judged by AI" unless a person endorsed it). Severities follow
 CHECK_RUNBOOK.md Step 4c (see ``SEVERITY`` and ``MAIN_SEVERITY``). That table
 treats main results differently, and only a reader of the paper knows which
 results are main, so name them with ``--main``. ``check_release.py`` asks for it.
-ReproCrowd's interpretation, run with ``_tools/prompts/reprocrowd_interpretation.md``,
-suggests them. The import shows the suggestion but does not apply it.
+ReproCrowd's list of main claims (``rc main-claims``) suggests them. The import shows
+each claim with its results but does not apply the suggestion.
 
 A result whose only difference is its sign is a low-severity note, never a
 failure, when it is a contrast (the result is described as "A vs B", a contrast or a
@@ -44,6 +44,7 @@ Usage:
 import argparse
 import datetime
 import hashlib
+import html
 import json
 import re
 import shutil
@@ -232,16 +233,22 @@ def stale_parts(pkg):
     return parts
 
 
-def suggested_main(pkg):
-    """The main results that ReproCrowd's interpretation names, or None if it names none (see _tools/prompts)."""
-    if not pkg or "interpretive-assessment" in stale_parts(pkg):
+def main_claims(pkg):
+    """The paper's main claims as the report lists them (ReproCrowd's ``main-claims``), with the IDs of the results that
+    directly support each: [(quote, [IDs])]. None if the report has no such list or marks it as outdated."""
+    page = pkg / "report.html" if pkg else None
+    if not page or not page.is_file():
         return None
-    notes = (read_json(pkg / "interpretation.json") or {}).get("scope_and_limitations") or []
-    for note in notes:
-        if str(note.get("topic") or "").strip().lower() == "main results":
-            # IDs of another package (a linked Recreation) carry a prefix; --main takes this package's own
-            return sorted({t for t in note.get("target_ids") or [] if re.fullmatch(r"T\d+", str(t))})
-    return None
+    section = re.search(r'<section id="main-claims">(.*?)</section>', page.read_text(encoding="utf-8"), re.S)
+    if not section or "have changed since the claims were found" in section[1]:
+        return None
+    claims = []
+    for block in section[1].split('<div class="ep claim">')[1:]:
+        quote = re.search(r"<q>(.*?)</q>", block, re.S)
+        direct = re.search(r"Directly supported by</b></p><ul>(.*?)</ul>", block, re.S)
+        ids = re.findall(r'href="#target-(T\d+)"', direct[1]) if direct else []
+        claims.append((html.unescape(re.sub(r"<[^>]+>", "", quote[1])).strip() if quote else "", sorted(set(ids))))
+    return claims or None
 
 
 def engine_version(packages):
@@ -1032,6 +1039,7 @@ def build_register(packages, package_name="", title="", main=None, version="", p
     map_computational(packages.get("original_code"), reg, checks, main)
     map_descriptive(packages.get("original_code"), reg, checks)
     map_recreation(packages.get("recreation"), reg, checks)
+    claims = main_claims(packages.get("original_code"))
     findings, notes = carry_over((previous or {}).get("findings") or [], reg.findings)
     findings.sort(key=lambda f: SEVERITY_ORDER.index(f["severity"]) if f.get("severity") in SEVERITY_ORDER else 0)
     counts = {s: sum(f.get("severity") == s for f in findings) for s in SEVERITY_ORDER}
@@ -1053,7 +1061,7 @@ def build_register(packages, package_name="", title="", main=None, version="", p
         "rules": "ReproCrowd verdict, comparison, attempts and descriptive policies as recorded in each file; "
                  "severities from _tools/import_reprocrowd.py",
         "main_results": main,
-        "main_results_suggested": suggested_main(packages.get("original_code")),
+        "main_results_suggested": None if claims is None else sorted({t for _, ids in claims for t in ids}),
         "checks": checks,
         "findings": findings,
         "summary_counts": counts,
@@ -1124,7 +1132,9 @@ def main(argv=None):
         print("  to do: name the main results with --main (or --main none), so that Step 4c can be applied")
     suggested = register["main_results_suggested"]
     if suggested is not None and suggested != main_results:
-        print(f"  ReproCrowd's interpretation suggests --main {','.join(suggested) or 'none'}; check it against the paper")
+        print(f"  ReproCrowd's main claims suggest --main {','.join(suggested) or 'none'}; check them against the paper:")
+        for quote, ids in main_claims(packages.get("original_code")) or []:
+            print(f"    {', '.join(ids) or 'no result supports this directly'}: {quote}")
     for key in kept:
         print(f"  note: summaries.json keeps its existing line for {key}; it differs from the headline above "
               "(clear it to take the new one)")

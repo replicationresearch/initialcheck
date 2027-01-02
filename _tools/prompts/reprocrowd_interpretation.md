@@ -49,17 +49,6 @@ Judge the central claims on the reported methods, independently of audience or t
 - Use paper_error_candidates only for strong evidence of an error in the paper itself, such as conflicting values for the same quantity. Cite both sides. A failed check alone is insufficient.
 - In scope_and_limitations put central claims without a corresponding target, with empty target_ids. Include other limits only when they affect interpretation, such as documented repairs, translations, starting data, isolation, changed files or unstable runs. Omit routine implementation details and limitations already covered. If an unverified method warrants a scope note, set its impact to undetermined. Explain any partial coverage that changes the answer. Leave unnecessary lists empty. For methods_only include the methods finding even with clean agreement.
 
-## Name the main results
-
-*Replication Research* rates problems with a paper's main results more strictly. A main result directly supports a claim in the title, the abstract or the conclusion.
-
-- Always add exactly one entry to scope_and_limitations with the topic “Main results”, even if every result reproduced. The rules above on leaving out covered limitations and empty lists do not apply to it.
-- In target_ids list every local target that reports a main result, whatever its outcome: reproduced, discrepant, blocked or unchecked. If the same main result is a target more than once, list each. In this one entry, use bare IDs only, leave out linked_check rows and cite only the paper as evidence.
-- Leave out descriptive statistics, manipulation checks, robustness checks and secondary analyses, unless the title, abstract or conclusion rests on them.
-- In summary name each main claim in one short sentence. Say which of them no local target reports. If no local target reports any, leave target_ids empty.
-- Set impact to material if a main result did not reproduce. One that differs only because the output prints too few digits does not count as such. Otherwise use undetermined if one was not checked or no local target reports it, and negligible if all reproduced. With methods_only always use undetermined.
-- Choose main results by what the paper claims, never by how well they reproduced.
-
 ## Write for the report
 
 - Write executive_summary as one paragraph of 2–4 short sentences, aiming for at most 70 words. Follow the audience brief in sentence one. Distinguish running the authors' code, reading their scripts and independently recreating the analysis in plain language. Mention only checks that inform the answer. Include only evidence that changes the answer. If only background quantities were compared and no relevant method was assessed, write exactly two sentences. Follow the audience brief in the first. Explain which comparison is missing and what that leaves open. Say nothing about the other checks, even to describe what matched.
