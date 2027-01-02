@@ -3,14 +3,11 @@
 `reprocrowd_interpretation.md` is *Replication Research*'s copy of ReproCrowd's
 [interpretation prompt](https://github.com/forrtproject/reprocrowd-app/blob/main/backend/src/reprocrowd/prompts/interpretation.md)
 with its [brief for reviewers](https://github.com/forrtproject/reprocrowd-app/blob/main/backend/src/reprocrowd/prompts/interpretation_reviewers.md),
-both taken at `99690bbd`. CHECK_RUNBOOK.md Step 3 runs it.
+both taken at `bd74f81c`. CHECK_RUNBOOK.md Step 3 runs it.
 
-**Our changes:** under "Ground each finding", an example of how to cite results of
-a linked check, because ReproCrowd often rejected answers without it; and the
-section "Name the main results". The answer is a scope note
-with the topic `Main results`, which `_tools/import_reprocrowd.py` reads. Keep that
-topic and the placeholders `$citation_sources`, `$instructions`, `$schema` and
-`$context`.
+**Our change:** under "Ground each finding", an example of how to cite results of
+a linked check, because ReproCrowd often rejected answers without it. Keep the
+placeholders `$citation_sources`, `$instructions`, `$schema` and `$context`.
 
 When the ReproCrowd version changes (Step 3), compare our copy with the prompt and
 the brief of that version and take over what changed.

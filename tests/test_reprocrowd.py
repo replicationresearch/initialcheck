@@ -255,6 +255,73 @@ class ReproCrowdTests(ToolTest):
         self.assertEqual([f["targets"] for f in reg["findings"] if f["title"].startswith("Did not reproduce")],
                          [["T012"]])
 
+    def edit(self, folder, name, change):
+        path = folder / "original_code" / name
+        data = json.loads(path.read_text())
+        change(data)
+        write(path, data)
+
+    def test_last_digit_differences_are_low(self):
+        """Cut-off digits and rounded limits are P3; real differences, whole numbers and main results are not."""
+        cases = {"T101": ("6.3", "6.367"), "T102": ("< 1.71", "1.7103"), "T103": ("52.8 %", "52.9"),
+                 "T104": ("19", "19.6"), "T105": ("-0.21", "-0.1"), "T106": ("0.085", "0.0855"), "T107": ("0.45", "n/a")}
+        folder = self.paper()
+        self.edit(folder, "verdict.json", lambda d: d["claims"].extend(
+            claim(t, "failed_verification", reason="Did not reproduce.", observed_raw=raw) for t, (_, raw) in cases.items()))
+        self.edit(folder, "comparison.json", lambda d: d["rows"].extend(
+            row(t, "deviation", paper, raw, "Some estimate") for t, (paper, raw) in cases.items()))
+        out, reg = self.run_import(folder)
+        near = self.by_title(reg, "Check rounding: 3 results less than one unit of the last digit off")
+        self.assertEqual((near["severity"], near["targets"]), ("P3", ["T101", "T102", "T106"]))
+        single = [f["targets"][0] for f in reg["findings"] if f["title"].startswith("Did not reproduce")]
+        self.assertTrue({"T103", "T104", "T105", "T107"} <= set(single))
+        out, reg = self.run_import(folder, "--main", "T101")
+        main = next(f for f in reg["findings"] if f.get("targets") == ["T101"])
+        self.assertEqual(main["severity"], "P1")
+
+    def test_verdict_is_low_when_only_rounding_fails(self):
+        def only_rounding(d):
+            for c in d["claims"]:
+                if c["target_id"] in ("T002", "T012"):
+                    c["reason"] = "Differs at the precision the output prints: only the tie could round to the paper's value."
+        folder = self.paper()
+        self.edit(folder, "verdict.json", only_rounding)
+        severity = lambda *args: next(f["severity"] for f in self.run_import(folder, *args)[1]["findings"]
+                                      if f["id"] == "RC-C-001")
+        self.assertEqual(severity(), "P3")
+        self.assertEqual(severity("--main", "none"), "P2")
+
+    def test_results_read_from_the_heading_row_stop_the_import(self):
+        folder = self.paper()
+        mapping = {"target_id": "T002", "kind": "csv_cell", "selector": {"row": 1, "col": "mean"}}
+        write(folder / "original_code" / "original_code.json", {"mappings": [mapping]})
+        self.run_import(folder)
+        mapping["selector"]["row"] = 0
+        write(folder / "original_code" / "original_code.json", {"mappings": [mapping]})
+        with self.assertRaisesRegex(SystemExit, "heading row"):
+            self.run_import(folder)
+
+    def test_descriptive_line_gives_counts_when_reprocrowd_dropped_its_summary(self):
+        folder = self.paper()
+        self.edit(folder, "descriptive.json", lambda d: d.update(
+            summary="Only verified findings are shown.", counts={"consistent": 1, "differs": 2, "unclear": 0}))
+        out, reg = self.run_import(folder)
+        line = next(f["title"] for f in reg["findings"] if f["id"] == "RC-D-001")
+        self.assertIn("1 consistent with the code, 2 different.", line)
+        self.assertNotIn("Only verified", line)
+
+    def test_failed_scripts_are_named_with_their_error(self):
+        folder = self.paper()
+        self.edit(folder, "verdict.json", lambda d: d.update(required_scripts=2, failed_required_scripts=1))
+        self.edit(folder, "evidence/execution.json", lambda d: d.update(entrypoints=[
+            {"id": "E01", "path": "inputs/a/main.R", "status": "succeeded"},
+            {"id": "E02", "path": "inputs/a/tables.R", "status": "failed", "error": "there is no package called 'x'"}]))
+        out, reg = self.run_import(folder)
+        found = self.by_title(reg, "1 required script failed")
+        text = json.dumps(found)
+        self.assertIn("tables.R: there is no package called 'x'", text)
+        self.assertNotIn("main.R", text)
+
     def test_every_package_status(self):
         expected = {"failed_reproduction": "P1", "partial_reproduction": "P2", "blocked": "P2",
                     "inconclusive": "P2", "stale_or_invalid": "P2"}
@@ -404,7 +471,6 @@ class ReproCrowdTests(ToolTest):
     def test_stale_parts_are_not_used(self):
         folder = self.paper()
         pkg = folder / "original_code"
-        write(pkg / "interpretation.json", {"scope_and_limitations": [{"topic": "Main results", "target_ids": ["T001"]}]})
         write(pkg / "report.html", '<section id="descriptive-reproducibility" class="ai stale"></section>'
                                    '<section id="interpretive-assessment" class="ai stale"></section>')
         write(pkg / "evidence" / "execution.json", {"stale": ["inputs/a.csv"], "results_match_run": True})
@@ -413,7 +479,6 @@ class ReproCrowdTests(ToolTest):
             out, reg = self.run_import(folder)
         self.by_title(reg, "Descriptive check: out of date")
         self.assertFalse(reg["checks"]["descriptive"]["assessed"])
-        self.assertIsNone(reg["main_results_suggested"])
         self.assertIn("marks this run as out of date", self.by_title(reg, "Computational: Partially")["detail"])
         self.assertIn("warning: original_code is out of date", printed.getvalue())
 
@@ -468,21 +533,30 @@ class ReproCrowdTests(ToolTest):
                 self.assertEqual(found["severity"], severity)
                 self.assertIn("1 of 200 selected results were checked", found["detail"])
 
-    def test_interpretation_suggests_main_results(self):
+    def test_main_claims_suggest_main_results(self):
         folder = self.paper()
         self.assertIsNone(self.run_import(folder)[1]["main_results_suggested"])
-        pkg = rc.find_packages([folder])["original_code"]
-        write(pkg / "interpretation.json", {"scope_and_limitations": [
-            {"topic": "Runtime", "target_ids": ["T009"]}, {"topic": "Main results", "target_ids": ["T002", "T001", "p1-recreation:T003"]}]})
+        page = rc.find_packages([folder])["original_code"] / "report.html"
+        before = page.read_text(encoding="utf-8")
+        section = ('<section id="main-claims"><h2>Main claims</h2><p class="prose">A model chose them.%s</p>'
+                   '<div class="ep claim"><p><q>A &amp; B differ.</q> <span><a href="#passage-x">x</a></span></p>'
+                   '<p><b>Directly supported by</b></p><ul><li><a href="#target-T002">T002</a></li><li><a href="#target-T001">T001</a></li></ul>'
+                   '<details><summary>Related results (1)</summary><ul><li><a href="#target-T009">T009</a></li></ul></details></div>'
+                   '<div class="ep claim"><p><q>C holds.</q></p><p><b>No number in the paper was found that directly supports this claim.</b></p></div></section>')
+        page.write_text(before + section % "", encoding="utf-8")
         printed = io.StringIO()
         with redirect_stdout(printed):
             out, reg = self.run_import(folder)
-        self.assertIn("suggests --main T001,T002", printed.getvalue())
+        self.assertIn("suggest --main T001,T002", printed.getvalue())
+        self.assertIn("T001, T002: A & B differ.", printed.getvalue())
+        self.assertIn("no result supports this directly: C holds.", printed.getvalue())
         self.assertEqual((reg["main_results"], reg["main_results_suggested"]), (None, ["T001", "T002"]))  # not applied
+        page.write_text(before + section % " The targets or the text have changed since the claims were found.", encoding="utf-8")
+        self.assertIsNone(self.run_import(folder)[1]["main_results_suggested"])
 
-    def test_prompt_copy_fits_the_import(self):
+    def test_prompt_copy_has_the_placeholders(self):
         text = (Path(rc.__file__).parent / "prompts" / "reprocrowd_interpretation.md").read_text(encoding="utf-8")
-        for part in ("$citation_sources", "$instructions", "$schema", "$context", "the topic “Main results”"):
+        for part in ("$citation_sources", "$instructions", "$schema", "$context"):
             self.assertEqual(text.count(part), 1, part)
 
     def test_import_again_keeps_ids_and_closures(self):

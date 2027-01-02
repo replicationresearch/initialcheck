@@ -305,7 +305,7 @@ and make sure it finishes before spending time on the other two.
 | **Recreation** | Rebuilds the analysis from the paper's methods and the shared raw data, without the authors' code. The first attempt is written blind (the reported results are hidden from it). Informed revisions then see the comparison and must give a reason for every change. The question is whether a consistent, justifiable reading of the methods yields the reported results. | `recreation\report.html`, `recreation\attempts.json` |
 
 **ReproCrowd version.** Use commit
-[`99690bbd`](https://github.com/forrtproject/reprocrowd-app/commit/99690bbd4a25657c8c3a6e2a96a8a2bca9b754b7)
+[`bd74f81c`](https://github.com/forrtproject/reprocrowd-app/commit/bd74f81c2516afd83e72dad5ad488f69768ee02e)
 (version 0.2.0) from a checkout. The latest release (0.1.1) is too old, so the
 desktop app can be used only once 0.2.0 or later is released. Before moving to
 another version, compare its interpretation prompt with our copy
@@ -383,14 +383,44 @@ rc paper show "submission_tmp\<submission-id>\r2-<submission-id>"
 - `rc paper run` exits with code 3 when a check pauses for a decision (e.g. a
   set-up question). See why with `rc paper show` or in the desktop app, resolve
   it, and run the same command again: it reuses finished work.
+- **If required scripts failed**, read the error in the report first. ReproCrowd stops
+  after three repair attempts, so a package it installed too late can leave every result
+  unchecked. Give it a second pass with three more attempts, then repeat Descriptive and the
+  interpretation: `rc automation discard r2-<submission-id>-original-code`, then
+  `rc automation start r2-<submission-id>-original-code --allow-execution`. Ask the authors
+  only about errors that remain and come from their code.
+- If the authors pinned old Python packages that do not install, start ReproCrowd with an older
+  Python first on the `PATH` (for example a `uv venv --python 3.9` with their requirements
+  installed), then give the check a second pass.
+- If the import stops because results were read from the heading row of an output table,
+  ReproCrowd compared many results with the wrong row. Give the check a second pass.
+- ReproCrowd stops a run after two hours. For slow analyses, set `timeout_s` under `[run]` in its
+  configuration file, and run only one such submission at a time.
+- If a script stops because it cannot find an image that the authors did share, ReproCrowd set the
+  image aside as an old result. Save the settings (`rc original-code get <package> > spec.json`),
+  take the image out of `quarantine_preexisting`, load them again (`rc original-code set <package>
+  spec.json`) and give the check a second pass.
+- If a check pauses with `verbatim_overlap`, the description of a result or step repeats 12 or
+  more words of the paper. List the affected ones with `rc target verbatim <package>` or
+  `rc action verbatim <package>`, reword them without changing their meaning
+  (`rc target edit <package> T001 --set "description=…"`, `rc action edit <package> A01 --set
+  "summary=…"`), and run the check again. Steps such as `L01` cannot be edited: there, a long
+  data file name repeats the paper's words, so start again with a short file name.
+- Keep your own ReproCrowd configuration file (if you use one) in a folder that does not contain
+  the ReproCrowd checkout. Scripts may not read that folder, so otherwise every script fails with
+  `Operation not permitted`.
+- Quarto and R Markdown documents do not see packages in your personal R library, even when
+  ReproCrowd reports them as installed. Start ReproCrowd with the environment variable `R_LIBS`
+  set to that library (`Rscript -e ".libPaths()"` shows it). If a document still stops at a
+  missing package, install it with `rc install-deps <package>-original-code --r <name>` and give
+  the check a second pass.
 - `rc interpret run` asks a model which deviations matter for the paper's
-  conclusions and which results are its main results. It uses our copy of
+  conclusions. It uses our copy of
   ReproCrowd's prompt (`_tools\prompts\`). Run it after the three
   checks, and again if one of them is repeated. The assessment is advisory and
   becomes part of the report. The automated workflow never runs it. The desktop
   app cannot take another prompt: run this command, or choose the audience
-  **Reviewers** there and paste "Name the main results" from our prompt under
-  **Additional instructions**.
+  **Reviewers** there.
 - `--allow-execution` lets ReproCrowd install packages and run the code, and lets
   it apply its own repairs and translations without review. They are disclosed
   in the report and lead to verdicts such as "Reproduced (with changes that may
@@ -410,9 +440,13 @@ rc paper show "submission_tmp\<submission-id>\r2-<submission-id>"
 ```
 `--main` names the paper's **main results** with their IDs from the report: the
 results behind the claims in title, abstract and conclusion. Step 4c rates them
-more strictly than the rest. Import once without `--main`: this shows the ones that
-the interpretation (Step 3) suggests. Check them against the paper, correct the list
-and import again with `--main`. Use `--main none` if no main result is among the
+more strictly than the rest. Import once without `--main`: this shows the paper's
+main claims as ReproCrowd found them, each with the results that directly support it
+(section "Main claims" of the report). A model chose them. Check them against the
+title, abstract and conclusion: look for claims that are missing or that no result
+supports, and for results that are not main. Correct the list and import again with
+`--main`. If no claims are shown, run `rc main-claims find <package>-original-code` and
+regenerate the report, or name the results yourself. Use `--main none` if no main result is among the
 selected ones, and say so in the assessment. The release check fails until the main
 results are named. Later imports keep the list.
 

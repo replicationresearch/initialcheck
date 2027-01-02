@@ -24,8 +24,8 @@ as recorded ("Judged by AI" unless a person endorsed it). Severities follow
 CHECK_RUNBOOK.md Step 4c (see ``SEVERITY`` and ``MAIN_SEVERITY``). That table
 treats main results differently, and only a reader of the paper knows which
 results are main, so name them with ``--main``. ``check_release.py`` asks for it.
-ReproCrowd's interpretation, run with ``_tools/prompts/reprocrowd_interpretation.md``,
-suggests them. The import shows the suggestion but does not apply it.
+ReproCrowd's list of main claims (``rc main-claims``) suggests them. The import shows
+each claim with its results but does not apply the suggestion.
 
 A result whose only difference is its sign is a low-severity note, never a
 failure, when it is a contrast (the result is described as "A vs B", a contrast or a
@@ -44,6 +44,7 @@ Usage:
 import argparse
 import datetime
 import hashlib
+import html
 import json
 import re
 import shutil
@@ -59,10 +60,12 @@ SOURCE = "ReproCrowd reproducibility"
 SEVERITY = {
     "verdict_failed": "P1",           # Computational verdict: did not reproduce
     "verdict_partial": "P2",          # Computational verdict: partially reproduced
+    "verdict_rounding": "P3",         # partially reproduced, but every failure is a small rounding difference
     "verdict_reproduced": "NOTE",
     "verdict_not_assessed": "P2",     # no verdict, blocked, inconclusive, stale: the priority check is missing
     "script_failed": "P1",            # a required author script failed
     "result_failed": "P2",            # a reported result did not reproduce
+    "last_digit": "P3",               # less than one unit of the last printed decimal away from the paper's value
     "rounding_tie": "P3",             # the output prints too few digits; only a boundary value rounds to the paper's
     "different_specification": "P2",  # code computes it differently from the paper
     "not_computed": "P3",             # the paper reports a value no script computes or prints
@@ -230,16 +233,22 @@ def stale_parts(pkg):
     return parts
 
 
-def suggested_main(pkg):
-    """The main results that ReproCrowd's interpretation names, or None if it names none (see _tools/prompts)."""
-    if not pkg or "interpretive-assessment" in stale_parts(pkg):
+def main_claims(pkg):
+    """The paper's main claims as the report lists them (ReproCrowd's ``main-claims``), with the IDs of the results that
+    directly support each: [(quote, [IDs])]. None if the report has no such list or marks it as outdated."""
+    page = pkg / "report.html" if pkg else None
+    if not page or not page.is_file():
         return None
-    notes = (read_json(pkg / "interpretation.json") or {}).get("scope_and_limitations") or []
-    for note in notes:
-        if str(note.get("topic") or "").strip().lower() == "main results":
-            # IDs of another package (a linked Recreation) carry a prefix; --main takes this package's own
-            return sorted({t for t in note.get("target_ids") or [] if re.fullmatch(r"T\d+", str(t))})
-    return None
+    section = re.search(r'<section id="main-claims">(.*?)</section>', page.read_text(encoding="utf-8"), re.S)
+    if not section or "have changed since the claims were found" in section[1]:
+        return None
+    claims = []
+    for block in section[1].split('<div class="ep claim">')[1:]:
+        quote = re.search(r"<q>(.*?)</q>", block, re.S)
+        direct = re.search(r"Directly supported by</b></p><ul>(.*?)</ul>", block, re.S)
+        ids = re.findall(r'href="#target-(T\d+)"', direct[1]) if direct else []
+        claims.append((html.unescape(re.sub(r"<[^>]+>", "", quote[1])).strip() if quote else "", sorted(set(ids))))
+    return claims or None
 
 
 def engine_version(packages):
@@ -310,6 +319,29 @@ def target_number(tid):
 
 #: ReproCrowd's reason when a value printed to fewer digits could match only at a rounding boundary.
 ROUNDING_TIE = "differs at the precision the output prints"
+
+
+def read_from_heading(pkg):
+    """Results mapped to row 0 of a CSV/TSV file by column name: row 0 is the heading, so the row count is off by one."""
+    mappings = (read_json(pkg / "original_code.json") or {}).get("mappings") or []
+    return sorted(m.get("target_id") for m in mappings if isinstance(m, dict) and m.get("kind") in ("csv_cell", "tsv_cell")
+                  and (m.get("selector") or {}).get("row") == 0 and isinstance(m["selector"].get("col"), str)
+                  and m.get("target_id"))
+
+
+def last_digit(row, claim):
+    """True if the code's value is less than one unit of the paper's last printed decimal away, as when a value was cut
+    off instead of rounded or a limit ("< 1.71" for 1.7103) was rounded. Whole numbers never count: 19 is not 20."""
+    paper = re.fullmatch(r"\s*[<>≤≥=]*\s*([-−]?\d*\.(\d+))\s*%?\s*", str((row or {}).get("expected_text") or ""))
+    try:
+        code = float(str(claim.get("observed_raw")).strip().rstrip("%"))
+    except ValueError:
+        return False
+    if not paper:
+        return False
+    return abs(code - float(paper.group(1).replace("−", "-"))) < 10 ** -len(paper.group(2)) * (1 - 1e-6)
+
+
 #: ReproCrowd's note when the code prints a contrast the other way round from the paper.
 REVERSED_NOTE = "prints this contrast the other way round"
 CONTRAST_WORDS = re.compile(r"\bvs\b|\bversus\b|\bcontrasts?\b|\bdifferences?\b|\bcompared (?:with|to)\b|"
@@ -488,6 +520,12 @@ def map_computational(pkg, reg, checks, main=None):
     if unknown:
         raise SystemExit(f"--main: {', '.join(unknown)} not among the results of this package "
                          "(use the IDs in the report, e.g. T001)")
+    misread = read_from_heading(pkg)
+    if misread:
+        raise SystemExit(f"{plural(len(misread), 'result')} ({', '.join(misread[:5])}{', ...' if len(misread) > 5 else ''}) "
+                         "read from the heading row of an output table. ReproCrowd's assistant probably counted rows "
+                         "without the heading, so other results come from the wrong row too and the verdict is not "
+                         "usable. Give the Computational check a second pass (CHECK_RUNBOOK.md Step 3) and import again.")
     status = verdict.get("package_status") or "inconclusive"
     label = PACKAGE_LABEL.get(status, status)
     judged = verdict.get("judged_by") or "Judged by AI"
@@ -506,20 +544,31 @@ def map_computational(pkg, reg, checks, main=None):
     unclear = [c for c in claims if c.get("blocker_code") == "contrast_direction_unclear"]
     hard = [c for c in failed_claims if c.get("target_id") not in sign_ids]
 
+    def is_tie(c):
+        text = f"{c.get('reason') or ''} {(rows.get(c.get('target_id')) or {}).get('note') or ''}".lower()
+        return ROUNDING_TIE in text
+
+    ties = [c for c in hard if is_tie(c)]
+    near = [c for c in hard if not is_tie(c) and c.get("target_id") not in main_ids
+            and last_digit(rows.get(c.get("target_id")), c)]
+
     if status in NOT_ASSESSED:
         kind = "verdict_not_assessed"
     elif status == "failed_reproduction":
         # Once the main results are named, their own findings carry the P1.
         kind = ("verdict_partial" if main is not None else "verdict_failed") if hard else "verdict_reproduced"
     elif status == "partial_reproduction":
-        kind = "verdict_partial" if hard or verdict.get("failed_required_scripts") else "verdict_reproduced"
+        if verdict.get("failed_required_scripts") or len(hard) > len(ties) + len(near):
+            kind = "verdict_partial"
+        else:
+            kind = "verdict_rounding" if hard else "verdict_reproduced"
     else:
         kind = "verdict_reproduced"
     total = verdict.get("total_targets") or len(claims)
     main_unchecked = sorted(c.get("target_id") for c in claims if c.get("target_id") in main_ids
                             and c.get("status") in ("unverifiable_blocked", "different_specification"))
     no_main = main is not None and not main_ids  # --main none: the selected results miss the main ones
-    if kind == "verdict_reproduced" and (no_main or main_unchecked):
+    if kind in ("verdict_reproduced", "verdict_rounding") and (no_main or main_unchecked):
         kind = "verdict_partial"
     headline = (f"{label} ({judged}): {reproduced} of {checked} checked results reproduced, "
                 f"{failed} did not, {unchecked} not checked")
@@ -564,12 +613,17 @@ def map_computational(pkg, reg, checks, main=None):
     }
 
     if verdict.get("failed_required_scripts"):
+        entrypoints = (read_json(pkg / "evidence" / "execution.json") or {}).get("entrypoints") or []
+        errors = [f"{Path(str(e.get('path'))).name}: {e.get('error') or e.get('status')}" for e in entrypoints
+                  if isinstance(e, dict) and e.get("status") not in (None, "succeeded")]
         reg.add("RC-C", "002", "entrypoint_failed" if main is not None else "script_failed", "Computational / execution",
                 f"{plural(verdict.get('failed_required_scripts') or 0, 'required script')} failed",
                 f"Of {verdict.get('required_scripts', '?')} required scripts, "
                 f"{verdict.get('failed_required_scripts', '?')} failed (run complete: {verdict.get('run_complete')}). "
-                "Results produced by a failed script are left unchecked. The report's 'Execution evidence' "
-                "names the script and its error.")
+                "Results produced by a failed script are left unchecked. The cause can be the authors' code or this "
+                "run, e.g. an R package that was missing here: read the error before you ask the authors, and give "
+                "ReproCrowd a second pass (CHECK_RUNBOOK.md Step 3)."
+                + ("\n\n" + listing(errors) if errors else ""))
     if verdict.get("confined") is False:
         reg.add("RC-C", "003", "unconfined", "Computational / environment", "Authors' code ran without an OS sandbox",
                 "ReproCrowd ran the authors' code without OS isolation (on Windows there is no sandbox yet). "
@@ -581,11 +635,6 @@ def map_computational(pkg, reg, checks, main=None):
                 f"({verdict['claim_determinism_status']}); see the report for the affected results "
                 "(unseeded randomness or figures that change between runs).")
 
-    def is_tie(c):
-        text = f"{c.get('reason') or ''} {(rows.get(c.get('target_id')) or {}).get('note') or ''}".lower()
-        return ROUNDING_TIE in text
-
-    ties = [c for c in hard if is_tie(c)]
     if ties:
         ids = [c.get("target_id") for c in ties]
         reg.add("RC-C", "005", "rounding_tie", "Computational / rounding",
@@ -595,8 +644,16 @@ def map_computational(pkg, reg, checks, main=None):
                 "not reproduced. A small point to clarify or fix: ask the authors to check the rounding or to print "
                 "more digits.\n\n" + listing([result_line(t, rows.get(t)) for t in ids]), ids)
 
+    if near:
+        ids = [c.get("target_id") for c in near]
+        reg.add("RC-C", "008", "last_digit", "Computational / rounding",
+                f"Check rounding: {plural(len(near), 'result')} less than one unit of the last digit off",
+                "The code's value is less than one unit of the paper's last printed digit away. It may have been cut off "
+                "instead of rounded, or a limit such as '< 1.71' rounded. ReproCrowd counts these results as not "
+                "reproduced.\n\n" + listing([result_line(t, rows.get(t)) for t in ids]), ids)
+
     for c in hard:
-        if is_tie(c):
+        if is_tie(c) or c in near:
             continue
         tid = c.get("target_id")
         row = rows.get(tid)
@@ -724,6 +781,12 @@ def map_descriptive(pkg, reg, checks):
     coverage = desc.get("coverage") or {}
     provenance = desc.get("provenance") or {}
     summary = first_sentence(desc.get("summary"), 300)
+    if summary.startswith("Only verified findings"):  # ReproCrowd dropped unverified findings, and its counts with them
+        words = {"consistent": "consistent with the code", "differs": "different", "not_found_in_code": "not found in the code",
+                 "unclear": "unclear"}
+        parts = [f"{counts[k]} {word}" for k, word in words.items() if counts.get(k)]
+        summary = (f"{plural(len(analyses), 'reported analysis', 'reported analyses')}: {', '.join(parts)}. "
+                   "Findings that ReproCrowd could not verify are left out.")
     detail = [summary, desc.get("advisory_notice") or "Advisory model assessment.",
               "Model: " + str(provenance.get("model_used") or provenance.get("model") or "not recorded") + "."]
     if coverage.get("complete") is False:
@@ -976,6 +1039,7 @@ def build_register(packages, package_name="", title="", main=None, version="", p
     map_computational(packages.get("original_code"), reg, checks, main)
     map_descriptive(packages.get("original_code"), reg, checks)
     map_recreation(packages.get("recreation"), reg, checks)
+    claims = main_claims(packages.get("original_code"))
     findings, notes = carry_over((previous or {}).get("findings") or [], reg.findings)
     findings.sort(key=lambda f: SEVERITY_ORDER.index(f["severity"]) if f.get("severity") in SEVERITY_ORDER else 0)
     counts = {s: sum(f.get("severity") == s for f in findings) for s in SEVERITY_ORDER}
@@ -997,7 +1061,7 @@ def build_register(packages, package_name="", title="", main=None, version="", p
         "rules": "ReproCrowd verdict, comparison, attempts and descriptive policies as recorded in each file; "
                  "severities from _tools/import_reprocrowd.py",
         "main_results": main,
-        "main_results_suggested": suggested_main(packages.get("original_code")),
+        "main_results_suggested": None if claims is None else sorted({t for _, ids in claims for t in ids}),
         "checks": checks,
         "findings": findings,
         "summary_counts": counts,
@@ -1068,7 +1132,9 @@ def main(argv=None):
         print("  to do: name the main results with --main (or --main none), so that Step 4c can be applied")
     suggested = register["main_results_suggested"]
     if suggested is not None and suggested != main_results:
-        print(f"  ReproCrowd's interpretation suggests --main {','.join(suggested) or 'none'}; check it against the paper")
+        print(f"  ReproCrowd's main claims suggest --main {','.join(suggested) or 'none'}; check them against the paper:")
+        for quote, ids in main_claims(packages.get("original_code")) or []:
+            print(f"    {', '.join(ids) or 'no result supports this directly'}: {quote}")
     for key in kept:
         print(f"  note: summaries.json keeps its existing line for {key}; it differs from the headline above "
               "(clear it to take the new one)")
